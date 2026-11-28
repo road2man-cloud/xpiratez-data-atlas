@@ -11,8 +11,8 @@ const arr=x=>Array.isArray(x)?x:[];
 const canon=x=>x instanceof Set?[...x].sort().map(canon):x instanceof Map?Object.fromEntries([...x.entries()].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,v])=>[k,canon(v)])):Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const digest=x=>createHash('sha256').update(JSON.stringify(canon(x))).digest('hex');
 const diff=(a,b)=>[...a].filter(x=>!b.has(x)).sort();
-export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,captainEvent=null,resume=null,eventRoutes=[],samplePurchases=false,fixedItems=false,construction=false,manufacturing=false,missions=false,manufactureFocus='all',fixedEventFilter=null,focusNodes=null,priorityResearch=[],priorityOnly=false,supplyTargets=[],financeMode='unlimited',allowSupplyExpansion=false,allowEventExpansion=false,monthScenario=false,monthTwoScenario=false,monthFiveScenario=false,preferSupply=true,allowConstructionExpansion=false,focusFacilities=[]}={}){
- if(!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>100||!Number.isSafeInteger(maxNodes)||maxNodes<5||maxNodes>100000)throw Error('invalid-forward-bounds');
+export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,captainEvent=null,resume=null,eventRoutes=[],samplePurchases=false,fixedItems=false,construction=false,manufacturing=false,missions=false,manufactureFocus='all',fixedEventFilter=null,focusNodes=null,priorityResearch=[],priorityOnly=false,supplyTargets=[],financeMode='unlimited',allowSupplyExpansion=false,allowEventExpansion=false,monthScenario=false,monthTwoScenario=false,monthFiveScenario=false,preferSupply=true,allowConstructionExpansion=false,focusFacilities=[],focusFreeAwards=[]}={}){
+ if(!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>160||!Number.isSafeInteger(maxNodes)||maxNodes<5||maxNodes>100000)throw Error('invalid-forward-bounds');
  if(!['funded','unlimited'].includes(financeMode))throw Error('invalid-finance-mode');
  const unlimited=financeMode==='unlimited';
  const initial=campaignStartWorld(data,snapshot);
@@ -121,6 +121,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
  if(priorityOnly&&(!focusNodes||!priority.size))throw Error('priority-only-requires-focused-research');
  if(!Array.isArray(focusFacilities)||focusFacilities.some(id=>!facilityRules(data)[id]))throw Error('invalid-forward-focus-facilities');
  const focusFacilitySet=new Set(focusFacilities);
+ if(!Array.isArray(focusFreeAwards)||focusFreeAwards.some(id=>!data.researchRules[id])||focusFreeAwards.length&&!priorityOnly)throw Error('invalid-forward-focus-free-awards');
  const preferred=a=>['buildFacility','finishFacility'].includes(a.type)?(focusFacilitySet.size?focusFacilitySet.has(a.id):priority.has(a.id)):priority.has(a.id||a.research)||['conditionalMonth','conditionalNextMonth','conditionalMonthFive'].includes(a.type)||a.type==='acquireEventItems'&&priority.has(a.item)||a.type==='freeResearch'&&priority.has(a.source)||preferSupply&&!!supplyPlanner&&['manufactureBundle','acquireFundedPurchase'].includes(a.type);
  const queue=focusNodes===null?null:[...new Set(focusNodes)];
  const queued=new Set(queue||[]);
@@ -207,13 +208,17 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   const seen=processed.get(i)||new Set();
   const remaining=actions.filter(a=>!seen.has(edgeKey(a)));
   if(priority.size)remaining.sort((a,b)=>Number(preferred(b))-Number(preferred(a)));
-  const selected=priorityOnly?remaining.filter(preferred):remaining;
+  // Optional focused scheduling: explore just the first listed legal random award.
+  // Do not change the pending pool or native probability, and count all omitted actions.
+  const chosenAward=pending&&!pending.sequential&&focusFreeAwards.length?(pending.choices.length===1?pending.choices[0]:focusFreeAwards.find(id=>pending.choices.includes(id))):null;
+  const wantedAction=a=>pending&&!pending.sequential&&focusFreeAwards.length?a.type==='freeResearch'&&a.research===chosenAward:preferred(a);
+  const selected=priorityOnly?remaining.filter(wantedAction):remaining;
   n.candidateCount=actions.length;
   n.omitted=0;
   if(n.depth>=maxDepth){n.frontierReason=remaining.length?'depth-bound':null;n.omitted=remaining.length;n.expanded=!remaining.length;continue;}
   const deferred=remaining.length-selected.length;
   n.omitted=deferred;
-  if(queue)for(const e of oldOutgoing.get(i)||[])if(!priorityOnly||preferred(e.action))schedule(e.to);
+  if(queue)for(const e of oldOutgoing.get(i)||[])if(!priorityOnly||wantedAction(e.action))schedule(e.to);
   for(const action of selected){
    const result=applyCampaignStartStep(w,action,data);
    if(!result.ok){n.blocked.push({action,reason:result.reason});blocked.add(action.id||action.research);continue;}
@@ -234,6 +239,6 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   limits:{maxDepth,maxNodes,depthUnit:'actions',captainEvent:captainEvent??null,policy},
   excluded:[samplePurchases?'non-purchase sample acquisition and purchase cost/delivery':'physical sample acquisition beyond starting inventory and research grants',construction?'alternative facility placements, replacements, funding and full calendar':'facility construction',fixedItems?'events outside selected fixed bundles and research routes':'events outside selected routes',missions?'missions outside indexed fixed loot; tactical victory, transport and recovery':'mission rewards',manufacturing?'repeat batches, special/random recipes and manufacturing workforce/calendar':'manufacturing','native research duration and event scheduler','economy and full base simulation',...(monthScenario?['month-one rating zero explicitly assumed; native monthly events, income and calendar not replayed']:[]),...(unlimited?['affordability excluded on newly tagged paid actions; historical balances and event predicates preserved']:[]),...(manufactureFocus==='research'?['manufacturing without a currently missing research sample; intermediate material chains not exhaustive']:[]),...(fixedEventFilter?['fixed events outside selected filter']:[]),...(supplyPlanner?['supply exploration limited to declared targets and six intermediate recipe levels; one batch per recipe']:[])],
   initialMenu:nodes[0].availableResearch,firstBranches,nodes,edges,
-  continuation:resume?{previousStates,previousEdges,newStates:nodes.length-previousStates,newEdges:edges.length-previousEdges,previousGraphHash:digest(resume),addedSupplyTargets,addedEventRoutes,addedFixedEvents,addedMonthScenario,addedMonthTwoScenario,addedMonthFiveScenario,addedConstruction,focusFacilities,focusNodes,priorityResearch,priorityOnly,preferSupply,visitedThisRun,deferredPreviousStates:queue?previousStates-[...queued].filter(id=>id<previousStates).length:0}:null,
+  continuation:resume?{previousStates,previousEdges,newStates:nodes.length-previousStates,newEdges:edges.length-previousEdges,previousGraphHash:digest(resume),addedSupplyTargets,addedEventRoutes,addedFixedEvents,addedMonthScenario,addedMonthTwoScenario,addedMonthFiveScenario,addedConstruction,focusFacilities,focusFreeAwards,focusNodes,priorityResearch,priorityOnly,preferSupply,visitedThisRun,deferredPreviousStates:queue?previousStates-[...queued].filter(id=>id<previousStates).length:0}:null,
   summary:{supplyTargetRecipes:supplyTargets,supplyTargetManufactureEdges:edges.filter(e=>e.action.type==='manufactureBundle'&&supplyTargets.includes(e.action.recipe)).length,fundedPurchaseEdges:edges.filter(e=>e.action.type==='acquireFundedPurchase'&&e.action.financeMode!=='unlimited').length,unlimitedFinanceEdges:edges.filter(e=>e.action.financeMode==='unlimited').length,manufactureResearchUnlockEdges:edges.filter(e=>e.action.type==='manufactureBundle'&&e.newlyAvailable.length).length,indexedDeterministicRecipes:recipes.length,indexedMissionLootRoutes:lootRoutes.length,actionTypes:edges.reduce((a,e)=>(a[e.action.type]=(a[e.action.type]||0)+1,a),{}),states:nodes.length,edges:edges.length,initialBranches:Object.keys(firstBranches).length,distinctCompletedResearch:valid.size,researchIds:[...valid].sort(),expandedStates:nodes.length-incomplete,frontierStates:incomplete,omittedActions:nodes.reduce((s,n)=>s+n.omitted,0),rejectedActions:nodes.reduce((s,n)=>s+n.blocked.length,0),rejectedTopics:[...blocked].filter(Boolean).sort(),maxReachedDepth:Math.max(...nodes.map(n=>n.depth)),gameCertified:0,exhaustive:false}};
 }
