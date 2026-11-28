@@ -1,19 +1,20 @@
-// V175: supplemental branch-local forward production panel in the existing soldier DB.
+// V176: supplemental branch-local forward production panel in the existing soldier DB.
 // Never changes the certified/conditional route table or its ranking.
-const BRANCH_LABELS={existing:'기존 남성 병종',hybrid:'혼종',priest:'성직자'};
+const BRANCH_LABELS={existing:'기존 남성 병종',hybrid:'혼종 · 선택 보존',priest:'성직자',culture:'혼종 · 권능 거부'};
 const list=x=>Array.isArray(x)?x:[];
 export function validateProgress(d){
  if(d?.schema!=='ATLAS_FORWARD_TRAIT_GOAL_PROGRESS_V1'||d.finalAdmission!==0||d.actualGameCertified!==0)throw Error('지원 자료 스키마 또는 인증 상태 불일치');
  const map=(rows,k)=>{const m=new Map(rows.map(x=>[x[k],x]));if(m.size!==rows.length)throw Error('중복 ID');return m;};
- const groups=map(d.groups,'id'),goals=map(d.goals,'id'),branches=map(d.branches,'id'),acquisitions=map(d.acquisitions,'id'),partials=map(d.partialRoutes,'id'),hybridPartials=map(d.hybridPartialRoutes||[],'id');
- if(goals.size!==d.preservedGoals||branches.size!==3)throw Error('목표 또는 분기 누락');
+ const groups=map(d.groups,'id'),goals=map(d.goals,'id'),branches=map(d.branches,'id'),acquisitions=map(d.acquisitions,'id'),partials=map(d.partialRoutes,'id'),hybridPartials=map(d.hybridPartialRoutes||[],'id'),culturePartials=map(d.culturePartialRoutes||[],'id');
+ if(goals.size!==d.preservedGoals||!['existing','hybrid','priest'].every(id=>branches.has(id))||[...branches.keys()].some(id=>!Object.hasOwn(BRANCH_LABELS,id)))throw Error('목표 또는 분기 누락');
+ for(const a of acquisitions.values())if(a.branches.length!==branches.size||new Set(a.branches.map(x=>x.id)).size!==branches.size||a.branches.some(x=>!branches.has(x.id)))throw Error('출생처 분기 연결 누락');
  for(const g of groups.values()){
   if(!acquisitions.has(g.acquisition)||g.branches.length!==branches.size||new Set(g.branches.map(x=>x.id)).size!==branches.size)throw Error('그룹 연결 누락');
   for(const b of g.branches)if(!branches.has(b.id)||b.missing.some(x=>!g.required.includes(x))||b.disabled.some(x=>!b.missing.includes(x)))throw Error('연구 조건 연결 불일치');
  }
- for(const g of goals.values())if(!groups.has(g.group)||g.finalAdmission!==false||(g.partialRoute&&!partials.has(g.partialRoute))||(g.hybridPartialRoute&&!hybridPartials.has(g.hybridPartialRoute)))throw Error('목표 연결 누락');
- for(const p of [...partials.values(),...hybridPartials.values()])if(p.finalAdmission!==false||p.statKeys.length!==12||p.effective.length!==12)throw Error('부분 능력치 연결 불일치');
- return {groups,goals,branches,acquisitions,partials,hybridPartials};
+ for(const g of goals.values())if(!groups.has(g.group)||g.finalAdmission!==false||(g.partialRoute&&!partials.has(g.partialRoute))||(g.hybridPartialRoute&&!hybridPartials.has(g.hybridPartialRoute))||(g.culturePartialRoute&&(!branches.has('culture')||!culturePartials.has(g.culturePartialRoute))))throw Error('목표 연결 누락');
+ for(const p of [...partials.values(),...hybridPartials.values(),...culturePartials.values()])if(p.finalAdmission!==false||p.statKeys.length!==12||p.effective.length!==12)throw Error('부분 능력치 연결 불일치');
+ return {groups,goals,branches,acquisitions,partials,hybridPartials,culturePartials};
 }
 export function rowsFor(d,filter={},index=validateProgress(d)){
  const name=id=>d.names?.[id]||id;
@@ -22,8 +23,8 @@ export function rowsFor(d,filter={},index=validateProgress(d)){
  return d.goals.flatMap(goal=>{
   const group=index.groups.get(goal.group),b=group.branches.find(x=>x.id===branch),acq=index.acquisitions.get(group.acquisition).branches.find(x=>x.id===branch);
   if(!b||!acq)throw Error('분기 연결 누락');
-  const partialId=branch==='existing'?goal.partialRoute:branch==='hybrid'?goal.hybridPartialRoute:null;
-  const applied=partialId?(branch==='hybrid'?index.hybridPartials:index.partials).get(partialId):null;
+  const partialId=branch==='existing'?goal.partialRoute:branch==='hybrid'?goal.hybridPartialRoute:branch==='culture'?goal.culturePartialRoute:null;
+  const applied=partialId?(branch==='culture'?index.culturePartials:branch==='hybrid'?index.hybridPartials:index.partials).get(partialId):null;
   if(filter.origin&&group.origin!==filter.origin||filter.partialOnly&&!applied)return [];
   if(filter.difficultyMatch&&goal.difficulty!==index.branches.get(branch).difficulty)return [];
   const search=[goal.id,goal.body,name(goal.body),group.origin,name(group.origin),...goal.traits.flatMap(x=>[x.id,name(x.id)]),...group.transformations.flatMap(x=>[x,name(x)])].join(' ').toLowerCase();
@@ -43,7 +44,7 @@ function loadPanel(panel){
  async function load(){
   if(loading||loaded)return;loading=true;status.textContent='순방향 연구 연결 자료를 불러오는 중…';
   try{
-   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v175.json',import.meta.url));
+   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v176.json',import.meta.url));
    if(!response.ok)throw Error('HTTP '+response.status);
    const d=await response.json(),index=validateProgress(d);
    render(d,index,body,status);loaded=true;
@@ -81,7 +82,7 @@ function render(d,index,root,status){
   const rows=rowsFor(d,{branch:branch.value,origin:origin.value,query:query.value,partialOnly:partial.checked,difficultyMatch:same.checked},index);
   const pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages-1);
   const b=index.branches.get(branch.value),cp=b.checkpoint;
-  checkpoint.textContent=cp?'V'+cp.version+' · 신규 행동 '+cp.newActions+'개 · 신규 활성 연구 '+cp.newResearch+'개 · GDX '+cp.gdx.length+'/6 · 도서관 '+(cp.library?'건설':'미건설')+' · 마법기술 개론 '+(cp.magitech?'완료':'미완료')+' · 사이오닉 교감 '+cp.psiDone+'/'+cp.psiTotal+' · 섹토위드 재고 '+cp.weed+'개'+(cp.version>=174?' · 신규 시설 '+names(cp.facilities)+' · 부분 경로 '+cp.partialRoutes+'개'+(cp.version>=175?' · 검투사 적용 목표 '+cp.gladiatorGoals+'개':''):'')+' · 조건부 재생 결과':'선택한 분기의 독립 체크포인트 · '+b.actionCount+'개 누적 행동';
+  checkpoint.textContent=cp?.version>=176?'V'+cp.version+' · 신규 행동 '+cp.newActions+'개 · 신규 연구 '+cp.newResearch+'개 · '+(cp.decision?'권능 거부 선택 · 독립 분기':'권능 선택 미정 · 공통 경로')+' · 노움 고문서 '+cp.tomes+'/5 · 박물관 '+cp.museumDone+'/'+cp.museumTotal+' · 문화인 훈련 '+cp.cultureDone+'/'+cp.cultureTotal+' · 훈련 재료 '+cp.cultureStock+'/25개 · 금속 방어구 '+(cp.metalArmor?'연구 완료':'미완료')+' · 조건부 재생 결과':cp?'V'+cp.version+' · 신규 행동 '+cp.newActions+'개 · 신규 활성 연구 '+cp.newResearch+'개 · GDX '+cp.gdx.length+'/6 · 도서관 '+(cp.library?'건설':'미건설')+' · 마법기술 개론 '+(cp.magitech?'완료':'미완료')+' · 사이오닉 교감 '+cp.psiDone+'/'+cp.psiTotal+' · 섹토위드 재고 '+cp.weed+'개'+(cp.version>=174?' · 신규 시설 '+names(cp.facilities)+' · 부분 경로 '+cp.partialRoutes+'개'+(cp.version>=175?' · 검투사 적용 목표 '+cp.gladiatorGoals+'개':''):'')+' · 조건부 재생 결과':'선택한 분기의 독립 체크포인트 · '+b.actionCount+'개 누적 행동';
   counter.textContent=rows.length+'개 목표 · '+(BRANCH_LABELS[branch.value]||branch.value)+' 단독 · 최종 인증 0건';
   pageLabel.textContent=(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page+1>=pages;tbody.replaceChildren();
   for(const r of rows.slice(page*size,(page+1)*size)){
@@ -102,7 +103,7 @@ function render(d,index,root,status){
  }
  for(const x of [branch,origin,partial,same])x.addEventListener('change',()=>refresh(true));
  query.addEventListener('input',()=>refresh(true));prev.addEventListener('click',()=>{page--;refresh();});next.addEventListener('click',()=>{page++;refresh();});
- status.textContent=d.preservedGoals+'개 기존 목표 · '+d.groups.length+'개 육성 그룹 · '+d.branches.length+'개 독립 분기 · '+d.goals.filter(g=>g.partialRoute||g.hybridPartialRoute).length+'개 고유 목표의 부분 적용 이력 · 최종 인증 0건';
+ status.textContent=d.preservedGoals+'개 기존 목표 · '+d.groups.length+'개 육성 그룹 · '+d.branches.length+'개 독립 분기 · '+d.goals.filter(g=>g.partialRoute||g.hybridPartialRoute||g.culturePartialRoute).length+'개 고유 목표의 부분 적용 이력 · 최종 인증 0건';
  refresh(true);
 }
 if(typeof document!=='undefined'){
