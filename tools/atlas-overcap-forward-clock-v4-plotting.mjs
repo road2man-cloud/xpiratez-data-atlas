@@ -12,7 +12,7 @@ import {exactStateHash} from "./origin-pair-exact-prefix-checkpoint.mjs";
 import {purchaseGateVerdict} from "./atlas-overcap-forward-purchase-gate-v3.mjs";
 const rootsStart=Date.UTC(2601,0,1,12);
 const qty=(w,id)=>Number(w.items[id]||0);
-export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={},stockPurchaseCatalog={}}={}){
+export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={},stockPurchaseCatalog={},freeResearchSelections={}}={}){
  assert(Number.isSafeInteger(maxMonth)&&maxMonth>=24&&maxMonth<=120,"CAMPAIGN_HORIZON_RANGE");
  const limitHours=(Date.UTC(2601,maxMonth,1)-rootsStart)/3600000;
  const engine=createForwardResearch(data,{maxMonth}),rules=data.researchRules,recipe=data.forwardJunk.recipe;
@@ -194,8 +194,10 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
  function free(s){
   while(s.world.pendingFree){
    const opts=options(s).filter(x=>x.action.type==="freeResearch");
-   const preferred={STR_ACADEMY_NURSE:"STR_GDX_001",STR_SECTOID_SOLDIER:"STR_ELECTRONIC_PIECES",STR_PARTY:"CIVILIAN_YOUNG_UBER",STR_SOCIALIZING:"STR_BEASTMEN",STR_SECTOID_LEADER:"STR_MIND_PROBE",STR_NAZI_LEADER:"STR_GDX_006",STR_ACADEMY_STUDENT:"STR_ACADEMY_RECRUITMENT",STR_SECTOID_EXPLORER:"STR_CONSUMER_GOODS",STR_SECTOID_ENGINEER:"STR_OLD_BOOKS",STR_BANDIT_BOY:"STR_CASH_BAG",STR_RAIDER_SCOUT:"STR_MONEY_PURSE"}[s.world.pendingFree.source];
-   const o=opts.find(x=>x.action.research===preferred)||opts[0];assert(o,"FREE_RESEARCH_UNRESOLVED");apply(s,o.action);
+   const preferred=freeResearchSelections[s.world.pendingFree.source]??{STR_ACADEMY_NURSE:"STR_GDX_001",STR_SECTOID_SOLDIER:"STR_ELECTRONIC_PIECES",STR_PARTY:"CIVILIAN_YOUNG_UBER",STR_SOCIALIZING:"STR_BEASTMEN",STR_SECTOID_LEADER:"STR_MIND_PROBE",STR_NAZI_LEADER:"STR_GDX_006",STR_ACADEMY_STUDENT:"STR_ACADEMY_RECRUITMENT",STR_SECTOID_EXPLORER:"STR_CONSUMER_GOODS",STR_SECTOID_ENGINEER:"STR_OLD_BOOKS",STR_BANDIT_BOY:"STR_CASH_BAG",STR_RAIDER_SCOUT:"STR_MONEY_PURSE"}[s.world.pendingFree.source];
+   const explicit=Object.hasOwn(freeResearchSelections,s.world.pendingFree.source);
+   const o=opts.find(x=>x.action.research===preferred)||(explicit?null:opts[0]);assert(o,"FREE_RESEARCH_UNRESOLVED_OR_SELECTED_RESULT_UNAVAILABLE");
+   if(explicit)record(s,"freeResearchSelection",{source:s.world.pendingFree.source,selected:preferred,available:opts.map(x=>x.action.research),conditional:true});apply(s,o.action);
   }
  }
  function complete(s,p){
