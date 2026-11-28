@@ -1,0 +1,79 @@
+{
+  "version": "V28",
+  "detailPasses": [
+    {
+      "maxEdgeMeters": 0.017,
+      "band": 0.72,
+      "eligibleFaces": 559,
+      "spatialEdges": 670,
+      "affectedFaces": 614,
+      "resultingTriangles": 3486
+    },
+    {
+      "maxEdgeMeters": 0.011,
+      "band": 0.37,
+      "eligibleFaces": 908,
+      "spatialEdges": 1162,
+      "affectedFaces": 1002,
+      "resultingTriangles": 5810
+    }
+  ],
+  "parameters": {
+    "grooveDepthMeters": -0.0082,
+    "grooveSigmaU": "clamp(0.215+0.032*v, 0.175, 0.255)",
+    "grooveCenterBend": "0.045-0.15*v+0.065*sin(1.55*(v+0.17))*exp(-0.5*(v/0.94)^2)",
+    "grooveVerticalSigma": 0.67,
+    "leftDrapeHeightMeters": 0.00255,
+    "rightDrapeHeightMeters": 0.0038,
+    "shiftClampMeters": [
+      -0.0075,
+      0.004
+    ]
+  },
+  "negativeMoveVertices": 1156,
+  "positiveMoveVertices": 857,
+  "maxIndentMeters": -0.0029579721404090066,
+  "maxRiseMeters": 0.0034293809930569207,
+  "baseSha256": "b774b264dfef15c88fb919dff936dcfcec87320385203dd74864f3a8b2b19121",
+  "donorSha256": "ad4b40635460f2be7df0596a865bb867a28d4a648101f02289c65779a3b950e7",
+  "originalTotalTriangles": 2100,
+  "totalTriangles": 6878,
+  "addedTriangles": 4778,
+  "firstPassGarmentTriangles": 1412,
+  "adaptiveFaces": 274,
+  "adaptiveMarkedEdges": 367,
+  "outputGarmentVertices": 3247,
+  "originalGarmentVertices": 706,
+  "donorCenterVertices": 240,
+  "donorCenterXZ": [
+    -0.0025432256516069174,
+    0.8547425270080566
+  ],
+  "sculptRadiusXZ": [
+    0.145,
+    0.12601317286491395
+  ],
+  "sculpt": "high-density softly tapered curved valley with independent asymmetric cloth shoulders",
+  "affectedPositions": 2013,
+  "meanMoveMeters": 0.0009634030706958568,
+  "maxMoveMeters": 0.0034293809930569207,
+  "modifiedColorVertices": 0,
+  "uvWeldGroups": 303,
+  "uvWeldedVertices": 634,
+  "uvSeamMaxError": 0,
+  "seamNormalUpdates": 1880,
+  "distortedFaces": 0,
+  "minNormalAlignment": 0.9157671936419183,
+  "originalV14GarmentMaterialPreserved": true,
+  "originalVertexColorsPreserved": true,
+  "originalV14NormalAtlasPreserved": true,
+  "noAddedClothingPanel": true,
+  "originalOtherPrimitivesPreserved": true,
+  "originalRigJoints": 63,
+  "donorMeshCopied": false,
+  "opaque": true,
+  "outputSHA256": "d403a3a27bf155d6f1beafff4dc8d32afabdcd19df87cc04fe62e84fc8e18f4f",
+  "outputBytes": 725132,
+  "nativeS2Rendered": false,
+  "visualAcceptance": false
+}
