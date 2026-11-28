@@ -1,0 +1,78 @@
+{
+  "version": "V30",
+  "detailPasses": [
+    {
+      "maxEdgeMeters": 0.017,
+      "band": 0.72,
+      "eligibleFaces": 559,
+      "spatialEdges": 670,
+      "affectedFaces": 613,
+      "resultingTriangles": 3486
+    },
+    {
+      "maxEdgeMeters": 0.011,
+      "band": 0.37,
+      "eligibleFaces": 914,
+      "spatialEdges": 1173,
+      "affectedFaces": 1021,
+      "resultingTriangles": 5832
+    }
+  ],
+  "sculptTechnique": "manually authored row control points with smooth interpolation",
+  "manualSculptRows": 10,
+  "manualControlPoints": 110,
+  "parameters": {
+    "maxManuallyAuthoredIndentMillimeters": -4.65,
+    "maxManuallyAuthoredRiseMillimeters": 2.98,
+    "shiftClampMeters": [
+      -0.0065,
+      0.0044
+    ]
+  },
+  "negativeMoveVertices": 1194,
+  "positiveMoveVertices": 806,
+  "maxIndentMeters": -0.0023967150203954538,
+  "maxRiseMeters": 0.0029674476269833596,
+  "baseSha256": "b774b264dfef15c88fb919dff936dcfcec87320385203dd74864f3a8b2b19121",
+  "donorSha256": "ad4b40635460f2be7df0596a865bb867a28d4a648101f02289c65779a3b950e7",
+  "originalTotalTriangles": 2100,
+  "totalTriangles": 6900,
+  "addedTriangles": 4800,
+  "firstPassGarmentTriangles": 1412,
+  "adaptiveFaces": 274,
+  "adaptiveMarkedEdges": 367,
+  "outputGarmentVertices": 3257,
+  "originalGarmentVertices": 706,
+  "donorCenterVertices": 240,
+  "donorCenterXZ": [
+    -0.0025432256516069174,
+    0.8547425270080566
+  ],
+  "sculptRadiusXZ": [
+    0.145,
+    0.12601317286491395
+  ],
+  "sculpt": "explicit non-uniform manual control-point sculpt, not a formula-generated crease",
+  "affectedPositions": 2000,
+  "meanMoveMeters": 0.0008462010050994548,
+  "maxMoveMeters": 0.0029674476269833596,
+  "modifiedColorVertices": 0,
+  "uvWeldGroups": 302,
+  "uvWeldedVertices": 632,
+  "uvSeamMaxError": 0,
+  "seamNormalUpdates": 1891,
+  "distortedFaces": 0,
+  "minNormalAlignment": 0.904406618002711,
+  "originalV14GarmentMaterialPreserved": true,
+  "originalVertexColorsPreserved": true,
+  "originalV14NormalAtlasPreserved": true,
+  "noAddedClothingPanel": true,
+  "originalOtherPrimitivesPreserved": true,
+  "originalRigJoints": 63,
+  "donorMeshCopied": false,
+  "opaque": true,
+  "outputSHA256": "70ad4dd8812b232c9fe811495786cf8be0c1d3ed4ee8964216a826bd180db4d7",
+  "outputBytes": 726148,
+  "nativeS2Rendered": false,
+  "visualAcceptance": false
+}
