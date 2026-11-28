@@ -182,6 +182,10 @@ const blessingsRoute=buildBlessingsRoute(d,events,eventScripts,items,files);
 d.campaignAssets.mixedEventRoutes={[blessingsRoute.event]:blessingsRoute};
 const {buildMonthlyRoutes}=await import('./atlas-v63-monthly-routes.mjs');
 for(const route of buildMonthlyRoutes(d,events,eventScripts,items,files))for(const item of Object.keys(route.items))(fixedItemEvents[item]??=[]).push(route);
+const {buildCultureRoutes,buildSchoolRoute}=await import('./atlas-v67-culture-routes.mjs');
+const schoolRoute=buildSchoolRoute(d,events,eventScripts,items,files);
+d.campaignAssets.mixedEventRoutes[schoolRoute.event]=schoolRoute;
+for(const route of buildCultureRoutes(d,events,eventScripts,items,files))for(const item of Object.keys(route.items))(fixedItemEvents[item]??=[]).push(route);
 const layout=base.facilities.map(f=>({id:f.type,x:f.x,y:f.y,complete:!(f.buildTime>0),readyDay:f.buildTime||0}));
 const complete=layout.filter(f=>f.complete),functions=[...new Set(complete.flatMap(f=>facilities[f.id]?.provideBaseFunc||[]))].sort();
 if(args.forwardRecruitment==='1'){
@@ -241,7 +245,7 @@ if(args.careerOut){
  let result;
  if(args.growthSearch==='1'){
   const {produceCareerGrowthSearch}=await import('./atlas-v59-career-growth-search.mjs');
-  result=produceCareerGrowthSearch({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,profileIds:args.profiles?.split(','),targetStates:args.states?.split(',').map(Number),maxTrainings:Number(args.maxTrainings??4),maxAttempts:Number(args.maxAttempts??5000),financeMode:args.financeMode||'unlimited',conditionalPromotion:args.conditionalPromotion==='1',rollBand:args.rollBand??null,manufacturedOrigins:args.manufacturedOrigins==='1'});
+  result=produceCareerGrowthSearch({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,profileIds:args.profiles?.split(','),targetStates:args.states?.split(',').map(Number),maxTrainings:Number(args.maxTrainings??4),maxAttempts:Number(args.maxAttempts??5000),financeMode:args.financeMode||'unlimited',conditionalPromotion:args.conditionalPromotion==='1',rollBand:args.rollBand??null,manufacturedOrigins:args.manufacturedOrigins==='1',includeUntrained:args.includeUntrained==='1'});
  }else if(args.growthSeed){
   const {produceCareerGrowth}=await import('./atlas-v58-career-growth.mjs');
   const seedBytes=fs.readFileSync(args.growthSeed);

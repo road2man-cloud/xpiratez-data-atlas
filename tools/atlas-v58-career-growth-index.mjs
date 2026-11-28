@@ -16,8 +16,12 @@ for(const [row,r] of ledger.results.entries()){
  const id=hash(JSON.stringify([r.graphSha256,r.targetState,r.profileId,r.trace.map(t=>t.action),r.finalStateHash]));
  if(routeIds.has(id))throw Error('duplicate route identity');routeIds.add(id);
  const statKeys=Object.keys(r.after.stats);
- if(statKeys.length!==12||statKeys.some(k=>!Number.isSafeInteger(r.after.stats[k])||!Number.isSafeInteger(r.after.raw[k])||!Number.isSafeInteger(r.after.bonus[k])))throw Error('invalid stat vector');
- const route={id,row,originProfile:r.profileId,finalBody:r.body,targetState:r.targetState,activeResearch:node.completed.filter(k=>!node.disabled.includes(k)),canonicalBranchIds:null,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.after.raw,bonus:r.after.bonus,effective:r.after.stats,evidenceTier:'conditional-model',unresolvedConditions:r.limitations,finalStateHash:r.finalStateHash};
+ // bonusStats returns a sparse map when no permanent/decoration bonus exists.
+ const sparse=r.after.bonus;
+ if(!sparse||typeof sparse!=='object'||Array.isArray(sparse)||Object.keys(sparse).some(k=>!statKeys.includes(k)||!Number.isSafeInteger(sparse[k])))throw Error('invalid sparse bonus vector');
+ const normalizedBonus=Object.fromEntries(statKeys.map(k=>[k,Object.hasOwn(sparse,k)?sparse[k]:0]));
+ if(statKeys.length!==12||statKeys.some(k=>!Number.isSafeInteger(r.after.stats[k])||!Number.isSafeInteger(r.after.raw[k])||r.after.stats[k]!==(k==='psiSkill'&&r.after.raw[k]<=0&&normalizedBonus[k]>0?r.after.raw[k]:Math.max(k==='health'?1:0,r.after.raw[k]+normalizedBonus[k]))))throw Error('invalid stat vector');
+ const route={id,row,originProfile:r.profileId,finalBody:r.body,targetState:r.targetState,activeResearch:node.completed.filter(k=>!node.disabled.includes(k)),canonicalBranchIds:null,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.after.raw,bonus:normalizedBonus,effective:r.after.stats,evidenceTier:'conditional-model',unresolvedConditions:r.limitations,finalStateHash:r.finalStateHash};
  routes.push(route);
  const key=JSON.stringify([r.profileId,r.body]);
  if(!groups.has(key))groups.set(key,{originProfile:r.profileId,finalBody:r.body,independentMaxima:{},bestTotal:null,routeIds:[]});

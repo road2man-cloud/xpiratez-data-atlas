@@ -73,6 +73,12 @@ function applyCampaignStartCore(input,step,data){
   const world=structuredClone(input);world.month=1;world.score=0;world.conditionalMonthScenario={month:1,rating:0};
   return {ok:true,world,assumed:true,notes:['conditional-month-one-rating-zero','monthly-rating-is-assumed-not-achieved','calendar-economy-and-intervening-events-not-simulated']};
  }
+ if(step.type==='conditionalNextMonth'){
+  const school=data.campaignAssets?.mixedEventRoutes?.STR_DELINQUENT_SCHOOL_GOOD;
+  if(!school||data.campaignAssets.sourceFingerprint!==input.sourceFingerprint||step.assumeOutcome!==true||input.month!==1||input.conditionalMonthScenario?.month!==1||step.month!==2||step.score!==0||input.generatedEvents?.[school.priorEvent]!==1||!Number.isFinite(input.score))return {ok:false,world:input,reason:'month-two-scenario-invalid'};
+  const world=structuredClone(input);world.month=2;world.score=0;world.conditionalMonthScenario={month:2,rating:0,priorMonth:1,priorRating:input.conditionalMonthScenario.rating};
+  return {ok:true,world,assumed:true,notes:['conditional-month-two-rating-zero','monthly-rating-is-assumed-not-achieved','calendar-economy-and-intervening-events-not-simulated']};
+ }
  if(step.type==='conditionalManufacturedArrival')return claimManufacturedOrigin(input,step,data);
  if(CAREER_ACTIONS.has(step.type))return applyConditionalCareerAction(input,step,data);
  if(step.type==='conditionalTransformRoll'){
@@ -198,7 +204,8 @@ function applyCampaignStartCore(input,step,data){
  if(step.type==='eventResearch'&&mixed){
   try{
    if(data.campaignAssets.sourceFingerprint!==input.sourceFingerprint||step.research!==mixed.research||step.script!==mixed.script.script||step.assumeOutcome!==true)throw Error('mixed-event-source-or-action-mismatch');
-   if(input.generatedEvents?.[step.event]||input.researched.has(mixed.interruptResearch)||input.disabled.has(mixed.research))throw Error('mixed-event-interrupted-or-repeated');
+   if(input.generatedEvents?.[step.event]||(mixed.interruptResearch&&input.researched.has(mixed.interruptResearch))||input.disabled.has(mixed.research))throw Error('mixed-event-interrupted-or-repeated');
+   if(mixed.requiredMonth!=null&&(input.month!==mixed.requiredMonth||input.conditionalMonthScenario?.month!==mixed.requiredMonth||input.generatedEvents?.[mixed.priorEvent]!==1))throw Error('mixed-event-month-scenario-unmet');
    const triggerItems={...input.otherItems};
    for(const [id,n] of Object.entries(input.items))triggerItems[id]=(triggerItems[id]||0)+n;
    const verdict=eventScriptVerdict({...mixed.script,eventId:step.event},{...input,triggerItems,triggerFacilities:input.globalFacilities},{mode:'current'});
@@ -211,7 +218,7 @@ function applyCampaignStartCore(input,step,data){
     result.world.items[id]=(result.world.items[id]||0)+n;
    }
    if(Number.isFinite(result.world.score))result.world.score+=mixed.points;
-   return {...result,assumed:true,notes:[...(result.notes||[]),'mixed-event-item-and-research:'+step.event,'mixed-event-interrupt-research:'+mixed.interruptResearch,'event-delivery-and-scheduler-conditional']};
+   return {...result,assumed:true,notes:[...(result.notes||[]),'mixed-event-item-and-research:'+step.event,...(mixed.interruptResearch?['mixed-event-interrupt-research:'+mixed.interruptResearch]:['conditional-later-month-random-research-choice']),'event-delivery-and-scheduler-conditional']};
   }catch(e){return {ok:false,world:input,reason:e.message};}
  }
  const e=START_EVENT_RULES[step.event];
