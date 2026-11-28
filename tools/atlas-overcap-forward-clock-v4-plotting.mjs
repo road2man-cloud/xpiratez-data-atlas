@@ -131,6 +131,8 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
    record(s,"constructionComplete",{id:p.id,x:p.x,y:p.y,size:p.size,functions:[...s.world.baseFunctions].sort(),funds:s.world.funds,stateHash:exactStateHash(s.world)});
    const f=economy.facilities[p.id];assert(f,"FACILITY_CAPACITY_SOURCE_MISSING");
    s.labCapacity+=f.labs;s.quarters+=f.personnel;
+   // Preserve the inherited base capacity and add only newly completed workshops.
+   const workshops=facilityFields[p.id]?.workshops??0;assert(Number.isSafeInteger(workshops)&&workshops>=0,"FACILITY_WORKSHOP_CAPACITY_UNMODELED");s.workshopCapacity+=workshops;
   }
  }
  const available=s=>Math.min(s.scientists,s.labCapacity)-s.projects.reduce((n,p)=>n+p.assigned,0);
