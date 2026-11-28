@@ -1,0 +1,52 @@
+{
+  "schema": "ATLAS_OVERCAP_NEWSPAPER_ACQUISITION_EVIDENCE_V177",
+  "status": "SOURCE_ROUTE_IDENTIFIED_NOT_REPLAYED",
+  "sourceRuleset": {
+    "Piratez_rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Factions_rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Planet_rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "Piratez_Mapscripts_rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+  },
+  "item": {
+    "id": "STR_NEWSPAPER",
+    "file": "Ruleset/Piratez.rul",
+    "line": 62290,
+    "recover": true,
+    "lineRecover": 62302
+  },
+  "research": {
+    "id": "STR_CONTACT_GNOME_MUSEUM",
+    "file": "Ruleset/Piratez.rul",
+    "line": 134173,
+    "dependency": "STR_NEWSPAPER",
+    "dependencyLine": 134181
+  },
+  "recoveryCandidates": [
+    {
+      "vessel": "STR_VESSEL_PROBE_DISTRESS",
+      "vesselLine": 52140,
+      "race": "STR_BANDIT",
+      "customDeploy": "STR_ATTACK_BANDIT_RAID",
+      "mappingLine": 52153,
+      "deploymentLine": 110275,
+      "itemSetsLine": 110451
+    },
+    {
+      "vessel": "STR_VESSEL_PROBE_DISTRESS",
+      "vesselLine": 52140,
+      "race": "STR_SPARTANS",
+      "customDeploy": "STR_ATTACK_SPARTAN_RAID",
+      "mappingLine": 52155,
+      "deploymentLine": 110496,
+      "itemSetsLine": 110684
+    }
+  ],
+  "candidateSourceFile": "Ruleset/Piratez_Factions.rul",
+  "limitations": [
+    "V176 campaign has not proved encounter eligibility or mission generation",
+    "Item loadout branch and recovery are conditional; no item injected",
+    "No new research or trait training is claimed",
+    "Current V176 checkpoint is preserved unchanged"
+  ],
+  "nextAction": "Implement source-bound distress vessel mission generation, permitted encounter, chosen enemy item set, battle recovery and research consumption on the V176 campaign; replay to a separate V177 checkpoint."
+}
