@@ -79,6 +79,12 @@ function applyCampaignStartCore(input,step,data){
   const world=structuredClone(input);world.month=2;world.score=0;world.conditionalMonthScenario={month:2,rating:0,priorMonth:1,priorRating:input.conditionalMonthScenario.rating};
   return {ok:true,world,assumed:true,notes:['conditional-month-two-rating-zero','monthly-rating-is-assumed-not-achieved','calendar-economy-and-intervening-events-not-simulated']};
  }
+ if(step.type==='conditionalMonthFive'){
+  const route=data.campaignAssets?.mixedEventRoutes?.STR_WASTELAND_SORCERESS;
+  if(!route||data.campaignAssets.sourceFingerprint!==input.sourceFingerprint||step.assumeOutcome!==true||input.month!==2||input.conditionalMonthScenario?.month!==2||step.month!==5||step.score!==0||input.generatedEvents?.[route.priorEvent]!==1||!Number.isFinite(input.score)||!input.researched.has('STR_WEIRDNESS')||input.disabled.has('STR_WEIRDNESS'))return {ok:false,world:input,reason:'month-five-scenario-invalid'};
+  const world=structuredClone(input);world.month=5;world.score=0;world.conditionalMonthScenario={month:5,rating:0,priorMonth:2,priorRating:input.conditionalMonthScenario.rating};
+  return {ok:true,world,assumed:true,notes:['conditional-month-five-rating-zero','three-month-settlements-omitted','monthly-rating-is-assumed-not-achieved','calendar-economy-and-intervening-events-not-simulated']};
+ }
  if(step.type==='conditionalManufacturedArrival')return claimManufacturedOrigin(input,step,data);
  if(CAREER_ACTIONS.has(step.type))return applyConditionalCareerAction(input,step,data);
  if(step.type==='conditionalTransformRoll'){

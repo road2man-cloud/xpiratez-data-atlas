@@ -185,6 +185,9 @@ for(const route of buildMonthlyRoutes(d,events,eventScripts,items,files))for(con
 const {buildCultureRoutes,buildSchoolRoute}=await import('./atlas-v67-culture-routes.mjs');
 const schoolRoute=buildSchoolRoute(d,events,eventScripts,items,files);
 d.campaignAssets.mixedEventRoutes[schoolRoute.event]=schoolRoute;
+const {buildSorceressRoute}=await import('./atlas-v68-sorceress-route.mjs');
+const sorceressRoute=buildSorceressRoute(d,events,eventScripts,items,files);
+d.campaignAssets.mixedEventRoutes[sorceressRoute.event]=sorceressRoute;
 for(const route of buildCultureRoutes(d,events,eventScripts,items,files))for(const item of Object.keys(route.items))(fixedItemEvents[item]??=[]).push(route);
 const layout=base.facilities.map(f=>({id:f.type,x:f.x,y:f.y,complete:!(f.buildTime>0),readyDay:f.buildTime||0}));
 const complete=layout.filter(f=>f.complete),functions=[...new Set(complete.flatMap(f=>facilities[f.id]?.provideBaseFunc||[]))].sort();

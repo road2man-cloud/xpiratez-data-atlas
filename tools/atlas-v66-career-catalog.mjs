@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const [jsonOut,htmlOut,revision='66']=process.argv.slice(2);
-if(!['66','67'].includes(revision))throw Error('unsupported-catalog-revision');
+if(!['66','67','68'].includes(revision))throw Error('unsupported-catalog-revision');
 if(!jsonOut||!htmlOut)throw Error('usage: catalog.json catalog.html');
 const ref='a7e64ad8b071c557a0194f26e811dcfc460a1b50';
 const data=JSON.parse(execFileSync('git',['show',ref+':public/data/soldiers-modern-index.json'],{maxBuffer:64e6}));
@@ -19,7 +19,8 @@ const specs=[
  ['career-growth-v65-outlaw-catgirl-index.json','career-growth-v65-outlaw-catgirl.json.gz','campaign-forward-tree-v21-cat-twilight.json'],
  ['career-growth-v66-outlaw-warrior-index.json','career-growth-v66-outlaw-warrior.json.gz','campaign-forward-tree-v22-culture-warrior.json']
 ];
-if(revision==='67')specs.push(['career-growth-v67-doge-baseline-index.json','career-growth-v67-doge-baseline.json.gz','campaign-forward-tree-v25-school-supply.json']);
+if(['67','68'].includes(revision))specs.push(['career-growth-v67-doge-baseline-index.json','career-growth-v67-doge-baseline.json.gz','campaign-forward-tree-v25-school-supply.json']);
+if(revision==='68')specs.push(['career-growth-v68-catgirl-index.json','career-growth-v68-catgirl.json.gz','campaign-forward-tree-v26-cat-contact.json'],['career-growth-v68-baselines-index.json','career-growth-v68-baselines.json.gz','campaign-forward-tree-v26-cat-contact.json']);
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const stats=data.statKeys, sources=[], routes=new Map(), groups=new Map();
 const validVector=v=>v&&stats.every(k=>Number.isSafeInteger(v[k]))&&Object.keys(v).length===stats.length;

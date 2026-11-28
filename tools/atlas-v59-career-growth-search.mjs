@@ -2,7 +2,7 @@
 // transformation, rather than decorating only successful no-growth seeds.
 import {produceForwardCareer} from './atlas-v53-career-engine.mjs';
 export function produceCareerGrowthSearch({data,snapshot,graph,graphFile,graphSha256,profileIds,targetStates,maxTrainings=4,maxAttempts=5000,financeMode='unlimited',conditionalPromotion=true,rollBand=null,manufacturedOrigins=false,includeUntrained=false}){
- if(!Number.isSafeInteger(maxTrainings)||maxTrainings<1||maxTrainings>8||!Number.isSafeInteger(maxAttempts)||maxAttempts<1)throw Error('invalid-growth-search-bounds');
+ if(!Number.isSafeInteger(maxTrainings)||maxTrainings<(includeUntrained?0:1)||maxTrainings>8||!Number.isSafeInteger(maxAttempts)||maxAttempts<1)throw Error('invalid-growth-search-bounds');
  if(!['funded','unlimited'].includes(financeMode))throw Error('invalid-finance-mode');
  const nodes=new Map(graph.nodes.map(n=>[n.id,n])),states=[...new Set(targetStates??[])];
  if(!states.length||states.some(id=>!nodes.has(id)||nodes.get(id).pendingFree))throw Error('explicit-resolved-target-states-required');
@@ -21,7 +21,7 @@ export function produceCareerGrowthSearch({data,snapshot,graph,graphFile,graphSh
   available.set(state,ts);
   for(const p of profiles)if(active(p.requires)){
    if(includeUntrained){add(state,p.id,[],[]);add(state,p.id,[],[0]);}
-   for(const t of ts)if(t.allowedSoldierTypes?.includes(p.soldierType)){
+   if(maxTrainings>0)for(const t of ts)if(t.allowedSoldierTypes?.includes(p.soldierType)){
     add(state,p.id,[t.id],[]);add(state,p.id,[t.id],[0]);
    }
   }
