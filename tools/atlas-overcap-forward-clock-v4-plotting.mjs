@@ -10,9 +10,10 @@ import {createGdxBridge} from "./atlas-overcap-forward-gdx-bridge-v3.mjs";
 import {applyOriginWitnessStep} from "../public/soldiers/modern/origin-witness.js";
 import {exactStateHash} from "./origin-pair-exact-prefix-checkpoint.mjs";
 import {purchaseGateVerdict} from "./atlas-overcap-forward-purchase-gate-v3.mjs";
+import {createRaidRecovery} from "./atlas-overcap-forward-raid-recovery-v4.mjs";
 const rootsStart=Date.UTC(2601,0,1,12);
 const qty=(w,id)=>Number(w.items[id]||0);
-export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={},stockPurchaseCatalog={},freeResearchSelections={}}={}){
+export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={},stockPurchaseCatalog={},freeResearchSelections={},raidRecoveryPlans=[]}={}){
  assert(Number.isSafeInteger(maxMonth)&&maxMonth>=24&&maxMonth<=120,"CAMPAIGN_HORIZON_RANGE");
  const limitHours=(Date.UTC(2601,maxMonth,1)-rootsStart)/3600000;
  const engine=createForwardResearch(data,{maxMonth}),rules=data.researchRules,recipe=data.forwardJunk.recipe;
@@ -35,6 +36,7 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
  const workshopCapacity=data.forwardStartingBase.facilities.reduce((sum,f)=>sum+(facilityFields[f.id]?.workshops||0),0);
  const stamp=s=>new Date(rootsStart+s.elapsedHours*3600000).toISOString();
  const record=(s,type,details)=>s.trace.push({...details,type,date:stamp(s),elapsedHours:s.elapsedHours});
+ const raidRecovery=createRaidRecovery({plans:raidRecoveryPlans,itemFields,record,startingCrafts:data.forwardStartingBase.crafts});
  const start=()=>{
   const b=data.forwardStartingBase,world=engine.start();world.funds=budget;
   return {world,firstRoot:null,elapsedHours:0,scientists:b.scientists,engineers:b.engineers,soldiers:b.randomSoldiers,labCapacity,quarters,budget,fixedCosts:{},projects:[],industry:[],industryFinished:[],workshopCapacity,trace:[],deliveryDue:[],construction:[],transfers:[],grid:b.facilities.map(f=>({...f,size:facilityFields[f.id]?.size||1}))};
@@ -255,11 +257,14 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   if(eventScenario&&nextMonth===2)queueEvent(s,nextMonth,rating,after);
   s.world.funds=after;s.world.month=nextMonth;
   const row={month:nextMonth,before,countryFunding:input.countryFunding,maintenance,payroll,facilities,craft,otherMaintenance:input.otherMaintenance,researchIds:discovered,researchPoints,eventPoints,councilBonus,regionalNet:input.regionalNet,rating,threshold,bonus,after,debtWarning:debt,conditional:true,eventScheduler:eventScenario?"ONE_EXPLICIT_SCRIPT_ONLY":"NO_SELECTED_EVENT_SCENARIO",countryFundingChanges:"NOT_SIMULATED"};
+  const unresolvedRaidDebriefs=(s.raidReceipts||[]).filter(r=>r.returnedMonth===nextMonth-1&&!r.actualDebrief).map(r=>r.id);
+  if(unresolvedRaidDebriefs.length){row.unresolvedRaidDebriefs=unresolvedRaidDebriefs;row.ratingCompleteness="PARTIAL_NO_NATIVE_RAID_DEBRIEF";}
   s.monthlyLedger.push(row);s.monthResearchIds=[];s.monthEventPoints=0;record(s,"monthlySettlement",row);
   if(nextMonth===4&&missionMode!=="none")queueMissions(s);
   if(nextMonth===6&&bridgeMode!=="none")queueBridge(s,rating,after);
   if(orderMode==="late_captain_recovery")queueCaptain(s);
   queuePersuasion(s,rating);
+  raidRecovery.queue(s);
   if(nextMonth===14||nextMonth===15)queuePrison(s);
   if(hierarchyMode==='selected_captives')queueHierarchy(s);
  }
@@ -551,7 +556,7 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   // daily construction/research precedes the hourly handler.
   while(t.elapsedHours+1<next){
    const hour=t.elapsedHours+1;
-   deliver(t,hour);resourceArrivals(t,hour);t.elapsedHours=hour;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);
+   deliver(t,hour);resourceArrivals(t,hour);t.elapsedHours=hour;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);raidRecovery.hour(t);
   }
   t.elapsedHours=next;
   if(new Date(rootsStart+next*3600000).getUTCDate()===1)settleMonth(t);
@@ -561,13 +566,13 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   const finished=t.projects.filter(p=>p.spent>=p.cost);
   for(const p of finished)complete(t,p);
   for(const p of [...t.projects])if(t.world.disabled.has(p.id))cancel(t,p.id,"NATIVE_DISABLED");
-  resourceArrivals(t,next);productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);Object.assign(s,t);
+  resourceArrivals(t,next);productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);raidRecovery.hour(t);Object.assign(s,t);
  }
  function flush(s){
   if(!s.deliveryDue.length)return;
   const until=s.deliveryDue.at(-1),next=s.elapsedHours+24-((12+s.elapsedHours)%24);
   assert(until<next&&until<limitHours,"DELIVERY_REQUIRES_DAY_ADVANCE");
-  const t=structuredClone(s);while(t.elapsedHours<until){const h=t.elapsedHours+1;deliver(t,h);resourceArrivals(t,h);t.elapsedHours=h;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);}Object.assign(s,t);
+  const t=structuredClone(s);while(t.elapsedHours<until){const h=t.elapsedHours+1;deliver(t,h);resourceArrivals(t,h);t.elapsedHours=h;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);raidRecovery.hour(t);}Object.assign(s,t);
  }
  return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture};
 }
