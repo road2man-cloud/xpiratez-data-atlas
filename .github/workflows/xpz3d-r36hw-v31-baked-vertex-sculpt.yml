@@ -1,0 +1,42 @@
+name: XPZ3D V31 baked vertex sculpt
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/source/**'
+      - 'experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/data/**'
+      - '.github/workflows/xpz3d-r36hw-v31-baked-vertex-sculpt.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v31-baked-vertex
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Build V31 from V30 using explicit XYZ overrides
+        run: |
+          node experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-athletic-v30-manual-sculpt-20261129/output/R36HW_F11_ATHLETIC_SUIT_V30_MANUAL_SCULPT.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/data/vertex_overrides.json \
+            experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/output/R36HW_F11_ATHLETIC_SUIT_V31_BAKED_VERTEX_SCULPT.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r36hw-v31-baked-vertex-sculpt
+          path: |
+            experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/output/*.glb
+            experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/reports/*.json
+      - name: Publish GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/output experimental/xpz3d/f11/r36hw-athletic-v31-baked-vertex-sculpt-20261129/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V31 baked vertex sculpt"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
