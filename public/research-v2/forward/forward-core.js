@@ -1,9 +1,11 @@
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
+import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
 const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth']);
+const contextTypes=new Set(['recruit','transform','equip','manufacture']);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const diff=(a,b)=>[...a].filter(id=>!b.has(id)).sort();
 export const FORWARD_SCHEMA='XPZ_VO2_FORWARD_WITNESS_V1';
@@ -75,12 +77,16 @@ export function forwardCandidates(index,w){
   awards(data.missionResearchSources,'mission');
   return result;
 }
-export function newForwardSession(data){
+export function newForwardSession(data,{contextual=false}={}){
   const snapshots=[{world:foundationWorld(),step:null,trace:null}];
   const current=()=>snapshots.at(-1).world;
   function append(step){
-    if(!step||!allowed.has(step.type)||step.id==='STR_UNAVAILABLE'||step.research==='STR_UNAVAILABLE')
+    if(!step||!(allowed.has(step.type)||contextual&&contextTypes.has(step.type))||step.id==='STR_UNAVAILABLE'||step.research==='STR_UNAVAILABLE')
       return {ok:false,reason:'지원하지 않는 연구 전용 단계'};
+    if(['eventResearch','missionResearch','recruit','campaignContext'].includes(step.type)){
+      const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
+      if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
+    }
     const before=current(),result=applyOriginWitnessStep(before,step,data);
     if(!result.ok)return result;
     const after=result.world,trace={added:diff(after.researched,before.researched),
@@ -92,17 +98,21 @@ export function newForwardSession(data){
   function undo(){if(snapshots.length>1)snapshots.pop();}
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),
-    actualGameCertified:false};}
+    ...(contextual?{contextual:true}:{}),actualGameCertified:false};}
   return {current,append,undo,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace}))};
 }
 export function restoreForwardSession(data,record){
   if(record?.schema!==FORWARD_SCHEMA||record.sourceVersion!=='v.o2'||
     JSON.stringify(record.sourceHashes)!==JSON.stringify(data.meta.source.rules)||!Array.isArray(record.steps))
     throw Error('연구 경로 출처 또는 형식 불일치');
-  const next=newForwardSession(data);
+  if(record.contextual===true&&!Array.isArray(data.originRows))throw Error('등록 경로 출생 원본이 필요합니다');
+  const next=newForwardSession(data,{contextual:record.contextual===true});
   for(const [i,step] of record.steps.entries()){
     const result=next.append(step);
     if(!result.ok)throw Error((i+1)+'단계: '+result.reason);
   }
   return next;
 }
+
+// Candidate availability is not the same as a direct research-lab action.
+export function directlyReady(c){return c.kind==='free'||c.kind==='lab'&&!c.conditional;}

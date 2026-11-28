@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession} from '../public/research-v2/forward/forward-core.js';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from '../public/research-v2/forward/forward-core.js';
 const data={meta:{mod:{version:'v.o2'},source:{rules:{fixture:'fixture'}}},
   profiles:[],transformations:[],researchRules:{
     A:{cost:1,unlocks:['C'],disables:['X']},X:{cost:1,disables:['A']},
@@ -51,4 +51,24 @@ test('published v.o2 sources load; real zero-state frontier uses positive cost a
   assert(Object.keys(d.researchRules).length>1000);assert(f.length>0);
   for(const c of f.filter(c=>c.kind==='lab')){assert(d.researchRules[c.id].cost>0);assert(!d.researchRules[c.id].requires?.length);assert(!d.researchRules[c.id].dependencies?.length);}
   console.log('REAL_VO2_FRONTIER',JSON.stringify({rules:Object.keys(d.researchRules).length,candidates:f.length,lab:f.filter(c=>c.kind==='lab').map(c=>c.id)}));
+});
+
+import {guideRegisteredRoute} from '../public/research-v2/forward/registered-routes.js';
+test('ready frontier excludes material and event assumptions',()=>{
+  const s=newForwardSession(data);done(s,'A');done(s,'B');
+  const f=forwardCandidates(makeForwardIndex(data),s.current());
+  assert.equal(directlyReady(f.find(c=>c.id==='I')),false);
+  assert.equal(directlyReady(f.find(c=>c.id==='C')),true);
+});
+test('registered guide replays from empty state and stops without skipping failed action',()=>{
+  const g=guideRegisteredRoute({...data,originRows:[]},{steps:[{type:'research',id:'A'},{type:'research',id:'D'},{type:'research',id:'B'}]});
+  assert.equal(g.session.current().researched.size,0);
+  assert.equal(g.advance().ok,true);assert.equal(g.cursor(),1);
+  assert.equal(g.advance().ok,false);assert.equal(g.cursor(),1);assert(!g.session.current().researched.has('D'));
+  g.undo();assert.equal(g.cursor(),0);assert.equal(g.session.current().researched.size,0);
+});
+test('registered context flag must not grant arbitrary unsupported action',()=>{
+  const s=newForwardSession({...data,originRows:[]},{contextual:true});
+  assert.equal(s.append({type:'fabricateResearch',id:'D'}).ok,false);
+  assert.equal(s.append({type:'research',id:'D'}).ok,false);
 });
