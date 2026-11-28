@@ -1,11 +1,12 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js';
-import {bindRegisteredPack,guideRegisteredRoute} from './registered-routes.js';
+import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
 const names={lab:'연구실 후보',repeat:'반복 연구 후보',event:'이벤트 지급 가정',mission:'임무 승리 지급 가정',free:'즉시 무료 연구 지급'};
-let data,index,session,catalog,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null;
+let data,index,session,catalog,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null,coverage=new Map();
+const targetParam=new URL(location.href).searchParams.get('target');
 const name=id=>catalog.names?.[id]||id;
 const label=id=>name(id)+' · '+id;
 const key=c=>JSON.stringify(c.step);
@@ -32,7 +33,7 @@ function render(){
   const rows=frontier.filter(c=>(w.pendingFree||!filter||filter==='ready'&&directlyReady(c)||c.kind===filter)&&
     (w.pendingFree||!q||[c.id,name(c.id),c.source,c.script].join(' ').toLocaleLowerCase('ko').includes(q)));
   rows.sort((a,b)=>Number(newly.has(key(b)))-Number(newly.has(key(a)))||a.kind.localeCompare(b.kind)||name(a.id).localeCompare(name(b.id),'ko')||key(a).localeCompare(key(b)));
-  $('count').textContent='바로 연구 가능 후보 '+frontier.filter(directlyReady).length+'개 / 조건부 포함 '+frontier.length+'개 · 검색 '+rows.length+'개 · 직전 단계로 새로 열린 후보 '+newly.size+'개';
+  $('count').textContent='현재 모형의 연구실/무료지급 후보 '+frontier.filter(directlyReady).length+'개 / 조건부 포함 '+frontier.length+'개 · 검색 '+rows.length+'개 · 직전 단계로 새로 열린 후보 '+newly.size+'개';
   $('results').replaceChildren();
   for(const c of rows.slice(0,limit)){
     const card=node($('results'),'article','');
@@ -66,6 +67,38 @@ function render(){
   $('disabled').textContent=[...w.disabled].sort().map(label).join('\n');
   $('export').value=JSON.stringify(session.exportRoute(),null,2);
 }
+function beginGuide(route){
+  if(!route)return false;
+  if(session.history().length&&!confirm('현재 진행 이력을 대체하고 연구 0개부터 안내할까요?'))return false;
+  guide=guideRegisteredRoute(boundData,route);session=guide.session;index=makeForwardIndex(boundData);newly=new Set();
+  return true;
+}
+function showTargets(){
+  const q=$('target-search').value.trim().toLocaleLowerCase('ko'),host=$('target-results');host.replaceChildren();
+  if(!pack){node(host,'p','등록 경로 묶음을 먼저 불러오세요.');return;}
+  if(!coverage.size){node(host,'p','이전 형식 묶음: 경로 안내는 지원하지만 목표 연구 검색은 V2 묶음이 필요합니다.');return;}
+  if(!q){node(host,'p','목표 연구 이름이나 내부 ID를 입력하세요.');return;}
+  const ids=[...coverage.keys()].filter(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q))
+    .sort((a,b)=>Number(b.toLocaleLowerCase('ko')===q)-Number(a.toLocaleLowerCase('ko')===q)||name(a).localeCompare(name(b),'ko'));
+  node(host,'p',ids.length+'개 등록 연구 발견 기록 · 미검색 연구는 불가능 판정이 아닙니다.');
+  for(const id of ids.slice(0,20)){
+    const group=node(host,'details','');group.open=ids.length===1||id.toLocaleLowerCase('ko')===q;
+    const rows=coverage.get(id);
+    node(group,'summary',label(id)+' · '+rows.length+'개 등록 경로');
+    for(const hit of rows.slice(0,8)){
+      const line=node(group,'p',hit.name+' · '+hit.step+'단계에서 첫 발견 · '+(hit.activeAtEnd?'마지막까지 활성':'경로 마지막에는 비활성')+' · 난이도 '+hit.allowedDifficulties.join('/'));
+      button(line,'목표 연구까지 시작부터 재생',()=>{
+        const route=pack.routes.find(r=>r.candidateId===hit.candidateId);
+        if(!beginGuide(route))return;
+        const result=advanceGuideToResearch(guide,id);render();
+        setMessage(result.ok?'목표 활성 상태 도달: '+label(id)+' · '+result.step+'단계'+(result.pendingFree?' · 남은 무료 연구 지급을 처리해야 함':''):
+          '목표 재생 중단: '+result.step+'단계 · '+result.reason);
+      });
+    }
+    if(rows.length>8)node(group,'p','나머지 '+(rows.length-8)+'개 경로는 등록 경로 선택 목록에서 확인할 수 있습니다.');
+  }
+  if(ids.length>20)node(host,'p','검색어를 구체화하면 나머지 연구를 확인할 수 있습니다.');
+}
 async function init(){
   const [raw,cat]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),loadRuntime('../../data/soldier-source-catalog.json')]);
   catalog=cat;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
@@ -82,10 +115,12 @@ async function init(){
   async function loadPack(input){
     const candidate=await input;
     const nextData=await bindRegisteredPack(data,catalog,candidate);
-    pack=candidate;boundData=nextData;
+    pack=candidate;boundData=nextData;coverage=buildRegisteredCoverage(pack);
     const select=$('registered-select');select.replaceChildren();
     for(const route of pack.routes){const option=node(select,'option',route.name+' · '+route.steps.length+'단계');option.value=route.candidateId;}
-    $('guide-start').disabled=false;setMessage('등록 경로 '+pack.routes.length+'개 로딩. 출처와 단계 지문 일치.');
+    $('guide-start').disabled=false;
+    $('coverage-status').textContent='등록 경로 '+pack.routes.length+'개 · '+new Set(pack.routes.map(r=>r.profileId)).size+'개 출생처 · '+coverage.size+'개 연구 발견 기록 / '+Object.keys(index.rules).length+'개 원본 연구';
+    showTargets();setMessage('등록 경로 '+pack.routes.length+'개 로딩. 출처와 단계 지문 일치.');
   }
   $('registered-load').onclick=async()=>{try{
     await loadPack(fetch('./registered-routes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' — 배포된 묶음이 없으면 생성기 산출 JSON을 직접 불러오세요.');return r.json();}));
@@ -96,8 +131,7 @@ async function init(){
   }catch(e){setMessage('등록 경로 파일 거부: '+e.message);}};
   $('guide-start').onclick=()=>{
     const route=pack.routes.find(r=>r.candidateId===$('registered-select').value);if(!route)return;
-    if(session.history().length&&!confirm('현재 진행 이력을 대체하고 연구 0개부터 안내할까요?'))return;
-    guide=guideRegisteredRoute(boundData,route);session=guide.session;index=makeForwardIndex(boundData);newly=new Set();render();
+    if(!beginGuide(route))return;render();
     setMessage('등록 경로 시작: '+route.name+' · 모집/시술/제조 등 원본 맥락 유지');
   };
   $('guide-next').onclick=()=>{
@@ -109,6 +143,8 @@ async function init(){
     setMessage(guide.next()?'등록 단계 재생 승인':'등록 경로 마지막 단계 도달 (게임 승리 또는 전체 연구 완료 아님)');
   };
   $('guide-stop').onclick=()=>{guide=null;render();setMessage('안내 종료. 현재 재생 상태에서 자유 탐색을 계속할 수 있습니다.');};
+  $('target-search').addEventListener('input',showTargets);
+  if(targetParam){$('target-search').value=targetParam;$('registered-load').click();}
   $('copy').onclick=()=>{ $('export').select();navigator.clipboard?.writeText($('export').value).catch(()=>{}); };
 }
 init().catch(e=>setMessage('정방향 연구 원본 로딩 실패: '+e.message));

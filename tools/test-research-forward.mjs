@@ -53,7 +53,7 @@ test('published v.o2 sources load; real zero-state frontier uses positive cost a
   console.log('REAL_VO2_FRONTIER',JSON.stringify({rules:Object.keys(d.researchRules).length,candidates:f.length,lab:f.filter(c=>c.kind==='lab').map(c=>c.id)}));
 });
 
-import {guideRegisteredRoute} from '../public/research-v2/forward/registered-routes.js';
+import {guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch,registeredRouteHash,REGISTERED_SCHEMA} from '../public/research-v2/forward/registered-routes.js';
 test('ready frontier excludes material and event assumptions',()=>{
   const s=newForwardSession(data);done(s,'A');done(s,'B');
   const f=forwardCandidates(makeForwardIndex(data),s.current());
@@ -71,4 +71,22 @@ test('registered context flag must not grant arbitrary unsupported action',()=>{
   const s=newForwardSession({...data,originRows:[]},{contextual:true});
   assert.equal(s.append({type:'fabricateResearch',id:'D'}).ok,false);
   assert.equal(s.append({type:'research',id:'D'}).ok,false);
+});
+
+test('registered coverage distinguishes first discovery from end activity and sorts by actual step',()=>{
+  const route=(candidateId,index,finalActive)=>({candidateId,profileId:'p',name:'p',steps:Array(index+1).fill({type:'research',id:'A'}),allowedDifficulties:[2],finalActive,researchTrace:[{index,added:['A']}]});
+  const coverage=buildRegisteredCoverage({schema:REGISTERED_SCHEMA,routes:[route('long',4,['A']),route('short',1,[])]});
+  assert.deepEqual(coverage.get('A').map(r=>[r.candidateId,r.step,r.activeAtEnd]),[['short',2,false],['long',5,true]]);
+  assert.equal(buildRegisteredCoverage({schema:'XPZ_VO2_REGISTERED_FORWARD_V1',routes:[]}).size,0);
+});
+test('goal guidance stops at actual active discovery, never skips a blocked step',()=>{
+  const route={steps:[{type:'research',id:'A'},{type:'research',id:'B'},{type:'research',id:'D'}]};
+  const g=guideRegisteredRoute({...data,originRows:[]},route);
+  assert.deepEqual(advanceGuideToResearch(g,'B'),{ok:true,step:2,pendingFree:false});
+  assert.equal(g.cursor(),2);
+  const result=advanceGuideToResearch(g,'D');assert.equal(result.ok,false);assert.equal(g.cursor(),2);
+});
+test('V2 route digest binds derived research trace',async()=>{
+  const route={profileId:'p',candidateId:'c',originalResultHash:'h',steps:[],researchTrace:[],finalActive:[],finalDisabled:[],conditional:true};
+  assert.notEqual(await registeredRouteHash('source',route),await registeredRouteHash('source',{...route,finalActive:['A']}));
 });

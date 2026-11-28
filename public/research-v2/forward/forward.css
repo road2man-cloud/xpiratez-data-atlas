@@ -8,3 +8,5 @@
 #results a{display:block;margin-top:.5rem}#history li{margin:.75rem 0}#history p{margin:.25rem 0;overflow-wrap:anywhere}
 #completed,#disabled{max-height:18rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 #message,#pending{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.5}
+
+#target-results details{border:1px solid #59616b;padding:.55rem;margin:.35rem 0;border-radius:.3rem}#target-results p{overflow-wrap:anywhere}#target-results button{margin:.25rem .35rem}

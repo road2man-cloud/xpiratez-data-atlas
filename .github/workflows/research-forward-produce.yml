@@ -1,0 +1,64 @@
+name: Produce registered research routes
+on:
+  push:
+    branches:
+      - worker/research-forward-frontier-20261129
+    paths:
+      - 'public/research-v2/forward/**'
+      - 'tools/build-registered-research-forward.mjs'
+      - 'tools/test-research-forward.mjs'
+      - '.github/workflows/research-forward-produce.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-forward-produce-worker
+  cancel-in-progress: true
+jobs:
+  produce:
+    if: github.repository == 'road2man-cloud/xpiratez-data-atlas' && github.ref == 'refs/heads/worker/research-forward-frontier-20261129'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            public/research-v2
+            public/soldiers/modern
+            public/data/soldiers-modern-index.json
+            public/data/soldiers-modern-index.json.gz
+            public/data/soldier-source-catalog.json
+            public/data/soldier-source-catalog.json.gz
+            public/data/soldier-origin-candidates.json
+            tools/origin-report-codec.mjs
+            tools/build-registered-research-forward.mjs
+            tools/test-research-forward.mjs
+            package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/research-v2/forward/forward-app.js
+      - run: node --test tools/test-research-forward.mjs
+      - name: Produce all resolved origin profiles
+        run: node tools/build-registered-research-forward.mjs --limit=72 --per-origin=2 --candidate-limit=12 --out=public/research-v2/forward/registered-routes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-research-forward-production
+          path: public/research-v2/forward/registered-routes.json
+          if-no-files-found: error
+      - name: Publish only generated JSON to isolated worker branch
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/research-v2/forward/registered-routes.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(research): publish registered chronological research routes"
+          git push origin HEAD:refs/heads/worker/research-forward-frontier-20261129
