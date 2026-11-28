@@ -9,9 +9,10 @@ import {createElectronicsMissionSupply} from "./atlas-overcap-forward-electronic
 import {createGdxBridge} from "./atlas-overcap-forward-gdx-bridge-v3.mjs";
 import {applyOriginWitnessStep} from "../public/soldiers/modern/origin-witness.js";
 import {exactStateHash} from "./origin-pair-exact-prefix-checkpoint.mjs";
+import {purchaseGateVerdict} from "./atlas-overcap-forward-purchase-gate-v3.mjs";
 const rootsStart=Date.UTC(2601,0,1,12);
 const qty=(w,id)=>Number(w.items[id]||0);
-export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={}}={}){
+export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=325000,facilityFields,itemFields,manufactureFields,sellCoefficient=100,economy,monthlyInput,eventScenario=false,missionSource,missionTiming,missionMode='none',bridgeSource,bridgeTiming,nurseEvent,bridgeMode='none',captainSource,orderMode='strict',persuasionSource,prisonSource,prisonMode='recover',hierarchyMode='control',maxMonth=24,extraMonthlySelections={},stockPurchaseCatalog={}}={}){
  assert(Number.isSafeInteger(maxMonth)&&maxMonth>=24&&maxMonth<=120,"CAMPAIGN_HORIZON_RANGE");
  const limitHours=(Date.UTC(2601,maxMonth,1)-rootsStart)/3600000;
  const engine=createForwardResearch(data,{maxMonth}),rules=data.researchRules,recipe=data.forwardJunk.recipe;
@@ -84,6 +85,19 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   s.world.funds-=cost;
   const p={type:"item",id,count:o.action.count,due:s.elapsedHours+hours,cost,transferHours:hours};s.transfers.push(p);
   record(s,"purchaseOrder",{...p,transferType:p.type,funds:s.world.funds});
+ }
+ // Explicit inventory orders are distinct from the one-sample demand planner.
+ function buyStock(s,id,count=1){
+  const catalog=stockPurchaseCatalog[id],raw=itemFields[id];
+  assert(s.firstRoot&&!s.world.pendingFree&&catalog&&raw&&Number.isSafeInteger(count)&&count>0,"STOCK_PURCHASE_NOT_CONFIGURED");
+  const gate=purchaseGateVerdict(s.world,id,data.itemSupply[id]);
+  assert(gate.ok&&gate.cost===catalog.cost&&raw.costBuy===catalog.cost&&!raw.monthlyBuyLimit&&!raw.liveAlien&&!raw.isAlien,"STOCK_PURCHASE_GATE");
+  assert(!s.transfers.some(p=>p.type==="item"&&p.id===id),"STOCK_PURCHASE_ALREADY_QUEUED");
+  assert(Number.isSafeInteger(catalog.hours)&&catalog.hours>0&&(raw.transferTime===undefined||raw.transferTime===catalog.hours),"STOCK_PURCHASE_TIME_UNMODELED");
+  assert(Number.isFinite(raw.size)&&raw.size>=0&&raw.size===catalog.size&&count*raw.size<=s.expeditionFreeStorageAssumed,"STOCK_PURCHASE_CONDITIONAL_STORAGE_GATE");
+  const cost=count*catalog.cost;checkFunds(s,cost);s.world.funds-=cost;
+  const p={type:"item",id,count,due:s.elapsedHours+catalog.hours,cost,transferHours:catalog.hours,storageAssumed:count*raw.size};
+  s.transfers.push(p);record(s,"purchaseOrder",{...p,transferType:p.type,funds:s.world.funds,conditional:true,purchaseGate:gate,rawAnchor:catalog.anchor});
  }
  function extract(s,outcome,assigned=s.engineers){
   assert(s.firstRoot&&!s.world.pendingFree&&!s.industry.length,"MANUFACTURE_ALREADY_ACTIVE_OR_UNAVAILABLE");
@@ -553,5 +567,5 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   assert(until<next&&until<limitHours,"DELIVERY_REQUIRES_DAY_ADVANCE");
   const t=structuredClone(s);while(t.elapsedHours<until){const h=t.elapsedHours+1;deliver(t,h);resourceArrivals(t,h);t.elapsedHours=h;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);}Object.assign(s,t);
  }
- return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture};
+ return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture};
 }
