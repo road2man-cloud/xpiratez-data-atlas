@@ -1,0 +1,20 @@
+{
+  "version": "V31",
+  "sourceSha256": "70ad4dd8812b232c9fe811495786cf8be0c1d3ed4ee8964216a826bd180db4d7",
+  "outputSHA256": "18f4049c3891f916e9e3e1a8a15c83fbedeeada4a0b23b322279a3edda08d6f1",
+  "outputBytes": 857164,
+  "garmentVertices": 3257,
+  "editedVertices": 392,
+  "meanEditMeters": 0.0005846069495743308,
+  "maxEditMeters": 0.0015548663348867427,
+  "backEdits": 0,
+  "seamError": 0,
+  "distorted": 0,
+  "minAlignment": 0.9311021040728836,
+  "normalUpdated": 392,
+  "triangles": 6900,
+  "preservedMaterial": true,
+  "preservedJoints": 63,
+  "noExtraPanels": true,
+  "renderedInS2": false
+}
