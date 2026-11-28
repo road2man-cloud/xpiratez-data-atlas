@@ -100,6 +100,8 @@ export function produceForwardCareer({data,snapshot,graph,graphFile,graphSha256,
     step({type:'acquireFundedPurchase',item:'STR_SECTOWEED',count:missing,financeMode:'unlimited'});
     supplyListCost=price*missing;
    }
+  }else if(recipe==='STR_HYBRID_OF_TWILIGHT_RECRUITMENT'){
+   if((world.items.STR_HYBRID_OF_TWILIGHT||0)<1)throw Error('twilight-event-origin-missing');
   }else throw Error('manufactured-supply-recipe-unsupported');
   step({type:'manufactureBundle',recipe,count:1,financeMode:'unlimited'});
   step({type:'conditionalManufacturedArrival',profile:profileId,soldier:'origin',band:'min',transferHours:manufactured.transferHours,assumption:true});

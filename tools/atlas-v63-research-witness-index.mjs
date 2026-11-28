@@ -6,7 +6,7 @@ const [out,...inputs]=process.argv.slice(2);
 if(!out||!inputs.length)throw Error('usage: output.json graph1.json graph2.json ...');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const sources=[],entries=new Map(),goals={};let fingerprint;
-const goalIds=['STR_MEDICAL_SUPPLIES','STR_SECTOWEED','STR_CRACK','STR_MEDICINE','STR_SOLDIER_TYPE_PEA','STR_TAKE_ME_TO_YOUR_DEALER','STR_HYBRID_PATH_PREQ','STR_HYBRID_PATH','STR_CONTACT_RETICULANS','STR_RETICULAN_GENETICS','STR_HYBRID_RECRUITMENT','STR_CAT_PATH','STR_CATGIRL_RECRUITMENT'];
+const goalIds=['STR_MEDICAL_SUPPLIES','STR_SECTOWEED','STR_CRACK','STR_MEDICINE','STR_SOLDIER_TYPE_PEA','STR_TAKE_ME_TO_YOUR_DEALER','STR_HYBRID_PATH_PREQ','STR_HYBRID_PATH','STR_CONTACT_RETICULANS','STR_RETICULAN_GENETICS','STR_HYBRID_RECRUITMENT','STR_CAT_PATH','STR_CATGIRL_RECRUITMENT','STR_CAT_PATH_PREQ','STR_ALIEN_ORIGINS','STR_HYBRID_OF_TWILIGHT','STR_HYBRID_HUMAN_LEGACY','STR_SOLDIER_TYPE_NEKOMIMI','STR_PEREGRINES'];
 for(const [source,p] of inputs.entries()){
  const bytes=fs.readFileSync(p),g=JSON.parse(bytes);
  if(g.schema!=='ATLAS_CAMPAIGN_FORWARD_TREE_V1'||g.nodes.some((n,i)=>n.id!==i))throw Error('invalid-graph');

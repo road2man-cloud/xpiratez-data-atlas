@@ -17,7 +17,7 @@ export function claimManufacturedOrigin(input,step,data){
   const pending=world.forwardRecruitments.filter(r=>r.status==='conditional-transfer-not-simulated').length;
   if(!limit||limit.initialPersonnel+world.soldiers.length+pending>limit.initialCapacity)throw Error('manufactured-arrival-quarters');
   const state=initialState(data,profile,{band:'min'});
-  if(!STAT_KEYS.every(k=>Number.isSafeInteger(state.currentStats[k])&&Number.isSafeInteger(state.initialStats[k]))||state.bonusCounts.get(evidence.trait)!==1)throw Error('manufactured-arrival-birth-invalid');
+  if(!STAT_KEYS.every(k=>Number.isSafeInteger(state.currentStats[k])&&Number.isSafeInteger(state.initialStats[k]))||state.bonusCounts.size!==Object.keys(evidence.traits).length||Object.entries(evidence.traits).some(([k,v])=>state.bonusCounts.get(k)!==v)||state.history.size!==Object.keys(evidence.history).length||Object.entries(evidence.history).some(([k,v])=>state.history.get(k)!==v))throw Error('manufactured-arrival-birth-invalid');
   state.exactStats=true;state.historyKnown=true;
   order.status='conditionally-arrived';order.soldier=step.soldier;
   world.soldiers.push({id:step.soldier,state,commendations:{}});
