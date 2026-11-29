@@ -1,10 +1,33 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
+// Heap permutations cover all 5-gate orders and a diverse bounded prefix for 6+.
+function permutationRows(ids,limit){return [...researchOrderVariants(ids,limit)];}
+const threeOrders=permutationRows(['A','B','C'],120);
+assert.equal(threeOrders.length,6);
+assert.equal(new Set(threeOrders.map(x=>x.join('|'))).size,6);
+assert(threeOrders.some(x=>x.join('|')==='B|A|C'));
+assert(threeOrders.some(x=>x.join('|')==='C|A|B'));
+const fourOrders=permutationRows(['A','B','C','D'],120);
+assert.equal(fourOrders.length,24);
+assert.equal(new Set(fourOrders.map(x=>x.join('|'))).size,24);
+const fiveOrders=permutationRows(['A','B','C','D','E'],120);
+assert.equal(fiveOrders.length,120);
+assert.equal(new Set(fiveOrders.map(x=>x.join('|'))).size,120);
+const sixOrders=permutationRows(['A','B','C','D','E','F'],120);
+assert.equal(sixOrders.length,120);
+assert.equal(new Set(sixOrders.map(x=>x.join('|'))).size,120);
+const cappedOrders=permutationRows(['A','B','C','D','E'],12);
+assert.equal(cappedOrders.length,12);
+assert.equal(new Set(cappedOrders.map(x=>x.join('|'))).size,12);
+assert.deepEqual(permutationRows(['A','A','B'],120),[['A','B'],['B','A']]);
+assert.deepEqual(permutationRows([],120),[[]]);
+
+
 const goal='STR_OGRE_RECRUITMENT',source='STR_REBEL_BRUTE';
 const route=produceLogicalResearchRoute(goal,data);
 assert.equal(route.kind,'conditional-replayed',route.reason);
