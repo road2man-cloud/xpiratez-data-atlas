@@ -1,3 +1,4 @@
+import {normalizeResearchCompletion} from './soldiers/modern/research-completion-order.js?v=1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
@@ -186,7 +187,15 @@ async function showResearch(r){
   if(r.researchSet)content.append(el('p','연구 세트: '+r.researchSet,'small'));
   const gates=el('ol',undefined,'dialog-list');
   for(const g of w.gates){const li=el('li');li.append(link(name(g.transform),search('training',g.transform)),document.createTextNode(' · '));appendList(li,g.requires,'research');gates.append(li)}
-  content.append(gates,el('h3','시간순 연구 행동 ('+w.actions.length+')'));
+  const chronology=normalizeResearchCompletion(w.actions,{fullActions:w.fullActions,rules:modern.researchRules});
+  content.append(gates,el('h3','연구 완료 처리 순서 (명시 행동 '+chronology.rows.length+'개)'),
+    el('p','일반 연구실 무료 보상은 원천 완료 전에, 이벤트·임무 보상은 원천 완료 후 처리합니다. 자동 연구·lookup·실제 날짜·활성 상태는 별도 재생 근거가 필요합니다. '+(chronology.coverage==='full-actions'?'전체 행동 원장 기반':'연구 전용 색인 기반 · 중간 행동 미확인'),'note'),
+    el('p','선지급 '+chronology.beforePairs+'쌍 · 후지급 '+chronology.afterPairs+'쌍 · 미확인 '+chronology.issues.length+'건'));
+  const ordered=el('ol',undefined,'dialog-list');
+  for(const row of chronology.rows){const li=el('li',actionLabel(row.action)+' · 원장 #'+row.rawIndex);if(row.note)li.append(el('small',row.note,'small'));ordered.append(li);}
+  content.append(ordered);
+  if(chronology.issues.length){const issues=el('details');issues.append(el('summary','순서 미확인 근거 ('+chronology.issues.length+')'));for(const issue of chronology.issues)issues.append(el('p',issue.message));content.append(issues);}
+  content.append(el('h3','원본 연구 행동 기록 ('+w.actions.length+')'));
   const list=el('ol',undefined,'dialog-list');for(const a of w.actions)list.append(el('li',actionLabel(a)));content.append(list);
   if(w.fullActions){const detail=el('details');detail.append(el('summary','전체 시간순 행동 ('+w.fullActions.length+')'));const full=el('ol',undefined,'dialog-list');for(const a of w.fullActions){const li=el('li',actionLabel(a));const raw=el('small',JSON.stringify(a),'small');li.append(raw);full.append(li)}detail.append(full);content.append(detail)}
  }catch(e){if(token===dialogToken)content.replaceChildren(el('p',e.message),link('원본 경로',routeUrl(r)))}
