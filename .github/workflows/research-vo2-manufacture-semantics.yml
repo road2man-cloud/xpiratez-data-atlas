@@ -1,0 +1,63 @@
+name: Produce v.o2 manufacture semantics for unresolved specimens
+on:
+  push:
+    branches:
+      - worker/research-vo2-manufacture-semantics-20261130
+    paths:
+      - 'tools/build-v2-items.mjs'
+      - 'tools/build-v2-tech.mjs'
+      - 'tools/vo2-manufacture-semantics-core.mjs'
+      - 'tools/build-vo2-manufacture-semantics.mjs'
+      - 'tools/test-vo2-manufacture-semantics.mjs'
+      - '.github/workflows/research-vo2-manufacture-semantics.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-vo2-manufacture-semantics-worker
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.repository == 'road2man-cloud/xpiratez-data-atlas' && github.ref == 'refs/heads/worker/research-vo2-manufacture-semantics-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/build-v2-items.mjs
+            tools/build-v2-tech.mjs
+            tools/vo2-specimen-evidence-core.mjs
+            tools/vo2-public-specimen-candidates-core.mjs
+            tools/vo2-manufacture-semantics-core.mjs
+            tools/build-vo2-manufacture-semantics.mjs
+            tools/test-vo2-manufacture-semantics.mjs
+            public/ruleset/manifest.json
+            public/data/items-v2-index.json
+            public/data/research-v2-index.json
+            public/data/manufacture-v2-index.json
+            public/research-v2/forward/specimen-target-inventory-v18.json
+            public/research-v2/forward/specimen-public-candidates-v18.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/test-vo2-manufacture-semantics.mjs
+      - run: node tools/build-vo2-manufacture-semantics.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo2-manufacture-semantics-v19
+          path: public/research-v2/forward/specimen-manufacture-semantics-v19.json
+          if-no-files-found: error
+      - name: Publish manufacture semantics index
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -- public/research-v2/forward/specimen-manufacture-semantics-v19.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(research): publish v.o2 manufacture semantics for specimens"
+          git push origin HEAD:refs/heads/worker/research-vo2-manufacture-semantics-20261130

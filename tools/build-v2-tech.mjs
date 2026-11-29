@@ -28,7 +28,8 @@ const FIELDS = {
     'neededItem', 'freeFrom', 'spawnedItem', 'item', 'listOrder', 'category'],
   manufacture: ['category', 'requires', 'requiresBaseFunc', 'requiredItems', 'producedItems', 'producedItem',
     'time', 'cost', 'space', 'points', 'listOrder', 'refund', 'multipleRandomProducts', 'spawnedItem',
-    'item', 'craft', 'craftProduced', 'specialType', 'randomProducedItems']
+    'item', 'craft', 'craftProduced', 'specialType', 'randomProducedItems', 'transferTimes',
+    'spawnedPersonType', 'spawnedPersonName', 'spawnedSoldier']
 };
 
 export function mergeNamedSections(records, section) {
@@ -165,6 +166,7 @@ export function build(source, { itemsFile = itemIndexFile } = {}) {
     sourceManifestSha256:hash(manifestBytes), itemIndexSha256:hash(itemBytes),
     sourceFiles:manifest.files.map(({path:relative,sha256})=>({path:relative,sha256})),
     translation:'same source Language/ko.yml; absent translations are null',
+    projectedFields:{research:[...FIELDS.research],manufacture:[...FIELDS.manufacture]},
     relationScope:'direct literal IDs only; unresolved IDs retained; no proof of actual availability in a save'
   };
   return {

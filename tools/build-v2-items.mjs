@@ -24,7 +24,8 @@ export const ITEM_FIELDS = [
   'compatibleAmmo', 'ammo', 'ammoTypes', 'ammoItem',
   'twoHanded', 'fixedWeapon', 'waypoints', 'shotgunPellets',
   'blastRadius', 'explosionRadius', 'fuseTimer', 'fuseType', 'arcingShot',
-  'requiresBuy', 'requires', 'supportedInventorySections', 'invWidth', 'invHeight',
+  'requiresBuy', 'requiresBuyBaseFunc', 'requiresBuyCountry', 'monthlyBuyLimit', 'transferTime',
+  'liveAlien', 'prisonType', 'requires', 'supportedInventorySections', 'invWidth', 'invHeight',
   'experienceTrainingMode', 'ignoreInBaseDefense'
 ];
 
@@ -134,7 +135,8 @@ export function createIndex({ source, manifest, records, ko, en, enSha256 }) {
       declarations: merged.declarations,
       deletedDeclarations: merged.deleted,
       withKoreanNames: items.filter(item => item.koName).length,
-      presentFields: [...usedFields].sort()
+      presentFields: [...usedFields].sort(),
+      projectedFields: [...ITEM_FIELDS]
     },
     items
   };
