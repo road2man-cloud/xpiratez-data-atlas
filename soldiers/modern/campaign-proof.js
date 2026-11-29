@@ -59,6 +59,8 @@ function availableFreeCandidates(rule,world){
     if(world.researched.has(guard))candidates.push(...arr(ids));
   return candidates.filter(id=>!world.researched.has(id)&&!world.disabled.has(id));
 }
+function completionEvent(id,rule,{method,source=null,kind="complete",conditional=false,disables=arr(rule?.disables),reenables=arr(rule?.reenables)}={}){return {kind,id,method,source,conditional,disables:[...disables],reenables:[...reenables],unlocks:kind==="complete"||kind==="auto-zero"?[...arr(rule?.unlocks)]:[]};}
+function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential};}
 function grantResearch(world,id,data,method="research",options={}){
   const rule=data.researchRules?.[id];
   // Base-lab completions select their getOneFree BEFORE addFinishedResearch.
@@ -72,7 +74,7 @@ function grantResearch(world,id,data,method="research",options={}){
     if(bonusBefore.length){
       world.pendingFree={source:id,choices:bonusBefore,
         sequential:rule?.sequentialGetOneFree===true,phase:"before-source"};
-      return {kind:"applied",assumed:false,notes:[
+      return {kind:"applied",assumed:false,chronology:[pendingEvent(id,world.pendingFree)],notes:[
         "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 "+bonusBefore.join(", ")]};
     }
   }
@@ -89,6 +91,7 @@ function grantResearch(world,id,data,method="research",options={}){
   // caller attests a complete same-base snapshot, and refuse truncated queues,
   // unknown active projects and random free-result chains.
   const autoNotes=[];
+  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:result.repeatRun===true?[]:arr(rule?.reenables)})];
   let autoAssumed=false;
   const speculativeAuto=world.autoZeroScenario===true;
   if((world.autoZeroEvidence===true||speculativeAuto) && world.items!=null &&
@@ -123,6 +126,7 @@ function grantResearch(world,id,data,method="research",options={}){
       world.disabled=new Set(chain.finalState.disabled);
       for(const zero of chain.steps.slice(1)){
         autoAssumed=true;
+        chronology.push(completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}));
         autoNotes.push("조건부 자동 연구 큐(엔진 실행 미검증): "+zero.id+
           " ← "+zero.queuedBy+(zero.disabledWhenPopped?" (큐 처리 시 폐쇄)":""));
         if(zero.freeRewardPending)
@@ -145,9 +149,10 @@ function grantResearch(world,id,data,method="research",options={}){
       autoAssumed=true;
       autoNotes.push("이미 완료된 lookup "+lookup+"의 재실행·보호 해금은 미검증");
     }else{
-      const extra=grantResearch(world,lookup,data,"free",{skipLookup:true});
+      const extra=grantResearch(world,lookup,data,"free",{skipLookup:true,chronologyMethod:"lookup",chronologySource:id});
       if(extra.kind!=="applied")return extra;
       autoAssumed ||= extra.assumed===true;
+      chronology.push(...arr(extra.chronology));
       autoNotes.push("OXCE lookup 후속 연구: "+id+" → "+lookup,...arr(extra.notes));
     }
   }
@@ -158,7 +163,8 @@ function grantResearch(world,id,data,method="research",options={}){
     source:id,choices:freeCandidates,
     sequential:rule?.sequentialGetOneFree===true,phase:"after-source"
   }:null;
-  return {kind:"applied",assumed:autoAssumed,notes:[...autoNotes,...(freeCandidates.length?
+  if(world.pendingFree)chronology.push(pendingEvent(id,world.pendingFree));
+  return {kind:"applied",assumed:autoAssumed,chronology,notes:[...autoNotes,...(freeCandidates.length?
     ["이벤트·임무 원천·lookup 완료 후 무료 연구 후보 "+freeCandidates.join(", ")]:[])]};
 }
 function repeatResearch(world,step,data){
@@ -214,11 +220,11 @@ function eventResearch(world,step,data){
   assumptions.push("이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음");
   if(assumptions.length&&!step.assumeOutcome)
     return fail("conditional",assumptions);
-  const research=grantResearch(world,step.research,data,"event");
+  const research=grantResearch(world,step.research,data,"event",{chronologyMethod:"event",chronologySource:step.event});
   if(research.kind!=="applied")return research;
   if(world.generatedEvents!=null)
     world.generatedEvents[step.event]=own(world.generatedEvents,step.event)+1;
-  return {kind:"applied",assumed:true,notes:[...assumptions,...arr(research.notes)]};
+  return {kind:"applied",assumed:true,chronology:research.chronology,notes:[...assumptions,...arr(research.notes)]};
 }
 function missionResearch(world,step,data){
   // The v.o2 alienDeployment grants this research on MISSION SUCCESS only.
@@ -236,11 +242,11 @@ function missionResearch(world,step,data){
   const judgment=eventScriptVerdict({...script,mode:"fixed",
     eventId:"MISSION:"+step.deployment},world,{mode:"current"});
   if(judgment.kind==="blocked")return fail("blocked",judgment.blocked);
-  const granted=grantResearch(world,step.research,data,"event");
+  const granted=grantResearch(world,step.research,data,"event",{chronologyMethod:"mission",chronologySource:step.deployment});
   if(granted.kind!=="applied")return granted;
   if(!world.completedMissions)world.completedMissions=new Set();
   world.completedMissions.add(step.deployment);
-  return {kind:"applied",assumed:true,notes:[
+  return {kind:"applied",assumed:true,chronology:granted.chronology,notes:[
     "X-Piratez v.o2 mission-success unlockedResearch: "+step.deployment+" -> "+step.research,
     "임무 생성·승리 및 전투 시작 조건 실측 미검증",
     ...(route.startingCondition?["전투 시작 조건 충족 가정: "+route.startingCondition]:[]),
@@ -264,9 +270,9 @@ function freeResearch(world,step,data){
   // A payout consumes the single token and cannot itself count as a repeated
   // completion of the source that would unlock another payout.
   world.pendingFree=null;
-  const result=grantResearch(world,step.research,data,"free");
+  const result=grantResearch(world,step.research,data,"free",{chronologyMethod:"free",chronologySource:token.source});
   if(result.kind!=="applied")return result;
-  const notes=[...arr(result.notes)];
+  const notes=[...arr(result.notes)],chronology=[...arr(result.chronology)];
   let assumed=result.assumed===true;
   if(!token.sequential&&choices.length>1){
     assumed=true;notes.push("무료 연구 무작위 선택 "+step.research+"을 가정");
@@ -285,13 +291,14 @@ function freeResearch(world,step,data){
       // Completion was validated as an actual lab project at the previous
       // action. The engine does not recheck lab availability AFTER a reward;
       // use direct finish rather than fabricating a second research start.
-      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true});
+      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
       if(core.kind!=="applied")return core;
       assumed ||= core.assumed===true;
       notes.push(...arr(core.notes));
+      chronology.push(...arr(core.chronology));
     }
   }
-  return {kind:"applied",assumed,notes};
+  return {kind:"applied",assumed,notes,chronology};
 }
 function manufacture(world,step,data){
   const supply=data.itemSupply?.[step.item];
@@ -370,16 +377,16 @@ function equip(world,step,data){
   member.state.armorId=armor.id;
   return {kind:"applied",notes:[]};
 }
-export function verifyCampaignSequence(initial,steps,data){
+export function verifyCampaignSequence(initial,steps,data,{includeChronology=false}={}){
   let world=cloneWorld(initial);
-  const trace=[],max=250;
+  const trace=[],chronology=[],max=250;
   if(!Array.isArray(steps)||steps.length>max)return fail("unknown","시퀀스 길이 제한 "+max);
   let assumed=false;
   for(const [index,step] of steps.entries()){
     // An available getOneFree is selected immediately by OXCE, so
     // ignoring that outcome and continuing would fabricate a legal history.
     if(world.pendingFree&&step.type!=="freeResearch")
-      return {kind:"blocked",trace,world,
+      return {kind:"blocked",trace,world,...(includeChronology?{chronology}:{}),
         message:"무료 연구 보상 추첨 처리 전 다음 행동을 실행할 수 없음: "+world.pendingFree.source};
     const trial=cloneWorld(world);
     let result;
@@ -399,14 +406,15 @@ export function verifyCampaignSequence(initial,steps,data){
     const t={index:index+1,type:step.type,id:step.id||step.research||step.transform||step.armor||step.item||null,
       kind:result.kind,reason:result.reason||[],notes:result.notes||[]};
     trace.push(t);
-    if(result.kind!=="applied")return {kind:result.kind,trace,world,
+    if(includeChronology&&result.kind==="applied")chronology.push(arr(result.chronology));
+    if(result.kind!=="applied")return {kind:result.kind,trace,world,...(includeChronology?{chronology}:{}),
       message:"첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."};
     if(result.assumed===true)assumed=true;
     world=trial;
   }
-  if(world.pendingFree)return {kind:"conditional",trace,world,
+  if(world.pendingFree)return {kind:"conditional",trace,world,...(includeChronology?{chronology}:{}),
     message:"무료 연구 보상 추첨 미처리: "+world.pendingFree.source};
-  return {kind:assumed?"conditional":"ruleset-consistent",trace,world,
+  return {kind:assumed?"conditional":"ruleset-consistent",trace,world,...(includeChronology?{chronology}:{}),
     message:assumed?"무작위·미증명 전제 중 일부를 명시적으로 가정한 시나리오":
       "제공된 단계는 모델에 포함된 엔진 조건과 순서상 일치. 실제 게임 재현 증명은 아님."};
 }

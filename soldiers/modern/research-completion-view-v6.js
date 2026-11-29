@@ -1,0 +1,104 @@
+// Shared presentation of the authoritative chronological replay. No research
+// rule is inferred from an action name, an ID-sorted state diff, or a pending award.
+const arr=x=>Array.isArray(x)?x:[];
+const norm=x=>String(x??'').trim().toLocaleLowerCase('ko');
+const completed=e=>e?.kind==='complete'||e?.kind==='auto-zero';
+const make=(p,t,s)=>{const n=p.ownerDocument.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};
+
+export function completionEvidence(history){
+ let ordinal=0,uncertain=false;
+ const rows=arr(history).map((row,i)=>{
+  const raw=arr(row.chronology),ids=new Set(raw.filter(completed).map(e=>e.id));
+  const missing=arr(row.trace?.added).filter(id=>!ids.has(id));
+  const unresolved=missing.length>0||raw.some(e=>e.kind==='unordered-cascade');
+  uncertain ||= unresolved;
+  const events=raw.map((e,j)=>({...e,key:(i+1)+':'+(j+1),action:i+1,
+    ordinal:completed(e)?++ordinal:null}));
+  return {action:i+1,events,missing,unresolved};
+ });
+ return {rows,recordedCompletions:ordinal,uncertain};
+}
+
+// A subsequence of the recorded completion events, not a claimed adjacent
+// sequence. Exact STR_ IDs are supported; names may match multiple topics.
+export function matchCompletionSequence(history,requested,name=x=>x){
+ const terms=arr(requested).map(norm).filter(Boolean),evidence=completionEvidence(history);
+ const hits=[];let cursor=0;
+ for(const row of evidence.rows)for(const e of row.events){
+  if(cursor===terms.length||!completed(e))continue;
+  const t=terms[cursor],id=norm(e.id),label=norm(name(e.id));
+  if(id===t||!t.startsWith('str_')&&label.includes(t)){
+   hits.push({key:e.key,id:e.id,ordinal:e.ordinal,action:e.action});cursor++;
+  }
+ }
+ return {kind:cursor===terms.length?'matched':evidence.uncertain?'unresolved':'not-matched',
+  hits,matched:cursor,requested:terms.length,uncertain:evidence.uncertain};
+}
+
+function eventLabel(e){
+ if(e.kind==='unordered-cascade')return '자동 연구 내부 순서 미확정';
+ if(e.kind==='free-pending')return '무료 지급 대기 ('+arr(e.choices).length+'개 · '+(e.phase==='before-source'?'원천 완료 전':'원천 완료 후')+')';
+ if(e.kind==='auto-zero')return '자동 연구 완료';
+ if(e.kind==='repeat')return '반복 연구 처리';
+ return ({event:'이벤트 지급 연구 완료',mission:'임무 보상 연구 완료',free:'무료 지급 연구 완료',
+  lookup:'연결 연구 완료','lab-after-free':'무료 지급 후 원천 연구 완료',research:'연구 완료'})[e.method]||'연구 완료';
+}
+
+// Called by the existing common timeline renderer, not a new page.
+export function renderCompletionEvidence(li,row,evidence,name=x=>x){
+ li.value=row.index;
+ li.dataset.researchActionIndex=String(row.index);
+ const rec=evidence.rows[row.index-1];
+ if(!rec)throw Error('완료 이벤트와 행동 원장 연결 오류');
+ if(rec.events.length){
+  const list=make(li,'ul');list.className='research-completion-timeline';
+  for(const e of rec.events){
+   const item=make(list,'li',(e.ordinal!==null?'기록 완료 #'+e.ordinal+' · ':'')+eventLabel(e)+' · '+name(e.id)+' · '+e.id+
+     (e.source?' ← '+name(e.source):'')+(e.disabledWhenPopped?' · 큐 처리 시 폐쇄 상태':'')+(e.conditional?' · 조건부':''));
+   item.dataset.completionEvent=e.key;
+   if(completed(e))item.dataset.completedResearch=e.id;
+   if(e.reason)make(item,'p',e.reason);
+   for(const [key,label] of [['disables','폐쇄 규칙'],['reenables','재활성화 규칙'],['unlocks','직접 해금 (완료 아님)']])
+    if(arr(e[key]).length)make(item,'p',label+': '+e[key].map(name).join(' · '));
+  }
+ }
+ if(rec.unresolved)make(li,'p','일부 완료 기록의 내부 순서 미확정'+(rec.missing.length?' · '+rec.missing.map(name).join(' · '):'')+'. 이 항목은 순서 검색에서 추정하지 않습니다.');
+ const changes=[['added','단계 종료 시 추가 완료 기록'],['removed','완료 기록 제거'],['closed','새로 폐쇄'],['reopened','폐쇄 해제']];
+ if(changes.some(([k])=>arr(row[k]).length)){
+  const detail=make(li,'details');make(detail,'summary','행동 전후 상태 차이 (순서 아님)');
+  for(const [key,label] of changes)if(arr(row[key]).length)make(detail,'p',label+': '+row[key].map(name).join(' · '));
+ }
+ if(!rec.events.length&&row.unlocks?.length)make(li,'p','직접 해금 규칙 (완료 아님): '+row.unlocks.map(name).join(' · '));
+}
+
+// Search in-place: the original path and action numbers stay in order.
+export function mountCompletionSearch(host,ol,history,name=x=>x,{unresolved=false}={}){
+ const panel=host.ownerDocument.createElement('section');panel.className='research-completion-search';
+ host.insertBefore(panel,ol);
+ const inputLabel=make(panel,'label','이 경로 검색 ');
+ const q=make(inputLabel,'input');q.type='search';q.placeholder='연구 이름 또는 내부 ID';
+ const sequenceLabel=make(panel,'label',' 완료 순서 확인 ');
+ const seq=make(sequenceLabel,'input');seq.type='search';seq.placeholder='연구 A → 연구 B';
+ make(panel,'small','완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.');
+ const out=make(panel,'p');out.setAttribute('aria-live','polite');
+ const rows=[...ol.children],evidence=completionEvidence(history);
+ function refresh(){
+  const term=norm(q.value),terms=seq.value.split(/→|>/).map(x=>x.trim()).filter(Boolean);
+  const result=matchCompletionSequence(history,terms,name);
+  const marked=new Set(result.hits.map(x=>x.key)),actions=new Set(result.hits.map(x=>String(x.action)));
+  let shown=0;
+  for(const row of rows){
+   row.hidden=!!term&&!norm(row.textContent).includes(term)&&!actions.has(row.dataset.researchActionIndex);
+   if(!row.hidden)shown++;
+   for(const e of row.querySelectorAll('[data-completion-event]')){
+    const hit=terms.length>0&&marked.has(e.dataset.completionEvent);e.style.fontWeight=hit?'bold':'';
+    if(hit)e.dataset.sequenceMatch='true';else delete e.dataset.sequenceMatch;
+   }
+  }
+  const status=result.kind==='matched'?'일치 (기록된 완료 순서)':result.kind==='unresolved'||unresolved?'미확정 (불완전한 경로)':'불일치';
+  out.textContent=shown+'/'+rows.length+'개 행동 · 기록된 완료 '+evidence.recordedCompletions+'회'+(evidence.uncertain?' · 미확정 구간 포함':'')+
+    (terms.length?' · 완료 순서 '+status+' ('+result.matched+'/'+result.requested+')':'');
+ }
+ q.addEventListener('input',refresh);seq.addEventListener('input',refresh);refresh();
+ return {refresh};
+}

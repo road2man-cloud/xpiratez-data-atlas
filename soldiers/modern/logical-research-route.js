@@ -1,15 +1,51 @@
+import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-canonical-chronology-2';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-event-timeline-5';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
-export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400}={}){
+// Retain established input/reverse priorities, then diversify large sets.
+// At most 120 unique permutations; all orders are available for <=5 gates.
+const orderCap=limit=>Math.max(1,Math.min(120,Number.isFinite(limit)?Math.floor(limit):24));
+export function* researchOrderVariants(ids,limit=24){
+ const xs=[...new Set(Array.isArray(ids)?ids:[])],seen=new Set(),cap=orderCap(limit);
+ function* emit(order){const key=JSON.stringify(order);if(seen.size<cap&&!seen.has(key)){seen.add(key);yield order;}}
+ yield* emit(xs);
+ if(xs.length<2||seen.size>=cap)return;
+ yield* emit(xs.slice().reverse());
+ if(xs.length>5){
+  for(let i=1;i<xs.length&&seen.size<cap;i++)yield* emit([...xs.slice(i),...xs.slice(0,i)]);
+  for(let i=0;i<xs.length-1&&seen.size<cap;i++)for(let j=i+1;j<xs.length&&seen.size<cap;j++){
+   const order=xs.slice();[order[i],order[j]]=[order[j],order[i]];yield* emit(order);
+  }
+ }
+ // Lexicographic traversal by original index preserves the existing small-set
+ // priorities. Iterative Heap traversal fills remaining large-set slots.
+ if(xs.length<=5){
+  function* permute(prefix,rest){
+   if(seen.size>=cap)return;
+   if(!rest.length){yield* emit(prefix);return;}
+   for(let i=0;i<rest.length&&seen.size<cap;i++)yield* permute([...prefix,rest[i]],rest.filter((_,j)=>j!==i));
+  }
+  yield* permute([],xs);
+ }else{
+  const a=xs.slice(),counts=Array(xs.length).fill(0);let i=0;
+  while(i<xs.length&&seen.size<cap){
+   if(counts[i]<i){const j=i%2===0?0:counts[i];[a[j],a[i]]=[a[i],a[j]];yield* emit(a.slice());counts[i]++;i=0;}
+   else{counts[i]=0;i++;}
+  }
+ }
+}
+function researchOrderCountAtLeast(length,limit){
+ const cap=orderCap(limit);let n=1;for(let i=2;i<=length;i++)n=Math.min(cap+1,n*i);return n;
+}
+export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[];let attempts=0,visits=0,best=[],bestReason="",budget=false;
  const rollback=n=>{while(session.history().length>n)session.undo();};
- function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.history();if(h.length>best.length){best=h;bestReason=reason;}}
+ function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.chronologicalHistory?.()||session.history();if(h.length>best.length){best=h;bestReason=reason;}}
  function append(step){if(++attempts>maxAttempts){budget=true;return false;}const result=session.append(step);if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  function supplies(rule,id){
   const w=session.current(),sample=rule.needItem?(rule.neededItem||id):null,items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
@@ -17,19 +53,24 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
  }
- function drain(preferred){
-  let rounds=0;
-  while(session.current().pendingFree){
-   if(++rounds>16){record("무료 지급 연쇄 제한");return false;}
-   const w=session.current(),t=w.pendingFree,choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-   const possible=t.sequential?choices.slice(0,1):choices;
-   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
-   const safe=possible.filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)));
-   const id=safe.includes(preferred)?preferred:safe.find(x=>visiting.has(x))||safe[0];
-   if(!id){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
-   if(!append({type:"freeResearch",source:t.source,research:id,assumeOutcome:!t.sequential&&choices.length>1}))return false;
+ function drain(preferred,round=0){
+  const w=session.current(),t=w.pendingFree;
+  if(!t)return true;
+  if(round>=16){record("무료 지급 연쇄 제한");return false;}
+  const choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
+  const possible=t.sequential?choices.slice(0,1):choices;
+  if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
+  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)));
+  if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
+  const rank=id=>id===preferred?0:visiting.has(id)?1:2;
+  safe.sort((a,b)=>rank(a)-rank(b));
+  const start=session.history().length;
+  for(const id of safe){
+   if(budget)break;
+   rollback(start);
+   if(append({type:"freeResearch",source:t.source,research:id,assumeOutcome:!t.sequential&&choices.length>1})&&drain(preferred,round+1))return true;
   }
-  return true;
+  rollback(start);return false;
  }
  function manual(id,preferred,repeat=false){
   const r=rules[id];if(!r||!(r.cost>0)||arr(r.requires).length||!supplies(r,id))return false;
@@ -58,7 +99,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   const rule=rules[id],out=[],inbound=reverse.get(id)||[];
   if(rule){
    if(rule.cost>0&&!arr(rule.requires).length)out.push({kind:"lab",deps:arr(rule.dependencies),rank:0});
-   else if(rule.cost===0&&arr(rule.dependencies).length&&!arr(rule.requires).length)out.push({kind:"auto",deps:arr(rule.dependencies),rank:2});
+   else if(rule.cost===0&&!arr(rule.requires).length)out.push({kind:"auto",deps:arr(rule.dependencies),rank:2});
    for(const m of inbound.filter(x=>x.kind==="unlock")){
     if(rule.cost>0&&!arr(rule.requires).length)out.push({kind:"lab",deps:[m.source],rank:1,source:m.source});
     else if(rule.cost===0)out.push({kind:"auto",deps:[...arr(rule.requires),m.source],rank:2,source:m.source});
@@ -72,6 +113,27 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   function estimate(id){if(active(id))return 0;const r=rules[id];if(!r)return 40;const unlock=(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source));return 1+(r.needItem?2:0)+(unlock?0:Math.min(12,arr(r.dependencies).filter(x=>!active(x)).length))+(r.cost===0?3:0);}
   const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0);
   return out.sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
+ }
+ // Automatic research is produced by a real, approved completion, never
+ // by a fabricated manual action for a zero-cost topic.
+ function activateAutomatic(id,preferred){
+  if(active(id))return true;
+  if(arr(rules[id]?.requires).length||session.current().pendingFree)return false;
+  const w=session.current(),rule=rules[id];
+  if(!arr(rule.dependencies).every(active)&&!(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source)))return false;
+  const candidates=Object.entries(rules).filter(([src,r])=>src!==id&&src!=="STR_UNAVAILABLE"&&!visiting.has(src)&&
+    !w.researched.has(src)&&!w.disabled.has(src)&&r.cost>0&&!r.repeatable&&!r.needItem&&
+    !arr(r.requires).length&&arr(r.requiresBaseFunc).every(f=>w.baseFunctions.has(f))&&
+    !arr(r.disables).some(x=>visiting.has(x)||x===id)&&
+    (arr(r.dependencies).every(active)||(reverse.get(src)||[]).some(x=>x.kind==="unlock"&&active(x.source))));
+  const score=([src,r])=>Number(!arr(r.unlocks).includes(id))*10+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5+arr(r.reenables).length*2+Number(!!r.lookup);
+  candidates.sort((a,b)=>score(a)-score(b)||a[0].localeCompare(b[0],"en"));
+  for(const [src] of candidates.slice(0,6)){
+   const n=session.history().length;
+   if(manual(src,preferred)&&active(id))return true;
+   rollback(n);if(budget)break;
+  }
+  record("자동 연구를 발생시키는 실제 완료 단계 미해결: "+id);return false;
  }
  function ensure(id,depth=0,preferred=null){
   if(++visits>maxVisits)budget=true;
@@ -91,10 +153,11 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    }
    if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=session.history().length;
-   for(const o of options(id)){
+   for(const o of options(id))for(const deps of researchOrderVariants(o.deps,maxDependencyOrders)){
     if(budget)break;
     rollback(branch);let ok=true;
-    for(const dep of o.deps){
+    if(o.kind==="auto"&&!supplies(rules[id],id))continue;
+    for(const dep of deps){
      if(active(id)&&!preferred)break;
      const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
      if(!ensure(dep,depth+1,want)){ok=false;break;}
@@ -102,7 +165,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     if(!ok)continue;
     if(active(id)&&!preferred)return true;
     if(o.kind==="lab")ok=manual(id,preferred);
-    else if(o.kind==="auto")ok=active(id);
+    else if(o.kind==="auto")ok=activateAutomatic(id,preferred);
     else if(o.kind==="event"||o.kind==="mission"){
      const script=o.script,w=session.current();
      if(arr(script.researchNegative).some(active)){record("배타 연구 조건 충돌: "+id);continue;}
@@ -120,25 +183,33 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   }finally{visiting.delete(id);}
  }
  const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
- const history=complete?session.history():best;
+ const history=complete?(session.chronologicalHistory?.()||session.history()):best;
  return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,remaining:complete?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false};
 }
 
 // Each milestone must be satisfied in one continuous research session.
 // Alternative orders are explored in independent trials from the SAME accepted prefix.
-export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,...options}={}){
+export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
  let accepted=[],failed=false,reason=null,attempts=0,visits=0;
  for(const g of goals){
   if(failed){stages.push({...g,status:'unprocessed',remaining:g.ids});continue;}
-  let winner=null,best=null;
-  const orders=[g.ids,...(g.ids.length>1?[g.ids.slice().reverse()]:[])];
-  for(const ids of orders){
+  let winner=null,best=null,ordersTried=0;
+  const ordersAvailableAtLeast=researchOrderCountAtLeast(g.ids.length,maxGoalOrders);
+  for(const ids of researchOrderVariants(g.ids,maxGoalOrders)){
+   if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){reason='공통 경로 탐색 한도';break;}
+   ordersTried++;
    const trial=newForwardSession(data);let error=null;
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
    if(error){reason=error;break;}
-   for(const id of ids){
+   // Later requirements may close an earlier one and then reopen it.
+   // Reacquire only the missing flags in this same world, with a bounded
+   // number of passes. Never splice together mutually exclusive histories.
+   const passes=Math.max(0,Math.min(4,Number.isFinite(maxGoalRepairPasses)?Math.floor(maxGoalRepairPasses):2));
+   for(let pass=0;pass<=passes&&!error;pass++){
+    const before=trial.history().length;
+    for(const id of ids){
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=trial.history().length;
@@ -151,16 +222,20 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
      error=result.reason||'목표 연구 미해결: '+id;break;
     }
    }
-   const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.history();
+    if(error||ids.every(id=>active(trial,id))||trial.history().length===before)break;
+   }
+   const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.chronologicalHistory?.()||trial.history();
    const candidate={history,remaining,error};
    if(!best||remaining.length<best.remaining.length)best=candidate;
    if(!error&&!remaining.length&&!trial.current().pendingFree){winner=candidate;break;}
   }
   const chosen=winner||best,from=accepted.length;
   if(chosen)accepted=chosen.history.map(x=>x.step);
-  const complete=!!winner;
-  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids});
-  if(!complete){failed=true;reason=chosen?.error||reason||'같은 시점에 모든 요구 연구를 활성 상태로 유지하지 못함';}
+  const complete=!!winner,orderSearchTruncated=!complete&&ordersTried<ordersAvailableAtLeast;
+  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids,
+   orderCandidatesTried:ordersTried,orderCandidatesAvailableAtLeast:ordersAvailableAtLeast,orderSearchTruncated});
+  if(!complete){failed=true;const cause=reason||chosen?.error||'같은 시점에 모든 요구 연구를 활성 상태로 유지하지 못함';
+   reason=orderSearchTruncated?'미탐색 연구 순서 존재 ('+ordersTried+'/'+ordersAvailableAtLeast+'개 이상) · '+cause:cause;}
  }
  const replay=replayLogicalResearchRoute(accepted,data,{contextual:false});
  if(replay.kind!=='conditional-replayed'){
@@ -170,6 +245,19 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
  return {...replay,kind:!failed&&replay.kind==='conditional-replayed'?'conditional-replayed':'unresolved',
    reason:replay.reason||reason,stages,scope:'research-gates-only',attempts,visits,
    remaining:[...new Set(stages.flatMap(x=>x.remaining))]};
+}
+// All existing detail entry points share the same prepared dataset and route.
+const singleRouteCache=new WeakMap();
+export function getLogicalResearchRoute(data,id,catalog=null){
+ let cache=singleRouteCache.get(data);
+ if(!cache||cache.catalog!==catalog){
+  cache={catalog,prepared:catalog?prepareForwardData(data,catalog):data,rows:new Map()};singleRouteCache.set(data,cache);
+ }
+ if(!cache.rows.has(id)){
+  if(cache.rows.size>=64)cache.rows.delete(cache.rows.keys().next().value);
+  cache.rows.set(id,produceLogicalResearchRoute(id,cache.prepared));
+ }
+ return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
 }
 const groupCache=new WeakMap();
 export function mountLogicalResearchRoute(host,data,groups,name=x=>x,catalog=null){
@@ -194,44 +282,124 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
  const s=newForwardSession(data,{contextual});let failedAt=null,reason=null;
  for(const [i,a] of actions.entries()){const r=s.append(a);if(!r.ok){failedAt=i+1;reason=r.reason;break;}}
  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
- return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
+ return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
 }
 
 // Repair only conservative laboratory prefixes, then revalidate the entire
 // candidate with the authoritative contextual forward session. Never certify
 // the original career ledger or replace its hash with the display candidate.
+// Repair a missing research gate inside the same campaign. Preserve every
+// original action; never discard a failed non-research action or move a draw.
+export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8}={}){
+ const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
+ const arr=x=>Array.isArray(x)?x:[],changes=[],history=()=>session.chronologicalHistory?.()||session.history();
+ const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
+ let attempts=0,visits=0,processed=0;
+ const rollback=n=>{while(session.history().length>n)session.undo();};
+ function output(reason=null,originalReason=null){
+  return {kind:reason?"unresolved":"conditional-replayed",history:history(),failedAt:reason?processed+1:null,
+   reason,originalReason,originalProcessed:processed,repairChanges:changes,scope:"repaired-ledger",
+   actualGameCertified:false,finalAdmission:false};
+ }
+ function alternatives(step){
+  let groups=[],target=null;
+  if(step.type==="research"){
+   target=step.id;const r=rules[target];
+   if(!r||!(r.cost>0)||arr(r.requires).length||active(target))return [];
+   groups=[arr(r.dependencies),...(reverse.get(target)||[]).filter(x=>x.kind==="unlock").map(x=>[x.source])];
+   if(session.current().disabled.has(target)){
+    const recovery=(reverse.get(target)||[]).filter(x=>x.kind==="reenable"&&!active(x.source));
+    groups=groups.flatMap(g=>recovery.map(x=>[x.source,...g]));
+   }
+  }else if(step.type==="transform"){
+   const r=arr(data.transformations).find(x=>x.id===step.transform);if(!r)return [];
+   groups=[arr(r.requires)];
+  }else if(step.type==="recruit"){
+   const r=arr(data.profiles).find(x=>x.id===step.profile);if(!r)return [];
+   groups=[arr(r.requires)];
+  }else if(step.type==="manufacture"){
+   const supply=data.itemSupply?.[step.item],r=[...arr(supply?.manufacture),...arr(supply?.randomManufacture)].find(x=>x.id===step.recipe);
+   if(!r)return [];groups=[arr(r.requires)];
+  }
+  const uniq=new Map();
+  for(const group of groups){
+   const missing=[...new Set(group)].filter(x=>!active(x));
+   if(missing.length&&missing.every(x=>rules[x]&&x!=="STR_UNAVAILABLE"&&x!==target))uniq.set(JSON.stringify(missing),missing);
+  }
+  return [...uniq.values()].sort((a,b)=>a.length-b.length).slice(0,8);
+ }
+ for(const [i,step] of actions.entries()){
+  const direct=session.append(step);
+  if(direct.ok){processed++;continue;}
+  if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
+  const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason;
+  for(const group of groups){
+   for(const order of researchOrderVariants(group,maxGateOrders)){
+    if(attempts>=maxAttempts||visits>=maxVisits)break;
+    rollback(n);let ok=true;
+    for(const id of order){
+     if(active(id))continue;
+     if(attempts>=maxAttempts||visits>=maxVisits){ok=false;break;}
+     const result=produceLogicalResearchRoute(id,data,{newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     attempts+=result.attempts||0;visits+=result.visits||0;
+     if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
+    }
+    if(!ok||!group.every(active)||session.current().pendingFree)continue;
+    const inserted=history().slice(n).map(x=>x.step);
+    if(!inserted.length)continue;
+    const retry=session.append(step);
+    if(!retry.ok){last=retry.reason;continue;}
+    for(const action of inserted)changes.push({kind:"inserted",id:action.id||action.research||action.type,before:i,action});
+    repaired=true;break;
+   }
+   if(repaired)break;
+  }
+  if(!repaired){rollback(n);return output("선행 연구 보충 후에도 원본 행동 미해결: "+last,direct.reason);}
+  processed++;
+ }
+ if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
+ return output();
+}
+
 export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
- let candidate;
+ let partial=original;
  try{
-  candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
- }catch(e){return {...original,repairReason:String(e.message||e)};}
- if(!candidate.changes.length)return original;
- const repaired=replayLogicalResearchRoute(candidate.actions,data,{contextual});
- if(repaired.kind==='unresolved')return {...original,repairReason:repaired.reason};
- if(candidate.kind==='blocked')return {...repaired,kind:'unresolved',failedAt:candidate.failedAt+1,reason:candidate.reason,repairChanges:candidate.changes,scope:'repaired-ledger'};
- return {...repaired,repairChanges:candidate.changes,scope:'repaired-ledger'};
+  const candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
+  if(candidate.changes.length){
+   const repaired=replayLogicalResearchRoute(candidate.actions,data,{contextual});
+   if(repaired.kind==='conditional-replayed'){
+    const result={...repaired,repairChanges:candidate.changes,scope:'repaired-ledger'};
+    if(candidate.kind!=='blocked')return result;
+    if(candidate.failedAt+1>(original.failedAt||0))partial={...result,kind:'unresolved',failedAt:candidate.failedAt+1,reason:candidate.reason};
+   }
+  }
+ }catch(e){partial={...partial,repairReason:String(e.message||e)};}
+ try{
+  const stateful=repairMissingResearchGates(actions,data,{contextual});
+  if(stateful.kind==='conditional-replayed')return stateful;
+  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))return stateful;
+  return {...partial,repairReason:stateful.reason};
+ }catch(e){return {...partial,repairReason:String(e.message||e)};}
 }
 
 export function researchTimelineRows(history,rules={}){
- return history.map(({step,trace},i)=>{
+ return history.map(({step,trace,chronology=[]},i)=>{
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
   const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))],previous=history[i-1]?.step;
   const preSource=step.type==='freeResearch'&&['research','repeatResearch'].includes(previous?.type)&&previous.id===step.source;
   const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
-  return {index:i+1,step,id,label,research,added,unlocks,preSource,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
+  return {index:i+1,step,id,label,research,added,unlocks,preSource,chronology,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
  });
 }
 export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
- const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};ol.replaceChildren();
+ const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};ol.replaceChildren();const evidence=completionEvidence(history);
  for(const r of researchTimelineRows(history,rules)){
   const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
   const li=el(ol,'li',r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
-  if(a.type==='freeResearch')el(li,'small',r.preSource?'무료 지급 처리 → 원천 '+name(a.source)+(r.added.includes(a.source)?' 완료':' 완료 여부 미확인'):'원천: '+name(a.source));
-  for(const [key,title] of [['added','이번 처리에서 새로 완료'],['removed','제거'],['closed','폐쇄'],['reopened','재활성화']])if(r[key].length)el(li,'p',title+': '+r[key].map(name).join(' · ')+(r[key].length>1?' (같은 처리 묶음 내 세부 순서 미기록)':''));
-  if(r.unlocks.length)el(li,'p','직접 해금 규칙 (연구 완료와 별개): '+r.unlocks.map(name).join(' · '));
-  for(const note of r.notes)el(li,'small',note);
+  renderCompletionEvidence(li,r,evidence,name);
+  if(r.notes.length){const details=el(li,'details');el(details,'summary','처리 근거 및 조건 ('+r.notes.length+')');for(const note of r.notes)el(details,'p',note);}
  }
 }
 export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
@@ -243,10 +411,11 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
-  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:''));
+  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
   li.dataset.milestoneStatus=g.status;
  }}
  const ol=el(host,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
+ mountCompletionSearch(host,ol,result.history,name,{unresolved:result.kind==='unresolved'});
  if(!result.history.length)el(host,'p','아직 재생된 연구 단계 없음.');
 }
 export {prepareForwardData};

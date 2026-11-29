@@ -336,7 +336,7 @@ async function openResearchTech(id){
   if(!dialog.open)dialog.showModal();
   try{
     const [viewer,adapters,items,index]=await Promise.all([
-      import('../soldiers/modern/acquisition-tech-view.js?v=20261130-existing-chronology-1'),
+      import('../soldiers/modern/acquisition-tech-view.js?v=20261130-gate-repair-6'),
       import('./acquisition-tech-adapter.js?v=20261130-existing-chronology-1'),
       loadItemTechIndex(),loadResearchTechIndex()
     ]);
@@ -378,7 +378,7 @@ async function openItemTech(id){
   if(!dialog.open)dialog.showModal();
   try{
     const [view,adapters,checker,items,research]=await Promise.all([
-      import('../soldiers/modern/acquisition-tech-view.js?v=20261130-existing-chronology-1'),
+      import('../soldiers/modern/acquisition-tech-view.js?v=20261130-gate-repair-6'),
       import('./acquisition-tech-adapter.js?v=20261130-existing-chronology-1'),
       import('./purchase-readiness-panel.js?v=20261105-readability-1'),
       loadItemTechIndex(),loadResearchTechIndex()
