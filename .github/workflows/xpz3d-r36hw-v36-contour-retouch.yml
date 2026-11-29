@@ -1,0 +1,42 @@
+name: XPZ3D V36 direct contour retouch
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/source/**'
+      - 'experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/data/**'
+      - '.github/workflows/xpz3d-r36hw-v36-contour-retouch.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v36-contour-retouch
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply V36 explicit vertex corrections to V35
+        run: |
+          node experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-athletic-v35-contour-fairing-20261129/output/R36HW_F11_ATHLETIC_SUIT_V35_CONTOUR_FAIRING.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/data/vertex_overrides.json \
+            experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/output/R36HW_F11_ATHLETIC_SUIT_V36_CONTOUR_RETOUCH.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r36hw-v36-contour-retouch
+          path: |
+            experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/output/*.glb
+            experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/reports/*.json
+      - name: Publish V36 GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/output experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V36 local contour retouch"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
