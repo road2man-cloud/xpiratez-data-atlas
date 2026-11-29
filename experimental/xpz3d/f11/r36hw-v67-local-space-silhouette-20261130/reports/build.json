@@ -1,0 +1,30 @@
+{
+  "version": "V67",
+  "sourceV64SHA256": "b4c3969f536ec8c2cee094a474f77ed5549b33d1afd71322d6b9e60d8886de5a",
+  "comparisonV66SHA256": "caeb36147d101b22ff7ccb4ee47498070a3e6672393662903ea2da94a63b77d9",
+  "finalSHA256": "9f2c63f92d930111a5a115eb7784138bf6ea5911fe614f36db93275d490ca854",
+  "bytes": 393444,
+  "wholeCharacterTriangles": 2098,
+  "triangleLimit": 2100,
+  "vertices": 1104,
+  "joints": 63,
+  "selectedParameters": {
+    "arm": 48,
+    "elbow": 6,
+    "wrist": -20,
+    "thigh": 20,
+    "knee": -6,
+    "foot": -8,
+    "upperLength": 1.03,
+    "lowerLength": 1
+  },
+  "baselineV64FixedMetric": 11.997380582693223,
+  "baselineV66FixedMetric": 7.618158369466024,
+  "finalFixedMetric": 2.2355784947218993,
+  "sourceBindError": 0.000001841256298762417,
+  "finalBindError": 0.000003660405031635783,
+  "unchangedTriangleTopology": true,
+  "unchangedUVs": true,
+  "unchangedSkinWeights": true,
+  "status": "V67 GLB generated and published; native S2 runtime not validated"
+}
