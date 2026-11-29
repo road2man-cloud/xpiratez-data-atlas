@@ -20,13 +20,8 @@ function advance(step){
   previous=before;newly=new Set(forwardCandidates(index,session.current()).map(key).filter(k=>!previous.has(k)));
   setMessage('시간순 재생 승인 (실제 플레이 인증 아님).');limit=80;render();return true;
 }
-function stepLabel(step){return step.type+' · '+(step.id||step.research||step.transform||step.profile||step.item||step.event||(step.month??''));}
+function stepLabel(step){return step.type+' · '+(step.id||step.research||step.transform||step.profile||step.item||step.event||step.source||(step.month??''));}
 function render(){
-  for(const reward of itemRewards){
-    const title='수령: '+Object.entries(reward.items).map(([id,n])=>label(id)+' ×'+n).join(', ');
-    const action=button($('candidates'),title,()=>advance(reward.step));
-    action.title='원천 '+reward.source+' · 배송/수령 가정';
-  }
   const w=session.current(),itemRewards=session.itemRewards?.()||[],history=session.history(),frontier=forwardCandidates(index,w);
   $('summary').textContent='원본 연구 '+Object.keys(index.rules).length+'개 · 현재 완료 '+w.researched.size+'개 · 배제 '+w.disabled.size+'개 · '+history.length+'단계 · '+w.month+'개월차';
   $('pending').textContent=w.pendingFree?'무료 연구 지급을 먼저 처리해야 다음 단계로 진행할 수 있습니다: '+label(w.pendingFree.source):'연구를 한 단계씩 진행하면 아래 후보가 다시 계산됩니다.';
@@ -41,6 +36,15 @@ function render(){
   rows.sort((a,b)=>Number(newly.has(key(b)))-Number(newly.has(key(a)))||a.kind.localeCompare(b.kind)||name(a.id).localeCompare(name(b.id),'ko')||key(a).localeCompare(key(b)));
   $('count').textContent='현재 모형의 연구실/무료지급 후보 '+frontier.filter(directlyReady).length+'개 / 조건부 포함 '+frontier.length+'개 · 검색 '+rows.length+'개 · 직전 단계로 새로 열린 후보 '+newly.size+'개';
   $('results').replaceChildren();
+  if(itemRewards.length){
+    const rewardPanel=node($('results'),'section','');
+    node(rewardPanel,'h3','수령 가능한 고정 아이템 보상');
+    for(const reward of itemRewards){
+      const row=node(rewardPanel,'p','원천 '+label(reward.source)+' · '+Object.entries(reward.items).map(([id,n])=>label(id)+' ×'+n).join(', '));
+      const action=button(row,'보상 수령 (운송 완료 가정)',()=>advance(reward.step));
+      action.disabled=!!guide;
+    }
+  }
   for(const c of rows.slice(0,limit)){
     const card=node($('results'),'article','');
     node(card,'h3',label(c.id));
