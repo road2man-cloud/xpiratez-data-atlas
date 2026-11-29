@@ -20,7 +20,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     !research[ID]||!a||a.sourceFingerprint!==data.meta.source.metadataSha256)throw Error('herbalist-source-mismatch');
  // Focus is a scheduling policy, not a claim that omitted alternatives are impossible.
  if(focus!==null){
-  if(!['library','library-study','medical-samples','medical-field'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
+  if(!['library','library-study','medical-samples','medical-field','medical-recovery'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
   const priorityResearch=['STR_HERBALIST_TRAINING','STR_REJECT_THE_POWER','STR_SCHOOL_BOOKS_ITEM','STR_SCHOOL_BOOKS','STR_OLD_BOOKS','STR_LIBRARY','STR_SCHOOLING_2'];
   const focusFacilities=['STR_LIBRARY'];
   const supplyTargets=[];
@@ -35,7 +35,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
    supplyTargets.push('item:STR_SC_WIRE:26');
   }
   let focusResearchStages;
-  if(['medical-samples','medical-field'].includes(focus)){
+  if(['medical-samples','medical-field','medical-recovery'].includes(focus)){
    const awards=['STR_SHROOM_RED','STR_SHROOM_WHITE','STR_SHROOM_BROWN','STR_SMALL_MEDIPACK','STR_ORE'];
    const g=data.researchRules.STR_GNOME, disk=data.researchRules.STR_DATA_DISK_B,recipe=a.deterministicManufacture.STR_DATA_DISK_B;
    // A non-consuming research source can be revisited only through the
@@ -51,13 +51,21 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     ...['STR_SHROOM_BAG','STR_ELERIUM_115','STR_SKINNING','STR_BASIC_INCENDIARIES'].map(research=>({research,until:[research]})),
     {research:'STR_DATA_DISK_B',recipe:'STR_DATA_DISK_B',until:['STR_SECFLOWER'],awards:['STR_SECFLOWER']}
    ];
-   if(focus==='medical-field'){
+   if(['medical-field','medical-recovery'].includes(focus)){
     for(const research of ['STR_MONSTER_HUNT','STR_UNDERGROUND_HUNTING']){
      if(!arr(data.researchRules[research]?.dependencies).includes('STR_SKINNING'))throw Error('herbalist-hunt-focus-source-mismatch:'+research);
      focusResearchStages.push({research,until:[research]});
     }
    }
-   priorityResearch.push(...new Set(focusResearchStages.flatMap(s=>[s.research,...s.until])));
+   if(focus==='medical-recovery'){
+    const evidence=a.huntRecoveryEvidence;
+    if(evidence?.schema!=='ATLAS_CONDITIONAL_HUNT_RECOVERY_V1')throw Error('herbalist-recovery-evidence-required');
+    for(const r of Object.values(evidence.routes)){
+     focusResearchStages.push({research:r.target,until:[r.target],prepResearch:r.item,recipe:r.recipe,hunt:r.id});
+     supplyTargets.push(r.recipe);
+    }
+   }
+   priorityResearch.push(...new Set(focusResearchStages.flatMap(s=>[s.research,...s.until,...(s.prepResearch?[s.prepResearch]:[])])));
    supplyTargets.push('STR_DATA_DISK_B');
   }
   const focusEvents=['STR_SCHOOLBUS_EVENT'];
@@ -68,7 +76,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
   return {id:ID,body:'STR_SOLDIER_NEKOMIMI',resultBody:raw.producedSoldierType,sourceSha256:HASH,
    directResearch:[...raw.requires],requiredFunctions:[...raw.requiresBaseFunc],requiredItems:expected,cost:raw.cost,recoveryTime:raw.recoveryTime,
    forbiddenPreviousTransformations:[...raw.forbiddenPreviousTransformations],
-   focus,priorityResearch,focusFacilities,focusEvents,supplyTargets,relevantRecipes:focusResearchStages?['STR_DATA_DISK_B']:[],repeatManufactureLimits:{},
+   focus,priorityResearch,focusFacilities,focusEvents,supplyTargets,relevantRecipes:focusResearchStages?focusResearchStages.flatMap(s=>s.recipe?[s.recipe]:[]):[],repeatManufactureLimits:{},
    ...(focusResearchStages?{focusResearchStages}:{}),
    unmodeled:['other herbalist prerequisites and supply routes intentionally deferred'],
    status:focusResearchStages?'bounded-medical-sample-subgoal-not-reachability-proof':'bounded-library-subgoal-not-reachability-proof'};

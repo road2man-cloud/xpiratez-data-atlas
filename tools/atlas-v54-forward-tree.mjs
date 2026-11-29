@@ -8,14 +8,16 @@ import {eventScriptVerdict} from '../public/soldiers/modern/event-chronology.js'
 import {purchaseVerdict} from '../public/soldiers/modern/campaign-start-reachability-v1.js';
 import {facilityRules,facilityMaterials,freeFacilityPosition} from '../public/soldiers/modern/campaign-start-construction-v1.js';
 import {herbalistReadiness} from './atlas-v71-herbalist-route.mjs';
+import {huntRecoveryActions} from '../public/soldiers/modern/campaign-start-hunt-recovery-v1.js';
 const arr=x=>Array.isArray(x)?x:[];
 const canon=x=>x instanceof Set?[...x].sort().map(canon):x instanceof Map?Object.fromEntries([...x.entries()].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,v])=>[k,canon(v)])):Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const digest=x=>createHash('sha256').update(JSON.stringify(canon(x))).digest('hex');
 const diff=(a,b)=>[...a].filter(x=>!b.has(x)).sort();
 export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,captainEvent=null,resume=null,eventRoutes=[],samplePurchases=false,fixedItems=false,construction=false,manufacturing=false,missions=false,manufactureFocus='all',fixedEventFilter=null,focusNodes=null,priorityResearch=[],priorityOnly=false,supplyTargets=[],financeMode='unlimited',allowSupplyExpansion=false,allowEventExpansion=false,monthScenario=false,monthTwoScenario=false,monthFiveScenario=false,preferSupply=true,allowConstructionExpansion=false,focusFacilities=[],focusFreeAwards=[],herbalistGoal=null}={}){
- if(!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>160||!Number.isSafeInteger(maxNodes)||maxNodes<5||maxNodes>100000)throw Error('invalid-forward-bounds');
+ if(!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>(data.campaignAssets?.huntRecoveryEvidence?240:160)||!Number.isSafeInteger(maxNodes)||maxNodes<5||maxNodes>100000)throw Error('invalid-forward-bounds');
  if(!['funded','unlimited'].includes(financeMode))throw Error('invalid-finance-mode');
  const unlimited=financeMode==='unlimited';
+ if(data.campaignAssets?.huntRecoveryEvidence&&!unlimited)throw Error('conditional-hunt-requires-unlimited-finance');
  const initial=campaignStartWorld(data,snapshot);
  if(initial.researched.size||initial.disabled.size||initial.pendingFree)throw Error('nonempty-forward-root');
  const nodes=[],worlds=[],edges=[],index=new Map();
@@ -179,6 +181,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
    // The full deterministic raw recipe is applied atomically. One batch per
    // recipe is a declared finite exploration bound, not an engine restriction.
    if(supplyPlanner)actions.push(...supplyPlanner(w));
+   actions.push(...huntRecoveryActions(w,data));
    if(manufacturing&&!supplyPlanner)for(const [recipe,r] of recipes){
     if(w.forwardManufactureCounts?.[recipe]||!r.requires.every(k=>active(w,k))||!r.functions.every(k=>w.baseFunctions.has(k))||(!unlimited&&w.funds<r.cost))continue;
     if(Object.entries(r.materials).some(([k,v])=>(w.items[k]||0)<v))continue;
@@ -223,6 +226,12 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
    if(stages){
     if(!stage)return false;
     if(pending)return a.type==='freeResearch'&&a.source===stage.research&&a.research===stageAward;
+    if(stage.hunt){
+     if(n.availableResearch.includes(stage.research))return a.type==='research'&&a.id===stage.research;
+     if(actions.some(x=>x.type==='manufactureBundle'&&x.recipe===stage.recipe))return a.type==='manufactureBundle'&&a.recipe===stage.recipe;
+     if(n.availableResearch.includes(stage.prepResearch)&&!active(w,stage.prepResearch))return a.type==='research'&&a.id===stage.prepResearch;
+     return a.type==='recoverHuntCorpse'&&a.deployment===stage.hunt;
+    }
     if(['research','repeatResearch'].includes(a.type))return a.id===stage.research;
     return a.type==='manufactureBundle'&&a.recipe===stage.recipe&&!n.availableResearch.includes(stage.research);
    }
@@ -255,6 +264,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   difficulty:snapshot.difficulty,regions:snapshot.regions??null,countries:snapshot.countries??null,sourceMetadataSha256:snapshot.sourceFingerprint,
   limits:{maxDepth,maxNodes,depthUnit:'actions',captainEvent:captainEvent??null,policy},
   excluded:[samplePurchases?'non-purchase sample acquisition and purchase cost/delivery':'physical sample acquisition beyond starting inventory and research grants',construction?'alternative facility placements, replacements, funding and full calendar':'facility construction',fixedItems?'events outside selected fixed bundles and research routes':'events outside selected routes',missions?'missions outside indexed fixed loot; tactical victory, transport and recovery':'mission rewards',manufacturing?'unconfigured repeat batches, special/random recipes and manufacturing workforce/calendar':'manufacturing','native research duration and event scheduler','economy and full base simulation',...(monthScenario?['month-one rating zero explicitly assumed; native monthly events, income and calendar not replayed']:[]),...(unlimited?['affordability excluded on newly tagged paid actions; historical balances and event predicates preserved']:[]),...(manufactureFocus==='research'?['manufacturing without a currently missing research sample; intermediate material chains not exhaustive']:[]),...(fixedEventFilter?['fixed events outside selected filter']:[]),...(supplyPlanner?['supply exploration limited to declared targets and six intermediate recipe levels; declared per-recipe batch bounds']:[])],
+  ...(data.campaignAssets?.huntRecoveryEvidence?{conditionalHuntScope:'selected corpse recovery assumptions only; transport purchase and native mission, combat, scoring, losses and calendar not simulated'}:{}),
   ...(herbalistGoal?{herbalistGoal,herbalistStates,herbalistReadyStates:herbalistStates.filter(x=>x.ready).map(x=>x.id)}:{}),
   initialMenu:nodes[0].availableResearch,firstBranches,nodes,edges,
   continuation:resume?{previousStates,previousEdges,newStates:nodes.length-previousStates,newEdges:edges.length-previousEdges,previousGraphHash:digest(resume),addedSupplyTargets,addedEventRoutes,addedFixedEvents,addedMonthScenario,addedMonthTwoScenario,addedMonthFiveScenario,addedConstruction,focusFacilities,focusFreeAwards,focusNodes,priorityResearch,priorityOnly,preferSupply,visitedThisRun,deferredPreviousStates:queue?previousStates-[...queued].filter(id=>id<previousStates).length:0}:null,
