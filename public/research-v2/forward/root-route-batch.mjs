@@ -30,11 +30,24 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
     if(rootIds!==null&&!rootIds.includes(root.id))continue;
     if(!tree.prelude.length&&commonPrelude.length)tree.prelude=copy(commonPrelude);
     if(root.conditional&&!assumeRootFunctions){tree.rootStatus='blocked-root';continue;}
-    if(!tree.prelude.length&&root.conditional){
+    if(root.conditional&&!tree.nodes.length&&tree.rootStatus!=='rejected-root'&&!tree.prelude.some(p=>p.reason==='Conditional starting-base function; acquisition not established')){
       const functions=root.missing?.functions||[];
       if(!functions.length){tree.rootStatus='blocked-root';continue;}
-      tree.prelude=[{type:'externalInputs',functions,items:{},assumption:true,reason:'Conditional starting-base function; acquisition not established'}];
+      tree.prelude=[...copy(commonPrelude),{type:'externalInputs',functions,items:{},assumption:true,reason:'Conditional starting-base function; acquisition not established'}];
     }
+    // Exact full-world equivalence; never collapse differing free-award order or resources.
+    // Only opt in for lab/free-only routes; history-sensitive external steps are excluded.
+    const canonical=v=>{
+      if(v instanceof Set)return ['Set',[...v].map(canonical).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))];
+      if(v instanceof Map)return ['Map',[...v].map(([k,x])=>[canonical(k),canonical(x)]).sort((a,b)=>JSON.stringify(a[0]).localeCompare(JSON.stringify(b[0])))];
+      if(Array.isArray(v))return ['Array',v.map(canonical)];
+      if(v===undefined)return ['Undefined'];
+      if(v&&typeof v==='object')return ['Object',Object.keys(v).sort().map(k=>[k,canonical(v[k])])];
+      return ['Primitive',v];
+    };
+    const deduplicate=options.deduplicate===true;
+    const seen=new Map();
+    const fingerprint=(world,conditional)=>JSON.stringify([conditional,canonical(world)]);
     const byId=id=>{const n=tree.nodes[id];if(!n||n.id!==id)throw Error('Broken checkpoint node '+id);return n};
     function reconstruct(parent){
       const s=newForwardSession(data);
@@ -47,6 +60,11 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       }
       return s;
     }
+    if(deduplicate)for(const n of tree.nodes){
+      const k=fingerprint(reconstruct(n.id).current(),n.conditional);
+      const old=seen.get(k);
+      if(!old||n.depth<old.depth)seen.set(k,n);
+    }
     function add(parent,choice){
       const s=reconstruct(parent),prior=candidates(s),selected=prior.find(c=>key(c)===choice.key);
       if(!selected||!ready(selected)||JSON.stringify(selected.step)!==JSON.stringify(choice.step))throw Error('Checkpoint candidate mismatch '+choice.key);
@@ -56,12 +74,18 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       nextReady.sort((a,b)=>Number(old.has(key(a)))-Number(old.has(key(b)))||order(a,b));
       const opened=next.filter(c=>!old.has(key(c)));
       const counts={};for(const c of next){const k=ready(c)?'executable':c.kind;counts[k]=(counts[k]||0)+1;}
+      const conditional=!!(tree.prelude.length||(parent!==null&&byId(parent).conditional)||selected.conditional||a.trace?.conditional);
+      const signature=deduplicate?fingerprint(world,conditional):null;
+      const equivalent=deduplicate?seen.get(signature):null;
+      if(parent!==null&&equivalent&&equivalent.depth<=byId(parent).depth+1){
+        choice.status='equivalent';choice.equivalentTo=equivalent.id;return;
+      }
       const n={id:tree.nodes.length,parent,depth:parent===null?1:byId(parent).depth+1,step:copy(selected.step),trace:copy(a.trace),
         conditional:!!(tree.prelude.length||(parent!==null&&byId(parent).conditional)||selected.conditional||a.trace?.conditional),
         activeCount:[...world.researched].filter(id=>!world.disabled.has(id)).length,pendingFree:!!world.pendingFree,
         frontierCounts:counts,newlyOpened:opened.map(compact),
         choices:nextReady.map(c=>({key:key(c),step:copy(c.step),conditional:!!c.conditional,status:'pending'}))};
-      tree.nodes.push(n);choice.status='produced';choice.child=n.id;produced++;
+      tree.nodes.push(n);if(deduplicate)seen.set(signature,n);choice.status='produced';choice.child=n.id;produced++;
     }
     if(!tree.nodes.length&&tree.rootStatus!=='rejected-root'){
       const s=reconstruct(null),start=candidates(s).find(c=>key(c)===key(root)&&ready(c));
@@ -82,11 +106,12 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       add(parent.id,choice);
     }
     tree.summary={nodes:tree.nodes.length,addedThisBatch:produced,deepest:tree.nodes.reduce((m,n)=>Math.max(m,n.depth),0),
+      equivalent:tree.nodes.reduce((n,x)=>n+x.choices.filter(c=>c.status==='equivalent').length,0),
       pending:tree.nodes.reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
       depthDeferred:tree.nodes.filter(n=>n.depth>=maxDepth).reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
       discovered:new Set(tree.nodes.flatMap(n=>n.trace.added||[])).size};
   }
-  pack.lastBatch={maxDepth,additionalNodes,selection,rootIds};
+  pack.lastBatch={maxDepth,additionalNodes,selection,rootIds,deduplicate:options.deduplicate===true};
   pack.summary={rootCandidates:roots.length,producedRoots:pack.roots.filter(r=>r.rootStatus==='produced').length,
     nodes:pack.roots.reduce((n,r)=>n+r.nodes.length,0),pending:pack.roots.reduce((n,r)=>n+(r.summary?.pending||0),0),
     distinctDiscovered:new Set(pack.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added||[]))).size};
