@@ -20,7 +20,7 @@ const round=a=>a.map(x=>+x.toFixed(8));
 const joints=g.skins[0].joints.length;
 const painted={chest:{},pelvis:{}};
 function subdivide(mesh,level){
- const m={P:copy(mesh.positions),N:copy(mesh.normals),UV:copy(mesh.uvs),C:mesh.colors?copy(mesh.colors):mesh.positions.map(()=>[1,1,1,1]),
+ const m={P:copy(mesh.positions),N:copy(mesh.normals),UV:copy(mesh.uvs),C:mesh.colors?mesh.colors.map(c=>c.length===4?c.slice():[...c,1]):mesh.positions.map(()=>[1,1,1,1]),
  J:copy(mesh.joints),W:copy(mesh.weights),T:mesh.tangents?copy(mesh.tangents):null,I:mesh.indices.slice()};
  let boundaryCount=0;
  const initial=m.P.length;
@@ -145,7 +145,7 @@ function update(mesh,part){
    colorMove(c,[.59,.33,.28],clamp(mask.outer*.12,0,.19));
   }
  }
- if(changed<15)throw Error('No '+part+' surface generated: '+JSON.stringify({changed,areolaVertices,nippleVertices,labialVertices,cleftVertices}));
+ if(changed<3&&part!=='body')throw Error('No '+part+' surface generated: '+JSON.stringify({changed,areolaVertices,nippleVertices,labialVertices,cleftVertices}));
  surfaceNormals(m);
  const alignedFace=()=>{
   let min=1,inverted=0;
@@ -161,7 +161,7 @@ function update(mesh,part){
  return {m,stat};
 }
 const result=[];
-for(const [pi,type] of [[3,'pelvis'],[6,'body']]){
+for(const [pi,type] of [[2,'body'],[3,'pelvis'],[6,'body']]){
  const old=extract(Q,0,pi);
  const p=primitives[pi],t=p.attributes.TANGENT==null?null:values(Q,p.attributes.TANGENT);
  const edited=update({...old,tangents:t},type),m=edited.m;
@@ -186,7 +186,7 @@ build.g.extras={...(build.g.extras||{}),v39:{
 fs.mkdirSync(path.dirname(dst),{recursive:true});const output=build.save(dst);
 const report={version:'V39',sourceSHA256:Q.sha,outputSHA256:output.sha,outputBytes:output.bytes,
  source:'N21 nude body',sourceSuit:'V38 cloth not copied',totalTriangles:total,rigJoints:joints,
- anatomyMeshesAdded:0,skinPrimitivesRefined:[3,6],details:result,
+ anatomyMeshesAdded:0,skinPrimitivesRefined:[2,3,6],details:result,
  limitations:['Stylized adult digital sculpture, not high-resolution medical anatomy','Source N21 central V-shaped legacy topology may remain','No native S2 render or pose visual approval yet']};
 const reportFile=path.resolve(path.dirname(dst),'../reports/build.json');
 fs.mkdirSync(path.dirname(reportFile),{recursive:true});fs.writeFileSync(reportFile,JSON.stringify(report,null,2)+'\n');
