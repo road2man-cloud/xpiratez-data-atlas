@@ -66,7 +66,7 @@ export function buildManufactureSemantics({manifest,manifestHash,inventory,candi
    if(f.multipleRandomProducts===true)reasons.push('MULTIPLE_RANDOM_PRODUCTS_FLAG_REQUIRES_ENGINE_CONFIRMATION');
    if(f.category==='STR_CRAFT'||f.craft||f.craftProduced||f.specialType||f.spawnedItem||f.producedItem||f.item)reasons.push('SPECIAL_OR_NON_ITEM_OUTPUT');
    if(!fixed.ok)reasons.push('FIXED_OUTPUT_MAP_INVALID');
-   if(draws.some(o=>!o.valid))reasons.push('RANDOM_OUTCOME_MAP_INVALID');
+   if(randomOutcomes.some(o=>!o.valid))reasons.push('RANDOM_OUTCOME_MAP_INVALID');
    if(draws.length&&!positive(total))reasons.push('RANDOM_WEIGHT_TOTAL_INVALID');
    const req=obj(f.requiredItems)?f.requiredItems:{};
    if(!obj(f.requiredItems))reasons.push('REQUIRED_ITEMS_NOT_A_MAP');
@@ -98,7 +98,8 @@ export function buildManufactureSemantics({manifest,manifestHash,inventory,candi
    routeEligibleRecipes:relevant.filter(x=>x.routeEligible).length,recipes:relevant});
  }
  const uniqueRecipes=[...new Map(targets.flatMap(t=>t.recipes).map(r=>[r.recipe,r])).values()];
- const summary={uniqueCandidateRecipes:uniqueRecipes.length,targetItems:targets.length,itemsWithManufactureCandidates:targets.filter(x=>x.candidateRecipes).length,
+ const blockingReasons={};for(const r of uniqueRecipes)for(const reason of r.routeEligibilityReasons){const k=reason.split(':')[0];blockingReasons[k]=(blockingReasons[k]||0)+1;}
+ const summary={uniqueCandidateRecipes:uniqueRecipes.length,unmodeledItemsWithManufactureCandidates:targets.filter(t=>t.unmodeledResearch>0&&t.candidateRecipes>0).length,blockingReasons,targetItems:targets.length,itemsWithManufactureCandidates:targets.filter(x=>x.candidateRecipes).length,
   itemsWithRouteEligibleRecipes:targets.filter(x=>x.routeEligibleRecipes).length,
   candidateRecipes:targets.reduce((n,x)=>n+x.candidateRecipes,0),routeEligibleRecipes:targets.reduce((n,x)=>n+x.routeEligibleRecipes,0),
   defaultSameIdRecipes:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.outputMode.startsWith('DEFAULT_SAME_ID')).length,0),

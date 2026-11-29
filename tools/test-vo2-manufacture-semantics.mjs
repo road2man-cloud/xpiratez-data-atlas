@@ -17,7 +17,7 @@ const build=m=>buildManufactureSemantics({manifest,manifestHash:hash,inventory,c
 test('default same-ID output is a real output and refund applies only to cancellation',()=>{
  const x=build(manufacture([recipe('A',{requires:['R'],requiresBaseFunc:[],requiredItems:{M:1},cost:0,time:5,refund:true})]));
  const r=x.targets[0].recipes[0];assert.equal(r.outputMode,'DEFAULT_SAME_ID_OUTPUT');
- assert.deepEqual(r.fixedOutputs,{A:1});assert.equal(r.refundSemantics,'CANCEL_ONLY');assert.equal(r.routeEligible,true);
+ assert.deepEqual(r.fixedOutputs,{A:1});assert.equal(r.refundSemantics,'CANCEL_ONLY');assert.equal(r.routeEligible,true,JSON.stringify(r.routeEligibilityReasons));
 });
 test('random set bundles every output and is additive to deterministic outputs',()=>{
  const x=build(manufacture([recipe('MIX',{producedItems:{A:2},randomProducedItems:[[1,{A:1,B:3}],[3,{C:2}]],
@@ -25,7 +25,7 @@ test('random set bundles every output and is additive to deterministic outputs',
  const r=x.targets[0].recipes[0];assert.equal(r.outputMode,'EXPLICIT_FIXED_PLUS_RANDOM');
  assert.deepEqual(r.fixedOutputs,{A:2});assert.deepEqual(r.randomOutcomes[0].outputs,{A:1,B:3});
  assert.equal(r.randomOutcomes[0].probability,0.25);assert.equal(x.summary.multiOutputRandomBundles,1);
- assert.equal(r.refundSemantics,'CANCEL_ONLY');assert.equal(r.routeEligible,true);
+ assert.equal(r.refundSemantics,'CANCEL_ONLY');assert.equal(r.routeEligible,true,JSON.stringify(r.routeEligibilityReasons));
 });
 test('unprojected or delayed transfers block route eligibility but retain candidate data',()=>{
  const unprojected=build(manufacture([recipe('A',{time:5,requires:[],requiresBaseFunc:[],requiredItems:{},cost:0})],[]));
@@ -47,3 +47,5 @@ test('reject mismatched source versions and missing required output IDs',()=>{
 });
 
 test('explicit empty fixed output does not invent a same-ID product',()=>{const x=build(manufacture([recipe('A',{producedItems:{},randomProducedItems:[[1,{B:1}]],requires:[],requiresBaseFunc:[],requiredItems:{},time:1})]));assert.equal(x.targets[0].recipes.length,0);assert.deepEqual(x.targets[1].recipes[0].fixedOutputs,{});});
+
+test('invalid random outcome prevents eligibility without losing valid target references',()=>{const x=build(manufacture([recipe('M',{producedItems:{},randomProducedItems:[[1,{A:1}],[1,{UNKNOWN:1}]],requires:[],requiresBaseFunc:[],requiredItems:{},time:1})]));const r=x.targets[0].recipes[0];assert.equal(r.routeEligible,false);assert(r.routeEligibilityReasons.includes('RANDOM_OUTCOME_MAP_INVALID'));assert.equal(x.summary.blockingReasons.RANDOM_OUTCOME_MAP_INVALID,1);});
