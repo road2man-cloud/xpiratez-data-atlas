@@ -177,6 +177,10 @@ if(args.defaultRankEvidence==='1'){
  if(!raw||raw.refNode!=null||raw.rankStrings!=null||raw.allowPromotion===false||indexed?.allowPromotion!==true||indexed.raw?.rankStrings?.length||(standard.soldiers||[]).some(r=>r.type===id))throw Error('default-rank-body-source-mismatch:'+id);
  d.campaignAssets.defaultRankEvidence={[id]:{maxRank:5,archiveSha256,standardSoldiersSha256:createHash('sha256').update(standardBytes).digest('hex'),ruleSha256:files['Piratez.rul'],source:'OXCE 8.7.1 archived source: SoldierRank and SavedGame::handlePromotions; absent custom rankStrings'}};
 }
+if(args.herbalistGeography==='1'){
+ const {buildGeographicFunctionEvidence}=await import('./atlas-v72-geographic-functions.mjs');
+ d.campaignAssets.geographicFunctionEvidence=buildGeographicFunctionEvidence({game,repo,yaml,files,data:d});
+}
 // V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
 let herbalistGoal=null;
 if(args.herbalistGoal==='1'){
@@ -185,7 +189,12 @@ if(args.herbalistGoal==='1'){
  if(createHash('sha256').update(rawBytes).digest('hex')!==files['Piratez_Transformations.rul'])throw Error('herbalist-rule-changed-after-bootstrap');
  const raw=yaml.load(rawBytes.toString('utf8'),{json:true})?.soldierTransformation?.find(t=>t.name==='STR_HERBALIST_TRAINING');
  const {configureHerbalistGoal}=await import('./atlas-v71-herbalist-route.mjs');
- herbalistGoal=configureHerbalistGoal(d,raw,research,files);
+ herbalistGoal=configureHerbalistGoal(d,raw,research,files,{focus:args.herbalistFocus||null});
+ if(herbalistGoal.focusEvents?.includes('STR_SCHOOLBUS_EVENT')){
+  const {buildSchoolbusRoute}=await import('./atlas-v72-schoolbus-route.mjs');
+  const route=buildSchoolbusRoute(d,events,eventScripts,items,files);
+  for(const item of Object.keys(route.items))(fixedItemEvents[item]??=[]).push(route);
+ }
 }
 const {buildBlessingsRoute}=await import('./atlas-v62-blessings-route.mjs');
 const blessingsRoute=buildBlessingsRoute(d,events,eventScripts,items,files);
@@ -259,6 +268,7 @@ if(args.careerOut){
  const b=fs.readFileSync(args.graph),graph=JSON.parse(b);
  if(graph.sourceCommit!==ref||JSON.stringify(graph.sourceFiles)!==JSON.stringify(files))throw Error('graph/bootstrap source mismatch');
  if(graph.herbalistGoal&&(!herbalistGoal||JSON.stringify(graph.herbalistGoal)!==JSON.stringify(herbalistGoal)))throw Error('herbalist-graph-policy-mismatch');
+ if(graph.geographicFunctionEvidence&&JSON.stringify(graph.geographicFunctionEvidence)!==JSON.stringify(d.campaignAssets.geographicFunctionEvidence))throw Error('geographic-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
  if(args.growthSearch==='1'){

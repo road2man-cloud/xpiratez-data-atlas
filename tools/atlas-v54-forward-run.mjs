@@ -165,6 +165,10 @@ if(args.forwardManufacture==='1'){
  }
 }
 d.campaignAssets={sourceFingerprint:d.meta.source.metadataSha256,facilities,items,researchGrants,missionLoot,fixedItemEvents,deterministicManufacture};
+if(args.herbalistGeography==='1'){
+ const {buildGeographicFunctionEvidence}=await import('./atlas-v72-geographic-functions.mjs');
+ d.campaignAssets.geographicFunctionEvidence=buildGeographicFunctionEvidence({game,repo,yaml,files,data:d});
+}
 // V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
 let herbalistGoal=null;
 if(args.herbalistGoal==='1'){
@@ -173,7 +177,12 @@ if(args.herbalistGoal==='1'){
  if(createHash('sha256').update(rawBytes).digest('hex')!==files['Piratez_Transformations.rul'])throw Error('herbalist-rule-changed-after-bootstrap');
  const raw=yaml.load(rawBytes.toString('utf8'),{json:true})?.soldierTransformation?.find(t=>t.name==='STR_HERBALIST_TRAINING');
  const {configureHerbalistGoal}=await import('./atlas-v71-herbalist-route.mjs');
- herbalistGoal=configureHerbalistGoal(d,raw,research,files);
+ herbalistGoal=configureHerbalistGoal(d,raw,research,files,{focus:args.herbalistFocus||null});
+ if(herbalistGoal.focusEvents?.includes('STR_SCHOOLBUS_EVENT')){
+  const {buildSchoolbusRoute}=await import('./atlas-v72-schoolbus-route.mjs');
+  const route=buildSchoolbusRoute(d,events,eventScripts,items,files);
+  for(const item of Object.keys(route.items))(fixedItemEvents[item]??=[]).push(route);
+ }
 }
 const {buildBlessingsRoute}=await import('./atlas-v62-blessings-route.mjs');
 const blessingsRoute=buildBlessingsRoute(d,events,eventScripts,items,files);
@@ -215,6 +224,7 @@ if(args.forwardOut){
  // commit identity and a full state-hash replay by buildCampaignForwardTree.
  // Preserve the original graph provenance rather than relabeling it.
  if(args.forwardResumeSourceCommit&&!rebasedFrom)throw Error('unused-forward-resume-source-commit');
+ if(resume?.geographicFunctionEvidence&&JSON.stringify(resume.geographicFunctionEvidence)!==JSON.stringify(d.campaignAssets.geographicFunctionEvidence))throw Error('forward-resume-geographic-evidence-mismatch');
  const eventRoutes=[];
  if(args.forwardBlessings==='1')eventRoutes.push(blessingsRoute);
  if(args.forwardSchoolEvent==='1')eventRoutes.push(schoolRoute);
@@ -241,7 +251,7 @@ if(args.forwardOut){
  if(herbalistGoal&&(args.forwardManufactureFocus!=='supply'||args.forwardConstruction!=='1'))throw Error('herbalist-goal-requires-supply-and-construction');
  const merge=(arg,extra)=>[...new Set([...(arg?arg.split(','):[]),...(extra||[])])];
  const result=buildCampaignForwardTree(d,snapshot,{herbalistGoal,resume,eventRoutes,financeMode:args.forwardFinanceMode||'unlimited',allowSupplyExpansion:args.forwardAllowSupplyExpansion==='1'||!!herbalistGoal,allowEventExpansion:args.forwardAllowEventExpansion==='1',monthScenario:args.forwardMonthScenario==='1',monthTwoScenario:args.forwardMonthTwoScenario==='1',monthFiveScenario:args.forwardMonthFiveScenario==='1',preferSupply:args.forwardPreferSupply!=='0',allowConstructionExpansion:args.forwardAllowConstructionExpansion==='1',focusFacilities:merge(args.forwardFocusFacilities,herbalistGoal?.focusFacilities),focusFreeAwards:args.forwardFocusFreeAwards?.split(',')??[],samplePurchases:args.forwardPurchases==='1',fixedItems:args.forwardFixedItems==='1',construction:args.forwardConstruction==='1',manufacturing:args.forwardManufacture==='1',missions:args.forwardMissions==='1',manufactureFocus:args.forwardManufactureFocus||'all',supplyTargets:merge(args.forwardSupplyTargets,herbalistGoal?.supplyTargets),fixedEventFilter:args.forwardFixedEventFilter?args.forwardFixedEventFilter.split(','):null,focusNodes:args.forwardFocusNodes?args.forwardFocusNodes.split(',').map(Number):null,priorityResearch:merge(args.forwardPriorityResearch,herbalistGoal?.priorityResearch),priorityOnly:args.forwardPriorityOnly==='1',maxDepth:Number(args.forwardDepth??5),maxNodes:Number(args.forwardNodes??600),captainEvent:args.forwardCaptain==='1'?{event:'STR_CAPTAIN_PERSONALITY_TEST',script:'STR_CAPTAIN_PERSONALITY_TEST',research:'STR_CAPTAIN_PERSONALITY_TEST'}:null});
- const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,...(rebasedFrom?{sourceRebase:{previousSourceCommit:rebasedFrom,newSourceCommit:ref,previousGraphSha256:createHash('sha256').update(fs.readFileSync(args.forwardResume)).digest('hex'),replayedStates:resume.nodes.length,gameCertified:false}}:{}),initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
+ const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,...(d.campaignAssets.geographicFunctionEvidence?{geographicFunctionEvidence:d.campaignAssets.geographicFunctionEvidence}:{}),...(rebasedFrom?{sourceRebase:{previousSourceCommit:rebasedFrom,newSourceCommit:ref,previousGraphSha256:createHash('sha256').update(fs.readFileSync(args.forwardResume)).digest('hex'),replayedStates:resume.nodes.length,gameCertified:false}}:{}),initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
  fs.writeFileSync(args.forwardOut+'.tmp',content);fs.renameSync(args.forwardOut+'.tmp',args.forwardOut);
  console.log(JSON.stringify(result.summary));process.exit(0);
 }

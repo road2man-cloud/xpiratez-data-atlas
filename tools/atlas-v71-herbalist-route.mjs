@@ -6,7 +6,7 @@ const ID='STR_HERBALIST_TRAINING';
 const HASH='de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba';
 const arr=x=>Array.isArray(x)?x:[];
 const ordered=x=>JSON.stringify(Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b)));
-export function configureHerbalistGoal(data,raw,research,files){
+export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
  const expected={STR_APPLE:10,STR_MEDI_KIT:10,STR_SECTOWEED:10};
  const t=data.transformations.find(t=>t.id===ID),a=data.campaignAssets;
  if(files['Piratez_Transformations.rul']!==HASH||!raw||raw.name!==ID||
@@ -18,6 +18,33 @@ export function configureHerbalistGoal(data,raw,research,files){
     raw.soldierBonusType!=='STR_NEKO_CLASS_HERBALIST_BONUS'||
     !t||!arr(t.requires).includes(ID)||!arr(t.allowedSoldierTypes).includes('STR_SOLDIER_NEKOMIMI')||
     !research[ID]||!a||a.sourceFingerprint!==data.meta.source.metadataSha256)throw Error('herbalist-source-mismatch');
+ // Focus is a scheduling policy, not a claim that omitted alternatives are impossible.
+ if(focus!==null){
+  if(!['library','library-study'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
+  const priorityResearch=['STR_HERBALIST_TRAINING','STR_REJECT_THE_POWER','STR_SCHOOL_BOOKS_ITEM','STR_SCHOOL_BOOKS','STR_OLD_BOOKS','STR_LIBRARY','STR_SCHOOLING_2'];
+  const focusFacilities=['STR_LIBRARY'];
+  const supplyTargets=[];
+  if(focus==='library-study'){
+   const p=a.facilities.STR_PERSONAL_LABS,wire=purchaseRequirements(data,'STR_SC_WIRE');
+   if(!p||!arr(p.provideBaseFunc).includes('STUDY')||!arr(p.requiresBaseFunc).includes('CPU')||
+      !arr(p.requires).includes('STR_PERSONAL_LABS')||facilityMaterials(p).STR_SC_WIRE!==25||
+      !wire?.research.includes('STR_CONTACT_GENERAL_SUPPLIES')||
+      !data.researchRules.STR_SC_WIRE?.destroyItem)throw Error('herbalist-study-focus-source-mismatch');
+   priorityResearch.push('STR_PERSONAL_LABS','STR_SC_WIRE');
+   focusFacilities.push('STR_PERSONAL_LABS');
+   supplyTargets.push('item:STR_SC_WIRE:26');
+  }
+  const focusEvents=['STR_SCHOOLBUS_EVENT'];
+  const school=data.researchRules.STR_SCHOOL_BOOKS_ITEM,lib=a.facilities.STR_LIBRARY;
+  if(priorityResearch.some(k=>!data.researchRules[k])||school.lookup!=='STR_SCHOOL_BOOKS'||
+    !school.needItem||!arr(lib?.provideBaseFunc).includes('LIB')||!arr(lib.requires).includes('STR_LIBRARY')||
+    !arr(data.researchRules.STR_SCHOOLING_2.requiresBaseFunc).includes('LIB'))throw Error('herbalist-library-focus-source-mismatch');
+  return {id:ID,body:'STR_SOLDIER_NEKOMIMI',resultBody:raw.producedSoldierType,sourceSha256:HASH,
+   directResearch:[...raw.requires],requiredFunctions:[...raw.requiresBaseFunc],requiredItems:expected,cost:raw.cost,recoveryTime:raw.recoveryTime,
+   forbiddenPreviousTransformations:[...raw.forbiddenPreviousTransformations],
+   focus,priorityResearch,focusFacilities,focusEvents,supplyTargets,relevantRecipes:[],repeatManufactureLimits:{},
+   unmodeled:['other herbalist prerequisites and supply routes intentionally deferred'],status:'bounded-library-subgoal-not-reachability-proof'};
+ }
  const priority=new Set(),functions=new Set(),facilities=new Set(),stock=new Map(),recipes=new Set(),missing=new Set();
  const recipeLimits={...(a.repeatManufactureLimits||{})},seenItems=new Map();
  const addResearch=id=>{

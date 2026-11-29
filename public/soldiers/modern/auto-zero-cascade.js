@@ -205,7 +205,7 @@ export function inspectInvariantAutoZeroCascade(data,sourceId,initial={},opts={}
   const unknown=[...new Set(Object.values(data?.researchRules||{})
     .filter(rule=>Number(rule.cost)===0)
     .flatMap(rule=>arr(rule.requiresBaseFunc)))]
-    .filter(id=>!initial.baseFunctions.has(id)).sort(ordinal);
+    .filter(id=>!initial.baseFunctions.has(id)&&opts.geographicFunctionsAbsent!==true).sort(ordinal);
   const limit=8;
   if(unknown.length>limit)return {kind:"unverified",source:sourceId,
     reason:"미확인 기지 기능 조합 수가 완전 탐색 제한을 초과",unknownFunctions:unknown};

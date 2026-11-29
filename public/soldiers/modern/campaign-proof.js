@@ -95,13 +95,17 @@ function grantResearch(world,id,data,method="research",options={}){
       world.baseFunctions instanceof Set &&
       (world.activeResearch instanceof Set||speculativeAuto) &&
       result.repeatRun!==true){
+    const geo=data.campaignAssets?.geographicFunctionEvidence;
+    const geographicFunctionsAbsent=geo?.schema==='ATLAS_GEOGRAPHIC_FUNCTION_ABSENCE_V1'&&
+      geo.noProvidedFunctions===true&&geo.sourceFingerprint===world.sourceFingerprint&&
+      data.campaignAssets.sourceFingerprint===world.sourceFingerprint;
     const chain=speculativeAuto?
       inspectAutoZeroCascade(data,id,beforeResearch,{
         inventoryKnown:world.autoZeroEvidence===true||world.inventoryKnown===true,
         functionsKnown:world.baseFunctionsKnown===true,
         activeResearchKnown:world.activeResearch instanceof Set,maxSteps:180}):
       inspectInvariantAutoZeroCascade(data,id,beforeResearch,{
-        inventoryKnown:true,activeResearchKnown:true,maxSteps:180});
+        inventoryKnown:true,activeResearchKnown:true,maxSteps:180,geographicFunctionsAbsent});
     // A strict replay must never choose one guessed country/region value.
     // The hypothetical pass remains conditional and cannot upgrade proof.
     if(chain.kind!=="conditional"||chain.incomplete||!chain.finalState)

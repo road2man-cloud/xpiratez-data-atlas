@@ -123,7 +123,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
  if(!Array.isArray(focusFacilities)||focusFacilities.some(id=>!facilityRules(data)[id]))throw Error('invalid-forward-focus-facilities');
  const focusFacilitySet=new Set(focusFacilities);
  if(!Array.isArray(focusFreeAwards)||focusFreeAwards.some(id=>!data.researchRules[id])||focusFreeAwards.length&&!priorityOnly)throw Error('invalid-forward-focus-free-awards');
- const preferred=a=>['buildFacility','finishFacility'].includes(a.type)?(focusFacilitySet.size?focusFacilitySet.has(a.id):priority.has(a.id)):priority.has(a.id||a.research)||['conditionalMonth','conditionalNextMonth','conditionalMonthFive'].includes(a.type)||a.type==='acquireEventItems'&&priority.has(a.item)||a.type==='freeResearch'&&priority.has(a.source)||preferSupply&&!!supplyPlanner&&['manufactureBundle','acquireFundedPurchase'].includes(a.type);
+ const preferred=a=>['buildFacility','finishFacility'].includes(a.type)?(focusFacilitySet.size?focusFacilitySet.has(a.id):priority.has(a.id)):priority.has(a.id||a.research)||['conditionalMonth','conditionalNextMonth','conditionalMonthFive'].includes(a.type)||a.type==='acquireEventItems'&&(priority.has(a.item)||herbalistGoal?.focusEvents?.includes(a.event))||a.type==='freeResearch'&&priority.has(a.source)||preferSupply&&!!supplyPlanner&&['manufactureBundle','acquireFundedPurchase'].includes(a.type);
  const queue=focusNodes===null?null:[...new Set(focusNodes)];
  const queued=new Set(queue||[]);
  const oldOutgoing=new Map();
