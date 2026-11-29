@@ -1,0 +1,41 @@
+name: XPZ3D F11 V69 articulation weights
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v69-articulation-weights.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36kz-chest-center-shape-20261128
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130
+            experimental/xpz3d/f11/r36hw-v68-joint-strain-20261130
+            experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and compact
+        run: |
+          node experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/source/build.cjs experimental/xpz3d/f11/r36hw-v68-joint-strain-20261130/output/R36HW_F11_V68_JOINT_STRAIN_2098.glb experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/intermediate/V69_RAW.glb
+          node experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/source/package.cjs experimental/xpz3d/f11/r36hw-v68-joint-strain-20261130/output/R36HW_F11_V68_JOINT_STRAIN_2098.glb experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/intermediate/V69_RAW.glb experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/output/R36HW_F11_V69_ARTICULATION_WEIGHTS_2098.glb
+      - name: Publish model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/output experimental/xpz3d/f11/r36hw-v69-articulation-weights-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V69 articulation weights"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
+          fi
