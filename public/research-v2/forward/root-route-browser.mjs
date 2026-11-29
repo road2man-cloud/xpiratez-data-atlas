@@ -1,5 +1,5 @@
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
-const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','missionResearch','advanceMonth','manufacture']);
+const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward']);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validateRootPack(pack,data){
   if(pack?.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||
@@ -54,7 +54,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   const field=(parent,txt,tag)=>el(el(parent,'label',txt+' '),tag);
   const opt=(sel,value,txt)=>{const e=el(sel,'option',txt);e.value=String(value);return e;};
   const label=id=>name(id)+' · '+id;
-  const stepText=s=>s.type==='manufacture'?'제조: '+label(s.item)+' ×'+s.count+' / '+s.recipe:s.type==='externalInputs'?'외부 자원 확보 가정: '+[...(s.functions||[]),...Object.entries(s.items||{}).map(([k,v])=>name(k)+' ×'+v),...(s.funds?['자금 $'+s.funds.toLocaleString('ko-KR')]:[])].join(', '):
+  const stepText=s=>s.type==='collectItemReward'?'고정 아이템 보상 수령 가정: '+label(s.source):s.type==='manufacture'?'제조: '+label(s.item)+' ×'+s.count+' / '+s.recipe:s.type==='externalInputs'?'외부 자원 확보 가정: '+[...(s.functions||[]),...Object.entries(s.items||{}).map(([k,v])=>name(k)+' ×'+v),...(s.funds?['자금 $'+s.funds.toLocaleString('ko-KR')]:[])].join(', '):
     s.type==='campaignContext'?'시작 난이도 가정: '+s.difficulty:
     (s.type==='freeResearch'?'무료 지급: ':s.type==='eventResearch'?'이벤트 지급 가정: ':s.type==='missionResearch'?'임무 승리 가정: ':'연구 단계: ')+label(s.research||s.id||s.type)+(s.event||s.deployment?' · 출처 '+(s.event||s.deployment)+' / '+s.script:'');
   el(host,'h2','시작 연구별 생산 경로');
@@ -141,6 +141,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     for(const x of rootNodePath(tree,id)){
       const line=el(history,'li',stepText(x.step)+(x.conditional?' · 조건부':''));
       if(x.step.type==='externalInputs'&&x.step.reason)el(line,'div',x.step.reason);
+      if(x.step.type==='collectItemReward')for(const note of x.trace.notes)el(line,'div',note);
       for(const [k,title] of [['added','완료'],['removed','제거'],['closed','폐쇄'],['reopened','재활성화']])
         if(x.trace[k].length)el(line,'div',title+': '+x.trace[k].map(name).join(' / '));
     }
