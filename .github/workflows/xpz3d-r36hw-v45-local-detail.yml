@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/source/**'
+      - 'experimental/xpz3d/f11/r36kz-chest-center-shape-20261128/source/glb_io.cjs'
       - '.github/workflows/xpz3d-r36hw-v45-local-detail.yml'
   workflow_dispatch:
 permissions:
@@ -23,17 +24,23 @@ jobs:
             experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/output/R36HW_F11_ATHLETIC_SUIT_V38_ASYMMETRIC_MANUAL_SCULPT.glb \
             experimental/xpz3d/f11/r36hw-v44-v38-direct-skin-20261130/output/R36HW_F11_V44_V38_DIRECT_SKIN_ANATOMY.glb \
             experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/output/R36HW_F11_V45_LOCAL_ANATOMY.glb
+      - name: Render real V45 model details in the internal runner
+        run: |
+          node experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/output/R36HW_F11_V45_LOCAL_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/captures
       - uses: actions/upload-artifact@v4
         with:
           name: R36HW-F11-V45-LOCAL-DETAIL
           path: |
             experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/output/*.glb
             experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/captures/*
       - name: Publish V45 GLB and measurements
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/output experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/reports
+          git add experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/output experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/reports experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/captures
           if ! git diff --cached --quiet; then
             git commit -m "build(xpz3d): publish V45 conforming anatomical sculpt GLB"
             git pull --rebase origin main
