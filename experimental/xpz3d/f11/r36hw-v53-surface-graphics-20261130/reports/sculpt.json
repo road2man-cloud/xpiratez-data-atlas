@@ -1,0 +1,25 @@
+{
+  "version": "V53",
+  "inputSHA256": "cdff0540a9ae2fd9e24ade08b5987dd159d8d2d27a6ace1d530d078c56612b61",
+  "rawOutputSHA256": "3106c44f3f297a261e67e38b9eee212440190ce6320785da4989a9e18f6d2c39",
+  "rawOutputBytes": 39358944,
+  "mainPrimitiveTriangles": 496769,
+  "originalVertices": 250387,
+  "changedNormals": 203389,
+  "coloredVertices": 203389,
+  "updatedTangents": 203389,
+  "creaseVertices": 4048,
+  "sideVertices": 81618,
+  "centralCoverageWarning": "none",
+  "maximumNormalAngleDegrees": 7.397692940485881,
+  "meanNormalAngleDegrees": 0.5759041225833621,
+  "joints": 63,
+  "addedPrimitives": 0,
+  "positionsChanged": false,
+  "indicesChanged": false,
+  "alphaBlendingRequired": false,
+  "limitations": [
+    "Changes normals and pigment, not the silhouette of broad original thigh polygons",
+    "This is a static-bind-pose GLB, native S2 render remains separate"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": "V53",
+  "sourceV48SHA256": "cdff0540a9ae2fd9e24ade08b5987dd159d8d2d27a6ace1d530d078c56612b61",
+  "rawSculptSHA256": "3106c44f3f297a261e67e38b9eee212440190ce6320785da4989a9e18f6d2c39",
+  "outputSHA256": "2475adaa693b1e945e39ee0f877677b839dc8da4da1da688df7a69aefe6f7699",
+  "outputBytes": 28341344,
+  "savedBytes": 11017600,
+  "liveAccessors": 42,
+  "comparedBufferViewHashes": 46,
+  "unchangedTriangles": 496769,
+  "rigJoints": 63,
+  "primitives": 6,
+  "changedNormals": 203389,
+  "coloredVertices": 203389,
+  "updatedTangents": 203389,
+  "creaseVertices": 4048,
+  "maximumNormalAngleDegrees": 7.397692940485881,
+  "movedVertices": 0,
+  "newPrimitives": 0,
+  "opaqueMaterialPreserved": true,
+  "baselineGeometryUnchanged": true,
+  "note": "V48 compact binary repacker reused on V53 RAW; source model is V48, not V47."
+}
