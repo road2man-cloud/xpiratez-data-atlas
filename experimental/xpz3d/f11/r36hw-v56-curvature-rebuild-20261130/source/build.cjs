@@ -156,8 +156,7 @@ for(const key of splitEdges){
 }
 function getEdgePoints(u,v){
  const k=edgeKey(u,v),forward=u<v;
- const ids=[1,2].map(step=>edgeIds.get(k+':'+(forward?step:3-step)));
- return forward?ids:ids.reverse();
+ return [1,2].map(step=>edgeIds.get(k+':'+(forward?step:3-step)));
 }
 const boundaries=new Array(faceCount);
 for(let f=0;f<faceCount;f++){
