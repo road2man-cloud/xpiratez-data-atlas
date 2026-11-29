@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R36HW F11 V37 / V38 model viewer</title>
+<style>
+:root{color-scheme:dark;font:14px system-ui,sans-serif}*{box-sizing:border-box}
+body{margin:0;background:#161b20;color:#ebebe9}header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 17px;background:#23282e}
+strong{font-size:17px}select,button{border:1px solid #59626d;border-radius:7px;background:#303840;color:inherit;padding:8px;cursor:pointer}
+button:focus,select:focus{outline:2px solid #e3b68f}main{position:relative;height:calc(100dvh - 88px);min-height:380px}
+canvas{display:block;width:100%;height:100%}#help{position:absolute;bottom:13px;left:15px;background:#161b20e8;padding:11px;border-radius:7px;font-size:12px;max-width:500px}
+#status{color:#f0c99c;min-width:160px}label{display:flex;align-items:center;gap:6px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}</script>
+</head><body>
+<header>
+ <strong>R36HW F11 모델 비교</strong>
+ <label>버전 <select id="model"><option value="v38">V38 · 직접 조형</option><option value="v37">V37 · 이전 버전</option></select></label>
+ <button data-view="front">정면</button><button data-view="quarter">45°</button><button data-view="side">측면</button>
+ <label><input id="wire" type="checkbox"> 와이어프레임</label>
+ <span id="status">모델 불러오는 중</span>
+</header>
+<main><div id="viewport" style="width:100%;height:100%"></div><div id="help">마우스 드래그로 회전 · 휠로 확대/축소. 카메라의 기준점은 전면 중심부입니다. 파일은 GitHub Pages 또는 HTTP 서버로 열어야 합니다. 이 페이지는 S2 렌더러가 아닌 Three.js 실시간 비교 뷰어입니다.</div></main>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const paths={
+ v38:'./output/R36HW_F11_ATHLETIC_SUIT_V38_ASYMMETRIC_MANUAL_SCULPT.glb',
+ v37:'../r36hw-athletic-v37-hand-finished-20261129/output/R36HW_F11_ATHLETIC_SUIT_V37_HAND_FINISHED.glb'
+};
+const canvasParent=document.getElementById('viewport'),status=document.getElementById('status');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#252b31');
+const camera=new THREE.PerspectiveCamera(38,1,.01,30);camera.up.set(0,0,1);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+canvasParent.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe8eefc,0x635044,2.4));
+const light=new THREE.DirectionalLight(0xffe2c9,2.4);light.position.set(-1,1.4,2);scene.add(light);
+const fill=new THREE.DirectionalLight(0xd1e7ff,1.2);fill.position.set(1,-.7,1);scene.add(fill);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.target.set(0,0,.89);controls.minDistance=.09;controls.maxDistance=5;
+function view(which='front'){
+ const dist=.84;const target=controls.target;
+ if(which==='front')camera.position.set(0,dist,target.z);
+ else if(which==='quarter')camera.position.set(dist*.65,dist*.77,target.z+.12);
+ else camera.position.set(dist,0,target.z);
+ camera.lookAt(target);controls.update();
+}
+view();
+const loader=new GLTFLoader(),cache=new Map();let current=null,token=0;
+function wireframe(){
+ const on=document.getElementById('wire').checked;
+ if(!current)return;
+ current.traverse(o=>{if(!o.isMesh)return;if(!o.userData.originalMaterial)o.userData.originalMaterial=o.material;
+  if(on){
+   let materials=Array.isArray(o.userData.originalMaterial)?o.userData.originalMaterial:[o.userData.originalMaterial];
+   o.material=materials.map(m=>{const c=m.clone();c.wireframe=true;return c;});
+   if(!Array.isArray(o.userData.originalMaterial))o.material=o.material[0];
+  }else{o.material=o.userData.originalMaterial;}
+ });
+}
+async function changeModel(){
+ const choice=document.getElementById('model').value,request=++token;status.textContent='GLB 읽는 중…';
+ try{
+  let object=cache.get(choice);
+  if(!object){const gltf=await loader.loadAsync(paths[choice]);object=gltf.scene;cache.set(choice,object);}
+  if(request!==token)return;
+  if(current)scene.remove(current);current=object;scene.add(object);wireframe();
+  let triangles=0,meshes=0;object.traverse(o=>{if(o.isMesh){meshes++;const geometry=o.geometry;triangles+=geometry.index?geometry.index.count/3:geometry.attributes.position.count/3;}});
+  status.textContent=choice.toUpperCase()+' · '+meshes+'개 메시 · '+Math.round(triangles).toLocaleString()+'△';
+ }catch(e){status.textContent='모델 로딩 실패. 웹 서버/Pages 경로 확인';console.error(e);}
+}
+document.getElementById('model').addEventListener('change',changeModel);
+document.getElementById('wire').addEventListener('change',wireframe);
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
+function resize(){const w=canvasParent.clientWidth,h=canvasParent.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(canvasParent);resize();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();changeModel();
+</script></body></html>
