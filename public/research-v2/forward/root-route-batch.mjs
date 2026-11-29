@@ -1,7 +1,9 @@
 // Incremental source-bound route production. Only the shared verifier can mutate research state.
 export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
   const {makeForwardIndex,forwardCandidates,newForwardSession}=adapter;
-  const {maxDepth=24,additionalNodes=24,assumeRootFunctions=false}=options;
+  const {maxDepth=24,additionalNodes=24,assumeRootFunctions=false,selection='deepest',rootIds=null}=options;
+  const initialFunctions=[...new Set(options.initialFunctions||[])].sort();
+  if(!['deepest','coverage'].includes(selection)||initialFunctions.some(x=>typeof x!=='string'||!x)||rootIds!==null&&!Array.isArray(rootIds))throw Error('Invalid scenario options');
   for(const [k,n] of Object.entries({maxDepth,additionalNodes}))if(!Number.isSafeInteger(n)||n<1||n>1200)throw Error('Invalid '+k);
   const index=makeForwardIndex(data), copy=x=>JSON.parse(JSON.stringify(x));
   const key=c=>JSON.stringify([c.kind,c.id,c.source??null,c.script??null]);
@@ -9,18 +11,24 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
   const candidates=s=>forwardCandidates(index,s.current()).sort(order);
   const compact=c=>({id:c.id,kind:c.kind,conditional:!!c.conditional,...(c.missing?{missing:c.missing}:{}),...(c.source?{source:c.source}:{}),...(c.script?{script:c.script}:{})});
   const ready=c=>c.kind==='free'||c.kind==='lab'&&!c.conditional;
-  const all=candidates(newForwardSession(data));
+  const base=newForwardSession(data);
+  const commonPrelude=initialFunctions.length?[{type:'externalInputs',functions:initialFunctions,items:{},assumption:true,reason:'Campaign start base functions scenario; observed initial options, actual initial base layout not established'}]:[];
+  for(const step of commonPrelude){const a=base.append(step);if(!a.ok)throw Error('Initial functions: '+a.reason);}
+  const all=candidates(base);
   const labs=all.filter(c=>c.kind==='lab'), roots=labs.filter(c=>!Object.keys(c.missing?.items||{}).length);
   const pack=previous?copy(previous):{schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:data.meta.mod.version,
     sourceHashes:data.meta.source.rules,engineRevision:options.engineRevision??null,actualGameCertified:false,exhaustive:false,
-    policy:{assumeRootFunctions,externalAcquisition:'not synthesized',ordering:'deepest pending branch; newly opened executable candidates first'},
+    policy:{assumeRootFunctions,initialFunctions,externalAcquisition:'not synthesized',ordering:'newly opened executable candidates first'},
     excludedInitialSpecimenCount:labs.length-roots.length,roots:roots.map(c=>({root:compact(c),prelude:[],nodes:[],rootStatus:'pending',rejected:[]}))};
   if(pack.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||
     JSON.stringify(pack.sourceHashes)!==JSON.stringify(data.meta.source.rules)||
     pack.engineRevision!==(options.engineRevision??null)||pack.policy.assumeRootFunctions!==assumeRootFunctions||
+    JSON.stringify(pack.policy.initialFunctions||[])!==JSON.stringify(initialFunctions)||
     JSON.stringify(pack.roots.map(r=>r.root))!==JSON.stringify(roots.map(compact)))throw Error('Checkpoint source or scenario mismatch');
   for(let ri=0;ri<roots.length;ri++){
     const root=roots[ri],tree=pack.roots[ri];let produced=0;
+    if(rootIds!==null&&!rootIds.includes(root.id))continue;
+    if(!tree.prelude.length&&commonPrelude.length)tree.prelude=copy(commonPrelude);
     if(root.conditional&&!assumeRootFunctions){tree.rootStatus='blocked-root';continue;}
     if(!tree.prelude.length&&root.conditional){
       const functions=root.missing?.functions||[];
@@ -62,17 +70,23 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       add(null,choice);tree.rootStatus=choice.status==='produced'?'produced':'rejected-root';
     }
     while(produced<additionalNodes&&tree.nodes.length){
-      const parent=tree.nodes.filter(n=>n.depth<maxDepth&&n.choices.some(c=>c.status==='pending'))
-        .sort((a,b)=>b.depth-a.depth||a.id-b.id)[0];
+      let parent,choice;
+      const eligible=tree.nodes.filter(n=>n.depth<maxDepth&&n.choices.some(c=>c.status==='pending'));
+      if(selection==='coverage'){
+        const discovered=new Set(tree.nodes.flatMap(n=>n.trace.added||[]));
+        const pending=eligible.flatMap(n=>n.choices.filter(c=>c.status==='pending').map(c=>({n,c,score:Number(!discovered.has(c.step.id||c.step.research))*4+Number(n.pendingFree)*2+Number(!c.conditional)})));
+        pending.sort((a,b)=>b.score-a.score||b.n.depth-a.n.depth||a.n.id-b.n.id||a.n.choices.indexOf(a.c)-b.n.choices.indexOf(b.c));
+        parent=pending[0]?.n;choice=pending[0]?.c;
+      }else{parent=eligible.sort((a,b)=>b.depth-a.depth||a.id-b.id)[0];choice=parent?.choices.find(c=>c.status==='pending');}
       if(!parent)break;
-      add(parent.id,parent.choices.find(c=>c.status==='pending'));
+      add(parent.id,choice);
     }
     tree.summary={nodes:tree.nodes.length,addedThisBatch:produced,deepest:tree.nodes.reduce((m,n)=>Math.max(m,n.depth),0),
       pending:tree.nodes.reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
       depthDeferred:tree.nodes.filter(n=>n.depth>=maxDepth).reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
       discovered:new Set(tree.nodes.flatMap(n=>n.trace.added||[])).size};
   }
-  pack.lastBatch={maxDepth,additionalNodes};
+  pack.lastBatch={maxDepth,additionalNodes,selection,rootIds};
   pack.summary={rootCandidates:roots.length,producedRoots:pack.roots.filter(r=>r.rootStatus==='produced').length,
     nodes:pack.roots.reduce((n,r)=>n+r.nodes.length,0),pending:pack.roots.reduce((n,r)=>n+(r.summary?.pending||0),0),
     distinctDiscovered:new Set(pack.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added||[]))).size};
