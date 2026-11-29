@@ -12,6 +12,7 @@ const base={meta:{source:{rules:[{file:'r.rul',sha256:'same'}]}},sourceItemIds:n
 const fields={requires:['A'],requiredItems:{Y:1},cost:7,randomProducedItems:[[1,{X:1}],[3,{Z:1}]]};
 const rows=[{id:'R',sourceFiles:['r.rul'],fields},{id:'MIX',sourceFiles:['r.rul'],fields:{...fields,multipleRandomProducts:true}}];
 const idx={meta:{schema:'xpiratez-v2-mod-manufacture/v1',sourceVersion:'v.o2',sourceManifestSha256:'m',sourceFiles:[{path:'Ruleset/r.rul',sha256:'same'}],count:rows.length},entries:rows};
+function appendOK(s,a){const r=s.append(a);assert(r.ok,JSON.stringify({step:a,reason:r.reason}));}
 const d=bindRandomSpecimenRecipes(base,idx),first={type:'research',id:'A'};
 test('source-bound random table preserves exact selected row and rejects unsupported multiple products',()=>{
  assert.equal(d.randomSpecimenRecipes.X.length,1);assert.equal(d.randomSpecimenRecipes.X[0].randomEvidence.weightTotal,4);
@@ -19,7 +20,7 @@ test('source-bound random table preserves exact selected row and rejects unsuppo
  assert.throws(()=>bindRandomSpecimenRecipes(base,{...idx,meta:{...idx.meta,sourceFiles:[{path:'Ruleset/r.rul',sha256:'wrong'}]}}));
 });
 test('conditional draw debits original cost and material and reaches target through research',()=>{
- const s=newForwardSession(d);assert(s.append(first).ok);
+ const s=newForwardSession(d,{contextual:true});appendOK(s,first);
  const planner=makeTargetPlanner(d);assert.equal(randomIngredientRoutes(planner,'X').length,1);
  const p=planRandomTarget(planner,s.current(),[first],{id:'T',item:'X'},new Set(['A']),{followRounds:0});
  assert(p);const draw=p.suffix.find(a=>a.randomEvidence);
@@ -27,15 +28,15 @@ test('conditional draw debits original cost and material and reaches target thro
  assert(p.suffix.some(a=>a.funds===7&&a.resourceEvidence?.randomEvidence));
  assert(p.world.researched.has('T'));assert.equal(p.world.items.X,0);assert.equal(p.world.items.Y,0);assert.equal(p.world.funds,0);
  assert(replayEventSuffix(d,s.current(),p.suffix,[first]).ok);
- for(const a of p.suffix)assert(s.append(a).ok);
+ for(const a of p.suffix)appendOK(s,a);
  assert(!s.append(draw).ok);
 });
 test('forged weights, missing assumption, wrong next recipe and repeated draw rejected',()=>{
- const s=newForwardSession(d);assert(s.append(first).ok);
+ const s=newForwardSession(d,{contextual:true});appendOK(s,first);
  const p=planRandomTarget(makeTargetPlanner(d),s.current(),[first],{id:'T',item:'X'},new Set(['A']),{followRounds:0});
  assert(p);const at=p.suffix.findIndex(a=>a.randomEvidence);
- for(const a of p.suffix.slice(0,at))assert(s.append(a).ok);
+ for(const a of p.suffix.slice(0,at))appendOK(s,a);
  const draw=p.suffix[at],bad={...draw,randomEvidence:{...draw.randomEvidence,weight:4}};
- assert(!s.append(bad).ok);assert(!s.append({...draw,assumeOutcome:false}).ok);assert(s.append(draw).ok);
+ assert(!s.append(bad).ok);assert(!s.append({...draw,assumeOutcome:false}).ok);appendOK(s,draw);
  assert(!validateRouteManufacture(d,{...s.current(),items:{Y:1},funds:7},draw,[draw]));
 });
