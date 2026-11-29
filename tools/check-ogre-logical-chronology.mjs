@@ -118,3 +118,14 @@ assert.equal(draw.kind,'conditional-replayed',draw.reason);
 assert(draw.history.some(x=>x.step.type==='freeResearch'&&x.step.research==='TEST_DRAW_GOOD'));
 assert(!draw.history.some(x=>x.step.research==='TEST_DRAW_UNINDEXED'));
 assert.deepEqual(replayLogicalResearchRoute(draw.history.map(x=>x.step),drawData).history,draw.history);
+
+// The automatic research specimen must exist before the triggering completion.
+const autoGateData={...data,researchRules:{TEST_LAB:{cost:1},TEST_SAMPLE:{cost:0,dependencies:['TEST_LAB'],needItem:true,neededItem:'TEST_ITEM'},TEST_GOAL:{cost:1,dependencies:['TEST_SAMPLE']},TEST_OTHER:{cost:1},TEST_ZERO:{cost:0,needItem:true,neededItem:'TEST_SECOND_ITEM'}},itemSupply:{},sourceItemIds:new Set(['TEST_ITEM','TEST_SECOND_ITEM']),eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const autoGate=produceLogicalResearchRoute('TEST_GOAL',autoGateData);assert.equal(autoGate.kind,'conditional-replayed',autoGate.reason);
+assert(autoGate.history.findIndex(x=>x.step.type==='externalInputs'&&x.step.items.TEST_ITEM)>=0);
+assert(autoGate.history.findIndex(x=>x.step.type==='externalInputs'&&x.step.items.TEST_ITEM)<autoGate.history.findIndex(x=>x.step.id==='TEST_LAB'));
+const zeroGate=produceLogicalResearchRoute('TEST_ZERO',autoGateData);assert.equal(zeroGate.kind,'conditional-replayed',zeroGate.reason);assert(!zeroGate.history.some(x=>x.step.type==='research'&&x.step.id==='TEST_ZERO'));
+const resumed=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type:'research',id:'TEST_OTHER'}],autoGateData);assert.equal(resumed.kind,'conditional-replayed',resumed.reason);assert.equal(resumed.history.at(-1).step.id,'TEST_OTHER');
+const blockedGate=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type:'transform',transform:'UNKNOWN',soldier:'origin'}],autoGateData);assert.equal(blockedGate.kind,'unresolved');assert.equal(blockedGate.originalProcessed,1);
+assert.equal(produceLogicalResearchRoute('TEST_SAMPLE',{...autoGateData,sourceItemIds:new Set()}).kind,'unresolved');
+const restoredOgre=repairLogicalResearchRoute([{type:'research',id:goal}],data);assert.equal(restoredOgre.kind,'conditional-replayed',restoredOgre.reason);assert.equal(restoredOgre.history.at(-1).step.id,goal);assert.equal(restoredOgre.finalAdmission,false);
