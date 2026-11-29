@@ -138,7 +138,7 @@ function failures(collect){
   if(!face.ids.some(id=>proposals.has(id)))continue;
   if(face.area<1e-11)continue;
   const [a,b,c]=face.ids;
-  const moved=cross(sub(at(b),at(a)),sub(at(c),at(a)),area=norm(moved);
+  const moved=cross(sub(at(b),at(a)),sub(at(c),at(a))),area=norm(moved);
   const ratio=area/face.area,alignment=area>1e-11?dot(moved,face.normal)/(area*face.area):-1;
   minArea=Math.min(minArea,ratio);minAlignment=Math.min(minAlignment,alignment);
   if(ratio<.45||alignment<.74){
