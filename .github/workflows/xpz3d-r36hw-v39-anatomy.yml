@@ -1,0 +1,33 @@
+name: XPZ3D V39 anatomy inspect
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v39-anatomy.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v39-anatomy
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect N21 nude and V38 suit meshes
+        run: |
+          node experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/source/inspect.cjs \
+            experimental/xpz3d/f11/r36hw-n21-center-surface-20261129/output/R36HW_N21_V10_BODY_LOCAL_CENTER.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/output/R36HW_F11_ATHLETIC_SUIT_V38_ASYMMETRIC_MANUAL_SCULPT.glb \
+            experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/reports/inspect.json
+      - name: Commit geometry inspection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): record V39 adult anatomy geometry inspection"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
