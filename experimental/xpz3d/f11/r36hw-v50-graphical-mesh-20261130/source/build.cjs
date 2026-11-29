@@ -63,7 +63,9 @@ const sample=(nodes,signature)=>{
  const pigment=[.34,.19,.18];
  const visual=clamp((innerL+innerR)*.22+crease*.38,0,.45)*envelope;
  const rgb=color.slice(0,3).map((v,k)=>v*(1-visual)+pigment[k]*visual);
- const offset=.00042*envelope+relief;
+ // Keep the entire micro shell anterior to the underlying base to prevent z-fighting.
+ // Recessed appearance is produced by relative depth and pigment, never by burying the shell.
+ const offset=Math.max(.00025*envelope,.00068*envelope+relief);
  // Follow the local anterior direction; avoid pushing the shell behind the base.
  const forward=unit([n[0]*.2,-1,n[2]*.16]);
  const target=add(p,mul(forward,offset));
