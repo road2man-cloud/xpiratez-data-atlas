@@ -216,3 +216,24 @@ assert(closingDraw.history.at(-1).trace.added.includes('TEST_GUARD_REWARD'));
 assert(closingDraw.history.at(-1).trace.closed.includes('TEST_GUARD_SOURCE'));
 assert(!closingDraw.history.some(x=>x.trace.added.includes('TEST_GUARD_SOURCE')));
 assert.deepEqual(replayLogicalResearchRoute(closingDraw.history.map(x=>x.step),closingDrawData).history,closingDraw.history);
+
+
+// A stage-local success can permanently close a later prerequisite.
+// Restart the complete campaign using a closure-aware acquisition ranking.
+const stageForkData={...data,researchRules:{
+ TEST_FORK_BAD:{cost:1,getOneFree:['TEST_FORK_FIRST'],disables:['TEST_FORK_INPUT']},
+ TEST_FORK_GOOD:{cost:1,getOneFree:['TEST_FORK_FIRST']},
+ TEST_FORK_FIRST:{cost:1,requires:['TEST_NO_LAB']},
+ TEST_FORK_INPUT:{cost:1},
+ TEST_FORK_LATER:{cost:1,dependencies:['TEST_FORK_INPUT']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const localFork=produceLogicalResearchRoute('TEST_FORK_FIRST',stageForkData);
+assert.equal(localFork.kind,'conditional-replayed',localFork.reason);
+assert(localFork.history.some(x=>x.step.id==='TEST_FORK_BAD'));
+const combinedFork=produceLogicalResearchGroups([{ids:['TEST_FORK_FIRST']},{ids:['TEST_FORK_LATER']}],stageForkData);
+assert.equal(combinedFork.kind,'conditional-replayed',combinedFork.reason);
+assert.equal(combinedFork.crossStageRetry.selected,true);
+assert(combinedFork.history.some(x=>x.step.id==='TEST_FORK_GOOD'));
+assert(!combinedFork.history.some(x=>x.step.id==='TEST_FORK_BAD'));
+assert(combinedFork.stages.every(x=>x.status==='ready'));
+assert.deepEqual(replayLogicalResearchRoute(combinedFork.history.map(x=>x.step),stageForkData).history,combinedFork.history);
