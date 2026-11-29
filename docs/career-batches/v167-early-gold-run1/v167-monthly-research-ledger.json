@@ -1,0 +1,677 @@
+{
+  "version": 162,
+  "sourceFingerprint": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "nativeArchiveSha256": "4319b0ee922adf9b97ecdc8984b881a6b351b60ca5f3ea921839fb4c30aa02fb",
+  "formula": "previous-month research score + (month>1 ? 400 : 0) + regional XCOM activity - regional alien activity",
+  "policy": "first-discovery research receipts only; no score mutation; multi-month transitions not allocated; model months do not prove native research durations",
+  "gameCertified": false,
+  "scoreGateApplied": false,
+  "regionalActivityKnown": false,
+  "defaultZero": true,
+  "recordedActions": 40,
+  "currentMonth": 1,
+  "previousMonth": 0,
+  "previousMonthResearchSubtotal": 870,
+  "currentMonthResearchSubtotal": 2405,
+  "researchSubtotal": 3275,
+  "months": [
+    {
+      "month": 0,
+      "researchSubtotal": 870,
+      "newTopics": 25,
+      "receipts": [
+        {
+          "actionIndex": 1,
+          "type": "freeResearch",
+          "id": "CIV_ARMOR_LOKNAR_1",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 1,
+          "type": "freeResearch",
+          "id": "STR_JACKSTOWN_SCOUTING",
+          "points": 30,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 1,
+          "type": "freeResearch",
+          "id": "STR_JACKSTOWN_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 2,
+          "type": "research",
+          "id": "STR_WAT_DO",
+          "points": 30,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 2,
+          "type": "research",
+          "id": "STR_PIRATE_LIFE",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 3,
+          "type": "research",
+          "id": "STR_PIRATE_STYLE",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 3,
+          "type": "research",
+          "id": "STR_SAILOR_UNIFORM",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 4,
+          "type": "research",
+          "id": "STR_KULTUR",
+          "points": 50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 4,
+          "type": "research",
+          "id": "STR_CLOTHING_UC",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 4,
+          "type": "research",
+          "id": "STR_PIRATE_FLAG",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 6,
+          "type": "freeResearch",
+          "id": "STR_LABORATORY",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 6,
+          "type": "freeResearch",
+          "id": "STR_WEIRDNESS",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 6,
+          "type": "freeResearch",
+          "id": "STR_WEIRDNESS_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 7,
+          "type": "research",
+          "id": "STR_VIOLENCE",
+          "points": 200,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 7,
+          "type": "research",
+          "id": "STR_VIOLENCE_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 9,
+          "type": "freeResearch",
+          "id": "STR_GROG_BARREL",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 9,
+          "type": "freeResearch",
+          "id": "STR_CUNNING",
+          "points": 300,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 10,
+          "type": "research",
+          "id": "STR_SURVIVAL",
+          "points": 50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 10,
+          "type": "research",
+          "id": "STR_FIRST_AID_KIT",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 10,
+          "type": "research",
+          "id": "STR_SURVIVAL_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 12,
+          "type": "freeResearch",
+          "id": "STR_WELL",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 12,
+          "type": "freeResearch",
+          "id": "STR_INSPECT_MACHINERY",
+          "points": 30,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 12,
+          "type": "freeResearch",
+          "id": "STR_GENERAL_STORES_ARMORED",
+          "points": 30,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 13,
+          "type": "research",
+          "id": "STR_QUESTION_OF_DRILL",
+          "points": 5,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 14,
+          "type": "research",
+          "id": "STR_EMBRACE_THE_POWER",
+          "points": 25,
+          "duplicate": false
+        }
+      ],
+      "unscored": []
+    },
+    {
+      "month": 1,
+      "researchSubtotal": 2405,
+      "newTopics": 59,
+      "receipts": [
+        {
+          "actionIndex": 16,
+          "type": "research",
+          "id": "STR_RECRUIT_PEASANTS",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 16,
+          "type": "research",
+          "id": "STR_PEASANTS_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 16,
+          "type": "research",
+          "id": "STR_TAC_VEST_PEASANT_UC",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 17,
+          "type": "eventResearch",
+          "id": "STR_CAPTAIN_PERSONALITY_TEST",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 18,
+          "type": "research",
+          "id": "STR_CAPTAIN_PUSSY",
+          "points": -50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 18,
+          "type": "research",
+          "id": "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 18,
+          "type": "research",
+          "id": "STR_NONPROFIT_LAB_PREQ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 19,
+          "type": "eventResearch",
+          "id": "STR_CAPTAIN_PUSSY_UP",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_PRIEST",
+          "points": 25,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_DOUBLEGREEN",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_DUMBLAZY",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_GOLD",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_GREEN",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_RED",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_SOREDUMB",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_YESGREEN_NOGOLD",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_YESGREEN_NORED",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CREATIVITY",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_HONOR",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_JUSTICE",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 20,
+          "type": "research",
+          "id": "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 21,
+          "type": "research",
+          "id": "STR_LOOT_DISTRIBUTION",
+          "points": 20,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 23,
+          "type": "freeResearch",
+          "id": "STR_DIVERGING_PATHS",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 23,
+          "type": "freeResearch",
+          "id": "STR_RECRUITMENT",
+          "points": 50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_SLAVE_SOLDIERS",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_SLAVE_ARMOR_PIRATE_UC",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_SLAVE_ARMOR_TAC_VEST_UC",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_SLAVE_ARMOR_TUNIC_UC",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_SLAVE_SOLDIERS_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_WE_NEED_MALE_TOUCH_PREQ",
+          "points": 25,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_WE_NEED_MALE_TOUCH",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_LAMIA_RECRUITMENT_PREQ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 25,
+          "type": "freeResearch",
+          "id": "STR_WORLDLY_MORALITY",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 26,
+          "type": "eventResearch",
+          "id": "STR_HERO",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 26,
+          "type": "eventResearch",
+          "id": "STR_HEROIC",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 26,
+          "type": "eventResearch",
+          "id": "STR_HERO_RECRUITMENT",
+          "points": 250,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 28,
+          "type": "research",
+          "id": "STR_MENACING_HULL",
+          "points": 50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 30,
+          "type": "freeResearch",
+          "id": "STR_CODEX_CHOICE",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 30,
+          "type": "freeResearch",
+          "id": "STR_TINY_DRILL_INVESTIGATION",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 30,
+          "type": "freeResearch",
+          "id": "STR_TINY_DRILL_INVESTIGATION_DEP",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 30,
+          "type": "freeResearch",
+          "id": "STR_TINY_DRILL_INVESTIGATION_ZZZ",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 31,
+          "type": "research",
+          "id": "STR_CHOOSE_GOLD_QUERY",
+          "points": 10,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 33,
+          "type": "research",
+          "id": "STR_FUEGO_ANOMALY",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 34,
+          "type": "eventResearch",
+          "id": "STR_ANOMALY_DEP",
+          "points": 25,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 35,
+          "type": "eventResearch",
+          "id": "STR_ANOMALY_DEP2",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_SHADOW_PLOT",
+          "points": 50,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GOLD",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GOLD_EXP",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GRAY_EXP",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GREEN_EXP",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GR_GD",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_GY_GD",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CODEX_REDGOLD",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_CROWNING_UC",
+          "points": 100,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_FLAME_CANNON_REPORT",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_OFFICERS_BATON",
+          "points": 0,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 37,
+          "type": "freeResearch",
+          "id": "STR_QUEEN_GOLD",
+          "points": 1000,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 39,
+          "type": "freeResearch",
+          "id": "STR_GODS_E1",
+          "points": 200,
+          "duplicate": false
+        },
+        {
+          "actionIndex": 39,
+          "type": "freeResearch",
+          "id": "STR_GODS_SUMMARY_PREQ2",
+          "points": 100,
+          "duplicate": false
+        }
+      ],
+      "unscored": []
+    }
+  ],
+  "ambiguous": [
+    {
+      "actionIndex": 15,
+      "type": "conditionalOccultAward",
+      "id": "STR_WASTELAND_PRIESTESS",
+      "points": 0,
+      "duplicate": false,
+      "from": 0,
+      "to": 1
+    }
+  ],
+  "unknownPoints": [],
+  "monthTransitions": [
+    {
+      "actionIndex": 15,
+      "type": "conditionalOccultAward",
+      "from": 0,
+      "to": 1
+    }
+  ],
+  "thresholds": [
+    {
+      "id": "STR_CAPTAINS_RANK_05",
+      "minScore": 6000,
+      "previousMonthResearchSubtotal": 870,
+      "engineBonus": 0,
+      "netActivityNeeded": 5130,
+      "certified": false
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_06",
+      "minScore": 8000,
+      "previousMonthResearchSubtotal": 870,
+      "engineBonus": 0,
+      "netActivityNeeded": 7130,
+      "certified": false
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_07",
+      "minScore": 10000,
+      "previousMonthResearchSubtotal": 870,
+      "engineBonus": 0,
+      "netActivityNeeded": 9130,
+      "certified": false
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_08",
+      "minScore": 12000,
+      "previousMonthResearchSubtotal": 870,
+      "engineBonus": 0,
+      "netActivityNeeded": 11130,
+      "certified": false
+    }
+  ]
+}
