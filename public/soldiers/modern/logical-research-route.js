@@ -1,6 +1,6 @@
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-canonical-chronology-2';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-event-timeline-5';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -215,12 +215,12 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
 }
 
 export function researchTimelineRows(history,rules={}){
- return history.map(({step,trace},i)=>{
+ return history.map(({step,trace,chronology=[]},i)=>{
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
   const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))],previous=history[i-1]?.step;
   const preSource=step.type==='freeResearch'&&['research','repeatResearch'].includes(previous?.type)&&previous.id===step.source;
   const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
-  return {index:i+1,step,id,label,research,added,unlocks,preSource,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
+  return {index:i+1,step,id,label,research,added,unlocks,preSource,chronology,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
  });
 }
 export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
@@ -228,10 +228,11 @@ export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
  for(const r of researchTimelineRows(history,rules)){
   const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
   const li=el(ol,'li',r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
-  if(a.type==='freeResearch')el(li,'small',r.preSource?'무료 지급 처리 → 원천 '+name(a.source)+(r.added.includes(a.source)?' 완료':' 완료 여부 미확인'):'원천: '+name(a.source));
+  if(r.chronology.length){const ordered=el(li,'ol');ordered.className='research-completion-timeline';for(const e of r.chronology){const label=e.kind==='free-pending'?'무료 지급 대기 ('+e.choices.length+'개 · '+(e.phase==='before-source'?'원천 완료 전':'원천 완료 후')+')':e.kind==='auto-zero'?'자동 연구 완료':e.kind==='repeat'?'반복 연구 처리':e.method==='event'?'이벤트 지급 연구 완료':e.method==='mission'?'임무 보상 연구 완료':e.method==='free'?'무료 지급 연구 완료':e.method==='lookup'?'연결 연구 완료':e.method==='lab-after-free'?'무료 지급 후 원천 연구 완료':'연구 완료';const item=el(ordered,'li',label+' · '+name(e.id)+' · '+e.id+(e.source?' ← '+name(e.source):'')+(e.conditional?' · 조건부':''));for(const [k,t] of [['disables','폐쇄 규칙'],['reenables','재활성화 규칙'],['unlocks','직접 해금 규칙']])if(e[k]?.length)el(item,'small',t+': '+e[k].map(name).join(' · '));}}
+  if(a.type==='freeResearch'&&!r.chronology.length)el(li,'small',r.preSource?'무료 지급 처리 → 원천 '+name(a.source)+(r.added.includes(a.source)?' 완료':' 완료 여부 미확인'):'원천: '+name(a.source));
   for(const [key,title] of [['added','이번 처리에서 새로 완료'],['removed','제거'],['closed','폐쇄'],['reopened','재활성화']])if(r[key].length)el(li,'p',title+': '+r[key].map(name).join(' · ')+(r[key].length>1?' (같은 처리 묶음 내 세부 순서 미기록)':''));
   if(r.unlocks.length)el(li,'p','직접 해금 규칙 (연구 완료와 별개): '+r.unlocks.map(name).join(' · '));
-  for(const note of r.notes)el(li,'small',note);
+  if(r.notes.length){const details=el(li,'details');el(details,'summary','처리 근거 및 조건 ('+r.notes.length+')');for(const note of r.notes)el(details,'p',note);}
  }
 }
 export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){

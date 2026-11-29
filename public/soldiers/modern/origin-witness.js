@@ -1,6 +1,6 @@
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
-import {verifyCampaignSequence} from './campaign-proof.js?v=20261105-campaign-context-1';
+import {verifyCampaignSequence} from './campaign-proof.js?v=20261130-event-timeline-5';
 import {initialState,bonusStats,STAT_KEYS} from './eligibility.js';
 import {eventScriptVerdict} from './event-chronology.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261105-campaign-context-1';
@@ -96,7 +96,7 @@ export function applyOriginWitnessStep(input,step,data){
       return {ok:true,world,assumed:true,notes:['외부 획득 미검증: '+step.reason]};
     }
     if(step.type==='recruit')return {ok:true,...recruit(world,step,data)};
-    const result=verifyCampaignSequence(world,[step],data);
+    const result=verifyCampaignSequence(world,[step],data,{includeChronology:true});
     if(result.trace?.length!==1||result.trace[0].kind!=='applied')
       throw Error(result.trace?.at(-1)?.reason?.join('; ')||result.message||'기존 재생기에서 승인되지 않음');
     // OXCE consumes a destroyItem sample when its laboratory project starts.
@@ -109,7 +109,7 @@ export function applyOriginWitnessStep(input,step,data){
         result.world.items[id]--;
       }
     }
-    return {ok:true,world:result.world,notes:result.trace[0].notes||[],
+    return {ok:true,world:result.world,chronology:result.chronology?.[0]||[],notes:result.trace[0].notes||[],
       assumed:result.kind==='conditional'||step.type==='advanceMonth'};
   }catch(error){return {ok:false,world:input,reason:error.message};}
 }

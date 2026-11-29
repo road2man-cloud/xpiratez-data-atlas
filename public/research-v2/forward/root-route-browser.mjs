@@ -1,4 +1,4 @@
-import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-2';
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-event-timeline-5';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
@@ -158,7 +158,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     const history=el(detail,'section');
     try{
       const verified=replayRootNode(data,newSession,tree,id);
-      renderLogicalResearchRoute(history,{kind:verified.current().pendingFree?'unresolved':'conditional-replayed',history:verified.history(),reason:verified.current().pendingFree?'무료 연구 지급 처리 대기: '+verified.current().pendingFree.source:null},name,data.researchRules);
+      renderLogicalResearchRoute(history,{kind:verified.current().pendingFree?'unresolved':'conditional-replayed',history:verified.chronologicalHistory?.()||verified.history(),reason:verified.current().pendingFree?'무료 연구 지급 처리 대기: '+verified.current().pendingFree.source:null},name,data.researchRules);
     }catch(error){
       replay.disabled=true;
       renderLogicalResearchRoute(history,{kind:'unresolved',history:[],reason:error.message},name,data.researchRules);

@@ -1,5 +1,5 @@
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-event-timeline-5';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs';
@@ -102,7 +102,7 @@ export function newForwardSession(data,{contextual=false}={}){
     const after=result.world,trace={added:diff(after.researched,before.researched),
       removed:diff(before.researched,after.researched),closed:diff(after.disabled,before.disabled),
       reopened:diff(before.disabled,after.disabled),conditional:result.assumed===true,notes:result.notes||[]};
-    snapshots.push({world:after,step:structuredClone(step),trace});
+    snapshots.push({world:after,step:structuredClone(step),trace,chronology:result.chronology||[]});
     return {ok:true,trace};
   }
   function undo(){if(snapshots.length>1)snapshots.pop();}
@@ -110,7 +110,7 @@ export function newForwardSession(data,{contextual=false}={}){
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),
     ...(contextual?{contextual:true}:{}),actualGameCertified:false};}
-  return {current,append,undo,itemRewards,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace}))};
+  return {current,append,undo,itemRewards,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace})),chronologicalHistory:()=>snapshots.slice(1).map(({step,trace,chronology})=>({step,trace,chronology}))};
 }
 export function restoreForwardSession(data,record){
   if(record?.schema!==FORWARD_SCHEMA||record.sourceVersion!=='v.o2'||

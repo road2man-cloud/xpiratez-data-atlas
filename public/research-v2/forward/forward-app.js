@@ -1,6 +1,6 @@
 import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-2';
 import {loadRuntime} from '../../db-runtime.js';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-canonical-chronology-2';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-event-timeline-5';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-canonical-chronology-2';
 import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261130-canonical-chronology-2';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
@@ -24,7 +24,7 @@ function advance(step){
 }
 function stepLabel(step){return step.type+' · '+(step.id||step.research||step.transform||step.profile||step.item||step.event||step.source||(step.month??''));}
 function render(){
-  const w=session.current(),history=session.history();
+  const w=session.current(),history=session.chronologicalHistory();
   const compatible=step=>!startGeographyIds(step).length||auditStartGeography([...history.map(h=>h.step),step]).kind==='compatible';
   const itemRewards=(session.itemRewards?.()||[]).filter(r=>compatible(r.step)),frontier=forwardCandidates(index,w).filter(c=>compatible(c.step));
   $('summary').textContent='원본 연구 '+Object.keys(index.rules).length+'개 · 현재 완료 '+w.researched.size+'개 · 배제 '+w.disabled.size+'개 · '+history.length+'단계 · '+w.month+'개월차';
