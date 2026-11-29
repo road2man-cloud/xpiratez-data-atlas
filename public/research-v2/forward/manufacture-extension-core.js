@@ -6,9 +6,9 @@ import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
 import {simplePurchase,fixedRecipe,validateResourceEvidence,validateFixedManufacture,validateRouteManufacture,planManufactureFunding,fundedManufactureMatches} from './resource-core.js';
-import {planResearchGrant} from './research-grant-core.js';
-import {planEventGrant} from './event-material-core.js';
-import {planMapRecovery} from './map-recovery-core.js';
+import {planResearchGrant,fixedResearchAllowance} from './research-grant-core.js';
+import {planEventGrant,fixedEventAllowance} from './event-material-core.js';
+import {planMapRecovery,mapRecoveryAllowance} from './map-recovery-core.js';
 import {randomStep,randomRecipeUnused} from '../../soldiers/modern/random-specimen-manufacture.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 export const MANUFACTURE_EXTENSION_SCHEMA='XPZ_VO2_MANUFACTURE_FORWARD_EXTENSIONS_V1';
@@ -50,7 +50,7 @@ export function makeManufacturePlanner(data){
   for(const t of targets)t.spawnIngredient=(recipes.get(t.item)||[]).some(r=>Object.keys(r.requiredItems).some(k=>spawnInput(k)));
   return {data,index,lookups,free,recipes,facilities,targets};
 }
-export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48,forceManufacture=true,preferRandom=false}={}){
+export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48,forceManufacture=true,preferRandom=false,partialGrants=false,restockPasses=0,reverseInputs=false,deadline=Infinity}={}){
   const {data,index,lookups,free,recipes,facilities}=planner,rules=index.rules;
   const protect=new Set([...world.researched].filter(id=>active(world,id)));
   const first={world,steps:[],added:[],purchases:new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item))};
@@ -72,7 +72,7 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
     return append(n,[step],out.world,[],purchases);
   }
   function enter(seen,id,depth){
-    if(++attempts>maxAttempts||depth>maxDepth||seen.has(id))return null;
+    if(Date.now()>=deadline||++attempts>maxAttempts||depth>maxDepth||seen.has(id))return null;
     return new Set([...seen,id]);
   }
   function needResearch(n,ids,seen,depth){
@@ -100,15 +100,28 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
   function grant(n,item,qty){
     const count=qty-own(n.world,item);
     if(count<=0)return n;
-    const step=planResearchGrant(data,n.world,history(n),item,count)||planEventGrant(data,n.world,history(n),item,count)||(data.specimenSupplement?planMapRecovery(data,n.world,history(n),item,count):null);
-    return step?apply(n,step):null;
+    const h=history(n),steps=[planResearchGrant(data,n.world,h,item,count),planEventGrant(data,n.world,h,item,count),
+      data.specimenSupplement?planMapRecovery(data,n.world,h,item,count):null];
+    if(!partialGrants){const step=steps.find(Boolean);return step?apply(n,step):null;}
+    // Try independently validated full awards first. A smaller award can be
+    // followed by an ordinary source; never sum or invent source allowances.
+    for(const step of steps){if(!step)continue;const p=apply(n,step);if(p&&own(p.world,item)>=qty)return p;}
+    const providers=[[fixedResearchAllowance,planResearchGrant],[fixedEventAllowance,planEventGrant],
+      ...(data.specimenSupplement?[[mapRecoveryAllowance,planMapRecovery]]:[])];
+    const options=providers.flatMap(([allow,plan])=>{
+      const q=Math.min(count,Math.max(0,...allow(data,n.world,h,item).map(a=>a.remaining)));
+      return q>0&&q<count?[{q,step:plan(data,n.world,h,item,q)}]:[];
+    }).sort((a,b)=>b.q-a.q);
+    for(const option of options){if(!option.step)continue;const next=apply(n,option.step);
+      if(next&&own(next.world,item)>own(n.world,item))return next;}
+    return null;
   }
   function ensureItem(n,item,qty,seen,depth,forceMake=false){
     if(own(n.world,item)>=qty)return forceMake?null:n;
     const visit=enter(seen,'I:'+item,depth),s=data.itemSupply?.[item];
     if(!visit||!s?.exists||!finitePositive(qty)||qty>1000)return null;
     if(!forceMake){
-      const granted=grant(n,item,qty);if(granted)return granted;
+      const granted=grant(n,item,qty);if(granted){if(!partialGrants||own(granted.world,item)>=qty)return granted;n=granted;}
       if(simplePurchase(s)&&!n.purchases.has(item)&&qty-own(n.world,item)===1){
         let p=needResearch(n,s.buyRequires,visit,depth+1);
         if(p)p=needFunctions(p,s.buyRequiresBaseFunc,visit,depth+1);
@@ -122,7 +135,7 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
       }
       for(const source of arr(data.researchSpawnGrants?.[item]).slice(0,6)){
         const p=ensureResearch(n,source.research,visit,depth+1,false);
-        const result=p&&grant(p,item,qty);if(result)return result;
+        const result=p&&grant(p,item,qty);if(result){if(!partialGrants||own(result.world,item)>=qty)return result;if(own(result.world,item)>own(n.world,item))n=result;}
       }
     }
     const options=(recipes.get(item)||[]).slice().sort((a,b)=>
@@ -136,10 +149,24 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
       if(recipe.randomEvidence&&(count!==1||!randomRecipeUnused(p.world,randomStep(item,recipe),history(p))))continue;
       if(count<=0){if(!forceMake)return p;continue;}
       if(count>3)continue;
-      for(const [ingredient,amount] of Object.entries(recipe.requiredItems)){
+      const inputs=Object.entries(recipe.requiredItems);
+      if(reverseInputs)inputs.reverse();
+      for(const [ingredient,amount] of inputs){
         p=ensureItem(p,ingredient,amount*count,visit,depth+1);if(!p)break;
       }
       if(!p)continue;
+      // Producing a later ingredient may consume an earlier ingredient.
+      // Replenish only an actual deficit, using the same evidence-bound
+      // recursion, and stop after a bounded number of passes.
+      for(let pass=0;pass<restockPasses&&p;pass++){
+        const deficits=inputs.filter(([id,n])=>own(p.world,id)<n*count);
+        if(!deficits.length)break;
+        for(const [id,n] of deficits){
+          if(own(p.world,id)>=n*count)continue;
+          p=ensureItem(p,id,n*count,visit,depth+1);if(!p)break;
+        }
+      }
+      if(!p||inputs.some(([id,n])=>own(p.world,id)<n*count))continue;
       const step=recipe.randomEvidence?randomStep(item,recipe):{type:'manufacture',item,recipe:recipe.id,count};
       if(!validateRouteManufacture(data,p.world,step,history(p))){
         const funding=planManufactureFunding(data,p.world,step,history(p));if(!funding)continue;
