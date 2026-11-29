@@ -1,4 +1,6 @@
 import {permanentResearchTransformLocks,directResearchTransformLocks,nominalResearchTransformRisks} from "./research-training-locks.js";
+import {researchMethodIndex,researchMethods} from "../../research-methods-v173.js";
+import {chooseResearchMethod} from "./research-method-choice-v174.js";
 // OXCE 8.7.x transformation gate model, generated X-Piratez 2.1 rules.
 // Distinguish a proven engine rejection from a future condition and an exact approval.
 // This module is also imported directly by Node regression tests.
@@ -11,26 +13,26 @@ const copies=x=>Object.fromEntries(Object.entries(x||{}).map(([k,v])=>[k,v]));
 const reverseResearchCache=new WeakMap();
 function reverseResearch(rules){
   if(reverseResearchCache.has(rules))return reverseResearchCache.get(rules);
-  const bypass=new Map(),reenablers=new Map(),protectedBypass=new Map();
-  const add=(map,id,source)=>{if(typeof id!=="string")return;const set=map.get(id)||new Set();set.add(source);map.set(id,set);};
-  for(const [source,rule] of Object.entries(rules)){
-    for(const id of [...arr(rule.unlocks),...arr(rule.getOneFree)])add(bypass,id,source);
-    for(const [guard,value] of Object.entries(rule.getOneFreeProtected||{}))for(const id of typeof value==="string"?[value]:arr(value)){
-      add(bypass,id,source);
-      const group=protectedBypass.get(id)||[];
-      group.push({source,guard});protectedBypass.set(id,group);
-    }
-    for(const id of arr(rule.reenables))add(reenablers,id,source);
+  const methods=researchMethodIndex(rules),bypass=new Map(),reenablers=new Map(),protectedBypass=new Map();
+  for(const [id,entries] of methods){
+    const choices=entries.filter(x=>["unlock","free","free-protected","lookup"].includes(x.kind));
+    if(choices.length)bypass.set(id,new Set(choices.map(x=>x.source)));
+    const recover=entries.filter(x=>x.kind==="reenable");
+    if(recover.length)reenablers.set(id,new Set(recover.map(x=>x.source)));
+    const guarded=entries.filter(x=>x.kind==="free-protected");
+    if(guarded.length)protectedBypass.set(id,guarded);
   }
-  const index={bypass,reenablers,protectedBypass};reverseResearchCache.set(rules,index);return index;
+  const index={methods,bypass,reenablers,protectedBypass};reverseResearchCache.set(rules,index);return index;
 }
 export function researchPlan(ids,rules={},options={}){
   // This is a conservative research *feasibility* plan. Engine
   // getAvailableResearchProjects can bypass dependencies through unlocks,
   // and addFinishedResearch can grant zero-cost researches, getOneFree and
   // mission/event flags. A direct dependency graph is not always mandatory.
-  const goal=uniq(arr(ids)),prior=new Set(arr(options.researched));
-  const disabled=new Set(arr(options.disabled)),rev=reverseResearch(rules);
+  const goal=uniq(arr(ids)),completed=new Set(arr(options.researched));
+  const disabled=new Set(arr(options.disabled)),prior=new Set([...completed].filter(id=>!disabled.has(id))),rev=reverseResearch(rules);
+  const selectedMethods=new Map(),protectedOrder=[],simultaneousGoals=new Set(options.goalSemantics==="simultaneous"?goal:[]);
+  const methodCache=new Map(),methodsFor=id=>{if(!methodCache.has(id))methodCache.set(id,researchMethods(id,rules,rev.methods));return methodCache.get(id);};
   const nodes=new Set(),dependencies=new Map(),visiting=new Set(),warnings=[],blocked=[],uncertain=[];
   function gather(id){
     // STR_UNAVAILABLE is an internal sentinel, not a research project.
@@ -38,31 +40,40 @@ export function researchPlan(ids,rules={},options={}){
     if(id==="STR_UNAVAILABLE"){blocked.push("일반 캠페인에서 실행할 수 없는 내부 전용 연구: STR_UNAVAILABLE");return;}
     if(prior.has(id)){nodes.add(id);return;}
     if(nodes.has(id))return;
-    const rule=rules[id];
-    if(!rule){uncertain.push("연구 원본 누락: "+id);return;}
     if(visiting.has(id)){uncertain.push("연구 선행 경로 순환: "+id);return;}
-    const viaReenable=[...(rev.reenablers.get(id)||[])];
+    const rule=rules[id];
+    if(!rule)uncertain.push("연구 원본 누락: "+id);
+    if(completed.has(id)&&disabled.has(id))uncertain.push("완료·폐쇄 기록 중복: "+id+" · 실제 플래그 확인 필요");
+    const viaReenable=[...(rev.reenablers.get(id)||[])].filter(x=>x!==id);
+    let recovery=null;
     if(disabled.has(id)){
-      if(viaReenable.length)uncertain.push("현재 폐쇄된 "+id+"의 재활성화 연구: "+viaReenable.join(", "));
-      else blocked.push("현재 세이브에서 폐쇄된 연구: "+id);
+      if(viaReenable.length){
+        uncertain.push("현재 폐쇄된 "+id+"의 재활성화 연구: "+viaReenable.join(", "));
+        recovery=viaReenable.find(x=>!disabled.has(x)&&!prior.has(x)&&!visiting.has(x))||viaReenable[0];
+        if(prior.has(recovery))uncertain.push(recovery+" · 과거 완료만으로 재활성화 재실행을 증명하지 않음");
+      }else blocked.push("현재 세이브에서 폐쇄된 연구: "+id);
     }
-    visiting.add(id);
-    const hard=arr(rule.requires);
-    const possibleUnlocks=[...(rev.bypass.get(id)||[])];
-    const protectedRoutes=rev.protectedBypass.get(id)||[];
+    const possibleUnlocks=[...(rev.bypass.get(id)||[])],protectedRoutes=rev.protectedBypass.get(id)||[];
     if(protectedRoutes.length)uncertain.push(id+" · 조건부 무료 연구는 원천 연구와 보호 조건을 완료한 뒤 재연구/추첨 필요: "+protectedRoutes.map(x=>x.source+" + "+x.guard).join(" / "));
-    const deps=possibleUnlocks.length?[]:arr(rule.dependencies);
-    if(possibleUnlocks.length&&arr(rule.dependencies).length){
-      uncertain.push(id+"의 직접 선행 또는 우회 해금: "+possibleUnlocks.slice(0,4).join(", "));
-    }
-    const needed=uniq([...hard,...deps]);
+    if(possibleUnlocks.length)uncertain.push(id+"의 직접 선행 또는 우회 해금/지급: "+possibleUnlocks.slice(0,4).join(", "));
+    const choice=chooseResearchMethod(id,rules,methodsFor,rev.methods,{prior,disabled,visiting,simultaneousGoals});
+    const method=choice.method;
+    if(!method){uncertain.push(id+" · 색인된 연구실·연구 지급 경로 없음");return;}
+    visiting.add(id);
+    const needed=uniq([...(recovery?[recovery]:[]),...method.requires]);
+    selectedMethods.set(id,{id,kind:method.kind,source:method.source,guard:method.guard||null,requires:needed,recovery,alternatives:choice.alternatives,bounded:true});
+    if(method.kind==="unlock")uncertain.push(id+" · 선택한 명목 우회 해금: "+method.source+" (연구실 수행 조건 유지)");
+    if(method.kind==="free"||method.kind==="free-protected")uncertain.push(id+" · 선택한 무료 지급 후보: "+method.source+" (지급 선택 미증명)");
+    if(method.kind==="lookup")uncertain.push(id+" · 선택한 연결 지급 출처: "+method.source);
+    if(method.kind==="free-protected"&&method.guard&&method.guard!==method.source&&!prior.has(method.source))protectedOrder.push([method.guard,method.source]);
+    if(["free","free-protected","lookup"].includes(method.kind)&&prior.has(method.source))uncertain.push(method.source+" · 이미 완료된 원천 연구의 지급/재연구 가능 여부 확인 필요");
     for(const req of needed)gather(req);
     dependencies.set(id,needed);
     visiting.delete(id);
     nodes.add(id);
-    if(rule.needItem)warnings.push(id+" · 연구 표본 "+(rule.neededItem||id));
-    if(arr(rule.requiresBaseFunc).length)warnings.push(id+" · 기지 기능 "+rule.requiresBaseFunc.join(", "));
-    if(num(rule.cost)===0)uncertain.push(id+" · 자동·이벤트 연구 발생 시점");
+    if(method.sample)warnings.push(id+" · 연구 표본 "+method.sample);
+    if(method.baseFunctions.length)warnings.push(id+" · 기지 기능 "+method.baseFunctions.join(", "));
+    if(method.cost===0&&(method.kind==="lab"||method.kind==="unlock"))uncertain.push(id+" · 자동·이벤트 연구 발생 시점");
     if(!prior.has(id))uncertain.push(id+" · 실제 미래 완료 및 획득 순서 미증명");
   }
   for(const id of goal)gather(id);
@@ -78,6 +89,7 @@ export function researchPlan(ids,rules={},options={}){
   }
   const edges=new Map([...nodes].map(id=>[id,new Set()]));
   for(const [id,reqs] of dependencies)for(const req of reqs)if(nodes.has(req))edges.get(req)?.add(id);
+  for(const [guard,source] of protectedOrder)if(nodes.has(guard)&&nodes.has(source))edges.get(guard)?.add(source);
   for(const id of nodes){
     for(const target of arr(rules[id]?.disables)){
       if(!nodes.has(target)||target===id)continue;
@@ -118,7 +130,7 @@ export function researchPlan(ids,rules={},options={}){
   if(goal.includes("STR_UNAVAILABLE"))
     hard.push("일반 캠페인에서 사용할 수 없는 내부 전용 연구: STR_UNAVAILABLE");
   for(const id of goal){
-    if(!disabled.has(id)||prior.has(id))continue;
+    if(!disabled.has(id)||completed.has(id))continue;
     const recover=[...(rev.reenablers.get(id)||[])];
     if(!recover.length)hard.push("현재 세이브에서 직접 요구 연구가 폐쇄됨: "+id);
   }
@@ -127,23 +139,26 @@ export function researchPlan(ids,rules={},options={}){
       const a=goal[i],b=goal[j];
       const conflict=arr(rules[a]?.disables).includes(b)||arr(rules[b]?.disables).includes(a);
       if(!conflict)continue;
-      if(rev.reenablers.has(a)||rev.reenablers.has(b))
-        uncertain.push("동시 요구 연구 "+a+" / "+b+"가 서로 폐쇄되지만 재활성화 경로가 있음");
+      const ab=arr(rules[a]?.disables).includes(b),ba=arr(rules[b]?.disables).includes(a);
+      const recovery=(ab&&rev.reenablers.has(b))||(ba&&rev.reenablers.has(a));
+      if(prior.has(a)&&prior.has(b))uncertain.push("동시 요구 연구 "+a+" / "+b+"의 현재 기록과 명목 폐쇄 규칙 충돌 · 실제 플래그 우선 확인");
+      else if(recovery)uncertain.push("동시 요구 연구 "+a+" / "+b+"의 폐쇄 대상에 재활성화 경로가 있음 · 실제 순서 필요");
       else hard.push("동시에 보유할 수 없는 연구 플래그: "+a+" / "+b);
     }
   }
   const diagnosticBlockers=uniq(blocked).filter(x=>!hard.includes(x));
-  const eventSources=options.eventResearchSources||{};
-  for(const id of goal){
-    const awards=arr(eventSources[id]);
-    if(awards.length&&!prior.has(id))
-      uncertain.push(id+" · 이벤트 직접 연구 지급 후보 "+awards.slice(0,3).map(x=>x.event||x).join(", ")+" (발생·선택 보장 아님)");
+  const eventSources=options.eventResearchSources||{},missionSources=options.missionResearchSources||{};
+  for(const id of uniq([...goal,...nodes])){
+    if(prior.has(id))continue;
+    const awards=arr(eventSources[id]),missions=arr(missionSources[id]);
+    if(awards.length)uncertain.push(id+" · 이벤트 직접 연구 지급 후보 "+awards.slice(0,3).map(x=>x.event||x).join(", ")+" (발생·선택 보장 아님)");
+    if(missions.length)uncertain.push(id+" · 임무 승리 연구 지급 후보 "+missions.slice(0,3).map(x=>x.deployment||x).join(", ")+" (등장·승리 미증명)");
   }
   const conditions=uniq([...warnings,...uncertain,
     ...diagnosticBlockers.map(x=>"명목 선행망에서 충돌 (이벤트·우회 지급 미확정): "+x)]);
   return {kind:hard.length?"blocked":conditions.length?"conditional":"viable",
     blocked:uniq(hard),conditions,diagnosticBlockers,
-    required:[...nodes],order,hasAlternateUnlock:uncertain.length>0||diagnosticBlockers.length>0};
+    required:[...nodes],order,selectedMethods:[...selectedMethods.values()],nominalOnly:true,hasAlternateUnlock:uncertain.length>0||diagnosticBlockers.length>0};
 }
 
 export function initialState(data,profileOrType,{band="avg",status="healthy",rank}={}){
@@ -307,7 +322,7 @@ export function eligibleTransformation(rule,state,data,options={}){
   // for a project already visible in the actual save.
   const tech=mode==="current"?{kind:"viable",blocked:[],conditions:[],required:arr(rule.requires),order:[]}:
     researchPlan(arr(rule.requires),data.researchRules,{
-      ...options,goalSemantics:"simultaneous",eventResearchSources:data.eventResearchSources
+      ...options,goalSemantics:"simultaneous",eventResearchSources:data.eventResearchSources,missionResearchSources:data.missionResearchSources
     });
   blocked.push(...tech.blocked);
   conditions.push(...tech.conditions);
