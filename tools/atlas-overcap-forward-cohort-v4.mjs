@@ -17,7 +17,7 @@ export function createCohortClock(data,config){
   assert(s.career?.hire?.arrived&&!s.career.training&&!s.cohort&&member(s,"origin"));
   s.cohort={schema:"ATLAS_COHORT_CLOCK_V4_24",salary:0,orders:[],training:[],completed:[],blocked:[],monthlyPurchaseHistory:"MODELED_ORDERS_ONLY"};
  }
- function orderMember(s,id,profileId,birthPsiStrength){
+ function orderMember(s,id,profileId,birthPsiStrength,birthOverrides={}){
   midnight(s);const c=cohort(s),p=profile(profileId),b=data.soldiers.find(x=>x.id===p?.soldierType);
   assert(typeof id==="string"&&id.length>0&&id!=="origin"&&!member(s,id)&&!c.orders.some(o=>o.id===id),"COHORT_DUPLICATE_MEMBER");
   assert(p?.sourceType==="direct"&&b&&p.cost===b.costBuy&&p.salary===b.costSalary&&p.time===b.transferTime,"COHORT_DIRECT_PROFILE_REQUIRED");
@@ -30,10 +30,17 @@ export function createCohortClock(data,config){
   const r=applyOriginWitnessStep(s.world,{type:"recruit",soldier:id,profile:profileId,band:"min"},data);
   assert(r.ok,r.reason);assert.equal(r.world.funds,s.world.funds-p.cost);
   const m=r.world.soldiers.pop();assert(m?.id===id&&m.state.exactStats);
-  m.state.currentStats.psiStrength=birthPsiStrength;m.state.initialStats.psiStrength=birthPsiStrength;
-  const o={id,profile:profileId,body:p.soldierType,month:s.world.month,ordered:s.elapsedHours,due:s.elapsedHours+p.time,transferHours:p.time,cost:p.cost,salary:p.salary,birthPsiStrength,member:m,arrived:false};
+  assert(birthOverrides&&typeof birthOverrides==="object"&&!Array.isArray(birthOverrides)&&!Object.hasOwn(birthOverrides,"psiStrength"),"COHORT_BIRTH_OVERRIDE_SHAPE");
+  // Select only in-range, native integer birth rolls. Other statistics remain
+  // at their baseline minimum; this is never an edit to an existing soldier.
+  const selected={psiStrength:birthPsiStrength,...birthOverrides};
+  for(const [k,v] of Object.entries(selected)){
+   assert(STAT_KEYS.includes(k)&&Number.isSafeInteger(v)&&v>=p.initialStatsBeforeTraits.min[k]&&v<=p.initialStatsBeforeTraits.max[k]&&p.initialStatsBeforeTraits.min[k]===b.minStats[k]&&p.initialStatsBeforeTraits.max[k]===b.maxStats[k],"COHORT_BIRTH_STAT_RANGE:"+k);
+   m.state.currentStats[k]=v;m.state.initialStats[k]=v;
+  }
+  const o={id,profile:profileId,body:p.soldierType,month:s.world.month,ordered:s.elapsedHours,due:s.elapsedHours+p.time,transferHours:p.time,cost:p.cost,salary:p.salary,birthPsiStrength,...(Object.keys(birthOverrides).length?{birthOverrides:{...birthOverrides}}:{}),member:m,arrived:false};
   s.world=r.world;s.soldiers++;c.salary+=p.salary;c.orders.push(o);
-  const {member:_,...publicOrder}=o;record(s,"cohortHireOrder",{...publicOrder,funds:s.world.funds,conditionalBirth:"MINIMUM_VECTOR_EXCEPT_SELECTED_PSI_ROLL",monthlyBuyLimit:p.monthlyBuyLimit,modeledPurchases:count+1});
+  const {member:_,...publicOrder}=o;record(s,"cohortHireOrder",{...publicOrder,funds:s.world.funds,conditionalBirth:Object.keys(birthOverrides).length?"MINIMUM_VECTOR_EXCEPT_SELECTED_STAT_ROLLS":"MINIMUM_VECTOR_EXCEPT_SELECTED_PSI_ROLL",monthlyBuyLimit:p.monthlyBuyLimit,modeledPurchases:count+1});
  }
  function verdictMember(s,id,trainingId){
   const m=member(s,id),r=rule(trainingId);assert(m&&r);
