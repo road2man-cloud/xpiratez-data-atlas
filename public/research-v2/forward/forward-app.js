@@ -7,6 +7,7 @@ import {mergeEventExtensions} from './event-extension-core.js';
 import {bindResearchGrantIndex} from './research-grant-core.js';
 import {mergeSpawnExtensions} from './spawn-extension-core.js';
 import {mergeManufactureExtensions} from './manufacture-extension-core.js';
+import {mergeBranchExtensions} from './branch-extension-core.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -96,6 +97,8 @@ function showTargets(){
     node(group,'summary',label(id)+' · '+rows.length+'개 등록 경로');
     for(const hit of rows.slice(0,8)){
       const line=node(group,'p',hit.name+' · '+hit.step+'단계에서 첫 발견 · '+(hit.activeAtEnd?'마지막까지 활성':'경로 마지막에는 비활성')+' · 난이도 '+hit.allowedDifficulties.join('/'));
+      const routeInfo=pack.routes.find(r=>r.candidateId===hit.candidateId);
+      if(routeInfo?.branchChoice){const b=routeInfo.branchChoice;node(group,'p','독립 분기: 기존 '+(b.originalStep.research||b.originalStep.id||b.originalStep.type)+' 대신 '+label(b.target)+' · 공통 '+routeInfo.prefixLength+'단계 · 부모 최종 활성 중 미포함 '+routeInfo.parentActiveLost.length+'종 (기존 경로는 그대로 보존)');}
       button(line,'목표 연구까지 시작부터 재생',()=>{
         const route=pack.routes.find(r=>r.candidateId===hit.candidateId);
         if(!beginGuide(route))return;
@@ -162,12 +165,18 @@ async function init(){
       if(response.ok)merged=await mergeManufactureExtensions(merged,await response.json(),data);
       else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice+=' · 제조 표본 확장 미연결: '+e.message;}
+    try{
+      const response=await fetch('./branch-expansions.json',{cache:'no-cache'});
+      if(response.ok)merged=await mergeBranchExtensions(merged,await response.json(),data);
+      else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · 대체 분기 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
     if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
     if(merged.resourceExtensionSummary){const s=merged.resourceExtensionSummary;node($('coverage-status'),'span',' · 추가 확장 신규 연구 '+s.newDiscoveries+'개 · 자원 연결 '+s.resourceRoutes+'경로 / 일반 후속 '+s.bridgeRoutes+'경로 · 이벤트 확정 지급 '+s.eventGrantActions+'단계');}
     if(merged.eventExtensionSummary){const s=merged.eventExtensionSummary;node($('coverage-status'),'span',' · 이벤트/임무 신규 연구 '+s.newDiscoveries+'개 / '+s.extensionRoutes+'경로');}
     if(merged.spawnExtensionSummary){const s=merged.spawnExtensionSummary;node($('coverage-status'),'span',' · 연구 생성물 신규 연구 '+s.newDiscoveries+'개 / '+s.extensionRoutes+'경로 · 지급 '+s.grantActions+'단계');}
     if(merged.manufactureExtensionSummary){const s=merged.manufactureExtensionSummary;node($('coverage-status'),'span',' · 확정 제조 신규 연구 '+s.newDiscoveries+'개 / '+s.extensionRoutes+'경로 · 제조 '+s.manufactureActions+'단계');}
+    if(merged.branchExtensionSummary){const s=merged.branchExtensionSummary;node($('coverage-status'),'span',' · 대체 분기 '+s.extensionRoutes+'경로 / 신규 연구 '+s.newDiscoveries+'개 (무료 '+s.freeBranches+' / 폐쇄 '+s.closureBranches+')');}
     if(notice)setMessage($('message').textContent+notice);
   }catch(e){setMessage('등록 경로 로딩 실패: '+e.message);}};
   $('registered-file').onchange=async()=>{try{

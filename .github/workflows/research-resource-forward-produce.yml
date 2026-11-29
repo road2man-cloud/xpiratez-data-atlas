@@ -13,6 +13,8 @@ on:
       - 'tools/test-research-spawn-forward.mjs'
       - 'tools/expand-manufacture-research-forward.mjs'
       - 'tools/test-research-manufacture-forward.mjs'
+      - 'tools/expand-branch-research-forward.mjs'
+      - 'tools/test-research-branch-forward.mjs'
       - '.github/workflows/research-resource-forward-produce.yml'
 permissions:
   contents: read
@@ -48,13 +50,15 @@ jobs:
             tools/test-research-spawn-forward.mjs
             tools/expand-manufacture-research-forward.mjs
             tools/test-research-manufacture-forward.mjs
+            tools/expand-branch-research-forward.mjs
+            tools/test-research-branch-forward.mjs
             package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check public/research-v2/forward/forward-app.js
-      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs
+      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs
       - name: Produce new resource-linked research paths
         run: |
           if [ ! -s public/research-v2/forward/resource-expansions.json ]; then
@@ -71,7 +75,12 @@ jobs:
             node tools/expand-spawn-research-forward.mjs --seeds=24 --rounds=4 --trials=10 --out=public/research-v2/forward/spawn-expansions.json
           fi
       - name: Produce manufactured specimen research continuations
-        run: node tools/expand-manufacture-research-forward.mjs --seeds=24 --rounds=3 --trials=8 --scan-limit=40 --out=public/research-v2/forward/manufacture-expansions.json
+        run: |
+          if [ ! -s public/research-v2/forward/manufacture-expansions.json ]; then
+            node tools/expand-manufacture-research-forward.mjs --seeds=24 --rounds=3 --trials=8 --scan-limit=40 --out=public/research-v2/forward/manufacture-expansions.json
+          fi
+      - name: Produce alternative research branches
+        run: node tools/expand-branch-research-forward.mjs --seeds=32 --checkpoints=12 --rounds=10 --max-routes=48 --out=public/research-v2/forward/branch-expansions.json
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -80,13 +89,14 @@ jobs:
             public/research-v2/forward/event-expansions.json
             public/research-v2/forward/spawn-expansions.json
             public/research-v2/forward/manufacture-expansions.json
+            public/research-v2/forward/branch-expansions.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/manufacture-expansions.json
+          git add -- public/research-v2/forward/branch-expansions.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish manufactured specimen forward continuations"
+          git commit -m "data(research): publish alternative chronological research branches"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129
