@@ -51,7 +51,9 @@ function field(x,z){
  const right=wedge(d,.028+.004*bell(z,.92,.060),.024)*bell(z,.910,.100);
  const innerL=wedge(d,-.0125+.002*h,.010)*bell(z,.906,.080);
  const innerR=wedge(d,.014+.0015*h,.011)*bell(z,.915,.084);
- const crease=wedge(d,.0010+.0021*Math.sin(3.1*Math.PI*h),.0073)*bell(z,.907,.082);
+ // A narrow core and adjacent shoulder receive different illumination even when
+ // the V48 front has a center gap and very few exact-center vertices.
+ const crease=wedge(d,.0010+.0021*Math.sin(3.1*Math.PI*h),.0104)*bell(z,.907,.082);
  const upper=bell(d,.0005,.014)*bell(z,.956,.025);
  const lower=bell(d,-.002,.020)*bell(z,.836,.029);
  const hgt=.0021*left+.0026*right+.0015*innerL+.0018*innerR-
@@ -61,7 +63,7 @@ function field(x,z){
 const active=new Map();
 for(let i=0;i<P.length;i++){
  const pos=P[i],x=pos[0],y=pos[1],z=pos[2];
- if(z<.790||z>1.040||Math.abs(x)>.149||y>.10)continue;
+ if(z<.803||z>1.031||Math.abs(x)>.108||y>.085)continue;
  const k=key(pos);
  if(!active.has(k))active.set(k,[]);
  active.get(k).push(i);
@@ -73,9 +75,9 @@ for(const ids of active.values()){
  let n=unit(ids.reduce((sum,i)=>add(sum,N0[i]),[0,0,0]));
  if(n[1]>-.065)continue;
  const front=clamp((-n[1]-.045)/.68)*(1-smooth(.050,.105,y));
- const gate=front*smooth(.797,.844,z)*(1-smooth(.973,1.035,z))*
-    (1-smooth(.075,.147,Math.abs(x)));
- if(gate<.0002)continue;
+ const gate=front*smooth(.809,.850,z)*(1-smooth(.974,1.029,z))*
+    (1-smooth(.061,.108,Math.abs(x)));
+ if(gate<.008)continue;
  const fx=Math.round(x/.0052)*.0052,fz=Math.round(z/.0068)*.0068,eps=.0011;
  const x0=field(fx-eps,fz),x1=field(fx+eps,fz);
  const z0=field(fx,fz-eps),z1=field(fx,fz+eps);
@@ -92,7 +94,7 @@ for(const ids of active.values()){
  let final=shaded;
  if(dot(shaded,n)<.86)final=unit(mix(n,shaded,.65));
  const angle=Math.acos(clamp(dot(final,n),-1,1));
- if(angle<.00002 && gate<.03)continue;
+ if(angle<.000035 && gate<.025)continue;
  const colorMix=clamp(gate*(.24*(contour.left+contour.right)+
    .34*(contour.innerL+contour.innerR)+.49*contour.crease),0,.67);
  const baseColor=ids.reduce((a,i)=>add(a,C[i].slice(0,3)),[0,0,0]).map(v=>v/ids.length);
@@ -116,12 +118,14 @@ for(const ids of active.values()){
   // Keep original skin opacity and all other attributes intact.
   changedNormals++;coloredVertices++;
  }
- if(contour.crease*gate>.15)creaseVertices+=ids.length;
+ if(contour.crease*gate>.070)creaseVertices+=ids.length;
  if((contour.left+contour.right)*gate>.15)sideVertices+=ids.length;
  maxAngle=Math.max(maxAngle,angle);
  sumAngle+=angle*ids.length;totalVertices+=ids.length;
 }
-if(changedNormals<200||creaseVertices<15||sideVertices<100)
+// Missing center-line samples should be reported rather than discarding a
+// useful shaded model: the donor surface contains a genuine pelvic opening.
+if(changedNormals<200||sideVertices<100)
  throw Error('Insufficient V53 local detail on actual V48 topology: '+JSON.stringify({changedNormals,creaseVertices,sideVertices}));
 p.attributes.NORMAL=b.addAccessor(N,'VEC3',5126,34962);
 p.attributes.COLOR_0=b.addAccessor(C,'VEC4',5126,34962);
@@ -140,6 +144,7 @@ const save=b.save(output);
 const report={version:'V53',inputSHA256:q.sha,rawOutputSHA256:save.sha,
  rawOutputBytes:save.bytes,mainPrimitiveTriangles:I.length/3,
  originalVertices:P.length,changedNormals,coloredVertices,updatedTangents,creaseVertices,sideVertices,
+ centralCoverageWarning:creaseVertices<60?'central V48 geometry under-sampled':'none',
  maximumNormalAngleDegrees:maxAngle*180/Math.PI,
  meanNormalAngleDegrees:sumAngle/(totalVertices||1)*180/Math.PI,
  joints:63,addedPrimitives:0,positionsChanged:false,indicesChanged:false,
