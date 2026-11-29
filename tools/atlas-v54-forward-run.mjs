@@ -208,7 +208,13 @@ if(!forwardMode&&(prefix.sourceMetadataSha256!==meta||worklist.sourceMetadataSha
 if(args.forwardOut){
  const {buildCampaignForwardTree}=await import('./atlas-v54-forward-tree.mjs');
  const resume=args.forwardResume?JSON.parse(fs.readFileSync(args.forwardResume)):null;
- if(resume&&(resume.sourceCommit!==ref||JSON.stringify(resume.sourceFiles)!==JSON.stringify(files)))throw Error('forward-resume-source-file-mismatch');
+ const rebasedFrom=resume&&resume.sourceCommit!==ref?resume.sourceCommit:null;
+ if(resume&&(JSON.stringify(resume.sourceFiles)!==JSON.stringify(files)||resume.sourceMetadataSha256!==meta||
+    (rebasedFrom&&args.forwardResumeSourceCommit!==rebasedFrom)))throw Error('forward-resume-source-file-mismatch');
+ // A different data index commit is permitted only with an explicit old
+ // commit identity and a full state-hash replay by buildCampaignForwardTree.
+ // Preserve the original graph provenance rather than relabeling it.
+ if(args.forwardResumeSourceCommit&&!rebasedFrom)throw Error('unused-forward-resume-source-commit');
  const eventRoutes=[];
  if(args.forwardBlessings==='1')eventRoutes.push(blessingsRoute);
  if(args.forwardSchoolEvent==='1')eventRoutes.push(schoolRoute);
@@ -235,7 +241,7 @@ if(args.forwardOut){
  if(herbalistGoal&&(args.forwardManufactureFocus!=='supply'||args.forwardConstruction!=='1'))throw Error('herbalist-goal-requires-supply-and-construction');
  const merge=(arg,extra)=>[...new Set([...(arg?arg.split(','):[]),...(extra||[])])];
  const result=buildCampaignForwardTree(d,snapshot,{herbalistGoal,resume,eventRoutes,financeMode:args.forwardFinanceMode||'unlimited',allowSupplyExpansion:args.forwardAllowSupplyExpansion==='1'||!!herbalistGoal,allowEventExpansion:args.forwardAllowEventExpansion==='1',monthScenario:args.forwardMonthScenario==='1',monthTwoScenario:args.forwardMonthTwoScenario==='1',monthFiveScenario:args.forwardMonthFiveScenario==='1',preferSupply:args.forwardPreferSupply!=='0',allowConstructionExpansion:args.forwardAllowConstructionExpansion==='1',focusFacilities:merge(args.forwardFocusFacilities,herbalistGoal?.focusFacilities),focusFreeAwards:args.forwardFocusFreeAwards?.split(',')??[],samplePurchases:args.forwardPurchases==='1',fixedItems:args.forwardFixedItems==='1',construction:args.forwardConstruction==='1',manufacturing:args.forwardManufacture==='1',missions:args.forwardMissions==='1',manufactureFocus:args.forwardManufactureFocus||'all',supplyTargets:merge(args.forwardSupplyTargets,herbalistGoal?.supplyTargets),fixedEventFilter:args.forwardFixedEventFilter?args.forwardFixedEventFilter.split(','):null,focusNodes:args.forwardFocusNodes?args.forwardFocusNodes.split(',').map(Number):null,priorityResearch:merge(args.forwardPriorityResearch,herbalistGoal?.priorityResearch),priorityOnly:args.forwardPriorityOnly==='1',maxDepth:Number(args.forwardDepth??5),maxNodes:Number(args.forwardNodes??600),captainEvent:args.forwardCaptain==='1'?{event:'STR_CAPTAIN_PERSONALITY_TEST',script:'STR_CAPTAIN_PERSONALITY_TEST',research:'STR_CAPTAIN_PERSONALITY_TEST'}:null});
- const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
+ const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,...(rebasedFrom?{sourceRebase:{previousSourceCommit:rebasedFrom,newSourceCommit:ref,previousGraphSha256:createHash('sha256').update(fs.readFileSync(args.forwardResume)).digest('hex'),replayedStates:resume.nodes.length,gameCertified:false}}:{}),initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
  fs.writeFileSync(args.forwardOut+'.tmp',content);fs.renameSync(args.forwardOut+'.tmp',args.forwardOut);
  console.log(JSON.stringify(result.summary));process.exit(0);
 }

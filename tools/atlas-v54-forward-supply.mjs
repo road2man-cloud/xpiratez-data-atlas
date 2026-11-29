@@ -14,7 +14,7 @@ export function createSupplyPlanner(recipes,data,targets,{maxMaterialDepth=6,fin
  const stockTargets=new Map(),recipeTargets=[];
  for(const id of targets){
   if(byId.has(id)){recipeTargets.push(id);continue;}
-  const match=/^item:(STR_[A-Z0-9_]+):([1-9][0-9]*)$/.exec(id);
+  const match=/^item:([A-Za-z0-9_]+):([1-9][0-9]*)$/.exec(id);
   const qty=match?Number(match[2]):0;
   if(!match||!Number.isSafeInteger(qty)||!data.campaignAssets?.items?.[match[1]])throw Error('unknown-supply-target:'+id);
   stockTargets.set(match[1],Math.max(stockTargets.get(match[1])||0,qty));
