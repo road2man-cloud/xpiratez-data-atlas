@@ -4,15 +4,23 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const stock=(w,id)=>Number(w.items[id]||0);
 const key=c=>JSON.stringify([c.kind,c.id,c.source??null,c.script??null]);
+// No country/region co-location model exists. Conservatively decline seeds
+// that combine distinct starting-geography events; this is not a claim that
+// every such combination is impossible in the game.
+export function hasUnresolvedStartGeography(history){
+  const ids=new Set(history.map(h=>h.step?.event).filter(x=>typeof x==='string'&&/^STR_START_(?:COUNTRY|LOCATION)_/.test(x)));
+  return ids.size>1;
+}
 export function produceRewardRoutes(data,adapter,base,{maxTargets=24,maxSeeds=20,excludedIds=[],sourceFile=null}={}){
   validateRootPack(base,data);
   if(!Number.isSafeInteger(maxTargets)||maxTargets<1||maxTargets>200||!Number.isSafeInteger(maxSeeds)||maxSeeds<1||maxSeeds>100)throw Error('Invalid reward budget');
   const pack=copy(base),index=adapter.makeForwardIndex(data),known=new Set([...excludedIds,...base.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added))]);
-  const results=[],rejected=[],sources=new Map(),targets=new Map();
+  const results=[],rejected=[],sources=new Map(),targets=new Map();let geographyDeferred=0;
   for(const tree of base.roots){
     const seeds=tree.nodes.filter(n=>!n.pendingFree).sort((a,b)=>b.activeCount-a.activeCount||a.depth-b.depth||a.id-b.id).slice(0,maxSeeds);
     for(const seed of seeds){
       const session=replayRootNode(data,adapter.newForwardSession,tree,seed.id);
+      if(hasUnresolvedStartGeography(session.history())){geographyDeferred++;continue;}
       const w=session.current(),rewards=session.itemRewards();
       const candidates=adapter.forwardCandidates(index,w);
       for(const reward of rewards){
@@ -68,10 +76,10 @@ export function produceRewardRoutes(data,adapter,base,{maxTargets=24,maxSeeds=20
       results.push({research:t.c.id,root:t.root,seed:t.seed,end:parent,item:t.item,source:t.reward.source,sourceType:t.reward.sourceType,received:received-initial,before:received,after,destroyItem:destroy,functionsAssumed:functions,addedNodes:staged.length});
     }catch(e){rejected.push({research:t.c.id,source:t.reward.source,reason:e.message});}
   }
-  pack.engineRevision='item-reward-v1';pack.policy={...pack.policy,rewardRoutes:true};
+  pack.engineRevision='item-reward-v1.1';pack.policy={...pack.policy,rewardRoutes:true};
   pack.derivedFrom={sourceFile,baseNodes:base.roots.reduce((a,r)=>a+r.nodes.length,0),engineRevision:base.engineRevision};
   pack.rewardRoutes=results;pack.rewardSources=[...sources.values()];pack.rewardRejected=rejected;
   for(const r of pack.roots)r.summary={...r.summary,nodes:r.nodes.length,deepest:r.nodes.reduce((a,n)=>Math.max(a,n.depth),0),pending:r.nodes.flatMap(n=>n.choices).filter(c=>c.status==='pending').length,discovered:new Set(r.nodes.flatMap(n=>n.trace.added)).size};
-  pack.summary={...pack.summary,nodes:pack.roots.reduce((a,r)=>a+r.nodes.length,0),pending:pack.roots.reduce((a,r)=>a+r.summary.pending,0),distinctDiscovered:new Set(pack.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added))).size,newNodes:results.reduce((a,r)=>a+r.addedNodes,0),rewardTargets:results.length,rewardSources:sources.size,consideredTargets:targets.size,rejectedTargets:rejected.length};
+  pack.summary={...pack.summary,nodes:pack.roots.reduce((a,r)=>a+r.nodes.length,0),pending:pack.roots.reduce((a,r)=>a+r.summary.pending,0),distinctDiscovered:new Set(pack.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added))).size,newNodes:results.reduce((a,r)=>a+r.addedNodes,0),rewardTargets:results.length,rewardSources:sources.size,consideredTargets:targets.size,rejectedTargets:rejected.length,geographyDeferred};
   validateRootPack(pack,data);return pack;
 }
