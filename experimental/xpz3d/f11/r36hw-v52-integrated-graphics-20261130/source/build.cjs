@@ -156,10 +156,18 @@ if(trial==null){
 }
 const chosen=1;
 const gains=Array.from(profile.keys(),id=>localGain[id]);
-const minLocalGain=Math.min(...gains.slice(0,10000),1);
-const meanLocalGain=gains.reduce((s,v)=>s+v,0)/(gains.length||1);
+const gainStats={full:0,soft:0,veryLow:0,frozen:0};
+let gainSum=0,minLocalGain=1;
+for(const v of gains){
+ gainSum+=v;minLocalGain=Math.min(minLocalGain,v);
+ if(v>=.9999)gainStats.full++;
+ else if(v>=.20)gainStats.soft++;
+ else if(v>0)gainStats.veryLow++;
+ else gainStats.frozen++;
+}
+const meanLocalGain=gainSum/(gains.length||1);
 trial={...trial,offenders:undefined,localIterations,dampedGroups:dampedGroups.size,
- zeroedGroups,minLocalGain,meanLocalGain};
+ zeroedGroups,minLocalGain,meanLocalGain,gainStats};
 let moved=0,maxMove=0;
 for(const i of profile.keys()){
  P[i]=position(i,chosen);
