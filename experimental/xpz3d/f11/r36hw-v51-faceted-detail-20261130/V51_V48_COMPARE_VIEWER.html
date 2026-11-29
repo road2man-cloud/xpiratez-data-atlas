@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R36HW F11 V48 / V51 실물 GLB 비교</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#121819;color:#e3eae9;font:14px system-ui,sans-serif}
+header{padding:11px 16px;background:#212b2e}h1{font-size:16px;margin:0 0 9px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}button{padding:7px 10px;border-radius:5px;border:1px solid #60747a;background:#334044;color:#fff;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:calc(100dvh - 126px)}
+section{position:relative;min-width:0;border-right:1px solid #506064}
+section h2{position:absolute;top:4px;left:14px;font-size:14px;pointer-events:none}
+canvas{display:block;width:100%;height:100%}
+.status{position:absolute;bottom:10px;left:12px;right:12px;color:#aabbc0;pointer-events:none}
+@media(max-width:650px){main{height:calc(100dvh - 160px);grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+</style></head><body><header><h1>F11 V48 기준 ↔ V51 각진 그래피컬 디테일 (실제 GLB)</h1>
+<div class="actions"><button data-camera="full">전신</button><button data-camera="pelvis">골반</button>
+<button data-camera="close">골반 확대</button><button id="overlay">V51 그래피컬 계층 숨기기</button>
+<label style="display:flex;align-items:center;gap:7px;padding:0 6px">디테일 강도 <input id="strength" type="range" min="0" max="100" value="100" step="5" aria-label="그래피컬 메시 불투명도"/><output id="strengthText">100%</output></label><button id="wire">와이어프레임</button><button id="reset">카메라 초기화</button></div>
+</header><main>
+<section><h2>V48 매끄러운 원형</h2><canvas id="left"></canvas><div class="status" id="status0">모델 로딩 중</div></section>
+<section><h2>V51 각진 그래피컬 메시</h2><canvas id="right"></canvas><div class="status" id="status1">모델 로딩 중</div></section>
+</main>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.162.0';
+import {GLTFLoader} from 'https://esm.sh/three@0.162.0/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'https://esm.sh/three@0.162.0/examples/jsm/controls/OrbitControls.js';
+const root='/xpiratez-data-atlas/experimental/xpz3d/f11/';
+const paths=[
+ root+'r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb',
+ root+'r36hw-v51-faceted-detail-20261130/output/R36HW_F11_V51_FACETED_GRAPHICAL.glb'
+];
+const panels=[],loader=new GLTFLoader(),poses={
+ full:{focus:[0,0,1.0],distance:3.12},
+ pelvis:{focus:[0,0,.91],distance:.49},
+ close:{focus:[0,0,.903],distance:.29}};
+let mode='full',wire=false,overlayVisible=true;
+for(let i=0;i<2;i++){
+ const canvas=document.getElementById(i?'right':'left'),scene=new THREE.Scene();
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x1c2527);
+ scene.add(new THREE.HemisphereLight(0xf4f0e2,0x253339,2.25));
+ const sun=new THREE.DirectionalLight(0xffffff,2.0);sun.position.set(-1,-3,4);scene.add(sun);
+ const camera=new THREE.PerspectiveCamera(38,1,.005,50),controls=new OrbitControls(camera,canvas);
+ controls.enableDamping=true;controls.minDistance=.09;controls.maxDistance=8;
+ const panel={renderer,canvas,scene,camera,controls,model:null,graphical:[]};panels.push(panel);
+ const status=document.getElementById('status'+i);
+ loader.load(paths[i],g=>{
+  panel.model=g.scene;scene.add(g.scene);
+  g.scene.traverse(o=>{
+   if(!o.isMesh)return;
+   o.frustumCulled=false;
+   o.material=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();
+   if(o.userData?.v51Graphical || (o.material?.name||'').includes('V51_FACETED_GRAPHICAL_MICRO_MESH')){
+    panel.graphical.push(o);o.renderOrder=3;o.visible=overlayVisible;const mats=Array.isArray(o.material)?o.material:[o.material];for(const mat of mats){mat.transparent=true;mat.depthWrite=false;mat.polygonOffset=true;mat.polygonOffsetFactor=-1;mat.polygonOffsetUnits=-1;}
+   }
+  });
+  cameraView(mode);
+  status.textContent='실물 GLB 로드 완료 · 회전 드래그 / 확대 스크롤';
+ },undefined,e=>status.textContent='GLB 로딩 실패: '+e.message);
+}
+function cameraView(m){mode=m;const pos=poses[m];
+ for(const p of panels){p.controls.target.set(...pos.focus);p.camera.position.set(0,-pos.distance,pos.focus[2]+.01);p.controls.update();}}
+function tick(){requestAnimationFrame(tick);
+ for(const p of panels){
+  const w=p.canvas.clientWidth,h=p.canvas.clientHeight;
+  if(w&&h&&(p.canvas.width!==Math.round(w*Math.min(devicePixelRatio||1,2))||p.canvas.height!==Math.round(h*Math.min(devicePixelRatio||1,2)))){
+   p.renderer.setSize(w,h,false);p.camera.aspect=w/h;p.camera.updateProjectionMatrix();
+  }
+  p.controls.update();p.renderer.render(p.scene,p.camera);
+ }}
+document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>cameraView(b.dataset.camera));
+document.getElementById('reset').onclick=()=>cameraView('full');
+document.getElementById('overlay').onclick=()=>{
+ overlayVisible=!overlayVisible;
+ panels[1].graphical.forEach(o=>o.visible=overlayVisible);
+ document.getElementById('overlay').textContent=overlayVisible?'V51 그래피컬 계층 숨기기':'V51 그래피컬 계층 표시';
+};
+document.getElementById('strength').oninput=()=>{const value=Number(document.getElementById('strength').value)/100;document.getElementById('strengthText').textContent=Math.round(value*100)+'%';for(const obj of panels[1].graphical){const mats=Array.isArray(obj.material)?obj.material:[obj.material];for(const m of mats)m.opacity=value;}};
+document.getElementById('wire').onclick=()=>{
+ wire=!wire;
+ for(const p of panels)if(p.model)p.model.traverse(o=>{
+  if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.wireframe=wire);
+ });
+};
+cameraView('full');tick();
+</script></body></html>
