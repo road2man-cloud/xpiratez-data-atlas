@@ -36,6 +36,8 @@ export function createCohortClock(data,config){
   const selected={psiStrength:birthPsiStrength,...birthOverrides};
   for(const [k,v] of Object.entries(selected)){
    assert(STAT_KEYS.includes(k)&&Number.isSafeInteger(v)&&v>=p.initialStatsBeforeTraits.min[k]&&v<=p.initialStatsBeforeTraits.max[k]&&p.initialStatsBeforeTraits.min[k]===b.minStats[k]&&p.initialStatsBeforeTraits.max[k]===b.maxStats[k],"COHORT_BIRTH_STAT_RANGE:"+k);
+   assert(k!=="bravery"||v%10===0,"COHORT_BIRTH_BRAVERY_STEP");
+   assert(k!=="psiSkill"||v===p.initialStatsBeforeTraits.min[k],"COHORT_BIRTH_PSI_SKILL_FIXED");
    m.state.currentStats[k]=v;m.state.initialStats[k]=v;
   }
   const o={id,profile:profileId,body:p.soldierType,month:s.world.month,ordered:s.elapsedHours,due:s.elapsedHours+p.time,transferHours:p.time,cost:p.cost,salary:p.salary,birthPsiStrength,...(Object.keys(birthOverrides).length?{birthOverrides:{...birthOverrides}}:{}),member:m,arrived:false};
