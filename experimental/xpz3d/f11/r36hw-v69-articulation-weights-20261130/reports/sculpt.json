@@ -1,0 +1,396 @@
+{
+  "version": "V69",
+  "sourceV68SHA256": "87ec09084fc682f2f7b63f49ee6a3b3123e0dae41d3f22b5299be443b45f4250",
+  "rawSHA256": "b8da47736271c69df04fc4f930f56e4a552b6c217aae20816f0e2c5f6943e301",
+  "triangles": 2098,
+  "vertices": 1104,
+  "joints": 63,
+  "bindError": 0.000001858878527771779,
+  "candidates": 399,
+  "protectedDuplicateVertices": 0,
+  "changedWeights": 189,
+  "maxAbsoluteWeightDelta": 0.16,
+  "pairCounts": {
+    "L_Clavicle-UArm": 30,
+    "L_UArm-LArm": 17,
+    "L_LArm-Hand": 2,
+    "R_Clavicle-UArm": 29,
+    "R_UArm-LArm": 20,
+    "R_LArm-Hand": 3,
+    "L_Thigh-Leg": 35,
+    "L_Leg-Foot": 10,
+    "R_Thigh-Leg": 34,
+    "R_Leg-Foot": 9
+  },
+  "updates": 262,
+  "blend": 1,
+  "trialBlends": [
+    {
+      "blend": 1,
+      "train": 0.03830670719053403,
+      "holdout": 0.07144262701756415,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.85,
+      "train": 0.03882576105864433,
+      "holdout": 0.07218551165464078,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.7,
+      "train": 0.039410792642635244,
+      "holdout": 0.07303511977261846,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.55,
+      "train": 0.040061353248745074,
+      "holdout": 0.07400070125068604,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.4,
+      "train": 0.040776669485348124,
+      "holdout": 0.07509372498210798,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.25,
+      "train": 0.04155556222463149,
+      "holdout": 0.07632691922041868,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    },
+    {
+      "blend": 0.1,
+      "train": 0.04239637770585111,
+      "holdout": 0.07770989773923986,
+      "trainCollapsed": 0,
+      "holdoutCollapsed": 0
+    }
+  ],
+  "trainingBefore": {
+    "rmsStrain": 0.04299028076910812,
+    "meanEnergy": 0.0018481642406067474,
+    "collapsed": 0,
+    "severe": 5,
+    "rows": [
+      {
+        "pose": "shoulder_raise",
+        "areaRMS": 0.043793783105535396,
+        "edgeRMS": 0.03993887758980235,
+        "loss": 0.001804921915248166,
+        "minAreaRatio": 0.801507912948046,
+        "maxAreaRatio": 1.262893726724254,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "shoulder_lower",
+        "areaRMS": 0.04490359505822553,
+        "edgeRMS": 0.04028570172394897,
+        "loss": 0.0018786445691363572,
+        "minAreaRatio": 0.8318925909734687,
+        "maxAreaRatio": 1.2882782778771507,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "shoulder_forward",
+        "areaRMS": 0.05082588918616566,
+        "edgeRMS": 0.0395345029659513,
+        "loss": 0.0022261680811845384,
+        "minAreaRatio": 0.6840556172999477,
+        "maxAreaRatio": 1.2897900797520876,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "elbow_flex",
+        "areaRMS": 0.06644221590460152,
+        "edgeRMS": 0.04115218196995948,
+        "loss": 0.0034621949636149244,
+        "minAreaRatio": 0.34310066790035293,
+        "maxAreaRatio": 1.8951068240659923,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "elbow_secondary_plane",
+        "areaRMS": 0.03224617163541544,
+        "edgeRMS": 0.027269072910143796,
+        "loss": 0.0009361409484239945,
+        "minAreaRatio": 0.8055381675963981,
+        "maxAreaRatio": 1.3896469051400198,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "wrist_bend",
+        "areaRMS": 0.05352052490445712,
+        "edgeRMS": 0.011946760674085625,
+        "loss": 0.0019118440626429572,
+        "minAreaRatio": 0.17095033194859016,
+        "maxAreaRatio": 1.3904980180826811,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "wrist_reverse",
+        "areaRMS": 0.03901653009961214,
+        "edgeRMS": 0.01003514805199258,
+        "loss": 0.0010247347224079549,
+        "minAreaRatio": 0.40467096736923813,
+        "maxAreaRatio": 1.627804050950961,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "knee_flex",
+        "areaRMS": 0.06566209755592856,
+        "edgeRMS": 0.04580668092034159,
+        "loss": 0.0035368703919670765,
+        "minAreaRatio": 0.5986386942319204,
+        "maxAreaRatio": 2.143566929735209,
+        "collapsed": 0,
+        "severe": 2
+      },
+      {
+        "pose": "knee_reverse",
+        "areaRMS": 0.03183816615379519,
+        "edgeRMS": 0.02559561985232135,
+        "loss": 0.0008881822500924269,
+        "minAreaRatio": 0.7506290497512736,
+        "maxAreaRatio": 1.1819485044879081,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "ankle_flex",
+        "areaRMS": 0.030002546446006733,
+        "edgeRMS": 0.025458155344461792,
+        "loss": 0.0008119405013490763,
+        "minAreaRatio": 0.7704333389639787,
+        "maxAreaRatio": 1.2943527948251687,
+        "collapsed": 0,
+        "severe": 0
+      }
+    ]
+  },
+  "trainingAfter": {
+    "rmsStrain": 0.03830670718207486,
+    "meanEnergy": 0.0014674038151332254,
+    "collapsed": 0,
+    "severe": 3,
+    "rows": [
+      {
+        "pose": "shoulder_raise",
+        "areaRMS": 0.04261190012217773,
+        "edgeRMS": 0.03877153198420884,
+        "loss": 0.0017063842131554777,
+        "minAreaRatio": 0.801507912948046,
+        "maxAreaRatio": 1.1746305837876745,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "shoulder_lower",
+        "areaRMS": 0.04165845321532478,
+        "edgeRMS": 0.03764093767610111,
+        "loss": 0.0016239214369883567,
+        "minAreaRatio": 0.8377821618325315,
+        "maxAreaRatio": 1.2114905686236193,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "shoulder_forward",
+        "areaRMS": 0.04559405461605704,
+        "edgeRMS": 0.03717226097198669,
+        "loss": 0.001834853525635115,
+        "minAreaRatio": 0.7317410212657699,
+        "maxAreaRatio": 1.255518185719521,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "elbow_flex",
+        "areaRMS": 0.053054985646326304,
+        "edgeRMS": 0.03784976825950638,
+        "loss": 0.0023310522113101466,
+        "minAreaRatio": 0.6115486406899392,
+        "maxAreaRatio": 1.7868780679602607,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "elbow_secondary_plane",
+        "areaRMS": 0.028935420876069852,
+        "edgeRMS": 0.026179524406188714,
+        "loss": 0.000784096702175925,
+        "minAreaRatio": 0.7422062147919584,
+        "maxAreaRatio": 1.278157322721318,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "wrist_bend",
+        "areaRMS": 0.04326708842686773,
+        "edgeRMS": 0.011448270444077462,
+        "loss": 0.0012626986252662128,
+        "minAreaRatio": 0.2565991656107712,
+        "maxAreaRatio": 1.3187144138354348,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "wrist_reverse",
+        "areaRMS": 0.03295435843981515,
+        "edgeRMS": 0.010910017037010541,
+        "loss": 0.0007475532962286317,
+        "minAreaRatio": 0.5491581557274839,
+        "maxAreaRatio": 1.5535221542585447,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "knee_flex",
+        "areaRMS": 0.05935259726624764,
+        "edgeRMS": 0.04355254428095245,
+        "loss": 0.002953663461132615,
+        "minAreaRatio": 0.6491233371940229,
+        "maxAreaRatio": 2.143566929735209,
+        "collapsed": 0,
+        "severe": 2
+      },
+      {
+        "pose": "knee_reverse",
+        "areaRMS": 0.028552851098946234,
+        "edgeRMS": 0.024926459248830492,
+        "loss": 0.0007473873785603494,
+        "minAreaRatio": 0.8627576633372284,
+        "maxAreaRatio": 1.172160403240237,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "ankle_flex",
+        "areaRMS": 0.026899914744921778,
+        "edgeRMS": 0.024616126087516826,
+        "loss": 0.0006824273008794234,
+        "minAreaRatio": 0.8546284508176902,
+        "maxAreaRatio": 1.2690491320712316,
+        "collapsed": 0,
+        "severe": 0
+      }
+    ]
+  },
+  "holdoutBefore": {
+    "rmsStrain": 0.07871212142254586,
+    "meanEnergy": 0.006195598058837602,
+    "collapsed": 0,
+    "severe": 10,
+    "rows": [
+      {
+        "pose": "arm_combination",
+        "areaRMS": 0.11233362151323767,
+        "edgeRMS": 0.07360636500517434,
+        "loss": 0.0100985115787278,
+        "minAreaRatio": 0.19327324161156786,
+        "maxAreaRatio": 2.055340045811225,
+        "collapsed": 0,
+        "severe": 4
+      },
+      {
+        "pose": "arm_other_plane",
+        "areaRMS": 0.06138053931390624,
+        "edgeRMS": 0.04358253685630938,
+        "loss": 0.003113724025793941,
+        "minAreaRatio": 0.17672146312602785,
+        "maxAreaRatio": 1.5306824792326281,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "leg_combination",
+        "areaRMS": 0.09705377502829421,
+        "edgeRMS": 0.06511810860369385,
+        "loss": 0.007606761734550648,
+        "minAreaRatio": 0.45232729808785255,
+        "maxAreaRatio": 2.4776689432736436,
+        "collapsed": 0,
+        "severe": 3
+      },
+      {
+        "pose": "leg_opposite",
+        "areaRMS": 0.0697778627641786,
+        "edgeRMS": 0.047766614477336385,
+        "loss": 0.003963394896278023,
+        "minAreaRatio": 0.5004861273866932,
+        "maxAreaRatio": 2.3755244022170223,
+        "collapsed": 0,
+        "severe": 2
+      }
+    ]
+  },
+  "holdoutAfter": {
+    "rmsStrain": 0.07144262701454268,
+    "meanEnergy": 0.005104048954739063,
+    "collapsed": 0,
+    "severe": 5,
+    "rows": [
+      {
+        "pose": "arm_combination",
+        "areaRMS": 0.09432968791447811,
+        "edgeRMS": 0.06898797162135985,
+        "loss": 0.007449527594278187,
+        "minAreaRatio": 0.5043072758381157,
+        "maxAreaRatio": 1.9428684523391815,
+        "collapsed": 0,
+        "severe": 0
+      },
+      {
+        "pose": "arm_other_plane",
+        "areaRMS": 0.06122760497957696,
+        "edgeRMS": 0.04170450401195792,
+        "loss": 0.003045475726707021,
+        "minAreaRatio": 0.13550357338903396,
+        "maxAreaRatio": 1.4572256162622876,
+        "collapsed": 0,
+        "severe": 1
+      },
+      {
+        "pose": "leg_combination",
+        "areaRMS": 0.08935413623279488,
+        "edgeRMS": 0.06224402225312234,
+        "loss": 0.006545716487427279,
+        "minAreaRatio": 0.5103594011650288,
+        "maxAreaRatio": 2.4776689432736436,
+        "collapsed": 0,
+        "severe": 2
+      },
+      {
+        "pose": "leg_opposite",
+        "areaRMS": 0.06382151141808073,
+        "edgeRMS": 0.04560405848939417,
+        "loss": 0.003375476010543766,
+        "minAreaRatio": 0.5566340478261756,
+        "maxAreaRatio": 2.3755244022170223,
+        "collapsed": 0,
+        "severe": 2
+      }
+    ]
+  },
+  "assumptions": [
+    "Synthetic local-joint motions, not S2 native animations.",
+    "Objective measures area and edge strain on faces/edges incident to eligible limb vertices.",
+    "Rest geometry, joint indices, hierarchy, UVs and inverse bind matrices are unchanged.",
+    "No new bone influences; per-vertex total weight and other influences are preserved."
+  ]
+}

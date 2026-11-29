@@ -1,0 +1,1703 @@
+[
+  {
+    "vertex": 164,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 167,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 168,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 171,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 175,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 176,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 179,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 180,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 189,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 190,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.06,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 191,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 194,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 196,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.06,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 197,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 198,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 199,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 200,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 201,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 202,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 203,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.04,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 204,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.04,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 205,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 206,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 207,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 209,
+    "pair": "L_Clavicle-UArm",
+    "delta": -0.039999999999999994,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 210,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 211,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 212,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 214,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 215,
+    "pair": "L_Clavicle-UArm",
+    "delta": 0.04,
+    "joints": [
+      9,
+      14
+    ]
+  },
+  {
+    "vertex": 219,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 221,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 223,
+    "pair": "L_UArm-LArm",
+    "delta": -0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 225,
+    "pair": "L_UArm-LArm",
+    "delta": 0.06,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 227,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 228,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 233,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 235,
+    "pair": "L_UArm-LArm",
+    "delta": -0.04,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 239,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 240,
+    "pair": "L_UArm-LArm",
+    "delta": -0.08,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 242,
+    "pair": "L_UArm-LArm",
+    "delta": -0.04,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 244,
+    "pair": "L_UArm-LArm",
+    "delta": -0.08,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 245,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 246,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 248,
+    "pair": "L_UArm-LArm",
+    "delta": -0.08,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 250,
+    "pair": "L_UArm-LArm",
+    "delta": -0.06,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 252,
+    "pair": "L_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      14,
+      20
+    ]
+  },
+  {
+    "vertex": 270,
+    "pair": "L_LArm-Hand",
+    "delta": -0.08,
+    "joints": [
+      20,
+      26
+    ]
+  },
+  {
+    "vertex": 271,
+    "pair": "L_LArm-Hand",
+    "delta": -0.16,
+    "joints": [
+      20,
+      26
+    ]
+  },
+  {
+    "vertex": 283,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 284,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 286,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 288,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.04,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 289,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 290,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 291,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 296,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.04,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 301,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 304,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 305,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 307,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 308,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.04,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 309,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.039999999999999994,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 310,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.04,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 311,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 312,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 313,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 314,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 315,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 316,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 317,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 318,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 319,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 320,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 321,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 322,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 323,
+    "pair": "R_Clavicle-UArm",
+    "delta": -0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 325,
+    "pair": "R_Clavicle-UArm",
+    "delta": 0.02,
+    "joints": [
+      8,
+      13
+    ]
+  },
+  {
+    "vertex": 327,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 329,
+    "pair": "R_UArm-LArm",
+    "delta": -0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 330,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 332,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 336,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 337,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 339,
+    "pair": "R_UArm-LArm",
+    "delta": -0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 341,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 342,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 343,
+    "pair": "R_UArm-LArm",
+    "delta": -0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 344,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 345,
+    "pair": "R_UArm-LArm",
+    "delta": -0.08,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 346,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 347,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 348,
+    "pair": "R_UArm-LArm",
+    "delta": -0.14,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 349,
+    "pair": "R_UArm-LArm",
+    "delta": 0.04,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 352,
+    "pair": "R_UArm-LArm",
+    "delta": -0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 354,
+    "pair": "R_UArm-LArm",
+    "delta": -0.08,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 356,
+    "pair": "R_UArm-LArm",
+    "delta": -0.1,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 359,
+    "pair": "R_UArm-LArm",
+    "delta": 0.02,
+    "joints": [
+      13,
+      18
+    ]
+  },
+  {
+    "vertex": 376,
+    "pair": "R_LArm-Hand",
+    "delta": -0.02,
+    "joints": [
+      18,
+      24
+    ]
+  },
+  {
+    "vertex": 377,
+    "pair": "R_LArm-Hand",
+    "delta": 0.16,
+    "joints": [
+      18,
+      24
+    ]
+  },
+  {
+    "vertex": 380,
+    "pair": "R_LArm-Hand",
+    "delta": -0.09999999999999999,
+    "joints": [
+      18,
+      24
+    ]
+  },
+  {
+    "vertex": 466,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 469,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 472,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 474,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 476,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 482,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 500,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 505,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 507,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 508,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 509,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 511,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 512,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 514,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 516,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 518,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 519,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 521,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 522,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.06,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 523,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 524,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 526,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 527,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 528,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 530,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 532,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 540,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 543,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 544,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 547,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 549,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 551,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 552,
+    "pair": "L_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 553,
+    "pair": "L_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 557,
+    "pair": "L_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 559,
+    "pair": "L_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 561,
+    "pair": "L_Leg-Foot",
+    "delta": -0.04,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 576,
+    "pair": "L_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 583,
+    "pair": "L_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 590,
+    "pair": "L_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 593,
+    "pair": "L_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 598,
+    "pair": "L_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      5,
+      10
+    ]
+  },
+  {
+    "vertex": 706,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 710,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 714,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 728,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 737,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 744,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 749,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 751,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 752,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 760,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 761,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 766,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 768,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 769,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 770,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 771,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 773,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.06,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 774,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 778,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 779,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 780,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 781,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 782,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 784,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 786,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 787,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 789,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 797,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 801,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 810,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 816,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 822,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 830,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 831,
+    "pair": "R_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 834,
+    "pair": "R_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 843,
+    "pair": "R_Leg-Foot",
+    "delta": -0.02,
+    "joints": [
+      6,
+      11
+    ]
+  },
+  {
+    "vertex": 936,
+    "pair": "L_Thigh-Leg",
+    "delta": 0.06,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 937,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 938,
+    "pair": "L_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      2,
+      5
+    ]
+  },
+  {
+    "vertex": 943,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 944,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 945,
+    "pair": "R_Thigh-Leg",
+    "delta": 0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 946,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.04,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 947,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.02,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 948,
+    "pair": "R_Thigh-Leg",
+    "delta": -0.06,
+    "joints": [
+      3,
+      6
+    ]
+  },
+  {
+    "vertex": 950,
+    "pair": "R_Leg-Foot",
+    "delta": 0.02,
+    "joints": [
+      6,
+      11
+    ]
+  }
+]

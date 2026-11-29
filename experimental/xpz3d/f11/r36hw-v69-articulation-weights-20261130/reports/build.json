@@ -1,0 +1,55 @@
+{
+  "version": "V69",
+  "inputV68SHA256": "87ec09084fc682f2f7b63f49ee6a3b3123e0dae41d3f22b5299be443b45f4250",
+  "rawSHA256": "b8da47736271c69df04fc4f930f56e4a552b6c217aae20816f0e2c5f6943e301",
+  "finalSHA256": "f3db637a892e6bd270230b5cad128bfa89359de36913d4fe1653974297f184b9",
+  "bytes": 393992,
+  "triangles": 2098,
+  "triangleLimit": 2100,
+  "vertices": 1104,
+  "joints": 63,
+  "changedSkinVertices": 189,
+  "maxWeightDelta": 0.1600000262260437,
+  "maxWeightSumError": 5.960464477539063e-8,
+  "protectedDuplicateVertices": 0,
+  "pairCounts": {
+    "L_Clavicle-UArm": 30,
+    "L_UArm-LArm": 17,
+    "L_LArm-Hand": 2,
+    "R_Clavicle-UArm": 29,
+    "R_UArm-LArm": 20,
+    "R_LArm-Hand": 3,
+    "L_Thigh-Leg": 35,
+    "L_Leg-Foot": 10,
+    "R_Thigh-Leg": 34,
+    "R_Leg-Foot": 9
+  },
+  "training": {
+    "before": 0.04299028076910812,
+    "after": 0.03830670718207486,
+    "reductionPercent": 10.8944940652697
+  },
+  "holdout": {
+    "before": 0.07871212142254586,
+    "after": 0.07144262701454268,
+    "reductionPercent": 9.23554628769152
+  },
+  "collapsed": {
+    "trainingBefore": 0,
+    "trainingAfter": 0,
+    "holdoutBefore": 0,
+    "holdoutAfter": 0
+  },
+  "unchanged": [
+    "positions",
+    "normals",
+    "indices",
+    "UVs",
+    "vertex colors",
+    "materials",
+    "joint indices",
+    "node transforms",
+    "inverse bind matrices"
+  ],
+  "nativeS2Validated": false
+}
