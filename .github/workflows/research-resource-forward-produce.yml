@@ -20,6 +20,7 @@ on:
       - 'tools/expand-adaptive-research-forward.mjs'
       - 'tools/expand-adaptive-research-forward-v16.mjs'
       - 'tools/expand-reward-research-forward-v17.mjs'
+      - 'tools/expand-reward-research-forward-v20.mjs'
       - 'tools/reward-v17-schedule.mjs'
       - 'tools/test-research-reward-v17.mjs'
       - 'tools/test-research-adaptive-forward.mjs'
@@ -73,6 +74,7 @@ jobs:
             tools/expand-adaptive-research-forward.mjs
             tools/expand-adaptive-research-forward-v16.mjs
             tools/expand-reward-research-forward-v17.mjs
+            tools/expand-reward-research-forward-v20.mjs
             tools/reward-v17-schedule.mjs
             tools/test-research-reward-v17.mjs
             tools/test-research-adaptive-forward.mjs
@@ -151,6 +153,11 @@ jobs:
           if [ ! -s public/research-v2/forward/reward-expansions-v17.json ]; then
             node tools/expand-reward-research-forward-v17.mjs --targets=300 --checkpoints=5 --max-routes=90 --follow-rounds=0 --mode=direct --seconds=420 --out=public/research-v2/forward/reward-expansions-v17.json --gaps-out=public/research-v2/forward/research-gaps-v17.json
           fi
+      - name: Produce bounded V20 historical reward bridges
+        run: |
+          if [ ! -s public/research-v2/forward/reward-expansions-v20.json ]; then
+            node tools/expand-reward-research-forward-v20.mjs --targets=120 --checkpoints=3 --max-routes=48 --follow-rounds=0 --mode=deep --seconds=360 --out=public/research-v2/forward/reward-expansions-v20.json --gaps-out=public/research-v2/forward/research-gaps-v20.json
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -176,13 +183,15 @@ jobs:
             public/research-v2/forward/research-gaps-v16.json
             public/research-v2/forward/reward-expansions-v17.json
             public/research-v2/forward/research-gaps-v17.json
+            public/research-v2/forward/reward-expansions-v20.json
+            public/research-v2/forward/research-gaps-v20.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json public/research-v2/forward/adaptive-expansions-v16.json public/research-v2/forward/research-gaps-v16.json public/research-v2/forward/reward-expansions-v17.json public/research-v2/forward/research-gaps-v17.json
+          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json public/research-v2/forward/adaptive-expansions-v16.json public/research-v2/forward/research-gaps-v16.json public/research-v2/forward/reward-expansions-v17.json public/research-v2/forward/research-gaps-v17.json public/research-v2/forward/reward-expansions-v20.json public/research-v2/forward/research-gaps-v20.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish V17 historical reward continuations"
+          git commit -m "data(research): publish V20 bounded reward bridge continuations"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129

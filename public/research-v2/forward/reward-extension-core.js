@@ -211,20 +211,20 @@ export function planDirectRewardAtCheckpoint(planner,world,prefix,row,covered,{s
  if(!active(follow.world,row.id)||protect.some(id=>!active(follow.world,id)))return null;
  return {world:follow.world,suffix:[...resolved.steps,...follow.suffix],targetReachedAfter:resolved.steps.length,prefixActive:protect,mode:world.pendingFree?'PENDING_FREE':'SOURCE_CHAIN'};
 }
-export function planRewardAtCheckpoint(planner,world,prefix,row,covered,{followRounds=4}={}){
+export function planRewardAtCheckpoint(planner,world,prefix,row,covered,{followRounds=4,sourceHint=null,maxLinks=8,allowFallback=true,fallbackAttempts=125}={}){
  if(active(world,row.id)||world.disabled.has(row.id)||prefix.at(-1)?.resourceEvidence?.kind==='manufactureFunds')return null;
- const protectedIds=activeIds(world),links=rewardLinks(planner,row.id);
+ const protectedIds=activeIds(world),links=rewardLinks(planner,row.id).slice().sort((a,b)=>Number(b.source===sourceHint)-Number(a.source===sourceHint));
  const start=world.pendingFree?settlePending(planner,world,prefix,row.id,covered):[{world,steps:[]}];
  for(const p of start){
   let resolved=active(p.world,row.id)?{world:p.world,steps:[]}:null;
   if(!resolved){
-   for(const link of links.slice(0,8)){
+   for(const link of links.slice(0,maxLinks)){
     resolved=explicitSource(planner,p.world,[...prefix,...p.steps],row,link,covered);
     if(resolved)break;
    }
   }
-  if(!resolved){
-   const q=planTargetContinuation(planner,p.world,[...prefix,...p.steps],row,covered,{maxDepth:9,maxAttempts:125,followRounds:0});
+  if(!resolved&&allowFallback){
+   const q=planTargetContinuation(planner,p.world,[...prefix,...p.steps],row,covered,{maxDepth:9,maxAttempts:fallbackAttempts,followRounds:0});
    if(q)resolved={world:q.world,steps:q.suffix};
   }
   if(!resolved||!active(resolved.world,row.id)||protectedIds.some(id=>!active(resolved.world,id)))continue;
