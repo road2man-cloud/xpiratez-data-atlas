@@ -1,6 +1,6 @@
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-canonical-chronology-2';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
@@ -113,14 +113,14 @@ export function researchTimelineRows(history,rules={}){
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
   const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))],previous=history[i-1]?.step;
   const preSource=step.type==='freeResearch'&&['research','repeatResearch'].includes(previous?.type)&&previous.id===step.source;
-  const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',campaignContext:'시작 조건',collectItemReward:'아이템 보상'}[step.type]||step.type;
+  const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
   return {index:i+1,step,id,label,research,added,unlocks,preSource,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
  });
 }
 export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};ol.replaceChildren();
  for(const r of researchTimelineRows(history,rules)){
-  const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':r.id;
+  const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
   const li=el(ol,'li',r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
   if(a.type==='freeResearch')el(li,'small',r.preSource?'무료 지급 처리 → 원천 '+name(a.source)+(r.added.includes(a.source)?' 완료':' 완료 여부 미확인'):'원천: '+name(a.source));
   for(const [key,title] of [['added','이번 처리에서 새로 완료'],['removed','제거'],['closed','폐쇄'],['reopened','재활성화']])if(r[key].length)el(li,'p',title+': '+r[key].map(name).join(' · ')+(r[key].length>1?' (같은 처리 묶음 내 세부 순서 미기록)':''));

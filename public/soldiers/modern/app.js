@@ -2,7 +2,7 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=178';
 import {mountHeroCareer} from './hero-career-v171.js';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-canonical-chronology-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-canonical-chronology-2';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=49-economy';
 import {loadBranchSoldierResults,buildOriginGrowthIndex,buildBodyGrowthIndex,registryCoverage} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
@@ -84,7 +84,16 @@ function renderTraceStep(){
   $('#acquisitionTraceTitle').textContent=label&&label!==active.id?label:
     (active.kind==='research'?'선택한 연구의 획득 조건':'선택한 획득 경로');
   activeTraceViewer?.dispose();
-  activeTraceViewer=mountAcquisitionTechViewer($('#acquisitionTraceContent'),{
+  const traceHost=$('#acquisitionTraceContent');
+  traceHost.replaceChildren();
+  if(active.kind==='research'){
+    const routeTitle=document.createElement('h3');routeTitle.textContent='게임 시작 → 선택 연구 · 시간순 연구경로';traceHost.append(routeTitle);
+    const routeOutput=document.createElement('section');routeOutput.dataset.logicalResearchRoute='';routeOutput.textContent='순방향 경로 생성 중…';traceHost.append(routeOutput);
+    showLogicalResearchOutput(routeOutput,active.id);
+    const graphTitle=document.createElement('h3');graphTitle.textContent='획득 조건 관계도 (시간순 경로 아님)';traceHost.append(graphTitle);
+  }
+  const graphHost=document.createElement('div');traceHost.append(graphHost);
+  activeTraceViewer=mountAcquisitionTechViewer(graphHost,{
     data:DATA,kind:active.kind,id:active.id,offset:active.offset,name,
     onNavigate:steps=>{
       $('#acquisitionTraceBack').disabled=steps.length<2&&traceHistory.length<2;
@@ -1295,6 +1304,18 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
   }
   showBirthTech(profile);
 }
+const logicalResearchCache=new Map();
+function showLogicalResearchOutput(output,id){
+  import('./logical-research-route.js?v=20261130-canonical-chronology-2').then(({produceLogicalResearchRoute,prepareForwardData,renderLogicalResearchRoute})=>{
+    if(!output.isConnected)return;
+    let result=logicalResearchCache.get(id);
+    if(!result){
+      result=produceLogicalResearchRoute(id,prepareForwardData(DATA,CATALOG));
+      logicalResearchCache.set(id,result);
+    }
+    if(output.isConnected)renderLogicalResearchRoute(output,result,name,DATA.researchRules);
+  }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+}
 function showResearch(id){
   const dialog=$('#researchDialog'),detail=$('#researchDetail');
   detail.innerHTML='<p class="eyebrow">X-PIRATEZ 2.1 연구 원본</p><h2>'+esc(name(id))+'</h2><p class="id">'+esc(id)+'</p>'+
@@ -1302,11 +1323,7 @@ function showResearch(id){
     '<h3>게임 시작 → 선택 연구 · 시간순 연구경로</h3><div data-logical-research-route>원본 순방향 경로 생성 중…</div>'+
     renderResearchRelations(id,DATA.researchRules,CATALOG.names);
   const output=detail.querySelector('[data-logical-research-route]');
-  import('./logical-research-route.js?v=20261130-canonical-chronology-1').then(({produceLogicalResearchRoute,prepareForwardData,renderLogicalResearchRoute})=>{
-    if(!output.isConnected)return;
-    const result=produceLogicalResearchRoute(id,prepareForwardData(DATA,CATALOG));
-    renderLogicalResearchRoute(output,result,name,DATA.researchRules);
-  }).catch(error=>{if(output.isConnected)output.textContent='미해결 경로: '+error.message;});
+  showLogicalResearchOutput(output,id);
   if(!dialog.open)dialog.showModal();
 }
 function showTraining(id){
