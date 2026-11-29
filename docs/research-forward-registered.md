@@ -43,3 +43,15 @@ V5 실행 결과: 17개 테스트 통과, 20개 seed에서 자원 연결 신규 
 확정 이벤트 물품은 동일 경로의 앞선 eventResearch 발생 단계와 원본 eventGrants의 scriptIds/고정 every 또는 everyMulti 수량을 모두 확인합니다. 랜덤 수량은 포함하지 않습니다. 한 이벤트는 최대 한 번의 확정 수량만 인정하고, 동일 물품의 기존 모든 externalInputs를 보수적으로 차감하여 중복 지급을 막습니다. 이미 완료한 연구나 generatedEvents 플래그만으로 보상을 새로 만들지 않습니다. 이벤트 자체는 기존 재생의 조건부 발생 가정이며 실제 세이브의 보상 입수를 증명하지 않습니다. 미발생 이벤트, 다중 출처 수량 합산, 임무 아이템 보상, 연구 spawnedItem 지급은 이번 생산 차선에서 보류합니다.
 
 생산 명령: `node tools/expand-resource-research-forward.mjs --seeds=24 --rounds=12 --trials=10 --scan-limit=96 --out=public/research-v2/forward/resource-expansions.json`
+
+## V7: 신규 이벤트 및 임무 발생 경로
+
+V6 CI에서 이벤트 전용 테스트용 연구가 비용 0·선행 없음으로 설정되어 일반 연구 완료 후 자동 큐에서 먼저 발견되었다. 테스트 자료를 자동 완료되지 않는 이벤트 전용 조건으로 수정했다(실제 게임 규칙 변경 없음).
+
+신규 차선은 동일 세계에서 아직 획득하지 않은 이벤트/임무 지급 연구의 선행 연구, 직접 unlocks, lookup, 무료 지급 출처를 제한 탐색하고 실제 연구 완료 및 필요한 자원 확보를 순차 재생한다. 이전 일회성 이벤트의 발생이 필요하면 해당 원본 이벤트의 실제 연구 지급 행동을 먼저 재생한다. 발생 월은 원본 firstMonth/lastMonth/월별 양수 가중치 중 현재 상태에서 가능한 가장 이른 월로 연결한다. 임무는 원본 승리 보상 연구만 사용한다. 자동 지급 연구를 연구실에서 직접 실행하지 않는다. 시간 경과·이벤트 발생·승리·자원 확보는 조건부 가정이며, 전투/경제 시뮬레이션이나 전체 캠페인 인증이 아니다. 원래 활성 연구를 보존하는 제한 탐색으로 배제 분기 전체의 완결성은 보장하지 않는다.
+
+```sh
+node tools/expand-event-research-forward.mjs --seeds=12 --rounds=3 --trials=8 --out=public/research-v2/forward/event-expansions.json
+```
+
+자원 확장 묶음을 먼저 생성하고, 이벤트 확장은 그 부모 묶음의 지문과 원본 eventResearchSources/missionResearchSources/itemSupply/baseFacilityFunctions 지문에 연결한다. 기존 V3/V4 JSON은 수정하지 않는다. 이벤트 지급 아이템은 V6의 이미 발생한 확정 보상만 인정하며 임무 아이템, 연구 spawnedItem 등은 별도 과제다.

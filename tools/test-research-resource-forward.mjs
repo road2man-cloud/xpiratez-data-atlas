@@ -38,7 +38,7 @@ test('resource extension actually acquires new research and retains seed',()=>{
 });
 
 import {fixedEventAllowance,planEventGrant} from '../public/research-v2/forward/event-material-core.js';
-const eventData={...data,researchRules:{...data.researchRules,E:{cost:0},C:{...data.researchRules.C,destroyItem:true}},
+const eventData={...data,researchRules:{...data.researchRules,E:{cost:0,dependencies:['NEVER']},C:{...data.researchRules.C,destroyItem:true}},
   eventResearchSources:{E:[{event:'EV',choiceCount:1,scripts:[{script:'EV_SCRIPT',mode:'fixed',executionOdds:100}]}]},
   itemSupply:{...data.itemSupply,UNKNOWN:{exists:true,buyCost:0,eventGrants:[{event:'EV',scriptIds:['EV_SCRIPT'],grants:[{mode:'every',count:1},{mode:'everyMulti',count:2},{mode:'randomMulti',count:99}]}]}}};
 test('fixed event rewards require an actual witnessed event and never count random rewards',()=>{

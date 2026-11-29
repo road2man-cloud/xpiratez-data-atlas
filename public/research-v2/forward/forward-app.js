@@ -3,6 +3,7 @@ import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
 import {mergeForwardExtensions} from './extension-core.js';
 import {mergeResourceExtensions} from './resource-extension-core.js';
+import {mergeEventExtensions} from './event-extension-core.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -62,6 +63,7 @@ function render(){
     if(trace.removed.length)node(li,'p','완료 제거: '+trace.removed.map(label).join(' / '));
     if(trace.closed.length)node(li,'p','배제: '+trace.closed.map(label).join(' / '));
     if(trace.reopened.length)node(li,'p','재활성화: '+trace.reopened.map(label).join(' / '));
+    if(step.calendarEvidence)node(li,'p','원본 발생 월 조건: '+label(step.calendarEvidence.origin)+' / '+step.calendarEvidence.script+' · '+step.month+'개월');
     if(step.resourceEvidence){const e=step.resourceEvidence;node(li,'p',e.kind==='eventGrant'?'이벤트 확정 지급: '+label(e.event)+' / '+label(e.item)+' × '+e.quantity+' · 원본 상한 '+e.cap+' · 발생 단계 '+(e.sourceStep+1):e.kind==='purchase'?'구매 원본: '+label(e.item)+' / '+e.cost+' (일반 노력 가정)':'시설 원본: '+label(e.facility)+' / '+e.function+' (건설 기능 가정)');}
     if(trace.conditional)node(li,'p','조건부: '+trace.notes.join(' / '));
     else if(trace.notes.length)node(li,'p',trace.notes.join(' / '));
@@ -139,9 +141,15 @@ async function init(){
       if(response.ok)merged=await mergeResourceExtensions(merged,await response.json(),data);
       else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice+=' · 표본/시설 확장 미연결: '+e.message;}
+    try{
+      const response=await fetch('./event-expansions.json',{cache:'no-cache'});
+      if(response.ok)merged=await mergeEventExtensions(merged,await response.json(),data);
+      else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · 이벤트/임무 확장 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
     if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
     if(merged.resourceExtensionSummary){const s=merged.resourceExtensionSummary;node($('coverage-status'),'span',' · 추가 확장 신규 연구 '+s.newDiscoveries+'개 · 자원 연결 '+s.resourceRoutes+'경로 / 일반 후속 '+s.bridgeRoutes+'경로 · 이벤트 확정 지급 '+s.eventGrantActions+'단계');}
+    if(merged.eventExtensionSummary){const s=merged.eventExtensionSummary;node($('coverage-status'),'span',' · 이벤트/임무 신규 연구 '+s.newDiscoveries+'개 / '+s.extensionRoutes+'경로');}
     if(notice)setMessage($('message').textContent+notice);
   }catch(e){setMessage('등록 경로 로딩 실패: '+e.message);}};
   $('registered-file').onchange=async()=>{try{
