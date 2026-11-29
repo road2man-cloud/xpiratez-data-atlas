@@ -1,0 +1,87 @@
+// Opt-in, source-checked planning goals for the Herbalist conversion.
+// Goal candidates never grant research, stock, personnel, or facilities.
+import {purchaseRequirements} from '../public/soldiers/modern/campaign-start-reachability-v1.js';
+import {facilityMaterials} from '../public/soldiers/modern/campaign-start-construction-v1.js';
+const ID='STR_HERBALIST_TRAINING';
+const HASH='de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba';
+const arr=x=>Array.isArray(x)?x:[];
+const ordered=x=>JSON.stringify(Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b)));
+export function configureHerbalistGoal(data,raw,research,files){
+ const expected={STR_APPLE:10,STR_MEDI_KIT:10,STR_SECTOWEED:10};
+ const t=data.transformations.find(t=>t.id===ID),a=data.campaignAssets;
+ if(files['Piratez_Transformations.rul']!==HASH||!raw||raw.name!==ID||
+    JSON.stringify(raw.requires)!==JSON.stringify([ID])||raw.producedSoldierType!=='STR_SOLDIER_NEKOMIMI_H'||
+    JSON.stringify(raw.allowedSoldierTypes)!==JSON.stringify(['STR_SOLDIER_NEKOMIMI'])||
+    JSON.stringify(raw.requiresBaseFunc)!==JSON.stringify(['LIB'])||ordered(raw.requiredItems)!==ordered(expected)||
+    raw.cost!==42000||raw.recoveryTime!==31||raw.keepSoldierArmor!==true||
+    raw.allowsLiveSoldiers!==true||raw.allowsDeadSoldiers!==false||raw.allowsWoundedSoldiers!==false||raw.createsClone!==false||
+    raw.soldierBonusType!=='STR_NEKO_CLASS_HERBALIST_BONUS'||
+    !t||!arr(t.requires).includes(ID)||!arr(t.allowedSoldierTypes).includes('STR_SOLDIER_NEKOMIMI')||
+    !research[ID]||!a||a.sourceFingerprint!==data.meta.source.metadataSha256)throw Error('herbalist-source-mismatch');
+ const priority=new Set(),functions=new Set(),facilities=new Set(),stock=new Map(),recipes=new Set(),missing=new Set();
+ const recipeLimits={...(a.repeatManufactureLimits||{})},seenItems=new Map();
+ const addResearch=id=>{
+  if(typeof id!=='string'||id==='STR_UNAVAILABLE')return;
+  if(!data.researchRules[id]){missing.add('research:'+id);return;}
+  if(priority.has(id))return;
+  priority.add(id);
+  const r=research[id]||data.researchRules[id];
+  for(const k of [...arr(r.requires),...arr(r.dependencies)])addResearch(k);
+  for(const f of arr(r.requiresBaseFunc))addFunction(f);
+  if(r.needItem)addStock(r.neededItem||id,1);
+ };
+ const addFunction=f=>{
+  if(typeof f!=='string'||functions.has(f))return;
+  functions.add(f);
+  const providers=Object.entries(a.facilities).filter(([,r])=>arr(r.provideBaseFunc).includes(f)&&!arr(r.requires).includes('STR_UNAVAILABLE')&&!arr(r.buildOverFacilities).length);
+  if(!providers.length)missing.add('facility-function:'+f);
+  for(const [id,r] of providers){
+   if(facilities.has(id))continue;
+   facilities.add(id);
+   for(const k of arr(r.requires))addResearch(k);
+   for(const k of arr(r.requiresBaseFunc))addFunction(k);
+   for(const [k,n] of Object.entries(facilityMaterials(r)))addStock(k,n);
+  }
+ };
+ const producers=Object.entries(a.deterministicManufacture||{}).filter(([,r])=>!r.recruitment);
+ function addStock(id,qty,depth=0,path=new Set()){
+  if(!Number.isSafeInteger(qty)||qty<1||!a.items[id]){missing.add('item:'+id);return;}
+  // Max, not sum: this is a candidate-demand bound, not a guaranteed final inventory.
+  stock.set(id,Math.max(stock.get(id)||0,qty));
+  if(depth>6||path.has(id)||(seenItems.get(id)||0)>=qty)return;
+  seenItems.set(id,qty);
+  const next=new Set([...path,id]),buy=purchaseRequirements(data,id);
+  if(buy){for(const k of buy.research)addResearch(k);for(const f of buy.functions)addFunction(f);}
+  const routes=producers.filter(([,r])=>(r.outputs[id]||0)>(r.materials[id]||0));
+  if(!buy&&!routes.length)missing.add('unmodeled-supply:'+id);
+  for(const [recipe,r] of routes){
+   recipes.add(recipe);
+   const net=r.outputs[id]-(r.materials[id]||0),batches=Math.ceil(qty/net);
+   // Explicit search bound, not a native manufacturing cap.
+   recipeLimits[recipe]=Math.max(recipeLimits[recipe]||1,Math.min(32,batches+2));
+   for(const k of r.requires)addResearch(k);
+   for(const f of r.functions)addFunction(f);
+   for(const [k,n] of Object.entries(r.materials))if(k!==id)addStock(k,n*Math.min(32,batches),depth+1,next);
+  }
+ }
+ // Initialize only after helpers are defined. Include direct recruitment gates.
+ addResearch(ID);
+ for(const p of data.profiles.filter(p=>p.soldierType==='STR_SOLDIER_NEKOMIMI'&&p.sourceType==='direct'))
+  for(const k of arr(p.requires))addResearch(k);
+ for(const f of raw.requiresBaseFunc)addFunction(f);
+ for(const [id,n] of Object.entries(expected))addStock(id,n);
+ a.repeatManufactureLimits=recipeLimits;
+ return {id:ID,body:'STR_SOLDIER_NEKOMIMI',resultBody:raw.producedSoldierType,sourceSha256:HASH,
+  directResearch:[...raw.requires],requiredFunctions:[...raw.requiresBaseFunc],requiredItems:expected,cost:raw.cost,recoveryTime:raw.recoveryTime,
+  forbiddenPreviousTransformations:[...raw.forbiddenPreviousTransformations],
+  priorityResearch:[...priority].sort(),focusFacilities:[...facilities].sort(),
+  supplyTargets:[...stock].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>'item:'+k+':'+v),
+  relevantRecipes:[...recipes].sort(),repeatManufactureLimits:recipeLimits,unmodeled:[...missing].sort(),
+  status:'planning-goals-not-reachability-proof'};
+}
+export function herbalistReadiness(world,goal){
+ const research=goal.directResearch.filter(k=>!world.researched.has(k)||world.disabled.has(k));
+ const functions=goal.requiredFunctions.filter(k=>!world.baseFunctions.has(k));
+ const items=Object.fromEntries(Object.entries(goal.requiredItems).map(([k,n])=>[k,Math.max(0,n-(world.items[k]||0))]).filter(([,n])=>n));
+ return {research,functions,items,pendingFree:!!world.pendingFree,ready:!research.length&&!functions.length&&!Object.keys(items).length&&!world.pendingFree};
+}
