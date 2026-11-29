@@ -108,7 +108,7 @@ const addVertex=(nodes,baseNormal,localLimit)=>{
  let pos=[0,0,0],normal=[0,0,0],uv=[0,0],color=[0,0,0,0],tangent=[0,0,0];
  for(const [id,w] of nodes){
   pos=add(pos,mul(P0[id],w));normal=add(normal,mul(N0[id],w));
-  uv=add(uv,mul(UV0(id),w));
+  uv=add(uv,mul(U0[id],w));
   color=add(color,mul(C0[id].length===4?C0[id]:[...C0[id],1],w));
   if(T0)tangent=add(tangent,mul(T0[id].slice(0,3),w));
  }
