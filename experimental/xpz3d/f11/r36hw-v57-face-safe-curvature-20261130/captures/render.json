@@ -1,0 +1,81 @@
+{
+  "version": "V57",
+  "renderer": "Actual V57 GLB shaded, static bind-pose CPU rasterizer; not native S2",
+  "sourceSHA256": "c2a0979d40d01feb71947affe492463bd0b2dc6b6743ae1e0e8580d66b59702e",
+  "totalTriangles": 517317,
+  "images": [
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 517317,
+      "nondegenerateTriangles": 517311,
+      "projectedDegenerate": 6,
+      "fragmentWrites": 179041,
+      "meanDirectionalTerm": 0.3491549299927518,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V57_FULL_FRONT.png",
+      "bytes": 113299,
+      "sha256": "731ac3a5faa73d80edd7833d00cd4c53fbb2cef4caf3d42d5bb4e9802755d3d9"
+    },
+    {
+      "view": "oblique",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 517317,
+      "nondegenerateTriangles": 517317,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 163744,
+      "meanDirectionalTerm": 0.30146928465105416,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V57_FULL_OBLIQUE.png",
+      "bytes": 102526,
+      "sha256": "7328489cbe1468b32827600efe8e8ac2adef596dc387e4ea78dc4ec43290c5b8"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "chest",
+      "triangles": 517317,
+      "nondegenerateTriangles": 517311,
+      "projectedDegenerate": 6,
+      "fragmentWrites": 597813,
+      "meanDirectionalTerm": 0.34616424945253854,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V57_CHEST_FRONT.png",
+      "bytes": 186879,
+      "sha256": "58074aefb5e1a17c258bc7131c7b97b6ceaa11ee91f9799504e0af0f702e9923"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "pelvis",
+      "triangles": 517317,
+      "nondegenerateTriangles": 517311,
+      "projectedDegenerate": 6,
+      "fragmentWrites": 590949,
+      "meanDirectionalTerm": 0.31910626515712137,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V57_PELVIS_FRONT.png",
+      "bytes": 156296,
+      "sha256": "6b4f22938ab666e6b4753d77d711e27f7517f7557d3beff383671ff00e3af501"
+    }
+  ],
+  "limitations": [
+    "static bind pose, not S2 animation",
+    "embedded glTF textures not sampled",
+    "synthetic lighting and camera"
+  ]
+}
