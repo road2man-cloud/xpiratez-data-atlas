@@ -1,5 +1,5 @@
 // Search persisted discoveries across the production packs; no inferred prerequisites.
-const files=['unified-index-a.json','unified-index-b.json','unified-index-c.json'];
+const files=['unified-index-a.json','unified-index-b.json','unified-index-c.json','unified-index-d.json'];
 const schema='XPZ_VO2_UNIFIED_ROUTE_INDEX_V1';
 export function mergeUnifiedIndexes(shards,data){
   const byResearch=new Map(),packs=new Map(),quarantine=[];
