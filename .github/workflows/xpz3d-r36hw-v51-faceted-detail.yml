@@ -1,0 +1,64 @@
+name: XPZ3D F11 V51 faceted graphical mesh
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v51-faceted-detail.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v51-faceted-detail
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Build V51 faceted graphical mesh directly over completed V48
+        run: |
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/output/R36HW_F11_V51_FACETED_GRAPHICAL.glb
+      - name: Publish V51 GLB and report before optional preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/output \
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V51 faceted graphical GLB"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Render real V51 model overview
+        continue-on-error: true
+        run: |
+          node experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/output/R36HW_F11_V51_FACETED_GRAPHICAL.glb \
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/captures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R36HW-F11-V51-FACETED-GRAPHICAL
+          if-no-files-found: warn
+          path: |
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/captures/*
+      - name: Publish preview captures if produced
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -d experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/captures; then
+            git add experimental/xpz3d/f11/r36hw-v51-faceted-detail-20261130/captures
+            if ! git diff --cached --quiet; then
+              git commit -m "render(xpz3d): publish V51 actual GLB previews"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
