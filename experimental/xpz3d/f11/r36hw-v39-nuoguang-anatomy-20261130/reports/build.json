@@ -1,0 +1,86 @@
+{
+  "version": "V39",
+  "sourceSHA256": "b91082912fc1e5554b48f7db1cd2ecd777c9366f63bc25dbbd2a5251a7562229",
+  "outputSHA256": "f8b4c8cd45fa1aa9eb73c9a1507ff50fa089181b92d1661913ea0114e9f3d061",
+  "outputBytes": 1843660,
+  "source": "N21 nude body",
+  "sourceSuit": "V38 cloth not copied",
+  "totalTriangles": 16364,
+  "rigJoints": 63,
+  "anatomyMeshesAdded": 0,
+  "skinPrimitivesRefined": [
+    2,
+    3,
+    6
+  ],
+  "details": [
+    {
+      "part": "body",
+      "inputVertices": 96,
+      "outputVertices": 1326,
+      "inputTriangles": 160,
+      "outputTriangles": 2560,
+      "changedVertices": 510,
+      "acceptedGroups": 485,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.011888911855533278,
+      "meanMoveMeters": 0.004998402130923173,
+      "areolaVertices": 29,
+      "nippleVertices": 1,
+      "labialVertices": 0,
+      "cleftVertices": 0,
+      "face": {
+        "min": 0.7997153615931181,
+        "inverted": 0
+      },
+      "skinned": true
+    },
+    {
+      "part": "pelvis",
+      "inputVertices": 240,
+      "outputVertices": 3030,
+      "inputTriangles": 363,
+      "outputTriangles": 5808,
+      "changedVertices": 1862,
+      "acceptedGroups": 1862,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.0063584444494594276,
+      "meanMoveMeters": 0.001814720105434352,
+      "areolaVertices": 0,
+      "nippleVertices": 0,
+      "labialVertices": 995,
+      "cleftVertices": 477,
+      "face": {
+        "min": 0.40319044589576214,
+        "inverted": 0
+      },
+      "skinned": true
+    },
+    {
+      "part": "body",
+      "inputVertices": 230,
+      "outputVertices": 3440,
+      "inputTriangles": 428,
+      "outputTriangles": 6848,
+      "changedVertices": 246,
+      "acceptedGroups": 246,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.007848148725369788,
+      "meanMoveMeters": 0.0038360222824057075,
+      "areolaVertices": 0,
+      "nippleVertices": 0,
+      "labialVertices": 0,
+      "cleftVertices": 0,
+      "face": {
+        "min": 0.9194210521730426,
+        "inverted": 0
+      },
+      "skinned": true
+    }
+  ],
+  "limitations": [
+    "Stylized adult digital sculpture, not high-resolution medical anatomy",
+    "Source N21 central V-shaped legacy topology may remain",
+    "No native S2 render or pose visual approval yet"
+  ]
+}
