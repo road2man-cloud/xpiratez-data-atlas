@@ -1,0 +1,269 @@
+{
+  "version": "V64",
+  "sourceV63SHA256": "ff2dba083332d386f975cee6290f4832dff87aa06e38f601459f42520824feda",
+  "referenceV62SHA256": "be89fd97375b0b13e90245cfa895eb64e9514b35b2315ecf15fe055af9843201",
+  "referenceV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "rawOutputSHA256": "f19fc73b324f73a118844bb86665146aec7358112744a63c49e01ea3ff1b4dea",
+  "rawBytes": 431100,
+  "wholeCharacterTriangles": 2098,
+  "triangleBudget": 2100,
+  "wholeCharacterVertices": 1104,
+  "rigJoints": 63,
+  "primitiveCount": 6,
+  "unchangedIndices": true,
+  "unchangedUVs": true,
+  "unchangedSkinWeights": true,
+  "refittedSurfacePatches": [
+    {
+      "name": "nipple-left",
+      "referenceBaseY": -0.11183185982976089,
+      "oldReliefMm": 7.546,
+      "newReliefMm": 8.5,
+      "targetReliefMm": 8.5,
+      "movedTipYmm": -0.954,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "nipple-right",
+      "referenceBaseY": -0.10950542847235009,
+      "oldReliefMm": 9.454,
+      "newReliefMm": 8.5,
+      "targetReliefMm": 8.5,
+      "movedTipYmm": 0.954,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "hood-left",
+      "referenceBaseY": -0.049832217978589124,
+      "oldReliefMm": 2.507,
+      "newReliefMm": 3.5,
+      "targetReliefMm": 3.5,
+      "movedTipYmm": -0.993,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "hood-right",
+      "referenceBaseY": -0.047410634488567784,
+      "oldReliefMm": 4.493,
+      "newReliefMm": 3.5,
+      "targetReliefMm": 3.5,
+      "movedTipYmm": 0.993,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "labia-left-upper",
+      "referenceBaseY": -0.04748662990980631,
+      "oldReliefMm": -3.5,
+      "newReliefMm": 5.9,
+      "targetReliefMm": 5.8999999999999995,
+      "movedTipYmm": -9.4,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "labia-right-upper",
+      "referenceBaseY": -0.01873180256062491,
+      "oldReliefMm": 14.5,
+      "newReliefMm": 5.9,
+      "targetReliefMm": 5.8999999999999995,
+      "movedTipYmm": 8.6,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "labia-left-lower",
+      "referenceBaseY": -0.06383908716934908,
+      "oldReliefMm": 5.889,
+      "newReliefMm": 3.5,
+      "targetReliefMm": 3.5,
+      "movedTipYmm": 2.389,
+      "keptBoundaryIndices": true
+    },
+    {
+      "name": "labia-right-lower",
+      "referenceBaseY": -0.07039805973266201,
+      "oldReliefMm": 0.511,
+      "newReliefMm": 3.5,
+      "targetReliefMm": 3.5,
+      "movedTipYmm": -2.989,
+      "keptBoundaryIndices": true
+    }
+  ],
+  "silhouetteMovedVertices": 11,
+  "silhouetteOffsets": [
+    {
+      "id": 777,
+      "side": "left",
+      "z": 0.4888083040714264,
+      "dxMm": -2.307
+    },
+    {
+      "id": 513,
+      "side": "right",
+      "z": 0.5144409537315369,
+      "dxMm": 2.6
+    },
+    {
+      "id": 541,
+      "side": "right",
+      "z": 0.5137712955474854,
+      "dxMm": 0.321
+    },
+    {
+      "id": 775,
+      "side": "left",
+      "z": 0.5153509974479675,
+      "dxMm": -2.6
+    },
+    {
+      "id": 755,
+      "side": "left",
+      "z": 0.5707321763038635,
+      "dxMm": -2.6
+    },
+    {
+      "id": 753,
+      "side": "left",
+      "z": 0.6006027460098267,
+      "dxMm": -2.6
+    },
+    {
+      "id": 727,
+      "side": "left",
+      "z": 0.6884936094284058,
+      "dxMm": -2.6
+    },
+    {
+      "id": 474,
+      "side": "right",
+      "z": 0.6763063073158264,
+      "dxMm": 2.6
+    },
+    {
+      "id": 475,
+      "side": "right",
+      "z": 0.7368038296699524,
+      "dxMm": 1.358
+    },
+    {
+      "id": 478,
+      "side": "right",
+      "z": 0.738055408000946,
+      "dxMm": 1.631
+    },
+    {
+      "id": 481,
+      "side": "right",
+      "z": 0.7791320085525513,
+      "dxMm": 2.6
+    }
+  ],
+  "targetBands": 9,
+  "bands": [
+    {
+      "band": 8,
+      "side": "left",
+      "count": 1,
+      "highX": -0.1636468470096588,
+      "sourceX": -0.15992628037929535,
+      "newX": -0.1622330316901207,
+      "residualBeforeMm": 3.721,
+      "residualAfterMm": 1.414
+    },
+    {
+      "band": 9,
+      "side": "right",
+      "count": 2,
+      "highX": 0.13960780203342438,
+      "sourceX": 0.12325005233287811,
+      "newX": 0.1258500523328781,
+      "residualBeforeMm": 16.358,
+      "residualAfterMm": 13.758
+    },
+    {
+      "band": 10,
+      "side": "left",
+      "count": 1,
+      "highX": -0.15279929339885712,
+      "sourceX": -0.1430293470621109,
+      "newX": -0.1456293470621109,
+      "residualBeforeMm": 9.77,
+      "residualAfterMm": 7.17
+    },
+    {
+      "band": 12,
+      "side": "left",
+      "count": 1,
+      "highX": -0.1499740183353424,
+      "sourceX": -0.1420058310031891,
+      "newX": -0.14460583100318908,
+      "residualBeforeMm": 7.968,
+      "residualAfterMm": 5.368
+    },
+    {
+      "band": 13,
+      "side": "left",
+      "count": 1,
+      "highX": -0.15416322648525238,
+      "sourceX": -0.14530667662620544,
+      "newX": -0.14790667662620544,
+      "residualBeforeMm": 8.857,
+      "residualAfterMm": 6.257
+    },
+    {
+      "band": 16,
+      "side": "left",
+      "count": 1,
+      "highX": -0.10920628160238266,
+      "sourceX": -0.09626134485006332,
+      "newX": -0.09886134485006333,
+      "residualBeforeMm": 12.945,
+      "residualAfterMm": 10.345
+    },
+    {
+      "band": 16,
+      "side": "right",
+      "count": 1,
+      "highX": 0.16575907170772552,
+      "sourceX": 0.15839256346225739,
+      "newX": 0.16099256346225738,
+      "residualBeforeMm": 7.367,
+      "residualAfterMm": 4.767
+    },
+    {
+      "band": 18,
+      "side": "right",
+      "count": 2,
+      "highX": 0.1804855614900589,
+      "sourceX": 0.17785429954528809,
+      "newX": 0.179485681951046,
+      "residualBeforeMm": 2.631,
+      "residualAfterMm": 1
+    },
+    {
+      "band": 20,
+      "side": "right",
+      "count": 1,
+      "highX": 0.18958529829978943,
+      "sourceX": 0.17492243647575378,
+      "newX": 0.17752243647575378,
+      "residualBeforeMm": 14.663,
+      "residualAfterMm": 12.063
+    }
+  ],
+  "meanOutlineResidualBeforeMm": 9.364,
+  "meanOutlineResidualAfterMm": 6.905,
+  "safety": {
+    "failuresBeforeDamping": 0,
+    "failuresAfter": 0,
+    "iterations": 0,
+    "dampedVertices": 0,
+    "minAreaRatio": 0.9063446741817082,
+    "minNormalAlignment": 0.9860598243843668
+  },
+  "normalVerticesUpdated": 67,
+  "maxNormalTurnDegrees": 7.590189103404268,
+  "knownLimits": [
+    "This pass restores positive skin-relative relief; it does not force absolute global-Y symmetry where source surfaces differ",
+    "V60 high-resolution outline is a surrogate; the 320x200 sprite remains the target silhouette reference",
+    "S2 engine rig deformation and texture appearance have not been tested"
+  ]
+}

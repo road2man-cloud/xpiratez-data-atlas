@@ -1,0 +1,22 @@
+{
+  "version": "V64",
+  "sourceV63SHA256": "ff2dba083332d386f975cee6290f4832dff87aa06e38f601459f42520824feda",
+  "referenceV62SHA256": "be89fd97375b0b13e90245cfa895eb64e9514b35b2315ecf15fe055af9843201",
+  "referenceV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "rawSHA256": "f19fc73b324f73a118844bb86665146aec7358112744a63c49e01ea3ff1b4dea",
+  "finalSHA256": "b4c3969f536ec8c2cee094a474f77ed5549b33d1afd71322d6b9e60d8886de5a",
+  "outputBytes": 392364,
+  "wholeCharacterTriangles": 2098,
+  "wholeCharacterVertices": 1104,
+  "triangleBudget": 2100,
+  "rigJoints": 63,
+  "retainedPrimitives": 6,
+  "skinRelativePatches": 8,
+  "legOutlineVerticesMoved": 11,
+  "meanOutlineResidualBeforeMm": 9.364,
+  "meanOutlineResidualAfterMm": 6.905,
+  "unchangedIndices": true,
+  "unchangedUVs": true,
+  "unchangedRig": true,
+  "status": "New actual V64 GLB built and published; native S2 deform/render remains untested"
+}
