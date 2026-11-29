@@ -129,9 +129,47 @@ function update(mesh,part){
    colorByPos.set(k,{kind:'pelvis',outer:d.outer,inner:d.inner,cleft:d.cleft,hood:d.hood});
   }
  }
+ // Apply edits to entire duplicate-position groups, with per-group
+ // local backtracking against incident face area and orientation.
+ const groups=new Map();
  for(let i=0;i<m.P.length;i++){
-  const k=coordKey(orig[i]),step=shiftByPos.get(k);
-  if(step){m.P[i]=step.p.slice();changed++;maxMove=Math.max(maxMove,step.delta);meanMove+=step.delta;}
+  const k=coordKey(orig[i]);if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(i);
+ }
+ const incident=Array.from({length:m.P.length},()=>[]);
+ const faces=[],oldFaces=[];
+ for(let t=0;t<m.I.length;t+=3){
+  const ids=m.I.slice(t,t+3),faceId=faces.length;
+  faces.push(ids);
+  const n=cross(sub(orig[ids[1]],orig[ids[0]]),sub(orig[ids[2]],orig[ids[0]]));
+  oldFaces.push({n,length:dist(n)});
+  for(const id of ids)incident[id].push(faceId);
+ }
+ const targetGroups=[...shiftByPos.entries()].filter(([k])=>groups.has(k))
+  .sort((a,b)=>b[1].delta-a[1].delta);
+ let rejectedGroups=0,acceptedGroups=0;
+ for(const [k,step] of targetGroups){
+  const ids=groups.get(k),before=orig[ids[0]],delta=sub(step.p,before);
+  const impacted=new Set(ids.flatMap(id=>incident[id]));
+  let accepted=false,chosen=before;
+  for(const factor of [1,.75,.56,.40,.28,.19,.12,.07,.035,.016]){
+   const next=add(before,mul(delta,factor));
+   for(const id of ids)m.P[id]=next;
+   let valid=true;
+   for(const f of impacted){
+    const tri=faces[f],ref=oldFaces[f],n=cross(sub(m.P[tri[1]],m.P[tri[0]]),sub(m.P[tri[2]],m.P[tri[0]]));
+    const area=dist(n),alignment=dot(n,ref.n)/(area*ref.length||1);
+    if(area<1e-11||area/(ref.length||1)<.21||alignment<.40){valid=false;break;}
+   }
+   if(valid){accepted=true;chosen=next;break;}
+  }
+  if(!accepted){for(const id of ids)m.P[id]=before.slice();rejectedGroups++;continue;}
+  const actual=dist(sub(chosen,before));
+  if(actual<1e-7)continue;
+  acceptedGroups++;changed+=ids.length;meanMove+=actual*ids.length;maxMove=Math.max(maxMove,actual);
+ }
+ for(let i=0;i<m.P.length;i++){
+  const k=coordKey(orig[i]);
   const mask=colorByPos.get(k);
   if(!mask)continue;
   const c=m.C[i];
@@ -157,7 +195,7 @@ function update(mesh,part){
   return {min,inverted};
  };
  const face=alignedFace();if(face.inverted>0)throw Error('Unsafe '+part+' triangles '+JSON.stringify(face));
- const stat={part,inputVertices:mesh.positions.length,outputVertices:m.P.length,inputTriangles:mesh.indices.length/3,outputTriangles:m.I.length/3,changedVertices:changed,maxMoveMeters:maxMove,meanMoveMeters:changed?meanMove/changed:0,areolaVertices,nippleVertices,labialVertices,cleftVertices,face,skinned:true};
+ const stat={part,inputVertices:mesh.positions.length,outputVertices:m.P.length,inputTriangles:mesh.indices.length/3,outputTriangles:m.I.length/3,changedVertices:changed,acceptedGroups,rejectedGroups,maxMoveMeters:maxMove,meanMoveMeters:changed?meanMove/changed:0,areolaVertices,nippleVertices,labialVertices,cleftVertices,face,skinned:true};
  return {m,stat};
 }
 const result=[];
