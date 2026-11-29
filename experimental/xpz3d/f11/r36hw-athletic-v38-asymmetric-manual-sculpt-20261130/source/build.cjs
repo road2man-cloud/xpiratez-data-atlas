@@ -46,10 +46,11 @@ const handles=[
  [1044,.10,30]
 ];
 const field=new Map();
+const ignoredHandles=[];
 let totalVisited=0;
 for(const [id,mm,rad] of handles){
  const root=byId[id];
- if(!root||!safe(root))throw Error('Unsafe manual sculpt handle: '+id);
+ if(!root||!safe(root)){ignoredHandles.push(id);continue;}
  const R=rad/1000,queue=[[0,root]],dist=new Map([[root,0]]);
  while(queue.length){
   queue.sort((a,c)=>c[0]-a[0]);
@@ -175,7 +176,7 @@ fs.writeFileSync(datafile,JSON.stringify(payload)+'\n');
 fs.mkdirSync(path.dirname(output),{recursive:true});
 const result=b.save(output);
 const report={version:'V38',sourceSha256:source.sha,outputSha256:result.sha,outputBytes:result.bytes,
- authoredHandles:handles.length,visitedMeshNodes:totalVisited,sculptedVertices:edits.length,
+ authoredHandles:handles.length,appliedHandles:handles.length-ignoredHandles.length,ignoredHandles,visitedMeshNodes:totalVisited,sculptedVertices:edits.length,
  allGarmentVertices:Q.length,totalTriangles:mesh.primitives.reduce((n,p)=>n+g.accessors[p.indices].count/3,0),
  appliedScale:scale,meanMoveMm:meanMove*1000,maxMoveMm:maxMove*1000,
  faceAlignment:alignment,uvSeamError:seamError,normalUpdates,maxNormalChangeDeg,
