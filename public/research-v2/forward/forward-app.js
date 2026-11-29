@@ -22,7 +22,12 @@ function advance(step){
 }
 function stepLabel(step){return step.type+' · '+(step.id||step.research||step.transform||step.profile||step.item||step.event||(step.month??''));}
 function render(){
-  const w=session.current(),history=session.history(),frontier=forwardCandidates(index,w);
+  for(const reward of itemRewards){
+    const title='수령: '+Object.entries(reward.items).map(([id,n])=>label(id)+' ×'+n).join(', ');
+    const action=button($('candidates'),title,()=>advance(reward.step));
+    action.title='원천 '+reward.source+' · 배송/수령 가정';
+  }
+  const w=session.current(),itemRewards=session.itemRewards?.()||[],history=session.history(),frontier=forwardCandidates(index,w);
   $('summary').textContent='원본 연구 '+Object.keys(index.rules).length+'개 · 현재 완료 '+w.researched.size+'개 · 배제 '+w.disabled.size+'개 · '+history.length+'단계 · '+w.month+'개월차';
   $('pending').textContent=w.pendingFree?'무료 연구 지급을 먼저 처리해야 다음 단계로 진행할 수 있습니다: '+label(w.pendingFree.source):'연구를 한 단계씩 진행하면 아래 후보가 다시 계산됩니다.';
   $('undo').disabled=!history.length;
