@@ -14,13 +14,60 @@ const amount=x=>Number(x).toLocaleString('ko-KR');
 const makeNode=(kind,id,note='')=>({kind,id,note,children:[]});
 const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
+// Existing research path: use the already deployed logical/forward replay engine.
+const logicalCache=new WeakMap();
+async function chronologicalResult(id,data,catalog,adapter){
+  const engine=await import('./logical-research-route.js?v=20261130-existing-chronology-1');
+  const input=adapter?.chronologyData||data;
+  if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
+  let cache=logicalCache.get(input);
+  if(!cache){cache=new Map();logicalCache.set(input,cache);}
+  if(!cache.has(id)){
+    const prepared=adapter?.chronologyData?input:engine.prepareForwardData(data,catalog);
+    let result=engine.produceLogicalResearchRoute(id,prepared);
+    // Legacy acquisition index omits sequentialGetOneFree. Do not claim an
+    // arbitrary draw order is valid when this source field was not retained.
+    if(adapter?.chronologyData){
+      const incomplete=result.history.findIndex(x=>{
+        const step=x.step,source=step.type==='freeResearch'?step.source:step.id;
+        const r=prepared.researchRules[source];
+        return r&&(!Object.prototype.hasOwnProperty.call(r,'sequentialGetOneFree'))&&
+          ((Array.isArray(r.getOneFree)&&r.getOneFree.length>0)||Object.keys(r.getOneFreeProtected||{}).length>0);
+      });
+      if(incomplete>=0)result={...result,kind:'unresolved',history:result.history.slice(0,incomplete),reason:'구버전 원본의 무료 연구 지급 순서 필드 미수록: '+(result.history[incomplete].step.source||result.history[incomplete].step.id),remaining:[id]};
+    }
+    cache.set(id,result);
+  }
+  return {engine,result:cache.get(id),rules:input.researchRules};
+}
+function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
+  let disposed=false,generation=0;
+  const section=document.createElement('section');section.className='tech-viewer';
+  section.dataset.chronologyVersion='20261130-existing-chronology-1';
+  host.replaceChildren(section);
+  const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(id)||id)+' · 시간순 연구경로';section.append(h);
+  const note=document.createElement('p');note.className='tech-adapter-notice';
+  note.textContent=(adapter?.chronologyData?'구버전 원본 '+adapter.chronologyData.meta.mod.version+' · 같은 논리 재생기 사용, 미수록 필드는 미해결':'2.1 원본 순방향 재생')+' · 날짜·연구 인력·실제 자금 시뮬레이션 제외';section.append(note);
+  const output=document.createElement('div');section.append(output);
+  const refresh=()=>{const n=++generation;output.textContent='기존 원본의 순방향 연구경로 생성 중…';
+    Promise.resolve().then(()=>chronologicalResult(id,data,catalog,adapter)).then(({engine,result,rules})=>{
+      if(disposed||generation!==n||!section.isConnected)return;
+      engine.renderLogicalResearchRoute(output,result,name,rules);
+    }).catch(error=>{if(!disposed&&generation===n)output.textContent='미해결 경로: '+error.message;});
+  };
+  onNavigate([{kind:'research',id}]);refresh();
+  return {element:section,getPath:()=>[{kind:'research',id}],back:()=>false,reset:refresh,refresh,dispose:()=>{disposed=true;generation++;}};
+}
+
 
 export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=null,
-  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,onNavigate=()=>{}}={}){
+  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,catalog=null,onNavigate=()=>{}}={}){
   if(!host||(!adapter&&!data?.researchRules))throw Error('테크뷰어 출생·연구 데이터가 없습니다');
   const tree=adapter?null:profile?buildAcquisitionTree(profile,data):buildAcquisitionSubtree(kind,id,data,offset);
   const root=adapter?.root||(profile?tree.root:tree.root.children.find(n=>n.kind!=='start'));
   if(!root)throw Error('테크뷰어의 시작 노드가 없습니다');
+  const chronologyName=adapter?.chronologyName||name;
+  if(root.kind==='research')return mountChronologicalResearch(host,{id:root.id,data,catalog,adapter,name:chronologyName,onNavigate});
   const getName=(id,alternative='원본 조건')=>{
     const n=String(name(id)||'').trim();
     return n&&n!==id&&!/^(STR_|MAP_|EVENT:|BUY:|MAKE:|BIRTH:|TRACE:)/.test(n)?n:alternative;
@@ -93,6 +140,8 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
     return nodes;
   }
   function childrenOf(node){
+    // Research subpaths must not expand the old reverse graph as a route.
+    if(node.kind==='research')return {node,relation:'chain',children:[]};
     if(adapter)return adapter.expand(node);
     // Research dependencies must come directly from source rules. The legacy
     // recursive preview can contain "limit" leaves when its node budget is
@@ -305,7 +354,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
             '<strong>'+safe(label)+'</strong>'+
             '<small>'+safe(detail)+'</small>'+
             '<span class="tech-node-action">'+
-              (expandable?'◀ 왼쪽 선행 경로 보기':'선택해 전체 설명 보기')+'</span>'+
+              (node.kind==='research'?'시간순 연구경로 보기':expandable?'◀ 왼쪽 선행 경로 보기':'선택해 전체 설명 보기')+'</span>'+
             '</button>';
         }).join('')+(col.more?'<button type="button" class="tech-show-more" data-tech-more="'+col.stage+
           '">이 단계의 다른 조건 '+(col.total-col.nodes.length)+'개 더 보기</button>':'')+
@@ -339,6 +388,10 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
       safe(focused?.id||'원본 ID 없음')+'</code><span>유형: '+safe(focused?.kind||'')+
       ' · 관계: '+safe(role)+'</span></details>'+
       (focused?.kind==='limit'?'<em>탐색 한도 표시일 뿐 게임의 새로운 선행 조건은 아닙니다.</em>':'');
+    if(focused.kind==='research'){
+      const routeHost=document.createElement('div');selectedEl.replaceChildren(routeHost);
+      mountChronologicalResearch(routeHost,{id:focused.id,data,catalog,adapter,name:chronologyName});
+    }
     const proof=shell.querySelector('[data-tech-original]');
     if(adapter?.renderEvidence&&proof?.open)
       proof.querySelector('.tech-legacy').innerHTML=adapter.renderEvidence(focused,path);

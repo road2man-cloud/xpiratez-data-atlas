@@ -1,3 +1,4 @@
+import {researchMethodIndex} from '../../research-methods-v173.js';
 // Source-provenanced, non-certifying acquisition condition explorer.
 // All routes are alternatives unless explicitly under an AND node.
 // Laboratory prerequisites do not automatically apply to event/mission grants.
@@ -11,13 +12,9 @@ function lookups(data){
   if(lookupCache.has(rules))return lookupCache.get(rules);
   const reverse=new Map(),facilitiesByFunction=new Map(),sourcesByBody=new Map();
   const add=(map,key,value)=>{const entries=map.get(key)||[];entries.push(value);map.set(key,entries);};
-  for(const [source,r] of Object.entries(rules)){
-    for(const id of arr(r.unlocks))add(reverse,id,{kind:'unlock',source});
-    for(const id of arr(r.getOneFree))add(reverse,id,{kind:'free',source});
-    for(const [guard,ids] of Object.entries(r.getOneFreeProtected||{}))
-      for(const id of arr(ids))add(reverse,id,{kind:'free-protected',source,guard});
-    if(r.lookup)add(reverse,r.lookup,{kind:'lookup',source});
-  }
+  for(const [target,methods] of researchMethodIndex(rules))
+    for(const method of methods)
+      if(['unlock','free','free-protected','lookup'].includes(method.kind))add(reverse,target,method);
   for(const [id,facility] of Object.entries(data.baseFacilityFunctions||{}))
     for(const func of arr(facility.provides))add(facilitiesByFunction,func,id);
   for(const p of arr(data.profiles))add(sourcesByBody,p.soldierType,p);

@@ -209,6 +209,7 @@ function renderDetails(report,data,id,triageById,statGateById,sourceById,classBy
     '알려진 배타성 충돌 없는 조합이 있지만, 연구실 실제 진행·무료 보상·이벤트 추첨·재료·훈장은 미인증입니다.</p>'+
     '<p>명목 정렬에서 빠진 연구 목표: '+triage.nominalUnscheduledGoals.length+
     '개. 0개여도 실제 연구 완료 증거가 아닙니다.</p>'+
+    (triage.nominalUnscheduledGoals.length?'<p><strong>명목 경로 미해결 연구:</strong> '+triage.nominalUnscheduledGoals.map(linkResearch).join(" · ")+'</p>':'')+
     '<h5>양립 가능한 연구 분기 조합 (가정)</h5><ul>'+choices+'</ul>'+
     (sources?'<h5>직접 연구 목표의 이벤트 지급 출처</h5><ul>'+sources+'</ul>':
       '<p class="muted">직접 목표에 이벤트 지급이 색인되지 않았더라도 간접 연구에 이벤트가 필요할 수 있습니다.</p>')+

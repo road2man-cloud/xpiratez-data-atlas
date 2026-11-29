@@ -353,7 +353,8 @@ export function createLegacyItemTechAdapter(index,research,goalId){
     {href:'../research/#research='+encodeURIComponent(n.id),label:'연구 DB에서 전체 선행조건 확인'}:
     n?.kind==='item'&&n.id!==goalId&&items[n.id]?
       {href:'../items/#item='+encodeURIComponent(n.id),label:'이 재료의 아이템 DB 상세 열기'}:null);
-  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,
+  const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:{}};
+  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,
     notice:'X-Piratez '+index.meta.sourceVersion+' / OXCE '+
     index.meta.requiredEngine+' · 실물 획득 근거: 상점 구매 후보(일반 requires + 구매 전용 requiresBuy · 상점 재고/현재 세이브 구매 실행 미검증), 제조 산출, 이벤트 지급. '+
     '확률은 해당 랜덤표 내부 비중이며 이벤트 출현률이 아닙니다. 2.1 병종 DB와 조건을 합치지 않습니다.'};
