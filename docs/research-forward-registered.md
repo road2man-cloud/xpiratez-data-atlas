@@ -55,3 +55,17 @@ node tools/expand-event-research-forward.mjs --seeds=12 --rounds=3 --trials=8 --
 ```
 
 자원 확장 묶음을 먼저 생성하고, 이벤트 확장은 그 부모 묶음의 지문과 원본 eventResearchSources/missionResearchSources/itemSupply/baseFacilityFunctions 지문에 연결한다. 기존 V3/V4 JSON은 수정하지 않는다. 이벤트 지급 아이템은 V6의 이미 발생한 확정 보상만 인정하며 임무 아이템, 연구 spawnedItem 등은 별도 과제다.
+
+## V8: 연구실 고정 생성물에서 표본 연구로 이어지는 경로
+
+V6/V7 생산 결과: 198개 누적 경로, 2,151종 발견, 이벤트 확정 지급 14단계/33개 물품. V8는 해당 데이터의 바이트를 유지하고 추가 묶음을 생성한다.
+
+2.1 연구 색인의 명시적 spawnedItem과 병종 색인의 itemSupply.researchGrants를 동일한 원본 룰셋 SHA-256 목록으로 교차 확인한다. spawnedItemList만 색인된 불확정 공급, 자동 큐/이벤트/무료 발견, 선행 무료 지급을 가진 원천 연구는 대상에서 제외한다. 원천 연구의 일반 연구실 완료 행동을 실제 앞선 이력에서 확인한다. 소모 이후에도 재지급하지 않도록 기존 외부 지급/제조 수량을 보수적으로 차감하며, 출처가 여러 개라고 수량을 임의로 합산하지 않는다.
+
+대상 연구의 의존 연구와 직접 해금/lookup 출처를 제한 탐색하고, 필요한 경우 생성물 원천을 먼저 실제 연구한 뒤 표본을 조건부 수령해 후속 연구를 실행한다. 원래 연구 상태를 유지한다. 실제 엔진에서 생성물 지급 시점, 게임 경제·배송 시간은 미검증이며 해당 행위는 조건부 외부 입력으로 표시한다. 미발견 또는 제한 탐색 실패는 불가능 판정이 아니다.
+
+```sh
+node tools/expand-spawn-research-forward.mjs --seeds=24 --rounds=4 --trials=10 --out=public/research-v2/forward/spawn-expansions.json
+```
+
+기존 V6/V7 JSON이 있으면 다시 생성하지 않는다. 새 묶음은 V3/V4/V6/V7 부모 지문 및 연구 생성물·공급·시설 색인 지문을 확인하여 연결하며, 기존 사이트의 등록 경로 검색과 단계 재생에 추가된다.
