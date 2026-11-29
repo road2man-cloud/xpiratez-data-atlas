@@ -1,0 +1,23 @@
+{
+  "version": "V46",
+  "sourceV45SHA256": "21478afad5916e29cfa029a50ec1d01d0cf942e0dec76db2e6245c8ec14b6cee",
+  "outputSHA256": "73722bdb19d31c427bbee814512abc74d7a8fc4397cf8c7b946fc9aed28fcc2e",
+  "outputBytes": 63114036,
+  "originalVertices": 250388,
+  "outputVertices": 250387,
+  "removedUnreferencedVertices": 1,
+  "originalTriangles": 496845,
+  "outputTriangles": 496769,
+  "removedDegenerateTriangles": 76,
+  "invalidIndexCount": 0,
+  "remainingDegenerateTriangles": 0,
+  "minDoubleTriangleAreaSqMeters": 1.0057765180327854e-11,
+  "minNormalAlignment": -0.9999964375561184,
+  "rigJoints": 63,
+  "addedPrimitives": 0,
+  "notes": [
+    "V38-based V45 actual geometry remains the only figure source",
+    "Non-trivial facial and anatomical mesh shapes are untouched except normal recomputation",
+    "Static S2 game render or posed animation remains unverified"
+  ]
+}
