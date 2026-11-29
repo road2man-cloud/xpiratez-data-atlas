@@ -1,0 +1,59 @@
+{
+  "version": "V45",
+  "sourceV38SHA256": "fb9170fd7361668a8b4c6021fd3c320fcbb073bd7165ee47f7e2803f60a2f2a1",
+  "sourceV44SHA256": "1db92dedc7b89e80dd6435fa7d353c14c75a723b992bb85824b3cf8cce7bdcca",
+  "outputSHA256": "21478afad5916e29cfa029a50ec1d01d0cf942e0dec76db2e6245c8ec14b6cee",
+  "outputBytes": 35117056,
+  "originalV44Vertices": 47990,
+  "outputVertices": 250388,
+  "originalTriangles": 93312,
+  "outputTriangles": 496845,
+  "adaptiveRefinement": [
+    {
+      "level": 1,
+      "selectedFaces": 30523,
+      "splitEdges": 46507,
+      "vertices": 94497,
+      "triangles": 185868
+    },
+    {
+      "level": 2,
+      "selectedFaces": 102199,
+      "splitEdges": 154549,
+      "vertices": 249046,
+      "triangles": 494211
+    },
+    {
+      "level": 3,
+      "selectedFaces": 826,
+      "splitEdges": 1342,
+      "vertices": 250388,
+      "triangles": 496845
+    }
+  ],
+  "sculptedRegionVertices": {
+    "leftAreola": 578,
+    "rightAreola": 553,
+    "leftPapilla": 174,
+    "rightPapilla": 159,
+    "pelvis": 216700,
+    "innerLabia": 72043
+  },
+  "changedVertices": 222938,
+  "maxDisplacementMeters": 0.01240268730614746,
+  "geometryScale": 0.84,
+  "faceSafety": {
+    "min": 0.4123816439672632,
+    "fail": 0,
+    "degenerate": 2620
+  },
+  "primitiveIndex": 5,
+  "addedPrimitives": 0,
+  "jointCount": 63,
+  "acceptedVisualInS2": false,
+  "limitations": [
+    "Native S2 mesh pose and animation review not performed",
+    "Sprite-derived art proportions are nonmetric",
+    "Original V38 silhouette may preserve former sportswear features"
+  ]
+}
