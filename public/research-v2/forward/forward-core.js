@@ -2,9 +2,10 @@
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
+import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
-const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture']);
+const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward']);
 const contextTypes=new Set(['recruit','transform','equip']);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const diff=(a,b)=>[...a].filter(id=>!b.has(id)).sort();
@@ -87,7 +88,7 @@ export function newForwardSession(data,{contextual=false}={}){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
-    const before=current(),result=applyOriginWitnessStep(before,step,data);
+    const before=current(),result=step.type==='collectItemReward'?applyItemReward(data,snapshots.slice(1),before,step,structuredClone):applyOriginWitnessStep(before,step,data);
     if(!result.ok)return result;
     const after=result.world,trace={added:diff(after.researched,before.researched),
       removed:diff(before.researched,after.researched),closed:diff(after.disabled,before.disabled),
@@ -96,10 +97,11 @@ export function newForwardSession(data,{contextual=false}={}){
     return {ok:true,trace};
   }
   function undo(){if(snapshots.length>1)snapshots.pop();}
+  function itemRewards(){return availableItemRewards(data,snapshots.slice(1),current());}
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),
     ...(contextual?{contextual:true}:{}),actualGameCertified:false};}
-  return {current,append,undo,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace}))};
+  return {current,append,undo,itemRewards,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace}))};
 }
 export function restoreForwardSession(data,record){
   if(record?.schema!==FORWARD_SCHEMA||record.sourceVersion!=='v.o2'||
