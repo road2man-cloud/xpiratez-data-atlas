@@ -20,7 +20,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     !research[ID]||!a||a.sourceFingerprint!==data.meta.source.metadataSha256)throw Error('herbalist-source-mismatch');
  // Focus is a scheduling policy, not a claim that omitted alternatives are impossible.
  if(focus!==null){
-  if(!['library','library-study','medical-samples','medical-field','medical-recovery'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
+  if(!['library','library-study','medical-samples','medical-field','medical-recovery','alchemy-food'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
   const priorityResearch=['STR_HERBALIST_TRAINING','STR_REJECT_THE_POWER','STR_SCHOOL_BOOKS_ITEM','STR_SCHOOL_BOOKS','STR_OLD_BOOKS','STR_LIBRARY','STR_SCHOOLING_2'];
   const focusFacilities=['STR_LIBRARY'];
   const supplyTargets=[];
@@ -35,7 +35,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
    supplyTargets.push('item:STR_SC_WIRE:26');
   }
   let focusResearchStages;
-  if(['medical-samples','medical-field','medical-recovery'].includes(focus)){
+  if(['medical-samples','medical-field','medical-recovery','alchemy-food'].includes(focus)){
    const awards=['STR_SHROOM_RED','STR_SHROOM_WHITE','STR_SHROOM_BROWN','STR_SMALL_MEDIPACK','STR_ORE'];
    const g=data.researchRules.STR_GNOME, disk=data.researchRules.STR_DATA_DISK_B,recipe=a.deterministicManufacture.STR_DATA_DISK_B;
    // A non-consuming research source can be revisited only through the
@@ -51,13 +51,13 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     ...['STR_SHROOM_BAG','STR_ELERIUM_115','STR_SKINNING','STR_BASIC_INCENDIARIES'].map(research=>({research,until:[research]})),
     {research:'STR_DATA_DISK_B',recipe:'STR_DATA_DISK_B',until:['STR_SECFLOWER'],awards:['STR_SECFLOWER']}
    ];
-   if(['medical-field','medical-recovery'].includes(focus)){
+   if(['medical-field','medical-recovery','alchemy-food'].includes(focus)){
     for(const research of ['STR_MONSTER_HUNT','STR_UNDERGROUND_HUNTING']){
      if(!arr(data.researchRules[research]?.dependencies).includes('STR_SKINNING'))throw Error('herbalist-hunt-focus-source-mismatch:'+research);
      focusResearchStages.push({research,until:[research]});
     }
    }
-   if(focus==='medical-recovery'){
+   if(['medical-recovery','alchemy-food'].includes(focus)){
     const evidence=a.huntRecoveryEvidence;
     if(evidence?.schema!=='ATLAS_CONDITIONAL_HUNT_RECOVERY_V1')throw Error('herbalist-recovery-evidence-required');
     for(const r of Object.values(evidence.routes)){
@@ -65,10 +65,24 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
      supplyTargets.push(r.recipe);
     }
    }
+   if(focus==='alchemy-food'){
+    const e=a.foodRecoveryEvidence;
+    if(e?.schema!=='ATLAS_CONDITIONAL_FOOD_RECOVERY_V1'||e.routes[0]?.items.STR_APPLE!==21||e.routes[1]?.items.STR_MUTANT_EGG!==4||
+       !arr(data.researchRules.STR_ALCHEMY?.dependencies).includes('STR_CUISINE')||
+       !arr(data.researchRules.STR_CUISINE?.dependencies).includes('STR_MUTANT_EGG')||
+       !arr(data.researchRules.STR_POISONED_WEAPONS?.dependencies).includes('STR_MEGASCORPION_POISON'))throw Error('alchemy-food-goal-source-mismatch');
+    focusResearchStages.push(
+     {research:'STR_APPLE',until:['STR_APPLE'],map:e.routes[0].id},
+     {research:'STR_MUTANT_EGG',until:['STR_MUTANT_EGG'],map:e.routes[1].id},
+     {research:'STR_CUISINE',until:['STR_CUISINE']},
+     {research:'STR_MEGASCORPION_POISON',until:['STR_MEGASCORPION_POISON'],event:e.eventRoute.event},
+     ...['STR_POISONED_WEAPONS','STR_ALCHEMY','STR_WINE'].map(research=>({research,until:[research]}))
+    );
+   }
    priorityResearch.push(...new Set(focusResearchStages.flatMap(s=>[s.research,...s.until,...(s.prepResearch?[s.prepResearch]:[])])));
    supplyTargets.push('STR_DATA_DISK_B');
   }
-  const focusEvents=['STR_SCHOOLBUS_EVENT'];
+  const focusEvents=['STR_SCHOOLBUS_EVENT',...(focus==='alchemy-food'?['STR_ASSASSINATION_ATTEMPT']:[])];
   const school=data.researchRules.STR_SCHOOL_BOOKS_ITEM,lib=a.facilities.STR_LIBRARY;
   if(priorityResearch.some(k=>!data.researchRules[k])||school.lookup!=='STR_SCHOOL_BOOKS'||
     !school.needItem||!arr(lib?.provideBaseFunc).includes('LIB')||!arr(lib.requires).includes('STR_LIBRARY')||

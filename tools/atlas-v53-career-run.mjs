@@ -185,6 +185,12 @@ if(args.herbalistHuntRecovery==='1'){
  const {buildHuntRecoveryEvidence}=await import('./atlas-v74-hunt-recovery.mjs');
  d.campaignAssets.huntRecoveryEvidence=buildHuntRecoveryEvidence({game,repo,yaml,files,data:d});
 }
+if(args.herbalistFoodRecovery==='1'){
+ const {buildFoodRouteEvidence}=await import('./atlas-v75-food-route.mjs');
+ const evidence=buildFoodRouteEvidence({game,repo,yaml,files,data:d});
+ d.campaignAssets.foodRecoveryEvidence=evidence;
+ for(const item of Object.keys(evidence.eventRoute.items))(fixedItemEvents[item]??=[]).push(evidence.eventRoute);
+}
 // V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
 let herbalistGoal=null;
 if(args.herbalistGoal==='1'){
@@ -274,6 +280,7 @@ if(args.careerOut){
  if(graph.herbalistGoal&&(!herbalistGoal||JSON.stringify(graph.herbalistGoal)!==JSON.stringify(herbalistGoal)))throw Error('herbalist-graph-policy-mismatch');
  if(graph.geographicFunctionEvidence&&JSON.stringify(graph.geographicFunctionEvidence)!==JSON.stringify(d.campaignAssets.geographicFunctionEvidence))throw Error('geographic-graph-policy-mismatch');
  if(graph.huntRecoveryEvidence&&JSON.stringify(graph.huntRecoveryEvidence)!==JSON.stringify(d.campaignAssets.huntRecoveryEvidence))throw Error('hunt-graph-policy-mismatch');
+ if(graph.foodRecoveryEvidence&&JSON.stringify(graph.foodRecoveryEvidence)!==JSON.stringify(d.campaignAssets.foodRecoveryEvidence))throw Error('food-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
  if(args.growthSearch==='1'){
