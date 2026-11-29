@@ -24,7 +24,7 @@ jobs:
             experimental/xpz3d/f11/r36hw-v46-mesh-cleanup-20261130/output/R36HW_F11_V46_CLEAN_ANATOMY.glb
       - name: Render V46 real GLB
         run: |
-          node experimental/xpz3d/f11/r36hw-v45-local-detail-20261130/source/render.cjs \
+          node experimental/xpz3d/f11/r36hw-v46-mesh-cleanup-20261130/source/render.cjs \
             experimental/xpz3d/f11/r36hw-v46-mesh-cleanup-20261130/output/R36HW_F11_V46_CLEAN_ANATOMY.glb \
             experimental/xpz3d/f11/r36hw-v46-mesh-cleanup-20261130/captures
       - uses: actions/upload-artifact@v4
