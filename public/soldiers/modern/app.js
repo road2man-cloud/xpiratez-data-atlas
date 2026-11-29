@@ -22,7 +22,7 @@ import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transforma
 import {SHARED_TERMINALS,originRankingCandidates,sharedTerminalCandidates,sharedTerminalSourceAudit} from './shared-terminal-targets.js?v=20261106-chort-separated-1';
 import {renderAcquisitionPaths} from './acquisition-paths.js?v=20261105-compact-supply-1';
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree} from './acquisition-condition-tree.js?v=20261105-compact-supply-1';
-import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261125-origin-joint-suffix-1520';
+import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-existing-chronology-1';
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';
@@ -84,17 +84,8 @@ function renderTraceStep(){
   $('#acquisitionTraceTitle').textContent=label&&label!==active.id?label:
     (active.kind==='research'?'선택한 연구의 획득 조건':'선택한 획득 경로');
   activeTraceViewer?.dispose();
-  const traceHost=$('#acquisitionTraceContent');
-  traceHost.replaceChildren();
-  if(active.kind==='research'){
-    const routeTitle=document.createElement('h3');routeTitle.textContent='게임 시작 → 선택 연구 · 시간순 연구경로';traceHost.append(routeTitle);
-    const routeOutput=document.createElement('section');routeOutput.dataset.logicalResearchRoute='';routeOutput.textContent='순방향 경로 생성 중…';traceHost.append(routeOutput);
-    showLogicalResearchOutput(routeOutput,active.id);
-    const graphTitle=document.createElement('h3');graphTitle.textContent='획득 조건 관계도 (시간순 경로 아님)';traceHost.append(graphTitle);
-  }
-  const graphHost=document.createElement('div');traceHost.append(graphHost);
-  activeTraceViewer=mountAcquisitionTechViewer(graphHost,{
-    data:DATA,kind:active.kind,id:active.id,offset:active.offset,name,
+  activeTraceViewer=mountAcquisitionTechViewer($('#acquisitionTraceContent'),{
+    data:DATA,catalog:CATALOG,kind:active.kind,id:active.id,offset:active.offset,name,
     onNavigate:steps=>{
       $('#acquisitionTraceBack').disabled=steps.length<2&&traceHistory.length<2;
     }
@@ -1037,7 +1028,7 @@ function showBirthTech(profile){
   activeBirthViewer?.dispose();
   const origin=REPORT?.records?.find(r=>r.profileId===profile.id);
   activeBirthViewer=mountAcquisitionTechViewer(box,{
-    data:DATA,profile,name,rootLabel:origin?.name||name(profile.sourceId)
+    data:DATA,catalog:CATALOG,profile,name,rootLabel:origin?.name||name(profile.sourceId)
   });
   const button=$('#originDetails [data-expand-origin-tree]');
   if(button){button.textContent='테크뷰어 접기';button.setAttribute('aria-expanded','true');}
@@ -1319,7 +1310,7 @@ function showLogicalResearchOutput(output,id){
 function showResearch(id){
   const dialog=$('#researchDialog'),detail=$('#researchDetail');
   detail.innerHTML='<p class="eyebrow">X-PIRATEZ 2.1 연구 원본</p><h2>'+esc(name(id))+'</h2><p class="id">'+esc(id)+'</p>'+
-    '<button type="button" class="research-trace-launch" data-trace-research-root="'+esc(id)+'">획득 조건 그래프 보기 (시간순 경로 아님)</button>'+
+    '<button type="button" class="research-trace-launch" data-trace-research-root="'+esc(id)+'">게임 시작부터 이 연구의 시간순 획득 경로 보기</button>'+
     '<h3>게임 시작 → 선택 연구 · 시간순 연구경로</h3><div data-logical-research-route>원본 순방향 경로 생성 중…</div>'+
     renderResearchRelations(id,DATA.researchRules,CATALOG.names);
   const output=detail.querySelector('[data-logical-research-route]');
