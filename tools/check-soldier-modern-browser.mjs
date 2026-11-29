@@ -175,6 +175,20 @@ try{
  assert((await page.locator('#researchDetail').innerText()).includes('일방향 배제'));
  assert((await page.locator('#researchDetail').innerText()).includes('양방향 배제'));
  await page.locator('#closeResearchDialog').click();
+ // Exercise the existing research detail and its acquisition entry.
+ await page.locator('#researchReference').evaluate(el=>el.open=true);
+ await page.locator('#researchSearch').fill('STR_OGRE_RECRUITMENT');
+ await page.locator('#researchMatches [data-research-node="STR_OGRE_RECRUITMENT"]').click();
+ const ogreRoute=page.locator('#researchDetail [data-logical-research-route][data-logical-research-status="conditional-replayed"]');
+ await ogreRoute.waitFor({timeout:45000});
+ const ogreText=await ogreRoute.innerText();
+ assert(ogreText.includes('STR_OGRE_RECRUITMENT'),'Ogre target must be present in the existing chronological route');
+ await page.locator('#researchDetail [data-trace-research-root="STR_OGRE_RECRUITMENT"]').click();
+ const ogreTrace=page.locator('#acquisitionTraceContent [data-logical-research-route][data-logical-research-status="conditional-replayed"]');
+ await ogreTrace.waitFor({timeout:45000});
+ assert.equal(await ogreTrace.innerText(),ogreText,'Both entry points must use the same chronological route');
+ await page.locator('#acquisitionTraceClose').click();
+ await page.locator('#researchSearch').fill('');
  await page.locator('#catalogMetric').selectOption('certified');
  assert.equal((await page.locator('#originTable .score').innerText()).trim(),'—');
  await page.locator('#catalogMetric').selectOption('birth');

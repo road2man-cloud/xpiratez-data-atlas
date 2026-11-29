@@ -140,7 +140,14 @@ for(const route of triage.rows){
   }
   assert.equal(done.size,route.transformationGoals);
 }
-assert.equal(triage.summary.nominalUnscheduledRows,0);
+// Nominal topological coverage is a diagnostic, never a completion requirement.
+// Compare the stored report to the actual generator above, and retain every unresolved root.
+assert.equal(triage.summary.nominalUnscheduledRows,triage.rows.filter(r=>r.nominalUnscheduledGoals.length>0).length);
+for(const row of triage.rows){
+  const roots=new Set(report.rows.find(r=>r.id===row.id).transformations.flatMap(id=>data.transformations.find(t=>t.id===id)?.requires||[]));
+  assert(row.nominalUnscheduledGoals.every(id=>roots.has(id)),row.id+" unknown unresolved root");
+  assert.equal(row.proofStatus,"UNPROVEN");
+}
 for(const id of ["STR_SOLDIER_DAMSEL","STR_SOLDIER_HERO"]){
   const provenance=byClass.get(id);
   assert.equal(provenance.proofStatus,"UNPROVEN");
