@@ -32,15 +32,15 @@ function plan(data,w,c){
     steps:[{type:'externalInputs',items:{[item]:1},functions:labFunctions,assumption:true,
       reason:'Specimen acquisition NOT established; '+evidence.kind+' evidence for '+c.id}]};
 }
-function chooseTargets(data,adapter,base,excluded,maxSeeds){
+function chooseTargets(data,adapter,base,excluded,maxSeeds,onlyManufacture,targetIds){
   const index=adapter.makeForwardIndex(data),byTarget=new Map();
   for(const tree of base.roots){
     const seeds=tree.nodes.filter(n=>!n.pendingFree).sort((a,b)=>b.activeCount-a.activeCount||a.depth-b.depth||a.id-b.id).slice(0,maxSeeds);
     for(const seed of seeds){
       const session=replayRootNode(data,adapter.newForwardSession,tree,seed.id),w=session.current();
       for(const c of adapter.forwardCandidates(index,w)){
-        if(c.kind!=='lab'||excluded.has(c.id)||!c.missing||!Object.keys(c.missing.items||{}).length)continue;
-        const p=plan(data,w,c);if(!p)continue;
+        if(c.kind!=='lab'||excluded.has(c.id)||targetIds&& !targetIds.has(c.id)||!c.missing||!Object.keys(c.missing.items||{}).length)continue;
+        const p=plan(data,w,c);if(!p||onlyManufacture&&p.kind==='external-assumption')continue;
         const priority=p.score+Math.min(12,arr(data.researchRules[c.id]?.unlocks).length)*2-seed.depth*.15;
         const choice={root:tree.root.id,parent:seed.id,c,plan:p,priority};
         const old=byTarget.get(c.id);
@@ -50,13 +50,13 @@ function chooseTargets(data,adapter,base,excluded,maxSeeds){
   }
   return [...byTarget.values()].sort((a,b)=>b.priority-a.priority||a.c.id.localeCompare(b.c.id));
 }
-export function produceSpecimenRoutes(data,adapter,base,{maxTargets=18,maxSeeds=4,excludedIds=[],sourceFile=null}={}){
+export function produceSpecimenRoutes(data,adapter,base,{maxTargets=18,maxSeeds=4,excludedIds=[],sourceFile=null,onlyManufacture=false,targetIds=null}={}){
   if(!Number.isSafeInteger(maxTargets)||maxTargets<1||maxTargets>200||!Number.isSafeInteger(maxSeeds)||maxSeeds<1||maxSeeds>30)
     throw Error('Invalid specimen route budget');
   validateRootPack(base,data);
   if(base.policy?.specimenRoutes)throw Error('Use an ordinary checkpoint as the seed');
   const pack=copy(base),index=adapter.makeForwardIndex(data),known=new Set([...excludedIds,...base.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added))]);
-  const targets=chooseTargets(data,adapter,base,known,maxSeeds),results=[],rejected=[];
+  const targets=chooseTargets(data,adapter,base,known,maxSeeds,onlyManufacture,targetIds?new Set(targetIds):null),results=[],rejected=[];
   for(const t of targets){
     if(results.length>=maxTargets)break;
     if(known.has(t.c.id))continue;
@@ -101,7 +101,7 @@ export function produceSpecimenRoutes(data,adapter,base,{maxTargets=18,maxSeeds=
   const baseNodes=base.roots.reduce((a,r)=>a+r.nodes.length,0);
   pack.policy={...pack.policy,specimenRoutes:true,externalAcquisition:'explicit targeted assumptions only; purchase/loot/grant not executed'};
   pack.derivedFrom={sourceFile,baseNodes,engineRevision:base.engineRevision};
-  pack.engineRevision='specimen-route-v2';pack.specimenRoutes=results;pack.specimenRejected=rejected;
+  pack.engineRevision='specimen-route-v2.1';pack.specimenRoutes=results;pack.specimenRejected=rejected;
   pack.presentationNote='Derived checkpoint: original seed nodes preserved. New specimen paths replay manufacture or explicit externalInputs; no gameplay certification.';
   for(const r of pack.roots){
     const counts=r.nodes.flatMap(n=>n.choices);
