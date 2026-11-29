@@ -1,4 +1,4 @@
-import {mountStructuralRoutes} from './structural-routes-view-v175.js?v=178';
+import {mountStructuralRoutes} from './structural-routes-view-v175.js?v=20261130-staged-chronology-3';
 // X-Piratez v.o2: single-source soldier/training rule view. No duplicate data.
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -53,7 +53,7 @@ export function trainingDetailHtml(rule,data,names){
  return '<h3>통합 적용 조건과 변신 효과</h3><p class="scope-note">동일한 v.o2 병종 데이터의 가공 규칙입니다. 직접 허용 병종은 연구·계급·재료 충족과 구별합니다. 미확인은 필드 누락, 없음은 명시된 빈 값입니다. 고정 변화의 합은 상한·난수·변신 전 상태를 반영한 최종 증가량이 아닙니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">조건·효과</th><th scope="col">규칙값</th></tr></thead><tbody>'+trainingDetailRows(rule,data,names).map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</tbody></table></div>';
 }
 
-export function mountCanonicalRuleCatalog(data,{openTraining,names={}}={}){
+export function mountCanonicalRuleCatalog(data,{openTraining,names={},catalog=null}={}){
  const anchor=document.getElementById("originMaxima");
  if(!anchor||document.getElementById("canonicalRuleCatalog"))return;
  const root=document.createElement("section");
@@ -73,7 +73,7 @@ export function mountCanonicalRuleCatalog(data,{openTraining,names={}}={}){
   const host=document.createElement("div");
   host.id="canonicalProfileRoutes";
   bodyEl.append(host);
-  mountStructuralRoutes(host,data,arr(data.profiles).filter(p=>p.soldierType===bodySelect.value),{names});
+  mountStructuralRoutes(host,data,arr(data.profiles).filter(p=>p.soldierType===bodySelect.value),{names,catalog});
  }
  const renderBodyWithRoutes=()=>{renderBody();mountProfileRoutes();};
  function renderMatches(){

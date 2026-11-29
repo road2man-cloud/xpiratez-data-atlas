@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,replayLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -48,3 +48,14 @@ const decorated=applyConditionalCareerStep(promoted.world,{type:'conditionalMeda
 assert(decorated.ok,decorated.reason);assert.deepEqual(decorated.world.researched,original.researched);
 assert(!applyConditionalCareerStep({...original,pendingFree:{source:'TEST_RESEARCH'}},{type:'conditionalCapGrowth',soldier:'origin',assumption:true},fixtureData).ok);
 assert(!applyConditionalCareerStep(original,{type:'conditionalPromotion',soldier:'origin',rank:2,assumption:true},fixtureData).ok);
+
+// A staged path must reuse the same state; it may never silently proceed past a blocked gate.
+const staged=produceLogicalResearchGroups([{label:'Ogre hiring',ids:[goal]},{label:'same requirement',ids:[goal]}],data);
+assert.equal(staged.kind,'conditional-replayed',staged.reason);
+assert.deepEqual(staged.stages.map(g=>g.status),['ready','ready']);
+assert.equal(staged.stages[1].from,staged.stages[1].to,'Do not acquire the same active research again');
+assert.deepEqual(replayLogicalResearchRoute(staged.history.map(x=>x.step),data).history,staged.history);
+const stopped=produceLogicalResearchGroups([{label:'impossible',ids:['STR_UNAVAILABLE']},{label:'later',ids:[goal]}],data);
+assert.equal(stopped.kind,'unresolved');assert.equal(stopped.stages[1].status,'unprocessed');assert.equal(stopped.history.length,0);
+const bounded=produceLogicalResearchGroups([{label:'bound',ids:[goal]}],data,{maxTotalAttempts:0});
+assert.equal(bounded.kind,'unresolved');assert.equal(bounded.history.length,0);
