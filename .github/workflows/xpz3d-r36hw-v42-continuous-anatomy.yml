@@ -1,0 +1,46 @@
+name: XPZ3D V42 continuous adult skin anatomy
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v42-continuous-anatomy.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v42-continuous-anatomy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Build V42 anatomical adult skin from V40 reference
+        run: |
+          node experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/output/R36HW_F11_NUOGUANG_V40_SPRITE_FINISH.glb \
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/output/R36HW_F11_NUOGUANG_V42_CONTINUOUS_ANATOMY.glb
+      - name: Render actual V42 GLB
+        run: |
+          node experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/output/R36HW_F11_NUOGUANG_V42_CONTINUOUS_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: R36HW-F11-V42
+          path: |
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/captures/*.png
+      - name: Publish V42 GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/output experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/reports experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130/captures
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V42 tapered pelvis and nipple anatomy"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
