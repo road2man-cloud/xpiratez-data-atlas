@@ -15,7 +15,7 @@ try{
  const scenario=(band,profile,rank,missions)=>d.scenarios.find(s=>s.birthBand===band&&s.profile===profile&&s.rank===rank&&s.missionCount===missions);
  const metrics=[['탐색 상태',d.summary.visited],['약초사 최종 상태',d.summary.rows],['비교 그룹',d.summary.groups],['부분 성장 실행',d.summary.missionGrowthActions]];
  $('metrics').innerHTML=metrics.map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong>'+fmt(v)+'</strong></div>').join('');
- $('flow').innerHTML=[['출생','투척 40','—',40,'일반 캣걸 최저 출생'],['임무 1','투척 XP 11','+6',46,'경험치 11은 RNG 2~6'],['임무 2','투척 XP 6','+4',50,'경험치 6은 RNG 1~4'],['훈련','기본 총기 훈련','—',50,'사격 +10, 반응 +3 보너스'],['훈련','완파의 기술','—',60,'훈련 보너스 +10 적용']].map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+ $('flow').innerHTML=[['출생','투척 40','—',40,'일반 캣걸 최저 출생'],['임무 1','투척 XP 11','+6',46,'경험치 11은 RNG 2~6'],['임무 2','투척 XP 6','+4',50,'경험치 6은 RNG 1~4'],['훈련','기본 총기 훈련','—',50,'사격 +10, 반응 +3 보너스'],['훈련','완파의 기술','—',60,'훈련 원시 능력치 +10 적용']].map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
  let selected=null,current=null;
  function renderOptions(){
   const band=$('band').value,profiles=d.profiles.filter(p=>d.scenarios.some(s=>s.birthBand===band&&s.profile===p.id));
@@ -60,7 +60,7 @@ try{
   for(const tr of $('groups').querySelectorAll('tbody tr'))tr.dataset.selected=String(tr.dataset.id===selected);
   if(scroll)$('detail').scrollIntoView({block:'start'});
  }
- for(const id of ['band','profile','rank','missions'])$(id).addEventListener('change',id==='band'||id==='profile'?renderOptions:render);
+ for(const id of ['band','profile','rank','missions'])$(id).addEventListener('change',id==='band'||id==='profile'||id==='rank'?renderOptions:render);
  $('frontier').addEventListener('change',render);
  $('groups').addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b)select(b.dataset.group,true);});
  $('mana').addEventListener('click',()=>select(current.cheapestMaxMana,true));
