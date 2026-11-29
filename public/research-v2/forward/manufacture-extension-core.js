@@ -178,7 +178,17 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
       for(const src of index.unlockers.get(id)||[])options.push({deps:arr(r.requires),finish:src,auto:true});
     }
     for(const src of uniq([...(index.unlockers.get(id)||[]),...(lookups.get(id)||[])]))options.push({deps:[src],finish:id});
-    if(!forceMake)for(const src of free.get(id)||[])options.push({deps:src.guards,finish:src.id,prefer:id});
+    if(!forceMake)for(const src of free.get(id)||[]){
+      options.push({deps:src.guards,finish:src.id,prefer:id});
+      // A protected lottery needs its guard AND the source's actual lab gates
+      // before completion; the previous planner attempted only the guard.
+      const source=rules[src.id];
+      if(source?.cost>0&&!arr(source.requires).length){
+        options.push({deps:uniq([...src.guards,...arr(source.dependencies)]),finish:src.id,prefer:id});
+        for(const unlocker of index.unlockers.get(src.id)||[])
+          options.push({deps:uniq([...src.guards,unlocker]),finish:src.id,prefer:id});
+      }
+    }
     options.sort((a,b)=>a.deps.filter(k=>!active(n.world,k)).length-b.deps.filter(k=>!active(n.world,k)).length||ordinal(key(a),key(b)));
     for(const opt of options.slice(0,10)){
       let p=n;

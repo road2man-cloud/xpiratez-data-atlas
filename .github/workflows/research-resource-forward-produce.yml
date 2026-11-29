@@ -19,6 +19,8 @@ on:
       - 'tools/test-research-target-forward.mjs'
       - 'tools/expand-adaptive-research-forward.mjs'
       - 'tools/test-research-adaptive-forward.mjs'
+      - 'tools/expand-reward-research-forward.mjs'
+      - 'tools/test-research-reward-forward.mjs'
       - '.github/workflows/research-resource-forward-produce.yml'
 permissions:
   contents: read
@@ -60,13 +62,15 @@ jobs:
             tools/test-research-target-forward.mjs
             tools/expand-adaptive-research-forward.mjs
             tools/test-research-adaptive-forward.mjs
+            tools/expand-reward-research-forward.mjs
+            tools/test-research-reward-forward.mjs
             package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check public/research-v2/forward/forward-app.js
-      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs
+      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs tools/test-research-reward-forward.mjs
       - name: Produce new resource-linked research paths
         run: |
           if [ ! -s public/research-v2/forward/resource-expansions.json ]; then
@@ -98,7 +102,12 @@ jobs:
             node tools/expand-target-research-forward.mjs --targets=128 --parents=3 --max-routes=64 --out=public/research-v2/forward/target-expansions.json --gaps-out=public/research-v2/forward/research-gaps.json
           fi
       - name: Produce adaptive research continuations with reusable child worlds
-        run: node tools/expand-adaptive-research-forward.mjs --targets=224 --parents=4 --max-routes=80 --follow-rounds=10 --out=public/research-v2/forward/adaptive-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v12.json
+        run: |
+          if [ ! -s public/research-v2/forward/adaptive-expansions.json ]; then
+            node tools/expand-adaptive-research-forward.mjs --targets=224 --parents=4 --max-routes=80 --follow-rounds=10 --out=public/research-v2/forward/adaptive-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v12.json
+          fi
+      - name: Produce targeted free and automatic research paths at historical checkpoints
+        run: node tools/expand-reward-research-forward.mjs --targets=240 --checkpoints=8 --max-routes=72 --follow-rounds=4 --out=public/research-v2/forward/reward-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v13.json
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -112,13 +121,15 @@ jobs:
             public/research-v2/forward/research-gaps.json
             public/research-v2/forward/adaptive-expansions.json
             public/research-v2/forward/research-gaps-v12.json
+            public/research-v2/forward/reward-expansions.json
+            public/research-v2/forward/research-gaps-v13.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/adaptive-expansions.json public/research-v2/forward/research-gaps-v12.json
+          git add -- public/research-v2/forward/reward-expansions.json public/research-v2/forward/research-gaps-v13.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish adaptive chronological research continuations and updated gap inventory"
+          git commit -m "data(research): publish targeted reward and automatic research continuations"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129

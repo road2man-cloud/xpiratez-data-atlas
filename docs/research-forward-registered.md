@@ -123,3 +123,15 @@ node tools/expand-adaptive-research-forward.mjs --targets=224 --parents=4 --max-
 ```
 
 V11의 target-expansions.json 및 research-gaps.json은 수정하지 않는다. V12의 신규 경로와 잔여 목록은 별도 파일에 보존하고 사이트 검색에 연결한다.
+
+## V13: 원천 연구 완료 직전의 실제 시점에서 무료·lookup·자동 연구 생산
+
+V12 실제 생산: 307경로, 2,640종 발견, 신규 45경로/95종, 동일 배치에서 신규 부모 재사용 32경로, 최대 3단계, 테스트 41개 통과. 비용 0 미발견 401종, 무료/lookup 미발견 352종. V13에서는 전체 최종 상태만 검색하는 제약을 줄이고 기존 307개 경로에서 실제 원천 연구·무료 지급·이벤트/임무 실행 단계의 인덱스를 생성한다.
+
+미발견 연구와 원본 getOneFree/getOneFreeProtected/lookup/unlocks/비용 0 dependencies의 직접 관계를 찾아 원천 직전 또는 실제 pendingFree 시점의 공통 접두어를 재생한다. 순차 지급은 첫 번째 후보 외에 임의 선택하지 않는다. 보호 무료 지급은 원천 연구의 연구실 선행조건도 함께 완료한다. 보호 자동 연구는 같은 기지 표본/시설과 requires를 직접 해금 원천 완료 전에 준비한다. 이벤트/임무 자체가 무료 지급 원천이면 원본 스크립트로 발생 경로를 재생한다. 기존 완료/폐쇄 플래그를 직접 수정하지 않는다. 새로운 경로에서는 공통 접두어에서 활성인 연구를 보존하되 부모의 이후 미실행 경로는 보존 대상이 아니다. 기존 부모 경로 자체는 그대로 유지한다.
+
+```sh
+node tools/expand-reward-research-forward.mjs --targets=240 --checkpoints=8 --max-routes=72 --follow-rounds=4 --out=public/research-v2/forward/reward-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v13.json
+```
+
+실제로 새 목표가 활성화되며 독립 전체/후속 재생에서 일치하는 경우만 생산한다. 새 목표별 경로는 출처·공통 접두어·원본 결정·새 연구 이력의 지문을 보존한다. 기존 V3~V12 JSON은 그대로 유지하며 V13 별도 묶음을 검색에 연결한다. 제한 탐색과 조건부 발생·구매·시설 가정은 남는다. 미발견은 게임 내 불가능 판정이 아니다.

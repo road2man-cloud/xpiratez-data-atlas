@@ -60,7 +60,7 @@ function canTry(row,w){
 }
 // Deliberately bounded. We do not invent unavailable samples, grant a topic
 // directly, change the starting choices, or treat missing proof as impossible.
-export function planEventContinuation(planner,world,prefix,target,covered,{maxDepth=5,maxAttempts=36,maxBridgeSteps=28}={}){
+export function planEventContinuation(planner,world,prefix,target,covered,{maxDepth=5,maxAttempts=36,maxBridgeSteps=28,preferredFree=null}={}){
   const {data,index,byEvent,lookupSources,freeSources}=planner;
   const protectedIds=new Set([...world.researched].filter(id=>active(world,id)));
   const first={world,steps:[],added:[],purchases:new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item))};
@@ -79,7 +79,7 @@ export function planEventContinuation(planner,world,prefix,target,covered,{maxDe
     // Give the desired free topic priority without changing original RNG rules.
     const avoid=new Set(covered);
     if(prefer!==id){for(const k of Object.keys(index.rules))if(k!==prefer)avoid.add(k);avoid.delete(prefer);}
-    const tx=tryExtensionTransaction(data,index,p.world,[...history(n),...p.steps],{...c,missing:{items:{},functions:[]}},avoid,protectedIds);
+    const tx=tryExtensionTransaction(data,index,p.world,[...history(n),...p.steps],{...c,missing:{items:{},functions:[]}},avoid,protectedIds,{preferredFree:prefer!==id?prefer:null});
     return tx?append(n,[...p.steps,...tx.steps],tx.world,tx.added,p.purchases):null;
   }
   function ensure(n,id,seen,depth){
@@ -128,7 +128,7 @@ export function planEventContinuation(planner,world,prefix,target,covered,{maxDe
       if(!moved.ok)return null;
       n=append(n,[step],moved.world);if(!n)return null;
     }
-    const tx=tryExtensionTransaction(data,index,n.world,history(n),row,covered,protectedIds);
+    const tx=tryExtensionTransaction(data,index,n.world,history(n),row,covered,protectedIds,{preferredFree:row===target?preferredFree:null});
     return tx?append(n,tx.steps,tx.world,tx.added):null;
   }
   const out=occurrence(first,target,new Set(),0);
