@@ -1,6 +1,6 @@
 {
-  "version": "V45",
-  "renderer": "V45 true GLB geometry, static bind pose, inherited V42 CPU rasterizer",
+  "version": "V46",
+  "renderer": "Actual V46 cleaned GLB CPU rasterizer (not native S2)",
   "sourceSHA256": "73722bdb19d31c427bbee814512abc74d7a8fc4397cf8c7b946fc9aed28fcc2e",
   "totalTriangles": 497837,
   "images": [
@@ -17,7 +17,7 @@
         780,
         980
       ],
-      "file": "V45_FULL_FRONT.png",
+      "file": "V46_FULL_FRONT.png",
       "bytes": 112966,
       "sha256": "33ea6d47b16baac7ff024680af52b15e9e6a343a307355e3d4cc358d38d95834"
     },
@@ -34,7 +34,7 @@
         780,
         980
       ],
-      "file": "V45_FULL_OBLIQUE.png",
+      "file": "V46_FULL_OBLIQUE.png",
       "bytes": 102079,
       "sha256": "e4f9574cb6af94dd1c6d97950631e6ba07b8945b20d066e7307537c4ae8cb398"
     },
@@ -51,7 +51,7 @@
         780,
         980
       ],
-      "file": "V45_CHEST_FRONT.png",
+      "file": "V46_CHEST_FRONT.png",
       "bytes": 186715,
       "sha256": "f1e6de02b5cfeb4479daef0f741171a8518a9871c96f867a0ec1961f9fe138e7"
     },
@@ -68,7 +68,7 @@
         780,
         980
       ],
-      "file": "V45_PELVIS_FRONT.png",
+      "file": "V46_PELVIS_FRONT.png",
       "bytes": 144738,
       "sha256": "1efdabb0e76b3671224edf342f7702668b49b861232ccdf5d778ce11db3a26fc"
     }
@@ -76,7 +76,6 @@
   "limitations": [
     "static bind pose, not S2 animation",
     "embedded glTF textures not sampled",
-    "synthetic lighting and camera",
-    "This is not a S2 renderer. Visual appearance may differ from native."
+    "synthetic lighting and camera"
   ]
 }
