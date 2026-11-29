@@ -26,7 +26,7 @@ import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';
-import {trainingOrderEvidence} from './training-order-evidence.js';
+import {trainingOrderEvidence,requiredTrainingResearchOrders} from './training-order-evidence.js?v=20261130-required-history-8';
 import {conditionalGrowthProjection} from './conditional-growth-math.js';
 import {registeredRouteDistribution} from './route-roll-math.js';
 import {rankGrowthPlacements} from './route-growth-placement.js';
@@ -1213,11 +1213,12 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
     (record.searchScope?.maxLayers?' · 탐색 설정 상한 '+record.searchScope.maxLayers+'단계':'')+
     '. <strong>전체 경로 완전탐색 및 실제 게임 완주 인증은 아직 없습니다.</strong> 연구·자원·진급·이벤트 가정이 남아 있으며, 등록 건수가 가능한 특성 조합의 총수는 아닙니다.'+
     (id==='manufacture:STR_THEBAN_ASSAULT_CLONE'?' <a href="../../data/soldier-assault-clone-coverage.json">돌격클론 검증 범위 원본 JSON</a>':'')+'</p>';
-  const host=$('#originDetails');host.hidden=false;
+  const host=$('#originDetails');host.hidden=false;host.dataset.originStatus='loading';
   host.innerHTML='<div class="detail-head"><h2>'+esc(record.name)+'</h2><button id="originDetailClose">닫기</button></div><p class="muted">등록 경로의 원본·현재 수치를 재대조하는 중…</p>';
   await new Promise(ok=>setTimeout(ok,0));
   if(generation!==replayGeneration)return;
   if(metric==='birth-expected'){
+    host.dataset.originStatus='birth-expected';
     host.innerHTML='<div class="detail-head"><div><p class="eyebrow">원본 신병 생성 RNG</p><h2>'+esc(record.name)+'</h2></div><button id="originDetailClose">닫기</button></div>'+
       '<p class="scope-note">이 화면의 평균·확률은 최초 생성 시점에만 적용됩니다. 이후 성장은 위의 능력치 보기에서 「성장 완료 가정」으로 선택하세요. 성장 완료 확률은 아직 이 모델에 포함되지 않습니다.</p>'+
       '<p><button type="button" data-compare-origin="'+esc(record.profileId)+'">이 출생처를 비교 기준으로 선택</button> <button type="button" data-switch-metric="growth">동일 병종의 등록 성장 경로 확인</button></p>'+
@@ -1227,6 +1228,7 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
     return;
   }
   if(!c){
+    host.dataset.originStatus='unresolved';
     const gaps=(record.researchBottlenecks||[]).map(g=>
       '<li>'+node(g.id)+(g.neededItem?' <small>표본 ID '+esc(g.neededItem)+'</small>':'')+' <strong>'+({RULE_NOT_INDEXED:'연구 ID·이벤트 출처 미색인',UNBACKED_SAMPLE_TOKEN:'실물 표본 없는 조건 플래그 · 지급 증거 필요',AUTO_QUEUE_SOURCE_UNVERIFIED:'비용 0 자동 연구 출처 미확인',EVENT_CHRONOLOGY_UNRESOLVED:'이벤트 지급 시간순 미검증',SOURCE_ROUTE_UNRESOLVED:'연구 공급 대체 경로 미해결',NOT_INDEXED:'이벤트·지급 출처 미색인',NO_SUPPLY_METHOD:'현재 공급 방법 미확보',UPSTREAM_UNRESOLVED:'상위 선행 경로 미해결',CHRONOLOGY_UNRESOLVED:'시간순 연구 재생 미완결',SEARCH_LIMIT:'제한 탐색 미완결'}[g.kind]||'추가 검증 필요')+'</strong> · '+esc(g.reason)+'</li>').join('');
     host.innerHTML='<div class="detail-head"><h2>'+esc(record.name)+'</h2><button id="originDetailClose">닫기</button></div>'+
@@ -1241,14 +1243,14 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
   if(!replay){replay=replayOriginWitness(c.steps,DATA,{requireCompatibleContext:true});verified.set(c.id,replay);}
   if(generation!==replayGeneration)return;
   if(!replay.ok||!replay.exact||replay.total!==c.total||JSON.stringify(replay.stats)!==JSON.stringify(c.stats)){
-    sourceFail('선택 경로 재생 불일치: '+(replay.reason||c.id));return;
+    host.dataset.originStatus='rejected';sourceFail('선택 경로 재생 불일치: '+(replay.reason||c.id));return;
   }
   const replayMember=replay.world.soldiers.find(x=>x.id==='origin');
   if(!replayMember||Math.max(0,Number(replayMember.state.currentStats.mana)+Number(replay.bonus?.mana||0))!==c.display.stats.mana){
-    sourceFail('12번째 능력치 실제 재생 불일치: '+c.id);return;
+    host.dataset.originStatus='rejected';sourceFail('12번째 능력치 실제 재생 불일치: '+c.id);return;
   }
   if(JSON.stringify(researchBranchEvidence(replay,DATA.researchRules))!==JSON.stringify(c.branchChoices)){
-    sourceFail('연구 분기 폐쇄 시점 재생 불일치: '+c.id);return;
+    host.dataset.originStatus='rejected';sourceFail('연구 분기 폐쇄 시점 재생 불일치: '+c.id);return;
   }
   const alternateSet=sharedTerminal?chortCandidates(record):comparable(record);
   const bestAlternate=metric=>alternateSet.reduce((winner,x)=>
@@ -1293,6 +1295,7 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
     const scan=$('.candidate-expectation-scan');
     if(scan){scan.open=true;rerankCandidateExpectations();}
   }
+  host.dataset.originStatus='registered-replayed';
   mountOriginChronology(host.querySelector('[data-origin-chronology]'),c.steps);
   showBirthTech(profile);
 }
@@ -1316,9 +1319,27 @@ function mountTrainingResearch(detail,training){
   const output=detail.querySelector('[data-training-chronology-output]');
   if(!output)return;
   output.dataset.logicalResearchStatus='loading';
-  import('./logical-research-route.js?v=20261130-gate-repair-6').then(({mountLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=20261130-gate-repair-6').then(({prepareForwardData,produceLogicalResearchGroups,renderLogicalResearchRoute})=>{
     if(!output.isConnected)return;
-    mountLogicalResearchRoute(output,DATA,[{label:(training.koName||training.id)+' 직접 요구 연구',ids:training.requires||[]}],name,CATALOG);
+    const data=prepareForwardData(DATA,CATALOG),plan=requiredTrainingResearchOrders(data,training.id);
+    let best=null,attempts=0,visits=0,tried=0;
+    for(const groups of plan.groups||[]){
+      if(attempts>=4200||visits>=12000)break;
+      tried++;
+      const result=produceLogicalResearchGroups(groups,data,{maxTotalAttempts:4200-attempts,maxTotalVisits:12000-visits});
+      attempts+=result.attempts||0;visits+=result.visits||0;
+      if(result.kind==='conditional-replayed'){best=result;break;}
+      const ready=r=>(r?.stages||[]).filter(g=>g.status==='ready').length;
+      if(!best||ready(result)>ready(best)||ready(result)===ready(best)&&result.history.length>best.history.length)best=result;
+    }
+    if(!output.isConnected)return;
+    const result=best||{kind:'unresolved',history:[],reason:plan.reason||'공통 연구 재생 탐색 한도',actualGameCertified:false,finalAdmission:false};
+    renderLogicalResearchRoute(output,result,name,data.researchRules);
+    const scope=document.createElement('p');
+    scope.className='scope-note';
+    scope.textContent='필수 이전 훈련의 단회 실행 이력 및 각 시점의 연구 요구만 재생합니다. 병종·계급·능력치·재료·실제 시술 성공 및 반복/추가 훈련 경로는 인증하지 않습니다. 이력 순서 '+tried+'/'+plan.orders.length+'개 검토'+(plan.truncated||tried<plan.orders.length?' · 미탐색 순서 있음':'')+'.';
+    output.prepend(scope);
+    output.dataset.trainingHistoryOrderCount=String(plan.orders.length);
   }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
 }
 function showLogicalResearchOutput(output,id){
@@ -1340,7 +1361,7 @@ function showResearch(id){
 }
 function showTraining(id){
   const t=DATA.transformations.find(t=>t.id===id);if(!t)return;
-  $('#researchDetail').innerHTML='<p class="eyebrow">병종 DB · 훈련 원본 근거</p><h2>'+esc(t.koName)+'</h2><p>'+esc(id)+'</p><h3>직접 요구 연구 (같은 시점 충족)</h3><p>'+t.requires.map(node).join(' ')+'</p><div data-training-chronology-output>공통 시간순 연구 경로 생성 중…</div><h3>필수 이전 훈련</h3><p>'+t.requiredPreviousTransformations.map(esc).join(' · ')+'</p><h3>금지 이전 훈련</h3><p>'+t.forbiddenPreviousTransformations.map(esc).join(' · ')+'</p><p>이 정보는 병종 경로의 근거입니다. 별도 훈련 조합기나 저장 파일 입력 화면은 없습니다.</p><h3>직접 변화 / 영구 특성</h3><div class="stat-grid">'+DISPLAY_STATS.map(k=>'<div><small>'+esc(DATA.statLabels[k])+'</small><strong>'+fmt(t.flatOverallStatChange?.[k])+' / '+fmt(t.traitStats?.[k])+'</strong></div>').join('')+'</div>';
+  $('#researchDetail').innerHTML='<p class="eyebrow">병종 DB · 훈련 원본 근거</p><h2>'+esc(t.koName)+'</h2><p>'+esc(id)+'</p><h3>직접 요구 연구</h3><p>'+t.requires.map(node).join(' ')+'</p><h3>필수 이전 훈련부터의 시간순 연구</h3><div data-training-chronology-output>공통 시간순 연구 경로 생성 중…</div><h3>필수 이전 훈련</h3><p>'+t.requiredPreviousTransformations.map(esc).join(' · ')+'</p><h3>금지 이전 훈련</h3><p>'+t.forbiddenPreviousTransformations.map(esc).join(' · ')+'</p><p>이 정보는 병종 경로의 근거입니다. 별도 훈련 조합기나 저장 파일 입력 화면은 없습니다.</p><h3>직접 변화 / 영구 특성</h3><div class="stat-grid">'+DISPLAY_STATS.map(k=>'<div><small>'+esc(DATA.statLabels[k])+'</small><strong>'+fmt(t.flatOverallStatChange?.[k])+' / '+fmt(t.traitStats?.[k])+'</strong></div>').join('')+'</div>';
   $('#researchDetail').insertAdjacentHTML('beforeend',trainingDetailHtml(t,DATA,CATALOG?.names));
   if(!$('#researchDialog').open)$('#researchDialog').showModal();
   mountTrainingResearch($('#researchDetail'),t);

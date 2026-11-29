@@ -100,7 +100,7 @@ try {
         search=count+"->"+narrowed;
         if(narrowed!==1)errors.push("Acquisition source search mismatch "+narrowed);
         await page.locator("#originTable .origin-open").first().click();
-        await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('연구 경로 재생 완료'),null,{timeout:45000});
+        await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:45000});
         detail=String((await page.locator("#originDetails").innerText()).length);
         if(Number(detail)<150)errors.push("2.1 acquisition proof detail incomplete");
         await page.locator('#catalogMetric').selectOption('certified');

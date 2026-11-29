@@ -137,7 +137,7 @@ try{
  const provisional=(await score12()).total;
  assert(provisional>0&&grown>=provisional,'Endgame growth ceiling must not be a birth/ungrown score');
  await page.locator('#originTable [data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  const detail=await page.locator('#originDetails').innerText();
  const chronology=page.locator('#originDetails [data-origin-chronology]');
  assert.equal(await chronology.count(),1,'Existing birth detail must contain the actual chronological ledger');
@@ -240,11 +240,11 @@ try{
  assert.equal(await page.locator('#originTable [data-replayed-max-depth]').getAttribute('data-replayed-max-depth'),
    String(longestPath.transforms.length));
  await page.locator('#originTable [data-open-longest]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  assert((await page.locator('#originDetails').innerText()).includes('꿈연결 훈련'));
  assert((await page.locator('#originDetails [data-origin-search-coverage]').innerText()).includes('최장 '+longestPath.transforms.length+'단계'));
  await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  const coverage=await page.locator('#originDetails [data-origin-search-coverage]').innerText();
  const cloneRecord=expectedReport.records.find(x=>x.profileId==='manufacture:STR_THEBAN_ASSAULT_CLONE');
  assert(coverage.includes('경로 '+cloneRecord.candidates.length+'개'));
@@ -334,7 +334,7 @@ try{
  await page.locator('#search').fill(poltergeist.profileId);
  assert((await score12()).total>poltergeistBest.total,'Mana must actually be included, not a blank 12th column');
  await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  assert((await page.locator('#originDetails').textContent()).includes('전역 최적성: 미증명'));
  const routeEfficiency=page.locator('#originDetails [data-route-efficiency="true"]');
  assert.equal(await routeEfficiency.count(),1,'Origin detail must expose same-vector route efficiency');
@@ -367,7 +367,7 @@ try{
  await page.locator('#search').fill('event:STR_MRSHAN_FIGHTER_EVENT');
  assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
  await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  assert.equal(await page.locator('#originDetails [data-iterative-proof]').count(),0,
    'Chort-only dual omissions must never leak into the normal birth ranking');
  await page.locator('#chortTarget [data-open-shared-candidate][data-shared-origin="event:STR_MRSHAN_FIGHTER_EVENT"]').click();
@@ -387,7 +387,7 @@ try{
  await page.locator('#search').fill('manufacture:STR_APOSTATE_OF_APOCALYPSE_RECRUITMENT');
  assert((await page.locator('#originTable .origin-route-tie').innerText()).includes('능력치·병종 다름 1'));
  await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  const mixedVector=page.locator('#originDetails .origin-route-efficiency');
  assert.equal(await mixedVector.getAttribute('data-different-vector'),'1');
  await mixedVector.locator(':scope > summary').click();
@@ -421,7 +421,7 @@ try{
  assert(catgirlShown.total>=660,'New proven growth paths must not lower the original 660-point 12-stat route');
  assert.equal(catgirlShown.mana,40,'A 12-stat growth candidate must preserve and display real Mana');
  await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
+ await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='registered-replayed',null,{timeout:60000});
  assert((await page.locator('#originDetails').innerText()).includes('전역 최적성: 미증명'));
  console.log('PASS Nekomimi warrior retains '+catgirlShown.total+' ungrown 12-stat score (Mana 40), with separate '+catgirlGrowth.total+' growth ceiling');
  await page.locator('#catalogMetric').selectOption('growth');
@@ -430,7 +430,7 @@ try{
    await page.locator('#search').fill(pending.profileId);
    assert.equal((await page.locator('#originTable .score').innerText()).trim(),'—');
    await page.locator('#originTable [data-open-origin]').click();
-   await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('완결 연구 경로 미확보'));
+   await page.waitForFunction(()=>document.querySelector('#originDetails')?.dataset.originStatus==='unresolved');
    assert((await page.locator('#originDetails').innerText()).includes('영구 불가능 판정이 아닙니다'));
    assert((await page.locator('#originDetails').innerText()).includes('상위 연구·이벤트 근거'));
    assert(await page.locator('#originDetails li [data-research-node]').count()>0,

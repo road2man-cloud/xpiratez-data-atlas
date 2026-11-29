@@ -216,3 +216,29 @@ assert(closingDraw.history.at(-1).trace.added.includes('TEST_GUARD_REWARD'));
 assert(closingDraw.history.at(-1).trace.closed.includes('TEST_GUARD_SOURCE'));
 assert(!closingDraw.history.some(x=>x.trace.added.includes('TEST_GUARD_SOURCE')));
 assert.deepEqual(replayLogicalResearchRoute(closingDraw.history.map(x=>x.step),closingDrawData).history,closingDraw.history);
+
+import {requiredTrainingResearchOrders} from '../public/soldiers/modern/training-order-evidence.js';
+const trainingFixture=(...transformations)=>({transformations});
+const rule=(id,fields={})=>({id,requires:['R_'+id],...fields});
+// B forbids A in its prior history, so B must precede A. Do not symmetrize.
+const directionalTraining=requiredTrainingResearchOrders(trainingFixture(
+ rule('A'),rule('B',{forbiddenPreviousTransformations:['A']}),
+ rule('T',{requiredPreviousTransformations:['A','B']})),'T');
+assert.deepEqual(directionalTraining.orders,[['B','A','T']]);
+assert.deepEqual(directionalTraining.groups[0].map(g=>g.ids),[['R_B'],['R_A'],['R_T']]);
+const recursiveTraining=requiredTrainingResearchOrders(trainingFixture(
+ rule('A'),rule('B',{requiredPreviousTransformations:['A']}),
+ rule('T',{requiredPreviousTransformations:['B']})),'T');
+assert.deepEqual(recursiveTraining.orders,[['A','B','T']]);
+for(const data of [
+ trainingFixture(rule('T',{requiredPreviousTransformations:['MISSING']})),
+ trainingFixture(rule('A',{requiredPreviousTransformations:['B']}),rule('B',{requiredPreviousTransformations:['A']}),rule('T',{requiredPreviousTransformations:['A']})),
+ trainingFixture(rule('A'),rule('B',{requiredPreviousTransformations:['A'],reset:true}),rule('T',{requiredPreviousTransformations:['A','B']})),
+ trainingFixture(rule('A'),rule('B',{requiredPreviousTransformations:['A'],removeTransformations:['A']}),rule('T',{requiredPreviousTransformations:['A','B']})),
+ trainingFixture(rule('A',{createsClone:true}),rule('T',{requiredPreviousTransformations:['A']})),
+ trainingFixture(rule('A',{producedItem:'I'}),rule('T',{requiredPreviousTransformations:['A']}))
+])assert.equal(requiredTrainingResearchOrders(data,'T').kind,'unresolved');
+const limitedTraining=requiredTrainingResearchOrders(trainingFixture(rule('A'),rule('B'),rule('T',{requiredPreviousTransformations:['A','B']})),'T',{maxOrders:1});
+assert.equal(limitedTraining.orders.length,1);
+assert.equal(limitedTraining.truncated,true);
+console.log('PASS required-training research stages: transitive history, directional exclusion, reset, removal, clone, bounded alternatives');

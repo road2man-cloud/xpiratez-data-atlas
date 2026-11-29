@@ -46,7 +46,7 @@ try {
   assert.equal((await second.locator("td.score").innerText()).trim(),"—");
   await page.locator("#catalogMetric").selectOption("growth");
   await second.locator("[data-open-origin]").click();
-  await page.waitForFunction(()=>document.querySelector("#originDetails")?.textContent.includes("연구 경로 재생 완료"),{timeout:60000});
+  await page.waitForFunction(()=>document.querySelector("#originDetails")?.dataset.originStatus==="registered-replayed",{timeout:60000});
   assert.equal(await page.locator("#originDetails .route-compare-evidence").count(),1);
   const c=page.locator("#originDetails [data-compare-candidate]");
   await c.click();
@@ -77,7 +77,7 @@ try {
   assert.match(await page.locator("#birthThresholdResult").innerText(),/0%/);
   await page.locator('[data-switch-metric="growth"]').click();
   await page.waitForFunction(()=>!document.querySelector("[data-birth-roll]")&&
-    /연구 경로 재생 완료|완결 연구 경로 미확보/.test(document.querySelector("#originDetails")?.textContent||""),{timeout:60000});
+    ["registered-replayed","unresolved"].includes(document.querySelector("#originDetails")?.dataset.originStatus),{timeout:60000});
   assert.equal(await page.locator("#catalogMetric").inputValue(),"growth");
   await page.locator("#compareClear").click();
   await page.locator('#catalogMetric').selectOption('route-expected');

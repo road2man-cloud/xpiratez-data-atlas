@@ -64,3 +64,47 @@ export function trainingOrderEvidence(profile,candidate,data){
   }
   return {kind:"ready",stages,finalType:bodyId};
 }
+
+// The required history is a partial order, not the order of IDs in YAML.
+// Enumerate bounded, single-execution orders; use the same history mutation
+// semantics as applyTransformation. This is NOT a soldier-body/stat witness.
+export function requiredTrainingResearchOrders(data,targetId,{maxOrders=8,maxVisits=2048}={}){
+ const arr=x=>Array.isArray(x)?x:[],rules=new Map(arr(data?.transformations).map(r=>[r.id,r]));
+ const fail=reason=>({kind:'unresolved',reason,orders:[],visits:0,truncated:false});
+ const ids=new Set(),todo=[targetId];
+ while(todo.length){
+  const id=todo.pop();if(ids.has(id))continue;
+  const rule=rules.get(id);if(!rule)return fail('필수 이전 훈련 원본 미색인: '+id);
+  ids.add(id);todo.push(...arr(rule.requiredPreviousTransformations));
+ }
+ const cap=Math.max(1,Math.min(32,Math.floor(Number(maxOrders)||8)));
+ const visitCap=Math.max(1,Math.min(10000,Math.floor(Number(maxVisits)||2048)));
+ const sorted=[...ids].filter(id=>id!==targetId).sort().concat(targetId);
+ const orders=[];let visits=0,truncated=false;
+ function search(path,done,history){
+  if(orders.length>=cap||visits>=visitCap){truncated=true;return;}
+  visits++;
+  for(const id of sorted){
+   if(done.has(id))continue;
+   if(orders.length>=cap||visits>=visitCap){truncated=true;return;}
+   if(id===targetId&&done.size!==ids.size-1)continue;
+   const t=rules.get(id);
+   if(arr(t.requiredPreviousTransformations).some(x=>!history.has(x)))continue;
+   if(arr(t.forbiddenPreviousTransformations).some(x=>history.has(x)))continue;
+   const nextPath=[...path,id];
+   if(id===targetId){orders.push(nextPath);continue;}
+   // Producing an item retires this soldier; a clone does not inherit
+   // transformation history. A reset/removal may invalidate later gates.
+   if(t.producedItem)continue;
+   const nextHistory=new Set(t.createsClone||t.reset?[]:history);
+   if(!t.createsClone&&!t.reset)for(const x of arr(t.removeTransformations))nextHistory.delete(x);
+   if(!t.createsClone)nextHistory.add(id);
+   search(nextPath,new Set([...done,id]),nextHistory);
+  }
+ }
+ search([],new Set(),new Set());
+ const reason=orders.length?null:truncated?'필수 훈련 이력 순서 탐색 한도 도달':'필수 훈련 이력의 단회 실행 순서 미확보 (배제·초기화·순환 가능성)';
+ return {kind:orders.length?'ready':'unresolved',reason,orders,visits,truncated,
+  scope:'required-history-single-execution',required:[...ids],
+  groups:orders.map(order=>order.map(id=>({label:(rules.get(id).koName||id)+' 이전 요구 연구',ids:[...new Set(arr(rules.get(id).requires))]})))};
+}
