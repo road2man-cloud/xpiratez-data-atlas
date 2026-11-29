@@ -65,3 +65,24 @@ const repairedOgre=repairLogicalResearchRoute([{type:'research',id:goal}],data);
 assert.equal(repairedOgre.finalAdmission,false);
 assert.equal(repairedOgre.actualGameCertified,false);
 assert.deepEqual(repairLogicalResearchRoute(explicit.history.map(x=>x.step),data),explicit);
+
+
+// A later sequential award requires real intervening payouts, not a direct
+// selection of the requested reward or an abandoned single lab completion.
+const sequentialData={...data,researchRules:{
+ TEST_SEQ_SOURCE:{cost:1,dependencies:[],getOneFree:['TEST_SEQ_FIRST','TEST_SEQ_SECOND','TEST_SEQ_LAST'],sequentialGetOneFree:true},
+ TEST_SEQ_FIRST:{cost:1,requires:['TEST_SEQ_GATE']},
+ TEST_SEQ_SECOND:{cost:1,requires:['TEST_SEQ_GATE']},
+ TEST_SEQ_LAST:{cost:1,requires:['TEST_SEQ_GATE']}
+},eventResearchSources:{},missionResearchSources:{}};
+const sequential=produceLogicalResearchRoute('TEST_SEQ_LAST',sequentialData);
+assert.equal(sequential.kind,'conditional-replayed',sequential.reason);
+assert.deepEqual(sequential.history.map(x=>[x.step.type,x.step.research||x.step.id]),[
+ ['research','TEST_SEQ_SOURCE'],['freeResearch','TEST_SEQ_FIRST'],
+ ['repeatResearch','TEST_SEQ_SOURCE'],['freeResearch','TEST_SEQ_SECOND'],
+ ['repeatResearch','TEST_SEQ_SOURCE'],['freeResearch','TEST_SEQ_LAST']
+]);
+assert.deepEqual(replayLogicalResearchRoute(sequential.history.map(x=>x.step),sequentialData).history,sequential.history);
+const sequentialBound=produceLogicalResearchRoute('TEST_SEQ_LAST',sequentialData,{maxAttempts:3});
+assert.equal(sequentialBound.kind,'unresolved');
+assert(!sequentialBound.history.some(x=>x.trace.added.includes('TEST_SEQ_LAST')));
