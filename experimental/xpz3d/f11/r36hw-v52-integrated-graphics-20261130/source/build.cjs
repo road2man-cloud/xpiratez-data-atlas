@@ -103,14 +103,19 @@ for(const ids of groups.values()){
 }
 if(eligible<500||centerVertices<30||foldVertices<100)
  throw Error('No useful V48 pelvis sculpt region: '+JSON.stringify({eligible,centerVertices,foldVertices}));
+// Per-position local safeguard: preserve full relief on healthy triangles while
+// damping only the UV-welded vertices contributing to unsafe skinny faces.
+const localGain=new Float64Array(P.length);
+for(const id of profile.keys())localGain[id]=1;
 function position(id,factor){
  if(!profile.has(id))return P0[id];
  const n=profile.get(id).n;
  const forward=unit([n[0]*.22,-1,n[2]*.16]);
- return add(P0[id],mul(forward,delta[id]*factor));
+ return add(P0[id],mul(forward,delta[id]*factor*localGain[id]));
 }
-function safe(factor){
+function safe(factor,collect=false){
  let tested=0,fail=0,minDot=1,minRatio=Infinity;
+ const offenders=collect?new Set():null;
  for(let j=0;j<I.length;j+=3){
   const a=I[j],c=I[j+1],d=I[j+2];
   if(!profile.has(a)&&!profile.has(c)&&!profile.has(d))continue;
@@ -118,18 +123,43 @@ function safe(factor){
   if(l<1e-11)continue;
   const next=cross(sub(position(c,factor),position(a,factor)),sub(position(d,factor),position(a,factor)));
   const newL=len(next);
-  if(newL<1e-12){fail++;continue;}
-  const dp=dot(old,next)/(l*newL),ratio=newL/l;
-  if(dp<.44||ratio<.20)fail++;
+  const dp=newL<1e-12?-1:dot(old,next)/(l*newL),ratio=newL/l;
+  if(dp<.44||ratio<.20){
+   fail++;
+   if(collect)for(const id of [a,c,d])if(profile.has(id))offenders.add(posKey(P0[id]));
+  }
   minDot=Math.min(minDot,dp);minRatio=Math.min(minRatio,ratio);tested++;
  }
- return {factor,tested,fail,minFaceAlignment:minDot,minAreaRatio:minRatio};
+ return {factor,tested,fail,minFaceAlignment:minDot,minAreaRatio:minRatio,offenders};
 }
-let chosen=null,trial=null;
-for(const f of [1,.8,.64,.50,.38,.28,.18,.11,.06]){
- const r=safe(f);if(!r.fail){chosen=f;trial=r;break;}
+let trial=null,localIterations=0,dampedGroups=new Set(),zeroedGroups=0;
+for(let pass=0;pass<26;pass++){
+ const result=safe(1,true);
+ if(result.fail===0){trial=result;break;}
+ localIterations++;
+ for(const k of result.offenders){
+  const ids=groups.get(k)||[];
+  dampedGroups.add(k);
+  for(const id of ids)if(profile.has(id))localGain[id]*=.48;
+ }
 }
-if(chosen==null)throw Error('Unable to create face-safe high-frequency relief');
+// The source mesh has extreme skinny triangles. When 26 attenuation passes are
+// insufficient, freeze ONLY those incident groups, not the entire deform.
+if(trial==null){
+ const result=safe(1,true);
+ for(const k of result.offenders){
+  zeroedGroups++;
+  for(const id of groups.get(k)||[])if(profile.has(id))localGain[id]=0;
+ }
+ trial=safe(1,false);
+ if(trial.fail)throw Error('Unsafe input geometry despite freezing localized offenders: '+trial.fail);
+}
+const chosen=1;
+const gains=Array.from(profile.keys(),id=>localGain[id]);
+const minLocalGain=Math.min(...gains.slice(0,10000),1);
+const meanLocalGain=gains.reduce((s,v)=>s+v,0)/(gains.length||1);
+trial={...trial,offenders:undefined,localIterations,dampedGroups:dampedGroups.size,
+ zeroedGroups,minLocalGain,meanLocalGain};
 let moved=0,maxMove=0;
 for(const i of profile.keys()){
  P[i]=position(i,chosen);
