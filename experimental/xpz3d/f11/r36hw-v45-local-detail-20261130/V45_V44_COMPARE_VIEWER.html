@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F11 V44 / V45 원본 GLB 비교</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#12181b;color:#eaf0ef;font:14px system-ui,sans-serif}
+header{padding:12px 18px;background:#20292e;border-bottom:1px solid #435058}
+h1{font-size:18px;margin:0 0 9px}button{border:1px solid #697882;background:#2a363b;color:#eaf0ef;border-radius:6px;padding:6px 11px;cursor:pointer}
+button:hover{background:#3c4b51}.actions{display:flex;flex-wrap:wrap;gap:7px}.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:calc(100dvh - 111px)}
+section{position:relative;min-width:0;border-right:1px solid #405057}section h2{position:absolute;z-index:2;top:4px;left:12px;font-size:13px}
+canvas{width:100%;height:100%;display:block}.status{position:absolute;bottom:8px;left:12px;right:12px;color:#c7d7de;pointer-events:none}
+@media(max-width:640px){.wrap{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100dvh - 155px)}}
+</style></head><body><header><h1>R36HW F11 — 실제 V44 / V45 GLB 비교</h1><div class="actions">
+<button data-camera="full">전신</button><button data-camera="chest">가슴</button><button data-camera="pelvis">골반</button>
+<button id="wire">와이어프레임</button><button id="rotate">회전 전환</button><button id="reset">카메라 초기화</button>
+</div></header><main class="wrap">
+<section><h2>V44 원본</h2><canvas id="left"></canvas><div class="status" id="status0">모델 준비 중</div></section>
+<section><h2>V45 국소 세분화</h2><canvas id="right"></canvas><div class="status" id="status1">모델 준비 중</div></section>
+</main>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.162.0';
+import {GLTFLoader} from 'https://esm.sh/three@0.162.0/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'https://esm.sh/three@0.162.0/examples/jsm/controls/OrbitControls.js';
+const root='/xpiratez-data-atlas/experimental/xpz3d/f11/';
+const paths=[
+root+'r36hw-v44-v38-direct-skin-20261130/output/R36HW_F11_V44_V38_DIRECT_SKIN_ANATOMY.glb',
+root+'r36hw-v45-local-detail-20261130/output/R36HW_F11_V45_LOCAL_ANATOMY.glb'
+];
+let rotating=false,wire=false,mode='full';
+const panels=[];
+for(let i=0;i<2;i++){
+ const canvas=document.getElementById(i?'right':'left');
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x1b2224);
+ const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xe8e7d7,0x273339,2.2));
+ const light=new THREE.DirectionalLight(0xffffff,2.1);light.position.set(-2,-3,5);scene.add(light);
+ const camera=new THREE.PerspectiveCamera(38,1,.005,120);
+ const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,0,1.06);
+ panels.push({renderer,canvas,scene,camera,controls,model:null});
+ const status=document.getElementById('status'+i);
+ const loader=new GLTFLoader();loader.load(paths[i],g=>{
+  const p=panels[i];p.model=g.scene;scene.add(g.scene);
+  g.scene.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.material=o.material.clone();}});
+  status.textContent='GLB 로딩 완료 · 드래그 회전 / 휠 확대';
+  cameraView(mode);
+ },undefined,e=>{status.textContent='로딩 실패: GitHub Pages / HTTP 서버에서 열어주세요. '+e.message;});
+}
+const presets={full:{target:[0,0,1.04],distance:3.18},chest:{target:[0,0,1.34],distance:.54},pelvis:{target:[0,0,.91],distance:.48}};
+function cameraView(name){mode=name;const c=presets[name];for(const p of panels){
+ p.controls.target.set(...c.target);p.camera.position.set(0,-c.distance,c.target[2]+.035);
+ p.controls.update();}}
+function resize(p){const w=p.canvas.clientWidth,h=p.canvas.clientHeight;if(!w||!h)return;
+ if(p.canvas.width!==Math.floor(w*rendererScale())||p.canvas.height!==Math.floor(h*rendererScale())){
+ p.renderer.setSize(w,h,false);p.camera.aspect=w/h;p.camera.updateProjectionMatrix();}}
+function rendererScale(){return Math.min(window.devicePixelRatio||1,2);}
+document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>cameraView(b.dataset.camera));
+document.getElementById('reset').onclick=()=>cameraView('full');
+document.getElementById('rotate').onclick=()=>{rotating=!rotating;document.getElementById('rotate').textContent=rotating?'자동회전 중':'회전 전환';};
+document.getElementById('wire').onclick=()=>{wire=!wire;for(const p of panels)if(p.model)
+ p.model.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.wireframe=wire);}});};
+function tick(){requestAnimationFrame(tick);for(const p of panels){resize(p);if(rotating&&p.model)p.model.rotation.z+=.003;p.controls.update();p.renderer.render(p.scene,p.camera);}}tick();
+cameraView('full');
+</script></body></html>
