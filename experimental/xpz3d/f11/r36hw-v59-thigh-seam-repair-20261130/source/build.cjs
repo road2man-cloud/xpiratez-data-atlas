@@ -110,8 +110,9 @@ function faceSafety(collect=false){
  let failures=0,minAlign=1,minAreaRatio=Infinity;
  const keys=collect?new Set():null;
  for(const f of activeFaces){
-  const norm=cross(sub(at(f.b),at(f.a)),sub(at(f.c),at(f.a)),area=len(norm);
-  const alignment=area<1e-12?-1:dot(norm,f.old)/(f.area*area);
+  const normal=cross(sub(at(f.b),at(f.a)),sub(at(f.c),at(f.a)));
+  const area=len(normal);
+  const alignment=area<1e-12?-1:dot(normal,f.old)/(f.area*area);
   const ratio=area/f.area;
   if(alignment<.61||ratio<.37){
    failures++;
