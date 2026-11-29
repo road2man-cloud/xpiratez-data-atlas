@@ -47,7 +47,7 @@ export function makeManufacturePlanner(data){
   for(const t of targets)t.spawnIngredient=(recipes.get(t.item)||[]).some(r=>Object.keys(r.requiredItems).some(k=>spawnInput(k)));
   return {data,index,lookups,free,recipes,facilities,targets};
 }
-export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48}={}){
+export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48,forceManufacture=true}={}){
   const {data,index,lookups,free,recipes,facilities}=planner,rules=index.rules;
   const protect=new Set([...world.researched].filter(id=>active(world,id)));
   const first={world,steps:[],added:[],purchases:new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item))};
@@ -171,20 +171,43 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
     if(direct&&active(direct.world,id))return direct;
     const options=[];
     if(r.cost>0&&!arr(r.requires).length)options.push({deps:arr(r.dependencies),finish:id});
+    if(!forceMake&&Number(r.cost)===0){
+      // Zero-cost topics must be observed in an actual completion cascade.
+      // Prepare the original gates before triggering a direct unlock.
+      if(!arr(r.requires).length)options.push({deps:arr(r.dependencies),finish:id,auto:true});
+      for(const src of index.unlockers.get(id)||[])options.push({deps:arr(r.requires),finish:src,auto:true});
+    }
     for(const src of uniq([...(index.unlockers.get(id)||[]),...(lookups.get(id)||[])]))options.push({deps:[src],finish:id});
     if(!forceMake)for(const src of free.get(id)||[])options.push({deps:src.guards,finish:src.id,prefer:id});
     options.sort((a,b)=>a.deps.filter(k=>!active(n.world,k)).length-b.deps.filter(k=>!active(n.world,k)).length||ordinal(key(a),key(b)));
     for(const opt of options.slice(0,10)){
-      const p=needResearch(n,opt.deps,visit,depth+1);if(!p)continue;
+      let p=n;
+      if(opt.auto){
+        p=needFunctions(p,r.requiresBaseFunc,visit,depth+1);if(!p)continue;
+        if(r.needItem){p=ensureItem(p,r.neededItem||id,1,visit,depth+1);if(!p)continue;}
+      }
+      p=needResearch(p,opt.deps,visit,depth+1);if(!p)continue;
       if(active(p.world,id)){if(!forceMake)return p;continue;}
+      // For an unprotected zero topic whose prerequisites are already active,
+      // one further real lab completion may trigger the queue. Never grant it
+      // directly; limit the number of trigger attempts and require the result.
+      if(opt.auto&&opt.finish===id){
+        const choices=forwardCandidates(index,p.world).filter(c=>c.kind==='lab'&&!Object.keys(c.missing.items).length&&!c.missing.functions.length)
+          .sort((a,b)=>Number(!covered.has(b.id))-Number(!covered.has(a.id))||ordinal(a.id,b.id));
+        for(const c of choices.slice(0,4)){
+          const out=complete(p,c.id,c.id,visit,depth+1,false);
+          if(out&&active(out.world,id))return out;
+        }
+        continue;
+      }
       const out=complete(p,opt.finish,opt.prefer||id,visit,depth,forceMake);
       if(out&&active(out.world,id))return out;
     }
     return null;
   }
-  if(world.pendingFree||own(world,target.item)>0)return null;
-  const out=ensureResearch(first,target.id,new Set(),0,true);
-  return out&&active(out.world,target.id)&&out.steps.some(s=>s.type==='manufacture'&&s.item===target.item)?{...out,attempts}:null;
+  if(world.pendingFree||forceManufacture&&own(world,target.item)>0)return null;
+  const out=ensureResearch(first,target.id,new Set(),0,forceManufacture);
+  return out&&out.steps.length&&active(out.world,target.id)&&(!forceManufacture||out.steps.some(s=>s.type==='manufacture'&&s.item===target.item))?{...out,attempts}:null;
 }
 export function expandManufactureWorld(data,world,prefix,covered,{rounds=3,trials=8,scanLimit=40}={}){
   const planner=makeManufacturePlanner(data),known=new Set(covered),suffix=[],newIds=new Set(),targets=[];
