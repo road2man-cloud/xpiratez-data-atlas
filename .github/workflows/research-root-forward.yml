@@ -9,6 +9,11 @@ on:
       - 'tools/build-root-research-forward.mjs'
       - 'tools/test-research-forward.mjs'
       - '.github/workflows/research-root-forward.yml'
+  push:
+    branches:
+      - worker/research-root-production-20261129
+    paths:
+      - '.github/workflows/research-root-forward.yml'
   workflow_dispatch:
     inputs:
       assume_root_functions:
@@ -30,8 +35,13 @@ jobs:
           ARGS="--depth=24 --nodes=96 --engine-revision=v1 --out=build/research-forward/root-routes.json"
           if [ "${{ inputs.assume_root_functions }}" = "true" ]; then ARGS="$ARGS --assume-root-functions"; fi
           node tools/build-root-research-forward.mjs $ARGS
+      - name: Produce incremental checkpoint and independent SHOP scenario
+        shell: bash
+        run: |
+          node tools/build-root-research-forward.mjs --checkpoint=public/research-v2/forward/generated/root-routes-batch-003.json --depth=36 --nodes=32 --deduplicate --out=build/research-forward/root-routes-batch-004.json
+          node tools/build-root-research-forward.mjs --initial-functions=SHOP --roots=STR_INSPECT_MACHINERY --depth=36 --nodes=48 --out=build/research-forward/root-routes-shop-001.json
       - uses: actions/upload-artifact@v4
         with:
           name: xpz-root-forward-research
-          path: build/research-forward/root-routes.json
+          path: build/research-forward/*.json
           if-no-files-found: error
