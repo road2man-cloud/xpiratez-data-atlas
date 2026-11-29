@@ -1,4 +1,4 @@
-import {mountStructuralRoutes} from './structural-routes-view-v175.js';
+import {mountStructuralRoutes} from './structural-routes-view-v175.js?v=178';
 // X-Piratez v.o2: single-source soldier/training rule view. No duplicate data.
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -73,7 +73,7 @@ export function mountCanonicalRuleCatalog(data,{openTraining,names={}}={}){
   const host=document.createElement("div");
   host.id="canonicalProfileRoutes";
   bodyEl.append(host);
-  mountStructuralRoutes(host,data,arr(data.profiles).filter(p=>p.soldierType===bodySelect.value));
+  mountStructuralRoutes(host,data,arr(data.profiles).filter(p=>p.soldierType===bodySelect.value),{names});
  }
  const renderBodyWithRoutes=()=>{renderBody();mountProfileRoutes();};
  function renderMatches(){
