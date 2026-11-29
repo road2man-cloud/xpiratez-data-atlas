@@ -1,0 +1,42 @@
+name: XPZ3D V34 vertex-anchor manual sculpt
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/source/**'
+      - 'experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/data/**'
+      - '.github/workflows/xpz3d-r36hw-v34-anchor-sculpt.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v34-anchor
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply V34 hand-selected anchor XYZ edits to V33 GLB
+        run: |
+          node experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-athletic-v33-lateral-drape-20261129/output/R36HW_F11_ATHLETIC_SUIT_V33_LATERAL_DRAPE.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/data/vertex_overrides.json \
+            experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/output/R36HW_F11_ATHLETIC_SUIT_V34_ANCHOR_SCULPT.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r36hw-v34-anchor-sculpt
+          path: |
+            experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/output/*.glb
+            experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/reports/*.json
+      - name: Publish built V34 and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/output experimental/xpz3d/f11/r36hw-athletic-v34-anchor-sculpt-20261129/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V34 anchored fabric sculpt"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
