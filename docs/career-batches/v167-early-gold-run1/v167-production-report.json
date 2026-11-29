@@ -1,0 +1,1361 @@
+{
+  "version": 167,
+  "sourceFingerprint": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "sourceFiles": {
+    "vars.rul": "aba93297c5d2aa82da08f6fb2f9d4d2f98c5f435c308fbe0594a36c5b77e168c",
+    "startingBase.rul": "33a40741e6e900e02db03248be793b6f5db91e3e298d654964fa91ba5874dbab",
+    "facilities.rul": "74620b743ede27f27e2863d073ad989cb463c23e3e7fea6e0d5d40ad92b5f5ec",
+    "items.rul": "d1cdc6021ee5ad27033a3471de53ca1807b7bf8f992cd5f38f626eb640d016ec",
+    "research.rul": "99d57c91d7fa3146449680c1c5b1c54eba595b99df8286dfbff4f2d8c51def5e",
+    "HitFX-basic.rul": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf",
+    "Piratez_Armors.rul": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc",
+    "Piratez_BaseNames.rul": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff",
+    "Piratez_Bonuses.rul": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23",
+    "Piratez_Events.rul": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Globals.rul": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104",
+    "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b",
+    "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "Piratez_Resources.rul": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c",
+    "Piratez_Transformations.rul": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba",
+    "Piratez_Wardrobe.rul": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503",
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Recolr.rul": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0",
+    "Shotguns_Rebalance.rul": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b",
+    "Yankes_Scripts.rul": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+  },
+  "baseline": {
+    "actionHash": "81c23a597541e8beefefe54a582abafcab24050f0bb8ff874806f76b23f2a843",
+    "finalSum": 1496,
+    "permanentStats": {
+      "tu": 124,
+      "stamina": 179,
+      "health": 102,
+      "bravery": 160,
+      "reactions": 98,
+      "firing": 128,
+      "throwing": 105,
+      "strength": 98,
+      "psiStrength": 94,
+      "psiSkill": 52,
+      "melee": 127,
+      "mana": 229
+    },
+    "preserved": true
+  },
+  "prefixCount": 28,
+  "earlyCount": 40,
+  "branch": "STR_EMBRACE_THE_POWER",
+  "goals": [
+    {
+      "id": "STR_MENACING_HULL",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_TINY_DRILL_INVESTIGATION",
+      "ok": true,
+      "actions": 2,
+      "reason": null
+    },
+    {
+      "id": "STR_CHOOSE_GOLD_QUERY",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_TINY_DRILL_INVESTIGATION_DEP",
+      "ok": true,
+      "actions": 0,
+      "reason": null
+    },
+    {
+      "id": "STR_USE_DRILL_GOLD",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_FUEGO_ANOMALY",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_ANOMALY_DEP",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_ANOMALY_DEP2",
+      "ok": true,
+      "actions": 1,
+      "reason": null
+    },
+    {
+      "id": "STR_CODEX_GOLD",
+      "ok": true,
+      "actions": 2,
+      "reason": null
+    },
+    {
+      "id": "STR_GODS_E1",
+      "ok": true,
+      "actions": 2,
+      "reason": null
+    }
+  ],
+  "trace": [
+    {
+      "index": 0,
+      "label": "parent-prefix:0",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_JACKSTOWN_SCOUTING"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1"
+      ]
+    },
+    {
+      "index": 1,
+      "label": "parent-prefix:1",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_JACKSTOWN_SCOUTING",
+        "research": "CIV_ARMOR_LOKNAR_1",
+        "assumeOutcome": false
+      },
+      "added": [
+        "CIV_ARMOR_LOKNAR_1",
+        "STR_JACKSTOWN_SCOUTING",
+        "STR_JACKSTOWN_ZZZ"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+      ]
+    },
+    {
+      "index": 2,
+      "label": "parent-prefix:2",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_WAT_DO"
+      },
+      "added": [
+        "STR_WAT_DO",
+        "STR_PIRATE_LIFE"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 3,
+      "label": "parent-prefix:3",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_PIRATE_STYLE"
+      },
+      "added": [
+        "STR_PIRATE_STYLE",
+        "STR_SAILOR_UNIFORM"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE"
+      ]
+    },
+    {
+      "index": 4,
+      "label": "parent-prefix:4",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_KULTUR"
+      },
+      "added": [
+        "STR_KULTUR",
+        "STR_CLOTHING_UC",
+        "STR_PIRATE_FLAG"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR"
+      ]
+    },
+    {
+      "index": 5,
+      "label": "parent-prefix:5",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_WEIRDNESS"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LABORATORY"
+      ]
+    },
+    {
+      "index": 6,
+      "label": "parent-prefix:6",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_WEIRDNESS",
+        "research": "STR_LABORATORY",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_LABORATORY",
+        "STR_WEIRDNESS",
+        "STR_WEIRDNESS_ZZZ"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_WEIRDNESS_ZZZ ← STR_WEIRDNESS"
+      ]
+    },
+    {
+      "index": 7,
+      "label": "parent-prefix:7",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_VIOLENCE"
+      },
+      "added": [
+        "STR_VIOLENCE",
+        "STR_VIOLENCE_ZZZ"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_VIOLENCE_ZZZ ← STR_VIOLENCE"
+      ]
+    },
+    {
+      "index": 8,
+      "label": "parent-prefix:8",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_CUNNING"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_GROG_BARREL"
+      ]
+    },
+    {
+      "index": 9,
+      "label": "parent-prefix:9",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_CUNNING",
+        "research": "STR_GROG_BARREL",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_GROG_BARREL",
+        "STR_CUNNING"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 10,
+      "label": "parent-prefix:10",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_SURVIVAL"
+      },
+      "added": [
+        "STR_SURVIVAL",
+        "STR_FIRST_AID_KIT",
+        "STR_SURVIVAL_ZZZ"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL"
+      ]
+    },
+    {
+      "index": 11,
+      "label": "parent-prefix:11",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_INSPECT_MACHINERY"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_WELL"
+      ]
+    },
+    {
+      "index": 12,
+      "label": "parent-prefix:12",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_INSPECT_MACHINERY",
+        "research": "STR_WELL",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_WELL",
+        "STR_INSPECT_MACHINERY",
+        "STR_GENERAL_STORES_ARMORED"
+      ],
+      "disabled": [],
+      "changedItems": {
+        "STR_CIGS": 1
+      },
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_GENERAL_STORES_ARMORED ← STR_INSPECT_MACHINERY",
+        "research-grant:STR_INSPECT_MACHINERY -> STR_CIGS x1"
+      ]
+    },
+    {
+      "index": 13,
+      "label": "parent-prefix:13",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_QUESTION_OF_DRILL"
+      },
+      "added": [
+        "STR_QUESTION_OF_DRILL"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 14,
+      "label": "parent-prefix:14",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_EMBRACE_THE_POWER"
+      },
+      "added": [
+        "STR_EMBRACE_THE_POWER"
+      ],
+      "disabled": [
+        "STR_REJECT_THE_POWER"
+      ],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 15,
+      "label": "parent-prefix:15",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "conditionalOccultAward",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "month": 1,
+        "assumeContinuity": true,
+        "assumeEventSelection": true,
+        "assumeDeliveryWithinMonth": true,
+        "assumeResearchSelection": true,
+        "sourceFileSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+        "nativeArchiveSha256": "4319b0ee922adf9b97ecdc8984b881a6b351b60ca5f3ea921839fb4c30aa02fb"
+      },
+      "added": [
+        "STR_WASTELAND_PRIESTESS"
+      ],
+      "disabled": [],
+      "changedItems": {
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "assumed": true,
+      "notes": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "raw-occult-event-single-research-selection",
+        "native-interrupt-research-checked",
+        "conditional-delivery-and-rng-not-native-certified"
+      ]
+    },
+    {
+      "index": 16,
+      "label": "parent-prefix:16",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_RECRUIT_PEASANTS"
+      },
+      "added": [
+        "STR_RECRUIT_PEASANTS",
+        "STR_PEASANTS_ZZZ",
+        "STR_TAC_VEST_PEASANT_UC"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_PEASANTS_ZZZ ← STR_RECRUIT_PEASANTS",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_TAC_VEST_PEASANT_UC ← STR_RECRUIT_PEASANTS"
+      ]
+    },
+    {
+      "index": 17,
+      "label": "parent-prefix:17",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST",
+        "research": "STR_CAPTAIN_PERSONALITY_TEST",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_CAPTAIN_PERSONALITY_TEST"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "raw-fixed-event-bundle:STR_CAPTAIN_PERSONALITY_TEST",
+        "scheduler-and-native-receipt-unproven"
+      ]
+    },
+    {
+      "index": 18,
+      "label": "parent-prefix:18",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_CAPTAIN_PUSSY"
+      },
+      "added": [
+        "STR_CAPTAIN_PUSSY",
+        "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+        "STR_NONPROFIT_LAB_PREQ"
+      ],
+      "disabled": [
+        "STR_CAPTAIN_JACKASS",
+        "STR_CAPTAIN_DUMBASS",
+        "STR_CAPTAIN_LAZYASS",
+        "STR_CAPTAIN_SOREASS",
+        "STR_BULK_EXCAVATION",
+        "STR_DUNGEON_MASTER",
+        "STR_TACTICAL_CENTER",
+        "STR_HOTEL"
+      ],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_PUSSY",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_NONPROFIT_LAB_PREQ ← STR_CAPTAIN_PUSSY"
+      ]
+    },
+    {
+      "index": 19,
+      "label": "parent-prefix:19",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "research": "STR_CAPTAIN_PUSSY_UP",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_CAPTAIN_PUSSY_UP"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일회성 이벤트 추첨에서 선택되어야 함",
+        "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "일회성 이벤트 추첨에서 선택되어야 함",
+        "raw-fixed-event-bundle:STR_CAPTAIN_PERSONALITY_TEST2",
+        "scheduler-and-native-receipt-unproven"
+      ]
+    },
+    {
+      "index": 20,
+      "label": "parent-prefix:20",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_CAPTAIN_PRIEST"
+      },
+      "added": [
+        "STR_CAPTAIN_PRIEST",
+        "STR_CAPTAIN_DOUBLEGREEN",
+        "STR_CAPTAIN_DUMBLAZY",
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_GREEN",
+        "STR_CAPTAIN_RED",
+        "STR_CAPTAIN_SOREDUMB",
+        "STR_CAPTAIN_YESGREEN_NOGOLD",
+        "STR_CAPTAIN_YESGREEN_NORED",
+        "STR_CREATIVITY",
+        "STR_HONOR",
+        "STR_JUSTICE",
+        "STR_CAPTAIN_PERSONALITY_TEST_FINISHED"
+      ],
+      "disabled": [
+        "STR_CAPTAIN_THIEF",
+        "STR_CAPTAIN_MAGE",
+        "STR_CAPTAIN_RULER",
+        "STR_CAPTAIN_UNCLASSED_UP",
+        "STR_NONPROFIT_LAB"
+      ],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGREEN ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NOGOLD ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NORED ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_PRIEST",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+      ]
+    },
+    {
+      "index": 21,
+      "label": "parent-prefix:21",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_LOOT_DISTRIBUTION"
+      },
+      "added": [
+        "STR_LOOT_DISTRIBUTION"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 22,
+      "label": "parent-prefix:22",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_RECRUITMENT"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_DIVERGING_PATHS"
+      ]
+    },
+    {
+      "index": 23,
+      "label": "parent-prefix:23",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_RECRUITMENT",
+        "research": "STR_DIVERGING_PATHS",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_DIVERGING_PATHS",
+        "STR_RECRUITMENT"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치"
+      ]
+    },
+    {
+      "index": 24,
+      "label": "parent-prefix:24",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "research",
+        "id": "STR_WE_NEED_MALE_TOUCH_PREQ"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_SLAVE_SOLDIERS"
+      ]
+    },
+    {
+      "index": 25,
+      "label": "parent-prefix:25",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_WE_NEED_MALE_TOUCH_PREQ",
+        "research": "STR_SLAVE_SOLDIERS",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_SLAVE_SOLDIERS",
+        "STR_SLAVE_ARMOR_PIRATE_UC",
+        "STR_SLAVE_ARMOR_TAC_VEST_UC",
+        "STR_SLAVE_ARMOR_TUNIC_UC",
+        "STR_SLAVE_SOLDIERS_ZZZ",
+        "STR_WE_NEED_MALE_TOUCH_PREQ",
+        "STR_WE_NEED_MALE_TOUCH",
+        "STR_LAMIA_RECRUITMENT_PREQ",
+        "STR_WORLDLY_MORALITY"
+      ],
+      "disabled": [
+        "STR_CAT_PATH",
+        "STR_CAT_PATH_PREQ",
+        "STR_NEKOMIMI_NETWORK",
+        "STR_GALS_ARE_SUPERIOR",
+        "STR_GALS_ARE_SUPERIOR_PREQ",
+        "STR_PEASANT_REVOLUTION",
+        "STR_PEASANT_REVOLUTION_PREQ",
+        "STR_HYBRID_PATH",
+        "STR_HYBRID_PATH_PREQ"
+      ],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SLAVE_ARMOR_PIRATE_UC ← STR_SLAVE_SOLDIERS",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SLAVE_ARMOR_TAC_VEST_UC ← STR_SLAVE_SOLDIERS",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SLAVE_ARMOR_TUNIC_UC ← STR_SLAVE_SOLDIERS",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_SLAVE_SOLDIERS_ZZZ ← STR_SLAVE_SOLDIERS",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_WE_NEED_MALE_TOUCH ← STR_WE_NEED_MALE_TOUCH_PREQ",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_LAMIA_RECRUITMENT_PREQ ← STR_WE_NEED_MALE_TOUCH",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_WORLDLY_MORALITY ← STR_WE_NEED_MALE_TOUCH",
+        "이미 완료된 lookup STR_WE_NEED_MALE_TOUCH의 재실행·보호 해금은 미검증"
+      ]
+    },
+    {
+      "index": 26,
+      "label": "parent-prefix:26",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "eventResearch",
+        "event": "STR_KNOCK_KNOCK_PENITENT",
+        "script": "STR_KNOCK_KNOCK_0",
+        "research": "STR_HERO",
+        "assumeOutcome": true,
+        "fixedEventBundle": {
+          "policy": "V112_FIXED_MIXED_EVENT_BUNDLE",
+          "sourceFileSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+          "item": "STR_HERO",
+          "count": 1
+        }
+      },
+      "added": [
+        "STR_HERO",
+        "STR_HEROIC",
+        "STR_HERO_RECRUITMENT"
+      ],
+      "disabled": [],
+      "changedItems": {
+        "STR_HERO": 1
+      },
+      "assumed": true,
+      "notes": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함",
+        "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "미확인 기지 기능 CULT, STUDY, WORKS의 8개 대입에서 최종 연구·폐쇄 상태 일치",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_HEROIC ← STR_HERO",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_HERO_RECRUITMENT ← STR_HERO",
+        "이미 완료된 lookup STR_HERO_RECRUITMENT의 재실행·보호 해금은 미검증",
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함",
+        "raw-fixed-event-bundle:STR_KNOCK_KNOCK_PENITENT",
+        "scheduler-and-native-receipt-unproven"
+      ]
+    },
+    {
+      "index": 27,
+      "label": "parent-prefix:27",
+      "autoZeroScenario": false,
+      "action": {
+        "type": "conditionalHeroBirthV165",
+        "soldier": "origin",
+        "profile": "manufacture:STR_HERO_RECRUITMENT",
+        "tuRoll": 105,
+        "otherStatsBand": "min",
+        "rawTuRange": [
+          70,
+          105
+        ],
+        "sourceFingerprint": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "rulesSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "nativeArchiveSha256": "4319b0ee922adf9b97ecdc8984b881a6b351b60ca5f3ea921839fb4c30aa02fb",
+        "assumeBirthRng": true,
+        "researchOnly": true
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {
+        "STR_HERO": -1
+      },
+      "assumed": true,
+      "notes": [
+        "monetary-cost-excluded",
+        "explicit-native-TU-birth-roll",
+        "all-other-birth-stats-minimum",
+        "birth-RNG-not-native-executed"
+      ]
+    },
+    {
+      "index": 28,
+      "label": "gold:STR_MENACING_HULL",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "research",
+        "id": "STR_MENACING_HULL"
+      },
+      "added": [
+        "STR_MENACING_HULL"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": false,
+      "notes": []
+    },
+    {
+      "index": 29,
+      "label": "gold:STR_TINY_DRILL_INVESTIGATION",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "research",
+        "id": "STR_TINY_DRILL_INVESTIGATION"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_CODEX_CHOICE"
+      ]
+    },
+    {
+      "index": 30,
+      "label": "gold award:STR_TINY_DRILL_INVESTIGATION",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_TINY_DRILL_INVESTIGATION",
+        "research": "STR_CODEX_CHOICE",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_CODEX_CHOICE",
+        "STR_TINY_DRILL_INVESTIGATION",
+        "STR_TINY_DRILL_INVESTIGATION_DEP",
+        "STR_TINY_DRILL_INVESTIGATION_ZZZ"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_TINY_DRILL_INVESTIGATION_DEP ← STR_TINY_DRILL_INVESTIGATION",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_TINY_DRILL_INVESTIGATION_ZZZ ← STR_TINY_DRILL_INVESTIGATION"
+      ]
+    },
+    {
+      "index": 31,
+      "label": "gold:STR_CHOOSE_GOLD_QUERY",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "research",
+        "id": "STR_CHOOSE_GOLD_QUERY"
+      },
+      "added": [
+        "STR_CHOOSE_GOLD_QUERY"
+      ],
+      "disabled": [
+        "STR_CHOOSE_GREEN_QUERY",
+        "STR_CHOOSE_GRAY_QUERY",
+        "STR_CHOOSE_RED_QUERY"
+      ],
+      "changedItems": {},
+      "assumed": false,
+      "notes": []
+    },
+    {
+      "index": 32,
+      "label": "gold manufacture (capacity/time conditional)",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "manufacture",
+        "recipe": "STR_USE_DRILL_GOLD",
+        "item": "STR_FUEGO_ANOMALY",
+        "count": 1
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {
+        "STR_TINY_DRILL": -1,
+        "STR_MENACING_HULL": -1,
+        "STR_FUEGO_ANOMALY": 1
+      },
+      "assumed": true,
+      "notes": [
+        "monetary-cost-excluded"
+      ]
+    },
+    {
+      "index": 33,
+      "label": "gold:STR_FUEGO_ANOMALY",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "research",
+        "id": "STR_FUEGO_ANOMALY"
+      },
+      "added": [
+        "STR_FUEGO_ANOMALY"
+      ],
+      "disabled": [
+        "STR_TINY_DRILL_INVESTIGATION_DEP"
+      ],
+      "changedItems": {},
+      "assumed": false,
+      "notes": []
+    },
+    {
+      "index": 34,
+      "label": "gold event:STR_FUEGO_ANOMALY_TENSION_EVENT",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "eventResearch",
+        "event": "STR_FUEGO_ANOMALY_TENSION_EVENT",
+        "script": "STR_FUEGO_ANOMALY_TENSION_EVENT",
+        "research": "STR_ANOMALY_DEP",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_ANOMALY_DEP"
+      ],
+      "disabled": [],
+      "changedItems": {
+        "STR_BIG_ROCK": 30
+      },
+      "assumed": true,
+      "notes": [
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "raw-fixed-event-bundle:STR_FUEGO_ANOMALY_TENSION_EVENT",
+        "scheduler-and-native-receipt-unproven"
+      ]
+    },
+    {
+      "index": 35,
+      "label": "gold event:STR_FUEGO_ANOMALY_EVENT",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "eventResearch",
+        "event": "STR_FUEGO_ANOMALY_EVENT",
+        "script": "STR_FUEGO_ANOMALY_EVENT",
+        "research": "STR_ANOMALY_DEP2",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_ANOMALY_DEP2"
+      ],
+      "disabled": [],
+      "changedItems": {
+        "STR_CODEX_GOLD": 1,
+        "STR_SILVER_BAR": 12,
+        "STR_GOLD_BAR": 36,
+        "STR_TREASURE_CHEST": 1,
+        "STR_SPACE_SUIT": 3,
+        "STR_CLOTHING_OFFICER": 1,
+        "STR_OFFICERS_BATON": 1
+      },
+      "assumed": true,
+      "notes": [
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "fixed-event-bundle:STR_FUEGO_ANOMALY_EVENT",
+        "event-clock-and-reward-order-unverified",
+        "raw-fixed-event-bundle:STR_FUEGO_ANOMALY_EVENT",
+        "scheduler-and-native-receipt-unproven"
+      ]
+    },
+    {
+      "index": 36,
+      "label": "gold:STR_CODEX_GOLD",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "research",
+        "id": "STR_CODEX_GOLD"
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_SHADOW_PLOT"
+      ]
+    },
+    {
+      "index": 37,
+      "label": "gold award:STR_CODEX_GOLD",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_CODEX_GOLD",
+        "research": "STR_SHADOW_PLOT",
+        "assumeOutcome": false
+      },
+      "added": [
+        "STR_SHADOW_PLOT",
+        "STR_CODEX_GOLD",
+        "STR_CODEX_GOLD_EXP",
+        "STR_CODEX_GRAY_EXP",
+        "STR_CODEX_GREEN_EXP",
+        "STR_CODEX_GR_GD",
+        "STR_CODEX_GY_GD",
+        "STR_CODEX_REDGOLD",
+        "STR_CROWNING_UC",
+        "STR_FLAME_CANNON_REPORT",
+        "STR_OFFICERS_BATON",
+        "STR_QUEEN_GOLD"
+      ],
+      "disabled": [
+        "STR_CODEX_GRAY",
+        "STR_CODEX_GREEN",
+        "STR_CODEX_RED",
+        "STR_BERSERKER_ARMOR",
+        "STR_POWERED_BY_RAGE",
+        "STR_AGGRESSOR_ARMOR_PRODUCTION",
+        "STR_ZOMBIE_MEDICINE",
+        "STR_MUSHROOM_MEDICINE",
+        "STR_ASTROSENSORIUM",
+        "STR_MUTANT_MAGIC",
+        "STR_GRIMOIRE",
+        "STR_QUEEN_SAVAGE",
+        "STR_QUEEN_GRAY",
+        "STR_QUEEN_GREEN",
+        "STR_QUEEN_RED"
+      ],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GOLD_EXP ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GRAY_EXP ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GREEN_EXP ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GR_GD ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GY_GD ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_REDGOLD ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_CROWNING_UC ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_FLAME_CANNON_REPORT ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_OFFICERS_BATON ← STR_CODEX_GOLD",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_QUEEN_GOLD ← STR_CODEX_GOLD",
+        "이미 완료된 lookup STR_QUEEN_GOLD의 재실행·보호 해금은 미검증"
+      ]
+    },
+    {
+      "index": 38,
+      "label": "codex repeat for gods E1",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "repeatResearch",
+        "id": "STR_CODEX_GOLD",
+        "assumeAvailability": true
+      },
+      "added": [],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_GODS_E8, STR_GODS_E1, STR_GODS_E2",
+        "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
+      ]
+    },
+    {
+      "index": 39,
+      "label": "codex free gods E1",
+      "autoZeroScenario": true,
+      "action": {
+        "type": "freeResearch",
+        "source": "STR_CODEX_GOLD",
+        "research": "STR_GODS_E1",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_GODS_E1",
+        "STR_GODS_SUMMARY_PREQ2"
+      ],
+      "disabled": [],
+      "changedItems": {},
+      "assumed": true,
+      "notes": [
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_GODS_SUMMARY_PREQ2 ← STR_GODS_E1",
+        "무료 연구 무작위 선택 STR_GODS_E1을 가정",
+        "무료 보상에서 원천 연구가 이미 완료됨: 재완료 보호 해금은 별도 검증 필요"
+      ]
+    }
+  ],
+  "failures": [],
+  "skipped": [
+    {
+      "parentIndex": 28,
+      "action": {
+        "type": "conditionalOneTimeFixedItems",
+        "event": "STR_SCHOOLBUS_EVENT",
+        "script": "STR_SCHOOLBUS_EVENT",
+        "month": 2,
+        "assumeContinuity": true,
+        "assumeEventSelection": true,
+        "assumeDeliveryWithinMonth": true,
+        "sourceFileSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+        "nativeArchiveSha256": "4319b0ee922adf9b97ecdc8984b881a6b351b60ca5f3ea921839fb4c30aa02fb"
+      },
+      "reason": "Reject-only trigger absent; no alternative sample grant"
+    }
+  ],
+  "replacements": [
+    {
+      "parentIndex": 14,
+      "original": {
+        "type": "research",
+        "id": "STR_REJECT_THE_POWER"
+      },
+      "replacement": {
+        "type": "research",
+        "id": "STR_EMBRACE_THE_POWER"
+      }
+    }
+  ],
+  "final": {
+    "research": [
+      "CIV_ARMOR_LOKNAR_1",
+      "STR_ANOMALY_DEP",
+      "STR_ANOMALY_DEP2",
+      "STR_CAPTAIN_DOUBLEGREEN",
+      "STR_CAPTAIN_DUMBLAZY",
+      "STR_CAPTAIN_GOLD",
+      "STR_CAPTAIN_GREEN",
+      "STR_CAPTAIN_PERSONALITY_TEST",
+      "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+      "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+      "STR_CAPTAIN_PRIEST",
+      "STR_CAPTAIN_PUSSY",
+      "STR_CAPTAIN_PUSSY_UP",
+      "STR_CAPTAIN_RED",
+      "STR_CAPTAIN_SOREDUMB",
+      "STR_CAPTAIN_YESGREEN_NOGOLD",
+      "STR_CAPTAIN_YESGREEN_NORED",
+      "STR_CHOOSE_GOLD_QUERY",
+      "STR_CLOTHING_UC",
+      "STR_CODEX_CHOICE",
+      "STR_CODEX_GOLD",
+      "STR_CODEX_GOLD_EXP",
+      "STR_CODEX_GRAY_EXP",
+      "STR_CODEX_GREEN_EXP",
+      "STR_CODEX_GR_GD",
+      "STR_CODEX_GY_GD",
+      "STR_CODEX_REDGOLD",
+      "STR_CREATIVITY",
+      "STR_CROWNING_UC",
+      "STR_CUNNING",
+      "STR_DIVERGING_PATHS",
+      "STR_EMBRACE_THE_POWER",
+      "STR_FIRST_AID_KIT",
+      "STR_FLAME_CANNON_REPORT",
+      "STR_FUEGO_ANOMALY",
+      "STR_GENERAL_STORES_ARMORED",
+      "STR_GODS_E1",
+      "STR_GODS_SUMMARY_PREQ2",
+      "STR_GROG_BARREL",
+      "STR_HERO",
+      "STR_HEROIC",
+      "STR_HERO_RECRUITMENT",
+      "STR_HONOR",
+      "STR_INSPECT_MACHINERY",
+      "STR_JACKSTOWN_SCOUTING",
+      "STR_JACKSTOWN_ZZZ",
+      "STR_JUSTICE",
+      "STR_KULTUR",
+      "STR_LABORATORY",
+      "STR_LAMIA_RECRUITMENT_PREQ",
+      "STR_LOOT_DISTRIBUTION",
+      "STR_MENACING_HULL",
+      "STR_NONPROFIT_LAB_PREQ",
+      "STR_OFFICERS_BATON",
+      "STR_PEASANTS_ZZZ",
+      "STR_PIRATE_FLAG",
+      "STR_PIRATE_LIFE",
+      "STR_PIRATE_STYLE",
+      "STR_QUEEN_GOLD",
+      "STR_QUESTION_OF_DRILL",
+      "STR_RECRUITMENT",
+      "STR_RECRUIT_PEASANTS",
+      "STR_SAILOR_UNIFORM",
+      "STR_SHADOW_PLOT",
+      "STR_SLAVE_ARMOR_PIRATE_UC",
+      "STR_SLAVE_ARMOR_TAC_VEST_UC",
+      "STR_SLAVE_ARMOR_TUNIC_UC",
+      "STR_SLAVE_SOLDIERS",
+      "STR_SLAVE_SOLDIERS_ZZZ",
+      "STR_SURVIVAL",
+      "STR_SURVIVAL_ZZZ",
+      "STR_TAC_VEST_PEASANT_UC",
+      "STR_TINY_DRILL_INVESTIGATION",
+      "STR_TINY_DRILL_INVESTIGATION_ZZZ",
+      "STR_VIOLENCE",
+      "STR_VIOLENCE_ZZZ",
+      "STR_WASTELAND_PRIESTESS",
+      "STR_WAT_DO",
+      "STR_WEIRDNESS",
+      "STR_WEIRDNESS_ZZZ",
+      "STR_WELL",
+      "STR_WE_NEED_MALE_TOUCH",
+      "STR_WE_NEED_MALE_TOUCH_PREQ",
+      "STR_WORLDLY_MORALITY"
+    ],
+    "disabled": [
+      "STR_AGGRESSOR_ARMOR_PRODUCTION",
+      "STR_ASTROSENSORIUM",
+      "STR_BERSERKER_ARMOR",
+      "STR_BULK_EXCAVATION",
+      "STR_CAPTAIN_DUMBASS",
+      "STR_CAPTAIN_JACKASS",
+      "STR_CAPTAIN_LAZYASS",
+      "STR_CAPTAIN_MAGE",
+      "STR_CAPTAIN_RULER",
+      "STR_CAPTAIN_SOREASS",
+      "STR_CAPTAIN_THIEF",
+      "STR_CAPTAIN_UNCLASSED_UP",
+      "STR_CAT_PATH",
+      "STR_CAT_PATH_PREQ",
+      "STR_CHOOSE_GRAY_QUERY",
+      "STR_CHOOSE_GREEN_QUERY",
+      "STR_CHOOSE_RED_QUERY",
+      "STR_CODEX_GRAY",
+      "STR_CODEX_GREEN",
+      "STR_CODEX_RED",
+      "STR_DUNGEON_MASTER",
+      "STR_GALS_ARE_SUPERIOR",
+      "STR_GALS_ARE_SUPERIOR_PREQ",
+      "STR_GRIMOIRE",
+      "STR_HOTEL",
+      "STR_HYBRID_PATH",
+      "STR_HYBRID_PATH_PREQ",
+      "STR_MUSHROOM_MEDICINE",
+      "STR_MUTANT_MAGIC",
+      "STR_NEKOMIMI_NETWORK",
+      "STR_NONPROFIT_LAB",
+      "STR_PEASANT_REVOLUTION",
+      "STR_PEASANT_REVOLUTION_PREQ",
+      "STR_POWERED_BY_RAGE",
+      "STR_QUEEN_GRAY",
+      "STR_QUEEN_GREEN",
+      "STR_QUEEN_RED",
+      "STR_QUEEN_SAVAGE",
+      "STR_REJECT_THE_POWER",
+      "STR_TACTICAL_CENTER",
+      "STR_TINY_DRILL_INVESTIGATION_DEP",
+      "STR_ZOMBIE_MEDICINE"
+    ],
+    "stock": {
+      "STR_RAYGUN": 1,
+      "STR_RAYGUN_CLIP": 3,
+      "STR_SHIV": 5,
+      "STR_NOOSE": 3,
+      "STR_FLINTLOCK_BALLS": 30,
+      "STR_SHOTGUN_G_SHELLS": 5,
+      "STR_PIR_CANNONBALL": 20,
+      "STR_MOLOTOV": 4,
+      "STR_ANARCHY_BOMB": 2,
+      "STR_TINY_DRILL": 0,
+      "STR_ELERIUM_115": 5,
+      "STR_JUNK_PILE": 16,
+      "STR_BIG_ROCK": 199,
+      "STR_SCRAP_METAL": 100,
+      "STR_MENACING_HULL": 0,
+      "STR_RAIDER_CORPSE": 6,
+      "STR_MUTANT_MEAT": 6,
+      "STR_LAND_DEED": 1,
+      "STR_CIGS": 1,
+      "STR_MUTANT_BLESSINGS": 1,
+      "STR_HERO": 0,
+      "STR_FUEGO_ANOMALY": 1,
+      "STR_CODEX_GOLD": 1,
+      "STR_SILVER_BAR": 12,
+      "STR_GOLD_BAR": 36,
+      "STR_TREASURE_CHEST": 1,
+      "STR_SPACE_SUIT": 3,
+      "STR_CLOTHING_OFFICER": 1,
+      "STR_OFFICERS_BATON": 1
+    },
+    "month": 1,
+    "permanentStats": {
+      "tu": 105,
+      "stamina": 90,
+      "health": 50,
+      "bravery": 150,
+      "reactions": 60,
+      "firing": 80,
+      "throwing": 60,
+      "strength": 40,
+      "psiStrength": 60,
+      "psiSkill": 0,
+      "melee": 80,
+      "mana": 15
+    },
+    "raw": {
+      "tu": 105,
+      "stamina": 90,
+      "health": 50,
+      "bravery": 150,
+      "reactions": 60,
+      "firing": 80,
+      "throwing": 60,
+      "strength": 40,
+      "psiStrength": 60,
+      "psiSkill": 0,
+      "melee": 80,
+      "mana": 15
+    },
+    "finalSum": 790,
+    "actionHash": "584b3b46373f86f653bf19d0a9ecaf80d3ef74a4c4e33605dd79263a777c04ae"
+  },
+  "heroGold": {
+    "cost": 0,
+    "requiredItems": {
+      "STR_CRACK": 36,
+      "STR_GLAMOUR": 36
+    },
+    "requiredMinStats": {
+      "tu": 90,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 0,
+      "firing": 0,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 0
+    },
+    "recoveryTime": 23,
+    "bonus": {
+      "tu": 30,
+      "stamina": 10,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 20,
+      "firing": 0,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 10,
+      "mana": 0
+    },
+    "missingResearch": [
+      "STR_PSI_LAB",
+      "STR_DARK_STAR",
+      "STR_CODEX_GOLD_AWAKENED",
+      "STR_DOOM_HUMAN_CORPSE",
+      "STR_GLAMOUR_USE"
+    ],
+    "transformed": false
+  },
+  "conditionalModel": true,
+  "gameCertified": false,
+  "scope": "independent early branch; no late V165 state injected; manufacture capacity/timing, event delivery and auto-zero queue conditional"
+}
