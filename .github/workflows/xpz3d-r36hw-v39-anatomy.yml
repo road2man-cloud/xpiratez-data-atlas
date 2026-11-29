@@ -26,6 +26,11 @@ jobs:
           node experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/source/build.cjs \
             experimental/xpz3d/f11/r36hw-n21-center-surface-20261129/output/R36HW_N21_V10_BODY_LOCAL_CENTER.glb \
             experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/output/R36HW_F11_NUOGUANG_V39_ANATOMY.glb
+      - name: Render V39 full body, chest and pelvis diagnostic views
+        run: |
+          node experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/output/R36HW_F11_NUOGUANG_V39_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/captures
       - uses: actions/upload-artifact@v4
         with:
           name: R36HW-F11-V39-adult-anatomy
@@ -37,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/reports experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/output
+          git add experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/reports experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/output experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/captures
           if ! git diff --cached --quiet; then
             git commit -m "build(xpz3d): publish V39 anatomical sculpture GLB and reports"
             git pull --rebase origin main
