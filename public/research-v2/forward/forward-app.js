@@ -2,6 +2,7 @@ import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
 import {mergeForwardExtensions} from './extension-core.js';
+import {mergeResourceExtensions} from './resource-extension-core.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -61,6 +62,7 @@ function render(){
     if(trace.removed.length)node(li,'p','완료 제거: '+trace.removed.map(label).join(' / '));
     if(trace.closed.length)node(li,'p','배제: '+trace.closed.map(label).join(' / '));
     if(trace.reopened.length)node(li,'p','재활성화: '+trace.reopened.map(label).join(' / '));
+    if(step.resourceEvidence){const e=step.resourceEvidence;node(li,'p',e.kind==='purchase'?'구매 원본: '+label(e.item)+' / '+e.cost+' (일반 노력 가정)':'시설 원본: '+label(e.facility)+' / '+e.function+' (건설 기능 가정)');}
     if(trace.conditional)node(li,'p','조건부: '+trace.notes.join(' / '));
     else if(trace.notes.length)node(li,'p',trace.notes.join(' / '));
   }
@@ -132,8 +134,14 @@ async function init(){
       if(response.ok)merged=await mergeForwardExtensions(base,await response.json());
       else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice=' · 후속 확장 미연결: '+e.message;}
+    try{
+      const response=await fetch('./resource-expansions.json',{cache:'no-cache'});
+      if(response.ok)merged=await mergeResourceExtensions(merged,await response.json(),data);
+      else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · 표본/시설 확장 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
     if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
+    if(merged.resourceExtensionSummary)node($('coverage-status'),'span',' · 표본/시설 확장 신규 연구 '+merged.resourceExtensionSummary.newDiscoveries+'개');
     if(notice)setMessage($('message').textContent+notice);
   }catch(e){setMessage('등록 경로 로딩 실패: '+e.message);}};
   $('registered-file').onchange=async()=>{try{

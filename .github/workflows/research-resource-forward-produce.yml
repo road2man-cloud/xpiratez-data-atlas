@@ -1,0 +1,60 @@
+name: Produce resource-linked research routes
+on:
+  push:
+    branches:
+      - worker/research-resource-forward-20261129
+    paths:
+      - 'public/research-v2/forward/**'
+      - 'tools/expand-resource-research-forward.mjs'
+      - 'tools/test-research-resource-forward.mjs'
+      - '.github/workflows/research-resource-forward-produce.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-resource-forward-worker
+  cancel-in-progress: true
+jobs:
+  produce:
+    if: github.repository == 'road2man-cloud/xpiratez-data-atlas' && github.ref == 'refs/heads/worker/research-resource-forward-20261129'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            public/research-v2
+            public/soldiers/modern
+            public/data/soldiers-modern-index.json
+            public/data/soldiers-modern-index.json.gz
+            public/data/soldier-source-catalog.json
+            public/data/soldier-source-catalog.json.gz
+            tools/expand-resource-research-forward.mjs
+            tools/test-research-resource-forward.mjs
+            tools/test-research-forward.mjs
+            package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/research-v2/forward/forward-app.js
+      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs
+      - name: Produce new resource-linked research paths
+        run: node tools/expand-resource-research-forward.mjs --seeds=20 --rounds=12 --trials=10 --out=public/research-v2/forward/resource-expansions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-linked-research-production
+          path: public/research-v2/forward/resource-expansions.json
+          if-no-files-found: error
+      - name: Publish only generated JSON to resource worker branch
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/research-v2/forward/resource-expansions.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(research): publish resource-linked forward continuations"
+          git push origin HEAD:refs/heads/worker/research-resource-forward-20261129
