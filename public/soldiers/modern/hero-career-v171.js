@@ -2,8 +2,8 @@
 // Conditional models stay separate from certified body maxima.
 const base=new URL('../../data/career-batches/',import.meta.url);
 const specs=[
- {version:165,branch:'STR_REJECT_THE_POWER',label:'권능 거부',folder:'v165-tu105-run1',route:'v165-extension-route.json',report:'v165-production-report.json'},
- {version:169,branch:'STR_EMBRACE_THE_POWER',label:'권능 수용',folder:'v169-gold-run2',route:'v169-extension-route.json',report:'v169-production-report.json',ledger:'v169-monthly-research-ledger.json'}
+ {version:165,branch:'STR_REJECT_THE_POWER',label:'권능 거부',actionHash:'81c23a597541e8beefefe54a582abafcab24050f0bb8ff874806f76b23f2a843',folder:'v165-tu105-run1',route:'v165-extension-route.json',report:'v165-production-report.json'},
+ {version:169,branch:'STR_EMBRACE_THE_POWER',label:'권능 수용',actionHash:'1fb0c6f768745aaa29b08759d297a3fbac8d4161e4f68984defcebf1a2f355b1',folder:'v169-gold-run2',route:'v169-extension-route.json',report:'v169-production-report.json',ledger:'v169-monthly-research-ledger.json'}
 ];
 const keys=['tu','stamina','health','bravery','reactions','firing','throwing','strength','psiStrength','psiSkill','melee','mana'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,7 +16,7 @@ async function readJson(path){
  return response.json();
 }
 export function normalizeCareer(route,spec,data,report,ledger=null){
- if(route.version!==spec.version||route.actionHash!==spec.actionHash&&spec.actionHash||route.sourceFingerprint!==data.meta.source.metadataSha256||route.conditionalModel!==true||route.gameCertified!==false||!Array.isArray(route.actions)||route.actions.length!==route.actionCount)throw Error('육성 경로 메타데이터 불일치');
+ if(route.version!==spec.version||route.actionHash!==spec.actionHash||route.sourceFingerprint!==data.meta.source.metadataSha256||route.conditionalModel!==true||route.gameCertified!==false||!Array.isArray(route.actions)||route.actions.length!==route.actionCount)throw Error('육성 경로 메타데이터 불일치');
  const birth=route.actions.find(a=>a.type==='conditionalHeroBirthV165'&&a.soldier==='origin');
  const profile=data.profiles.find(p=>p.id===birth?.profile);
  if(!birth||!profile)throw Error('출생처 연결 실패');
@@ -48,11 +48,11 @@ function reportHtml(row,names){
  const r=row.report,l=row.ledger,stock=r.stock||{},keyItems=['STR_GOLD_BAR','STR_GLAMOUR','STR_CRACK','STR_PORN','STR_GOVT_CORPSE','STR_ETHEREAL_MEAL','STR_HERO','STR_CODEX_GOLD'];
  const goals=arr(r.goals),receipts=arr(r.crackReceipts),rejections=arr(r.rejections);
  const reasons=new Map();for(const x of rejections){const key=x.reason||'사유 미기록';reasons.set(key,(reasons.get(key)||0)+1);}
- const stockHtml=keyItems.map(id=>'<li>'+esc(names[id]||id)+' ('+esc(id)+') × '+esc(stock[id]??0)+'</li>').join('');
+ const stockHtml=keyItems.map(id=>'<li>'+esc(names[id]||id)+' ('+esc(id)+') × '+esc(Object.prototype.hasOwnProperty.call(stock,id)?stock[id]:'미기록')+'</li>').join('');
  const goalHtml=goals.length?'<h4>신규 목표 생산 결과</h4><ul>'+goals.map(g=>'<li>'+esc(g.id)+' · '+(g.ok?'성공':'실패')+' · 행동 '+esc(g.actions)+' · 거부 '+esc(g.rejected)+'</li>').join('')+'</ul>':'';
  const rejectionHtml=reasons.size?'<details><summary>대체·거부된 부모 행동 '+rejections.length+'건 · 사유별 요약</summary><ul>'+[...reasons].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([reason,count])=>'<li>'+esc(count)+'건 · '+esc(reason)+'</li>').join('')+'</ul></details>':'';
- const crackHtml=receipts.length?'<h4>월별 STR_CRACK 보급 가정</h4><p>'+receipts.length+'회 · '+receipts.reduce((s,x)=>s+Number(x.reward?.STR_CRACK||0),0)+'개 · 모델 월 '+esc(receipts[0].month)+'~'+esc(receipts[receipts.length-1].month)+'. 이벤트 실행확률 '+esc(receipts[0].executionOdds)+'%, 5개 보상 묶음 중 인덱스 '+esc(receipts[0].bundleIndex)+' 선택을 가정합니다. 실제 이벤트 선택·지급 인증은 아닙니다.</p>':'';
- return '<details><summary>생산 보고서·재고·공급 및 조건부 가정</summary><p>원본 지문 '+esc(r.sourceFingerprint)+' · 게임 인증 '+(r.gameCertified?'예':'아니오')+' · 조건부 모델 '+(r.conditionalModel?'예':'아니오')+'. 모델 월 '+esc(r.month??'미기록')+' · 잔여 자금 '+esc(r.funds??'미기록')+' · 완료 연구 '+esc(arr(r.completedResearch).length)+' · 신규 연구 '+esc(arr(r.newResearch).length)+' · 비활성 연구 '+esc(arr(r.disabledResearch).length)+'.</p>'+goalHtml+crackHtml+'<h4>핵심 재고</h4><ul>'+stockHtml+'</ul><p>활성 기지 기능: '+arr(r.functions).map(esc).join(' · ')+'</p>'+rejectionHtml+ledgerHtml(l)+'<p><a href="'+esc(new URL(row.folder+'/'+row.reportName,base).href)+'">생산 보고서 JSON</a> · <a href="'+esc(new URL(row.folder+'/'+row.routeName,base).href)+'">육성 경로 JSON</a>'+(row.ledgerName?' · <a href="'+esc(new URL(row.folder+'/'+row.ledgerName,base).href)+'">월별 연구 원장 JSON</a>':'')+'</p></details>';
+ const crackHtml=receipts.length?'<h4>월별 STR_CRACK 보급 가정</h4><p>'+receipts.length+'회 · '+receipts.reduce((s,x)=>s+Number(x.reward?.STR_CRACK||0),0)+'개 · 모델 월 '+esc(receipts[0].month)+'~'+esc(receipts[receipts.length-1].month)+'. 이벤트 실행확률 '+esc(receipts[0].executionOdds)+'%, '+esc(receipts[0].bundleCount)+'개 보상 묶음 중 인덱스 '+esc(receipts[0].bundleIndex)+' 선택을 가정합니다. 실제 이벤트 선택·지급 인증은 아닙니다.</p>':'';
+ return '<details><summary>생산 보고서·재고·공급 및 조건부 가정</summary><p>원본 지문 '+esc(r.sourceFingerprint)+' · 게임 인증 '+(r.gameCertified?'예':'아니오')+' · 조건부 모델 '+(r.conditionalModel?'예':'아니오')+'. 모델 월 '+esc(r.month??'미기록')+' · 잔여 자금 '+esc(r.funds??'미기록')+' · 완료 연구 '+esc(arr(r.completedResearch).length)+' · 신규 연구 '+esc(Array.isArray(r.newResearch)?r.newResearch.length:'미기록')+' · 비활성 연구 '+esc(Array.isArray(r.disabledResearch)?r.disabledResearch.length:'미기록')+'.</p>'+goalHtml+crackHtml+'<h4>핵심 재고</h4><ul>'+stockHtml+'</ul><p>활성 기지 기능: '+arr(r.functions).map(esc).join(' · ')+'</p>'+rejectionHtml+ledgerHtml(l)+'<p><a href="'+esc(new URL(row.folder+'/'+row.reportName,base).href)+'">생산 보고서 JSON</a> · <a href="'+esc(new URL(row.folder+'/'+row.routeName,base).href)+'">육성 경로 JSON</a>'+(row.ledgerName?' · <a href="'+esc(new URL(row.folder+'/'+row.ledgerName,base).href)+'">월별 연구 원장 JSON</a>':'')+'</p></details>';
 }
 export async function mountHeroCareer(data,{openTraining,names={}}={}){
  const anchor=document.getElementById('originMaxima');if(!anchor||document.getElementById('heroCareerEvidence'))return;
