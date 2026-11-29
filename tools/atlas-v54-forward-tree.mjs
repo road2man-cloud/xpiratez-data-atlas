@@ -120,6 +120,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
  if(!Array.isArray(priorityResearch)||priorityResearch.some(id=>!data.researchRules[id]))throw Error('invalid-forward-priority-research');
  const priority=new Set(priorityResearch);
  if(priorityOnly&&(!focusNodes||!priority.size))throw Error('priority-only-requires-focused-research');
+ if(herbalistGoal?.focusResearchStages&&(!priorityOnly||!focusNodes))throw Error('ordered-herbalist-focus-requires-priority-only');
  if(!Array.isArray(focusFacilities)||focusFacilities.some(id=>!facilityRules(data)[id]))throw Error('invalid-forward-focus-facilities');
  const focusFacilitySet=new Set(focusFacilities);
  if(!Array.isArray(focusFreeAwards)||focusFreeAwards.some(id=>!data.researchRules[id])||focusFreeAwards.length&&!priorityOnly)throw Error('invalid-forward-focus-free-awards');
@@ -212,7 +213,21 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   // Optional focused scheduling: explore just the first listed legal random award.
   // Do not change the pending pool or native probability, and count all omitted actions.
   const chosenAward=pending&&!pending.sequential&&focusFreeAwards.length?(pending.choices.length===1?pending.choices[0]:focusFreeAwards.find(id=>pending.choices.includes(id))):null;
-  const wantedAction=a=>pending&&!pending.sequential&&focusFreeAwards.length?a.type==='freeResearch'&&a.research===chosenAward:preferred(a);
+  // Explicit ordered subgoals are a bounded scheduling policy. They select
+  // only actions already present in the normal legal candidate menu.
+  const stages=herbalistGoal?.focusResearchStages;
+  const stage=stages?.find(s=>s.until.some(id=>!active(w,id)));
+  const stageAward=pending&&stage?.research===pending.source?
+   (pending.sequential?pending.choices[0]:pending.choices.length===1?pending.choices[0]:stage.awards?.find(id=>pending.choices.includes(id))):null;
+  const wantedAction=a=>{
+   if(stages){
+    if(!stage)return false;
+    if(pending)return a.type==='freeResearch'&&a.source===stage.research&&a.research===stageAward;
+    if(['research','repeatResearch'].includes(a.type))return a.id===stage.research;
+    return a.type==='manufactureBundle'&&a.recipe===stage.recipe&&!n.availableResearch.includes(stage.research);
+   }
+   return pending&&!pending.sequential&&focusFreeAwards.length?a.type==='freeResearch'&&a.research===chosenAward:preferred(a);
+  };
   const selected=priorityOnly?remaining.filter(wantedAction):remaining;
   n.candidateCount=actions.length;
   n.omitted=0;

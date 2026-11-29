@@ -1,0 +1,737 @@
+{
+  "schema": "ATLAS_HERBALIST_HUNT_SUPPLY_CANDIDATES_V1",
+  "status": "candidate-only-no-campaign-stock-credit",
+  "graph": "campaign-forward-tree-v36-herbalist-field.json",
+  "graphSha256": "960ab4c8d78a75f67f18760e8cdfad73d2324018bf324daa3edbfbef89ba5a3f",
+  "sourceCommit": "566a97aebcbe49c6a49d218d4571119b340d1d66",
+  "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "sourceFiles": [
+    {
+      "file": "HitFX-basic.rul",
+      "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+    },
+    {
+      "file": "Piratez_Armors.rul",
+      "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+    },
+    {
+      "file": "Piratez_BaseNames.rul",
+      "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+    },
+    {
+      "file": "Piratez_Bonuses.rul",
+      "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+    },
+    {
+      "file": "Piratez_Events.rul",
+      "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+    },
+    {
+      "file": "Piratez_Factions.rul",
+      "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+    },
+    {
+      "file": "Piratez_Globals.rul",
+      "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+    },
+    {
+      "file": "Piratez_Mapscripts.rul",
+      "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+    },
+    {
+      "file": "Piratez_Planet.rul",
+      "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+    },
+    {
+      "file": "Piratez_Resources.rul",
+      "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+    },
+    {
+      "file": "Piratez_Transformations.rul",
+      "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+    },
+    {
+      "file": "Piratez_Wardrobe.rul",
+      "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+    },
+    {
+      "file": "Piratez.rul",
+      "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+    },
+    {
+      "file": "Recolr.rul",
+      "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+    },
+    {
+      "file": "Shotguns_Rebalance.rul",
+      "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+    },
+    {
+      "file": "Yankes_Scripts.rul",
+      "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+    }
+  ],
+  "state": {
+    "id": 452,
+    "stateHash": "d29c0c0002f36598c98870850bf057b36ca44471f1f72c9e586d730146ad29f9",
+    "month": 5,
+    "depth": 155
+  },
+  "targets": [
+    "STR_BIG_BONE",
+    "STR_MEGASCORPION_POISON",
+    "STR_MONSTER_EYE"
+  ],
+  "rows": [
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_MEGASCORPION",
+      "scripts": [
+        {
+          "id": "monsterHunt1a",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1a1",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1a_Forceful",
+          "executionOdds": 7,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true,
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_MEGASCORPION": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 7,
+      "spawnRange": {
+        "low": 11,
+        "high": 40,
+        "dQty": 10
+      },
+      "unit": "STR_MEGASCORPION_TERRORIST",
+      "armor": "MEGASCORPION_ARMOR",
+      "corpseGeo": null,
+      "corpseBattle": [
+        "STR_MEGASCORPION_CORPSE"
+      ],
+      "recoveryItem": "STR_MEGASCORPION_TERRORIST",
+      "recoveryMode": "live-unit-item-capture-unproved",
+      "recipe": "STR_MEGASCORPION_TERRORIST_EXTRACTION",
+      "requires": [
+        "STR_SKINNING"
+      ],
+      "missingResearch": [],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_MEGASCORPION_TERRORIST": 1
+      },
+      "outputs": {
+        "STR_LOBSTERMAN_HIDE": 1,
+        "STR_MEGASCORPION_STING": 1,
+        "STR_MEGASCORPION_POISON": 2,
+        "STR_MUTANT_MEAT": 1
+      },
+      "cost": 50,
+      "time": 50,
+      "minRecoveryForOneBatch": 1,
+      "consumedByResearch": 0,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    },
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_BLOOD_DOG",
+      "scripts": [
+        {
+          "id": "monsterHunt1d",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1d1",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1d_Forceful",
+          "executionOdds": 7,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true,
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 4,
+      "spawnRange": {
+        "low": 5,
+        "high": 10,
+        "dQty": 10
+      },
+      "unit": "STR_BLOOD_DOG_TERRORIST",
+      "armor": "BANDIT_ARMOR_P6",
+      "corpseGeo": "STR_BLOOD_DOG_CORPSE",
+      "corpseBattle": [
+        "STR_BAN_6_CORPSE_BATTLE"
+      ],
+      "recoveryItem": "STR_BLOOD_DOG_CORPSE",
+      "recoveryMode": "explicit-corpseGeo",
+      "recipe": "STR_BLOOD_DOG_CORPSE_EXTRACTION",
+      "requires": [
+        "STR_BLOOD_DOG_CORPSE",
+        "STR_SKINNING"
+      ],
+      "missingResearch": [
+        "STR_BLOOD_DOG_CORPSE"
+      ],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_BLOOD_DOG_CORPSE": 1
+      },
+      "outputs": {
+        "STR_MUTANT_MEAT": 2,
+        "STR_MONSTER_EYE": 1,
+        "STR_MONSTER_TEETH": 1,
+        "STR_FOOD_BAG": 1
+      },
+      "cost": 50,
+      "time": 50,
+      "minRecoveryForOneBatch": 2,
+      "consumedByResearch": 1,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    },
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_BLOOD_DOG",
+      "scripts": [
+        {
+          "id": "monsterHunt1d",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1d1",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1d_Forceful",
+          "executionOdds": 7,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true,
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_BLOOD_DOG": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 4,
+      "spawnRange": {
+        "low": 5,
+        "high": 10,
+        "dQty": 10
+      },
+      "unit": "STR_BLOOD_DOG_TERRORIST",
+      "armor": "BANDIT_ARMOR_P6",
+      "corpseGeo": "STR_BLOOD_DOG_CORPSE",
+      "corpseBattle": [
+        "STR_BAN_6_CORPSE_BATTLE"
+      ],
+      "recoveryItem": "STR_BLOOD_DOG_TERRORIST",
+      "recoveryMode": "live-unit-item-capture-unproved",
+      "recipe": "STR_BLOOD_DOG_TERRORIST_EXTRACTION",
+      "requires": [
+        "STR_BLOOD_DOG_TERRORIST",
+        "STR_SKINNING"
+      ],
+      "missingResearch": [
+        "STR_BLOOD_DOG_TERRORIST"
+      ],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_BLOOD_DOG_TERRORIST": 1
+      },
+      "outputs": {
+        "STR_MUTANT_MEAT": 3,
+        "STR_MONSTER_EYE": 2,
+        "STR_MONSTER_TEETH": 2,
+        "STR_FOOD_BAG": 1
+      },
+      "cost": 50,
+      "time": 50,
+      "minRecoveryForOneBatch": 2,
+      "consumedByResearch": 1,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    },
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_CHUPACABRA",
+      "scripts": [
+        {
+          "id": "monsterHunt1c",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1c1",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt1c_Forceful",
+          "executionOdds": 7,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_MONSTER_HUNT": true,
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_CHUPACABRA": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 5,
+      "spawnRange": {
+        "low": 4,
+        "high": 12,
+        "dQty": 4
+      },
+      "unit": "STR_CHUPACABRA_TERRORIST",
+      "armor": "CHUPACABRA_ARMOR",
+      "corpseGeo": null,
+      "corpseBattle": [
+        "STR_CHUPACABRA_CORPSE"
+      ],
+      "recoveryItem": "STR_CHUPACABRA_TERRORIST",
+      "recoveryMode": "live-unit-item-capture-unproved",
+      "recipe": "STR_CHUPACABRA_TERRORIST_EXTRACTION",
+      "requires": [
+        "STR_CHUPACABRA_TERRORIST",
+        "STR_SKINNING"
+      ],
+      "missingResearch": [
+        "STR_CHUPACABRA_TERRORIST"
+      ],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_CHUPACABRA_TERRORIST": 1
+      },
+      "outputs": {
+        "STR_MUTANT_MEAT": 3,
+        "STR_MONSTER_TEETH": 4,
+        "STR_MONSTER_EYE": 2
+      },
+      "cost": 50,
+      "time": 50,
+      "minRecoveryForOneBatch": 2,
+      "consumedByResearch": 1,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    },
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_SHAMBLER",
+      "scripts": [
+        {
+          "id": "monsterHunt2",
+          "executionOdds": 30,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {},
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt2_Forceful",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 0,
+      "spawnRange": {
+        "low": 1,
+        "high": 3,
+        "dQty": 0
+      },
+      "unit": "STR_SHAMBLER_TERRORIST",
+      "armor": "SHAMBLER_ARMOR",
+      "corpseGeo": "STR_SHAMBLER_CORPSE",
+      "corpseBattle": [
+        "SHAMBLER_CORPSE_1",
+        "SHAMBLER_CORPSE_2",
+        "SHAMBLER_CORPSE_3",
+        "SHAMBLER_CORPSE_4"
+      ],
+      "recoveryItem": "STR_SHAMBLER_CORPSE",
+      "recoveryMode": "explicit-corpseGeo",
+      "recipe": "STR_SHAMBLER_CORPSE_EXTRACTION",
+      "requires": [
+        "STR_SHAMBLER_CORPSE",
+        "STR_SKINNING"
+      ],
+      "missingResearch": [
+        "STR_SHAMBLER_CORPSE"
+      ],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_SHAMBLER_CORPSE": 1
+      },
+      "outputs": {
+        "STR_LUXURY_FUR": 3,
+        "STR_BIG_BONE": 2,
+        "STR_MONSTER_TEETH": 4,
+        "STR_MUTANT_MEAT": 9
+      },
+      "cost": 100,
+      "time": 100,
+      "minRecoveryForOneBatch": 2,
+      "consumedByResearch": 1,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    },
+    {
+      "mission": "STR_LOC_MONSTER_HUNT_SHAMBLER",
+      "scripts": [
+        {
+          "id": "monsterHunt2",
+          "executionOdds": 30,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {},
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": true
+        },
+        {
+          "id": "monsterHunt2_Forceful",
+          "executionOdds": 10,
+          "firstMonth": 0,
+          "lastMonth": null,
+          "researchTriggers": {
+            "STR_CAPTAIN_DOUBLERED": true
+          },
+          "regionWeights": {
+            "0": {
+              "REGION_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "missionWeights": {
+            "0": {
+              "STR_LOC_MONSTER_HUNT_SHAMBLER": 100
+            }
+          },
+          "otherFields": [],
+          "modeledTriggerEligible": false
+        }
+      ],
+      "raceWeights": {
+        "STR_MONSTER_RACE": 100
+      },
+      "rank": 0,
+      "spawnRange": {
+        "low": 1,
+        "high": 3,
+        "dQty": 0
+      },
+      "unit": "STR_SHAMBLER_TERRORIST",
+      "armor": "SHAMBLER_ARMOR",
+      "corpseGeo": "STR_SHAMBLER_CORPSE",
+      "corpseBattle": [
+        "SHAMBLER_CORPSE_1",
+        "SHAMBLER_CORPSE_2",
+        "SHAMBLER_CORPSE_3",
+        "SHAMBLER_CORPSE_4"
+      ],
+      "recoveryItem": "STR_SHAMBLER_TERRORIST",
+      "recoveryMode": "live-unit-item-capture-unproved",
+      "recipe": "STR_SHAMBLER_TERRORIST_EXTRACTION",
+      "requires": [
+        "STR_SHAMBLER_TERRORIST",
+        "STR_SKINNING"
+      ],
+      "missingResearch": [
+        "STR_SHAMBLER_TERRORIST"
+      ],
+      "requiresBaseFunc": [],
+      "materials": {
+        "STR_SHAMBLER_TERRORIST": 1
+      },
+      "outputs": {
+        "STR_LUXURY_FUR": 5,
+        "STR_MONSTER_TEETH": 6,
+        "STR_BIG_BONE": 2,
+        "STR_MUTANT_MEAT": 12
+      },
+      "cost": 250,
+      "time": 200,
+      "minRecoveryForOneBatch": 2,
+      "consumedByResearch": 1,
+      "unverified": [
+        "native mission generation and race selection",
+        "transport and arrival",
+        "combat victory and physical corpse/captive recovery",
+        "native recovery item mapping where not explicit",
+        "research and manufacture replay after actual recovery"
+      ]
+    }
+  ],
+  "excluded": [
+    "unconfirmed corpseGeo fallback",
+    "other races or deployments",
+    "tactical recovery simulation",
+    "all funding and campaign calendar"
+  ]
+}
