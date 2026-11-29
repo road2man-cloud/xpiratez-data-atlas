@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -129,3 +129,16 @@ const resumed=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type
 const blockedGate=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type:'transform',transform:'UNKNOWN',soldier:'origin'}],autoGateData);assert.equal(blockedGate.kind,'unresolved');assert.equal(blockedGate.originalProcessed,1);
 assert.equal(produceLogicalResearchRoute('TEST_SAMPLE',{...autoGateData,sourceItemIds:new Set()}).kind,'unresolved');
 const restoredOgre=repairLogicalResearchRoute([{type:'research',id:goal}],data);assert.equal(restoredOgre.kind,'conditional-replayed',restoredOgre.reason);assert.equal(restoredOgre.history.at(-1).step.id,goal);assert.equal(restoredOgre.finalAdmission,false);
+
+// Preserve original/reverse priority while expanding the available order set.
+for(const [size,expected] of [[0,1],[1,1],[3,6],[4,24],[5,120],[6,120]]){
+ const ids=Array.from({length:size},(_,i)=>'G'+i),rows=[...researchOrderVariants(ids,120)];
+ assert.equal(rows.length,expected);assert.equal(new Set(rows.map(x=>x.join('|'))).size,expected);
+ assert.deepEqual(rows[0],ids);if(size>1)assert.deepEqual(rows[1],ids.slice().reverse());
+ if(size===6)assert.equal(new Set(rows.map(x=>x[0])).size,6);
+}
+assert.deepEqual([...researchOrderVariants(['A','A','B'],120)],[['A','B'],['B','A']]);
+const limitedOrders=produceLogicalResearchGroups([{ids:orderIds}],orderData,{maxGoalOrders:2});
+assert.equal(limitedOrders.kind,'unresolved');assert.equal(limitedOrders.stages[0].orderCandidatesTried,2);
+assert.equal(limitedOrders.stages[0].orderSearchTruncated,true);
+assert(limitedOrders.reason.includes('미탐색 연구 순서'));
