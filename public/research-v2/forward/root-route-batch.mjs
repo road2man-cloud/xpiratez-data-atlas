@@ -61,7 +61,7 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       if(v&&typeof v==='object')return ['Object',Object.keys(v).sort().map(k=>[k,canonical(v[k])])];
       return ['Primitive',v];
     };
-    const deduplicate=options.deduplicate===true;
+    const deduplicate=options.deduplicate===true&&!awardKinds.length;
     const seen=new Map();
     const fingerprint=(world,conditional)=>JSON.stringify([conditional,canonical(world)]);
     const byId=id=>{const n=tree.nodes[id];if(!n||n.id!==id)throw Error('Broken checkpoint node '+id);return n};
@@ -116,7 +116,7 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       if(selection==='coverage'){
         const discovered=new Set(tree.nodes.flatMap(n=>n.trace.added||[]));
         const pending=eligible.flatMap(n=>n.choices.filter(c=>c.status==='pending').map(c=>({n,c,score:Number(!discovered.has(c.step.id||c.step.research))*4+Number(n.pendingFree)*2+
-          Number(!c.conditional)+Number(c.kind==='event'||c.kind==='mission')*3})));
+          Number(!c.conditional)+Number(c.step.type==='eventResearch'||c.step.type==='missionResearch')*3})));
         pending.sort((a,b)=>b.score-a.score||b.n.depth-a.n.depth||a.n.id-b.n.id||a.n.choices.indexOf(a.c)-b.n.choices.indexOf(b.c));
         parent=pending[0]?.n;choice=pending[0]?.c;
       }else{parent=eligible.sort((a,b)=>b.depth-a.depth||a.id-b.id)[0];choice=parent?.choices.find(c=>c.status==='pending');}
@@ -132,7 +132,7 @@ export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
       missionAwards:tree.nodes.filter(n=>n.step.type==='missionResearch').length,
       conditionalNodes:tree.nodes.filter(n=>n.conditional).length};
   }
-  pack.lastBatch={maxDepth,additionalNodes,selection,rootIds,deduplicate:options.deduplicate===true,
+  pack.lastBatch={maxDepth,additionalNodes,selection,rootIds,deduplicate:options.deduplicate===true&&!awardKinds.length,
     awardKinds,campaignDifficulty,contextual};
   pack.summary={rootCandidates:roots.length,producedRoots:pack.roots.filter(r=>r.rootStatus==='produced').length,
     nodes:pack.roots.reduce((n,r)=>n+r.nodes.length,0),pending:pack.roots.reduce((n,r)=>n+(r.summary?.pending||0),0),
