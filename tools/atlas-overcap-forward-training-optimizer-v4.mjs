@@ -18,13 +18,13 @@ export function selectedBirth(data,profileId,overrides={}){
  }
  state.exactStats=true;return {id:"candidate",state,commendations:{}};
 }
-export function optimizeTrainingOrders(data,world,member,candidateIds,{maxDays=Infinity,maxSpend=world.funds,maxNodes=100000}={}){
+export function optimizeTrainingOrders(data,world,member,candidateIds,{maxDays=Infinity,maxSpend=world.funds,maxNodes=100000,allowExplicitSameBody=false}={}){
  assert(member.state.exactStats&&member.state.status==="healthy");
  assert(new Set(candidateIds).size===candidateIds.length&&candidateIds.length<=8);
  assert(Number.isSafeInteger(maxNodes)&&maxNodes>0&&maxSpend>=0&&maxDays>=0);
  const rules=candidateIds.map(id=>{
   const r=data.transformations.find(t=>t.id===id);
-  assert(r&&!r.createsClone&&!r.producedItem&&!r.producedSoldierType&&!r.reset&&!r.resetRank&&!r.removeTransformations?.length&&r.transferTime===0&&Number.isSafeInteger(r.recoveryTime)&&r.recoveryTime>=0&&Number.isSafeInteger(r.cost)&&r.cost>=0&&r.forbiddenPreviousTransformations.includes(id),"UNSUPPORTED_OR_REPEATABLE:"+id);
+  assert(r&&!r.createsClone&&!r.producedItem&&(!r.producedSoldierType||(allowExplicitSameBody&&r.producedSoldierType===member.state.soldierType&&r.allowedSoldierTypes.length===1&&r.allowedSoldierTypes[0]===r.producedSoldierType))&&!r.reset&&!r.resetRank&&!r.removeTransformations?.length&&r.transferTime===0&&Number.isSafeInteger(r.recoveryTime)&&r.recoveryTime>=0&&Number.isSafeInteger(r.cost)&&r.cost>=0&&r.forbiddenPreviousTransformations.includes(id),"UNSUPPORTED_OR_REPEATABLE:"+id);
   assert(!r.rerollStats&&["flatMin","flatMax","percentMin","percentMax","percentGainedMin","percentGainedMax"].every(k=>Object.values(r[k]||{}).every(v=>v===0)),"RNG_UNSUPPORTED:"+id);
   return r;
  });
@@ -62,5 +62,5 @@ export function optimizeTrainingOrders(data,world,member,candidateIds,{maxDays=I
  const frontierKeys=new Set(objectives.filter(r=>!objectives.some(q=>q.score>=r.score&&q.days<=r.days&&q.cost<=r.cost&&(q.score>r.score||q.days<r.days||q.cost<r.cost))).map(r=>[r.score,r.days,r.cost].join("|")));
  const pareto=pool.filter(r=>frontierKeys.has([r.score,r.days,r.cost].join("|"))).sort(rank);
  const byLength={};for(const r of rows)byLength[r.path.length]??=r;
- return {schema:"ATLAS_BOUNDED_TRAINING_ORDER_SEARCH_V4_26",scope:{candidateIds,maxDays:Number.isFinite(maxDays)?maxDays:null,maxSpend:budget,maxNodes,objective:"MAX_EFFECTIVE_NON_MANA_SUM_THEN_MIN_RECOVERY_DAYS_THEN_MIN_COST_THEN_LEXICAL"},nodes,exhaustive:!truncated,best:rows[0],baseline:rows.find(r=>r.path.length===0),pareto,byLength,blocked,distinctScores: new Set(rows.map(r=>r.score)).size,allOrders:rows.map(({path,score,cost,days,rawExcess,effectiveExcess})=>({path,score,cost,days,rawExcess,effectiveExcess}))};
+ return {schema:"ATLAS_BOUNDED_TRAINING_ORDER_SEARCH_V4_26",scope:{candidateIds,maxDays:Number.isFinite(maxDays)?maxDays:null,maxSpend:budget,maxNodes,...(allowExplicitSameBody?{allowExplicitSameBody:true}:{}),objective:"MAX_EFFECTIVE_NON_MANA_SUM_THEN_MIN_RECOVERY_DAYS_THEN_MIN_COST_THEN_LEXICAL"},nodes,exhaustive:!truncated,best:rows[0],baseline:rows.find(r=>r.path.length===0),pareto,byLength,blocked,distinctScores: new Set(rows.map(r=>r.score)).size,allOrders:rows.map(({path,score,cost,days,rawExcess,effectiveExcess})=>({path,score,cost,days,rawExcess,effectiveExcess}))};
 }
