@@ -13,7 +13,7 @@ canvas{display:block;width:100%;height:100%}
 </style></head><body><header><h1>F11 V48 기준 ↔ V50 그래피컬 디테일 (실제 GLB)</h1>
 <div class="actions"><button data-camera="full">전신</button><button data-camera="pelvis">골반</button>
 <button data-camera="close">골반 확대</button><button id="overlay">V50 그래피컬 계층 숨기기</button>
-<button id="wire">와이어프레임</button><button id="reset">카메라 초기화</button></div>
+<label style="display:flex;align-items:center;gap:7px;padding:0 6px">디테일 강도 <input id="strength" type="range" min="0" max="100" value="100" step="5" aria-label="그래피컬 메시 불투명도"/><output id="strengthText">100%</output></label><button id="wire">와이어프레임</button><button id="reset">카메라 초기화</button></div>
 </header><main>
 <section><h2>V48 매끄러운 원형</h2><canvas id="left"></canvas><div class="status" id="status0">모델 로딩 중</div></section>
 <section><h2>V50 그래피컬 메시</h2><canvas id="right"></canvas><div class="status" id="status1">모델 로딩 중</div></section>
@@ -49,7 +49,7 @@ for(let i=0;i<2;i++){
    o.frustumCulled=false;
    o.material=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();
    if(o.userData?.graphicalDetail || (o.material?.name||'').includes('V50_LOCAL_GRAPHICAL_DETAIL')){
-    panel.graphical.push(o);o.renderOrder=3;o.visible=overlayVisible;
+    panel.graphical.push(o);o.renderOrder=3;o.visible=overlayVisible;const mats=Array.isArray(o.material)?o.material:[o.material];for(const mat of mats){mat.transparent=true;mat.depthWrite=false;mat.polygonOffset=true;mat.polygonOffsetFactor=-1;mat.polygonOffsetUnits=-1;}
    }
   });
   cameraView(mode);
@@ -73,6 +73,7 @@ document.getElementById('overlay').onclick=()=>{
  panels[1].graphical.forEach(o=>o.visible=overlayVisible);
  document.getElementById('overlay').textContent=overlayVisible?'V50 그래피컬 계층 숨기기':'V50 그래피컬 계층 표시';
 };
+document.getElementById('strength').oninput=()=>{const value=Number(document.getElementById('strength').value)/100;document.getElementById('strengthText').textContent=Math.round(value*100)+'%';for(const obj of panels[1].graphical){const mats=Array.isArray(obj.material)?obj.material:[obj.material];for(const m of mats)m.opacity=value;}};
 document.getElementById('wire').onclick=()=>{
  wire=!wire;
  for(const p of panels)if(p.model)p.model.traverse(o=>{
