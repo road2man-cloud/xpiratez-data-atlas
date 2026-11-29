@@ -1,0 +1,31 @@
+{
+  "version": "V51",
+  "inputSHA256": "cdff0540a9ae2fd9e24ade08b5987dd159d8d2d27a6ace1d530d078c56612b61",
+  "outputSHA256": "fec50fb7efbe65e96acaed23f9dcb87e12f5fd267dfdba9d5c9b9e4ea9e8701b",
+  "outputBytes": 32448524,
+  "baseBodyUnchanged": true,
+  "rigJoints": 63,
+  "sampledGrid": [
+    93,
+    117
+  ],
+  "validSamples": 9372,
+  "coverage": 0.8613178935759581,
+  "visibleOverlayVertices": 46152,
+  "addedTriangles": 18008,
+  "addedVertices": 54024,
+  "facetedTriangles": 3238,
+  "skippedMissing": 1619,
+  "skippedBridge": 49,
+  "sourceCandidateTriangles": 464144,
+  "minLiftMeters": 0.0006646847660378825,
+  "maxLiftMeters": 0.004728175048160209,
+  "maxSkinWeightSumError": 2.220446049250313e-16,
+  "addedPrimitives": 1,
+  "notes": [
+    "Single constrained local graphical shell: no body global subdivision",
+    "Real skinned surface sampled via barycentric X-Z projection",
+    "Non-symmetric folds plus piecewise narrow creases and deterministic micro noise",
+    "Native S2 alpha sorting and animation not yet confirmed"
+  ]
+}
