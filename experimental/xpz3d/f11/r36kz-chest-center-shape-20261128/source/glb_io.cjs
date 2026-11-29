@@ -43,7 +43,19 @@ class Builder{
  else if(comp===5125)bytes.writeUInt32LE(val,i*4);
  else throw Error('unsupported write component type');}
  const buf=this.appendView(bytes,target);const o={bufferView:buf,componentType:comp,count:flat.length/cols,type};
- if(type==='VEC3'&&target===34962&&comp===5126){o.min=[0,1,2].map(c=>Math.min(...rows.map(v=>v[c])));o.max=[0,1,2].map(c=>Math.max(...rows.map(v=>v[c])));}
+ if(type==='VEC3'&&target===34962&&comp===5126){
+  // Streaming bounds: Math.min(...rows) overflows the JS argument limit
+  // on V45+ meshes with >100k vertices.
+  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  for(const row of rows){
+   for(let c=0;c<3;c++){
+    const v=row[c];if(!Number.isFinite(v))throw Error('Non-finite POSITION value');
+    if(v<lo[c])lo[c]=v;
+    if(v>hi[c])hi[c]=v;
+   }
+  }
+  o.min=lo;o.max=hi;
+ }
  const id=this.g.accessors.length;this.g.accessors.push(o);return id;
  }
  addImage(name,bytes){const bv=this.appendView(bytes);const i=(this.g.images??=[]).length;this.g.images.push({name,mimeType:'image/png',bufferView:bv});return i}
