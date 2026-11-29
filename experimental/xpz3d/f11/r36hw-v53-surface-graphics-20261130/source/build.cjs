@@ -11,7 +11,7 @@
  * of introducing alpha geometry or modifying the mesh silhouette.
  */
 const fs=require('node:fs'),path=require('node:path');
-const {load,extract,Builder}=require('../../r36kz-chest-center-shape-20261128/source/glb_io.cjs');
+const {load,extract,values,Builder}=require('../../r36kz-chest-center-shape-20261128/source/glb_io.cjs');
 const [input,output]=process.argv.slice(2);
 if(!input||!output)throw Error('usage: node build.cjs V48.glb V53_RAW.glb');
 const q=load(input),b=new Builder(q),g=b.g,p=g.meshes?.[0]?.primitives?.[5];
@@ -21,6 +21,8 @@ const src=extract(q,0,5),P=src.positions,I=src.indices,N0=src.normals;
 if(P.length<200000||I.length<1400000||!src.colors||!N0)
  throw Error('Unexpected V48 source mesh topology');
 const N=N0.map(v=>v.slice()),C=src.colors.map(c=>c.length===4?c.slice():[...c,1]);
+const T=p.attributes.TANGENT==null?null:values(q,p.attributes.TANGENT);
+let updatedTangents=0;
 const clamp=(x,a=0,z=1)=>Math.max(a,Math.min(z,x));
 const smooth=(a,z,x)=>{const t=clamp((x-a)/(z-a));return t*t*(3-2*t)};
 const bell=(x,c,r)=>Math.exp(-.5*((x-c)/r)**2);
@@ -104,6 +106,12 @@ for(const ids of active.values()){
  pigment=pigment.map(v=>clamp(v+grain,0,1));
  for(const id of ids){
   N[id]=final.slice();
+  if(T){
+   const old=T[id],axis=old.slice(0,3);
+   const perpendicular=add(axis,mul(final,-dot(axis,final)));
+   T[id]=[...unit(perpendicular),old[3]];
+   updatedTangents++;
+  }
   for(let c=0;c<3;c++)C[id][c]=pigment[c];
   // Keep original skin opacity and all other attributes intact.
   changedNormals++;coloredVertices++;
@@ -117,6 +125,7 @@ if(changedNormals<200||creaseVertices<15||sideVertices<100)
  throw Error('Insufficient V53 local detail on actual V48 topology: '+JSON.stringify({changedNormals,creaseVertices,sideVertices}));
 p.attributes.NORMAL=b.addAccessor(N,'VEC3',5126,34962);
 p.attributes.COLOR_0=b.addAccessor(C,'VEC4',5126,34962);
+if(T)p.attributes.TANGENT=b.addAccessor(T,'VEC4',5126,34962);
 p.extras={...(p.extras||{}),V53_surfaceGraphics:true,
  positionUnchanged:true,topologyUnchanged:true,transparentOverlay:false};
 g.asset.generator='R36HW F11 V53 local graphic normals and pigments on V48 skin';
@@ -130,7 +139,7 @@ fs.mkdirSync(path.dirname(output),{recursive:true});
 const save=b.save(output);
 const report={version:'V53',inputSHA256:q.sha,rawOutputSHA256:save.sha,
  rawOutputBytes:save.bytes,mainPrimitiveTriangles:I.length/3,
- originalVertices:P.length,changedNormals,coloredVertices,creaseVertices,sideVertices,
+ originalVertices:P.length,changedNormals,coloredVertices,updatedTangents,creaseVertices,sideVertices,
  maximumNormalAngleDegrees:maxAngle*180/Math.PI,
  meanNormalAngleDegrees:sumAngle/(totalVertices||1)*180/Math.PI,
  joints:63,addedPrimitives:0,positionsChanged:false,indicesChanged:false,
