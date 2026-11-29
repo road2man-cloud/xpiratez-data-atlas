@@ -1,0 +1,80 @@
+// Incremental source-bound route production. Only the shared verifier can mutate research state.
+export function advanceRootRouteBatch(data, adapter, previous=null, options={}){
+  const {makeForwardIndex,forwardCandidates,newForwardSession}=adapter;
+  const {maxDepth=24,additionalNodes=24,assumeRootFunctions=false}=options;
+  for(const [k,n] of Object.entries({maxDepth,additionalNodes}))if(!Number.isSafeInteger(n)||n<1||n>1200)throw Error('Invalid '+k);
+  const index=makeForwardIndex(data), copy=x=>JSON.parse(JSON.stringify(x));
+  const key=c=>JSON.stringify([c.kind,c.id,c.source??null,c.script??null]);
+  const order=(a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0;
+  const candidates=s=>forwardCandidates(index,s.current()).sort(order);
+  const compact=c=>({id:c.id,kind:c.kind,conditional:!!c.conditional,...(c.missing?{missing:c.missing}:{}),...(c.source?{source:c.source}:{}),...(c.script?{script:c.script}:{})});
+  const ready=c=>c.kind==='free'||c.kind==='lab'&&!c.conditional;
+  const all=candidates(newForwardSession(data));
+  const labs=all.filter(c=>c.kind==='lab'), roots=labs.filter(c=>!Object.keys(c.missing?.items||{}).length);
+  const pack=previous?copy(previous):{schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:data.meta.mod.version,
+    sourceHashes:data.meta.source.rules,engineRevision:options.engineRevision??null,actualGameCertified:false,exhaustive:false,
+    policy:{assumeRootFunctions,externalAcquisition:'not synthesized',ordering:'deepest pending branch; newly opened executable candidates first'},
+    excludedInitialSpecimenCount:labs.length-roots.length,roots:roots.map(c=>({root:compact(c),prelude:[],nodes:[],rootStatus:'pending',rejected:[]}))};
+  if(pack.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||
+    JSON.stringify(pack.sourceHashes)!==JSON.stringify(data.meta.source.rules)||
+    pack.engineRevision!==(options.engineRevision??null)||pack.policy.assumeRootFunctions!==assumeRootFunctions||
+    JSON.stringify(pack.roots.map(r=>r.root))!==JSON.stringify(roots.map(compact)))throw Error('Checkpoint source or scenario mismatch');
+  for(let ri=0;ri<roots.length;ri++){
+    const root=roots[ri],tree=pack.roots[ri];let produced=0;
+    if(root.conditional&&!assumeRootFunctions){tree.rootStatus='blocked-root';continue;}
+    if(!tree.prelude.length&&root.conditional){
+      const functions=root.missing?.functions||[];
+      if(!functions.length){tree.rootStatus='blocked-root';continue;}
+      tree.prelude=[{type:'externalInputs',functions,items:{},assumption:true,reason:'Conditional starting-base function; acquisition not established'}];
+    }
+    const byId=id=>{const n=tree.nodes[id];if(!n||n.id!==id)throw Error('Broken checkpoint node '+id);return n};
+    function reconstruct(parent){
+      const s=newForwardSession(data);
+      for(const step of tree.prelude){const a=s.append(step);if(!a.ok)throw Error('Prelude: '+a.reason);}
+      const path=[];let n=parent===null?null:byId(parent);
+      while(n){path.push(n);if(path.length>tree.nodes.length||n.parent!==null&&n.parent>=n.id)throw Error('Invalid checkpoint ancestry');n=n.parent===null?null:byId(n.parent)}
+      for(const saved of path.reverse()){
+        const a=s.append(saved.step);
+        if(!a.ok||JSON.stringify(a.trace)!==JSON.stringify(saved.trace))throw Error('Checkpoint replay mismatch at '+saved.id);
+      }
+      return s;
+    }
+    function add(parent,choice){
+      const s=reconstruct(parent),prior=candidates(s),selected=prior.find(c=>key(c)===choice.key);
+      if(!selected||!ready(selected)||JSON.stringify(selected.step)!==JSON.stringify(choice.step))throw Error('Checkpoint candidate mismatch '+choice.key);
+      const a=s.append(selected.step);
+      if(!a.ok){choice.status='rejected';tree.rejected.push({parent,step:choice.step,reason:a.reason});return;}
+      const world=s.current(),next=candidates(s),old=new Set(prior.map(key)),nextReady=next.filter(ready);
+      nextReady.sort((a,b)=>Number(old.has(key(a)))-Number(old.has(key(b)))||order(a,b));
+      const opened=next.filter(c=>!old.has(key(c)));
+      const counts={};for(const c of next){const k=ready(c)?'executable':c.kind;counts[k]=(counts[k]||0)+1;}
+      const n={id:tree.nodes.length,parent,depth:parent===null?1:byId(parent).depth+1,step:copy(selected.step),trace:copy(a.trace),
+        conditional:!!(tree.prelude.length||(parent!==null&&byId(parent).conditional)||selected.conditional||a.trace?.conditional),
+        activeCount:[...world.researched].filter(id=>!world.disabled.has(id)).length,pendingFree:!!world.pendingFree,
+        frontierCounts:counts,newlyOpened:opened.map(compact),
+        choices:nextReady.map(c=>({key:key(c),step:copy(c.step),conditional:!!c.conditional,status:'pending'}))};
+      tree.nodes.push(n);choice.status='produced';choice.child=n.id;produced++;
+    }
+    if(!tree.nodes.length&&tree.rootStatus!=='rejected-root'){
+      const s=reconstruct(null),start=candidates(s).find(c=>key(c)===key(root)&&ready(c));
+      if(!start){tree.rootStatus='blocked-root';continue;}
+      const choice={key:key(start),step:copy(start.step),status:'pending'};
+      add(null,choice);tree.rootStatus=choice.status==='produced'?'produced':'rejected-root';
+    }
+    while(produced<additionalNodes&&tree.nodes.length){
+      const parent=tree.nodes.filter(n=>n.depth<maxDepth&&n.choices.some(c=>c.status==='pending'))
+        .sort((a,b)=>b.depth-a.depth||a.id-b.id)[0];
+      if(!parent)break;
+      add(parent.id,parent.choices.find(c=>c.status==='pending'));
+    }
+    tree.summary={nodes:tree.nodes.length,addedThisBatch:produced,deepest:tree.nodes.reduce((m,n)=>Math.max(m,n.depth),0),
+      pending:tree.nodes.reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
+      depthDeferred:tree.nodes.filter(n=>n.depth>=maxDepth).reduce((n,x)=>n+x.choices.filter(c=>c.status==='pending').length,0),
+      discovered:new Set(tree.nodes.flatMap(n=>n.trace.added||[])).size};
+  }
+  pack.lastBatch={maxDepth,additionalNodes};
+  pack.summary={rootCandidates:roots.length,producedRoots:pack.roots.filter(r=>r.rootStatus==='produced').length,
+    nodes:pack.roots.reduce((n,r)=>n+r.nodes.length,0),pending:pack.roots.reduce((n,r)=>n+(r.summary?.pending||0),0),
+    distinctDiscovered:new Set(pack.roots.flatMap(r=>r.nodes.flatMap(n=>n.trace.added||[]))).size};
+  return pack;
+}
