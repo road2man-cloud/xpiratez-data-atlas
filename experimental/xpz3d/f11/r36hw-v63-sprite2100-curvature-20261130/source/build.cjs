@@ -154,7 +154,7 @@ for(let f=0;f<I.length;f+=3){
  const avg=rows=>rows[a].map((v,k)=>(v+rows[b][k]+rows[d][k])/3);
  const sk=skinFromThree([a,b,d]);
  const id=P.length;
- P.push(pos);N.push(unit(avg(N)));UV.push(avg(U));C.push(avg(C));
+ P.push(pos);N.push(unit(avg(N)));UV.push(avg(UV));C.push(avg(C));
  J.push(sk.j);W.push(sk.w);
  adjusted.add(id);
  revised.push(a,b,id,b,d,id,d,a,id);
