@@ -142,3 +142,39 @@ const limitedOrders=produceLogicalResearchGroups([{ids:orderIds}],orderData,{max
 assert.equal(limitedOrders.kind,'unresolved');assert.equal(limitedOrders.stages[0].orderCandidatesTried,2);
 assert.equal(limitedOrders.stages[0].orderSearchTruncated,true);
 assert(limitedOrders.reason.includes('미탐색 연구 순서'));
+
+
+// Final flags can be invariant without an invariant chronological sequence:
+// A is discovered only when the optional function exists, then B closes it.
+import {inspectInvariantAutoZeroCascade as inspectOrderInvariant} from '../public/soldiers/modern/auto-zero-cascade.js';
+import {verifyCampaignSequence as verifyOrderInvariant} from '../public/soldiers/modern/campaign-proof.js';
+import {completionEvidence as inspectCompletionOrder,matchCompletionSequence as matchOrderEvidence} from '../public/soldiers/modern/research-completion-view-v6.js';
+const ambiguousQueueData={researchRules:{
+ TEST_QUEUE_ROOT:{cost:1},
+ TEST_QUEUE_A:{cost:0,requiresBaseFunc:['TEST_QUEUE_FUNCTION']},
+ TEST_QUEUE_B:{cost:0,disables:['TEST_QUEUE_A']}
+}};
+const ambiguousWorld={researched:new Set(),disabled:new Set(),baseFunctions:new Set(),activeResearch:new Set(),items:{},autoZeroEvidence:true};
+const invariantQueue=inspectOrderInvariant(ambiguousQueueData,'TEST_QUEUE_ROOT',ambiguousWorld,{inventoryKnown:true,activeResearchKnown:true});
+assert.equal(invariantQueue.kind,'conditional');
+assert.equal(invariantQueue.chronologyInvariant,false);
+assert(invariantQueue.finalState.researched.has('TEST_QUEUE_B'));
+assert(invariantQueue.finalState.disabled.has('TEST_QUEUE_A'));
+const ambiguousProof=verifyOrderInvariant(ambiguousWorld,[{type:'research',id:'TEST_QUEUE_ROOT'}],ambiguousQueueData,{includeChronology:true});
+assert.equal(ambiguousProof.trace[0].kind,'applied');
+assert(ambiguousProof.chronology[0].some(x=>x.kind==='unordered-cascade'));
+assert(!ambiguousProof.chronology[0].some(x=>x.kind==='auto-zero'));
+const ambiguousEvidence=[{chronology:ambiguousProof.chronology[0],trace:{added:['TEST_QUEUE_ROOT','TEST_QUEUE_B']}}];
+assert.equal(inspectCompletionOrder(ambiguousEvidence).uncertain,true);
+assert.equal(matchOrderEvidence(ambiguousEvidence,['TEST_QUEUE_B']).kind,'unresolved');
+const blockedAwardData={researchRules:{
+ TEST_AWARD_SOURCE:{cost:1,getOneFree:['TEST_AWARD_LOCK']},
+ TEST_AWARD_LOCK:{cost:1,disables:['TEST_AWARD_SOURCE']}
+}};
+const blockedAwardProof=verifyOrderInvariant(ambiguousWorld,[
+ {type:'research',id:'TEST_AWARD_SOURCE'},
+ {type:'freeResearch',source:'TEST_AWARD_SOURCE',research:'TEST_AWARD_LOCK'}
+],blockedAwardData,{includeChronology:true});
+assert(blockedAwardProof.chronology[1].some(x=>x.kind==='source-blocked'&&x.id==='TEST_AWARD_SOURCE'));
+assert(!blockedAwardProof.world.researched.has('TEST_AWARD_SOURCE'));
+assert(!blockedAwardProof.chronology[1].some(x=>x.kind==='complete'&&x.id==='TEST_AWARD_SOURCE'));

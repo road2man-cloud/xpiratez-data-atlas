@@ -124,9 +124,17 @@ function grantResearch(world,id,data,method="research",options={}){
       // make re-enables or existing-topic rescans order-dependent.
       world.researched=new Set(chain.finalState.researched);
       world.disabled=new Set(chain.finalState.disabled);
-      for(const zero of chain.steps.slice(1)){
+      if(chain.chronologyInvariant===false){
+        // The representative queue is NOT an authoritative sequence when
+        // other base-function assignments reach the same final flags.
+        chronology.push({kind:"unordered-cascade",id,conditional:true,
+          reason:"기지 기능 조합별 중간 완료 순서가 달라 최종 상태만 일치합니다. 대표 큐를 완료 순서로 표시하지 않습니다."});
+        autoNotes.push("자동 연구 내부 순서 미확정: 기지 기능 조합별 경로 불일치");
         autoAssumed=true;
-        chronology.push(completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}));
+      }else for(const zero of chain.steps.slice(1)){
+        autoAssumed=true;
+        chronology.push({...completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}),
+          disabledWhenPopped:zero.disabledWhenPopped===true});
         autoNotes.push("조건부 자동 연구 큐(엔진 실행 미검증): "+zero.id+
           " ← "+zero.queuedBy+(zero.disabledWhenPopped?" (큐 처리 시 폐쇄)":""));
         if(zero.freeRewardPending)
@@ -281,6 +289,8 @@ function freeResearch(world,step,data){
     if(world.disabled.has(token.source)){
       // OXCE addFinishedResearch returns immediately for a disabled source.
       notes.push("선지급 무료 보상이 원천 연구를 폐쇄하여 원천 완료 플래그가 추가되지 않음: "+token.source);
+      chronology.push({kind:"source-blocked",id:token.source,source:step.research,conditional:true,
+        reason:"선지급 보상 이후 원천 연구가 폐쇄되어 신규 완료되지 않았습니다."});
       assumed=true;
     }else if(world.researched.has(token.source)){
       // Previously discovered source re-runs require separate protected-unlock
