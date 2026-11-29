@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -59,3 +59,9 @@ const stopped=produceLogicalResearchGroups([{label:'impossible',ids:['STR_UNAVAI
 assert.equal(stopped.kind,'unresolved');assert.equal(stopped.stages[1].status,'unprocessed');assert.equal(stopped.history.length,0);
 const bounded=produceLogicalResearchGroups([{label:'bound',ids:[goal]}],data,{maxTotalAttempts:0});
 assert.equal(bounded.kind,'unresolved');assert.equal(bounded.history.length,0);
+
+// Missing prerequisites must never promote an unresolved ledger into a certified career.
+const repairedOgre=repairLogicalResearchRoute([{type:'research',id:goal}],data);
+assert.equal(repairedOgre.finalAdmission,false);
+assert.equal(repairedOgre.actualGameCertified,false);
+assert.deepEqual(repairLogicalResearchRoute(explicit.history.map(x=>x.step),data),explicit);

@@ -1,4 +1,4 @@
-import {prepareForwardData,replayLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-2';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-prefix-replay-3';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
@@ -129,7 +129,7 @@ async function showResearch(r){
  $('researchTitle').textContent=originName(r.origin)+' · 연구 이력';
  content.replaceChildren(link(r.rootRoute?'기존 출발 경로':'전체 육성 근거',routeUrl(r)),el('p','불러오는 중…'));
  if(!dialog.open)dialog.showModal();
- if(r.overcapEvidence){try{const v=await loadOvercapEvidence(modern,r);if(token!==dialogToken)return;content.replaceChildren(el('h3',r.successorEvidence?'후속 육성 · 조건부 재생':'성장캡 초과 훈련 · 조건부 재생'),el('p','훈장 보너스 제외 · 원 작업자의 독립 시간순 재생 근거. 승리 분기·한정 재료·최종 종결 미인증. 성장캡은 기록 원시값에서 산출한 조건부 성장 투영입니다.'));const t=el('table'),h=el('tr');for(const x of ['능력치','기록 영구치','조건부 성장캡'])h.append(el('th',x));t.append(h);for(const [i,k] of statKeys.entries()){const tr=el('tr');for(const x of [labels[k],fmt(r.current[i]),fmt(r.cap[i])])tr.append(el('td',x));t.append(tr);}if(r.successorEvidence)content.append(el('p','기초 경로 대비 성장캡 합계 +'+fmt(r.capGain)+' · 활성 분기 후보 '+fmt(r.fullyActiveBranchCandidates.length)+'개 · 종결 미인증'),link('기초 육성 경로','soldiers/modern/?'+new URLSearchParams({group:'routes',routeStatus:'conditional',q:v.sourceId})+'#originMaxima'));content.append(t,el('p','활성 연구 '+v.activeResearch.length+'개 · 난이도 '+v.difficulty),el('p','시술: '+v.order.map(name).join(' → ')));for(const [title,data] of [['활성 연구',v.activeResearch],['시점별 이정표',v.milestones]]){const d=el('details');d.append(el('summary',title+' ('+data.length+')'));d.append(el('pre',JSON.stringify(data,null,2)));content.append(d);}const routeHost=el('section');content.append(el('h3','시간순 연구·육성 경로'),routeHost);renderLogicalResearchRoute(routeHost,replayLogicalResearchRoute(v.actions,prepareForwardData(modern,catalog)),name,modern.researchRules);content.append(link('원본 재생 원장 JSON','data/'+source.file));await appendOvercapMaterials(content,r,token);}catch(e){if(token===dialogToken)content.replaceChildren(el('p',e.message));}return;}
+ if(r.overcapEvidence){try{const v=await loadOvercapEvidence(modern,r);if(token!==dialogToken)return;content.replaceChildren(el('h3',r.successorEvidence?'후속 육성 · 조건부 재생':'성장캡 초과 훈련 · 조건부 재생'),el('p','훈장 보너스 제외 · 원 작업자의 독립 시간순 재생 근거. 승리 분기·한정 재료·최종 종결 미인증. 성장캡은 기록 원시값에서 산출한 조건부 성장 투영입니다.'));const t=el('table'),h=el('tr');for(const x of ['능력치','기록 영구치','조건부 성장캡'])h.append(el('th',x));t.append(h);for(const [i,k] of statKeys.entries()){const tr=el('tr');for(const x of [labels[k],fmt(r.current[i]),fmt(r.cap[i])])tr.append(el('td',x));t.append(tr);}if(r.successorEvidence)content.append(el('p','기초 경로 대비 성장캡 합계 +'+fmt(r.capGain)+' · 활성 분기 후보 '+fmt(r.fullyActiveBranchCandidates.length)+'개 · 종결 미인증'),link('기초 육성 경로','soldiers/modern/?'+new URLSearchParams({group:'routes',routeStatus:'conditional',q:v.sourceId})+'#originMaxima'));content.append(t,el('p','활성 연구 '+v.activeResearch.length+'개 · 난이도 '+v.difficulty),el('p','시술: '+v.order.map(name).join(' → ')));for(const [title,data] of [['활성 연구',v.activeResearch],['시점별 이정표',v.milestones]]){const d=el('details');d.append(el('summary',title+' ('+data.length+')'));d.append(el('pre',JSON.stringify(data,null,2)));content.append(d);}const routeHost=el('section');content.append(el('h3','시간순 연구·육성 경로'),routeHost);renderLogicalResearchRoute(routeHost,repairLogicalResearchRoute(v.actions,prepareForwardData(modern,catalog)),name,modern.researchRules);content.append(link('원본 재생 원장 JSON','data/'+source.file));await appendOvercapMaterials(content,r,token);}catch(e){if(token===dialogToken)content.replaceChildren(el('p',e.message));}return;}
  if(!source?.index){content.replaceChildren(link('원본 경로에서 연구·시술 이력 보기',routeUrl(r)));return}
  try{
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);if(token!==dialogToken)return;
@@ -190,11 +190,11 @@ async function showResearch(r){
   const routeHost=el('section');content.append(routeHost);
   const logicalData=prepareForwardData(modern,catalog);
   if(w.fullActions){
-    const result=replayLogicalResearchRoute(w.fullActions,logicalData);
+    const result=repairLogicalResearchRoute(w.fullActions,logicalData);
     renderLogicalResearchRoute(routeHost,result,name,modern.researchRules);
-    if(result.kind==='conditional-replayed'&&r.modelComplete)content.append(mountLiveCareerGuide({route:r,actions:w.fullActions,modern,name,branch:branches.get(r.branch),terminalGoals:(registry.careerCompletion?.terminalRule?.targets||[]).filter(t=>r.researchTraitPair?.goals?.includes(t.id)).flatMap(t=>t.researchGoals||[])}));
+    if(result.kind==='conditional-replayed'&&!result.repairChanges?.length&&r.modelComplete)content.append(mountLiveCareerGuide({route:r,actions:w.fullActions,modern,name,branch:branches.get(r.branch),terminalGoals:(registry.careerCompletion?.terminalRule?.targets||[]).filter(t=>r.researchTraitPair?.goals?.includes(t.id)).flatMap(t=>t.researchGoals||[])}));
   }else{
-    const result=replayLogicalResearchRoute(w.actions,logicalData,{contextual:false});
+    const result=repairLogicalResearchRoute(w.actions,logicalData,{contextual:false});
     result.kind='unresolved';result.reason='연구 전용 색인에 모집·자원·훈련 전체 행동이 없음. '+(result.reason||'전체 연구경로 검증 미완료');
     renderLogicalResearchRoute(routeHost,result,name,modern.researchRules);
   }

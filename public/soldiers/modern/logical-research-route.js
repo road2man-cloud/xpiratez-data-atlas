@@ -1,6 +1,8 @@
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
 import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-canonical-chronology-2';
+import {repairResearchPrefix} from './research-prefix-repair.js';
+import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
@@ -173,6 +175,24 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
  return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
 }
+
+// Repair only conservative laboratory prefixes, then revalidate the entire
+// candidate with the authoritative contextual forward session. Never certify
+// the original career ledger or replace its hash with the display candidate.
+export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
+ const original=replayLogicalResearchRoute(actions,data,{contextual});
+ if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
+ let candidate;
+ try{
+  candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
+ }catch(e){return {...original,repairReason:String(e.message||e)};}
+ if(!candidate.changes.length)return original;
+ const repaired=replayLogicalResearchRoute(candidate.actions,data,{contextual});
+ if(repaired.kind==='unresolved')return {...original,repairReason:repaired.reason};
+ if(candidate.kind==='blocked')return {...repaired,kind:'unresolved',failedAt:candidate.failedAt+1,reason:candidate.reason,repairChanges:candidate.changes,scope:'repaired-ledger'};
+ return {...repaired,repairChanges:candidate.changes,scope:'repaired-ledger'};
+}
+
 export function researchTimelineRows(history,rules={}){
  return history.map(({step,trace},i)=>{
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
@@ -197,6 +217,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};host.replaceChildren();
  host.dataset.logicalResearchStatus=result.kind;
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
+ if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
+ if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
