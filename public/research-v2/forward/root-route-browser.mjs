@@ -60,6 +60,8 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   el(host,'h2','시작 연구별 생산 경로');
   el(host,'p','저장된 시간순 경로를 탐색합니다. 경로 생산과 실제 게임 인증은 다르며 미탐색 분기는 불가능 판정이 아닙니다.');
   const sources=field(host,'생산 묶음','select');
+  opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
+  opt(sources,'root-routes-reward-chain-disk-001.json','교육 보상 → 디스크 제조 · 31노드');
   opt(sources,'root-routes-manufacture-002.json','제조 기반 표본 경로 · 신규 7노드');
   opt(sources,'root-routes-specimen-001.json','표본 포함 일반 경로 · 331노드');
   opt(sources,'root-routes-specimen-shop-001.json','표본 포함 SHOP 조건부 경로 · 54노드');
