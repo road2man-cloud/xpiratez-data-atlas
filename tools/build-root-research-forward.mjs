@@ -11,6 +11,9 @@ const result=advanceRootRouteBatch(data,adapter,previous,{maxDepth:Number(option
  additionalNodes:Number(option('nodes','96')),assumeRootFunctions:process.argv.includes('--assume-root-functions'),
  selection:option('selection','coverage'),
  deduplicate:process.argv.includes('--deduplicate'),
+ awardKinds:option('awards','').split(',').filter(Boolean),
+ campaignDifficulty:option('difficulty','')===''?null:Number(option('difficulty','')),
+ contextual:process.argv.includes('--contextual'),
  initialFunctions:option('initial-functions','').split(',').filter(Boolean),
  rootIds:option('roots','').split(',').filter(Boolean).length?option('roots','').split(',').filter(Boolean):null,
  engineRevision:option('engine-revision',previous?.engineRevision??'v1')});
