@@ -1,0 +1,26 @@
+{
+  "version": "V47",
+  "sourceV46SHA256": "73722bdb19d31c427bbee814512abc74d7a8fc4397cf8c7b946fc9aed28fcc2e",
+  "outputSHA256": "8184f77e92ce81f8ed1697f36b64a4b154e55f45b634d76a98ab3f4bba83a9c5",
+  "outputBytes": 91110968,
+  "vertices": 250387,
+  "trianglesBefore": 496769,
+  "trianglesAfter": 496769,
+  "degenerateFacesRemoved": 0,
+  "manifoldEdges": 744152,
+  "boundaryEdges": 278,
+  "nonManifoldEdges": 434,
+  "orientationConflicts": 0,
+  "connectedFaceComponents": 225,
+  "facesFlipped": 0,
+  "minFaceNormalAgreementBefore": -0.9999964853291314,
+  "minFaceNormalAgreementAfter": -0.9999954945914952,
+  "maxTangentCorrection": 1.2901022220846547,
+  "rigJoints": 63,
+  "addedPrimitives": 0,
+  "notes": [
+    "Winding corrected across exactly-two-face geometric edges, including UV seam duplicates",
+    "Non-manifold edges are not forcibly paired; reported separately",
+    "S2 native renderer and animated pose not run"
+  ]
+}
