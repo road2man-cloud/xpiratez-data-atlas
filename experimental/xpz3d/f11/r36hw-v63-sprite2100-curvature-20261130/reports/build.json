@@ -1,0 +1,45 @@
+{
+  "version": "V63",
+  "inputV62SHA256": "be89fd97375b0b13e90245cfa895eb64e9514b35b2315ecf15fe055af9843201",
+  "referenceV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "rawSHA256": "624604d51fe233b65c46a916d8d3073e426553d89b77f106da3442a680f2ec00",
+  "finalSHA256": "ff2dba083332d386f975cee6290f4832dff87aa06e38f601459f42520824feda",
+  "bytes": 391852,
+  "wholeCharacterTriangles": 2098,
+  "triangleBudget": 2100,
+  "rigJoints": 63,
+  "retainedPrimitiveCount": 6,
+  "addedLegCurvatureTriangles": 36,
+  "enhancedLegSites": 18,
+  "bilateralSurfacePairs": [
+    {
+      "left": "nipple-left",
+      "right": "nipple-right",
+      "tipYDifferenceBeforeMm": 2.33,
+      "tipYDifferenceAfterMm": 0.42,
+      "appliedShiftEachMm": 0.95
+    },
+    {
+      "left": "hood-left",
+      "right": "hood-right",
+      "tipYDifferenceBeforeMm": 2.42,
+      "tipYDifferenceAfterMm": 0.44,
+      "appliedShiftEachMm": 0.99
+    },
+    {
+      "left": "labia-left-upper",
+      "right": "labia-right-upper",
+      "tipYDifferenceBeforeMm": 28.75,
+      "tipYDifferenceAfterMm": 10.75,
+      "appliedShiftEachMm": 9
+    },
+    {
+      "left": "labia-left-lower",
+      "right": "labia-right-lower",
+      "tipYDifferenceBeforeMm": 6.56,
+      "tipYDifferenceAfterMm": 1.18,
+      "appliedShiftEachMm": 2.69
+    }
+  ],
+  "status": "Generated GLB and polygon/skin structural constraints verified; S2 engine unverified"
+}

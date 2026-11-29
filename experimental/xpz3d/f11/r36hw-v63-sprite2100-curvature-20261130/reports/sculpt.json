@@ -1,0 +1,252 @@
+{
+  "version": "V63",
+  "sourceV62SHA256": "be89fd97375b0b13e90245cfa895eb64e9514b35b2315ecf15fe055af9843201",
+  "referenceV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "rawOutputSHA256": "624604d51fe233b65c46a916d8d3073e426553d89b77f106da3442a680f2ec00",
+  "rawBytes": 471360,
+  "sourceV62WholeTriangles": 2062,
+  "wholeCharacterTriangles": 2098,
+  "triangleBudget": 2100,
+  "newTriangles": 36,
+  "newVertices": 18,
+  "wholeCharacterVertices": 1104,
+  "rigJoints": 63,
+  "changedPrimitive": 5,
+  "originalPrimitiveCount": 6,
+  "bilateralSurfacePairs": [
+    {
+      "left": "nipple-left",
+      "right": "nipple-right",
+      "tipYDifferenceBeforeMm": 2.33,
+      "tipYDifferenceAfterMm": 0.42,
+      "appliedShiftEachMm": 0.95
+    },
+    {
+      "left": "hood-left",
+      "right": "hood-right",
+      "tipYDifferenceBeforeMm": 2.42,
+      "tipYDifferenceAfterMm": 0.44,
+      "appliedShiftEachMm": 0.99
+    },
+    {
+      "left": "labia-left-upper",
+      "right": "labia-right-upper",
+      "tipYDifferenceBeforeMm": 28.75,
+      "tipYDifferenceAfterMm": 10.75,
+      "appliedShiftEachMm": 9
+    },
+    {
+      "left": "labia-left-lower",
+      "right": "labia-right-lower",
+      "tipYDifferenceBeforeMm": 6.56,
+      "tipYDifferenceAfterMm": 1.18,
+      "appliedShiftEachMm": 2.69
+    }
+  ],
+  "legRefinementCenters": [
+    {
+      "zone": "right-thigh",
+      "centroidXZ": [
+        0.12572912126779556,
+        0.7161738475163777
+      ],
+      "addedVertex": 933,
+      "referenceNormalOffsetMm": 1.401,
+      "v60NearestDistanceMm": 6.48,
+      "oldFaceAreaSqm": 0.002102979974207553
+    },
+    {
+      "zone": "right-thigh",
+      "centroidXZ": [
+        0.16044187545776367,
+        0.785873274008433
+      ],
+      "addedVertex": 934,
+      "referenceNormalOffsetMm": 0.514,
+      "v60NearestDistanceMm": 9.37,
+      "oldFaceAreaSqm": 0.0020831588733443485
+    },
+    {
+      "zone": "right-thigh",
+      "centroidXZ": [
+        0.18423910439014435,
+        0.7641486128171284
+      ],
+      "addedVertex": 935,
+      "referenceNormalOffsetMm": 1.109,
+      "v60NearestDistanceMm": 6.95,
+      "oldFaceAreaSqm": 0.001379608897317135
+    },
+    {
+      "zone": "right-thigh",
+      "centroidXZ": [
+        0.14405786991119385,
+        0.6177676717440287
+      ],
+      "addedVertex": 936,
+      "referenceNormalOffsetMm": 4.026,
+      "v60NearestDistanceMm": 11.39,
+      "oldFaceAreaSqm": 0.0023264811481517565
+    },
+    {
+      "zone": "right-calf",
+      "centroidXZ": [
+        0.13929728666941324,
+        0.5149899919827778
+      ],
+      "addedVertex": 937,
+      "referenceNormalOffsetMm": 3.374,
+      "v60NearestDistanceMm": 4.76,
+      "oldFaceAreaSqm": 0.0011700398841814961
+    },
+    {
+      "zone": "right-calf",
+      "centroidXZ": [
+        0.07288271437088648,
+        0.5245780646800995
+      ],
+      "addedVertex": 938,
+      "referenceNormalOffsetMm": 2.987,
+      "v60NearestDistanceMm": 4.73,
+      "oldFaceAreaSqm": 0.0012727065637620505
+    },
+    {
+      "zone": "right-calf",
+      "centroidXZ": [
+        0.08214851096272469,
+        0.41993660728136695
+      ],
+      "addedVertex": 939,
+      "referenceNormalOffsetMm": 1.887,
+      "v60NearestDistanceMm": 11.13,
+      "oldFaceAreaSqm": 0.0010815825049078198
+    },
+    {
+      "zone": "right-calf",
+      "centroidXZ": [
+        0.14135290185610452,
+        0.34710782766342163
+      ],
+      "addedVertex": 940,
+      "referenceNormalOffsetMm": 4.013,
+      "v60NearestDistanceMm": 17.22,
+      "oldFaceAreaSqm": 0.0017132600648510734
+    },
+    {
+      "zone": "right-calf",
+      "centroidXZ": [
+        0.07199447974562645,
+        0.28772401809692383
+      ],
+      "addedVertex": 941,
+      "referenceNormalOffsetMm": 3.459,
+      "v60NearestDistanceMm": 17.18,
+      "oldFaceAreaSqm": 0.0013121467208122059
+    },
+    {
+      "zone": "left-thigh",
+      "centroidXZ": [
+        -0.1600377211968104,
+        0.6757260163625081
+      ],
+      "addedVertex": 942,
+      "referenceNormalOffsetMm": -1.132,
+      "v60NearestDistanceMm": 17.67,
+      "oldFaceAreaSqm": 0.0013400856423412464
+    },
+    {
+      "zone": "left-thigh",
+      "centroidXZ": [
+        -0.1225187157591184,
+        0.6690467993418375
+      ],
+      "addedVertex": 943,
+      "referenceNormalOffsetMm": 1.839,
+      "v60NearestDistanceMm": 17.71,
+      "oldFaceAreaSqm": 0.0017349976571881987
+    },
+    {
+      "zone": "left-thigh",
+      "centroidXZ": [
+        -0.14847560226917267,
+        0.600065271059672
+      ],
+      "addedVertex": 944,
+      "referenceNormalOffsetMm": 3.848,
+      "v60NearestDistanceMm": 5.47,
+      "oldFaceAreaSqm": 0.0013197720207549235
+    },
+    {
+      "zone": "left-thigh",
+      "centroidXZ": [
+        -0.0740198865532875,
+        0.640630821386973
+      ],
+      "addedVertex": 945,
+      "referenceNormalOffsetMm": 0.927,
+      "v60NearestDistanceMm": 4.18,
+      "oldFaceAreaSqm": 0.00171544412681784
+    },
+    {
+      "zone": "left-calf",
+      "centroidXZ": [
+        -0.14950076242287952,
+        0.5154209236303965
+      ],
+      "addedVertex": 946,
+      "referenceNormalOffsetMm": 0.61,
+      "v60NearestDistanceMm": 3.38,
+      "oldFaceAreaSqm": 0.0008873791290279384
+    },
+    {
+      "zone": "left-calf",
+      "centroidXZ": [
+        -0.12128250549236932,
+        0.5050530433654785
+      ],
+      "addedVertex": 947,
+      "referenceNormalOffsetMm": 3.186,
+      "v60NearestDistanceMm": 10.91,
+      "oldFaceAreaSqm": 0.0017726228495255612
+    },
+    {
+      "zone": "left-calf",
+      "centroidXZ": [
+        -0.056275500605503716,
+        0.49968845645586646
+      ],
+      "addedVertex": 948,
+      "referenceNormalOffsetMm": 0.82,
+      "v60NearestDistanceMm": 10.82,
+      "oldFaceAreaSqm": 0.0010810012668671753
+    },
+    {
+      "zone": "left-calf",
+      "centroidXZ": [
+        -0.13279201090335846,
+        0.2946511109670003
+      ],
+      "addedVertex": 949,
+      "referenceNormalOffsetMm": 3.415,
+      "v60NearestDistanceMm": 17.34,
+      "oldFaceAreaSqm": 0.0014382095512843539
+    },
+    {
+      "zone": "left-calf",
+      "centroidXZ": [
+        -0.09186987330516179,
+        0.3422190248966217
+      ],
+      "addedVertex": 950,
+      "referenceNormalOffsetMm": 4.641,
+      "v60NearestDistanceMm": 17,
+      "oldFaceAreaSqm": 0.0015145198177541354
+    }
+  ],
+  "maxNormalTurnDegrees": 14.410822774575317,
+  "limitations": [
+    "Bind pose, not native S2 rig animation",
+    "Projected midpoint follows nearest V60 surface vertex, not a native game render",
+    "The source sprite silhouette remains a 2D reference"
+  ]
+}
