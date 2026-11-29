@@ -4,7 +4,31 @@ import {newForwardSession,prepareForwardData} from '../../research-v2/forward/fo
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
-export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400}={}){
+// Deterministic, bounded alternative orders. The common case retains its
+// original order; small sets can exhaust all permutations without factorial
+// memory. Larger sets use rotations and swaps and remain explicitly bounded.
+function* researchOrderVariants(ids,limit=24){
+ const xs=[...new Set(ids)],seen=new Set();
+ const cap=Math.max(1,Math.min(48,Number.isFinite(limit)?Math.floor(limit):24));
+ function* emit(order){const key=JSON.stringify(order);if(seen.size<cap&&!seen.has(key)){seen.add(key);yield order;}}
+ yield* emit(xs);
+ if(xs.length<2||seen.size>=cap)return;
+ yield* emit(xs.slice().reverse());
+ if(xs.length<=4){
+  function* permute(prefix,rest){
+   if(seen.size>=cap)return;
+   if(!rest.length){yield* emit(prefix);return;}
+   for(let i=0;i<rest.length&&seen.size<cap;i++)yield* permute([...prefix,rest[i]],rest.filter((_,j)=>j!==i));
+  }
+  yield* permute([],xs);
+ }else{
+  for(let i=1;i<xs.length&&seen.size<cap;i++)yield* emit([...xs.slice(i),...xs.slice(0,i)]);
+  for(let i=0;i<xs.length-1&&seen.size<cap;i++)for(let j=i+1;j<xs.length&&seen.size<cap;j++){
+   const order=xs.slice();[order[i],order[j]]=[order[j],order[i]];yield* emit(order);
+  }
+ }
+}
+export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[];let attempts=0,visits=0,best=[],bestReason="",budget=false;
@@ -17,19 +41,24 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
  }
- function drain(preferred){
-  let rounds=0;
-  while(session.current().pendingFree){
-   if(++rounds>16){record("무료 지급 연쇄 제한");return false;}
-   const w=session.current(),t=w.pendingFree,choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-   const possible=t.sequential?choices.slice(0,1):choices;
-   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
-   const safe=possible.filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)));
-   const id=safe.includes(preferred)?preferred:safe.find(x=>visiting.has(x))||safe[0];
-   if(!id){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
-   if(!append({type:"freeResearch",source:t.source,research:id,assumeOutcome:!t.sequential&&choices.length>1}))return false;
+ function drain(preferred,round=0){
+  const w=session.current(),t=w.pendingFree;
+  if(!t)return true;
+  if(round>=16){record("무료 지급 연쇄 제한");return false;}
+  const choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
+  const possible=t.sequential?choices.slice(0,1):choices;
+  if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
+  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)));
+  if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
+  const rank=id=>id===preferred?0:visiting.has(id)?1:2;
+  safe.sort((a,b)=>rank(a)-rank(b));
+  const start=session.history().length;
+  for(const id of safe){
+   if(budget)break;
+   rollback(start);
+   if(append({type:"freeResearch",source:t.source,research:id,assumeOutcome:!t.sequential&&choices.length>1})&&drain(preferred,round+1))return true;
   }
-  return true;
+  rollback(start);return false;
  }
  function manual(id,preferred,repeat=false){
   const r=rules[id];if(!r||!(r.cost>0)||arr(r.requires).length||!supplies(r,id))return false;
@@ -91,10 +120,10 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    }
    if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=session.history().length;
-   for(const o of options(id)){
+   for(const o of options(id))for(const deps of researchOrderVariants(o.deps,maxDependencyOrders)){
     if(budget)break;
     rollback(branch);let ok=true;
-    for(const dep of o.deps){
+    for(const dep of deps){
      if(active(id)&&!preferred)break;
      const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
      if(!ensure(dep,depth+1,want)){ok=false;break;}
@@ -126,19 +155,25 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
 
 // Each milestone must be satisfied in one continuous research session.
 // Alternative orders are explored in independent trials from the SAME accepted prefix.
-export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,...options}={}){
+export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=24,maxGoalRepairPasses=2,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
  let accepted=[],failed=false,reason=null,attempts=0,visits=0;
  for(const g of goals){
   if(failed){stages.push({...g,status:'unprocessed',remaining:g.ids});continue;}
   let winner=null,best=null;
-  const orders=[g.ids,...(g.ids.length>1?[g.ids.slice().reverse()]:[])];
-  for(const ids of orders){
+  for(const ids of researchOrderVariants(g.ids,maxGoalOrders)){
+   if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){reason='공통 경로 탐색 한도';break;}
    const trial=newForwardSession(data);let error=null;
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
    if(error){reason=error;break;}
-   for(const id of ids){
+   // Later requirements may close an earlier one and then reopen it.
+   // Reacquire only the missing flags in this same world, with a bounded
+   // number of passes. Never splice together mutually exclusive histories.
+   const passes=Math.max(0,Math.min(4,Number.isFinite(maxGoalRepairPasses)?Math.floor(maxGoalRepairPasses):2));
+   for(let pass=0;pass<=passes&&!error;pass++){
+    const before=trial.history().length;
+    for(const id of ids){
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=trial.history().length;
@@ -150,6 +185,8 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
      while(trial.history().length>n)trial.undo();
      error=result.reason||'목표 연구 미해결: '+id;break;
     }
+   }
+    if(error||ids.every(id=>active(trial,id))||trial.history().length===before)break;
    }
    const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.chronologicalHistory?.()||trial.history();
    const candidate={history,remaining,error};

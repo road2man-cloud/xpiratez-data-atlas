@@ -86,3 +86,35 @@ assert.deepEqual(replayLogicalResearchRoute(sequential.history.map(x=>x.step),se
 const sequentialBound=produceLogicalResearchRoute('TEST_SEQ_LAST',sequentialData,{maxAttempts:3});
 assert.equal(sequentialBound.kind,'unresolved');
 assert(!sequentialBound.history.some(x=>x.trace.added.includes('TEST_SEQ_LAST')));
+
+
+// Original and reverse orders both fail: C must precede B, which must
+// precede A, because the lab inputs Y and X are permanently closed.
+const orderData={...data,researchRules:{
+ TEST_ORDER_X:{cost:1},TEST_ORDER_Y:{cost:1},
+ TEST_ORDER_A:{cost:1,disables:['TEST_ORDER_X']},
+ TEST_ORDER_B:{cost:1,dependencies:['TEST_ORDER_X'],disables:['TEST_ORDER_Y']},
+ TEST_ORDER_C:{cost:1,dependencies:['TEST_ORDER_Y']},
+ TEST_ORDER_GOAL:{cost:1,dependencies:['TEST_ORDER_A','TEST_ORDER_C','TEST_ORDER_B']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const orderIds=['TEST_ORDER_A','TEST_ORDER_C','TEST_ORDER_B'];
+const orderGroup=produceLogicalResearchGroups([{label:'compatible orders',ids:orderIds}],orderData);
+assert.equal(orderGroup.kind,'conditional-replayed',orderGroup.reason);
+assert.equal(orderGroup.stages[0].status,'ready');
+const orderGoal=produceLogicalResearchRoute('TEST_ORDER_GOAL',orderData);
+assert.equal(orderGoal.kind,'conditional-replayed',orderGoal.reason);
+assert.deepEqual(replayLogicalResearchRoute(orderGoal.history.map(x=>x.step),orderData).history,orderGoal.history);
+assert.equal(produceLogicalResearchGroups([{ids:orderIds}],orderData,{maxGoalOrders:2}).kind,'unresolved');
+assert.equal(produceLogicalResearchRoute('TEST_ORDER_GOAL',orderData,{maxDependencyOrders:2}).kind,'unresolved');
+
+// Rejected random outcomes must not mask a different replayable draw.
+const drawData={...data,researchRules:{
+ TEST_DRAW_SOURCE:{cost:1,getOneFree:['TEST_DRAW_UNINDEXED','TEST_DRAW_GOOD']},
+ TEST_DRAW_GOOD:{cost:1,requires:['TEST_DRAW_GATE']},
+ TEST_DRAW_GOAL:{cost:1,dependencies:['TEST_DRAW_SOURCE']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const draw=produceLogicalResearchRoute('TEST_DRAW_GOAL',drawData);
+assert.equal(draw.kind,'conditional-replayed',draw.reason);
+assert(draw.history.some(x=>x.step.type==='freeResearch'&&x.step.research==='TEST_DRAW_GOOD'));
+assert(!draw.history.some(x=>x.step.research==='TEST_DRAW_UNINDEXED'));
+assert.deepEqual(replayLogicalResearchRoute(draw.history.map(x=>x.step),drawData).history,draw.history);
