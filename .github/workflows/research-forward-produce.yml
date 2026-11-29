@@ -6,6 +6,7 @@ on:
     paths:
       - 'public/research-v2/forward/**'
       - 'tools/build-registered-research-forward.mjs'
+      - 'tools/expand-registered-research-forward.mjs'
       - 'tools/test-research-forward.mjs'
       - '.github/workflows/research-forward-produce.yml'
 permissions:
@@ -37,18 +38,26 @@ jobs:
             tools/build-registered-research-forward.mjs
             tools/test-research-forward.mjs
             package.json
+            tools/expand-registered-research-forward.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check public/research-v2/forward/forward-app.js
       - run: node --test tools/test-research-forward.mjs
-      - name: Produce all resolved origin profiles
-        run: node tools/build-registered-research-forward.mjs --limit=72 --per-origin=2 --candidate-limit=12 --out=public/research-v2/forward/registered-routes.json
+      - name: Preserve already-produced base route library
+        run: |
+          if [ ! -s public/research-v2/forward/registered-routes.json ]; then
+            node tools/build-registered-research-forward.mjs --limit=72 --per-origin=2 --candidate-limit=12 --out=public/research-v2/forward/registered-routes.json
+          fi
+      - name: Produce new forward continuations
+        run: node tools/expand-registered-research-forward.mjs --seeds=24 --rounds=16 --trials=12 --out=public/research-v2/forward/registered-expansions.json
       - uses: actions/upload-artifact@v4
         with:
           name: registered-research-forward-production
-          path: public/research-v2/forward/registered-routes.json
+          path: |
+            public/research-v2/forward/registered-routes.json
+            public/research-v2/forward/registered-expansions.json
           if-no-files-found: error
       - name: Publish only generated JSON to isolated worker branch
         env:
@@ -58,7 +67,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/registered-routes.json
+          git add -- public/research-v2/forward/registered-routes.json public/research-v2/forward/registered-expansions.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish registered chronological research routes"
+          git commit -m "data(research): publish forward continuation discoveries"
           git push origin HEAD:refs/heads/worker/research-forward-frontier-20261129

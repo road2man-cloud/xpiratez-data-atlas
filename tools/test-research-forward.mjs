@@ -90,3 +90,32 @@ test('V2 route digest binds derived research trace',async()=>{
   const route={profileId:'p',candidateId:'c',originalResultHash:'h',steps:[],researchTrace:[],finalActive:[],finalDisabled:[],conditional:true};
   assert.notEqual(await registeredRouteHash('source',route),await registeredRouteHash('source',{...route,finalActive:['A']}));
 });
+
+import {selectExtensionSeeds,tryExtensionTransaction,expandRegisteredWorld,mergeForwardExtensions,baseRouteFingerprint,extensionHash,EXTENSION_SCHEMA} from '../public/research-v2/forward/extension-core.js';
+test('extensions follow next research; never fabricate samples or switch an existing choice',()=>{
+  const s=newForwardSession(data);done(s,'A');
+  const w=s.current(),covered=new Set(['A','Z']);
+  const next=expandRegisteredWorld(data,w,[{type:'research',id:'A'}],covered,{rounds:4,trials:10});
+  assert(next.newIds.includes('B'));assert(next.newIds.includes('C'));assert(!next.newIds.includes('I'));
+  assert(next.suffix.every(step=>step.type!=='externalInputs'));assert(w.researched.has('A')&&!w.researched.has('B'));
+  assert(next.world.researched.has('A')&&!next.world.pendingFree);
+});
+test('extension seed choice preserves different research worlds',()=>{
+  const mk=(candidateId,finalActive)=>({candidateId,finalActive,steps:[{}]});
+  assert.deepEqual(selectExtensionSeeds([mk('a',['A','B']),mk('b',['A','B']),mk('c',['C'])],2).map(r=>r.candidateId),['a','c']);
+});
+test('extension merge requires real parent prefix, digest and new suffix research',async()=>{
+  const parent={candidateId:'p',profileId:'origin',originalResultHash:'source',steps:[{type:'research',id:'A'}],
+    finalActive:['A'],finalDisabled:[],conditional:true,researchTrace:[{index:0,type:'research',id:'A',added:['A'],closed:[],reopened:[]}]};
+  const base={schema:REGISTERED_SCHEMA,sourceHash:'source',sourceVersion:'v.o2',routes:[parent]};
+  parent.routeHash=await registeredRouteHash(base.sourceHash,parent);
+  const child={...parent,candidateId:'c',steps:[...parent.steps,{type:'research',id:'B'}],finalActive:['A','B'],
+    researchTrace:[...parent.researchTrace,{index:1,type:'research',id:'B',added:['B'],closed:[],reopened:[]}],
+    parentCandidateId:'p',parentRouteHash:parent.routeHash,prefixLength:1,newDiscoveries:['B']};
+  child.routeHash=await registeredRouteHash(base.sourceHash,child);
+  const extra={schema:EXTENSION_SCHEMA,sourceVersion:'v.o2',sourceHash:'source',baseHash:await baseRouteFingerprint(base),routes:[child]};
+  child.extensionHash=await extensionHash(extra.baseHash,child);
+  assert.equal((await mergeForwardExtensions(base,extra)).routes.length,2);
+  await assert.rejects(()=>mergeForwardExtensions(base,{...extra,routes:[{...child,prefixLength:0}]}));
+  await assert.rejects(()=>mergeForwardExtensions(base,{...extra,routes:[{...child,newDiscoveries:['A']}]}));
+});

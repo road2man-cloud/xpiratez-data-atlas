@@ -1,6 +1,7 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
+import {mergeForwardExtensions} from './extension-core.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -81,6 +82,7 @@ function showTargets(){
   const ids=[...coverage.keys()].filter(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q))
     .sort((a,b)=>Number(b.toLocaleLowerCase('ko')===q)-Number(a.toLocaleLowerCase('ko')===q)||name(a).localeCompare(name(b),'ko'));
   node(host,'p',ids.length+'개 등록 연구 발견 기록 · 미검색 연구는 불가능 판정이 아닙니다.');
+  if(!ids.length&&Object.keys(index.rules).some(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q)))node(host,'p','원본 연구는 존재하지만 현재 생산된 경로에서 도달 기록을 찾지 못했습니다.');
   for(const id of ids.slice(0,20)){
     const group=node(host,'details','');group.open=ids.length===1||id.toLocaleLowerCase('ko')===q;
     const rows=coverage.get(id);
@@ -123,7 +125,16 @@ async function init(){
     showTargets();setMessage('등록 경로 '+pack.routes.length+'개 로딩. 출처와 단계 지문 일치.');
   }
   $('registered-load').onclick=async()=>{try{
-    await loadPack(fetch('./registered-routes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' — 배포된 묶음이 없으면 생성기 산출 JSON을 직접 불러오세요.');return r.json();}));
+    const base=await fetch('./registered-routes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' — 배포된 묶음이 없으면 생성기 산출 JSON을 직접 불러오세요.');return r.json();});
+    let merged=base,notice='';
+    try{
+      const response=await fetch('./registered-expansions.json',{cache:'no-cache'});
+      if(response.ok)merged=await mergeForwardExtensions(base,await response.json());
+      else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice=' · 후속 확장 미연결: '+e.message;}
+    await loadPack(Promise.resolve(merged));
+    if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
+    if(notice)setMessage($('message').textContent+notice);
   }catch(e){setMessage('등록 경로 로딩 실패: '+e.message);}};
   $('registered-file').onchange=async()=>{try{
     const file=$('registered-file').files[0];if(!file)return;
