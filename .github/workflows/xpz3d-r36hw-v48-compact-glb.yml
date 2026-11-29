@@ -1,0 +1,34 @@
+name: XPZ3D F11 V48 compact GLB
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v48-compact-glb.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v48-compact
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Compact actual V47 GLB, preserving used binary data
+        run: |
+          node experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v47-winding-repair-20261130/output/R36HW_F11_V47_WINDING_REPAIRED.glb \
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb
+      - name: Publish V48 GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/output experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V48 compact GLB"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
