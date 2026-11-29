@@ -11,7 +11,7 @@ const keys=Object.fromEntries(STAT_KEYS.map(k=>[k,0]));
 export function careerStats(m,data){
  const state=m.state,body=data.soldiers.find(b=>b.id===state.soldierType),bonus=bonusStats(state,data,{commendations:m.commendations});
  assert(body&&state.exactStats);
- return {body:state.soldierType,rank:state.rank,raw:{...state.currentStats},initial:{...state.initialStats},permanentBonus:{...keys,...bonus},effective:Object.fromEntries(STAT_KEYS.map(k=>[k,Math.max(k==="health"?1:0,state.currentStats[k]+(bonus[k]||0))])),rawStatCaps:{...body.statCaps},trainingStatCaps:{...body.trainingStatCaps},history:Object.fromEntries(state.history),status:state.status,exactModelStats:true};
+ return {body:state.soldierType,rank:state.rank,raw:{...state.currentStats},initial:{...state.initialStats},permanentBonus:{...keys,...bonus},effective:Object.fromEntries(STAT_KEYS.map(k=>{const raw=state.currentStats[k],value=Math.max(k==="health"?1:0,raw+(bonus[k]||0));return [k,k==="psiSkill"&&raw<=0&&value>0?raw:value];})),rawStatCaps:{...body.statCaps},trainingStatCaps:{...body.trainingStatCaps},history:Object.fromEntries(state.history),status:state.status,exactModelStats:true};
 }
 export function createTimedCareerClock(data,config){
  const core=createPlottingClock(data,config);
