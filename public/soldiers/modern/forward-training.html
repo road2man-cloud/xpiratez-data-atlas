@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-Piratez 2.1 · 순방향 훈련 조합 탐색기</title>
+<meta name="description" content="실제 원본 규칙과 조건부 캠페인 시간축에 근거한 병종별 훈련 순서, 비용, 회복기간과 상한 초과 비교">
+<link rel="stylesheet" href="forward-training.css?v=4.27">
+</head>
+<body>
+<header><div class="wrap"><nav><a href="../../">Data Atlas</a> / <a href="./index.html">병종 DB</a></nav>
+<p class="eyebrow">X-PIRATEZ 2.1 · V4.27</p><h1>순방향 훈련 조합 탐색기</h1>
+<p>출생 능력치부터 훈련 순서, 회복기간, 비용, 능력치 상한 초과까지 비교합니다.</p>
+<p class="notice">조건부 모델 경로입니다. 전역 최대치·전투 성장·실제 게임 실행 인증이 아니며 기존 최종 경로 집계에 합산하지 않습니다.</p>
+</div></header>
+<main class="wrap">
+<p id="loadStatus" role="status" aria-live="polite">조회용 원장 읽는 중…</p>
+<div id="explorer" hidden>
+<section class="panel" aria-label="탐색 범위"><h2>생산 범위</h2><div class="metrics" id="metrics"></div><p id="scope"></p></section>
+<section class="panel">
+<h2>1. 대원과 육성 제약 선택</h2>
+<div class="controls">
+<label>병종<select id="body"></select></label>
+<label>출발 조건<select id="case"></select></label>
+<label>훈련 예산 (달러)<input id="budget" type="number" min="0" step="1000" value="80000"></label>
+<label>총 회복기간 (일)<input id="days" type="number" min="0" step="1" value="114"></label>
+<button type="button" id="reset">제약 초기화</button>
+</div>
+<p class="hint">예산은 훈련 직접비만 계산합니다. 고용·연구·시설·유지비는 별도입니다. 기간은 순차 훈련 후 회복일수 합계이며 연구·고용 대기는 포함하지 않습니다.</p>
+<p id="selectionStatus" role="status" aria-live="polite"></p>
+<div id="bestMetrics" class="metrics"></div>
+<div id="selectedPath" class="path"></div>
+</section>
+<section class="panel">
+<h2>2. 능력치와 상한 비교</h2><p class="hint">성장캡(statCaps)은 전투 성장 상한입니다. 원본·영구 보너스·실효 능력치를 분리하며 방어구와 전투 성장을 합산하지 않습니다.</p>
+<div class="scroll" role="region" aria-label="능력치 비교" tabindex="0"><table id="stats"></table></div>
+</section>
+<section class="panel">
+<h2>3. 비용·회복기간·합계 파레토 비교</h2>
+<p class="hint">현재 제약에서 다른 경로보다 합계가 낮고 기간 또는 비용이 크면 제외합니다. 같은 합계라도 능력치 분포가 다르면 구분합니다. 행을 선택하면 위 능력치 표를 갱신합니다.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="경로 비교"><table id="routes"></table></div>
+</section>
+<section class="panel" id="timeline">
+<h2>4. 캠페인 시간축 재현 이력</h2>
+<p class="hint">V4.26에서 동일 경로·최종 능력치가 시간축 모델로 재현된 경우만 표시합니다. 추첨·고용·월간 경제 등 조건부 전제가 적용됩니다.</p>
+<label>최초 연구 분기<select id="root"></select></label><div id="replay"></div>
+</section>
+<section class="panel">
+<h2>5. 추가 훈련의 미충족 조건</h2><p class="hint">V4.26 첫 연구 분기의 최종 체크포인트에서 읽은 연구·시설·재고 상태입니다. 위 최초 연구 분기 선택은 시간축 재현 기록에만 적용됩니다. 현재 대원의 실제 자격 판정이나 미래 경로 완료 증거가 아닙니다. 미해금 연구의 직접 선행 조건만 표시합니다.</p>
+<div id="gaps"></div>
+</section>
+<details class="panel"><summary>원본 및 데이터 출처</summary><div id="sources"></div></details>
+</div>
+<noscript>JavaScript를 활성화해야 조회용 원장을 탐색할 수 있습니다.</noscript>
+</main>
+<script type="module" src="forward-training.js?v=4.27"></script>
+</body>
+</html>

@@ -53,8 +53,14 @@ export function optimizeTrainingOrders(data,world,member,candidateIds,{maxDays=I
  visit(member.state,{...world.items},0,0,[]);
  const rank=(a,b)=>b.score-a.score||a.days-b.days||a.cost-b.cost||lexical(a.path,b.path);
  rows.sort(rank);
- const unique=new Map();for(const r of rows){const key=[r.score,r.days,r.cost].join("|");if(!unique.has(key))unique.set(key,r);}
- const pool=[...unique.values()],pareto=pool.filter(r=>!pool.some(q=>q.score>=r.score&&q.days<=r.days&&q.cost<=r.cost&&(q.score>r.score||q.days<r.days||q.cost<r.cost))).sort(rank);
+ // Preserve different stat distributions at identical objective coordinates.
+ const unique=new Map();for(const r of rows){
+  const key=JSON.stringify([r.score,r.days,r.cost,STAT_KEYS.map(k=>r.stats.raw[k]),STAT_KEYS.map(k=>r.stats.effective[k]),Object.entries(r.stats.history).sort()]);
+  if(!unique.has(key))unique.set(key,r);
+ }
+ const pool=[...unique.values()],objectives=[...new Map(pool.map(r=>[[r.score,r.days,r.cost].join("|"),r])).values()];
+ const frontierKeys=new Set(objectives.filter(r=>!objectives.some(q=>q.score>=r.score&&q.days<=r.days&&q.cost<=r.cost&&(q.score>r.score||q.days<r.days||q.cost<r.cost))).map(r=>[r.score,r.days,r.cost].join("|")));
+ const pareto=pool.filter(r=>frontierKeys.has([r.score,r.days,r.cost].join("|"))).sort(rank);
  const byLength={};for(const r of rows)byLength[r.path.length]??=r;
  return {schema:"ATLAS_BOUNDED_TRAINING_ORDER_SEARCH_V4_26",scope:{candidateIds,maxDays:Number.isFinite(maxDays)?maxDays:null,maxSpend:budget,maxNodes,objective:"MAX_EFFECTIVE_NON_MANA_SUM_THEN_MIN_RECOVERY_DAYS_THEN_MIN_COST_THEN_LEXICAL"},nodes,exhaustive:!truncated,best:rows[0],baseline:rows.find(r=>r.path.length===0),pareto,byLength,blocked,distinctScores: new Set(rows.map(r=>r.score)).size,allOrders:rows.map(({path,score,cost,days,rawExcess,effectiveExcess})=>({path,score,cost,days,rawExcess,effectiveExcess}))};
 }
