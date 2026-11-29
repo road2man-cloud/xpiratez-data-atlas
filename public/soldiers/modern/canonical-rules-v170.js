@@ -1,3 +1,4 @@
+import {mountStructuralRoutes} from './structural-routes-view-v175.js';
 // X-Piratez v.o2: single-source soldier/training rule view. No duplicate data.
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -68,12 +69,19 @@ export function mountCanonicalRuleCatalog(data,{openTraining,names={}}={}){
   const table=bodyStatRows(b,data).map(r=>'<tr><th scope="row">'+esc(r.label)+'</th>'+[r.min,r.avg,r.max,r.cap,r.trainingCap,r.rawMax].map(v=>'<td>'+esc(num(v))+'</td>').join("")+'</tr>').join("");
   bodyEl.innerHTML='<h3>'+esc(b.koName||b.id)+' · 기본 규칙</h3><p class="scope-note">출생 범위는 병종 기본 추첨값이며 출생처별 템플릿 보정 전입니다. 전투·훈련 상한은 서로 다르며 최대 출생값을 강제로 잘라내는 값이 아닙니다. 정신 기술은 생성 시 최소값을 쓰므로 원본 최대값과 실제 출생 최대값이 다를 수 있습니다.</p><div class="table-wrap"><table><thead><tr><th>능력치</th><th>출생 최소</th><th>범위 중간값</th><th>출생 최대</th><th>전투 성장 상한</th><th>훈련 상한</th><th>룰셋 최대</th></tr></thead><tbody>'+table+'</tbody></table></div><p>획득처 '+profiles.length+'종 · '+profiles.map(p=>esc(p.sourceKoName||p.sourceEnName||p.id)).join(" · ")+'</p><details><summary>현재 병종에 직접 허용된 훈련 '+links.direct.length+'종 (조건 충족 별도)</summary>'+buttons(links.direct)+'</details><details><summary>이 병종으로 변경되는 변신 '+links.incoming.length+'종 (전환 가능성만)</summary>'+buttons(links.incoming)+'</details>'+(links.blocked.length?'<details><summary>직접 허용 목록에 있으나 명시적 금지·내부 연구 조건 '+links.blocked.length+'종</summary>'+buttons(links.blocked)+'</details>':'');
  }
+ function mountProfileRoutes(){
+  const host=document.createElement("div");
+  host.id="canonicalProfileRoutes";
+  bodyEl.append(host);
+  mountStructuralRoutes(host,data,arr(data.profiles).filter(p=>p.soldierType===bodySelect.value));
+ }
+ const renderBodyWithRoutes=()=>{renderBody();mountProfileRoutes();};
  function renderMatches(){
   const q=search.value.trim().toLocaleLowerCase();
   const rows=rules.filter(t=>[t.id,t.koName,t.enName].some(x=>String(x||"").toLocaleLowerCase().includes(q)));
   matches.innerHTML='<p>'+rows.length+' / '+rules.length+'종</p>'+buttons(rows);
  }
- bodySelect.addEventListener("change",renderBody);search.addEventListener("input",renderMatches);
+ bodySelect.addEventListener("change",renderBodyWithRoutes);search.addEventListener("input",renderMatches);
  root.addEventListener("click",e=>{const b=e.target.closest?.("[data-canonical-training]");if(!b)return;const id=b.dataset.canonicalTraining;if(typeof openTraining==="function")openTraining(id);});
- anchor.before(root);renderBody();renderMatches();
+ anchor.before(root);renderBodyWithRoutes();renderMatches();
 }
