@@ -43,7 +43,7 @@ jobs:
       - run: node --check public/research-v2/forward/forward-app.js
       - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs
       - name: Produce new resource-linked research paths
-        run: node tools/expand-resource-research-forward.mjs --seeds=20 --rounds=12 --trials=10 --out=public/research-v2/forward/resource-expansions.json
+        run: node tools/expand-resource-research-forward.mjs --seeds=24 --rounds=12 --trials=10 --scan-limit=96 --out=public/research-v2/forward/resource-expansions.json
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production

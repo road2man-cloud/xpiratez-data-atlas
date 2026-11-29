@@ -3,6 +3,7 @@
 // Purchases and construction are conditional ordinary-effort assumptions;
 // deterministic manufacture uses the existing stock/funds replay.
 import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
+import {planEventGrant,validateEventGrant,fixedEventAllowance} from './event-material-core.js';
 const arr=x=>Array.isArray(x)?x:[];
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const own=(w,id)=>Number(w.items?.[id]||0);
@@ -22,10 +23,11 @@ function fixedRecipe(data,item,id){
     Array.isArray(r.requires)&&Array.isArray(r.requiresBaseFunc)&&plain(r.requiredItems)&&
     Object.values(r.requiredItems).every(safePositive)?r:null;
 }
-export function validateResourceEvidence(data,w,step){
+export function validateResourceEvidence(data,w,step,history=[]){
   const e=step.resourceEvidence;
   if(step.type!=='externalInputs'||step.assumption!==true||!step.reason||!plain(e)||
     !plain(step.items)||!Array.isArray(step.functions)||step.funds!=null||w.pendingFree)return false;
+  if(e.kind==='eventGrant')return validateEventGrant(data,w,step,history);
   if(e.kind==='purchase'){
     const s=data.itemSupply?.[e.item];
     return simplePurchase(s)&&e.cost===s.buyCost&&hasResearch(w,s.buyRequires)&&hasFunctions(w,s.buyRequiresBaseFunc)&&
@@ -50,13 +52,13 @@ export function validateFixedManufacture(data,w,step){
 // Pure proposal: unsuccessful alternatives cannot leak resources or funds
 // into the parent world. At most one shop sample per item per new suffix.
 // No recipe time, new cash, country selection, or event reward is invented.
-export function planResourceInputs(data,world,candidate,{usedPurchases=new Set(),maxDepth=4,maxActions=12}={}){
+export function planResourceInputs(data,world,candidate,{usedPurchases=new Set(),history=[],maxDepth=4,maxActions=12}={}){
   if(world.pendingFree||!['lab','repeat'].includes(candidate.kind))return null;
   const initial={world,steps:[],purchases:new Set(usedPurchases)};
   const facilities=Object.entries(data.baseFacilityFunctions||{}).sort(([a],[b])=>a.localeCompare(b,'en'));
   function apply(n,step){
     if(n.steps.length>=maxActions)return null;
-    if(step.type==='externalInputs'&&!validateResourceEvidence(data,n.world,step))return null;
+    if(step.type==='externalInputs'&&!validateResourceEvidence(data,n.world,step,[...history,...n.steps]))return null;
     if(step.type==='manufacture'&&!validateFixedManufacture(data,n.world,step))return null;
     const out=applyOriginWitnessStep(n.world,step,data);
     if(!out.ok)return null;
@@ -86,6 +88,8 @@ export function planResourceInputs(data,world,candidate,{usedPurchases=new Set()
     if(own(n.world,id)>=qty)return n;
     if(!safePositive(qty)||depth>maxDepth||seen.has(id))return null;
     const s=data.itemSupply?.[id];if(!s?.exists)return null;
+    const award=planEventGrant(data,n.world,[...history,...n.steps],id,qty-own(n.world,id));
+    if(award){const next=apply(n,award);if(next)return next;}
     if(simplePurchase(s)&&!n.purchases.has(id)&&qty-own(n.world,id)===1&&hasResearch(n.world,s.buyRequires)){
       const trial=ensureFunctions(n,s.buyRequiresBaseFunc);
       const next=trial&&apply(trial,{type:'externalInputs',items:{[id]:1},functions:[],assumption:true,
@@ -114,4 +118,20 @@ export function planResourceInputs(data,world,candidate,{usedPurchases=new Set()
     n=ensureItem(n,id,qty,new Set(),0);if(!n)return null;
   }
   return n;
+}
+
+// Cheap availability classification to avoid spending replay budget on
+// obviously impossible samples. It is a shortlist hint, not admission.
+export function sourcePotential(data,w,candidate,history=[]){
+  for(const id of Object.keys(candidate.missing?.items||{})){
+    const s=data.itemSupply?.[id];if(!s?.exists)return false;
+    if(fixedEventAllowance(data,w,history,id).length)continue;
+    if(simplePurchase(s)&&hasResearch(w,s.buyRequires))continue;
+    if(arr(s.manufacture).some(r=>fixedRecipe(data,id,r.id)&&hasResearch(w,r.requires)))continue;
+    return false;
+  }
+  for(const fn of candidate.missing?.functions||[]){
+    if(!Object.values(data.baseFacilityFunctions||{}).some(f=>arr(f.provides).includes(fn)&&hasResearch(w,f.research)))return false;
+  }
+  return true;
 }

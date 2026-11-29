@@ -36,3 +36,44 @@ test('resource extension actually acquires new research and retains seed',()=>{
  assert(out.world.researched.has('A'));assert(!out.newIds.includes('C'));
  assert(replayResourceSuffix(data,s.current(),out.suffix).ok);
 });
+
+import {fixedEventAllowance,planEventGrant} from '../public/research-v2/forward/event-material-core.js';
+const eventData={...data,researchRules:{...data.researchRules,E:{cost:0},C:{...data.researchRules.C,destroyItem:true}},
+  eventResearchSources:{E:[{event:'EV',choiceCount:1,scripts:[{script:'EV_SCRIPT',mode:'fixed',executionOdds:100}]}]},
+  itemSupply:{...data.itemSupply,UNKNOWN:{exists:true,buyCost:0,eventGrants:[{event:'EV',scriptIds:['EV_SCRIPT'],grants:[{mode:'every',count:1},{mode:'everyMulti',count:2},{mode:'randomMulti',count:99}]}]}}};
+test('fixed event rewards require an actual witnessed event and never count random rewards',()=>{
+ const s=newForwardSession(eventData);
+ assert.equal(fixedEventAllowance(eventData,s.current(),[],'UNKNOWN').length,0);
+ assert(s.append({type:'research',id:'A'}).ok);
+ assert(s.append({type:'eventResearch',event:'EV',script:'EV_SCRIPT',research:'E',assumeOutcome:true}).ok);
+ const prefix=s.history().map(x=>x.step);
+ assert.equal(fixedEventAllowance(eventData,s.current(),prefix,'UNKNOWN')[0].remaining,3);
+ assert.equal(fixedEventAllowance(eventData,s.current(),[],'UNKNOWN').length,0);
+ const c=candidate(s,'C'),p=planResourceInputs(eventData,s.current(),c,{history:prefix});
+ assert(p);assert.equal(p.steps[0].resourceEvidence.kind,'eventGrant');
+ assert.equal(p.steps[0].resourceEvidence.cap,3);
+ assert(replayResourceSuffix(eventData,s.current(),[...p.steps,c.step],prefix).ok);
+ assert(!replayResourceSuffix(eventData,s.current(),[...p.steps,c.step],[]).ok);
+ const forged={...p.steps[0],resourceEvidence:{...p.steps[0].resourceEvidence,sourceStep:0}};
+ assert(!s.append(forged).ok);
+ assert(s.append(p.steps[0]).ok);assert(s.append(c.step).ok);
+ assert.equal(s.current().items.UNKNOWN,0);
+ const history=s.history().map(x=>x.step);
+ assert.equal(fixedEventAllowance(eventData,s.current(),history,'UNKNOWN')[0].remaining,2);
+ const last=planEventGrant(eventData,s.current(),history,'UNKNOWN',2);
+ assert(s.append(last).ok);assert(!s.append(last).ok);
+});
+test('all earlier external inputs charge the fixed event allowance, including unknown attribution',()=>{
+ const s=newForwardSession(eventData);assert(s.append({type:'research',id:'A'}).ok);
+ assert(s.append({type:'externalInputs',items:{UNKNOWN:3},functions:[],reason:'legacy resource assumption',assumption:true}).ok);
+ assert(s.append({type:'eventResearch',event:'EV',script:'EV_SCRIPT',research:'E',assumeOutcome:true}).ok);
+ assert(s.append({type:'research',id:'C'}).ok);
+ assert.equal(fixedEventAllowance(eventData,s.current(),s.history().map(x=>x.step),'UNKNOWN').length,0);
+});
+test('resource search bypasses high-ranked unindexed specimens',()=>{
+ const bad=Object.fromEntries(Array.from({length:32},(_,i)=>['AA'+i,{cost:1,dependencies:['A'],needItem:true,neededItem:'ABSENT'+i}]));
+ const d={...data,researchRules:{...bad,...data.researchRules}},s=newForwardSession(d);
+ assert(s.append({type:'research',id:'A'}).ok);
+ const result=expandResourceWorld(d,s.current(),[{type:'research',id:'A'}],new Set(['A']),{rounds:1,trials:2});
+ assert(result.resourceTransactions===1);assert(result.newIds.length>0);
+});

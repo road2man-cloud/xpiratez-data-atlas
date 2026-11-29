@@ -35,3 +35,11 @@ node tools/expand-resource-research-forward.mjs --seeds=20 --rounds=12 --trials=
 ```
 
 기존 자료는 수정하지 않습니다. V5 묶음은 V3/V4 통합 부모 지문과 실제 itemSupply/baseFacilityFunctions 색인 지문에 묶입니다. 신규 경로는 원본 부모의 활성 연구를 유지하고 전체 이력을 다시 재생한 경우에만 생산합니다. 검색 예산 및 일반 노력 가정이 남으므로 완전성 인증이 아닙니다.
+
+## V6: 확정 이벤트 표본과 공급 가능 후보 우선 탐색
+
+V5 실행 결과: 17개 테스트 통과, 20개 seed에서 자원 연결 신규 경로 0건. V6는 공급 가능성의 사전 색인으로 접근 불가 후보가 상단을 점유하는 현상을 줄입니다. 최대 96개 공급 후보를 검사하며 실제 재생 가능한 거래가 정해진 탐색 쿼터를 채울 때까지 진행합니다. 신규 자원 연결이 없는 일반 후속 발견도 별도 BRIDGE_ONLY 경로로 생산·표시하고, 자원 연결 성과로 합산하지 않습니다.
+
+확정 이벤트 물품은 동일 경로의 앞선 eventResearch 발생 단계와 원본 eventGrants의 scriptIds/고정 every 또는 everyMulti 수량을 모두 확인합니다. 랜덤 수량은 포함하지 않습니다. 한 이벤트는 최대 한 번의 확정 수량만 인정하고, 동일 물품의 기존 모든 externalInputs를 보수적으로 차감하여 중복 지급을 막습니다. 이미 완료한 연구나 generatedEvents 플래그만으로 보상을 새로 만들지 않습니다. 이벤트 자체는 기존 재생의 조건부 발생 가정이며 실제 세이브의 보상 입수를 증명하지 않습니다. 미발생 이벤트, 다중 출처 수량 합산, 임무 아이템 보상, 연구 spawnedItem 지급은 이번 생산 차선에서 보류합니다.
+
+생산 명령: `node tools/expand-resource-research-forward.mjs --seeds=24 --rounds=12 --trials=10 --scan-limit=96 --out=public/research-v2/forward/resource-expansions.json`
