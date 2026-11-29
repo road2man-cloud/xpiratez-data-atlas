@@ -165,6 +165,16 @@ if(args.forwardManufacture==='1'){
  }
 }
 d.campaignAssets={sourceFingerprint:d.meta.source.metadataSha256,facilities,items,researchGrants,missionLoot,fixedItemEvents,deterministicManufacture};
+// V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
+let herbalistGoal=null;
+if(args.herbalistGoal==='1'){
+ if(args.forwardManufacture!=='1')throw Error('herbalist-goal-requires-manufacture-index');
+ const rawBytes=fs.readFileSync(path.join(rules,'Piratez_Transformations.rul'));
+ if(createHash('sha256').update(rawBytes).digest('hex')!==files['Piratez_Transformations.rul'])throw Error('herbalist-rule-changed-after-bootstrap');
+ const raw=yaml.load(rawBytes.toString('utf8'),{json:true})?.soldierTransformation?.find(t=>t.name==='STR_HERBALIST_TRAINING');
+ const {configureHerbalistGoal}=await import('./atlas-v71-herbalist-route.mjs');
+ herbalistGoal=configureHerbalistGoal(d,raw,research,files);
+}
 const {buildBlessingsRoute}=await import('./atlas-v62-blessings-route.mjs');
 const blessingsRoute=buildBlessingsRoute(d,events,eventScripts,items,files);
 d.campaignAssets.mixedEventRoutes={[blessingsRoute.event]:blessingsRoute};
@@ -222,7 +232,9 @@ if(args.forwardOut){
    eventRoutes.push({event,research:id,script:indexed,sourceSha256:files['Piratez_Events.rul'],timer:e.timer??null,timerRandom:e.timerRandom??null,points:e.points??0});
   }
  }
- const result=buildCampaignForwardTree(d,snapshot,{resume,eventRoutes,financeMode:args.forwardFinanceMode||'unlimited',allowSupplyExpansion:args.forwardAllowSupplyExpansion==='1',allowEventExpansion:args.forwardAllowEventExpansion==='1',monthScenario:args.forwardMonthScenario==='1',monthTwoScenario:args.forwardMonthTwoScenario==='1',monthFiveScenario:args.forwardMonthFiveScenario==='1',preferSupply:args.forwardPreferSupply!=='0',allowConstructionExpansion:args.forwardAllowConstructionExpansion==='1',focusFacilities:args.forwardFocusFacilities?.split(',')??[],focusFreeAwards:args.forwardFocusFreeAwards?.split(',')??[],samplePurchases:args.forwardPurchases==='1',fixedItems:args.forwardFixedItems==='1',construction:args.forwardConstruction==='1',manufacturing:args.forwardManufacture==='1',missions:args.forwardMissions==='1',manufactureFocus:args.forwardManufactureFocus||'all',supplyTargets:args.forwardSupplyTargets?args.forwardSupplyTargets.split(','):[],fixedEventFilter:args.forwardFixedEventFilter?args.forwardFixedEventFilter.split(','):null,focusNodes:args.forwardFocusNodes?args.forwardFocusNodes.split(',').map(Number):null,priorityResearch:args.forwardPriorityResearch?args.forwardPriorityResearch.split(','):[],priorityOnly:args.forwardPriorityOnly==='1',maxDepth:Number(args.forwardDepth??5),maxNodes:Number(args.forwardNodes??600),captainEvent:args.forwardCaptain==='1'?{event:'STR_CAPTAIN_PERSONALITY_TEST',script:'STR_CAPTAIN_PERSONALITY_TEST',research:'STR_CAPTAIN_PERSONALITY_TEST'}:null});
+ if(herbalistGoal&&(args.forwardManufactureFocus!=='supply'||args.forwardConstruction!=='1'))throw Error('herbalist-goal-requires-supply-and-construction');
+ const merge=(arg,extra)=>[...new Set([...(arg?arg.split(','):[]),...(extra||[])])];
+ const result=buildCampaignForwardTree(d,snapshot,{herbalistGoal,resume,eventRoutes,financeMode:args.forwardFinanceMode||'unlimited',allowSupplyExpansion:args.forwardAllowSupplyExpansion==='1'||!!herbalistGoal,allowEventExpansion:args.forwardAllowEventExpansion==='1',monthScenario:args.forwardMonthScenario==='1',monthTwoScenario:args.forwardMonthTwoScenario==='1',monthFiveScenario:args.forwardMonthFiveScenario==='1',preferSupply:args.forwardPreferSupply!=='0',allowConstructionExpansion:args.forwardAllowConstructionExpansion==='1',focusFacilities:merge(args.forwardFocusFacilities,herbalistGoal?.focusFacilities),focusFreeAwards:args.forwardFocusFreeAwards?.split(',')??[],samplePurchases:args.forwardPurchases==='1',fixedItems:args.forwardFixedItems==='1',construction:args.forwardConstruction==='1',manufacturing:args.forwardManufacture==='1',missions:args.forwardMissions==='1',manufactureFocus:args.forwardManufactureFocus||'all',supplyTargets:merge(args.forwardSupplyTargets,herbalistGoal?.supplyTargets),fixedEventFilter:args.forwardFixedEventFilter?args.forwardFixedEventFilter.split(','):null,focusNodes:args.forwardFocusNodes?args.forwardFocusNodes.split(',').map(Number):null,priorityResearch:merge(args.forwardPriorityResearch,herbalistGoal?.priorityResearch),priorityOnly:args.forwardPriorityOnly==='1',maxDepth:Number(args.forwardDepth??5),maxNodes:Number(args.forwardNodes??600),captainEvent:args.forwardCaptain==='1'?{event:'STR_CAPTAIN_PERSONALITY_TEST',script:'STR_CAPTAIN_PERSONALITY_TEST',research:'STR_CAPTAIN_PERSONALITY_TEST'}:null});
  const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
  fs.writeFileSync(args.forwardOut+'.tmp',content);fs.renameSync(args.forwardOut+'.tmp',args.forwardOut);
  console.log(JSON.stringify(result.summary));process.exit(0);
