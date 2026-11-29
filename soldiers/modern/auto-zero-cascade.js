@@ -209,7 +209,7 @@ export function inspectInvariantAutoZeroCascade(data,sourceId,initial={},opts={}
   const limit=8;
   if(unknown.length>limit)return {kind:"unverified",source:sourceId,
     reason:"미확인 기지 기능 조합 수가 완전 탐색 제한을 초과",unknownFunctions:unknown};
-  let representative=null,signature=null;
+  let representative=null,signature=null,orderSignature=null,chronologyInvariant=true;
   const variants=2**unknown.length;
   for(let mask=0;mask<variants;mask++){
     const functions=new Set(initial.baseFunctions);
@@ -228,13 +228,20 @@ export function inspectInvariantAutoZeroCascade(data,sourceId,initial={},opts={}
         reason:"국가·지역 기지 기능에 따라 실제 자동 연구 완료·폐쇄 결과가 달라짐",
         unknownFunctions:unknown,variantCount:variants};
     signature=stateSignature;
+    // Equality of the terminal flags is weaker than equality of the
+    // completion ledger. A branch may discover and then close a topic.
+    const sequenceSignature=JSON.stringify(result.steps.map(s=>[
+      s.id,s.kind,s.queuedBy,s.disabledWhenPopped,s.disables,s.reenables,s.freeRewardPending]));
+    if(orderSignature!==null&&sequenceSignature!==orderSignature)chronologyInvariant=false;
+    if(orderSignature===null)orderSignature=sequenceSignature;
     if(!representative)representative=result;
   }
-  return {...representative,invariantAcrossBaseFunctions:true,
+  return {...representative,invariantAcrossBaseFunctions:true,chronologyInvariant,
     unknownFunctions:unknown,variantCount:variants,
     notices:[...representative.notices,
       "기지 기능 "+unknown.length+"종의 가능한 "+variants+
-      "개 조합 모두 동일한 최종 연구·폐쇄 상태 (원천 완료 자체는 별도 증빙)"]};
+      "개 조합 모두 동일한 최종 연구·폐쇄 상태 (원천 완료 자체는 별도 증빙)",
+      ...(chronologyInvariant?[]:["기지 기능 조합별 자동 연구의 중간 처리 순서·경로 불일치"])]};
 }
 export function inspectAutoZeroSourcesForTransform(data,transformId,start={},opts={}){
   const row=arr(data?.transformations).find(x=>x.id===transformId);

@@ -37,7 +37,11 @@ export function matchCompletionSequence(history,requested,name=x=>x){
 
 function eventLabel(e){
  if(e.kind==='unordered-cascade')return '자동 연구 내부 순서 미확정';
- if(e.kind==='free-pending')return '무료 지급 대기 ('+arr(e.choices).length+'개 · '+(e.phase==='before-source'?'원천 완료 전':'원천 완료 후')+')';
+ if(e.kind==='source-blocked')return '원천 연구 완료 거부 (폐쇄)';
+ if(e.kind==='free-pending'){
+  const tickets=arr(e.choices).length,topics=new Set(arr(e.choices)).size;
+  return '무료 지급 대기 ('+topics+'종'+(e.sequential?' · 순차 지급':tickets!==topics?' · 추첨권 '+tickets+'개':' · 추첨')+' · '+(e.phase==='before-source'?'원천 완료 전':'원천 완료 후')+')';
+ }
  if(e.kind==='auto-zero')return '자동 연구 완료';
  if(e.kind==='repeat')return '반복 연구 처리';
  return ({event:'이벤트 지급 연구 완료',mission:'임무 보상 연구 완료',free:'무료 지급 연구 완료',
