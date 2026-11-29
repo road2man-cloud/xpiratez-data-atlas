@@ -34,7 +34,7 @@ const current=extract(v63,0,5),ref62=extract(v62,0,5);
 const P0=clone(current.positions),P=clone(current.positions),N=clone(current.normals),
  C=clone(current.colors),I=current.indices;
 if(!C.length||ref62.positions.length!==933||P.length!==951||
-   I.length!==1870*3||report62.anatomicalPatches?.length!==8)
+   I.length!==1888*3||report62.anatomicalPatches?.length!==8)
  throw Error('Incorrect V63/V62 main primitive size or anatomical patch registry');
 const sourceFeatureStart=ref62.positions.length-7*report62.anatomicalPatches.length;
 if(sourceFeatureStart!==877)throw Error('Unexpected 8-feature V62 append offset');
