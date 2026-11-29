@@ -1,0 +1,29 @@
+{
+  "version": "V44",
+  "sourceSHA256": "fb9170fd7361668a8b4c6021fd3c320fcbb073bd7165ee47f7e2803f60a2f2a1",
+  "outputSHA256": "1db92dedc7b89e80dd6435fa7d353c14c75a723b992bb85824b3cf8cce7bdcca",
+  "outputBytes": 7118976,
+  "source": "V38 original smooth continuous garment silhouette",
+  "originalVertices": 3257,
+  "outputVertices": 47990,
+  "originalTriangles": 5832,
+  "outputTriangles": 93312,
+  "modifiedVertices": 20567,
+  "maxDisplacementMeters": 0.0109221381088843,
+  "sculptedRegionVertices": {
+    "chest": 763,
+    "areola": 17,
+    "nipple": 1,
+    "pelvis": 17254,
+    "inner": 5153
+  },
+  "preservedRigJoints": 63,
+  "addedPrimitives": 0,
+  "donorN21Copied": false,
+  "originalMaterial18": "R36HW_V44_V38_DIRECT_ADULT_SKIN",
+  "notes": [
+    "V38 geometry is used directly; old garment texture removed",
+    "Two global midpoint subdivision passes avoid T junctions",
+    "Native S2 visual and animation QA not yet performed"
+  ]
+}
