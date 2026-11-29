@@ -55,12 +55,15 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   const opt=(sel,value,txt)=>{const e=el(sel,'option',txt);e.value=String(value);return e;};
   const label=id=>name(id)+' · '+id;
   const stepText=s=>s.type==='externalInputs'?'외부 자원 확보 가정: '+[...(s.functions||[]),...Object.entries(s.items||{}).map(([k,v])=>name(k)+' ×'+v)].join(', '):
-    (s.type==='freeResearch'?'무료 지급: ':'연구 단계: ')+label(s.research||s.id||s.type);
+    s.type==='campaignContext'?'시작 난이도 가정: '+s.difficulty:
+    (s.type==='freeResearch'?'무료 지급: ':s.type==='eventResearch'?'이벤트 지급 가정: ':s.type==='missionResearch'?'임무 승리 가정: ':'연구 단계: ')+label(s.research||s.id||s.type)+(s.event||s.deployment?' · 출처 '+(s.event||s.deployment)+' / '+s.script:'');
   el(host,'h2','시작 연구별 생산 경로');
   el(host,'p','저장된 시간순 경로를 탐색합니다. 경로 생산과 실제 게임 인증은 다르며 미탐색 분기는 불가능 판정이 아닙니다.');
   const sources=field(host,'생산 묶음','select');
   opt(sources,'root-routes-batch-004.json','4차 일반 경로 · 288노드');
   opt(sources,'root-routes-shop-001.json','SHOP 조건부 경로 · 24노드');
+  opt(sources,'root-routes-awards-001.json','이벤트 보상 조건부 경로 · 12노드');
+  opt(sources,'root-routes-mission-001.json','임무 승리 조건부 경로 · 24노드');
   opt(sources,'root-routes-batch-003.json','3차 일반 경로 · 이전 체크포인트');
   const status=el(host,'p','생산 묶음 미로딩');status.setAttribute('aria-live','polite');
   const controls=el(host,'div');controls.hidden=true;
