@@ -49,7 +49,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
   const data=source.catalog?engine.prepareForwardData(source.data,source.catalog):source.data;
   let result=kind==='research'?engine.produceLogicalResearchRoute(goals[0],data):engine.produceLogicalResearchGroups([{label:'제조식 동시 활성 연구 요구',ids:goals}],data);
   if(sourceVersion==='v.o1.1.1')result=truncateLegacy(result,data.researchRules,goals);
-  engine.renderLogicalResearchRoute(output,result,source.name,data.researchRules);
+  engine.renderLogicalResearchRoute(output,{...result,scope:kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,data.researchRules);
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
  });
  return panel;
