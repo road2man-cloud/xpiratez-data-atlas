@@ -57,29 +57,60 @@ if(ROOT){
   const triggerList=o=>Object.entries(o||{}).map(([id,v])=>label(id)+" "+(v?"완료/보유 필요":"미완료/미보유 필요")).join(" · ");
   return '<div class="bs-conflict"><h4>간접 상호배제 원인</h4><p><strong>'+esc(label(b.choices.path))+' ↔ '+esc(label(r.forcedPrerequisite))+'</strong> : 원본 연구의 양방향 disables가 확인되었습니다. 선택한 대의의 확인된 획득 경로에 농부 혁명이 필요합니다.</p><p><b>필수 선행 사슬:</b> '+chain.slice().reverse().map(id=>'<span title="'+esc(id)+'">'+esc(label(id))+'</span>').join(" → ")+'</p><details class="bs-note"><summary>원본 규칙과 위대한 대의 이벤트 조건</summary><p>원본 일치 룰셋 파일 '+fmt(ev.hashMatches)+'개. 대의 획득 이벤트 <code>'+esc(g.name)+'</code> · '+esc(triggerList(g.originalScriptResearchTriggers))+' · 시설 '+esc(triggerList(g.originalScriptFacilityTriggers))+' · 자금 최소 '+fmt(g.originalRequiredMinimumFunds)+' · 점수 최소 '+fmt(g.originalRequiredMinimumScore)+' · 자금 변화 '+fmt(g.originalOneTimeEventFundsDelta)+'</p><ul>'+edges.map(x=>'<li>'+esc(label(x.from))+'에 '+esc(label(x.to))+' 필요 · <code>'+esc(x.file)+':'+fmt(x.line)+'</code></li>').join("")+'<li>위대한 대의 이벤트/스크립트: <code>Piratez_Events.rul:'+fmt(g.eventSourceLine)+' / '+fmt(g.eventScriptSourceLine)+'</code></li></ul><p>현재 확인된 직접 재개방 규칙: 선택 진로 '+fmt(pair.originalDirectReenableResearchRulesForChosen.length)+'건 · 농부 진로 '+fmt(pair.originalDirectReenableResearchRulesForForced.length)+'건. 미발견 간접 지급·재개방이나 엔진 동작이 남아 있으므로 게임 전체 불가능 판정은 아닙니다.</p></details></div>';
  }
- function researchExtensionDetail(id){
+ // Reconstruct the selected branch from the foundation state with the same
+ // chronological engine as the existing research and soldier DBs.
+ // The original extension suffix remains in the registry, not a verified timeline.
+ let branchChronologyInputs;
+ function branchChronologyGroups(b,r){
+  const groups=(b.captain||[]).filter(Boolean).map(id=>({label:"선장 연구 이정표",ids:[id]}));
+  const choices=["path","cause","codex","queen"].map(k=>b.choices?.[k]).filter(Boolean);
+  if(choices.length)groups.push({label:"선택 분기의 동시 활성 연구",ids:[...new Set(choices)]});
+  if(r){
+   if(!Array.isArray(r.requested)||!r.requested.length)throw Error("후속 요구 연구 목록 미연결");
+   groups.push({label:"분기 유지 및 후속 요구 연구",ids:[...new Set([...choices,...r.requested])]});
+  }
+  if(!groups.length)throw Error("선택 분기 연구 목표 미연결");
+  return groups;
+ }
+ const chronologyAttributes=(b,id=null)=>' data-branch-chronology="'+esc(b.id)+'"'+(id===null?'':' data-extension="'+esc(id)+'"');
+ const chronologyHost=()=>'<p class="bs-sub">게임 시작부터 같은 연구 상태에서 분기·요구 연구를 재구성합니다. 원본 후속 행동이나 육성 수치의 재인증이 아닙니다.</p><div data-branch-chronology-output>상세를 열면 순방향 재생합니다.</div>';
+ ROOT.addEventListener("toggle",async ev=>{
+  const d=ev.target;
+  if(!d.matches?.("details[data-branch-chronology]")||!d.open||d.dataset.started)return;
+  const output=d.querySelector("[data-branch-chronology-output]");if(!output)return;
+  d.dataset.started="true";output.textContent="공통 순방향 연구경로 재생 중…";
+  try{
+   if(!branchChronologyInputs)branchChronologyInputs=Promise.all([
+    import("./soldiers/modern/logical-research-route.js?v=20261130-branch-live-4"),
+    loadRuntime(new URL("./data/soldier-source-catalog.json",import.meta.url).href),
+    modern||loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href)
+   ]).catch(e=>{branchChronologyInputs=null;throw e;});
+   const [engine,catalog,data]=await branchChronologyInputs;
+   if(!d.isConnected)return;
+   const b=db.branches.find(x=>x.id===d.dataset.branchChronology);
+   const r=d.hasAttribute("data-extension")?db.researchHistoryDetails?.[d.dataset.extension]:null;
+   if(!b||(d.hasAttribute("data-extension")&&!r))throw Error("분기 또는 후속 요구 연구 원장 미연결");
+   engine.mountLogicalResearchRoute(output,data,branchChronologyGroups(b,r),label,catalog);
+  }catch(e){delete d.dataset.started;output.textContent="미해결 경로: "+e.message;}
+ },true);
+ function researchExtensionDetail(id,b){
   const r=db.researchHistoryDetails?.[id];if(!r)return "";
-  const action=a=>{
-   if(a.type==="research")return "연구: "+label(a.id);
-   if(a.type==="freeResearch")return "무료 연구: "+label(a.research)+" ← "+label(a.source)+(a.assumeOutcome?" (결과 가정)":"");
-   if(a.type==="missionResearch")return "임무 연구: "+label(a.research)+" · "+label(a.deployment||a.script)+(a.assumeOutcome?" (결과 가정)":"");
-   if(a.type==="eventResearch")return "이벤트 연구: "+label(a.research||a.id)+" · "+label(a.event||a.eventScript||a.script)+(a.assumeOutcome?" (결과 가정)":"");
-   if(a.type==="externalInputs")return "외부 공급 가정: "+[...Object.entries(a.items||{}).map(([k,v])=>label(k)+" ×"+v),...(a.functions||[]).map(label),...(a.funds?["자금 "+a.funds]:[])].join(" · ");
-   return a.type+" · "+label(a.research||a.id||a.source||a.deployment||a.script);
-  };
-  return '<details class="bs-note"><summary>'+esc(label(r.goal))+' · '+(r.allRequestedActive?"요청 연구 공존":"일부 연구 미해결")+' · 추가 행동 '+fmt(r.newSteps)+'개</summary><p>필요 연구: '+list(r.requested)+'<br>활성: '+list(r.completed)+'<br>미활성: '+list(r.missing)+'</p>'+(r.targetSequence?.length?'<p>목표 육성 순서: '+esc(r.targetSequence.map(label).join(" → "))+'</p>':"")+'<p>출발 연구 이력: <code>'+esc(r.baseHistoryId)+'</code> · '+(r.baseIndexed?"기존 이력 색인 연결":"재구성 출발점 (독립 색인 없음)")+' · 외부 공급 가정 '+fmt(r.externalSupplyAssumptions)+'회</p><ol start="'+(r.baseStepCount+1)+'">'+r.actions.map(a=>'<li>'+esc(action(a))+'</li>').join("")+'</ol><p class="bs-sub">조건부 연구 행동 재생 자료이며 훈련·실제 게임 달성을 인증하지 않습니다.</p></details>';
+  return '<details class="bs-note"'+chronologyAttributes(b,id)+'><summary>'+esc(label(r.goal))+' · 원장 기록 '+(r.allRequestedActive?"요청 연구 공존":"일부 연구 미해결")+' · 추가 행동 '+fmt(r.newSteps)+'개</summary><p>필요 연구: '+list(r.requested)+'<br>원장 기록 활성: '+list(r.completed)+'<br>원장 기록 미활성: '+list(r.missing)+'</p>'+(r.targetSequence?.length?'<p>목표 육성 순서: '+esc(r.targetSequence.map(label).join(" → "))+'</p>':"")+'<p>출발 연구 이력 ID: <code>'+esc(r.baseHistoryId)+'</code> · 원본 후속 행동 '+fmt(r.newSteps)+'개 (원장 보존)</p>'+chronologyHost()+'</details>';
  }
  function branchExtensionDetails(b){
   const ids=(b.researchExtensions||[]).filter(id=>db.researchHistoryDetails?.[id]);
   if(!ids.length)return "";
-  return '<details class="bs-note"><summary>추가 연구 이력 '+fmt(ids.length)+'개 · 연구·공급 행동 순서</summary>'+ids.map(researchExtensionDetail).join("")+'</details>';
+  return '<details class="bs-note"><summary>추가 연구 이력 '+fmt(ids.length)+'개 · 시간순 재생</summary>'+ids.map(id=>researchExtensionDetail(id,b)).join("")+'</details>';
+ }
+ function branchChronologyMarkup(b){
+  return '<details class="bs-note"'+chronologyAttributes(b)+'><summary>게임 시작부터 시간순 연구경로</summary>'+chronologyHost()+'</details>';
  }
  function branchDescription(b){
   if(!b)return "";
   const ep=db.eventProfiles[b.eventProfile];
   const saint=b.saintBlockedByPussy?"PUSSY 완료 뒤 성자 이벤트 음성 조건과 충돌. 성자 선취득 경유는 별도 확인 필요.":"성자는 발상 4종·선장 일지 01 등 추가 조건 필요. 자동 지급 아님.";
   const detail=ep?'<details class="bs-note"><summary>조건부 선장 이벤트 보상 '+fmt(ep.count)+'개 · 연구 보상 '+fmt(ep.research)+'개 · 아이템 보상 '+fmt(ep.items)+'개</summary><div class="bs-event-list">'+ep.ids.map(id=>{const x=db.eventCatalogue[id];if(!x)return "";const r=x.reward||{};return '<details><summary>'+esc(x.name)+' <small>'+esc(x.id)+'</small> · '+(x.compatible?"조건부 후보":"현재 뿌리 조건 충돌")+'</summary><p>연구 보상: '+(r.research||[]).map(v=>esc(v.name||v.id)).join(" · ")+'</p><p>확정 지급품(이벤트 발생 가정): '+(r.guaranteedItems||[]).map(v=>esc(v.name||v.id)+" ×"+fmt(v.qty)).join(" · ")+'</p><p>현금 '+fmt(r.funds)+' · 점수 '+fmt(r.points)+'</p>'+x.scripts.map(s=>'<p><code>'+esc(s.scriptId)+'</code> · '+esc(s.status)+'<br>필요: '+list(s.requiredResearch)+'<br>미완료 필요: '+list(s.forbiddenResearch)+'</p>').join("")+'</details>';}).join("")+'</div></details>':"<p>이 분기의 이벤트 보상 상세는 아직 연결되지 않았습니다.</p>";
-  return '<h3>'+esc(branchName(b))+'</h3><p><a href="'+esc(new URL("./soldiers/modern/?group=routes&a="+encodeURIComponent(b.id)+"#branchCompare",import.meta.url).href)+'">이 분기와 다른 분기의 실제 육성 경로 비교 →</a></p><p><b>'+esc(status(b))+'</b> · 조건부 연구 이력 '+fmt(b.historyCount)+'개. '+(b.sourceRootConflict?"현재 원천 모델의 충돌이며 모든 우회 경로를 배제한 불가능 증명이 아닙니다.":"연구 이력은 실제 게임 진행·훈련 인증이 아닙니다.")+'</p><p>'+esc(saint)+'</p><p>원천 충돌 연구: '+list(b.blockedRoots)+' · 조건부 차단 훈련 연구: '+list(b.blockedResearch)+'</p>'+(b.chronology?'<p>연구 순서 조건부 재생: '+(b.chronology.root?"뿌리 연구 통과":"미완결")+' · 주요 병목 '+esc(label(b.chronology.blocker))+'</p>':'<p>1,520개 이전 연구 순서 모델의 직접 대응 없음.</p>')+rootConflictDetail(b)+branchExtensionDetails(b)+branchOriginBaselineMarkup(db,b)+populationBranchMarkup(db,b)+detail;
+  return '<h3>'+esc(branchName(b))+'</h3><p><a href="'+esc(new URL("./soldiers/modern/?group=routes&a="+encodeURIComponent(b.id)+"#branchCompare",import.meta.url).href)+'">이 분기와 다른 분기의 실제 육성 경로 비교 →</a></p><p><b>'+esc(status(b))+'</b> · 조건부 연구 이력 '+fmt(b.historyCount)+'개. '+(b.sourceRootConflict?"현재 원천 모델의 충돌이며 모든 우회 경로를 배제한 불가능 증명이 아닙니다.":"연구 이력은 실제 게임 진행·훈련 인증이 아닙니다.")+'</p><p>'+esc(saint)+'</p><p>원천 충돌 연구: '+list(b.blockedRoots)+' · 조건부 차단 훈련 연구: '+list(b.blockedResearch)+'</p>'+(b.chronology?'<p>연구 순서 조건부 재생: '+(b.chronology.root?"뿌리 연구 통과":"미완결")+' · 주요 병목 '+esc(label(b.chronology.blocker))+'</p>':'<p>1,520개 이전 연구 순서 모델의 직접 대응 없음.</p>')+rootConflictDetail(b)+branchChronologyMarkup(b)+branchExtensionDetails(b)+branchOriginBaselineMarkup(db,b)+populationBranchMarkup(db,b)+detail;
  }
  function valueCell(pid,i,chosen=null){
   const p=db.profiles[pid],id=chosen||p?.best[i],w=db.witnesses[id],v=w?.vector[i];
