@@ -1,0 +1,200 @@
+{
+  "version": "V65",
+  "sourceV64SHA256": "b4c3969f536ec8c2cee094a474f77ed5549b33d1afd71322d6b9e60d8886de5a",
+  "sourceSpriteSHA256": "6b7efbd519abb09503ce4817a39ea7f02366e5acfc16717bcf15aba49e40f99e",
+  "rawOutputSHA256": "2299ab22559204d4d20fd96fe5d95bb421fec73da49d4364793079b1ba54e055",
+  "bytes": 426756,
+  "originalTriangles": 2098,
+  "finalTriangles": 2098,
+  "jointCount": 63,
+  "armDegrees": 38,
+  "legDegrees": 12,
+  "baselineSilhouette": {
+    "meanAbsoluteSilhouetteErrorPx": 13.079323000891659,
+    "sampledWeightedEndpoints": 72.5,
+    "armErrorSumPx": 325.50152976848716,
+    "legErrorSumPx": 218.14371359708116
+  },
+  "generatedSilhouette": {
+    "meanAbsoluteSilhouetteErrorPx": 7.846850920958412,
+    "sampledWeightedEndpoints": 72.5,
+    "armErrorSumPx": 255.7815295387303,
+    "legErrorSumPx": 57.6565956857643
+  },
+  "candidateTrials": [
+    {
+      "arm": 38,
+      "leg": 12,
+      "meanAbsoluteSilhouetteErrorPx": 7.846850920958412,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 255.7815295387303,
+      "legErrorSumPx": 57.6565956857643
+    },
+    {
+      "arm": 38,
+      "leg": 8,
+      "meanAbsoluteSilhouetteErrorPx": 8.124523864802827,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 259.0368428785272,
+      "legErrorSumPx": 72.00953023581515
+    },
+    {
+      "arm": 38,
+      "leg": 16,
+      "meanAbsoluteSilhouetteErrorPx": 8.613404884662053,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 252.5921447087655,
+      "legErrorSumPx": 91.74157070503892
+    },
+    {
+      "arm": 44,
+      "leg": 12,
+      "meanAbsoluteSilhouetteErrorPx": 8.814259884812603,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 294.7466128050796,
+      "legErrorSumPx": 57.6565956857643
+    },
+    {
+      "arm": 44,
+      "leg": 8,
+      "meanAbsoluteSilhouetteErrorPx": 9.091932828657017,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 298.0019261448765,
+      "legErrorSumPx": 72.00953023581515
+    },
+    {
+      "arm": 44,
+      "leg": 16,
+      "meanAbsoluteSilhouetteErrorPx": 9.580813848516247,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 291.5572279751148,
+      "legErrorSumPx": 91.74157070503892
+    },
+    {
+      "arm": 50,
+      "leg": 12,
+      "meanAbsoluteSilhouetteErrorPx": 9.734209516901567,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 331.8001396531073,
+      "legErrorSumPx": 57.6565956857643
+    },
+    {
+      "arm": 50,
+      "leg": 8,
+      "meanAbsoluteSilhouetteErrorPx": 10.011882460745982,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 335.0554529929042,
+      "legErrorSumPx": 72.00953023581515
+    },
+    {
+      "arm": 38,
+      "leg": 20,
+      "meanAbsoluteSilhouetteErrorPx": 10.135084951943693,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 249.2458008618379,
+      "legErrorSumPx": 161.3731490423841
+    },
+    {
+      "arm": 50,
+      "leg": 16,
+      "meanAbsoluteSilhouetteErrorPx": 10.500763480605208,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 328.6107548231425,
+      "legErrorSumPx": 91.74157070503892
+    },
+    {
+      "arm": 56,
+      "leg": 12,
+      "meanAbsoluteSilhouetteErrorPx": 10.59483309924443,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 366.4641450530284,
+      "legErrorSumPx": 57.6565956857643
+    },
+    {
+      "arm": 56,
+      "leg": 8,
+      "meanAbsoluteSilhouetteErrorPx": 10.872506043088848,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 369.7194583928253,
+      "legErrorSumPx": 72.00953023581515
+    },
+    {
+      "arm": 44,
+      "leg": 20,
+      "meanAbsoluteSilhouetteErrorPx": 11.102493915797881,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 288.2108841281872,
+      "legErrorSumPx": 161.3731490423841
+    },
+    {
+      "arm": 56,
+      "leg": 16,
+      "meanAbsoluteSilhouetteErrorPx": 11.361387062948074,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 363.2747602230636,
+      "legErrorSumPx": 91.74157070503892
+    },
+    {
+      "arm": 62,
+      "leg": 12,
+      "meanAbsoluteSilhouetteErrorPx": 11.385945079232275,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 398.32837758031644,
+      "legErrorSumPx": 57.6565956857643
+    },
+    {
+      "arm": 62,
+      "leg": 8,
+      "meanAbsoluteSilhouetteErrorPx": 11.663618023076692,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 401.5836909201133,
+      "legErrorSumPx": 72.00953023581515
+    },
+    {
+      "arm": 50,
+      "leg": 20,
+      "meanAbsoluteSilhouetteErrorPx": 12.022443547886844,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 325.2644109762149,
+      "legErrorSumPx": 161.3731490423841
+    },
+    {
+      "arm": 62,
+      "leg": 16,
+      "meanAbsoluteSilhouetteErrorPx": 12.152499042935919,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 395.13899275035163,
+      "legErrorSumPx": 91.74157070503892
+    },
+    {
+      "arm": 56,
+      "leg": 20,
+      "meanAbsoluteSilhouetteErrorPx": 12.88306713022971,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 359.928416376136,
+      "legErrorSumPx": 161.3731490423841
+    },
+    {
+      "arm": 62,
+      "leg": 20,
+      "meanAbsoluteSilhouetteErrorPx": 13.674179110217555,
+      "sampledWeightedEndpoints": 72.5,
+      "armErrorSumPx": 391.79264890342404,
+      "legErrorSumPx": 161.3731490423841
+    }
+  ],
+  "limbJointChanges": {
+    "R_UArm": -38,
+    "L_UArm": 38,
+    "R_Thigh": 12,
+    "L_Thigh": -12
+  },
+  "updatedPrimitives": 6,
+  "updatedVertices": 1104,
+  "rebasedInverseBindMatrices": 63,
+  "assumptions": [
+    "Orthographic front projection, estimated scale from sprite and GLB height",
+    "Only four limb rotations optimized; no guarantee original in-game pose uses the bind pose",
+    "S2 runtime deform and animation still require native engine test"
+  ]
+}
