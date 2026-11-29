@@ -1,0 +1,612 @@
+[
+  {
+    "primitive": 5,
+    "vertex": 87,
+    "displacementMm": 2.1793864761876094
+  },
+  {
+    "primitive": 5,
+    "vertex": 164,
+    "displacementMm": 3.6480895688672828
+  },
+  {
+    "primitive": 5,
+    "vertex": 165,
+    "displacementMm": 2.154225030776947
+  },
+  {
+    "primitive": 5,
+    "vertex": 167,
+    "displacementMm": 5.516646957235437
+  },
+  {
+    "primitive": 5,
+    "vertex": 168,
+    "displacementMm": 5.391436070247849
+  },
+  {
+    "primitive": 5,
+    "vertex": 169,
+    "displacementMm": 1.3704328089599405
+  },
+  {
+    "primitive": 5,
+    "vertex": 170,
+    "displacementMm": 1.424030981991852
+  },
+  {
+    "primitive": 5,
+    "vertex": 171,
+    "displacementMm": 6.6214151877660505
+  },
+  {
+    "primitive": 5,
+    "vertex": 172,
+    "displacementMm": 2.5493435552684693
+  },
+  {
+    "primitive": 5,
+    "vertex": 173,
+    "displacementMm": 8.460528293314177
+  },
+  {
+    "primitive": 5,
+    "vertex": 174,
+    "displacementMm": 5.5920840276644
+  },
+  {
+    "primitive": 5,
+    "vertex": 175,
+    "displacementMm": 1.8097135308971504
+  },
+  {
+    "primitive": 5,
+    "vertex": 176,
+    "displacementMm": 1.8438970033299926
+  },
+  {
+    "primitive": 5,
+    "vertex": 177,
+    "displacementMm": 1.8507842381685689
+  },
+  {
+    "primitive": 5,
+    "vertex": 179,
+    "displacementMm": 3.963068770194485
+  },
+  {
+    "primitive": 5,
+    "vertex": 180,
+    "displacementMm": 8.188290092587406
+  },
+  {
+    "primitive": 5,
+    "vertex": 181,
+    "displacementMm": 3.68634675721972
+  },
+  {
+    "primitive": 5,
+    "vertex": 182,
+    "displacementMm": 6.70770637909822
+  },
+  {
+    "primitive": 5,
+    "vertex": 183,
+    "displacementMm": 3.2893741594585366
+  },
+  {
+    "primitive": 5,
+    "vertex": 184,
+    "displacementMm": 8.569834042175064
+  },
+  {
+    "primitive": 5,
+    "vertex": 186,
+    "displacementMm": 8.685004907761606
+  },
+  {
+    "primitive": 5,
+    "vertex": 187,
+    "displacementMm": 1.4803975607675794
+  },
+  {
+    "primitive": 5,
+    "vertex": 189,
+    "displacementMm": 1.7259664476207417
+  },
+  {
+    "primitive": 5,
+    "vertex": 190,
+    "displacementMm": 5.592147625712301
+  },
+  {
+    "primitive": 5,
+    "vertex": 191,
+    "displacementMm": 8.68499704872891
+  },
+  {
+    "primitive": 5,
+    "vertex": 192,
+    "displacementMm": 6.443885163722231
+  },
+  {
+    "primitive": 5,
+    "vertex": 193,
+    "displacementMm": 0.7214646971027258
+  },
+  {
+    "primitive": 5,
+    "vertex": 194,
+    "displacementMm": 1.2089277029551002
+  },
+  {
+    "primitive": 5,
+    "vertex": 195,
+    "displacementMm": 5.399003645458993
+  },
+  {
+    "primitive": 5,
+    "vertex": 196,
+    "displacementMm": 5.927569170798155
+  },
+  {
+    "primitive": 5,
+    "vertex": 197,
+    "displacementMm": 0.0019325426470689908
+  },
+  {
+    "primitive": 5,
+    "vertex": 198,
+    "displacementMm": 1.6668309870059672
+  },
+  {
+    "primitive": 5,
+    "vertex": 199,
+    "displacementMm": 0.02212838116062054
+  },
+  {
+    "primitive": 5,
+    "vertex": 200,
+    "displacementMm": 6.347139291194518
+  },
+  {
+    "primitive": 5,
+    "vertex": 201,
+    "displacementMm": 1.4673865496577774
+  },
+  {
+    "primitive": 5,
+    "vertex": 202,
+    "displacementMm": 6.900490211730173
+  },
+  {
+    "primitive": 5,
+    "vertex": 203,
+    "displacementMm": 6.275061119249479
+  },
+  {
+    "primitive": 5,
+    "vertex": 204,
+    "displacementMm": 5.205698183409108
+  },
+  {
+    "primitive": 5,
+    "vertex": 205,
+    "displacementMm": 4.776114178917912
+  },
+  {
+    "primitive": 5,
+    "vertex": 206,
+    "displacementMm": 7.503819819865491
+  },
+  {
+    "primitive": 5,
+    "vertex": 207,
+    "displacementMm": 8.360444436017458
+  },
+  {
+    "primitive": 5,
+    "vertex": 208,
+    "displacementMm": 7.026875394972598
+  },
+  {
+    "primitive": 5,
+    "vertex": 209,
+    "displacementMm": 5.735148831220721
+  },
+  {
+    "primitive": 5,
+    "vertex": 210,
+    "displacementMm": 7.221009735589287
+  },
+  {
+    "primitive": 5,
+    "vertex": 211,
+    "displacementMm": 2.790393887306857
+  },
+  {
+    "primitive": 5,
+    "vertex": 212,
+    "displacementMm": 6.068256117394052
+  },
+  {
+    "primitive": 5,
+    "vertex": 213,
+    "displacementMm": 3.142663380883629
+  },
+  {
+    "primitive": 5,
+    "vertex": 214,
+    "displacementMm": 8.622866056250803
+  },
+  {
+    "primitive": 5,
+    "vertex": 215,
+    "displacementMm": 6.549776801316183
+  },
+  {
+    "primitive": 5,
+    "vertex": 220,
+    "displacementMm": 2.128094862648018
+  },
+  {
+    "primitive": 5,
+    "vertex": 224,
+    "displacementMm": 2.9580559755634437
+  },
+  {
+    "primitive": 5,
+    "vertex": 227,
+    "displacementMm": 1.9829405535180669
+  },
+  {
+    "primitive": 5,
+    "vertex": 228,
+    "displacementMm": 5.28030798958031
+  },
+  {
+    "primitive": 5,
+    "vertex": 229,
+    "displacementMm": 6.108588293138524
+  },
+  {
+    "primitive": 5,
+    "vertex": 230,
+    "displacementMm": 6.877158198763008
+  },
+  {
+    "primitive": 5,
+    "vertex": 231,
+    "displacementMm": 3.759753429447382
+  },
+  {
+    "primitive": 5,
+    "vertex": 232,
+    "displacementMm": 3.7340256472385662
+  },
+  {
+    "primitive": 5,
+    "vertex": 233,
+    "displacementMm": 2.414092872732177
+  },
+  {
+    "primitive": 5,
+    "vertex": 234,
+    "displacementMm": 0.8529974378901709
+  },
+  {
+    "primitive": 5,
+    "vertex": 248,
+    "displacementMm": 0.5222075609276197
+  },
+  {
+    "primitive": 5,
+    "vertex": 277,
+    "displacementMm": 1.9569915942669849
+  },
+  {
+    "primitive": 5,
+    "vertex": 278,
+    "displacementMm": 0.7451748378327203
+  },
+  {
+    "primitive": 5,
+    "vertex": 279,
+    "displacementMm": 2.2763500937951098
+  },
+  {
+    "primitive": 5,
+    "vertex": 280,
+    "displacementMm": 3.566999027558645
+  },
+  {
+    "primitive": 5,
+    "vertex": 281,
+    "displacementMm": 8.68502227951696
+  },
+  {
+    "primitive": 5,
+    "vertex": 282,
+    "displacementMm": 1.331183805424911
+  },
+  {
+    "primitive": 5,
+    "vertex": 283,
+    "displacementMm": 7.914960751088855
+  },
+  {
+    "primitive": 5,
+    "vertex": 284,
+    "displacementMm": 5.082577163579987
+  },
+  {
+    "primitive": 5,
+    "vertex": 285,
+    "displacementMm": 3.856788467887313
+  },
+  {
+    "primitive": 5,
+    "vertex": 286,
+    "displacementMm": 7.282719636791357
+  },
+  {
+    "primitive": 5,
+    "vertex": 287,
+    "displacementMm": 1.549727075648752
+  },
+  {
+    "primitive": 5,
+    "vertex": 288,
+    "displacementMm": 1.7196780640867848
+  },
+  {
+    "primitive": 5,
+    "vertex": 289,
+    "displacementMm": 8.685007354111864
+  },
+  {
+    "primitive": 5,
+    "vertex": 290,
+    "displacementMm": 1.5114070060979998
+  },
+  {
+    "primitive": 5,
+    "vertex": 291,
+    "displacementMm": 0.5583383025525713
+  },
+  {
+    "primitive": 5,
+    "vertex": 292,
+    "displacementMm": 0.8758727803175786
+  },
+  {
+    "primitive": 5,
+    "vertex": 294,
+    "displacementMm": 0.008096721141750907
+  },
+  {
+    "primitive": 5,
+    "vertex": 295,
+    "displacementMm": 5.156713611677454
+  },
+  {
+    "primitive": 5,
+    "vertex": 296,
+    "displacementMm": 6.987917959441011
+  },
+  {
+    "primitive": 5,
+    "vertex": 297,
+    "displacementMm": 8.315508194605792
+  },
+  {
+    "primitive": 5,
+    "vertex": 298,
+    "displacementMm": 8.685003071445104
+  },
+  {
+    "primitive": 5,
+    "vertex": 299,
+    "displacementMm": 8.685043910360692
+  },
+  {
+    "primitive": 5,
+    "vertex": 300,
+    "displacementMm": 1.9636427960926308
+  },
+  {
+    "primitive": 5,
+    "vertex": 301,
+    "displacementMm": 7.1378526098085
+  },
+  {
+    "primitive": 5,
+    "vertex": 303,
+    "displacementMm": 3.579084195528932
+  },
+  {
+    "primitive": 5,
+    "vertex": 304,
+    "displacementMm": 2.9111175491649175
+  },
+  {
+    "primitive": 5,
+    "vertex": 305,
+    "displacementMm": 2.14914522044193
+  },
+  {
+    "primitive": 5,
+    "vertex": 306,
+    "displacementMm": 0.10773059237929244
+  },
+  {
+    "primitive": 5,
+    "vertex": 307,
+    "displacementMm": 8.685009218328421
+  },
+  {
+    "primitive": 5,
+    "vertex": 308,
+    "displacementMm": 6.073524628941032
+  },
+  {
+    "primitive": 5,
+    "vertex": 309,
+    "displacementMm": 3.7150630755620733
+  },
+  {
+    "primitive": 5,
+    "vertex": 310,
+    "displacementMm": 0.9457363701337365
+  },
+  {
+    "primitive": 5,
+    "vertex": 311,
+    "displacementMm": 6.234219733303014
+  },
+  {
+    "primitive": 5,
+    "vertex": 312,
+    "displacementMm": 2.7562714732911826
+  },
+  {
+    "primitive": 5,
+    "vertex": 314,
+    "displacementMm": 8.658079371818076
+  },
+  {
+    "primitive": 5,
+    "vertex": 315,
+    "displacementMm": 8.68499571294214
+  },
+  {
+    "primitive": 5,
+    "vertex": 316,
+    "displacementMm": 8.66805730434188
+  },
+  {
+    "primitive": 5,
+    "vertex": 317,
+    "displacementMm": 7.1816970359833965
+  },
+  {
+    "primitive": 5,
+    "vertex": 318,
+    "displacementMm": 7.830081345685887
+  },
+  {
+    "primitive": 5,
+    "vertex": 319,
+    "displacementMm": 7.308412724627986
+  },
+  {
+    "primitive": 5,
+    "vertex": 320,
+    "displacementMm": 7.2935461946148195
+  },
+  {
+    "primitive": 5,
+    "vertex": 321,
+    "displacementMm": 6.390040142833421
+  },
+  {
+    "primitive": 5,
+    "vertex": 322,
+    "displacementMm": 5.2893436389195925
+  },
+  {
+    "primitive": 5,
+    "vertex": 323,
+    "displacementMm": 6.120689334366379
+  },
+  {
+    "primitive": 5,
+    "vertex": 324,
+    "displacementMm": 3.3549355887944525
+  },
+  {
+    "primitive": 5,
+    "vertex": 325,
+    "displacementMm": 5.890007900476517
+  },
+  {
+    "primitive": 5,
+    "vertex": 336,
+    "displacementMm": 0.5112978159700886
+  },
+  {
+    "primitive": 5,
+    "vertex": 337,
+    "displacementMm": 3.147309449841675
+  },
+  {
+    "primitive": 5,
+    "vertex": 339,
+    "displacementMm": 1.2988063951749231
+  },
+  {
+    "primitive": 5,
+    "vertex": 341,
+    "displacementMm": 1.5193383195099877
+  },
+  {
+    "primitive": 5,
+    "vertex": 342,
+    "displacementMm": 1.6254594857924871
+  },
+  {
+    "primitive": 5,
+    "vertex": 344,
+    "displacementMm": 0.16677742879915483
+  },
+  {
+    "primitive": 5,
+    "vertex": 374,
+    "displacementMm": 0.8404658981693918
+  },
+  {
+    "primitive": 5,
+    "vertex": 375,
+    "displacementMm": 2.2112295380260276
+  },
+  {
+    "primitive": 5,
+    "vertex": 376,
+    "displacementMm": 0.21929737487603895
+  },
+  {
+    "primitive": 5,
+    "vertex": 377,
+    "displacementMm": 4.0691397259813185
+  },
+  {
+    "primitive": 5,
+    "vertex": 379,
+    "displacementMm": 0.5289141943502411
+  },
+  {
+    "primitive": 5,
+    "vertex": 380,
+    "displacementMm": 1.5548168114130063
+  },
+  {
+    "primitive": 5,
+    "vertex": 381,
+    "displacementMm": 0.10305661774420627
+  },
+  {
+    "primitive": 5,
+    "vertex": 382,
+    "displacementMm": 0.95800098617983
+  },
+  {
+    "primitive": 5,
+    "vertex": 383,
+    "displacementMm": 2.2291501926088078
+  },
+  {
+    "primitive": 5,
+    "vertex": 384,
+    "displacementMm": 0.5100899385259282
+  }
+]
