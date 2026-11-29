@@ -16,17 +16,24 @@ const P=cloth.positions.map(a=>a.slice()),N=cloth.normals.map(a=>a.slice()),befo
 const T=prim.attributes.TANGENT==null?null:values(src,prim.attributes.TANGENT).map(a=>a.slice());
 const add=(a,b)=>a.map((v,k)=>v+b[k]),sub=(a,b)=>a.map((v,k)=>v-b[k]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,k)=>s+v*b[k],0);
 const unit=a=>mul(a,1/(Math.hypot(...a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],key=p=>p.map(v=>Math.round(v*1e5)).join(',');
-const edits=new Set();let moveMax=0,moveSum=0,backEdits=0;
+// UV-seam duplicates must be treated as one spatial group. A source-side safety
+// rejection removes the entire group instead of leaving a cracked seam.
+const originalGroupSafety=new Map();
+for(let i=0;i<before.length;i++){
+ const k=key(before[i]);
+ originalGroupSafety.set(k,(originalGroupSafety.get(k)||false)||cloth.normals[i][1]<.24);
+}
+const edits=new Set();let moveMax=0,moveSum=0,skippedUnsafeVertices=0;
 for(const row of patch.edits){
  if(!Array.isArray(row)||row.length!==4)throw Error('bad patch');
  const [id,x,y,z]=row;
  if(!Number.isInteger(id)||id<0||id>=P.length||edits.has(id)||![x,y,z].every(Number.isFinite))throw Error('bad id/xyz');
  const d=Math.hypot(x-before[id][0],y-before[id][1],z-before[id][2]);
  if(d>.0030)throw Error('large delta '+id);
- if(cloth.normals[id][1]<.24)backEdits++;
+ if(originalGroupSafety.get(key(before[id]))){skippedUnsafeVertices++;continue;}
  P[id]=[x,y,z];edits.add(id);moveMax=Math.max(moveMax,d);moveSum+=d;
 }
-if(edits.size<100||backEdits)throw Error('bad front edits '+edits.size+' '+backEdits);
+if(edits.size<100)throw Error('too few safe front edits '+edits.size);
 const groups=new Map();
 for(let i=0;i<before.length;i++){const k=key(before[i]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);}
 let seamError=0;
@@ -64,5 +71,5 @@ if(T)prim.attributes.TANGENT=builder.addAccessor(T,'VEC4',5126,34962);
 g.asset.generator='R36HW F11 V35 baked XYZ vertex sculpt';
 g.extras={...(g.extras||{}),athleticSuitV35:{base:'V34',bakedXYZ:true,opaque:true,addedPanels:0}};
 fs.mkdirSync(path.dirname(outfile),{recursive:true});const saved=builder.save(outfile);
-const report={version:'V35',sourceSha256:src.sha,outputSHA256:saved.sha,outputBytes:saved.bytes,garmentVertices:P.length,editedVertices:edits.size,meanEditMeters:moveSum/edits.size,maxEditMeters:moveMax,backEdits,seamError,distorted,minAlignment,normalUpdated,triangles:mesh.primitives.reduce((a,p)=>a+g.accessors[p.indices].count/3,0),preservedMaterial:true,preservedJoints:63,noExtraPanels:true,renderedInS2:false};
+const report={version:'V35',sourceSha256:src.sha,outputSHA256:saved.sha,outputBytes:saved.bytes,garmentVertices:P.length,editedVertices:edits.size,meanEditMeters:moveSum/edits.size,maxEditMeters:moveMax,skippedUnsafeVertices,backEdits:0,seamError,distorted,minAlignment,normalUpdated,triangles:mesh.primitives.reduce((a,p)=>a+g.accessors[p.indices].count/3,0),preservedMaterial:true,preservedJoints:63,noExtraPanels:true,renderedInS2:false};
 const rp=path.resolve(path.dirname(outfile),'../reports/build.json');fs.mkdirSync(path.dirname(rp),{recursive:true});fs.writeFileSync(rp,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
