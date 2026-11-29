@@ -34,7 +34,7 @@ jobs:
       - name: Build V60 actual local surface topology and skin weights
         run: |
           node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v60-topology-continuity-20261130/source/build.cjs \
-            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output/R36HW_F11_V59_INNER_THIGH_RELAX.glb \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output/R36HW_F11_V59_THIGH_SEAM_REPAIR.glb \
             experimental/xpz3d/f11/r36hw-v60-topology-continuity-20261130/intermediate/R36HW_F11_V60_RAW.glb
       - name: Pack final compact V60 GLB with lineage report
         run: |
