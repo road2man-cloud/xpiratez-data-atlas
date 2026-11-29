@@ -1,0 +1,34 @@
+{
+  "version": "V38",
+  "sourceSha256": "dae40a5d215081a4a8abcf4a31cb296c4ee05512214779132d86f93e389f021d",
+  "outputSha256": "fb9170fd7361668a8b4c6021fd3c320fcbb073bd7165ee47f7e2803f60a2f2a1",
+  "outputBytes": 1774516,
+  "authoredHandles": 21,
+  "appliedHandles": 20,
+  "ignoredHandles": [
+    1044
+  ],
+  "visitedMeshNodes": 1093,
+  "sculptedVertices": 523,
+  "allGarmentVertices": 3257,
+  "totalTriangles": 6900,
+  "appliedScale": 0.2,
+  "meanMoveMm": 0.10761512696019315,
+  "maxMoveMm": 0.36597384597308097,
+  "faceAlignment": {
+    "min": 0.9735065210593672,
+    "under90": 0,
+    "under95": 0,
+    "under98": 1,
+    "under99": 1
+  },
+  "uvSeamError": 0,
+  "normalUpdates": 645,
+  "maxNormalChangeDeg": 4.224259222125042,
+  "opaqueMaterialPreserved": true,
+  "originalRigJoints": 63,
+  "additionalGarmentPanels": 0,
+  "donorSkinCopied": false,
+  "renderedInS2": false,
+  "visualAccepted": false
+}
