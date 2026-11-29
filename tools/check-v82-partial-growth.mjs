@@ -1,0 +1,83 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const source='campaign-career-v82-herbalist-partial-growth.json',bytes=fs.readFileSync(source,'utf8').replace(/\r\n/g,'\n'),d=JSON.parse(bytes);
+const pub=JSON.parse(fs.readFileSync('public/soldiers/modern/herbalist-partial-v82.json'));
+const v81=JSON.parse(fs.readFileSync('campaign-career-v81-herbalist-birth-growth.json'));
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const canon=x=>x instanceof Set?[...x].sort().map(canon):x instanceof Map?Object.fromEntries([...x.entries()].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,v])=>[k,canon(v)])):Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
+const digest=x=>sha(JSON.stringify(canon(x)));
+assert.equal(pub.sourceSha256,sha(bytes));
+assert.equal(d.schema,'ATLAS_HERBALIST_PARTIAL_GROWTH_V1');
+assert.equal(d.summary.visited,1739);assert.equal(d.summary.rows,1376);assert.equal(d.summary.groups,439);
+assert.equal(d.summary.uniqueEffectiveVectors,252);assert.equal(d.summary.blockedTrainingAttempts,550);
+assert.equal(d.summary.duplicateStates,448);assert.equal(d.summary.missionGrowthActions,455);
+assert.equal(d.summary.maxMana,87);assert.equal(d.summary.scenarios,39);
+assert.equal(d.missionGrowthEvidence.extendedExperienceAwardSystem,true);
+assert.equal(d.missionGrowthEvidence.manaTrainingPrimary,true);
+assert.equal(d.missionGrowthEvidence.manaTrainingSecondary,true);
+assert.equal(d.missionGrowthEvidence.armorExtraSecondaryGrowthPercent,0);
+assert.equal(d.missionGrowthEvidence.armorId,'STR_NEKO_STS_UC');
+assert.deepEqual(d.missionGrowthEvidence.throwingExperienceWeapons,['STR_BOW_PRIMITIVE','STR_BOW','STR_JAVELINS','STR_STICK_GRENADE','STR_MOLOTOV','STR_FLASK_ACID']);
+assert.equal(d.prefixTrace.length,192);
+assert.equal(d.prefixTraceSha256,digest(d.prefixTrace));
+const key=g=>JSON.stringify([g.rank,g.cost,g.recoveryDays,g.raw,g.bonus,g.stats]);
+const old=new Set(v81.groups.filter(g=>g.birthBand==='min'&&g.growthCount===0).map(key));
+const baseline=d.groups.filter(g=>g.birthBand==='min'&&g.profile==='no-battle-growth');
+assert.equal(baseline.length,27);
+assert.deepEqual(new Set(baseline.map(key)),old);
+const groups=new Map(d.groups.map(g=>[g.id,g])),rows=new Map(d.rows.map(r=>[r.id,r]));
+assert.equal(groups.size,d.groups.length);
+assert.equal(rows.size,d.rows.length);
+assert.equal(d.groups.reduce((n,g)=>n+g.rowIds.length,0),d.rows.length);
+const seen=new Set();
+for(const g of d.groups){
+ assert.ok(g.rowIds.includes(g.representative));
+ for(const id of g.rowIds){assert.ok(!seen.has(id));seen.add(id);assert.equal(rows.get(id).groupId,g.id);}
+ const pg=pub.groups.find(x=>x.id===g.id);
+ assert.equal(pg.stateCount,g.rowIds.length);assert.deepEqual(pg.stats,g.stats);
+}
+assert.equal(seen.size,d.rows.length);
+for(const r of d.rows){
+ assert.equal(r.body,'STR_SOLDIER_NEKOMIMI_H');
+ assert.equal(r.history.STR_HERBALIST_TRAINING,1);
+ assert.equal(new Set(r.trainingIds).size,r.trainingIds.length);
+ assert.equal(r.missionCount,r.missionEvents.length);
+ assert.equal(r.materialReceipt.STR_APPLE.before-r.materialReceipt.STR_APPLE.after,10);
+ assert.equal(r.materialReceipt.STR_MEDI_KIT.before-r.materialReceipt.STR_MEDI_KIT.after,10);
+ assert.equal(r.materialReceipt.STR_SECTOWEED.before-r.materialReceipt.STR_SECTOWEED.after,10);
+ for(const e of r.missionEvents){
+  assert.ok(e.experience.throwing>0);
+  assert.equal(e.after.throwing-e.before.throwing,e.delta.throwing);
+  assert.equal(e.after.throwing-e.before.throwing,e.rolls.primary.throwing);
+  for(const k of ['tu','health','strength','stamina','mana'])assert.equal(e.delta[k]||0,0);
+  assert.equal(e.promoted,e.rankBefore===0);assert.equal(e.rankAfter,e.rankBefore+(e.promoted?1:0));
+ }
+}
+assert.equal(d.rows.filter(r=>r.birthBand==='min'&&r.profile==='no-battle-growth'&&r.trainingIds.includes('STR_ART_OF_TROUNCING')).length,0);
+const efficient=d.profiles.find(p=>p.id==='two-mission-efficient');
+assert.deepEqual(efficient.missions.map(m=>m.experience.throwing),[11,6]);
+assert.deepEqual(efficient.missions.map(m=>m.rolls.primary.throwing),[6,4]);
+assert.equal(efficient.missions.reduce((n,m)=>n+m.experience.throwing,0),17);
+const lowXp=d.profiles.find(p=>p.id==='three-mission');
+assert.deepEqual(lowXp.missions.map(m=>m.experience.throwing),[6,3,3]);
+assert.deepEqual(lowXp.missions.map(m=>m.rolls.primary.throwing),[4,3,3]);
+assert.equal(lowXp.missions.reduce((n,m)=>n+m.experience.throwing,0),12);
+const sample=rows.get('PG00050');
+assert.ok(sample);
+assert.deepEqual(sample.trainingIds,['STR_BASIC_FIREARMS_TRAINING','STR_ART_OF_TROUNCING','STR_HERBALIST_TRAINING']);
+assert.equal(sample.birthBand,'min');assert.equal(sample.profile,'two-mission-efficient');
+assert.equal(sample.missionCount,2);assert.equal(sample.finalRank,1);
+assert.equal(sample.cost,117000);assert.equal(sample.recoveryDays,68);
+assert.deepEqual(sample.missionEvents.map(e=>[e.experience.throwing,e.rolls.primary.throwing,e.before.throwing,e.after.throwing,e.promoted]),[[11,6,40,46,true],[6,4,46,50,false]]);
+const art=sample.suffix.find(s=>s.type==='transform'&&s.transform==='STR_ART_OF_TROUNCING');
+assert.deepEqual(Object.fromEntries(Object.entries(art.gate).map(([k,v])=>[k,v.before])),{reactions:73,firing:55,throwing:50,melee:60});
+assert.ok(Object.values(art.gate).every(v=>v.passed));
+const artRows=d.rows.filter(r=>r.birthBand==='min'&&r.profile==='two-mission-efficient'&&r.trainingIds.includes('STR_ART_OF_TROUNCING'));
+assert.equal(artRows.length,105);
+assert.equal(d.groups.filter(g=>g.birthBand==='min'&&g.profile==='two-mission-efficient'&&rows.get(g.representative).trainingIds.includes('STR_ART_OF_TROUNCING')).length,26);
+const s2=d.scenarios.find(s=>s.birthBand==='min'&&s.profile==='two-mission-efficient'&&s.rank===1&&s.missionCount===2);
+assert.equal(s2.groups,6);assert.equal(s2.rows,6);
+const s3=d.scenarios.find(s=>s.birthBand==='min'&&s.profile==='three-mission'&&s.rank===1&&s.missionCount===3);
+assert.equal(s3.groups,6);assert.equal(s3.rows,6);
+console.log('V82: source-bound partial debrief growth, exact V81 baseline, two/three-sortie threshold routes, training gates and public catalog OK');

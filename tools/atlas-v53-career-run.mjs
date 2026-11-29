@@ -293,7 +293,15 @@ if(args.careerOut){
  if(graph.academyRecoveryEvidence&&JSON.stringify(graph.academyRecoveryEvidence)!==JSON.stringify(d.campaignAssets.academyRecoveryEvidence))throw Error('academy-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
- if(args.herbalistBirthGrowth==='1'){
+ if(args.herbalistPartialGrowth==='1'){
+  const {buildDirectBirthEvidence}=await import('./atlas-v81-herbalist-birth-growth.mjs');
+  const {buildMissionGrowthEvidence,produceHerbalistPartialGrowth}=await import('./atlas-v82-herbalist-partial-growth.mjs');
+  if(args.financeMode&&args.financeMode!=='unlimited')throw Error('herbalist-partial-growth-unlimited-only');
+  if(!/^\d+$/.test(args.states||''))throw Error('herbalist-partial-growth-single-state-required');
+  d.campaignAssets.directBirthEvidence=buildDirectBirthEvidence({data:d,game,repo,yaml,files});
+  d.campaignAssets.missionGrowthEvidence=buildMissionGrowthEvidence({data:d,game,repo,yaml,files});
+  result=produceHerbalistPartialGrowth({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,targetState:Number(args.states),maxStates:Number(args.maxStates??30000)});
+ }else if(args.herbalistBirthGrowth==='1'){
   const {buildDirectBirthEvidence,produceHerbalistBirthGrowth}=await import('./atlas-v81-herbalist-birth-growth.mjs');
   if(args.financeMode&&args.financeMode!=='unlimited')throw Error('herbalist-birth-growth-unlimited-only');
   if(!/^\d+$/.test(args.states||''))throw Error('herbalist-birth-growth-single-state-required');
