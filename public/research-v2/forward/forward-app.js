@@ -59,6 +59,15 @@ function render(){
     const missing=c.missing,need=missing&&(Object.keys(missing.items).length||missing.functions.length);
     if(need){
       node(card,'p','미확보 표본·기지 기능: '+[...Object.keys(missing.items).map(label),...missing.functions].join(', '));
+      for(const item of Object.keys(missing.items||{})){
+        const v=session.purchase?.(item,missing.items[item]);if(!v?.ok)continue;
+        const line=node(card,'p','원본 기본 구매가 $'+v.total.toLocaleString('ko-KR'));
+        if(v.research.length)node(line,'span',' · 미완료 구매 연구: '+v.research.map(name).join(' / '));
+        if(v.functions.length)node(line,'span',' · 미확보 기지 기능: '+v.functions.join(' / '));
+        if(v.funds)node(line,'span',' · 부족 자금 $'+v.funds.toLocaleString('ko-KR'));
+        if(v.ready)button(line,'구매·배송 가정 재생',()=>advance(v.step)).disabled=!!guide;
+        else if(!v.research.length&&!v.functions.length&&v.funds)button(line,'부족 자금만 가정 (표본 미지급)',()=>advance({type:'externalInputs',items:{},functions:[],funds:v.funds,assumption:true,reason:'구매 자금 확보 가정; 실제 수익 경로 미검증'})).disabled=!!guide;
+      }
       button(card,'표본·기지 기능 확보 가정만 추가',()=>advance({type:'externalInputs',items:missing.items,functions:missing.functions,
         reason:'연구 표본·기지 기능 확보 가정: '+c.id,assumption:true}));
     }else button(card,c.kind==='free'?'이 지급 결과로 계속':c.conditional?'조건부 단계 재생':'연구 완료 단계 재생',()=>advance(c.step));
