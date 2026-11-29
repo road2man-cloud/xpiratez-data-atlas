@@ -42,6 +42,8 @@ test('unsupported personnel outputs and multiple-random flag are preserved but n
 test('reject mismatched source versions and missing required output IDs',()=>{
  const a=manufacture([recipe('A',{time:5,requires:[],requiresBaseFunc:[],requiredItems:{},cost:0})]);
  a.meta.sourceVersion='v.o1.1.1';assert.throws(()=>build(a));
- const b=manufacture([recipe('A',{producedItems:{UNKNOWN:1},time:5,requires:[],requiresBaseFunc:[],requiredItems:{},cost:0})]);
+ const b=manufacture([recipe('A',{producedItems:{UNKNOWN:1,A:1},time:5,requires:[],requiresBaseFunc:[],requiredItems:{},cost:0})]);
  const x=build(b);assert(x.targets[0].recipes[0].routeEligibilityReasons.includes('FIXED_OUTPUT_MAP_INVALID'));
 });
+
+test('explicit empty fixed output does not invent a same-ID product',()=>{const x=build(manufacture([recipe('A',{producedItems:{},randomProducedItems:[[1,{B:1}]],requires:[],requiresBaseFunc:[],requiredItems:{},time:1})]));assert.equal(x.targets[0].recipes.length,0);assert.deepEqual(x.targets[1].recipes[0].fixedOutputs,{});});

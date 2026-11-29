@@ -13,13 +13,13 @@ const PRODUCTION='https://github.com/MeridianOXC/OpenXcom/blob/oxce-plus/src/Sav
 const RULES='https://www.ufopaedia.org/index.php/Ruleset_Reference_Nightly_%28OpenXcom%29';
 function outputs(value,itemIds,label){
  if(!obj(value))return {ok:false,reason:label+' is not a map',items:{}};
- const result={};
+ const result={},errors=[];
  for(const [id,n] of Object.entries(value)){
-  if(!positive(n))return {ok:false,reason:label+' has invalid quantity: '+id,items:result};
-  if(!itemIds.has(id))return {ok:false,reason:label+' references an item absent from the v.o2 item index: '+id,items:result};
+  if(!positive(n)){errors.push(label+' invalid quantity: '+id);continue;}
+  if(!itemIds.has(id))errors.push(label+' unknown item: '+id);
   result[id]=n;
  }
- return {ok:Object.keys(result).length>0,reason:Object.keys(result).length?null:label+' is empty',items:result};
+ return {ok:!errors.length,reason:errors.join('; ')||null,items:result};
 }
 export function buildManufactureSemantics({manifest,manifestHash,inventory,candidates,items,research,manufacture}){
  for(const [index,schema] of [[items,'xpiratez-v2-mod-items/v1'],[research,'xpiratez-v2-mod-research/v1'],[manufacture,'xpiratez-v2-mod-manufacture/v1']])
@@ -41,7 +41,7 @@ export function buildManufactureSemantics({manifest,manifestHash,inventory,candi
  for(const target of inventory.targets){
   const relevant=[];
   for(const row of recipeRows){
-   const f=row.fields||{},explicit=obj(f.producedItems)&&Object.keys(f.producedItems).length>0;
+   const f=row.fields||{},explicit=Object.hasOwn(f,'producedItems');
    // OXCE defaults producedItems to one output with the manufacture name.
    // A randomProducedItems table is additional to that deterministic output.
    const fixed=explicit?outputs(f.producedItems,itemIds,'producedItems'):outputs({[row.id]:1},itemIds,'default same-ID output');
@@ -51,8 +51,8 @@ export function buildManufactureSemantics({manifest,manifestHash,inventory,candi
     const out=outputs(d[1],itemIds,'random outcome '+index);
     return {index,weight:d[0],outputs:out.items,valid:out.ok,reason:out.reason,probability:positive(total)?d[0]/total:null};
    });
-   const fixedMatch=fixed.ok&&Object.hasOwn(fixed.items,target.item);
-   const randomMatch=randomOutcomes.some(o=>o.valid&&Object.hasOwn(o.outputs,target.item));
+   const fixedMatch=Object.hasOwn(fixed.items,target.item);
+   const randomMatch=randomOutcomes.some(o=>Object.hasOwn(o.outputs,target.item));
    if(!fixedMatch&&!randomMatch)continue;
    const reasons=[];
    if(!row.sourceFiles?.length||row.sourceFiles.some(x=>!manifest.files.some(m=>m.path==='Ruleset/'+x)))reasons.push('SOURCE_FILE_PROVENANCE_INVALID');
@@ -97,14 +97,16 @@ export function buildManufactureSemantics({manifest,manifestHash,inventory,candi
    research:target.research.map(x=>x.id),candidateRecipes:relevant.length,
    routeEligibleRecipes:relevant.filter(x=>x.routeEligible).length,recipes:relevant});
  }
- const summary={targetItems:targets.length,itemsWithManufactureCandidates:targets.filter(x=>x.candidateRecipes).length,
+ const uniqueRecipes=[...new Map(targets.flatMap(t=>t.recipes).map(r=>[r.recipe,r])).values()];
+ const summary={uniqueCandidateRecipes:uniqueRecipes.length,targetItems:targets.length,itemsWithManufactureCandidates:targets.filter(x=>x.candidateRecipes).length,
   itemsWithRouteEligibleRecipes:targets.filter(x=>x.routeEligibleRecipes).length,
   candidateRecipes:targets.reduce((n,x)=>n+x.candidateRecipes,0),routeEligibleRecipes:targets.reduce((n,x)=>n+x.routeEligibleRecipes,0),
   defaultSameIdRecipes:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.outputMode.startsWith('DEFAULT_SAME_ID')).length,0),
   explicitFixedRecipes:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.outputMode==='EXPLICIT_FIXED_OUTPUT').length,0),
   randomBundleRecipes:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.randomOutcomes.length).length,0),
   randomOutcomeBundles:targets.reduce((n,x)=>n+x.recipes.reduce((m,r)=>m+r.randomOutcomes.length,0),0),
-  multiOutputRandomBundles:targets.reduce((n,x)=>n+x.recipes.reduce((m,r)=>m+r.randomOutcomes.filter(o=>Object.keys(o.outputs).length>1).length,0),0),
+  multiOutputRandomBundles:uniqueRecipes.reduce((n,r)=>n+r.randomOutcomes.filter(o=>Object.keys(o.outputs).length>1).length,0),
+  multiOutputRandomTargetLinks:targets.reduce((n,x)=>n+x.recipes.reduce((m,r)=>m+r.randomOutcomes.filter(o=>Object.keys(o.outputs).length>1).length,0),0),
   cancellationRefundRecipes:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.refund).length,0),
   transferProjectionComplete:deliveryFieldCaptured,personnelProjectionComplete:personFieldsCaptured,
   blockedByTransferProjection:targets.reduce((n,x)=>n+x.recipes.filter(r=>r.routeEligibilityReasons.includes('TRANSFER_TIMES_NOT_PROJECTED')).length,0),
