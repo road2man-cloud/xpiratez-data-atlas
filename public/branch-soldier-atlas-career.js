@@ -1,4 +1,6 @@
 import {normalizeResearchCompletion} from './soldiers/modern/research-completion-order.js?v=1';
+import {repairResearchPrefix} from './soldiers/modern/research-prefix-repair.js?v=1';
+import {foundationWorld,applyOriginWitnessStep} from './soldiers/modern/origin-witness.js?v=20261105-campaign-context-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
@@ -187,6 +189,20 @@ async function showResearch(r){
   if(r.researchSet)content.append(el('p','연구 세트: '+r.researchSet,'small'));
   const gates=el('ol',undefined,'dialog-list');
   for(const g of w.gates){const li=el('li');li.append(link(name(g.transform),search('training',g.transform)),document.createTextNode(' · '));appendList(li,g.requires,'research');gates.append(li)}
+  if(w.fullActions){
+   const repair=repairResearchPrefix(w.fullActions,modern,{initial:foundationWorld(),applyStep:(state,step,data)=>{
+    const result=applyOriginWitnessStep(state,step,data);
+    return {ok:result.ok,world:result.world,assumed:result.assumed,reason:result.reason};
+   }});
+   const panel=el('details');panel.append(el('summary','선행 연구 누락 자동 보충 제안 · '+(repair.kind==='repaired'?'수정 후보 '+repair.changes.length+'건':repair.kind==='unchanged'?'누락 없음':'차단')));
+   panel.append(el('p','기존 전체 행동을 원본 순서대로 재생하고, 끊기지 않은 일반 연구 구간 안에서만 선행 연구를 삽입·이동합니다. 원본 행동 해시와 종결 인증은 변경하지 않습니다. 결과: '+repair.kind+' · 재생 '+repair.attempts+'회 · 변경 '+repair.changes.length+'건','note'));
+   if(repair.kind==='repaired'){
+    const table=el('ol',undefined,'dialog-list');
+    for(const row of repair.rows){const li=el('li',actionLabel(row.action)+' · '+(row.kind==='inserted'?'선행 연구 보충':row.kind==='moved'?'기존 연구 선행 위치로 이동':'원본 행동'));if(row.originalIndex!=null)li.append(el('small','원본 행동 #'+(row.originalIndex+1),'small'));table.append(li);}
+    panel.append(table);
+   }else if(repair.kind==='blocked')panel.append(el('p','중단 위치 '+(repair.failedAt+1)+' · '+repair.reason));
+   content.append(panel);
+  }
   const chronology=normalizeResearchCompletion(w.actions,{fullActions:w.fullActions,rules:modern.researchRules});
   content.append(gates,el('h3','연구 완료 처리 순서 (명시 행동 '+chronology.rows.length+'개)'),
     el('p','일반 연구실 무료 보상은 원천 완료 전에, 이벤트·임무 보상은 원천 완료 후 처리합니다. 자동 연구·lookup·실제 날짜·활성 상태는 별도 재생 근거가 필요합니다. '+(chronology.coverage==='full-actions'?'전체 행동 원장 기반':'연구 전용 색인 기반 · 중간 행동 미확인'),'note'),
