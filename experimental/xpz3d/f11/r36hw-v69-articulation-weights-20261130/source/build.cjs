@@ -66,9 +66,6 @@ const rest=worldState({}),ibm=values(src,skin.inverseBindMatrices),inv=rest.map(
 let bindError=0;
 for(let i=0;i<63;i++){const m=mul4(rest[i],ibm[i]);for(let k=0;k<16;k++)bindError=Math.max(bindError,Math.abs(m[k]-identity()[k]));}
 if(bindError>.001)throw Error('V68 source rest-bind mismatch '+bindError);
-let bindError=0;
-for(let i=0;i<63;i++){const m=mul4(rest[i],ibm[i]);for(let k=0;k<16;k++)bindError=Math.max(bindError,Math.abs(m[k]-identity()[k]));}
-if(bindError>.001)throw Error('Input rest-bind mismatch '+bindError);
 // Independent modest joint exercises and combined holds. These are synthetic
 // test rotations, not game motion or a claim about actual animation ranges.
 function bilateral(suffix,axis,degrees,mirror=true){
@@ -95,7 +92,7 @@ const holdout=[
 const poses=[...training,...holdout],trainCount=training.length;
 for(const p of poses){
  for(const name of Object.keys(p.turn))if(!indexByName.has(name))throw Error('Unknown test joint '+name);
- const state=worldState(p.turn),delta=state.map((m,i)=>mul4(m,inv[i]));
+ const state=worldState(p.turn),delta=state.map((m,i)=>mul4(m,ibm[i]));
  p.influences=P.map((v,i)=>J[i].map(j=>apply(delta[j],v,true)));
 }
 const pairs=[];
