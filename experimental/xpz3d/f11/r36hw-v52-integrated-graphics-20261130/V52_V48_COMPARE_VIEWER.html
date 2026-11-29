@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R36HW F11 V48 / V52 실제 GLB 비교</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#11191b;color:#e4eae7;font:14px system-ui,sans-serif}
+header{padding:12px 18px;background:#222d32}h1{font-size:17px;margin:0 0 10px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button{padding:7px 11px;background:#33424a;color:white;border:1px solid #6d7e83;border-radius:6px;cursor:pointer}
+button:hover{background:#43565d}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:calc(100dvh - 122px)}
+section{position:relative;min-width:0;border-right:1px solid #58686e}section h2{position:absolute;z-index:1;top:2px;left:12px;font-size:14px;pointer-events:none}
+canvas{display:block;width:100%;height:100%}.status{position:absolute;bottom:10px;left:12px;right:12px;color:#b9c6c8;pointer-events:none}
+@media(max-width:650px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100dvh - 175px)}}
+</style></head><body><header><h1>V48 원본 ↔ V52 통합 그래피컬 피부 비교</h1>
+<div class="actions"><button data-camera="full">전신</button><button data-camera="pelvis">골반 정면</button>
+<button data-camera="close">골반 확대</button><button id="oblique">사선 비교</button>
+<button id="wire">와이어프레임</button><button id="pigment">정점 색상 표시 전환</button><button id="reset">초기화</button></div></header>
+<main><section><h2>V48 원본 연속 피부</h2><canvas id="left"></canvas><div class="status" id="s0">GLB 불러오는 중</div></section>
+<section><h2>V52 원형 메시 내 각진 굴곡·색상 통합</h2><canvas id="right"></canvas><div class="status" id="s1">GLB 불러오는 중</div></section></main>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.162.0';
+import {GLTFLoader} from 'https://esm.sh/three@0.162.0/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'https://esm.sh/three@0.162.0/examples/jsm/controls/OrbitControls.js';
+const root='/xpiratez-data-atlas/experimental/xpz3d/f11/';
+const files=[
+ root+'r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb',
+ root+'r36hw-v52-integrated-graphics-20261130/output/R36HW_F11_V52_INTEGRATED_FACETS.glb'
+];
+const poses={full:{target:[0,0,1.00],distance:3.1},pelvis:{target:[0,0,.91],distance:.48},
+ close:{target:[0,0,.906],distance:.25}};
+let current='full',oblique=false,wire=false,pigment=true;
+const loader=new GLTFLoader(),panels=[];
+for(let i=0;i<2;i++){
+ const canvas=document.getElementById(i?'right':'left'),scene=new THREE.Scene();
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x1e292e);
+ scene.add(new THREE.HemisphereLight(0xf7f4eb,0x35434a,2.0));
+ const light=new THREE.DirectionalLight(0xffffff,2.0);light.position.set(-1.3,-3,4);scene.add(light);
+ const camera=new THREE.PerspectiveCamera(37,1,.005,100),controls=new OrbitControls(camera,canvas);
+ controls.enableDamping=true;controls.minDistance=.085;controls.maxDistance=8;
+ const p={canvas,scene,renderer,camera,controls,model:null};panels.push(p);
+ loader.load(files[i],g=>{
+  p.model=g.scene;scene.add(g.scene);
+  g.scene.traverse(o=>{
+   if(!o.isMesh)return;
+   o.frustumCulled=false;
+   o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();
+  });
+  document.getElementById('s'+i).textContent='실제 GLB 로딩 완료 · 드래그 회전 · 휠 확대';
+  setCamera(current);
+ },undefined,e=>{
+  document.getElementById('s'+i).textContent='GLB 파일을 읽을 수 없습니다: '+e.message;
+ });
+}
+function setCamera(name){
+ current=name;const pose=poses[name],d=pose.distance;
+ for(const p of panels){
+  p.controls.target.set(...pose.target);
+  p.camera.position.set(oblique?d*.43:0,-d,pose.target[2]+d*.13);
+  p.controls.update();
+ }
+}
+for(const b of document.querySelectorAll('[data-camera]'))b.onclick=()=>setCamera(b.dataset.camera);
+document.getElementById('reset').onclick=()=>{oblique=false;setCamera('full')};
+document.getElementById('oblique').onclick=()=>{oblique=!oblique;setCamera(current)};
+document.getElementById('wire').onclick=()=>{
+ wire=!wire;
+ for(const p of panels)if(p.model)p.model.traverse(o=>{
+  if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.wireframe=wire);
+ });
+};
+document.getElementById('pigment').onclick=()=>{
+ pigment=!pigment;
+ for(const p of panels)if(p.model)p.model.traverse(o=>{
+  if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.vertexColors=pigment);
+ });
+};
+function frame(){
+ requestAnimationFrame(frame);
+ for(const p of panels){
+  const w=p.canvas.clientWidth,h=p.canvas.clientHeight;
+  if(!w||!h)continue;
+  if(p.canvas.width!==Math.round(w*Math.min(devicePixelRatio||1,2))||p.canvas.height!==Math.round(h*Math.min(devicePixelRatio||1,2))){
+   p.renderer.setSize(w,h,false);p.camera.aspect=w/h;p.camera.updateProjectionMatrix();
+  }
+  p.controls.update();p.renderer.render(p.scene,p.camera);
+ }
+}
+setCamera('full');frame();
+</script></body></html>
