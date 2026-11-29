@@ -4,8 +4,8 @@ import {createForwardResearch} from "./atlas-overcap-forward-research-v3.mjs";
 import {exactStateHash} from "./origin-pair-exact-prefix-checkpoint.mjs";
 import {optimizeTrainingOrders} from "./atlas-overcap-forward-training-optimizer-v4.mjs";
 export const LIGHT_FUNDS=1000000000;
-export function createLightResearch(data,{maxMonth=120,ordinaryItems=[]}={}){
- const engine=createForwardResearch(data,{maxMonth});
+export function createLightResearch(data,{maxMonth=120,ordinaryItems=[],repeatSampleSources=[]}={}){
+ const engine=createForwardResearch(data,{maxMonth,repeatSampleSources});
  const ordinary=new Set(ordinaryItems);
  // Research specimens and event/manufacture rewards must not be assumed.
  const protectedItems=new Set(Object.entries(data.researchRules).filter(([,r])=>r.needItem).map(([id,r])=>r.neededItem||id));

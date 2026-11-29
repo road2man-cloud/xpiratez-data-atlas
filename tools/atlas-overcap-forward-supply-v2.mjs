@@ -8,18 +8,21 @@ const all=(w,x)=>arr(x).every(id=>active(w,id));
 const functions=(w,x)=>arr(x).every(id=>w.baseFunctions.has(id));
 const grant=(w,id,n)=>{assert(Number.isSafeInteger(n)&&n>0);w.items[id]=qty(w,id)+n;};
 const unused=(w,id)=>!Number(w.generatedEvents?.[id]||0);
-export function createForwardSupply(data){
+export function createForwardSupply(data,{repeatSampleSources=[]}={}){
  const c=data.forwardSupply;
  assert.equal(c.schema,"ATLAS_FORWARD_SUPPLY_CATALOG_V2");
  assert.equal(c.sourceMetadataSha256,data.meta.source.metadataSha256);
  const targets=new Set(c.targets),rules=data.researchRules;
  const sampleLabs=Object.entries(rules).filter(([,r])=>r.cost>0&&r.needItem&&!arr(r.requires).length);
+ const repeatSamples=new Set(repeatSampleSources);
+ for(const id of repeatSamples)assert(sampleLabs.some(([k,r])=>k===id&&(arr(r.getOneFree).length||Object.keys(r.getOneFreeProtected||{}).length)),"UNSUPPORTED_REPEAT_SAMPLE_SOURCE:"+id);
+ const outstanding=(w,r)=>[...arr(r.getOneFree),...Object.entries(r.getOneFreeProtected||{}).filter(([k])=>w.researched.has(k)).flatMap(([,v])=>arr(v))].some(id=>!w.researched.has(id)&&!w.disabled.has(id));
  const facilities=Object.values(c.facilities),recipes=c.recipes,buys=Object.values(c.buys);
  const itemEvents=Object.values(c.events).filter(e=>!e.research.length&&Object.keys(e.fixed).some(id=>targets.has(id))&&e.scripts.length);
  const reqOK=(w,r)=>all(w,r.requires)&&functions(w,r.functions);
  function demand(w){
   const needs={};
-  for(const [id,r] of sampleLabs)if(!w.researched.has(id)&&!w.disabled.has(id))needs[r.neededItem||id]=1;
+  for(const [id,r] of sampleLabs)if(!w.disabled.has(id)&&(!w.researched.has(id)||repeatSamples.has(id)&&outstanding(w,r)))needs[r.neededItem||id]=1;
   for(const r of recipes)if(reqOK(w,r))for(const [id,n] of pairs(r.requiredItems))needs[id]=Math.max(needs[id]||0,n);
   return needs;
  }

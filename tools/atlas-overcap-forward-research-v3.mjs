@@ -17,9 +17,9 @@ const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const all=(w,ids)=>arr(ids).every(id=>active(w,id));
 const hasFunctions=(w,ids)=>arr(ids).every(id=>w.baseFunctions.has(id));
 
-export function createForwardResearch(data,{maxMonth=3}={}){
+export function createForwardResearch(data,{maxMonth=3,repeatSampleSources=[]}={}){
  assert.equal(data.meta.mod.version,"v.o2");
- const rules=data.researchRules,supply=createForwardSupply(data),initial=data.forwardStartingBase,junk=data.forwardJunk;
+ const rules=data.researchRules,supply=createForwardSupply(data,{repeatSampleSources}),initial=data.forwardStartingBase,junk=data.forwardJunk;
  assert.equal(initial.schema,"ATLAS_FORWARD_STARTING_BASE_V3");assert.equal(junk.schema,"ATLAS_FORWARD_JUNK_EXTRACTION_V3");
  assert.equal(initial.sourceMetadataSha256,data.meta.source.metadataSha256);assert.equal(junk.sourceMetadataSha256,data.meta.source.metadataSha256);
  assert.deepEqual(initial.ruleFiles,Object.fromEntries(data.meta.source.rules.map(r=>[r.file,r.sha256])));
