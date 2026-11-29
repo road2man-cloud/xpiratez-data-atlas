@@ -102,7 +102,7 @@ const splitEdges=new Set();
 for(const face of faces)if(face.selected){
  const [a,c,d]=face.ids;splitEdges.add(edgeKey(a,c));splitEdges.add(edgeKey(c,d));splitEdges.add(edgeKey(d,a));
 }
-const edgeIds=new Map(),centerIds=new Map();
+const edgeIds=new Map(),edgeStart=new Map(),centerIds=new Map();
 let maxDisplacement=0,minAltitude=Infinity,edgeMidpoints=0,faceCenters=0;
 const addVertex=(nodes,baseNormal,localLimit)=>{
  let pos=[0,0,0],normal=[0,0,0],uv=[0,0],color=[0,0,0,0],tangent=[0,0,0];
@@ -151,11 +151,11 @@ for(const key of splitEdges){
  for(let step=1;step<=2;step++){
   const t=step/3;
   const id=addVertex([[a,1-t],[c,t]],unit(add(N0[a],N0[c])),limit);
-  edgeIds.set(key+':'+step,id);edgeMidpoints++;
+  edgeIds.set(key+':'+step,id);edgeStart.set(key,a);edgeMidpoints++;
  }
 }
 function getEdgePoints(u,v){
- const k=edgeKey(u,v),forward=u<v;
+ const k=edgeKey(u,v),forward=u===edgeStart.get(k);
  return [1,2].map(step=>edgeIds.get(k+':'+(forward?step:3-step)));
 }
 const boundaries=new Array(faceCount);
@@ -192,10 +192,10 @@ for(let f=0;f<faceCount;f++){
 }
 // Recompute normals only in the refined patch and its immediate one-ring.
 // The source body outside this local patch keeps its original tangent frame.
-const sums=new Map();
+const sums=new Map(),seedVertices=new Set(touched);
 for(let i=0;i<outIndices.length;i+=3){
  const a=outIndices[i],c=outIndices[i+1],d=outIndices[i+2];
- if(!touched.has(a)&&!touched.has(c)&&!touched.has(d))continue;
+ if(!seedVertices.has(a)&&!seedVertices.has(c)&&!seedVertices.has(d))continue;
  const fn=cross(sub(P[c],P[a]),sub(P[d],P[a]));
  for(const id of [a,c,d]){
   if(!sums.has(id))sums.set(id,[0,0,0]);
