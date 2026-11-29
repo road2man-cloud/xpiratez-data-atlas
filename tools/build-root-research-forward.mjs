@@ -9,6 +9,9 @@ const data=adapter.prepareForwardData(read('public/data/soldiers-modern-index.js
 const checkpoint=option('checkpoint',null),previous=checkpoint?JSON.parse(fs.readFileSync(checkpoint,'utf8')):null;
 const result=advanceRootRouteBatch(data,adapter,previous,{maxDepth:Number(option('depth','24')),
  additionalNodes:Number(option('nodes','96')),assumeRootFunctions:process.argv.includes('--assume-root-functions'),
+ selection:option('selection','coverage'),
+ initialFunctions:option('initial-functions','').split(',').filter(Boolean),
+ rootIds:option('roots','').split(',').filter(Boolean).length?option('roots','').split(',').filter(Boolean):null,
  engineRevision:option('engine-revision','v1')});
 result.sourceResearchCount=Object.keys(data.researchRules).length;
 const out=option('out','build/research-forward/root-routes.json');
