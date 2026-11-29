@@ -1,3 +1,4 @@
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-1';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
@@ -154,13 +155,13 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
         if(e.count)el(info,'p','지급 출처 기록 '+e.count+'건');
       }
     }
-    const history=el(detail,'ol');
-    for(const x of rootNodePath(tree,id)){
-      const line=el(history,'li',stepText(x.step)+(x.conditional?' · 조건부':''));
-      if(x.step.type==='externalInputs'&&x.step.reason)el(line,'div',x.step.reason);
-      if(x.step.type==='collectItemReward')for(const note of x.trace.notes)el(line,'div',note);
-      for(const [k,title] of [['added','완료'],['removed','제거'],['closed','폐쇄'],['reopened','재활성화']])
-        if(x.trace[k].length)el(line,'div',title+': '+x.trace[k].map(name).join(' / '));
+    const history=el(detail,'section');
+    try{
+      const verified=replayRootNode(data,newSession,tree,id);
+      renderLogicalResearchRoute(history,{kind:'conditional-replayed',history:verified.history()},name,data.researchRules);
+    }catch(error){
+      replay.disabled=true;
+      renderLogicalResearchRoute(history,{kind:'unresolved',history:[],reason:error.message},name,data.researchRules);
     }
     el(detail,'h3','후속 연구 분기');
     if(!n.choices.length)el(detail,'p','저장된 실행 후보가 없습니다. 전체 게임 연구 종료를 의미하지 않습니다.');

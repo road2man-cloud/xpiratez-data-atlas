@@ -1,7 +1,8 @@
+import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-1';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
-import {mountRootRouteBrowser} from './root-route-browser.mjs';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261130-canonical-chronology-1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
@@ -66,16 +67,7 @@ function render(){
   }
   $('more').hidden=rows.length<=limit;
   if(!rows.length)node($('results'),'p','현재 검색 조건의 후보 없음. 최종 완료나 도달 불가능을 뜻하지 않습니다.');
-  $('history').replaceChildren();
-  for(const [i,{step,trace}] of history.entries()){
-    const li=node($('history'),'li',(i+1)+'. '+stepLabel(step));
-    if(trace.added.length)node(li,'p','완료 추가: '+trace.added.map(label).join(' / '));
-    if(trace.removed.length)node(li,'p','완료 제거: '+trace.removed.map(label).join(' / '));
-    if(trace.closed.length)node(li,'p','배제: '+trace.closed.map(label).join(' / '));
-    if(trace.reopened.length)node(li,'p','재활성화: '+trace.reopened.map(label).join(' / '));
-    if(trace.conditional)node(li,'p','조건부: '+trace.notes.join(' / '));
-    else if(trace.notes.length)node(li,'p',trace.notes.join(' / '));
-  }
+  renderLogicalResearchTimeline($('history'),history,name,data.researchRules);
   $('completed').textContent=[...w.researched].sort().map(label).join('\n');
   $('disabled').textContent=[...w.disabled].sort().map(label).join('\n');
   $('export').value=JSON.stringify(session.exportRoute(),null,2);
