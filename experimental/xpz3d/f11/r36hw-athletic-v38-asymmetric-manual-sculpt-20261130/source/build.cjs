@@ -101,13 +101,16 @@ function createCandidate(scale){
 }
 // Keep the authored shape as strong as the original mesh topology safely allows.
 let candidate=null;
-for(const scale of [1,.85,.7,.55]){
+const candidateSummaries=[];
+for(const scale of [1,.85,.7,.6,.5,.4,.3,.2,.15,.1,.07,.04]){
  const c=createCandidate(scale);
- if(c.edits.length>=230&&c.alignment.min>=.92&&c.alignment.under90===0){
+ candidateSummaries.push({scale,vertices:c.edits.length,minimumAlignment:c.alignment.min,under90:c.alignment.under90,maxMoveMm:c.maxMove*1000});
+ if(c.edits.length>=70&&c.alignment.min>=.94&&c.alignment.under90===0){
   candidate=c;break;
  }
 }
-if(!candidate)throw Error('No acceptable sculpt candidate');
+console.log('V38 sculpt candidate selection',JSON.stringify(candidateSummaries));
+if(!candidate)throw Error('No acceptable sculpt candidate: '+JSON.stringify(candidateSummaries));
 const {Q,edits,alignment,maxMove,meanMove,scale}=candidate;
 const uvSeamError=()=>{
  let max=0;
