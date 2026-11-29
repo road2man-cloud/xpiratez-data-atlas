@@ -65,6 +65,9 @@ function worldState(changes){
 const rest=worldState({}),ibm=values(src,skin.inverseBindMatrices),inv=rest.map(invRigid);
 let bindError=0;
 for(let i=0;i<63;i++){const m=mul4(rest[i],ibm[i]);for(let k=0;k<16;k++)bindError=Math.max(bindError,Math.abs(m[k]-identity()[k]));}
+if(bindError>.001)throw Error('V68 source rest-bind mismatch '+bindError);
+let bindError=0;
+for(let i=0;i<63;i++){const m=mul4(rest[i],ibm[i]);for(let k=0;k<16;k++)bindError=Math.max(bindError,Math.abs(m[k]-identity()[k]));}
 if(bindError>.001)throw Error('Input rest-bind mismatch '+bindError);
 // Independent modest joint exercises and combined holds. These are synthetic
 // test rotations, not game motion or a claim about actual animation ranges.
