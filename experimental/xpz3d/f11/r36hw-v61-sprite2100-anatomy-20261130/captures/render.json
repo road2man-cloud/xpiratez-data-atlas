@@ -1,0 +1,81 @@
+{
+  "version": "V61",
+  "renderer": "Actual V61 GLB CPU static bind-pose shading, not S2 runtime",
+  "sourceSHA256": "9e5aa28ea755c887a8a8a5834321bedcbe4862c6d17e36c4d3145873840f97bf",
+  "totalTriangles": 2020,
+  "images": [
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 2020,
+      "nondegenerateTriangles": 2020,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 173335,
+      "meanDirectionalTerm": 0.34426989039836,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V61_FULL_FRONT.png",
+      "bytes": 101055,
+      "sha256": "91302c2bf3c7a510272bb729e6738457f0cd5684c6e6d2b5d1a1a540ac887a42"
+    },
+    {
+      "view": "oblique",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 2020,
+      "nondegenerateTriangles": 2020,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 158603,
+      "meanDirectionalTerm": 0.30215967984232084,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V61_FULL_OBLIQUE.png",
+      "bytes": 90970,
+      "sha256": "f97b3c30abf7adbc39125aa0773b96244f32168f65706069f0c9973b354a2a86"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "chest",
+      "triangles": 2020,
+      "nondegenerateTriangles": 2020,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 586483,
+      "meanDirectionalTerm": 0.34685482835678405,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V61_CHEST_FRONT.png",
+      "bytes": 139378,
+      "sha256": "9cb7244256ba4c7f59303d7252e4411e28d429de0be137c9a41ec63dd2c97b43"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "pelvis",
+      "triangles": 2020,
+      "nondegenerateTriangles": 2020,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 581756,
+      "meanDirectionalTerm": 0.3228538002090807,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V61_PELVIS_FRONT.png",
+      "bytes": 106901,
+      "sha256": "b7f4f28751922cf88d5c566e2058f6106c4a5c6f1d81ca726b4cb2c6e5f892a2"
+    }
+  ],
+  "limitations": [
+    "static bind pose, not S2 animation",
+    "embedded glTF textures not sampled",
+    "synthetic lighting and camera"
+  ]
+}
