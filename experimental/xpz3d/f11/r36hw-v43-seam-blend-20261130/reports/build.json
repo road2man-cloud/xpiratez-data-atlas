@@ -1,0 +1,17 @@
+{
+  "version": "V43",
+  "sourceSha256": "7010611c25321d19c23405a16c8cdc15801d38940a690c65b216d090329bdef3",
+  "outputSha256": "d5be1955b728ff33a4a74b1f08582f02c5530e81cac5a7c13ddcbaa86c186ca5",
+  "outputBytes": 2910836,
+  "modifiedPelvisVertices": 827,
+  "maxDisplacementMeters": 0.01,
+  "recoloredBoundaryVertices": 956,
+  "bodyPrimitiveUnchanged": true,
+  "skinJoints": 63,
+  "addedPrimitives": 0,
+  "limitations": [
+    "Boundary displacement is capped and does not stitch independent primitives",
+    "V42 center and nipple geometry retained",
+    "S2 native visual/animation QA pending"
+  ]
+}
