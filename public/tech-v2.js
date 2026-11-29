@@ -73,6 +73,11 @@
       const td=elt(tr,'td','');elt(td,'pre',label(value));$('detail-fields').appendChild(tr);
     }
     $('detail-links').replaceChildren();
+    if (kind === 'research') {
+      const routeLink=elt($('detail-links'),'a','정방향 등록 경로에서 이 연구 찾아가기');
+      routeLink.href='./forward/?target='+encodeURIComponent(row.id);
+      routeLink.className='link-chip';
+    }
     if (kind === 'manufacture') {
       const plannerLink=elt($('detail-links'),'a','이 제조식의 다단계 조달 경로 계산하기');
       plannerLink.href='./planner/?id='+encodeURIComponent(row.id);

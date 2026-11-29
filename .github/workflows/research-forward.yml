@@ -1,0 +1,42 @@
+name: Forward research explorer
+on:
+  pull_request:
+    paths:
+      - 'public/research-v2/**'
+      - 'public/soldiers/modern/**'
+      - 'tools/test-research-forward.mjs'
+      - 'tools/build-registered-research-forward.mjs'
+      - '.github/workflows/research-forward.yml'
+  workflow_dispatch:
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            public/research-v2
+            public/soldiers/modern
+            public/data/soldiers-modern-index.json
+            public/data/soldiers-modern-index.json.gz
+            public/data/soldier-source-catalog.json
+            public/data/soldier-source-catalog.json.gz
+            public/data/soldier-origin-candidates.json
+            tools/origin-report-codec.mjs
+            tools/build-registered-research-forward.mjs
+            tools/test-research-forward.mjs
+            package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/research-v2/forward/forward-app.js
+      - run: node --test tools/test-research-forward.mjs
+      - run: node --check public/research-v2/forward/registered-routes.js
+      - run: node tools/build-registered-research-forward.mjs --limit=8 --out=build/research-forward/registered-routes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-research-forward-batch
+          path: build/research-forward/registered-routes.json
+          if-no-files-found: error
