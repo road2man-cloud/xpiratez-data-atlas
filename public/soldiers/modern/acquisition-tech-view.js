@@ -1,3 +1,4 @@
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261130-free-order-1';
 // Horizontal, source-first X-Piratez acquisition tech viewer.
 // Edges point from prerequisite (left) to goal (right). The source model
 // keeps AND/OR distinctions; this module only controls presentation.
@@ -17,18 +18,10 @@ const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
   const engine=await import('./logical-research-route.js?v=20261130-gate-repair-6');
-  const input=adapter?.chronologyData||data;
+  const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
-  // Legacy versions without a sequential flag cannot establish draw order.
-  if(adapter?.chronologyData){
-    const incomplete=result.history.findIndex(x=>{
-      const step=x.step,source=step.type==='freeResearch'?step.source:step.id,r=rules[source];
-      return r&&!Object.prototype.hasOwnProperty.call(r,'sequentialGetOneFree')&&
-        ((Array.isArray(r.getOneFree)&&r.getOneFree.length>0)||Object.keys(r.getOneFreeProtected||{}).length>0);
-    });
-    if(incomplete>=0)result={...result,kind:'unresolved',history:result.history.slice(0,incomplete),reason:'구버전 원본의 무료 연구 지급 순서 필드 미수록: '+(result.history[incomplete].step.source||result.history[incomplete].step.id),remaining:[id]};
-  }
+  if(adapter?.chronologyData)result=truncateUnknownLegacyFreeOrder(result,input,[id]);
   return {engine,result,rules};
 }
 function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
