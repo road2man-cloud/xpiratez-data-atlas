@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const [jsonOut,htmlOut,revision='66']=process.argv.slice(2);
-if(!['66','67','68','69'].includes(revision))throw Error('unsupported-catalog-revision');
+if(!['66','67','68','69','70'].includes(revision))throw Error('unsupported-catalog-revision');
 if(!jsonOut||!htmlOut)throw Error('usage: catalog.json catalog.html');
 const ref='a7e64ad8b071c557a0194f26e811dcfc460a1b50';
 const data=JSON.parse(execFileSync('git',['show',ref+':public/data/soldiers-modern-index.json'],{maxBuffer:64e6}));
@@ -19,9 +19,10 @@ const specs=[
  ['career-growth-v65-outlaw-catgirl-index.json','career-growth-v65-outlaw-catgirl.json.gz','campaign-forward-tree-v21-cat-twilight.json'],
  ['career-growth-v66-outlaw-warrior-index.json','career-growth-v66-outlaw-warrior.json.gz','campaign-forward-tree-v22-culture-warrior.json']
 ];
-if(['67','68','69'].includes(revision))specs.push(['career-growth-v67-doge-baseline-index.json','career-growth-v67-doge-baseline.json.gz','campaign-forward-tree-v25-school-supply.json']);
-if(['68','69'].includes(revision))specs.push(['career-growth-v68-catgirl-index.json','career-growth-v68-catgirl.json.gz','campaign-forward-tree-v26-cat-contact.json'],['career-growth-v68-baselines-index.json','career-growth-v68-baselines.json.gz','campaign-forward-tree-v26-cat-contact.json']);
-if(revision==='69')specs.push(['career-growth-v69-catgirl-trouncing-index.json','career-growth-v69-catgirl-trouncing.json.gz','campaign-forward-tree-v28-trouncing.json'],['career-growth-v69-outlaw-trouncing-index.json','career-growth-v69-outlaw-trouncing.json.gz','campaign-forward-tree-v28-trouncing.json']);
+if(['67','68','69','70'].includes(revision))specs.push(['career-growth-v67-doge-baseline-index.json','career-growth-v67-doge-baseline.json.gz','campaign-forward-tree-v25-school-supply.json']);
+if(['68','69','70'].includes(revision))specs.push(['career-growth-v68-catgirl-index.json','career-growth-v68-catgirl.json.gz','campaign-forward-tree-v26-cat-contact.json'],['career-growth-v68-baselines-index.json','career-growth-v68-baselines.json.gz','campaign-forward-tree-v26-cat-contact.json']);
+if(['69','70'].includes(revision))specs.push(['career-growth-v69-catgirl-trouncing-index.json','career-growth-v69-catgirl-trouncing.json.gz','campaign-forward-tree-v28-trouncing.json'],['career-growth-v69-outlaw-trouncing-index.json','career-growth-v69-outlaw-trouncing.json.gz','campaign-forward-tree-v28-trouncing.json']);
+if(revision==='70')specs.push(['career-growth-v70-cat-fighter-index.json','career-growth-v70-cat-fighter.json.gz','campaign-forward-tree-v29-firefox-medicine.json']);
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const stats=data.statKeys, sources=[], routes=new Map(), groups=new Map();
 const validVector=v=>v&&stats.every(k=>Number.isSafeInteger(v[k]))&&Object.keys(v).length===stats.length;
@@ -37,7 +38,8 @@ for(const [source,[filename,ledger,graph]] of specs.entries()){
   const id=x.graphSha256+':'+r.id;
   const refs=ledger?[{source,ledger,row:r.row}]:r.refs.map(q=>({...q,source}));
   if(refs.some(q=>!Number.isSafeInteger(q.row)||q.row<0||!q.ledger))throw Error('bad ledger reference '+id);
-  const route={id,routeId:r.id,originProfile:r.originProfile,finalBody:r.finalBody,targetState:r.targetState,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.raw,bonus:r.bonus,effective:r.effective,total:sum(r.effective),finalStateHash:r.finalStateHash,unresolvedConditions:r.unresolvedConditions,refs};
+  if(r.acquisition?.kind==='conditional-event-origin'&&(!validVector(r.permanentBonus)||!validVector(r.permanentEffective)||!validVector(r.decorationBonus)||stats.some(k=>r.permanentBonus[k]+r.decorationBonus[k]!==r.bonus[k])))throw Error('invalid event-origin breakdown '+r.id);
+  const route={...(r.acquisition?{acquisition:r.acquisition,permanentBonus:r.permanentBonus,permanentEffective:r.permanentEffective,decorationBonus:r.decorationBonus}:{}),id,routeId:r.id,originProfile:r.originProfile,finalBody:r.finalBody,targetState:r.targetState,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.raw,bonus:r.bonus,effective:r.effective,total:sum(r.effective),finalStateHash:r.finalStateHash,unresolvedConditions:r.unresolvedConditions,refs};
   if(routes.has(id)){
    const old=routes.get(id);
    if(JSON.stringify(old.effective)!==JSON.stringify(route.effective)||old.finalStateHash!==route.finalStateHash)throw Error('route identity collision '+id);
@@ -75,7 +77,7 @@ document.getElementById('summary').textContent=c.summary.profiles+'개 고용 �
 const h=document.createElement('tr');for(const x of ['프로필','합계',...c.statKeys.map(k=>names[k]||k),'경로'])cell(h,x,'th');document.getElementById('head').append(h);
 function render(){rows.replaceChildren();const k=metric.value;
 const candidates=c.profiles.filter(p=>!body.value||p.body===body.value).map(p=>({p,r:k==='total'?p.bestTotal:p.independentMaxima[k]})).sort((a,b)=>(k==='total'?b.r.total-a.r.total:b.r.effective[k]-a.r.effective[k])||b.r.total-a.r.total);
-for(const {p,r} of candidates){const row=document.createElement('tr');cell(row,p.profileName);cell(row,r.total);for(const key of c.statKeys)cell(row,r.effective[key]);const td=cell(row,'');const button=document.createElement('button');button.textContent='근거';button.onclick=()=>{detail.textContent=JSON.stringify({profile:p.profile,body:p.body,routeId:r.routeId,targetState:r.targetState,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.raw,bonus:r.bonus,effective:r.effective,total:r.total,refs:r.refs.map(q=>({...q,index:c.sources[q.source].index,graph:c.sources[q.source].graph})),unresolvedConditions:r.unresolvedConditions,paretoVectors:p.paretoFrontier.length},null,2)};td.append(button);rows.append(row)}}
+for(const {p,r} of candidates){const row=document.createElement('tr');cell(row,p.profileName);cell(row,r.total);for(const key of c.statKeys)cell(row,r.effective[key]);const td=cell(row,'');const button=document.createElement('button');button.textContent='근거';button.onclick=()=>{detail.textContent=JSON.stringify({profile:p.profile,body:p.body,routeId:r.routeId,targetState:r.targetState,trainingIds:r.trainingIds,growthSlots:r.growthSlots,raw:r.raw,bonus:r.bonus,effective:r.effective,total:r.total,...(r.acquisition?{acquisition:r.acquisition,permanentEffective:r.permanentEffective,decorationBonus:r.decorationBonus,permanentTotal:c.statKeys.reduce((n,k)=>n+r.permanentEffective[k],0)}:{}),refs:r.refs.map(q=>({...q,index:c.sources[q.source].index,graph:c.sources[q.source].graph})),unresolvedConditions:r.unresolvedConditions,paretoVectors:p.paretoFrontier.length},null,2)};td.append(button);rows.append(row)}}
 metric.onchange=body.onchange=render;render();
 `+'</script></body></html>';
 fs.writeFileSync(htmlOut,html,{flag:'wx'});

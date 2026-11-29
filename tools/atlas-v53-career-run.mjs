@@ -239,6 +239,10 @@ if(args.forwardOut){
 const report=decodeOriginReport(bytes('public/data/soldier-origin-candidates.json'));
 if(report.sourceVersion!=='v.o2'||d.meta.source.rules.some(r=>!report.sourceHashes?.some(s=>s.file===r.file&&s.sha256===r.sha256)))throw Error('birth/source mismatch');
 d.originRows=report.records.map(r=>r.sourceProof).filter(Boolean);
+if(args.eventOrigins==='1'){
+ const {configureFighterEvent}=await import('./atlas-v70-fighter-event.mjs');
+ configureFighterEvent(d,events,eventScripts,items,files);
+}
 if(args.careerOut){
  const {produceCareerPermutations}=await import('./atlas-v53-career-permutations.mjs');
  if(!args.graph)throw Error('--graph required');
@@ -248,7 +252,7 @@ if(args.careerOut){
  let result;
  if(args.growthSearch==='1'){
   const {produceCareerGrowthSearch}=await import('./atlas-v59-career-growth-search.mjs');
-  result=produceCareerGrowthSearch({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,profileIds:args.profiles?.split(','),targetStates:args.states?.split(',').map(Number),maxTrainings:Number(args.maxTrainings??4),maxAttempts:Number(args.maxAttempts??5000),financeMode:args.financeMode||'unlimited',conditionalPromotion:args.conditionalPromotion==='1',rollBand:args.rollBand??null,manufacturedOrigins:args.manufacturedOrigins==='1',includeUntrained:args.includeUntrained==='1'});
+  result=produceCareerGrowthSearch({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,profileIds:args.profiles?.split(','),targetStates:args.states?.split(',').map(Number),maxTrainings:Number(args.maxTrainings??4),maxAttempts:Number(args.maxAttempts??5000),financeMode:args.financeMode||'unlimited',conditionalPromotion:args.conditionalPromotion==='1',rollBand:args.rollBand??null,manufacturedOrigins:args.manufacturedOrigins==='1',includeUntrained:args.includeUntrained==='1',eventOrigins:args.eventOrigins==='1'});
  }else if(args.growthSeed){
   const {produceCareerGrowth}=await import('./atlas-v58-career-growth.mjs');
   const seedBytes=fs.readFileSync(args.growthSeed);

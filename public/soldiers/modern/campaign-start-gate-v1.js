@@ -2,6 +2,7 @@
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {resolveConditionalRoll} from './campaign-start-roll-v1.js';
 import {claimManufacturedOrigin} from './campaign-start-manufactured-origin-v1.js';
+import {applyEventCareerAction} from './campaign-start-event-origin-v1.js';
 import {researchStep,eventScriptVerdict} from './event-chronology.js';
 import {applyReachabilityAction} from './campaign-start-reachability-v1.js';
 import {applyFacilityAction} from './campaign-start-construction-v1.js';
@@ -85,6 +86,7 @@ function applyCampaignStartCore(input,step,data){
   const world=structuredClone(input);world.month=5;world.score=0;world.conditionalMonthScenario={month:5,rating:0,priorMonth:2,priorRating:input.conditionalMonthScenario.rating};
   return {ok:true,world,assumed:true,notes:['conditional-month-five-rating-zero','three-month-settlements-omitted','monthly-rating-is-assumed-not-achieved','calendar-economy-and-intervening-events-not-simulated']};
  }
+ if(['conditionalEventMonth','conditionalEventOrigin'].includes(step.type))return applyEventCareerAction(input,step,data);
  if(step.type==='conditionalManufacturedArrival')return claimManufacturedOrigin(input,step,data);
  if(CAREER_ACTIONS.has(step.type))return applyConditionalCareerAction(input,step,data);
  if(step.type==='conditionalTransformRoll'){
