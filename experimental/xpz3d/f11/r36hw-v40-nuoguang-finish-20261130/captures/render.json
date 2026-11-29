@@ -1,0 +1,81 @@
+{
+  "version": "V40",
+  "renderer": "Node.js CPU rasterizer of actual V40 GLB geometry (NOT native S2)",
+  "sourceSHA256": "d3c5c729b12c5115fc2290bb32172b274329df5f9e162f6c493a1fdbfd015285",
+  "totalTriangles": 16364,
+  "images": [
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 16364,
+      "nondegenerateTriangles": 15761,
+      "projectedDegenerate": 603,
+      "fragmentWrites": 184043,
+      "meanDirectionalTerm": 0.31802977349552314,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V40_FULL_FRONT.png",
+      "bytes": 105897,
+      "sha256": "618818027595d98f6a6a7e5f49929398831b30118887023d942a637186c3e0f4"
+    },
+    {
+      "view": "oblique",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 16364,
+      "nondegenerateTriangles": 16364,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 175353,
+      "meanDirectionalTerm": 0.2850200871660497,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V40_FULL_OBLIQUE.png",
+      "bytes": 97134,
+      "sha256": "b3beeca0add6638b689ef7098ab1405d10ca28a737a2880114bd14e3ec93aef8"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "chest",
+      "triangles": 16364,
+      "nondegenerateTriangles": 15761,
+      "projectedDegenerate": 603,
+      "fragmentWrites": 573872,
+      "meanDirectionalTerm": 0.3200775896796921,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V40_CHEST_FRONT.png",
+      "bytes": 178140,
+      "sha256": "4d36a3724a04fb50d8b10ed7e0ce57cd35f4ad867bffd60af1bf44e74b55c778"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "pelvis",
+      "triangles": 16364,
+      "nondegenerateTriangles": 15761,
+      "projectedDegenerate": 603,
+      "fragmentWrites": 617609,
+      "meanDirectionalTerm": 0.2761309248637324,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V40_PELVIS_FRONT.png",
+      "bytes": 165231,
+      "sha256": "c1ceef7161c49020be22bd7f19b7af63e2d35db8cbaa545f2118775c75ee9cfb"
+    }
+  ],
+  "limitations": [
+    "static bind pose, not S2 animation",
+    "embedded glTF textures not sampled",
+    "synthetic lighting and camera"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "version": "V40",
+  "sourceSHA256": "f8b4c8cd45fa1aa9eb73c9a1507ff50fa089181b92d1661913ea0114e9f3d061",
+  "sourceVersion": "V39",
+  "rigJoints": 63,
+  "materialChanges": [
+    {
+      "id": 0,
+      "operation": "matte skin PBR, authored vertex colors"
+    },
+    {
+      "id": 15,
+      "operation": "matte skin PBR, authored vertex colors"
+    },
+    {
+      "id": 1,
+      "operation": "muted olive-green hair PBR and vertex pigment"
+    }
+  ],
+  "meshes": [
+    {
+      "primitive": 0,
+      "material": 0,
+      "vertices": 352,
+      "triangles": 644,
+      "modifiedVertices": 0,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0,
+      "meanMoveMeters": 0,
+      "chestTargets": 0,
+      "pelvisTargets": 0,
+      "recomputedNormals": 0
+    },
+    {
+      "primitive": 1,
+      "material": 1,
+      "vertices": 174,
+      "triangles": 294,
+      "modifiedVertices": 0,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0,
+      "meanMoveMeters": 0,
+      "chestTargets": 0,
+      "pelvisTargets": 0,
+      "recomputedNormals": 0
+    },
+    {
+      "primitive": 2,
+      "material": 15,
+      "vertices": 1326,
+      "triangles": 2560,
+      "modifiedVertices": 421,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.008134473921048753,
+      "meanMoveMeters": 0.0014171091896017167,
+      "chestTargets": 483,
+      "pelvisTargets": 0,
+      "recomputedNormals": 1326
+    },
+    {
+      "primitive": 3,
+      "material": 15,
+      "vertices": 3030,
+      "triangles": 5808,
+      "modifiedVertices": 958,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.0023712289135972902,
+      "meanMoveMeters": 0.000734755847175854,
+      "chestTargets": 0,
+      "pelvisTargets": 958,
+      "recomputedNormals": 3030
+    },
+    {
+      "primitive": 4,
+      "material": 15,
+      "vertices": 74,
+      "triangles": 140,
+      "modifiedVertices": 0,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0,
+      "meanMoveMeters": 0,
+      "chestTargets": 0,
+      "pelvisTargets": 0,
+      "recomputedNormals": 0
+    },
+    {
+      "primitive": 5,
+      "material": 15,
+      "vertices": 28,
+      "triangles": 48,
+      "modifiedVertices": 0,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0,
+      "meanMoveMeters": 0,
+      "chestTargets": 0,
+      "pelvisTargets": 0,
+      "recomputedNormals": 0
+    },
+    {
+      "primitive": 6,
+      "material": 15,
+      "vertices": 3440,
+      "triangles": 6848,
+      "modifiedVertices": 266,
+      "rejectedGroups": 0,
+      "maxMoveMeters": 0.003573775690679663,
+      "meanMoveMeters": 0.0005348886828143103,
+      "chestTargets": 296,
+      "pelvisTargets": 0,
+      "recomputedNormals": 3440
+    }
+  ],
+  "outputSHA256": "d3c5c729b12c5115fc2290bb32172b274329df5f9e162f6c493a1fdbfd015285",
+  "outputBytes": 2168152,
+  "totalTriangles": 16364,
+  "extraPrimitives": 0,
+  "nativeS2Render": false
+}
