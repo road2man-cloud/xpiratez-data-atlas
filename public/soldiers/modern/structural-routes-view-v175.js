@@ -2,7 +2,8 @@
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=x=>Array.isArray(x)?x:[];
 const url=new URL('../../data/soldier-structural-routes-v175.json',import.meta.url);
-let pending,conditionPending;
+let pending,conditionPending,indirectPending;
+const indirectUrl=new URL('../../data/soldier-indirect-routes-v178.json',import.meta.url);
 const conditionsUrl=new URL('../../data/soldier-route-conditions-v177.json',import.meta.url);
 export function indexStructuralRoutes(snapshot,data){
  if(snapshot.schema!=='xpz-structural-training-routes-v175'||snapshot.gameCertified!==false||snapshot.sourceFingerprint!==data.meta?.source?.metadataSha256)throw Error('병종 구조 경로 데이터 출처 불일치');
@@ -58,18 +59,57 @@ function loadConditions(snapshot){
  if(!conditionPending)conditionPending=fetch(conditionsUrl).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).catch(e=>{conditionPending=null;throw e;});
  return conditionPending.then(c=>indexRouteConditions(snapshot,c));
 }
+export function indexIndirectRoutes(snapshot,expanded){
+ if(expanded.schema!=='xpz-indirect-route-candidates-v178'||expanded.gameCertified!==false||expanded.sourceFingerprint!==snapshot.sourceFingerprint||expanded.sourceFileSha256!==snapshot.sourceFileSha256)throw Error('간접 연구 경로 데이터 출처 불일치');
+ const counts=new Map();
+ for(const row of snapshot.rows)for(const c of [...row.direct,...row.bridge]){const key=c.path.join('|');counts.set(key,(counts.get(key)||0)+1);}
+ const records=new Map();
+ for(const [key,n] of counts){
+  const r=expanded.records?.[key];
+  if(!r||!Array.isArray(r.path)||r.path.join('|')!==key||r.uses!==n||!Array.isArray(r.segments)||r.completedSteps!==r.segments.length||r.completedSteps>r.path.length||r.segments.some((s,i)=>s.beforeStep!==i+1||!Array.isArray(s.actions)))throw Error('간접 연구 경로 연결 불일치: '+key);
+  records.set(key,r);
+ }
+ if(Object.keys(expanded.records||{}).length!==counts.size)throw Error('간접 연구 경로 범위 불일치');
+ return records;
+}
+function loadIndirect(snapshot){
+ if(!indirectPending)indirectPending=fetch(indirectUrl).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(async d=>{
+  if(d.shards){
+   const records={};
+   for(const name of d.shards){if(!/^soldier-indirect-routes-v178-[0-9]+\.json$/.test(name))throw Error('간접 연구 경로 분할 파일명 오류');const response=await fetch(new URL(name,indirectUrl));if(!response.ok)throw Error('HTTP '+response.status);const shard=await response.json();if(shard.schema!==d.schema||shard.sourceFingerprint!==d.sourceFingerprint||shard.sourceFileSha256!==d.sourceFileSha256||shard.conditionsBlobSha!==d.conditionsBlobSha)throw Error('분할 파일 출처 불일치');Object.assign(records,shard.records);}
+   return {...d,records};
+  }
+  return d;
+ }).catch(e=>{indirectPending=null;throw e;});
+ return indirectPending.then(d=>indexIndirectRoutes(snapshot,d));
+}
 export function mountStructuralRoutes(host,data,profiles,{names={}}={}){
  if(!host||!profiles.length)return;
  const byId=new Map(data.transformations.map(t=>[t.id,t])),bodyNames=new Map(data.soldiers.map(b=>[b.id,b.koName||b.id]));
  const labels=id=>byId.get(id)?.koName||names[id]||id;
  const button=id=>'<button type="button" data-canonical-training="'+esc(id)+'">'+esc(labels(id))+'</button>';
- host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 요구 조건 (V177 생산)</summary><p class="scope-note">병종·변신 이력 후보에 직접 요구 연구의 명목 순서와 재료·기지·훈장·비용 규칙값을 결합했습니다. 연구실 선행·이벤트·재고·계급·능력치·생존 상태의 실제 충족은 미판정입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
+ host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 요구 조건 (V178 생산)</summary><p class="scope-note">병종·변신 이력 후보에 직접 요구 연구의 명목 순서와 재료·기지·훈장·비용 규칙값을 결합했습니다. 연구실 선행·이벤트·재고·계급·능력치·생존 상태의 실제 충족은 미판정입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
  const d=host.querySelector('details'),select=host.querySelector('[data-v175-profile]'),out=host.querySelector('[data-v175-output]');
- let loaded=null,loading=false,conditions=null,conditionError='';
+ let loaded=null,loading=false,conditions=null,conditionError='',indirect=null,indirectError='';
  const term={ 'nominal-order':'직접 요구 연구 순서 후보','nominal-reactivation':'재활성화 포함 명목 후보','direct-conflict':'직접 플래그 충돌 (다른 획득 경로 미탐색)','missing-rule':'연구 원본 누락','search-limit':'탐색 한도 도달'};
  const labelList=ids=>arr(ids).map(id=>esc(labels(id))+' ('+esc(id)+')').join(' · ')||'없음';
  const quantities=o=>o==null?'미기록':Object.entries(o).map(([id,n])=>esc(labels(id))+' ('+esc(id)+') × '+esc(n)).join(' · ')||'없음';
  const fmt=n=>n==null?'미기록':esc(n);
+ const indirectTerm={'nominal-expanded':'간접 선행 순서 후보','search-limit':'탐색 한도 · 미해결','unresolved':'선택 경로 미해결'};
+ const actionTerm={'lab':'일반 연구','unlock':'직접 해금 후 연구','lookup':'연결 지급','free':'무료 지급 가정','protected':'보호 조건부 지급 가정','auto-assumed':'자동 연구 가정','unlock-auto-assumed':'해금 후 자동 연구 가정'};
+ const researchButton=id=>'<button type="button" class="research-node" data-research-node="'+esc(id)+'">'+esc(labels(id))+'</button>';
+ function indirectHtml(key){
+  const rec=indirect?.get(key);if(!rec)return '';
+  return '<details data-v178-path="'+esc(key)+'"><summary>'+esc(indirectTerm[rec.kind]||rec.kind)+' · 훈련 '+rec.completedSteps+'/'+rec.path.length+'단계 · 연구 행동 '+rec.actionCount+'개</summary><div data-v178-segments></div></details>';
+ }
+ function renderIndirectDetails(d){
+  if(d.dataset.rendered)return;
+  const rec=indirect?.get(d.dataset.v178Path),out=d.querySelector('[data-v178-segments]');if(!rec||!out)return;
+  d.dataset.rendered='true';
+  const segments=rec.segments.map(s=>'<details><summary>훈련 '+s.beforeStep+' 이전 · '+esc(labels(rec.path[s.beforeStep-1]))+' · 연구 행동 '+s.actions.length+'개</summary><p>직접 요구 연구: '+labelList(s.required)+'</p><ol>'+s.actions.map(a=>'<li>'+researchButton(a[0])+' <small>('+esc(a[0])+') · '+esc(actionTerm[a[1]]||a[1])+'</small>'+(a[2]?' · 출처 '+researchButton(a[2]):'')+(a[3]?' · 보호 조건 '+researchButton(a[3]):'')+'</li>').join('')+'</ol></details>').join('');
+  const issues=arr(rec.issues).map(x=>'<li>훈련 '+esc(x.beforeStep)+' · '+esc(x.code)+' · '+researchButton(x.id)+'</li>').join('');
+  out.innerHTML='<p class="scope-note">빈 연구 상태에서 선택한 선행조건과 직접 폐쇄 효과를 반영한 제한 탐색 결과입니다. 실제 시작 연구·이벤트·임무·표본·시설·시간은 미재생이며, 무료 지급 '+rec.assumedFree+'건 및 자동 연구 '+rec.zeroCost+'건은 가정입니다.</p>'+segments+(rec.failedTarget?'<p>다음 미해결 연구: '+researchButton(rec.failedTarget)+'</p>':'')+(issues?'<details><summary>미해결 진단</summary><ul>'+issues+'</ul></details>':'')+'<p><a href="'+esc(indirectUrl.href)+'">V178 간접 연구 경로 생산 JSON</a></p>';
+ }
  function conditionHtml(record){
   if(!record)return '';
   const t=record.totals,chron=record.timeline;
@@ -80,11 +120,12 @@ export function mountStructuralRoutes(host,data,profiles,{names={}}={}){
  }
  function render(){
   const row=loaded?.rows.get(select.value);if(!row)return;
-  const list=items=>items.length?'<ol>'+items.map(r=>'<li>'+r.path.map(button).join(' → ')+' <small>('+esc(bodyNames.get(r.entryBody)||r.entryBody)+' → '+esc(bodyNames.get(r.endBody)||r.endBody)+(r.result==='clone'?' · 복제':r.result==='item'?' · 아이템 전환':'')+')</small>'+conditionHtml(conditions?.get(r.path.join('|')))+'</li>').join('')+'</ol>':'<p>발견된 후보 없음</p>';
+  const list=items=>items.length?'<ol>'+items.map(r=>'<li>'+r.path.map(button).join(' → ')+' <small>('+esc(bodyNames.get(r.entryBody)||r.entryBody)+' → '+esc(bodyNames.get(r.endBody)||r.endBody)+(r.result==='clone'?' · 복제':r.result==='item'?' · 아이템 전환':'')+')</small>'+conditionHtml(conditions?.get(r.path.join('|')))+indirectHtml(r.path.join('|'))+'</li>').join('')+'</ol>':'<p>발견된 후보 없음</p>';
   const profile=profiles.find(p=>p.id===select.value);
   const acquisition=profile?'<details><summary>출생·획득 조건 (훈련 비용과 별도)</summary><p>직접 연구: '+labelList(profile.requires)+' · 기지 기능: '+labelList(profile.requiresBaseFunc)+'</p><p>획득 재료: '+quantities(profile.acquisitionRequiredItems)+' · 획득 비용: '+fmt(profile.cost)+'</p></details>':'';
-  out.innerHTML=(conditionError?'<p role="status">조건 데이터 연결 실패: '+esc(conditionError)+'</p>':'')+acquisition+'<p>직접 구조 후보 '+row.direct.length+'개 · 선행 변신 후보 '+row.bridge.length+'개 · 내부 전용 '+row.internal.length+'개 · 미해결 '+row.unresolved.length+'개</p><p>초기 변신 이력: '+(row.inheritedHistory.map(button).join(' ')||'없음')+' · 탐색 상태 '+row.statesVisited+'개'+(row.depthLimited||row.stateLimited?' · 탐색 한도 도달':'')+'</p><details><summary>직접 구조 후보 '+row.direct.length+'개</summary>'+list(row.direct)+'</details><details open><summary>선행 변신·병종 전환 후보 '+row.bridge.length+'개</summary>'+list(row.bridge)+'</details><details><summary>내부 전용 '+row.internal.length+'개</summary>'+row.internal.map(button).join(' ')+'</details><details><summary>미해결 '+row.unresolved.length+'개 (불가능 확정 아님)</summary>'+row.unresolved.map(button).join(' ')+'</details><p><a href="'+esc(url.href)+'">전체 생산 JSON</a> · 최대 경로 길이 '+loaded.snapshot.limits.maxDepth+'단계 · <a href="'+esc(conditionsUrl.href)+'">V177 공통 조건 JSON</a></p>';
+  out.innerHTML=(conditionError?'<p role="status">조건 데이터 연결 실패: '+esc(conditionError)+'</p>':'')+(indirectError?'<p role="status">간접 연구 경로 연결 실패: '+esc(indirectError)+'</p>':'')+acquisition+'<p>직접 구조 후보 '+row.direct.length+'개 · 선행 변신 후보 '+row.bridge.length+'개 · 내부 전용 '+row.internal.length+'개 · 미해결 '+row.unresolved.length+'개</p><p>초기 변신 이력: '+(row.inheritedHistory.map(button).join(' ')||'없음')+' · 탐색 상태 '+row.statesVisited+'개'+(row.depthLimited||row.stateLimited?' · 탐색 한도 도달':'')+'</p><details><summary>직접 구조 후보 '+row.direct.length+'개</summary>'+list(row.direct)+'</details><details open><summary>선행 변신·병종 전환 후보 '+row.bridge.length+'개</summary>'+list(row.bridge)+'</details><details><summary>내부 전용 '+row.internal.length+'개</summary>'+row.internal.map(button).join(' ')+'</details><details><summary>미해결 '+row.unresolved.length+'개 (불가능 확정 아님)</summary>'+row.unresolved.map(button).join(' ')+'</details><p><a href="'+esc(url.href)+'">전체 생산 JSON</a> · 최대 경로 길이 '+loaded.snapshot.limits.maxDepth+'단계 · <a href="'+esc(conditionsUrl.href)+'">V177 공통 조건 JSON</a></p>';
  }
- d.addEventListener('toggle',async()=>{if(!d.open||loading||loaded)return;loading=true;out.textContent='구조 경로 읽는 중…';try{loaded=await load(data);try{conditions=await loadConditions(loaded.snapshot);}catch(error){conditionError=error.message;}if(host.isConnected)render();}catch(e){out.textContent='구조 경로 연결 실패: '+e.message;}finally{loading=false;}});
+ d.addEventListener('toggle',async()=>{if(!d.open||loading||loaded)return;loading=true;out.textContent='구조 경로 읽는 중…';try{loaded=await load(data);try{conditions=await loadConditions(loaded.snapshot);}catch(error){conditionError=error.message;}try{indirect=await loadIndirect(loaded.snapshot);}catch(error){indirectError=error.message;}if(host.isConnected)render();}catch(e){out.textContent='구조 경로 연결 실패: '+e.message;}finally{loading=false;}});
+ host.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.matches?.('[data-v178-path]'))renderIndirectDetails(d);},true);
  select.addEventListener('change',render);
 }
