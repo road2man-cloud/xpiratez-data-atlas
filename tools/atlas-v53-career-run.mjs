@@ -177,6 +177,16 @@ if(args.defaultRankEvidence==='1'){
  if(!raw||raw.refNode!=null||raw.rankStrings!=null||raw.allowPromotion===false||indexed?.allowPromotion!==true||indexed.raw?.rankStrings?.length||(standard.soldiers||[]).some(r=>r.type===id))throw Error('default-rank-body-source-mismatch:'+id);
  d.campaignAssets.defaultRankEvidence={[id]:{maxRank:5,archiveSha256,standardSoldiersSha256:createHash('sha256').update(standardBytes).digest('hex'),ruleSha256:files['Piratez.rul'],source:'OXCE 8.7.1 archived source: SoldierRank and SavedGame::handlePromotions; absent custom rankStrings'}};
 }
+// V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
+let herbalistGoal=null;
+if(args.herbalistGoal==='1'){
+ if(args.forwardManufacture!=='1')throw Error('herbalist-goal-requires-manufacture-index');
+ const rawBytes=fs.readFileSync(path.join(rules,'Piratez_Transformations.rul'));
+ if(createHash('sha256').update(rawBytes).digest('hex')!==files['Piratez_Transformations.rul'])throw Error('herbalist-rule-changed-after-bootstrap');
+ const raw=yaml.load(rawBytes.toString('utf8'),{json:true})?.soldierTransformation?.find(t=>t.name==='STR_HERBALIST_TRAINING');
+ const {configureHerbalistGoal}=await import('./atlas-v71-herbalist-route.mjs');
+ herbalistGoal=configureHerbalistGoal(d,raw,research,files);
+}
 const {buildBlessingsRoute}=await import('./atlas-v62-blessings-route.mjs');
 const blessingsRoute=buildBlessingsRoute(d,events,eventScripts,items,files);
 d.campaignAssets.mixedEventRoutes={[blessingsRoute.event]:blessingsRoute};
@@ -248,6 +258,7 @@ if(args.careerOut){
  if(!args.graph)throw Error('--graph required');
  const b=fs.readFileSync(args.graph),graph=JSON.parse(b);
  if(graph.sourceCommit!==ref||JSON.stringify(graph.sourceFiles)!==JSON.stringify(files))throw Error('graph/bootstrap source mismatch');
+ if(graph.herbalistGoal&&(!herbalistGoal||JSON.stringify(graph.herbalistGoal)!==JSON.stringify(herbalistGoal)))throw Error('herbalist-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
  if(args.growthSearch==='1'){
