@@ -1,0 +1,41 @@
+name: XPZ3D V38 asymmetric manual sculpt
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v38-asymmetric-manual-sculpt.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v38-asymmetric-manual
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Sculpt V38 GLB from V37 actual 3D mesh
+        run: |
+          node experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/output/R36HW_F11_ATHLETIC_SUIT_V37_HAND_FINISHED.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/output/R36HW_F11_ATHLETIC_SUIT_V38_ASYMMETRIC_MANUAL_SCULPT.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r36hw-v38-asymmetric-manual-sculpt
+          path: |
+            experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/data/*.json
+      - name: Publish generated GLB, baked vertices, report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/output experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/data experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V38 asymmetric hand sculpt GLB"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
