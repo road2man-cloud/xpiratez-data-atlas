@@ -1,0 +1,31 @@
+{
+  "version": "V58",
+  "sourceV57SHA256": "c2a0979d40d01feb71947affe492463bd0b2dc6b6743ae1e0e8580d66b59702e",
+  "rawSculptSHA256": "8683fba43948640c0b14366e573f748716a185f6db3b57c74de3adf406436459",
+  "finalSHA256": "6fff0c59365e53db93d461c03782f16ddc8db1cf8daa284a79aca9c5af2a0722",
+  "outputBytes": 29433652,
+  "bytesSaved": 10406256,
+  "sourceVertices": 260139,
+  "outputVertices": 260139,
+  "unchangedMainTriangles": 516249,
+  "originalVerticesMoved": 108554,
+  "addedVerticesMoved": 8130,
+  "maximumMovementMeters": 0.0007946246703029837,
+  "updatedNormals": 137764,
+  "safeFaceResults": {
+    "failures": 0,
+    "minAlignment": 0.6006992287533989,
+    "minAreaRatio": 0.36394051919920123,
+    "iterations": 15,
+    "damped": 8499,
+    "frozen": 0
+  },
+  "originalOpeningUnbridged": true,
+  "rigJoints": 63,
+  "primitives": 6,
+  "addedPrimitives": 0,
+  "unchangedIndices": true,
+  "unchangedSkinWeights": true,
+  "liveAccessors": 42,
+  "matchedBufferViews": 46
+}
