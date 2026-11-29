@@ -126,15 +126,33 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
 
 // Each milestone must be satisfied in one continuous research session.
 // Alternative orders are explored in independent trials from the SAME accepted prefix.
-export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,...options}={}){
+// Generate deterministic, bounded permutations of simultaneous research gates.
+// The former input/reverse-only policy missed valid middle orders for 3+ goals.
+export function researchOrderCandidates(ids,{limit=120}={}){
+ const values=[...new Set(Array.isArray(ids)?ids:[])];
+ if(!Number.isSafeInteger(limit)||limit<1)throw Error('연구 순서 탐색 한도는 양의 정수여야 합니다');
+ const n=values.length,a=values.slice(),counts=Array(n).fill(0),orders=[a.slice()];
+ let i=0;
+ while(i<n&&orders.length<limit){
+  if(counts[i]<i){
+   const j=i%2===0?0:counts[i],v=a[j];a[j]=a[i];a[i]=v;
+   orders.push(a.slice());counts[i]++;i=0;
+  }else{counts[i]=0;i++;}
+ }
+ let total=1;for(let k=2;k<=n;k++)total=Math.min(limit+1,total*k);
+ return {orders,truncated:total>orders.length,totalOrdersAtLeast:total};
+}
+
+export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxOrdersPerGroup=120,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
  let accepted=[],failed=false,reason=null,attempts=0,visits=0;
  for(const g of goals){
   if(failed){stages.push({...g,status:'unprocessed',remaining:g.ids});continue;}
-  let winner=null,best=null;
-  const orders=[g.ids,...(g.ids.length>1?[g.ids.slice().reverse()]:[])];
-  for(const ids of orders){
+  let winner=null,best=null,ordersTried=0;
+  const orderSet=researchOrderCandidates(g.ids,{limit:maxOrdersPerGroup});
+  for(const ids of orderSet.orders){
+   ordersTried++;
    const trial=newForwardSession(data);let error=null;
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
    if(error){reason=error;break;}
@@ -155,12 +173,16 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
    const candidate={history,remaining,error};
    if(!best||remaining.length<best.remaining.length)best=candidate;
    if(!error&&!remaining.length&&!trial.current().pendingFree){winner=candidate;break;}
+   if(attempts>=maxTotalAttempts||visits>=maxTotalVisits)break;
   }
   const chosen=winner||best,from=accepted.length;
   if(chosen)accepted=chosen.history.map(x=>x.step);
   const complete=!!winner;
-  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids});
-  if(!complete){failed=true;reason=chosen?.error||reason||'같은 시점에 모든 요구 연구를 활성 상태로 유지하지 못함';}
+  const orderSearchTruncated=!complete&&orderSet.truncated&&ordersTried===orderSet.orders.length;
+  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids,
+    orderCandidatesTried:ordersTried,orderCandidatesAvailableAtLeast:orderSet.totalOrdersAtLeast,
+    orderSearchTruncated});
+  if(!complete){failed=true;reason=chosen?.error||reason||(orderSearchTruncated?'연구 순서 후보 탐색 한도 도달 · 불가능 판정 아님':'같은 시점에 모든 요구 연구를 활성 상태로 유지하지 못함');}
  }
  const replay=replayLogicalResearchRoute(accepted,data,{contextual:false});
  if(replay.kind!=='conditional-replayed'){
@@ -244,7 +266,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
-  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:''));
+  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 가능한 순서 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개만 탐색 (미해결은 불가능 판정 아님)':''));
   li.dataset.milestoneStatus=g.status;
  }}
  const ol=el(host,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);

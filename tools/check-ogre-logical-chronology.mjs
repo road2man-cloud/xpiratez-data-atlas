@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderCandidates} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -48,6 +48,25 @@ const decorated=applyConditionalCareerStep(promoted.world,{type:'conditionalMeda
 assert(decorated.ok,decorated.reason);assert.deepEqual(decorated.world.researched,original.researched);
 assert(!applyConditionalCareerStep({...original,pendingFree:{source:'TEST_RESEARCH'}},{type:'conditionalCapGrowth',soldier:'origin',assumption:true},fixtureData).ok);
 assert(!applyConditionalCareerStep(original,{type:'conditionalPromotion',soldier:'origin',rank:2,assumption:true},fixtureData).ok);
+
+// All simultaneous gate orders are considered up to an explicit bound.
+// Three-gate cases must include the middle permutations, not only input/reverse.
+const {orders:allThree,truncated:threeTruncated}=researchOrderCandidates(['A','B','C'],{limit:6});
+assert.equal(allThree.length,6);
+assert.equal(threeTruncated,false);
+assert.equal(new Set(allThree.map(x=>x.join('|'))).size,6);
+assert(allThree.some(x=>x.join('|')==='B|A|C'));
+assert(allThree.some(x=>x.join('|')==='C|A|B'));
+const cappedThree=researchOrderCandidates(['A','B','C'],{limit:2});
+assert.equal(cappedThree.orders.length,2);
+assert.equal(cappedThree.truncated,true);
+assert.equal(cappedThree.totalOrdersAtLeast,3);
+const deduped=researchOrderCandidates(['A','A','B'],{limit:4});
+assert.deepEqual(deduped.orders,[['A','B'],['B','A']]);
+assert.equal(deduped.truncated,false);
+const emptyOrders=researchOrderCandidates([]);
+assert.deepEqual(emptyOrders.orders,[[]]);
+assert.equal(emptyOrders.truncated,false);
 
 // A staged path must reuse the same state; it may never silently proceed past a blocked gate.
 const staged=produceLogicalResearchGroups([{label:'Ogre hiring',ids:[goal]},{label:'same requirement',ids:[goal]}],data);
