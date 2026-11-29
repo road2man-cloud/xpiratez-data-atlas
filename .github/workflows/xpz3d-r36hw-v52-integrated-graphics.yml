@@ -21,6 +21,7 @@ jobs:
       - name: Node.js syntax check of submitted generators
         run: |
           node --check experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/source/build.cjs
+          node --check experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/source/package.cjs
           node --check experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/source/build.cjs
       - name: Build V52 integrated graphical skin from published V48 GLB
         run: |
@@ -29,7 +30,7 @@ jobs:
             experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/intermediate/R36HW_F11_V52_RAW.glb
       - name: Compact V52 live GLB attributes without losing V52 shape
         run: |
-          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/source/build.cjs \
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/source/package.cjs \
             experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/intermediate/R36HW_F11_V52_RAW.glb \
             experimental/xpz3d/f11/r36hw-v52-integrated-graphics-20261130/output/R36HW_F11_V52_INTEGRATED_FACETS.glb
       - name: Publish actual V52 compact GLB and both reports
