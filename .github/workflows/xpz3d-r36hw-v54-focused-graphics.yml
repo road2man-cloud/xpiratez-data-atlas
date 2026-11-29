@@ -1,0 +1,80 @@
+name: XPZ3D F11 V54 integrated graphical normals
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v54-focused-graphics.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v54-integrated-graphics
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          filter: blob:none
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36kz-chest-center-shape-20261128
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130
+          sparse-checkout-cone-mode: true
+      - name: Compile-check V54 Node.js source
+        run: |
+          node --check experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/build.cjs
+          node --check experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/package.cjs
+      - name: Bake V54 shaded detail into original V48 body without geometry movement
+        run: |
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/intermediate/R36HW_F11_V54_RAW.glb
+      - name: Pack final V54 body GLB and provenance report
+        run: |
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/package.cjs \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/intermediate/R36HW_F11_V54_RAW.glb \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/output/R36HW_F11_V54_FOCUSED_GRAPHICS.glb
+      - name: Publish V54 compact GLB before optional rasterization
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/output \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V54 skin-graphic GLB"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Render actual V54 geometry and local shading
+        continue-on-error: true
+        run: |
+          node experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/output/R36HW_F11_V54_FOCUSED_GRAPHICS.glb \
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/captures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R36HW-F11-V54-SURFACE-GRAPHICS
+          if-no-files-found: warn
+          path: |
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/captures/*
+      - name: Publish optional V54 visual captures
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -d experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/captures; then
+            git add experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/captures
+            if ! git diff --cached --quiet; then
+              git commit -m "render(xpz3d): publish V54 actual GLB preview PNGs"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
