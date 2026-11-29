@@ -2,13 +2,13 @@ name: XPZ3D F11 V59 local topology refinement
 on:
   push:
     paths:
-      - 'experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/**'
-      - '.github/workflows/xpz3d-r36hw-v59-inner-thigh-relax.yml'
+      - 'experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v59-thigh-seam-repair.yml'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: xpz3d-v59-inner-thigh-relax
+  group: xpz3d-v59-thigh-seam-repair
   cancel-in-progress: false
 jobs:
   build:
@@ -24,31 +24,31 @@ jobs:
             experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130
             experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130
             experimental/xpz3d/f11/r36hw-v58-inner-thigh-relax-20261130
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130
           sparse-checkout-cone-mode: true
       - name: Check V59 Node.js sources
         run: |
-          node --check experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/build.cjs
-          node --check experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/package.cjs
-          node --check experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/render.cjs
+          node --check experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/build.cjs
+          node --check experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/package.cjs
+          node --check experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/render.cjs
       - name: Build V59 actual local surface topology and skin weights
         run: |
-          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/build.cjs \
-            experimental/xpz3d/f11/r36hw-v58-inner-thigh-relax-20261130/output/R36HW_F11_V57_FACE_SAFE.glb \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/intermediate/R36HW_F11_V59_RAW.glb
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v58-inner-thigh-relax-20261130/output/R36HW_F11_V58_INNER_THIGH_RELAX.glb \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/intermediate/R36HW_F11_V59_RAW.glb
       - name: Pack final compact V59 GLB with lineage report
         run: |
-          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/package.cjs \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/intermediate/R36HW_F11_V59_RAW.glb \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/output/R36HW_F11_V59_THIGH_SEAM_REPAIR.glb
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/package.cjs \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/intermediate/R36HW_F11_V59_RAW.glb \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output/R36HW_F11_V59_THIGH_SEAM_REPAIR.glb
       - name: Publish V59 model first with retry on concurrent branch updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/output \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/reports
+          git add experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/reports
           if ! git diff --cached --quiet; then
-            git commit -m "build(xpz3d): publish V59 locally tessellated skinned GLB"
+            git commit -m "build(xpz3d): publish V59 inner-thigh seam repair GLB"
             published=0
             for attempt in 1 2 3 4 5; do
               git fetch origin main
@@ -61,25 +61,25 @@ jobs:
       - name: Render V59 full and pelvic views from real GLB
         continue-on-error: true
         run: |
-          node experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/source/render.cjs \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/output/R36HW_F11_V59_THIGH_SEAM_REPAIR.glb \
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/captures
+          node experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output/R36HW_F11_V59_THIGH_SEAM_REPAIR.glb \
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/captures
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R36HW-F11-V59-LOCAL-TOPOLOGY
+          name: R36HW-F11-V59-THIGH-SEAM-REPAIR
           if-no-files-found: warn
           path: |
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/output/*.glb
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/reports/*.json
-            experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/captures/*
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/captures/*
       - name: Publish optional real V59 renders
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if test -d experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/captures; then
-            git add experimental/xpz3d/f11/r36hw-v59-inner-thigh-relax-20261130/captures
+          if test -d experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/captures; then
+            git add experimental/xpz3d/f11/r36hw-v59-thigh-seam-repair-20261130/captures
             if ! git diff --cached --quiet; then
               git commit -m "render(xpz3d): publish V59 real GLB diagnostic captures"
               published=0
