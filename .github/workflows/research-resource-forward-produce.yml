@@ -19,6 +19,9 @@ on:
       - 'tools/test-research-target-forward.mjs'
       - 'tools/expand-adaptive-research-forward.mjs'
       - 'tools/expand-adaptive-research-forward-v16.mjs'
+      - 'tools/expand-gate-research-forward-v22.mjs'
+      - 'tools/research-gate-priority-v22.mjs'
+      - 'tools/test-research-gate-priority-v22.mjs'
       - 'tools/expand-reward-research-forward-v17.mjs'
       - 'tools/expand-reward-research-forward-v20.mjs'
       - 'tools/auto-zero-chain-core.mjs'
@@ -77,6 +80,9 @@ jobs:
             tools/test-research-target-forward.mjs
             tools/expand-adaptive-research-forward.mjs
             tools/expand-adaptive-research-forward-v16.mjs
+            tools/expand-gate-research-forward-v22.mjs
+            tools/research-gate-priority-v22.mjs
+            tools/test-research-gate-priority-v22.mjs
             tools/expand-reward-research-forward-v17.mjs
             tools/expand-reward-research-forward-v20.mjs
             tools/auto-zero-chain-core.mjs
@@ -100,7 +106,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check public/research-v2/forward/forward-app.js
-      - run: node --test tools/test-auto-zero-chain-v21.mjs tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs tools/test-research-reward-forward.mjs tools/test-research-specimen-forward.mjs tools/test-research-random-forward.mjs tools/test-research-reward-v17.mjs
+      - run: node --test tools/test-research-gate-priority-v22.mjs tools/test-auto-zero-chain-v21.mjs tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs tools/test-research-reward-forward.mjs tools/test-research-specimen-forward.mjs tools/test-research-random-forward.mjs tools/test-research-reward-v17.mjs
       - name: Produce new resource-linked research paths
         run: |
           if [ ! -s public/research-v2/forward/resource-expansions.json ]; then
@@ -171,6 +177,11 @@ jobs:
           if [ ! -s public/research-v2/forward/reward-expansions-v21.json ]; then
             node tools/expand-auto-zero-research-forward-v21.mjs --targets=160 --parents=5 --max-routes=60 --seconds=420 --out=public/research-v2/forward/reward-expansions-v21.json --gaps-out=public/research-v2/forward/research-gaps-v21.json
           fi
+      - name: Produce V22 gate-first adaptive continuations
+        run: |
+          if [ ! -s public/research-v2/forward/adaptive-expansions-v22.json ]; then
+            node tools/expand-gate-research-forward-v22.mjs --targets=240 --parents=5 --max-routes=80 --follow-rounds=4 --seconds=420 --out=public/research-v2/forward/adaptive-expansions-v22.json --gaps-out=public/research-v2/forward/research-gaps-v22.json
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -200,13 +211,15 @@ jobs:
             public/research-v2/forward/research-gaps-v20.json
             public/research-v2/forward/reward-expansions-v21.json
             public/research-v2/forward/research-gaps-v21.json
+            public/research-v2/forward/adaptive-expansions-v22.json
+            public/research-v2/forward/research-gaps-v22.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json public/research-v2/forward/adaptive-expansions-v16.json public/research-v2/forward/research-gaps-v16.json public/research-v2/forward/reward-expansions-v17.json public/research-v2/forward/research-gaps-v17.json public/research-v2/forward/reward-expansions-v20.json public/research-v2/forward/research-gaps-v20.json public/research-v2/forward/reward-expansions-v21.json public/research-v2/forward/research-gaps-v21.json
+          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json public/research-v2/forward/adaptive-expansions-v16.json public/research-v2/forward/research-gaps-v16.json public/research-v2/forward/reward-expansions-v17.json public/research-v2/forward/research-gaps-v17.json public/research-v2/forward/reward-expansions-v20.json public/research-v2/forward/research-gaps-v20.json public/research-v2/forward/reward-expansions-v21.json public/research-v2/forward/research-gaps-v21.json public/research-v2/forward/adaptive-expansions-v22.json public/research-v2/forward/research-gaps-v22.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish V21 auto-zero dependency continuations"
+          git commit -m "data(research): publish V22 gate-first adaptive continuations"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129

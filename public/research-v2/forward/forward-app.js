@@ -254,7 +254,15 @@ async function init(){
         merged={...next,rewardV21Summary:extra.summary,rewardExtensionSummary:merged.rewardExtensionSummary};
       }else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice+=' · V21 자동 연구 연쇄 미연결: '+e.message;}
+    try{
+      const response=await fetch('./adaptive-expansions-v22.json',{cache:'no-cache'});
+      if(response.ok){
+        const extra=await response.json(),next=await mergeAdaptiveExtensions(merged,extra,data);
+        merged={...next,adaptiveV22Summary:extra.summary,adaptiveExtensionSummary:merged.adaptiveExtensionSummary};
+      }else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · V22 공통 병목 연구 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
+    if(merged.adaptiveV22Summary){const s=merged.adaptiveV22Summary;node($('coverage-status'),'span',' · V22 공통 병목 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
     if(merged.rewardV21Summary){const s=merged.rewardV21Summary;node($('coverage-status'),'span',' · V21 자동 연구 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
     if(merged.rewardV20Summary){const s=merged.rewardV20Summary;node($('coverage-status'),'span',' · V20 지급/자동 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
     if(merged.rewardV17Summary){const s=merged.rewardV17Summary;node($('coverage-status'),'span',' · V17 지급/자동 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
