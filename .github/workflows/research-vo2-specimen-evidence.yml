@@ -1,0 +1,55 @@
+name: Produce v.o2 specimen target inventory
+on:
+  push:
+    branches:
+      - worker/research-vo2-specimen-source-20261130
+    paths:
+      - 'tools/vo2-specimen-evidence-core.mjs'
+      - 'tools/build-vo2-specimen-evidence.mjs'
+      - 'tools/test-vo2-specimen-evidence.mjs'
+      - '.github/workflows/research-vo2-specimen-evidence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-vo2-specimen-evidence-worker
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.repository == 'road2man-cloud/xpiratez-data-atlas' && github.ref == 'refs/heads/worker/research-vo2-specimen-source-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/vo2-specimen-evidence-core.mjs
+            tools/build-vo2-specimen-evidence.mjs
+            tools/test-vo2-specimen-evidence.mjs
+            public/ruleset/manifest.json
+            public/data/items-v2-index.json
+            public/data/research-v2-index.json
+            public/research-v2/forward/research-gaps-v16.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/test-vo2-specimen-evidence.mjs
+      - run: node tools/build-vo2-specimen-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo2-specimen-target-inventory-v18
+          path: public/research-v2/forward/specimen-target-inventory-v18.json
+          if-no-files-found: error
+      - name: Publish only target inventory
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/research-v2/forward/specimen-target-inventory-v18.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(research): index unresolved v.o2 specimen demand from V16"
+          git push origin HEAD:refs/heads/worker/research-vo2-specimen-source-20261130
