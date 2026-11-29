@@ -1,0 +1,37 @@
+name: Root forward research production
+on:
+  pull_request:
+    paths:
+      - 'public/research-v2/forward/**'
+      - 'public/soldiers/modern/**'
+      - 'public/data/soldiers-modern-index.json*'
+      - 'public/data/soldier-source-catalog.json*'
+      - 'tools/build-root-research-forward.mjs'
+      - 'tools/test-research-forward.mjs'
+      - '.github/workflows/research-root-forward.yml'
+  workflow_dispatch:
+    inputs:
+      assume_root_functions:
+        description: 'Include explicitly conditional SHOP/base-function starting scenario'
+        type: boolean
+        default: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/test-research-forward.mjs
+      - name: Produce root routes
+        shell: bash
+        run: |
+          ARGS="--depth=24 --nodes=96 --engine-revision=v1 --out=build/research-forward/root-routes.json"
+          if [ "${{ inputs.assume_root_functions }}" = "true" ]; then ARGS="$ARGS --assume-root-functions"; fi
+          node tools/build-root-research-forward.mjs $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xpz-root-forward-research
+          path: build/research-forward/root-routes.json
+          if-no-files-found: error
