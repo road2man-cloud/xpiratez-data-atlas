@@ -15,45 +15,36 @@ const makeNode=(kind,id,note='')=>({kind,id,note,children:[]});
 const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
-const logicalCache=new WeakMap();
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261130-event-timeline-5');
+  const engine=await import('./logical-research-route.js?v=20261130-gate-repair-6');
   const input=adapter?.chronologyData||data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
-  let cache=logicalCache.get(input);
-  if(!cache){cache=new Map();logicalCache.set(input,cache);}
-  if(!cache.has(id)){
-    const prepared=adapter?.chronologyData?input:engine.prepareForwardData(data,catalog);
-    let result=engine.produceLogicalResearchRoute(id,prepared);
-    // Legacy acquisition index omits sequentialGetOneFree. Do not claim an
-    // arbitrary draw order is valid when this source field was not retained.
-    if(adapter?.chronologyData){
-      const incomplete=result.history.findIndex(x=>{
-        const step=x.step,source=step.type==='freeResearch'?step.source:step.id;
-        const r=prepared.researchRules[source];
-        return r&&(!Object.prototype.hasOwnProperty.call(r,'sequentialGetOneFree'))&&
-          ((Array.isArray(r.getOneFree)&&r.getOneFree.length>0)||Object.keys(r.getOneFreeProtected||{}).length>0);
-      });
-      if(incomplete>=0)result={...result,kind:'unresolved',history:result.history.slice(0,incomplete),reason:'구버전 원본의 무료 연구 지급 순서 필드 미수록: '+(result.history[incomplete].step.source||result.history[incomplete].step.id),remaining:[id]};
-    }
-    cache.set(id,result);
+  let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
+  // Legacy versions without a sequential flag cannot establish draw order.
+  if(adapter?.chronologyData){
+    const incomplete=result.history.findIndex(x=>{
+      const step=x.step,source=step.type==='freeResearch'?step.source:step.id,r=rules[source];
+      return r&&!Object.prototype.hasOwnProperty.call(r,'sequentialGetOneFree')&&
+        ((Array.isArray(r.getOneFree)&&r.getOneFree.length>0)||Object.keys(r.getOneFreeProtected||{}).length>0);
+    });
+    if(incomplete>=0)result={...result,kind:'unresolved',history:result.history.slice(0,incomplete),reason:'구버전 원본의 무료 연구 지급 순서 필드 미수록: '+(result.history[incomplete].step.source||result.history[incomplete].step.id),remaining:[id]};
   }
-  return {engine,result:cache.get(id),rules:input.researchRules};
+  return {engine,result,rules};
 }
 function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
   let disposed=false,generation=0;
   const section=document.createElement('section');section.className='tech-viewer';
-  section.dataset.chronologyVersion='20261130-event-timeline-5';
+  section.dataset.chronologyVersion='20261130-gate-repair-6';
   host.replaceChildren(section);
   const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(id)||id)+' · 시간순 연구경로';section.append(h);
   const note=document.createElement('p');note.className='tech-adapter-notice';
   note.textContent=(adapter?.chronologyData?'구버전 원본 '+adapter.chronologyData.meta.mod.version+' · 같은 논리 재생기 사용, 미수록 필드는 미해결':'2.1 원본 순방향 재생')+' · 날짜·연구 인력·실제 자금 시뮬레이션 제외';section.append(note);
-  const output=document.createElement('div');section.append(output);
+  const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);
   const refresh=()=>{const n=++generation;output.textContent='기존 원본의 순방향 연구경로 생성 중…';
     Promise.resolve().then(()=>chronologicalResult(id,data,catalog,adapter)).then(({engine,result,rules})=>{
       if(disposed||generation!==n||!section.isConnected)return;
       engine.renderLogicalResearchRoute(output,result,name,rules);
-    }).catch(error=>{if(!disposed&&generation===n)output.textContent='미해결 경로: '+error.message;});
+    }).catch(error=>{if(!disposed&&generation===n){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
   };
   onNavigate([{kind:'research',id}]);refresh();
   return {element:section,getPath:()=>[{kind:'research',id}],back:()=>false,reset:refresh,refresh,dispose:()=>{disposed=true;generation++;}};

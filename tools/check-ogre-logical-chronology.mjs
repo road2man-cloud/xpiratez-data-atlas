@@ -5,29 +5,6 @@ import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGro
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
-// Heap permutations cover all 5-gate orders and a diverse bounded prefix for 6+.
-function permutationRows(ids,limit){return [...researchOrderVariants(ids,limit)];}
-const threeOrders=permutationRows(['A','B','C'],120);
-assert.equal(threeOrders.length,6);
-assert.equal(new Set(threeOrders.map(x=>x.join('|'))).size,6);
-assert(threeOrders.some(x=>x.join('|')==='B|A|C'));
-assert(threeOrders.some(x=>x.join('|')==='C|A|B'));
-const fourOrders=permutationRows(['A','B','C','D'],120);
-assert.equal(fourOrders.length,24);
-assert.equal(new Set(fourOrders.map(x=>x.join('|'))).size,24);
-const fiveOrders=permutationRows(['A','B','C','D','E'],120);
-assert.equal(fiveOrders.length,120);
-assert.equal(new Set(fiveOrders.map(x=>x.join('|'))).size,120);
-const sixOrders=permutationRows(['A','B','C','D','E','F'],120);
-assert.equal(sixOrders.length,120);
-assert.equal(new Set(sixOrders.map(x=>x.join('|'))).size,120);
-const cappedOrders=permutationRows(['A','B','C','D','E'],12);
-assert.equal(cappedOrders.length,12);
-assert.equal(new Set(cappedOrders.map(x=>x.join('|'))).size,12);
-assert.deepEqual(permutationRows(['A','A','B'],120),[['A','B'],['B','A']]);
-assert.deepEqual(permutationRows([],120),[[]]);
-
-
 const goal='STR_OGRE_RECRUITMENT',source='STR_REBEL_BRUTE';
 const route=produceLogicalResearchRoute(goal,data);
 assert.equal(route.kind,'conditional-replayed',route.reason);
@@ -141,3 +118,27 @@ assert.equal(draw.kind,'conditional-replayed',draw.reason);
 assert(draw.history.some(x=>x.step.type==='freeResearch'&&x.step.research==='TEST_DRAW_GOOD'));
 assert(!draw.history.some(x=>x.step.research==='TEST_DRAW_UNINDEXED'));
 assert.deepEqual(replayLogicalResearchRoute(draw.history.map(x=>x.step),drawData).history,draw.history);
+
+// The automatic research specimen must exist before the triggering completion.
+const autoGateData={...data,researchRules:{TEST_LAB:{cost:1},TEST_SAMPLE:{cost:0,dependencies:['TEST_LAB'],needItem:true,neededItem:'TEST_ITEM'},TEST_GOAL:{cost:1,dependencies:['TEST_SAMPLE']},TEST_OTHER:{cost:1},TEST_ZERO:{cost:0,needItem:true,neededItem:'TEST_SECOND_ITEM'}},itemSupply:{},sourceItemIds:new Set(['TEST_ITEM','TEST_SECOND_ITEM']),eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const autoGate=produceLogicalResearchRoute('TEST_GOAL',autoGateData);assert.equal(autoGate.kind,'conditional-replayed',autoGate.reason);
+assert(autoGate.history.findIndex(x=>x.step.type==='externalInputs'&&x.step.items.TEST_ITEM)>=0);
+assert(autoGate.history.findIndex(x=>x.step.type==='externalInputs'&&x.step.items.TEST_ITEM)<autoGate.history.findIndex(x=>x.step.id==='TEST_LAB'));
+const zeroGate=produceLogicalResearchRoute('TEST_ZERO',autoGateData);assert.equal(zeroGate.kind,'conditional-replayed',zeroGate.reason);assert(!zeroGate.history.some(x=>x.step.type==='research'&&x.step.id==='TEST_ZERO'));
+const resumed=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type:'research',id:'TEST_OTHER'}],autoGateData);assert.equal(resumed.kind,'conditional-replayed',resumed.reason);assert.equal(resumed.history.at(-1).step.id,'TEST_OTHER');
+const blockedGate=repairLogicalResearchRoute([{type:'research',id:'TEST_GOAL'},{type:'transform',transform:'UNKNOWN',soldier:'origin'}],autoGateData);assert.equal(blockedGate.kind,'unresolved');assert.equal(blockedGate.originalProcessed,1);
+assert.equal(produceLogicalResearchRoute('TEST_SAMPLE',{...autoGateData,sourceItemIds:new Set()}).kind,'unresolved');
+const restoredOgre=repairLogicalResearchRoute([{type:'research',id:goal}],data);assert.equal(restoredOgre.kind,'conditional-replayed',restoredOgre.reason);assert.equal(restoredOgre.history.at(-1).step.id,goal);assert.equal(restoredOgre.finalAdmission,false);
+
+// Preserve original/reverse priority while expanding the available order set.
+for(const [size,expected] of [[0,1],[1,1],[3,6],[4,24],[5,120],[6,120]]){
+ const ids=Array.from({length:size},(_,i)=>'G'+i),rows=[...researchOrderVariants(ids,120)];
+ assert.equal(rows.length,expected);assert.equal(new Set(rows.map(x=>x.join('|'))).size,expected);
+ assert.deepEqual(rows[0],ids);if(size>1)assert.deepEqual(rows[1],ids.slice().reverse());
+ if(size===6)assert.equal(new Set(rows.map(x=>x[0])).size,6);
+}
+assert.deepEqual([...researchOrderVariants(['A','A','B'],120)],[['A','B'],['B','A']]);
+const limitedOrders=produceLogicalResearchGroups([{ids:orderIds}],orderData,{maxGoalOrders:2});
+assert.equal(limitedOrders.kind,'unresolved');assert.equal(limitedOrders.stages[0].orderCandidatesTried,2);
+assert.equal(limitedOrders.stages[0].orderSearchTruncated,true);
+assert(limitedOrders.reason.includes('미탐색 연구 순서'));

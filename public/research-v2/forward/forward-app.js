@@ -1,8 +1,8 @@
-import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-event-timeline-5';
+import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-gate-repair-6';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-event-timeline-5';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261130-event-timeline-5';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261130-gate-repair-6';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
