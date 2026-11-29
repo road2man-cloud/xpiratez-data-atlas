@@ -22,6 +22,7 @@ on:
       - 'tools/expand-reward-research-forward-v17.mjs'
       - 'tools/expand-reward-research-forward-v20.mjs'
       - 'tools/auto-zero-chain-core.mjs'
+      - 'tools/auto-zero-worklist.mjs'
       - 'tools/expand-auto-zero-research-forward-v21.mjs'
       - 'tools/test-auto-zero-chain-v21.mjs'
       - 'tools/reward-v17-schedule.mjs'
@@ -79,6 +80,7 @@ jobs:
             tools/expand-reward-research-forward-v17.mjs
             tools/expand-reward-research-forward-v20.mjs
             tools/auto-zero-chain-core.mjs
+            tools/auto-zero-worklist.mjs
             tools/expand-auto-zero-research-forward-v21.mjs
             tools/test-auto-zero-chain-v21.mjs
             tools/reward-v17-schedule.mjs

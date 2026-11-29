@@ -10,17 +10,17 @@ import {mergeEventExtensions,replayEventSuffix} from '../public/research-v2/forw
 import {bindResearchGrantIndex} from '../public/research-v2/forward/research-grant-core.js';
 import {mergeSpawnExtensions} from '../public/research-v2/forward/spawn-extension-core.js';
 import {mergeManufactureExtensions} from '../public/research-v2/forward/manufacture-extension-core.js';
-import {mergeBranchExtensions,replayBranchPrefix} from '../public/research-v2/forward/branch-extension-core.js';
-import {makeTargetPlanner,parentStates,rankTargetParents,classifyResearchGaps,targetSourceHash} from '../public/research-v2/forward/target-extension-core.js';
-import {mergeAdaptiveExtensions} from '../public/research-v2/forward/adaptive-extension-core.js';
+import {mergeBranchExtensions} from '../public/research-v2/forward/branch-extension-core.js';
+import {makeTargetPlanner,parentStates,classifyResearchGaps,targetSourceHash,mergeTargetExtensions} from '../public/research-v2/forward/target-extension-core.js';
+import {mergeAdaptiveExtensions,chooseAdaptiveParents} from '../public/research-v2/forward/adaptive-extension-core.js';
 import {REWARD_SCHEMA,mergeRewardExtensions,rewardHash} from '../public/research-v2/forward/reward-extension-core.js';
 import {bindSpecimenSupply} from '../public/research-v2/forward/specimen-source-core.js';
 import {mergeSpecimenExtensions} from '../public/research-v2/forward/specimen-extension-core.js';
 import {bindRandomSpecimenRecipes} from '../public/soldiers/modern/random-specimen-manufacture.js';
 import {mergeRandomExtensions} from '../public/research-v2/forward/random-extension-core.js';
 import {planAutoZeroTarget} from './auto-zero-chain-core.mjs';
+import {buildAutoZeroWorklist} from './auto-zero-worklist.mjs';
 import {replayOriginWitness} from '../public/soldiers/modern/origin-witness.js';
-import {auditOriginCampaignContext} from '../public/soldiers/modern/origin-campaign-context.js';
 const read=p=>JSON.parse(fs.existsSync(p)?fs.readFileSync(p):zlib.gunzipSync(fs.readFileSync(p+'.gz')));
 const option=(name,fallback)=>process.argv.find(s=>s.startsWith('--'+name+'='))?.slice(name.length+3)||fallback;
 const num=(name,def,max)=>{const n=Number(option(name,String(def)));if(!Number.isSafeInteger(n)||n<1||n>max)throw Error('Invalid '+name);return n;};
@@ -47,11 +47,10 @@ const data=await bindRegisteredPack(randomData,catalog,base),planner=makeTargetP
 const targets=num('targets',160,800),parentsPerTarget=num('parents',5,12),maxRoutes=num('max-routes',60,120),seconds=num('seconds',420,1200);
 const covered=new Set(buildRegisteredCoverage(base).keys()),initial=covered.size,baseHash=await baseRouteFingerprint(base);
 const gaps=classifyResearchGaps(planner,base),parents=parentStates(base.routes),parentById=new Map(base.routes.map(r=>[r.candidateId,r]));
-const previousV20=read(dir+'reward-expansions-v20.json'),previousMisses=new Map(previousV20.attempts.filter(a=>a.status!=='PRODUCED').map((a,i)=>[a.target,i]));
-const queue=gaps.rows.filter(r=>r.category==='AUTO_ZERO'&&r.rankedParents.length)
- .sort((a,b)=>(previousMisses.has(a.id)?0:1)-(previousMisses.has(b.id)?0:1)||
-  a.rankedParents[0].score-b.rankedParents[0].score||
-  a.dependencies.length-b.dependencies.length||Number(!!a.item)-Number(!!b.item)||a.id.localeCompare(b.id,'en')).slice(0,targets);
+const worklist=buildAutoZeroWorklist({schema:'XPZ_VO2_RESEARCH_GAPS_V1',sourceHash:base.sourceHash,libraryHash:baseHash,...gaps});
+const rowById=new Map(gaps.rows.map(r=>[r.id,r]));
+const queue=worklist.targets.filter(t=>t.eligibleParents>0&&t.options.length&&rowById.get(t.id).rankedParents.length)
+ .map(t=>rowById.get(t.id)).slice(0,targets);
 const deadline=Date.now()+seconds*1000;
 const result={schema:REWARD_SCHEMA,sourceVersion:base.sourceVersion,sourceHash:base.sourceHash,baseHash,
  targetSourceHash:await targetSourceHash(data),
@@ -87,16 +86,17 @@ async function saveSnapshot(){
 let budgetStop=false,visited=0;
 for(const row of queue){
  if(Date.now()>=deadline){budgetStop=true;break;}
+ if(result.routes.length>=maxRoutes)break;
  if(covered.has(row.id))continue;
  visited++;
  const receipt={target:row.id,category:row.category,status:'NO_AUTO_ZERO_CHAIN',parents:[]};
- const ranked=rankTargetParents(planner,row,parents,{limit:parents.length}).slice(0,parentsPerTarget);
+ const ranked=chooseAdaptiveParents(planner,row,parents,{pairs:new Set()},{limit:parentsPerTarget});
  for(const hit of ranked){
   if(Date.now()>=deadline){budgetStop=true;receipt.status='TIME_BUDGET';break;}
   const parent=parentById.get(hit.candidateId);if(!parent)continue;
   try{
    const world=worldFor(parent),out=planAutoZeroTarget(planner,world,parent.steps,row,covered,
-    {maxDepth:8,maxAttempts:90,maxPlanDepth:7,maxPlanAttempts:70,resourceDepth:3,resourceActions:10});
+    {maxDepth:8,maxAttempts:90,maxPlanDepth:7,maxPlanAttempts:70,resourceDepth:3,resourceActions:10,deadline});
    if(!out){receipt.parents.push({id:parent.candidateId,status:'NO_AUTO_ZERO_CHAIN'});continue;}
    const steps=[...parent.steps,...out.suffix],checked=replayEventSuffix(data,world,out.suffix,parent.steps),
     full=replayOriginWitness(steps,data,{requireCompatibleContext:true});
@@ -114,7 +114,7 @@ for(const row of queue){
     originalResultHash:parent.originalResultHash,allowedDifficulties:full.campaignContext.allowedDifficulties,steps,researchTrace,
     finalActive:active(full.world),finalDisabled:[...full.world.disabled].sort(),conditional:full.conditional,
     parentCandidateId:parent.candidateId,parentRouteHash:parent.routeHash,prefixLength:parent.steps.length,newDiscoveries:novelty,
-    target:row.id,category:'AUTO_ZERO',targetReachedAfter,prefixActive:active(world),
+    target:row.id,category:row.category,targetReachedAfter,prefixActive:active(world),
     checkpoint:{kind:'END_STATE',source:null,originalStep:null,mode:'SOURCE_CHAIN'},
     autoZeroGatePath:out.gatePath};
    route.routeHash=await registeredRouteHash(base.sourceHash,route);route.rewardHash=await rewardHash(baseHash,route);

@@ -1,6 +1,7 @@
 // V21: complete AND dependency sets before expecting OXCE's zero-cost
 // auto queue. Never invent a standalone "research zero topic" action.
 import {planTargetContinuation} from '../public/research-v2/forward/target-extension-core.js';
+import {tryExtensionTransaction} from '../public/research-v2/forward/extension-core.js';
 import {planResourceInputs} from '../public/research-v2/forward/resource-core.js';
 import {makeForwardIndex,forwardCandidates} from '../public/research-v2/forward/forward-core.js';
 const arr=x=>Array.isArray(x)?x:[];
@@ -41,52 +42,74 @@ function prepareZeroResources(planner,state,id,prefix,covered,limits){
  return {...state,world:prep.world,suffix:[...state.suffix,...prep.steps]};
 }
 export function planAutoZeroTarget(planner,initialWorld,prefix,row,covered,{maxDepth=8,maxAttempts=90,
- maxPlanDepth=7,maxPlanAttempts=70,resourceDepth=3,resourceActions=10}={}){
+ maxPlanDepth=7,maxPlanAttempts=70,resourceDepth=3,resourceActions=10,deadline=Infinity}={}){
  const target=row.id,data=planner.data,rules=data.researchRules,index=makeForwardIndex(data);
- if(Number(rules[target]?.cost)!==0||arr(rules[target]?.requires).length||active(initialWorld,target)||
+ if(Number(rules[target]?.cost)!==0||active(initialWorld,target)||
   initialWorld.disabled.has(target)||initialWorld.pendingFree)return null;
  const protectedIds=activeIds(initialWorld),limits={resourceDepth,resourceActions};
  let attempts=0;
+ const available=()=>Date.now()<deadline&&attempts<maxAttempts;
  const start={world:initialWorld,suffix:[],protected:protectedIds,gatePath:[]};
  function appendPlan(state,plan,id){
   if(!plan||!active(plan.world,id)||plan.world.pendingFree||!preserve(plan.world,protectedIds))return null;
   if(prefix.length+state.suffix.length+plan.suffix.length>1200)return null;
   return {...state,world:plan.world,suffix:[...state.suffix,...plan.suffix],gatePath:[...state.gatePath,id]};
  }
- function triggerAny(state,id){
-  const choices=forwardCandidates(index,state.world).filter(c=>['lab','repeat','event','mission'].includes(c.kind));
+ function executeReady(state,candidate,preferred){
+  if(!available())return null;attempts++;
+  const history=[...prefix,...state.suffix],need=Object.keys(candidate.missing?.items||{}).length||candidate.missing?.functions?.length;
+  const prep=need?planResourceInputs(data,state.world,candidate,{history,usedPurchases:new Set(history.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item)),maxDepth:resourceDepth,maxActions:resourceActions}):{world:state.world,steps:[]};
+  if(!prep||!preserve(prep.world,protectedIds))return null;
+  const tx=tryExtensionTransaction(data,index,prep.world,[...history,...prep.steps],{...candidate,missing:{items:{},functions:[]}},covered,new Set(protectedIds),{preferredFree:preferred});
+  if(!tx)return null;
+  return appendPlan(state,{world:tx.world,suffix:[...prep.steps,...tx.steps]},candidate.id);
+ }
+ function triggerAny(state,id,onlySource=null){
+  const choices=forwardCandidates(index,state.world).filter(c=>['lab','repeat','event','mission'].includes(c.kind)&&(!onlySource||c.id===onlySource));
+  const missing=c=>Object.keys(c.missing?.items||{}).length+(c.missing?.functions?.length||0);
   choices.sort((a,b)=>Number(!arr(rules[a.id]?.unlocks).includes(id))-Number(!arr(rules[b.id]?.unlocks).includes(id))||
-   Number(rules[a.id]?.cost||0)-Number(rules[b.id]?.cost||0)||ordinal(a.id,b.id));
-  for(const candidate of choices.slice(0,5)){
-   if(++attempts>maxAttempts)break;
-   const rule=rules[candidate.id],plan=planTargetContinuation(planner,state.world,[...prefix,...state.suffix],
-    {id:candidate.id,item:rule?.needItem?(rule.neededItem||candidate.id):null},covered,
-    {maxDepth:maxPlanDepth,maxAttempts:maxPlanAttempts,followRounds:0});
-   const next=appendPlan(state,plan,candidate.id);
+   missing(a)-missing(b)||Number(covered.has(a.id))-Number(covered.has(b.id))||ordinal(a.id,b.id));
+  for(const candidate of choices.slice(0,8)){
+   const next=executeReady(state,candidate,id);
    if(next&&active(next.world,id))return next;
+   if(!available())break;
   }
   return active(state.world,id)?state:null;
  }
  function ensureGate(state,id,stack,depth){
   if(active(state.world,id))return state;
-  if(state.world.disabled.has(id)||depth>maxDepth||stack.has(id)||++attempts>maxAttempts)return null;
+  if(state.world.disabled.has(id)||depth>maxDepth||stack.has(id)||!available())return null;
+  attempts++;
   const rule=rules[id];if(!rule)return null;
   if(Number(rule.cost)>0){
+   const ready=forwardCandidates(index,state.world).filter(c=>c.id===id&&['lab','event','mission'].includes(c.kind));
+   for(const c of ready.slice(0,3)){const p=executeReady(state,c,id);if(p&&active(p.world,id))return p;}
+   if(!available())return null;
    const plan=planTargetContinuation(planner,state.world,[...prefix,...state.suffix],
     {id,item:rule.needItem?(rule.neededItem||id):null},covered,
     {maxDepth:maxPlanDepth,maxAttempts:maxPlanAttempts,followRounds:0});
    return appendPlan(state,plan,id);
   }
   if(Number(rule.cost)!==0)return null;
-  return ensureZero(state,id,stack,depth);
+  const zero=ensureZero(state,id,stack,depth);
+  if(zero||!available())return zero;
+  // A zero prerequisite may itself be a real free/lookup/event reward.
+  // The existing target planner may prove that mechanism independently.
+  const plan=planTargetContinuation(planner,state.world,[...prefix,...state.suffix],
+   {id,item:rule.needItem?(rule.neededItem||id):null},covered,
+   {maxDepth:maxPlanDepth,maxAttempts:maxPlanAttempts,followRounds:0});
+  return appendPlan(state,plan,id);
  }
  function ensureZero(state,id,stack,depth){
   if(active(state.world,id))return state;
-  const rule=rules[id];if(!rule||state.world.disabled.has(id)||depth>maxDepth||stack.has(id))return null;
+  const rule=rules[id];if(!rule||state.world.disabled.has(id)||depth>maxDepth||stack.has(id)||!available())return null;
   const prepared=prepareZeroResources(planner,state,id,prefix,covered,limits);if(!prepared)return null;
   const unlockers=index.unlockers.get(id)||[],options=autoZeroGateOptions(rule,unlockers);
+  const missingCost=o=>[...o.prerequisites,o.trigger].filter(g=>g&&!active(prepared.world,g)).length;
+  options.sort((a,b)=>missingCost(a)-missingCost(b));
   const nextStack=new Set([...stack,id]);
   for(const option of options){
+   if(!available())break;
    let trial={...prepared,gatePath:[...prepared.gatePath]};
    let failed=false;
    for(const gate of option.prerequisites){
@@ -104,7 +127,7 @@ export function planAutoZeroTarget(planner,initialWorld,prefix,row,covered,{maxD
    // previous campaign snapshot may predate resource availability. Trigger
    // one real, currently available positive-cost action to re-evaluate queue.
    if(!active(trial.world,id)){
-    const kicked=triggerAny(trial,id);if(kicked&&active(kicked.world,id))return kicked;
+    const kicked=triggerAny(trial,id,option.kind==='PROTECTED_DIRECT_UNLOCK'?option.trigger:null);if(kicked&&active(kicked.world,id))return kicked;
    }
   }
   return active(prepared.world,id)?prepared:null;
@@ -112,6 +135,6 @@ export function planAutoZeroTarget(planner,initialWorld,prefix,row,covered,{maxD
  const result=ensureZero(start,target,new Set(),0);
  if(!result||!active(result.world,target)||!result.suffix.length||result.world.pendingFree||
   !preserve(result.world,protectedIds))return null;
- return {world:result.world,suffix:result.suffix,newIds:[...new Set(result.suffix.flatMap(()=>[]))],
+ return {world:result.world,suffix:result.suffix,newIds:[...result.world.researched].filter(id=>!covered.has(id)&&!initialWorld.researched.has(id)).sort(ordinal),
   gatePath:result.gatePath,attempts,targetReachedAfter:result.suffix.length,lane:'AUTO_ZERO_DEPENDENCY_CHAIN'};
 }
