@@ -1,0 +1,46 @@
+name: XPZ3D V40 sprite-matched adult anatomy finish
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v40-nuoguang-finish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v40-anatomy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply V40 explicit nipple/areola and pelvic contour finish
+        run: |
+          node experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v39-nuoguang-anatomy-20261130/output/R36HW_F11_NUOGUANG_V39_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/output/R36HW_F11_NUOGUANG_V40_SPRITE_FINISH.glb
+      - name: Render actual V40 GLB front body chest pelvis
+        run: |
+          node experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/output/R36HW_F11_NUOGUANG_V40_SPRITE_FINISH.glb \
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: R36HW-F11-V40-nuoguang
+          path: |
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/captures/*.png
+      - name: Publish V40 GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/output experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/reports experimental/xpz3d/f11/r36hw-v40-nuoguang-finish-20261130/captures
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V40 sprite-matched anatomy GLB"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
