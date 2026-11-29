@@ -483,12 +483,17 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
  // Finite deterministic batches restart each unit only after completion.
  function manufactureBatch(s,id,count,assigned=s.engineers){
   const r=extraRecipes.get(id);
-  assert(r&&r.deterministic&&Number.isSafeInteger(r.cost)&&r.cost>=0&&r.outcomes.length===1&&Object.keys(r.outcomes[0].items).length===0,"BATCH_RECIPE_NOT_DETERMINISTIC");
+  assert(r&&r.deterministic&&r.outcomes.length===1&&Object.keys(r.outcomes[0].items).length===0,"BATCH_RECIPE_NOT_DETERMINISTIC");
+  return manufactureSelectedBatch(s,id,0,count,assigned);
+ }
+ // A selected outcome batch is a conditional witness, not a guaranteed lottery yield.
+ function manufactureSelectedBatch(s,id,outcome,count,assigned=s.engineers){
+  const r=extraRecipes.get(id);assert(r&&Number.isSafeInteger(outcome)&&r.outcomes[outcome]?.weight>0&&Number.isSafeInteger(r.cost)&&r.cost>=0,"BATCH_OUTCOME_UNSUPPORTED");
   assert(Number.isSafeInteger(count)&&count>=1&&count<=1000,"BATCH_COUNT");
   checkFunds(s,count*r.cost);
   for(const [k,n] of Object.entries(r.inputs))assert(qty(s.world,k)>=n*count,"BATCH_INPUT_RESERVATION");
-  expeditionManufacture(s,id,0,assigned);s.industry.at(-1).batchRemaining=count-1;
-  record(s,"manufactureBatchOrdered",{id,count,assigned,inputsPerUnit:r.inputs,outputsPerUnit:r.fixed,costPerUnit:r.cost,conditional:true});
+  expeditionManufacture(s,id,outcome,assigned);s.industry.at(-1).batchRemaining=count-1;
+  record(s,"manufactureBatchOrdered",{id,count,assigned,inputsPerUnit:r.inputs,outputsPerUnit:r.fixed,selectedRandomPerUnit:r.outcomes[outcome].items,weight:r.outcomes[outcome].weight,totalWeight:r.totalWeight,outcome,costPerUnit:r.cost,conditional:true});
  }
  // Mission victory and recovery are separate from research. A victory with
  // the document missing can close the only mapped source. Expiry does not.
@@ -589,5 +594,5 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   assert(until<next&&until<limitHours,"DELIVERY_REQUIRES_DAY_ADVANCE");
   const t=structuredClone(s);while(t.elapsedHours<until){const h=t.elapsedHours+1;deliver(t,h);resourceArrivals(t,h);t.elapsedHours=h;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);raidRecovery.hour(t);}Object.assign(s,t);
  }
- return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture,manufactureBatch};
+ return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture,manufactureBatch,manufactureSelectedBatch};
 }
