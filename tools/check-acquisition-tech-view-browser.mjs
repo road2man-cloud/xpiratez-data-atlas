@@ -196,8 +196,8 @@ try{
     'The reset two-column graph must not retain scroll width from a much larger old graph');
   assert.equal(await graph.locator('.tech-legend').count(),1);
   await mobile.locator('#researchReference > summary').click();
-  await mobile.locator('#researchSearch').fill('STR_');
-  const hit=mobile.locator('#researchMatches [data-research-node]').first();
+  await mobile.locator('#researchSearch').fill('STR_OGRE_RECRUITMENT');
+  const hit=mobile.locator('#researchMatches [data-research-node="STR_OGRE_RECRUITMENT"]');
   await hit.waitFor();
   await hit.click();
   const researchDialog=mobile.locator('#researchDialog');
@@ -208,8 +208,11 @@ try{
     'Research details must launch the common horizontal tech viewer');
   assert.equal(await researchDialog.evaluate(el=>el.open),false,
     'Opening research trace must close the old modal instead of stacking dialogs');
-  assert((await traceDialog.locator('.tech-node').count())>0,
-    'Research trace must render acquisition nodes');
+  const chronological=traceDialog.locator('[data-logical-research-status="conditional-replayed"]');
+  await chronological.waitFor({timeout:30000});
+  assert((await chronological.innerText()).includes('STR_OGRE_RECRUITMENT'));
+  assert((await chronological.innerText()).includes('무료 연구 지급'));
+  assert.equal(await traceDialog.locator('.tech-node').count(),0,'Old research dependency graph cannot masquerade as chronology');
   await traceDialog.locator('#acquisitionTraceClose').click();
   // A soldier required by another route must expose all of its independent
   // birth sources, not just the first eight or a merged prerequisite list.

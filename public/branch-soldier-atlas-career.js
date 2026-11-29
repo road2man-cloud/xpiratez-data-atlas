@@ -1,4 +1,4 @@
-import {prepareForwardData,replayLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-1';
+import {prepareForwardData,replayLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-canonical-chronology-2';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';

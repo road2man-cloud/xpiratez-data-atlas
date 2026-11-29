@@ -4,6 +4,7 @@
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree}
   from './acquisition-condition-tree.js?v=20261105-body-tech-1';
 
+import {mountLogicalResearchRoute} from './logical-research-route.js?v=20261130-canonical-chronology-2';
 const list=x=>Array.isArray(x)?x:[];
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'
@@ -16,7 +17,7 @@ const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
 
 export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=null,
-  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,onNavigate=()=>{}}={}){
+  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,logicalResearch=false,onNavigate=()=>{}}={}){
   if(!host||(!adapter&&!data?.researchRules))throw Error('테크뷰어 출생·연구 데이터가 없습니다');
   const tree=adapter?null:profile?buildAcquisitionTree(profile,data):buildAcquisitionSubtree(kind,id,data,offset);
   const root=adapter?.root||(profile?tree.root:tree.root.children.find(n=>n.kind!=='start'));
@@ -230,8 +231,8 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
   const traceId=adapter?'acquisition:'+root.kind+':'+root.id:profile?profile.id:kind+':'+id;
   host.innerHTML='<section class="tech-viewer" data-tech-viewer="'+safe(traceId)+'">'+
     '<div class="tech-toolbar">'+
-      '<div class="tech-toolbar-title"><strong>획득 테크뷰어</strong>'+
-        '<small>◀ 선행 조건 · 오른쪽으로 갈수록 목표에 가까워집니다</small></div>'+
+      '<div class="tech-toolbar-title"><strong>원본 획득 조건도 (시간순 경로 아님)</strong>'+
+        '<small>◀ 원본 선행 조건 · 연구 완료 순서와는 다릅니다</small></div>'+
       '<div class="tech-tools">'+
         '<button type="button" data-tech-action="left" aria-label="선행 방향 이동">←</button>'+
         '<button type="button" data-tech-action="right" aria-label="목표 방향 이동">→</button>'+
@@ -339,6 +340,10 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
       safe(focused?.id||'원본 ID 없음')+'</code><span>유형: '+safe(focused?.kind||'')+
       ' · 관계: '+safe(role)+'</span></details>'+
       (focused?.kind==='limit'?'<em>탐색 한도 표시일 뿐 게임의 새로운 선행 조건은 아닙니다.</em>':'');
+    if(logicalResearch&&!adapter&&focused?.kind==='research'){
+      const target=document.createElement('div');selectedEl.append(target);
+      mountLogicalResearchRoute(target,data,[{label:name(focused.id),ids:[focused.id]}],name);
+    }
     const proof=shell.querySelector('[data-tech-original]');
     if(adapter?.renderEvidence&&proof?.open)
       proof.querySelector('.tech-legacy').innerHTML=adapter.renderEvidence(focused,path);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,replayLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,researchTimelineRows} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -30,3 +30,10 @@ const broken=replayLogicalResearchRoute([{type:'research',id:goal}],data);
 assert.equal(broken.kind,'unresolved');
 assert.equal(broken.history.length,0);
 console.log('Ogre logical chronology regression passed; production path actions:',route.history.length);
+
+const group=produceLogicalResearchGroups([{label:'Ogre hiring',ids:[goal]},{label:'Ogre worker research',ids:['STR_OGRE_WORKERS']}],data);
+assert.equal(group.stages[0].status,'ready');
+assert(group.history.some(x=>x.trace.added.includes(goal)));
+assert(replayLogicalResearchRoute(group.history.map(x=>x.step),data).kind==='conditional-replayed');
+const failedGroup=produceLogicalResearchGroups([{label:'blocked',ids:['STR_UNAVAILABLE']},{label:'later',ids:[goal]}],data);
+assert.equal(failedGroup.kind,'unresolved');assert.equal(failedGroup.stages[1].status,'unprocessed');assert.equal(failedGroup.history.length,0);
