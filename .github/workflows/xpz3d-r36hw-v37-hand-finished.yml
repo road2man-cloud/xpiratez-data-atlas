@@ -1,0 +1,42 @@
+name: XPZ3D V37 hand-finished vertex sculpt
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/source/**'
+      - 'experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/data/**'
+      - '.github/workflows/xpz3d-r36hw-v37-hand-finished.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v37-hand-finished
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply V37 baked vertex positions to V36
+        run: |
+          node experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-athletic-v36-contour-retouch-20261129/output/R36HW_F11_ATHLETIC_SUIT_V36_CONTOUR_RETOUCH.glb \
+            experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/data/vertex_overrides.json \
+            experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/output/R36HW_F11_ATHLETIC_SUIT_V37_HAND_FINISHED.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r36hw-v37-hand-finished
+          path: |
+            experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/output/*.glb
+            experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/reports/*.json
+      - name: Publish V37 GLB and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/output experimental/xpz3d/f11/r36hw-athletic-v37-hand-finished-20261129/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V37 hand-finished contour"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
