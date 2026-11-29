@@ -1,0 +1,81 @@
+{
+  "version": "V66",
+  "renderer": "Actual V66 GLB CPU static bind-pose shading, not S2 runtime",
+  "sourceSHA256": "caeb36147d101b22ff7ccb4ee47498070a3e6672393662903ea2da94a63b77d9",
+  "totalTriangles": 2098,
+  "images": [
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 2098,
+      "nondegenerateTriangles": 2098,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 175792,
+      "meanDirectionalTerm": 0.3438161704144457,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V66_FULL_FRONT.png",
+      "bytes": 94481,
+      "sha256": "094bfa527e16ed4d61f0dd4472da1b948cc42b4abea0b2799135d2ee8fe9b34b"
+    },
+    {
+      "view": "oblique",
+      "mode": "shaded",
+      "focus": "full",
+      "triangles": 2098,
+      "nondegenerateTriangles": 2098,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 160643,
+      "meanDirectionalTerm": 0.30589195020601956,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V66_FULL_OBLIQUE.png",
+      "bytes": 83280,
+      "sha256": "1c3d7161971731a8b6259106e4b28cc2f65cdf65ea8cf6a9d69e89b386a23b7f"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "chest",
+      "triangles": 2098,
+      "nondegenerateTriangles": 2098,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 629726,
+      "meanDirectionalTerm": 0.34519475663694743,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V66_CHEST_FRONT.png",
+      "bytes": 136974,
+      "sha256": "e2d5c1115f52639097a8af67b71aaf6426e0443d06c86a5dd028ef0485c2c98d"
+    },
+    {
+      "view": "front",
+      "mode": "shaded",
+      "focus": "pelvis",
+      "triangles": 2098,
+      "nondegenerateTriangles": 2098,
+      "projectedDegenerate": 0,
+      "fragmentWrites": 463491,
+      "meanDirectionalTerm": 0.3150189221495767,
+      "imageDimensions": [
+        780,
+        980
+      ],
+      "file": "V66_PELVIS_FRONT.png",
+      "bytes": 82177,
+      "sha256": "aacec735c42c7df79a928b8553415437d226215e8efb6e4f95da5f3727aed970"
+    }
+  ],
+  "limitations": [
+    "static bind pose, not S2 animation",
+    "embedded glTF textures not sampled",
+    "synthetic lighting and camera"
+  ]
+}
