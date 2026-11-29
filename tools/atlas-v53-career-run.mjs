@@ -293,7 +293,13 @@ if(args.careerOut){
  if(graph.academyRecoveryEvidence&&JSON.stringify(graph.academyRecoveryEvidence)!==JSON.stringify(d.campaignAssets.academyRecoveryEvidence))throw Error('academy-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
- if(args.herbalistRepeat==='1'){
+ if(args.herbalistBirthGrowth==='1'){
+  const {buildDirectBirthEvidence,produceHerbalistBirthGrowth}=await import('./atlas-v81-herbalist-birth-growth.mjs');
+  if(args.financeMode&&args.financeMode!=='unlimited')throw Error('herbalist-birth-growth-unlimited-only');
+  if(!/^\d+$/.test(args.states||''))throw Error('herbalist-birth-growth-single-state-required');
+  d.campaignAssets.directBirthEvidence=buildDirectBirthEvidence({data:d,game,repo,yaml,files});
+  result=produceHerbalistBirthGrowth({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,targetState:Number(args.states),maxGrowth:Number(args.maxGrowth??2),maxStates:Number(args.maxStates??25000)});
+ }else if(args.herbalistRepeat==='1'){
   const {produceNepotismRepeat}=await import('./atlas-v80-nepotism-repeat.mjs');
   if(args.financeMode&&args.financeMode!=='unlimited')throw Error('herbalist-repeat-unlimited-only');
   if(!/^\d+$/.test(args.states||''))throw Error('herbalist-repeat-single-state-required');

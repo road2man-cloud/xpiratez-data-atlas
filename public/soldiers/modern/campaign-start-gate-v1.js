@@ -11,6 +11,7 @@ import {applyHuntRecovery} from './campaign-start-hunt-recovery-v1.js';
 import {applyFoodRecovery} from './campaign-start-food-recovery-v1.js';
 import {applyTileRecovery} from './campaign-start-tile-recovery-v1.js';
 import {applyAcademyRecovery} from './campaign-start-academy-recovery-v1.js';
+import {applyConditionalBirth} from './campaign-start-birth-v1.js';
 import {CAREER_ACTIONS,applyConditionalCareerAction} from './campaign-start-career-actions-v1.js';
 export const START_RESEARCH=Object.freeze({
  STR_JACKSTOWN_SCOUTING:3,STR_WAT_DO:3,STR_RECRUIT_PEASANTS:3,STR_INSPECT_MACHINERY:6
@@ -92,6 +93,7 @@ function applyCampaignStartCore(input,step,data){
  }
  if(['conditionalEventMonth','conditionalEventOrigin'].includes(step.type))return applyEventCareerAction(input,step,data);
  if(step.type==='conditionalManufacturedArrival')return claimManufacturedOrigin(input,step,data);
+ if(step.type==='conditionalDirectBirth')return applyConditionalBirth(input,step,data,applyCampaignStartCore);
  if(CAREER_ACTIONS.has(step.type))return applyConditionalCareerAction(input,step,data);
  if(step.type==='conditionalTransformRoll'){
   try{
