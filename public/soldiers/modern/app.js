@@ -1296,16 +1296,40 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
   showBirthTech(profile);
 }
 function showResearch(id){
-  const dialog=$('#researchDialog');$('#researchDetail').innerHTML='<p class="eyebrow">X-PIRATEZ 2.1 연구 원본</p><h2>'+esc(name(id))+'</h2><p class="id">'+esc(id)+'</p>'+
+  const dialog=$('#researchDialog'),detail=$('#researchDetail');
+  detail.innerHTML='<p class="eyebrow">X-PIRATEZ 2.1 연구 원본</p><h2>'+esc(name(id))+'</h2><p class="id">'+esc(id)+'</p>'+
     '<button type="button" class="research-trace-launch" data-trace-research-root="'+esc(id)+'">게임 시작부터 이 연구의 획득 경로 보기</button>'+
-    renderResearchRelations(id,DATA.researchRules,CATALOG.names);
+    renderResearchRelations(id,DATA.researchRules,CATALOG.names)+
+    '<details class="research-extra" data-v174-nominal><summary>명목 선행 연구 순서 · 선택한 획득 경로</summary><div data-v174-result>펼치면 계산합니다.</div></details>';
+  const panel=detail.querySelector('[data-v174-nominal]');
+  panel.addEventListener('toggle',async()=>{
+    if(!panel.open||panel.dataset.loaded)return;
+    panel.dataset.loaded='true';
+    const output=panel.querySelector('[data-v174-result]');
+    try{
+      const {researchPlan}=await import('./eligibility.js?v=20261130-v174');
+      const p=researchPlan([id],DATA.researchRules,{eventResearchSources:DATA.eventResearchSources,missionResearchSources:DATA.missionResearchSources});
+      if(!panel.isConnected)return;
+      const choices=new Map(p.selectedMethods.map(m=>[m.id,m]));
+      const terms={lab:'일반 연구',unlock:'직접 해금 후 연구',free:'무료 지급 후보','free-protected':'보호 조건부 무료 지급 후보',lookup:'연결 지급'};
+      const row=x=>{const m=choices.get(x);return '<tr><th scope="row">'+node(x)+'</th><td>'+esc(terms[m?.kind]||'기존·미확인')+'</td><td>'+(m?.requires?.length?m.requires.map(node).join(' '):'—')+'</td><td>'+esc(m?.alternatives?.length??0)+'</td></tr>';};
+      const unordered=p.required.filter(x=>!p.order.includes(x));
+      output.innerHTML='<p class="relation-note">선택된 명목 경로입니다. 한정 깊이의 탐색으로 모든 대안·이벤트·시설·재료·시점을 인증하지 않습니다. '+p.order.length+' / '+p.required.length+'개 연구의 순서 후보.</p>'+
+        (p.blocked.length?'<p>차단: '+p.blocked.map(esc).join(' · ')+'</p>':'')+
+        (p.order.length?'<div class="table-wrap"><table><thead><tr><th>연구</th><th>획득 방식</th><th>선행 출처</th><th>색인된 대안 수</th></tr></thead><tbody>'+p.order.slice(0,100).map(row).join('')+'</tbody></table></div>':'')+
+        (p.order.length>100?'<p>앞 100개 표시 · 획득 경로 트리로 계속 추적할 수 있습니다.</p>':'')+
+        (unordered.length?'<p>순서 미확정: '+unordered.slice(0,30).map(node).join(' ')+'</p>':'')+
+        (p.diagnosticBlockers.length?'<details><summary>명목 선행망 충돌 '+p.diagnosticBlockers.length+'건</summary><ul>'+p.diagnosticBlockers.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details>':'')+
+        (p.conditions.length?'<details><summary>조건부 가정·미확인 '+p.conditions.length+'건</summary><ul>'+p.conditions.slice(0,100).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+(p.conditions.length>100?'<p>앞 100건 표시</p>':'')+'</details>':'');
+    }catch(error){output.textContent='명목 연구 순서 생성 실패: '+error.message;delete panel.dataset.loaded;}
+  });
   if(!dialog.open)dialog.showModal();
 }
 function showTraining(id){
   const t=DATA.transformations.find(t=>t.id===id);if(!t)return;
   $('#researchDetail').innerHTML='<p class="eyebrow">병종 DB · 훈련 원본 근거</p><h2>'+esc(t.koName)+'</h2><p>'+esc(id)+'</p><h3>무조건 필요</h3><p>'+t.requires.map(node).join(' ')+'</p><h3>필수 이전 훈련</h3><p>'+t.requiredPreviousTransformations.map(esc).join(' · ')+'</p><h3>금지 이전 훈련</h3><p>'+t.forbiddenPreviousTransformations.map(esc).join(' · ')+'</p><p>이 정보는 병종 경로의 근거입니다. 별도 훈련 조합기나 저장 파일 입력 화면은 없습니다.</p><h3>직접 변화 / 영구 특성</h3><div class="stat-grid">'+DISPLAY_STATS.map(k=>'<div><small>'+esc(DATA.statLabels[k])+'</small><strong>'+fmt(t.flatOverallStatChange?.[k])+' / '+fmt(t.traitStats?.[k])+'</strong></div>').join('')+'</div>';
   $('#researchDetail').insertAdjacentHTML('beforeend',trainingDetailHtml(t,DATA,CATALOG?.names));
-  $('#researchDialog').showModal();
+  if(!$('#researchDialog').open)$('#researchDialog').showModal();
 }
 async function init(){try{
   const json=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()};
