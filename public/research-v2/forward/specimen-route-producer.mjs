@@ -1,5 +1,6 @@
 // Targeted specimen routes: do not grant research or assume unknown supply silently.
 import {validateRootPack,replayRootNode} from './root-route-browser.mjs';
+import {planSpecimenManufacture} from './specimen-manufacture-plan.mjs';
 const arr=x=>Array.isArray(x)?x:[];
 const copy=x=>JSON.parse(JSON.stringify(x));
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
@@ -14,22 +15,8 @@ function plan(data,w,c){
   const [item]=items[0],supply=data.itemSupply?.[item];
   if(!supply?.exists)return null;
   const labFunctions=arr(c.missing.functions);
-  const recipes=arr(supply.manufacture).filter(r=>r.id&&haveAll(w,r.requires)&&
-    knownCount(r.cost)&&Number.isSafeInteger(r.quantity??r.count)&&Number(r.quantity??r.count)>0&&
-    Object.entries(r.requiredItems||{}).every(([id,n])=>knownCount(n)&&stock(w,id)>=n)&&
-    !Object.keys(r.requiredItems||{}).includes(item));
-  const options=recipes.map(r=>{
-    const functions=[...new Set([...labFunctions,...arr(r.requiresBaseFunc).filter(f=>!w.baseFunctions.has(f))])].sort();
-    const funds=Math.max(0,r.cost-Number(w.funds||0));
-    const steps=[];
-    if(functions.length||funds)steps.push({type:'externalInputs',items:{},functions,...(funds?{funds}:{}),assumption:true,
-      reason:'Minimum manufacturing/lab prerequisites assumed for '+c.id});
-    steps.push({type:'manufacture',item,recipe:r.id,count:1});
-    return {kind:'manufacture',item,steps,score:100-functions.length*4-Math.min(10,funds/1000),
-      evidence:{recipe:r.id,requires:arr(r.requires),requiresBaseFunc:arr(r.requiresBaseFunc),
-        requiredItems:r.requiredItems||{},cost:r.cost,quantity:r.quantity??r.count,fundsAssumed:funds,functionsAssumed:functions}};
-  });
-  if(options.length)return options.sort((a,b)=>b.score-a.score||a.evidence.recipe.localeCompare(b.evidence.recipe))[0];
+  const manufacturing=planSpecimenManufacture(data,w,c,{allowExternalIngredients:true});
+  if(manufacturing)return manufacturing;
   // Purchase/loot/grant records are evidence of possible supply, not an executed acquisition.
   const buy=Number(supply.buyCost)>0&&haveAll(w,supply.buyRequires)&&haveAll(w,supply.generalRequires)&&
     !arr(supply.buyRequirements).length&&!supply.buyRequiresCountry&&
@@ -114,7 +101,7 @@ export function produceSpecimenRoutes(data,adapter,base,{maxTargets=18,maxSeeds=
   const baseNodes=base.roots.reduce((a,r)=>a+r.nodes.length,0);
   pack.policy={...pack.policy,specimenRoutes:true,externalAcquisition:'explicit targeted assumptions only; purchase/loot/grant not executed'};
   pack.derivedFrom={sourceFile,baseNodes,engineRevision:base.engineRevision};
-  pack.engineRevision='specimen-route-v1';pack.specimenRoutes=results;pack.specimenRejected=rejected;
+  pack.engineRevision='specimen-route-v2';pack.specimenRoutes=results;pack.specimenRejected=rejected;
   pack.presentationNote='Derived checkpoint: original seed nodes preserved. New specimen paths replay manufacture or explicit externalInputs; no gameplay certification.';
   for(const r of pack.roots){
     const counts=r.nodes.flatMap(n=>n.choices);
@@ -126,7 +113,8 @@ export function produceSpecimenRoutes(data,adapter,base,{maxTargets=18,maxSeeds=
   pack.summary={...pack.summary,nodes:pack.roots.reduce((a,r)=>a+r.nodes.length,0),
     pending:pack.roots.reduce((a,r)=>a+(r.summary?.pending||0),0),distinctDiscovered:ids.size,
     newNodes:results.reduce((a,r)=>a+r.addedNodes,0),specimenTargets:results.length,
-    manufactureTargets:results.filter(r=>r.kind==='manufacture').length,externalTargets:results.filter(r=>r.kind==='external-assumption').length,
+    manufactureTargets:results.filter(r=>r.kind==='manufacture').length,
+    mixedManufactureTargets:results.filter(r=>r.kind==='manufacture-with-external-ingredients').length,externalTargets:results.filter(r=>r.kind==='external-assumption').length,
     consideredTargets:targets.length,rejectedTargets:rejected.length};
   return pack;
 }
