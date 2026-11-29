@@ -1,0 +1,33 @@
+name: Reproduce V24 supply catalogue
+on:
+  push:
+    branches: [worker/research-vo2-supply-v24-20261130]
+    paths:
+      - 'tools/vo2-supply-admission-v24.mjs'
+      - 'tools/build-vo2-supply-admission-v24.mjs'
+      - 'public/data/supply-gate-projection-v24.json'
+      - 'public/data/supply-admission-v24.json'
+      - '.github/workflows/research-vo2-supply-v24.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/vo2-supply-admission-v24.mjs
+            tools/build-vo2-supply-admission-v24.mjs
+            public/data/manufacture-v2-index.json
+            public/data/items-v2-index.json
+            public/data/research-v2-index.json
+            public/data/supply-gate-projection-v24.json
+            public/data/supply-admission-v24.json
+            public/research-v2/forward/research-gaps-v23.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build-vo2-supply-admission-v24.mjs --check
