@@ -34,7 +34,8 @@ function sourcesOf(planner,id){
  const supply=[];
  if(item){
   if(simplePurchase(s))supply.push('PURCHASE');
-  if(lab.recipes.has(item))supply.push('FIXED_MANUFACTURE');
+  if((lab.recipes.get(item)||[]).some(r=>!r.randomEvidence))supply.push('FIXED_MANUFACTURE');
+  if(data.randomSpecimenRecipes?.[item]?.length)supply.push('CONDITIONAL_RANDOM_MANUFACTURE');
   if(data.researchSpawnGrants?.[item]?.length)supply.push('FIXED_RESEARCH_GRANT');
   if(arr(s?.eventGrants).some(e=>arr(e.grants).some(g=>['every','everyMulti'].includes(g.mode))))supply.push('EVENT_GRANT');
   if(data.specimenSupplement&&mapRecoverySources(data,item).length)supply.push('MAP_RECOVERY_AFTER_WITNESSED_MISSION');

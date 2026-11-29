@@ -4,7 +4,7 @@
 import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
-import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,fundedManufactureMatches} from './resource-core.js';
+import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,validateRouteManufacture,fundedManufactureMatches} from './resource-core.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
 export const EVENT_EXTENSION_SCHEMA='XPZ_VO2_EVENT_FORWARD_EXTENSIONS_V1';
@@ -174,7 +174,7 @@ export function replayEventSuffix(data,world,suffix,prefix=[]){
         purchases.add(step.resourceEvidence.item);
       }
     }
-    if(step.type==='manufacture'&&!validateFixedManufacture(data,current,step))return {ok:false,reason:'Invalid fixed manufacture'};
+    if(step.type==='manufacture'&&!validateRouteManufacture(data,current,step,history))return {ok:false,reason:'Invalid source-bound manufacture'};
     if(step.type==='advanceMonth'){
       const row=sourceRow(planner,step.calendarEvidence);
       if(!row||step.assumeContinuity!==true||step.month<=current.month||

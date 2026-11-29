@@ -6,6 +6,7 @@ import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {planEventGrant,validateEventGrant,fixedEventAllowance} from './event-material-core.js';
 import {planResearchGrant,validateResearchGrant,fixedResearchAllowance} from './research-grant-core.js';
 import {planMapRecovery,validateMapRecovery,mapRecoveryAllowance} from './map-recovery-core.js';
+import {randomRecipeForStep,randomRecipeUnused} from '../../soldiers/modern/random-specimen-manufacture.js';
 const arr=x=>Array.isArray(x)?x:[];
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const own=(w,id)=>Number(w.items?.[id]||0);
@@ -29,7 +30,7 @@ export function validateResourceEvidence(data,w,step,history=[]){
   const e=step.resourceEvidence;
   if(step.type!=='externalInputs'||step.assumption!==true||!step.reason||!plain(e)||
     !plain(step.items)||!Array.isArray(step.functions)||w.pendingFree)return false;
-  if(e.kind==='manufactureFunds')return validateManufactureFunding(data,w,step);
+  if(e.kind==='manufactureFunds')return validateManufactureFunding(data,w,step,history);
   if(step.funds!=null)return false;
   if(e.kind==='eventGrant')return validateEventGrant(data,w,step,history);
   if(e.kind==='researchGrant')return validateResearchGrant(data,w,step,history);
@@ -49,11 +50,17 @@ export function validateResourceEvidence(data,w,step,history=[]){
   return false;
 }
 export function validateFixedManufacture(data,w,step){
-  const r=step.type==='manufacture'&&fixedRecipe(data,step.item,step.recipe);
+  const r=step.type==='manufacture'&&!step.randomEvidence&&fixedRecipe(data,step.item,step.recipe);
   return !!r&&safePositive(step.count)&&step.count<=3&&!step.assumeOutcome&&
     hasResearch(w,r.requires)&&hasFunctions(w,r.requiresBaseFunc)&&
     Number(w.funds)>=r.cost*step.count&&
     Object.entries(r.requiredItems).every(([id,n])=>own(w,id)>=n*step.count);
+}
+export function validateRouteManufacture(data,w,step,history=[]){
+  if(!step?.randomEvidence)return validateFixedManufacture(data,w,step);
+  const r=randomRecipeForStep(data,step);
+  return !!r&&randomRecipeUnused(w,step,history)&&!w.pendingFree&&hasResearch(w,r.requires)&&hasFunctions(w,r.requiresBaseFunc)&&
+    Number.isSafeInteger(w.funds)&&w.funds>=r.cost&&Object.entries(r.requiredItems).every(([id,n])=>own(w,id)>=n);
 }
 // Pure proposal: unsuccessful alternatives cannot leak resources or funds
 // into the parent world. At most one shop sample per item per new suffix.
@@ -145,8 +152,10 @@ export function sourcePotential(data,w,candidate,history=[]){
 // Ordinary-effort funding is NOT an economy simulation. Only the exact
 // current shortfall of an already-ready fixed recipe may be assumed.
 // The very next action must consume that funding in the indicated recipe.
-export function validateManufactureFunding(data,w,step){
-  const e=step.resourceEvidence,r=fixedRecipe(data,e?.item,e?.recipe);
+export function validateManufactureFunding(data,w,step,history=[]){
+  const e=step.resourceEvidence,action={type:'manufacture',item:e?.item,recipe:e?.recipe,count:e?.count,...(e?.randomEvidence?{assumeOutcome:true,randomEvidence:e.randomEvidence}:{})};
+  const r=e?.randomEvidence?randomRecipeForStep(data,action):fixedRecipe(data,e?.item,e?.recipe);
+  if(e?.randomEvidence&&!randomRecipeUnused(w,action,history))return false;
   if(!r||e.kind!=='manufactureFunds'||!safePositive(e.count)||e.count>3||
     !Number.isSafeInteger(w.funds)||w.funds<0||!safePositive(step.funds)||step.funds>1000000000||
     Object.keys(step.items||{}).length||step.functions?.length!==0||
@@ -157,14 +166,14 @@ export function validateManufactureFunding(data,w,step){
 export function fundedManufactureMatches(funding,step){
   const e=funding?.resourceEvidence;
   return e?.kind!=='manufactureFunds'||step?.type==='manufacture'&&step.item===e.item&&
-    step.recipe===e.recipe&&step.count===e.count&&!step.assumeOutcome;
+    step.recipe===e.recipe&&step.count===e.count&&(e.randomEvidence?step.assumeOutcome===true&&JSON.stringify(step.randomEvidence)===JSON.stringify(e.randomEvidence):!step.assumeOutcome&&!step.randomEvidence);
 }
-export function planManufactureFunding(data,w,step){
-  const r=fixedRecipe(data,step.item,step.recipe);
+export function planManufactureFunding(data,w,step,history=[]){
+  const r=step.randomEvidence?randomRecipeForStep(data,step):fixedRecipe(data,step.item,step.recipe);
   if(!r||!safePositive(step.count)||step.count>3)return null;
   const total=r.cost*step.count,deficit=total-w.funds;
   const funding={type:'externalInputs',items:{},functions:[],funds:deficit,assumption:true,
     reason:'확정 제조의 정확한 부족액만 일반 노력으로 확보: '+step.recipe,
-    resourceEvidence:{kind:'manufactureFunds',item:step.item,recipe:step.recipe,count:step.count,total}};
-  return validateResourceEvidence(data,w,funding)?funding:null;
+    resourceEvidence:{kind:'manufactureFunds',item:step.item,recipe:step.recipe,count:step.count,total,...(step.randomEvidence?{randomEvidence:step.randomEvidence}:{})}};
+  return validateResourceEvidence(data,w,funding,history)?funding:null;
 }

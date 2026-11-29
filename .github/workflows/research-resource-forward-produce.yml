@@ -23,6 +23,10 @@ on:
       - 'tools/test-research-reward-forward.mjs'
       - 'tools/expand-specimen-research-forward.mjs'
       - 'tools/test-research-specimen-forward.mjs'
+      - 'tools/expand-random-research-forward.mjs'
+      - 'tools/test-research-random-forward.mjs'
+      - 'public/soldiers/modern/random-specimen-manufacture.js'
+      - 'public/soldiers/modern/campaign-proof.js'
       - '.github/workflows/research-resource-forward-produce.yml'
 permissions:
   contents: read
@@ -68,6 +72,8 @@ jobs:
             tools/test-research-reward-forward.mjs
             tools/expand-specimen-research-forward.mjs
             tools/test-research-specimen-forward.mjs
+            tools/expand-random-research-forward.mjs
+            tools/test-research-random-forward.mjs
             public/data/items-v2-index.json
             public/data/manufacture-v2-index.json
             package.json
@@ -76,7 +82,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check public/research-v2/forward/forward-app.js
-      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs tools/test-research-reward-forward.mjs tools/test-research-specimen-forward.mjs
+      - run: node --test tools/test-research-forward.mjs tools/test-research-resource-forward.mjs tools/test-research-event-forward.mjs tools/test-research-spawn-forward.mjs tools/test-research-manufacture-forward.mjs tools/test-research-branch-forward.mjs tools/test-research-target-forward.mjs tools/test-research-adaptive-forward.mjs tools/test-research-reward-forward.mjs tools/test-research-specimen-forward.mjs tools/test-research-random-forward.mjs
       - name: Produce new resource-linked research paths
         run: |
           if [ ! -s public/research-v2/forward/resource-expansions.json ]; then
@@ -118,7 +124,12 @@ jobs:
             node tools/expand-reward-research-forward.mjs --targets=240 --checkpoints=8 --max-routes=72 --follow-rounds=4 --out=public/research-v2/forward/reward-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v13.json
           fi
       - name: Produce source-complete specimen inventory and new specimen routes
-        run: node tools/expand-specimen-research-forward.mjs --targets=160 --parents=4 --max-routes=64 --follow-rounds=3 --out=public/research-v2/forward/specimen-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v14.json --index-out=public/research-v2/forward/specimen-source-index.json
+        run: |
+          if [ ! -s public/research-v2/forward/specimen-expansions.json ]; then
+            node tools/expand-specimen-research-forward.mjs --targets=160 --parents=4 --max-routes=64 --follow-rounds=3 --out=public/research-v2/forward/specimen-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v14.json --index-out=public/research-v2/forward/specimen-source-index.json
+          fi
+      - name: Produce conditional random manufacture specimen continuations
+        run: node tools/expand-random-research-forward.mjs --targets=160 --parents=6 --max-routes=64 --follow-rounds=4 --out=public/research-v2/forward/random-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v15.json --index-out=public/research-v2/forward/random-specimen-index.json
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -137,13 +148,16 @@ jobs:
             public/research-v2/forward/specimen-expansions.json
             public/research-v2/forward/research-gaps-v14.json
             public/research-v2/forward/specimen-source-index.json
+            public/research-v2/forward/random-expansions.json
+            public/research-v2/forward/research-gaps-v15.json
+            public/research-v2/forward/random-specimen-index.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/specimen-expansions.json public/research-v2/forward/research-gaps-v14.json public/research-v2/forward/specimen-source-index.json
+          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish specimen source supplement and conditional research paths"
+          git commit -m "data(research): publish conditional random manufacture continuations"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129

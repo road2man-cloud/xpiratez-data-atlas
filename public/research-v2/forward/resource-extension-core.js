@@ -4,7 +4,7 @@ import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
 import {shaJSON,registeredRouteHash,buildRegisteredCoverage,REGISTERED_SCHEMA} from './registered-routes.js';
-import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,sourcePotential,fundedManufactureMatches} from './resource-core.js';
+import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,validateRouteManufacture,sourcePotential,fundedManufactureMatches} from './resource-core.js';
 export const RESOURCE_EXTENSION_SCHEMA='XPZ_VO2_RESOURCE_FORWARD_EXTENSIONS_V1';
 const arr=x=>Array.isArray(x)?x:[];
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
@@ -70,7 +70,7 @@ export function replayResourceSuffix(data,world,suffix,prefix=[]){
       const e=step.resourceEvidence;
       if(e.kind==='purchase'){if(purchases.has(e.item))return {ok:false,reason:'Duplicate conditional purchase'};purchases.add(e.item);}
     }
-    if(step.type==='manufacture'&&!validateFixedManufacture(data,current,step))return {ok:false,reason:'Unsupported fixed manufacture'};
+    if(step.type==='manufacture'&&!validateRouteManufacture(data,current,step,history))return {ok:false,reason:'Unsupported source-bound manufacture'};
     const result=applyOriginWitnessStep(current,step,data);
     if(!result.ok)return result;current=result.world;history.push(step);
   }

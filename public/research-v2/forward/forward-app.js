@@ -13,6 +13,8 @@ import {mergeAdaptiveExtensions} from './adaptive-extension-core.js';
 import {mergeRewardExtensions} from './reward-extension-core.js';
 import {bindSpecimenSupply} from './specimen-source-core.js';
 import {mergeSpecimenExtensions} from './specimen-extension-core.js';
+import {bindRandomSpecimenRecipes} from '../../soldiers/modern/random-specimen-manufacture.js';
+import {mergeRandomExtensions} from './random-extension-core.js';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -73,7 +75,8 @@ function render(){
     if(trace.closed.length)node(li,'p','배제: '+trace.closed.map(label).join(' / '));
     if(trace.reopened.length)node(li,'p','재활성화: '+trace.reopened.map(label).join(' / '));
     if(step.calendarEvidence)node(li,'p','원본 발생 월 조건: '+label(step.calendarEvidence.origin)+' / '+step.calendarEvidence.script+' · '+step.month+'개월');
-    if(step.resourceEvidence){const e=step.resourceEvidence;node(li,'p',e.kind==='mapRecovery'?'조건부 지도 전리품 회수: '+label(e.deployment)+' / '+e.terrain+' / '+e.block+' · '+label(e.item)+' × '+e.quantity+' (임무 발생/지도 배치/반출 가정)':e.kind==='manufactureFunds'?'확정 제조 부족액 '+step.funds+' 조건부 확보 → '+label(e.recipe)+' × '+e.count+' (다음 제조에서 즉시 차감)':e.kind==='researchGrant'?'연구실 고정 생성물: '+label(e.research)+' → '+label(e.item)+' × '+e.quantity+' · 원본 상한 '+e.cap+' · 완료 단계 '+(e.sourceStep+1):e.kind==='eventGrant'?'이벤트 확정 지급: '+label(e.event)+' / '+label(e.item)+' × '+e.quantity+' · 원본 상한 '+e.cap+' · 발생 단계 '+(e.sourceStep+1):e.kind==='purchase'?'구매 원본: '+label(e.item)+' / '+e.cost+' (일반 노력 가정)':'시설 원본: '+label(e.facility)+' / '+e.function+' (건설 기능 가정)');}
+    if(step.randomEvidence){const e=step.randomEvidence;node(li,'p','조건부 제조 추첨: '+label(step.recipe)+' → '+label(step.item)+' × '+e.quantity+' · 원본 가중치 '+e.weight+'/'+e.weightTotal+' · 1회 결과 가정');}
+    if(step.resourceEvidence){const e=step.resourceEvidence;node(li,'p',e.kind==='mapRecovery'?'조건부 지도 전리품 회수: '+label(e.deployment)+' / '+e.terrain+' / '+e.block+' · '+label(e.item)+' × '+e.quantity+' (임무 발생/지도 배치/반출 가정)':e.kind==='manufactureFunds'?(e.randomEvidence?'확률 제조':'확정 제조')+' 부족액 '+step.funds+' 조건부 확보 → '+label(e.recipe)+' × '+e.count+' (다음 제조에서 즉시 차감)':e.kind==='researchGrant'?'연구실 고정 생성물: '+label(e.research)+' → '+label(e.item)+' × '+e.quantity+' · 원본 상한 '+e.cap+' · 완료 단계 '+(e.sourceStep+1):e.kind==='eventGrant'?'이벤트 확정 지급: '+label(e.event)+' / '+label(e.item)+' × '+e.quantity+' · 원본 상한 '+e.cap+' · 발생 단계 '+(e.sourceStep+1):e.kind==='purchase'?'구매 원본: '+label(e.item)+' / '+e.cost+' (일반 노력 가정)':'시설 원본: '+label(e.facility)+' / '+e.function+' (건설 기능 가정)');}
     if(trace.conditional)node(li,'p','조건부: '+trace.notes.join(' / '));
     else if(trace.notes.length)node(li,'p',trace.notes.join(' / '));
   }
@@ -215,6 +218,13 @@ async function init(){
         merged=await mergeSpecimenExtensions(merged,await response.json(),enriched);data=enriched;
       }else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice+=' · 표본 공급 색인 미연결: '+e.message;}
+    try{
+      const response=await fetch('./random-expansions.json',{cache:'no-cache'});
+      if(response.ok){
+        const randomData=bindRandomSpecimenRecipes(data,await loadRuntime('../../data/manufacture-v2-index.json'));
+        merged=await mergeRandomExtensions(merged,await response.json(),randomData);data=randomData;
+      }else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · 확률 제조 확장 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
     if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
     if(merged.resourceExtensionSummary){const s=merged.resourceExtensionSummary;node($('coverage-status'),'span',' · 추가 확장 신규 연구 '+s.newDiscoveries+'개 · 자원 연결 '+s.resourceRoutes+'경로 / 일반 후속 '+s.bridgeRoutes+'경로 · 이벤트 확정 지급 '+s.eventGrantActions+'단계');}
@@ -226,6 +236,7 @@ async function init(){
     if(merged.adaptiveExtensionSummary){const s=merged.adaptiveExtensionSummary;node($('coverage-status'),'span',' · 적응형 확장 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종 · 신규 부모 재활용 '+s.chainedRoutes+'경로');}
     if(merged.rewardExtensionSummary){const s=merged.rewardExtensionSummary;node($('coverage-status'),'span',' · 지급/자동 연구 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종 · 과거 분기 '+s.historicalRoutes+'경로');}
     if(merged.specimenExtensionSummary){const s=merged.specimenExtensionSummary;node($('coverage-status'),'span',' · 표본 출처 확장 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종 · 보완 물품 '+s.newlyIndexedItems+'종');}
+    if(merged.randomExtensionSummary){const s=merged.randomExtensionSummary;node($('coverage-status'),'span',' · 확률 제조 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종 · 색인 결과 '+s.indexedOutcomes+'개');}
     if(notice)setMessage($('message').textContent+notice);
   }catch(e){setMessage('등록 경로 로딩 실패: '+e.message);}};
   $('registered-file').onchange=async()=>{try{

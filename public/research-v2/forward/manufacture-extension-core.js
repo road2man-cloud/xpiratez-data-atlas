@@ -5,10 +5,11 @@
 import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
-import {simplePurchase,fixedRecipe,validateResourceEvidence,validateFixedManufacture,planManufactureFunding,fundedManufactureMatches} from './resource-core.js';
+import {simplePurchase,fixedRecipe,validateResourceEvidence,validateFixedManufacture,validateRouteManufacture,planManufactureFunding,fundedManufactureMatches} from './resource-core.js';
 import {planResearchGrant} from './research-grant-core.js';
 import {planEventGrant} from './event-material-core.js';
 import {planMapRecovery} from './map-recovery-core.js';
+import {randomStep,randomRecipeUnused} from '../../soldiers/modern/random-specimen-manufacture.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 export const MANUFACTURE_EXTENSION_SCHEMA='XPZ_VO2_MANUFACTURE_FORWARD_EXTENSIONS_V1';
 const arr=x=>Array.isArray(x)?x:[];
@@ -34,6 +35,7 @@ export function makeManufacturePlanner(data){
       if(recipe)push(recipes,item,recipe);
     }
   }
+  for(const [item,rows] of Object.entries(data.randomSpecimenRecipes||{}))for(const r of rows)push(recipes,item,r);
   for(const [id,f] of Object.entries(data.baseFacilityFunctions||{}))
     if(Array.isArray(f.research)&&Array.isArray(f.requires))for(const fn of arr(f.provides))push(facilities,fn,{id,...f});
   const targets=Object.entries(index.rules).filter(([id,r])=>id!=='STR_UNAVAILABLE'&&r.cost>0&&!arr(r.requires).length&&
@@ -48,7 +50,7 @@ export function makeManufacturePlanner(data){
   for(const t of targets)t.spawnIngredient=(recipes.get(t.item)||[]).some(r=>Object.keys(r.requiredItems).some(k=>spawnInput(k)));
   return {data,index,lookups,free,recipes,facilities,targets};
 }
-export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48,forceManufacture=true}={}){
+export function planManufactureContinuation(planner,world,prefix,target,covered,{maxDepth=8,maxAttempts=90,maxBridgeSteps=48,forceManufacture=true,preferRandom=false}={}){
   const {data,index,lookups,free,recipes,facilities}=planner,rules=index.rules;
   const protect=new Set([...world.researched].filter(id=>active(world,id)));
   const first={world,steps:[],added:[],purchases:new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item))};
@@ -62,7 +64,7 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
   function apply(n,step){
     if(!fundedManufactureMatches(history(n).at(-1),step))return null;
     if(step.type==='externalInputs'&&!validateResourceEvidence(data,n.world,step,history(n)))return null;
-    if(step.type==='manufacture'&&!validateFixedManufacture(data,n.world,step))return null;
+    if(step.type==='manufacture'&&!validateRouteManufacture(data,n.world,step,history(n)))return null;
     const out=applyOriginWitnessStep(n.world,step,data);
     if(!out.ok)return null;
     const purchases=new Set(n.purchases);
@@ -124,22 +126,23 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
       }
     }
     const options=(recipes.get(item)||[]).slice().sort((a,b)=>
-      a.requires.filter(k=>!active(n.world,k)).length-b.requires.filter(k=>!active(n.world,k)).length||
+      (preferRandom?Number(!!b.randomEvidence)-Number(!!a.randomEvidence):Number(!!a.randomEvidence)-Number(!!b.randomEvidence))||a.requires.filter(k=>!active(n.world,k)).length-b.requires.filter(k=>!active(n.world,k)).length||
       Object.keys(a.requiredItems).filter(k=>!own(n.world,k)).length-Object.keys(b.requiredItems).filter(k=>!own(n.world,k)).length||
       a.cost-b.cost||ordinal(a.id,b.id));
     for(const recipe of options.slice(0,6)){
       let p=needResearch(n,recipe.requires,visit,depth+1);if(!p)continue;
       p=needFunctions(p,recipe.requiresBaseFunc,visit,depth+1);if(!p)continue;
       const count=Math.ceil((qty-own(p.world,item))/recipe.quantity);
+      if(recipe.randomEvidence&&(count!==1||!randomRecipeUnused(p.world,randomStep(item,recipe),history(p))))continue;
       if(count<=0){if(!forceMake)return p;continue;}
       if(count>3)continue;
       for(const [ingredient,amount] of Object.entries(recipe.requiredItems)){
         p=ensureItem(p,ingredient,amount*count,visit,depth+1);if(!p)break;
       }
       if(!p)continue;
-      const step={type:'manufacture',item,recipe:recipe.id,count};
-      if(!validateFixedManufacture(data,p.world,step)){
-        const funding=planManufactureFunding(data,p.world,step);if(!funding)continue;
+      const step=recipe.randomEvidence?randomStep(item,recipe):{type:'manufacture',item,recipe:recipe.id,count};
+      if(!validateRouteManufacture(data,p.world,step,history(p))){
+        const funding=planManufactureFunding(data,p.world,step,history(p));if(!funding)continue;
         p=apply(p,funding);if(!p)continue;
       }
       const result=apply(p,step);

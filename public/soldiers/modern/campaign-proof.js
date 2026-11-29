@@ -5,6 +5,7 @@
 import {researchStep,eventScriptVerdict} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
+import {randomRecipeForStep,randomRecipeUnused} from "./random-specimen-manufacture.js";
 const arr=x=>Array.isArray(x)?x:[];
 const has=(set,id)=>set instanceof Set?set.has(id):arr(set).includes(id);
 const own=(obj,id)=>Number(obj?.[id]||0);
@@ -298,7 +299,8 @@ function manufacture(world,step,data){
   if(!supply)return fail("unknown","재료 공급 규칙 미색인: "+step.item);
   const qty=Math.max(1,Math.floor(Number(step.count)||1));
   const list=[...arr(supply.manufacture),...arr(supply.randomManufacture)];
-  const recipe=list.find(r=>r.id===step.recipe);
+  const recipe=step.randomEvidence?randomRecipeForStep(data,step):list.find(r=>r.id===step.recipe);
+  if(step.randomEvidence&&(!recipe||!randomRecipeUnused(world,step)))return fail("blocked","확률 제조 원본 결과 또는 1회 추첨 제한 불충족");
   if(!recipe)return fail("blocked","선택한 제조법이 해당 아이템을 생산하지 않음");
   const research=haveResearch(world,recipe.requires);
   if(research)return fail("blocked",research);
@@ -314,6 +316,7 @@ function manufacture(world,step,data){
   useItems(world,recipe.requiredItems,qty);
   if(world.funds!==undefined)world.funds-=Number(recipe.cost||0)*qty;
   world.items[step.item]=own(world.items,step.item)+Number(recipe.quantity??recipe.count??1)*qty;
+  if(step.randomEvidence){world.randomSpecimenUsed=[...arr(world.randomSpecimenUsed),step.recipe];return {kind:"applied",assumed:true,notes:["원본 확률 제조 결과를 1회 조건부 선택: "+step.item+" / "+step.randomEvidence.weight+"/"+step.randomEvidence.weightTotal]};}
   return {kind:"applied",assumed:recipe.weight!==undefined,notes:recipe.weight!==undefined?
     ["확률 제조 결과를 가정: "+step.item]:[]};
 }
