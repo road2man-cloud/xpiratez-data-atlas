@@ -20,10 +20,10 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     !research[ID]||!a||a.sourceFingerprint!==data.meta.source.metadataSha256)throw Error('herbalist-source-mismatch');
  // Focus is a scheduling policy, not a claim that omitted alternatives are impossible.
  if(focus!==null){
-  if(!['library','library-study','medical-samples','medical-field','medical-recovery','alchemy-food'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
+  if(!['library','library-study','medical-samples','medical-field','medical-recovery','alchemy-food','coconut-medical'].includes(focus))throw Error('unknown-herbalist-focus:'+focus);
   const priorityResearch=['STR_HERBALIST_TRAINING','STR_REJECT_THE_POWER','STR_SCHOOL_BOOKS_ITEM','STR_SCHOOL_BOOKS','STR_OLD_BOOKS','STR_LIBRARY','STR_SCHOOLING_2'];
   const focusFacilities=['STR_LIBRARY'];
-  const supplyTargets=[];
+  const supplyTargets=[],repeatManufactureLimits={};
   if(focus!=='library'){
    const p=a.facilities.STR_PERSONAL_LABS,wire=purchaseRequirements(data,'STR_SC_WIRE');
    if(!p||!arr(p.provideBaseFunc).includes('STUDY')||!arr(p.requiresBaseFunc).includes('CPU')||
@@ -35,7 +35,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
    supplyTargets.push('item:STR_SC_WIRE:26');
   }
   let focusResearchStages;
-  if(['medical-samples','medical-field','medical-recovery','alchemy-food'].includes(focus)){
+  if(['medical-samples','medical-field','medical-recovery','alchemy-food','coconut-medical'].includes(focus)){
    const awards=['STR_SHROOM_RED','STR_SHROOM_WHITE','STR_SHROOM_BROWN','STR_SMALL_MEDIPACK','STR_ORE'];
    const g=data.researchRules.STR_GNOME, disk=data.researchRules.STR_DATA_DISK_B,recipe=a.deterministicManufacture.STR_DATA_DISK_B;
    // A non-consuming research source can be revisited only through the
@@ -51,13 +51,13 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
     ...['STR_SHROOM_BAG','STR_ELERIUM_115','STR_SKINNING','STR_BASIC_INCENDIARIES'].map(research=>({research,until:[research]})),
     {research:'STR_DATA_DISK_B',recipe:'STR_DATA_DISK_B',until:['STR_SECFLOWER'],awards:['STR_SECFLOWER']}
    ];
-   if(['medical-field','medical-recovery','alchemy-food'].includes(focus)){
+   if(['medical-field','medical-recovery','alchemy-food','coconut-medical'].includes(focus)){
     for(const research of ['STR_MONSTER_HUNT','STR_UNDERGROUND_HUNTING']){
      if(!arr(data.researchRules[research]?.dependencies).includes('STR_SKINNING'))throw Error('herbalist-hunt-focus-source-mismatch:'+research);
      focusResearchStages.push({research,until:[research]});
     }
    }
-   if(['medical-recovery','alchemy-food'].includes(focus)){
+   if(['medical-recovery','alchemy-food','coconut-medical'].includes(focus)){
     const evidence=a.huntRecoveryEvidence;
     if(evidence?.schema!=='ATLAS_CONDITIONAL_HUNT_RECOVERY_V1')throw Error('herbalist-recovery-evidence-required');
     for(const r of Object.values(evidence.routes)){
@@ -65,7 +65,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
      supplyTargets.push(r.recipe);
     }
    }
-   if(focus==='alchemy-food'){
+   if(['alchemy-food','coconut-medical'].includes(focus)){
     const e=a.foodRecoveryEvidence;
     if(e?.schema!=='ATLAS_CONDITIONAL_FOOD_RECOVERY_V1'||e.routes[0]?.items.STR_APPLE!==21||e.routes[1]?.items.STR_MUTANT_EGG!==4||
        !arr(data.researchRules.STR_ALCHEMY?.dependencies).includes('STR_CUISINE')||
@@ -79,10 +79,23 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
      ...['STR_POISONED_WEAPONS','STR_ALCHEMY','STR_WINE'].map(research=>({research,until:[research]}))
     );
    }
+   if(focus==='coconut-medical'){
+    const t=a.tileRecoveryEvidence;
+    if(t?.schema!=='ATLAS_CONDITIONAL_SPECIAL_TILE_RECOVERY_V1'||t.route.item!=='STR_COCONUT'||t.route.count<11||
+       !arr(data.researchRules.STR_MEDI_KIT?.dependencies).includes('STR_COCONUT'))throw Error('herbalist-coconut-evidence-required');
+    focusResearchStages.push(
+      {research:'STR_COCONUT',until:['STR_COCONUT'],tile:t.route.block},
+      {research:'STR_MEDI_KIT',until:['STR_MEDI_KIT']},
+      {research:'STR_MEDI_KIT',until:[],stock:{STR_MEDI_KIT:10},recipe:'STR_MEDI_KIT'}
+    );
+    supplyTargets.push('item:STR_MEDI_KIT:10');
+    repeatManufactureLimits.STR_MEDI_KIT=10;
+    a.repeatManufactureLimits={...a.repeatManufactureLimits,...repeatManufactureLimits};
+   }
    priorityResearch.push(...new Set(focusResearchStages.flatMap(s=>[s.research,...s.until,...(s.prepResearch?[s.prepResearch]:[])])));
    supplyTargets.push('STR_DATA_DISK_B');
   }
-  const focusEvents=['STR_SCHOOLBUS_EVENT',...(focus==='alchemy-food'?['STR_ASSASSINATION_ATTEMPT']:[])];
+  const focusEvents=['STR_SCHOOLBUS_EVENT',...(['alchemy-food','coconut-medical'].includes(focus)?['STR_ASSASSINATION_ATTEMPT']:[])];
   const school=data.researchRules.STR_SCHOOL_BOOKS_ITEM,lib=a.facilities.STR_LIBRARY;
   if(priorityResearch.some(k=>!data.researchRules[k])||school.lookup!=='STR_SCHOOL_BOOKS'||
     !school.needItem||!arr(lib?.provideBaseFunc).includes('LIB')||!arr(lib.requires).includes('STR_LIBRARY')||
@@ -90,7 +103,7 @@ export function configureHerbalistGoal(data,raw,research,files,{focus=null}={}){
   return {id:ID,body:'STR_SOLDIER_NEKOMIMI',resultBody:raw.producedSoldierType,sourceSha256:HASH,
    directResearch:[...raw.requires],requiredFunctions:[...raw.requiresBaseFunc],requiredItems:expected,cost:raw.cost,recoveryTime:raw.recoveryTime,
    forbiddenPreviousTransformations:[...raw.forbiddenPreviousTransformations],
-   focus,priorityResearch,focusFacilities,focusEvents,supplyTargets,relevantRecipes:focusResearchStages?focusResearchStages.flatMap(s=>s.recipe?[s.recipe]:[]):[],repeatManufactureLimits:{},
+   focus,priorityResearch,focusFacilities,focusEvents,supplyTargets,relevantRecipes:focusResearchStages?focusResearchStages.flatMap(s=>s.recipe?[s.recipe]:[]):[],repeatManufactureLimits,
    ...(focusResearchStages?{focusResearchStages}:{}),
    unmodeled:['other herbalist prerequisites and supply routes intentionally deferred'],
    status:focusResearchStages?'bounded-medical-sample-subgoal-not-reachability-proof':'bounded-library-subgoal-not-reachability-proof'};

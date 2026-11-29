@@ -191,6 +191,10 @@ if(args.herbalistFoodRecovery==='1'){
  d.campaignAssets.foodRecoveryEvidence=evidence;
  for(const item of Object.keys(evidence.eventRoute.items))(fixedItemEvents[item]??=[]).push(evidence.eventRoute);
 }
+if(args.herbalistTileRecovery==='1'){
+ const {buildTileRecoveryEvidence}=await import('./atlas-v76-tile-recovery.mjs');
+ d.campaignAssets.tileRecoveryEvidence=buildTileRecoveryEvidence({game,repo,yaml,files,data:d});
+}
 // V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
 let herbalistGoal=null;
 if(args.herbalistGoal==='1'){
@@ -281,6 +285,7 @@ if(args.careerOut){
  if(graph.geographicFunctionEvidence&&JSON.stringify(graph.geographicFunctionEvidence)!==JSON.stringify(d.campaignAssets.geographicFunctionEvidence))throw Error('geographic-graph-policy-mismatch');
  if(graph.huntRecoveryEvidence&&JSON.stringify(graph.huntRecoveryEvidence)!==JSON.stringify(d.campaignAssets.huntRecoveryEvidence))throw Error('hunt-graph-policy-mismatch');
  if(graph.foodRecoveryEvidence&&JSON.stringify(graph.foodRecoveryEvidence)!==JSON.stringify(d.campaignAssets.foodRecoveryEvidence))throw Error('food-graph-policy-mismatch');
+ if(graph.tileRecoveryEvidence&&JSON.stringify(graph.tileRecoveryEvidence)!==JSON.stringify(d.campaignAssets.tileRecoveryEvidence))throw Error('tile-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
  if(args.growthSearch==='1'){

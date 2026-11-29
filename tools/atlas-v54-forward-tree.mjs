@@ -10,6 +10,7 @@ import {facilityRules,facilityMaterials,freeFacilityPosition} from '../public/so
 import {herbalistReadiness} from './atlas-v71-herbalist-route.mjs';
 import {huntRecoveryActions} from '../public/soldiers/modern/campaign-start-hunt-recovery-v1.js';
 import {foodRecoveryActions} from '../public/soldiers/modern/campaign-start-food-recovery-v1.js';
+import {tileRecoveryActions} from '../public/soldiers/modern/campaign-start-tile-recovery-v1.js';
 const arr=x=>Array.isArray(x)?x:[];
 const canon=x=>x instanceof Set?[...x].sort().map(canon):x instanceof Map?Object.fromEntries([...x.entries()].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,v])=>[k,canon(v)])):Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const digest=x=>createHash('sha256').update(JSON.stringify(canon(x))).digest('hex');
@@ -18,7 +19,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
  if(!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>(data.campaignAssets?.huntRecoveryEvidence?240:160)||!Number.isSafeInteger(maxNodes)||maxNodes<5||maxNodes>100000)throw Error('invalid-forward-bounds');
  if(!['funded','unlimited'].includes(financeMode))throw Error('invalid-finance-mode');
  const unlimited=financeMode==='unlimited';
- if((data.campaignAssets?.huntRecoveryEvidence||data.campaignAssets?.foodRecoveryEvidence)&&!unlimited)throw Error('conditional-hunt-requires-unlimited-finance');
+ if((data.campaignAssets?.huntRecoveryEvidence||data.campaignAssets?.foodRecoveryEvidence||data.campaignAssets?.tileRecoveryEvidence)&&!unlimited)throw Error('conditional-hunt-requires-unlimited-finance');
  const initial=campaignStartWorld(data,snapshot);
  if(initial.researched.size||initial.disabled.size||initial.pendingFree)throw Error('nonempty-forward-root');
  const nodes=[],worlds=[],edges=[],index=new Map();
@@ -182,7 +183,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
    // The full deterministic raw recipe is applied atomically. One batch per
    // recipe is a declared finite exploration bound, not an engine restriction.
    if(supplyPlanner)actions.push(...supplyPlanner(w));
-   actions.push(...huntRecoveryActions(w,data),...foodRecoveryActions(w,data));
+   actions.push(...huntRecoveryActions(w,data),...foodRecoveryActions(w,data),...tileRecoveryActions(w,data));
    if(manufacturing&&!supplyPlanner)for(const [recipe,r] of recipes){
     if(w.forwardManufactureCounts?.[recipe]||!r.requires.every(k=>active(w,k))||!r.functions.every(k=>w.baseFunctions.has(k))||(!unlimited&&w.funds<r.cost))continue;
     if(Object.entries(r.materials).some(([k,v])=>(w.items[k]||0)<v))continue;
@@ -220,13 +221,18 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   // Explicit ordered subgoals are a bounded scheduling policy. They select
   // only actions already present in the normal legal candidate menu.
   const stages=herbalistGoal?.focusResearchStages;
-  const stage=stages?.find(s=>s.until.some(id=>!active(w,id)));
+  const stage=stages?.find(s=>s.until.some(id=>!active(w,id))||Object.entries(s.stock||{}).some(([id,n])=>(w.items[id]||0)<n));
   const stageAward=pending&&stage?.research===pending.source?
    (pending.sequential?pending.choices[0]:pending.choices.length===1?pending.choices[0]:stage.awards?.find(id=>pending.choices.includes(id))):null;
   const wantedAction=a=>{
    if(stages){
     if(!stage)return false;
     if(pending)return a.type==='freeResearch'&&a.source===stage.research&&a.research===stageAward;
+    if(stage.stock)return a.type==='manufactureBundle'&&a.recipe===stage.recipe;
+    if(stage.tile){
+     if(n.availableResearch.includes(stage.research))return a.type==='research'&&a.id===stage.research;
+     return a.type==='recoverSpecialTiles'&&a.block===stage.tile;
+    }
     if(stage.map||stage.event){
      if(n.availableResearch.includes(stage.research))return a.type==='research'&&a.id===stage.research;
      return stage.map?a.type==='recoverFoodMapBlock'&&a.block===stage.map:a.type==='acquireEventItems'&&a.event===stage.event;
@@ -271,6 +277,7 @@ export function buildCampaignForwardTree(data,snapshot,{maxDepth=5,maxNodes=600,
   excluded:[samplePurchases?'non-purchase sample acquisition and purchase cost/delivery':'physical sample acquisition beyond starting inventory and research grants',construction?'alternative facility placements, replacements, funding and full calendar':'facility construction',fixedItems?'events outside selected fixed bundles and research routes':'events outside selected routes',missions?'missions outside indexed fixed loot; tactical victory, transport and recovery':'mission rewards',manufacturing?'unconfigured repeat batches, special/random recipes and manufacturing workforce/calendar':'manufacturing','native research duration and event scheduler','economy and full base simulation',...(monthScenario?['month-one rating zero explicitly assumed; native monthly events, income and calendar not replayed']:[]),...(unlimited?['affordability excluded on newly tagged paid actions; historical balances and event predicates preserved']:[]),...(manufactureFocus==='research'?['manufacturing without a currently missing research sample; intermediate material chains not exhaustive']:[]),...(fixedEventFilter?['fixed events outside selected filter']:[]),...(supplyPlanner?['supply exploration limited to declared targets and six intermediate recipe levels; declared per-recipe batch bounds']:[])],
   ...(data.campaignAssets?.huntRecoveryEvidence?{conditionalHuntScope:'selected corpse recovery assumptions only; transport purchase and native mission, combat, scoring, losses and calendar not simulated'}:{}),
   ...(data.campaignAssets?.foodRecoveryEvidence?{conditionalFoodScope:'selected map block placement and intact consumable recovery assumed; no native mission or economic certification'}:{}),
+  ...(data.campaignAssets?.tileRecoveryEvidence?{conditionalTileScope:'selected special map objects survive until full victory and recovery; no native mission receipt'}:{}),
   ...(herbalistGoal?{herbalistGoal,herbalistStates,herbalistReadyStates:herbalistStates.filter(x=>x.ready).map(x=>x.id)}:{}),
   initialMenu:nodes[0].availableResearch,firstBranches,nodes,edges,
   continuation:resume?{previousStates,previousEdges,newStates:nodes.length-previousStates,newEdges:edges.length-previousEdges,previousGraphHash:digest(resume),addedSupplyTargets,addedEventRoutes,addedFixedEvents,addedMonthScenario,addedMonthTwoScenario,addedMonthFiveScenario,addedConstruction,focusFacilities,focusFreeAwards,focusNodes,priorityResearch,priorityOnly,preferSupply,visitedThisRun,deferredPreviousStates:queue?previousStates-[...queued].filter(id=>id<previousStates).length:0}:null,

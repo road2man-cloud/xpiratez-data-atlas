@@ -9,6 +9,7 @@ import {applyFacilityAction} from './campaign-start-construction-v1.js';
 import {START_EVENT_RULES} from './campaign-start-event-rules-v1.js';
 import {applyHuntRecovery} from './campaign-start-hunt-recovery-v1.js';
 import {applyFoodRecovery} from './campaign-start-food-recovery-v1.js';
+import {applyTileRecovery} from './campaign-start-tile-recovery-v1.js';
 import {CAREER_ACTIONS,applyConditionalCareerAction} from './campaign-start-career-actions-v1.js';
 export const START_RESEARCH=Object.freeze({
  STR_JACKSTOWN_SCOUTING:3,STR_WAT_DO:3,STR_RECRUIT_PEASANTS:3,STR_INSPECT_MACHINERY:6
@@ -186,6 +187,7 @@ function applyCampaignStartCore(input,step,data){
  }
  if(step.type==='recoverHuntCorpse')return applyHuntRecovery(input,step,data);
  if(step.type==='recoverFoodMapBlock')return applyFoodRecovery(input,step,data);
+ if(step.type==='recoverSpecialTiles')return applyTileRecovery(input,step,data);
  if(step.type==='acquireEventItems'){
   try{
    const route=(data.campaignAssets?.fixedItemEvents?.[step.item]||[]).find(r=>r.event===step.event&&r.script.script===step.script);
