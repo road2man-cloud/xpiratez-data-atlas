@@ -293,7 +293,12 @@ if(args.careerOut){
  if(graph.academyRecoveryEvidence&&JSON.stringify(graph.academyRecoveryEvidence)!==JSON.stringify(d.campaignAssets.academyRecoveryEvidence))throw Error('academy-graph-policy-mismatch');
  const graphSha256=createHash('sha256').update(b).digest('hex');
  let result;
- if(args.growthSearch==='1'){
+ if(args.herbalistComparison==='1'){
+  const {produceHerbalistComparison}=await import('./atlas-v78-herbalist-comparison.mjs');
+  if(args.financeMode&&args.financeMode!=='unlimited')throw Error('herbalist-comparison-unlimited-only');
+  if(!/^\d+$/.test(args.states||''))throw Error('herbalist-comparison-single-state-required');
+  result=produceHerbalistComparison({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,targetState:Number(args.states),maxTrainings:Number(args.maxTrainings??5),maxAttempts:Number(args.maxAttempts??2000)});
+ }else if(args.growthSearch==='1'){
   const {produceCareerGrowthSearch}=await import('./atlas-v59-career-growth-search.mjs');
   result=produceCareerGrowthSearch({data:d,snapshot,graph,graphFile:path.basename(args.graph),graphSha256,profileIds:args.profiles?.split(','),targetStates:args.states?.split(',').map(Number),maxTrainings:Number(args.maxTrainings??4),maxAttempts:Number(args.maxAttempts??5000),financeMode:args.financeMode||'unlimited',conditionalPromotion:args.conditionalPromotion==='1',rollBand:args.rollBand??null,manufacturedOrigins:args.manufacturedOrigins==='1',includeUntrained:args.includeUntrained==='1',eventOrigins:args.eventOrigins==='1'});
  }else if(args.growthSeed){
