@@ -17,7 +17,7 @@ const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
 const logicalCache=new WeakMap();
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261130-existing-chronology-1');
+  const engine=await import('./logical-research-route.js?v=20261130-event-timeline-5');
   const input=adapter?.chronologyData||data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let cache=logicalCache.get(input);

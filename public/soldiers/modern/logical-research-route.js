@@ -9,7 +9,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[];let attempts=0,visits=0,best=[],bestReason="",budget=false;
  const rollback=n=>{while(session.history().length>n)session.undo();};
- function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.history();if(h.length>best.length){best=h;bestReason=reason;}}
+ function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.chronologicalHistory?.()||session.history();if(h.length>best.length){best=h;bestReason=reason;}}
  function append(step){if(++attempts>maxAttempts){budget=true;return false;}const result=session.append(step);if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  function supplies(rule,id){
   const w=session.current(),sample=rule.needItem?(rule.neededItem||id):null,items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
@@ -120,7 +120,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   }finally{visiting.delete(id);}
  }
  const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
- const history=complete?session.history():best;
+ const history=complete?(session.chronologicalHistory?.()||session.history()):best;
  return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,remaining:complete?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false};
 }
 
@@ -151,7 +151,7 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
      error=result.reason||'목표 연구 미해결: '+id;break;
     }
    }
-   const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.history();
+   const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.chronologicalHistory?.()||trial.history();
    const candidate={history,remaining,error};
    if(!best||remaining.length<best.remaining.length)best=candidate;
    if(!error&&!remaining.length&&!trial.current().pendingFree){winner=candidate;break;}
@@ -194,7 +194,7 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
  const s=newForwardSession(data,{contextual});let failedAt=null,reason=null;
  for(const [i,a] of actions.entries()){const r=s.append(a);if(!r.ok){failedAt=i+1;reason=r.reason;break;}}
  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
- return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
+ return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
 }
 
 // Repair only conservative laboratory prefixes, then revalidate the entire
