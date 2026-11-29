@@ -18,7 +18,7 @@ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1));
 const lerp=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t);
-const {MeshoptSimplifier:S}=require('meshoptimizer');
+let S;
 const builder=new Builder(source);
 const results=[];
 function interpolated(vertexArray,ids,w){
@@ -189,6 +189,7 @@ async function simplifyOne(pi){
    vertices:out.P.length,method:mode,error,features}};
 }
 async function main(){
+ S=(await import('meshoptimizer')).MeshoptSimplifier;
  await S.ready;
  for(let pi=0;pi<g.meshes[0].primitives.length;pi++){
   const {out:m,summary}=await simplifyOne(pi);
