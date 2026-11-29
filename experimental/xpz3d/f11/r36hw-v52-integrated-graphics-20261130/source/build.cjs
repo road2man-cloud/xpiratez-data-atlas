@@ -113,46 +113,69 @@ function position(id,factor){
  const forward=unit([n[0]*.22,-1,n[2]*.16]);
  return add(P0[id],mul(forward,delta[id]*factor*localGain[id]));
 }
+// Only scan triangles whose vertices can actually move. This greatly reduces
+// the work in each safety iteration on the 496k-face full-body input.
+const activeFaces=[];
+for(let j=0;j<I.length;j+=3){
+ const a=I[j],c=I[j+1],d=I[j+2];
+ if(!profile.has(a)&&!profile.has(c)&&!profile.has(d))continue;
+ const normal=cross(sub(P0[c],P0[a]),sub(P0[d],P0[a]));
+ const area=len(normal);
+ if(area<1e-11)continue;
+ activeFaces.push({ids:[a,c,d],normal,area});
+}
 function safe(factor,collect=false){
  let tested=0,fail=0,minDot=1,minRatio=Infinity;
  const offenders=collect?new Set():null;
- for(let j=0;j<I.length;j+=3){
-  const a=I[j],c=I[j+1],d=I[j+2];
-  if(!profile.has(a)&&!profile.has(c)&&!profile.has(d))continue;
-  const p0=P0,old=cross(sub(p0[c],p0[a]),sub(p0[d],p0[a])),l=len(old);
-  if(l<1e-11)continue;
+ for(const face of activeFaces){
+  const [a,c,d]=face.ids,old=face.normal,l=face.area;
   const next=cross(sub(position(c,factor),position(a,factor)),sub(position(d,factor),position(a,factor)));
-  const newL=len(next);
-  const dp=newL<1e-12?-1:dot(old,next)/(l*newL),ratio=newL/l;
+  const newL=len(next),dp=newL<1e-12?-1:dot(old,next)/(l*newL),ratio=newL/l;
   if(dp<.44||ratio<.20){
    fail++;
-   if(collect)for(const id of [a,c,d])if(profile.has(id))offenders.add(posKey(P0[id]));
+   if(collect)for(const id of face.ids)if(profile.has(id))offenders.add(posKey(P0[id]));
   }
   minDot=Math.min(minDot,dp);minRatio=Math.min(minRatio,ratio);tested++;
  }
  return {factor,tested,fail,minFaceAlignment:minDot,minAreaRatio:minRatio,offenders};
 }
-let trial=null,localIterations=0,dampedGroups=new Set(),zeroedGroups=0;
-for(let pass=0;pass<26;pass++){
+if(safe(0,false).fail)throw Error('V48 baseline already unsafe: refusing to distort it');
+let trial=null,localIterations=0,dampedGroups=new Set(),zeroedGroups=0,freezePasses=0;
+for(let pass=0;pass<20;pass++){
  const result=safe(1,true);
  if(result.fail===0){trial=result;break;}
  localIterations++;
  for(const k of result.offenders){
-  const ids=groups.get(k)||[];
   dampedGroups.add(k);
-  for(const id of ids)if(profile.has(id))localGain[id]*=.48;
+  for(const id of groups.get(k)||[])if(profile.has(id))localGain[id]*=.44;
  }
 }
-// The source mesh has extreme skinny triangles. When 26 attenuation passes are
-// insufficient, freeze ONLY those incident groups, not the entire deform.
+// The original V48 mesh has some very narrow triangles. If dampening alone
+// cannot stabilize all of them, iteratively freeze ONLY the incident UV-welded
+// vertex groups. Newly exposed neighbours are handled in subsequent passes.
+// A single freeze pass was insufficient and previously caused V52 to abort.
 if(trial==null){
- const result=safe(1,true);
- for(const k of result.offenders){
-  zeroedGroups++;
-  for(const id of groups.get(k)||[])if(profile.has(id))localGain[id]=0;
+ for(let pass=0;pass<48;pass++){
+  const result=safe(1,true);
+  if(result.fail===0){trial=result;break;}
+  freezePasses++;
+  let frozenThisPass=0;
+  for(const k of result.offenders){
+   for(const id of groups.get(k)||[]){
+    if(profile.has(id)&&localGain[id]!==0){
+     localGain[id]=0;frozenThisPass++;
+    }
+   }
+   if(frozenThisPass) dampedGroups.add(k);
+  }
+  zeroedGroups+=frozenThisPass;
+  if(frozenThisPass===0)break;
  }
- trial=safe(1,false);
- if(trial.fail)throw Error('Unsafe input geometry despite freezing localized offenders: '+trial.fail);
+ if(trial==null){
+  const final=safe(1,false);
+  if(final.fail)throw Error('V52 local-freeze did not converge, remaining faces '+final.fail);
+  trial=final;
+ }
 }
 const chosen=1;
 const gains=Array.from(profile.keys(),id=>localGain[id]);
@@ -166,7 +189,7 @@ for(const v of gains){
  else gainStats.frozen++;
 }
 const meanLocalGain=gainSum/(gains.length||1);
-trial={...trial,offenders:undefined,localIterations,dampedGroups:dampedGroups.size,
+trial={...trial,offenders:undefined,activeFaces:activeFaces.length,freezePasses,localIterations,dampedGroups:dampedGroups.size,
  zeroedGroups,minLocalGain,meanLocalGain,gainStats};
 let moved=0,maxMove=0;
 for(const i of profile.keys()){
