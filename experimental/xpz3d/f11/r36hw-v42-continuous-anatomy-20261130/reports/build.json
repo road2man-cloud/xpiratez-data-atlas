@@ -1,0 +1,34 @@
+{
+  "version": "V42",
+  "sourceSHA256": "d3c5c729b12c5115fc2290bb32172b274329df5f9e162f6c493a1fdbfd015285",
+  "source": "V40 nude sprite finish",
+  "actions": [
+    {
+      "name": "Replace original garment-like pelvic front triangles",
+      "primitive": 3,
+      "removedFrontTriangles": 4145,
+      "addedFrontTriangles": 3264,
+      "gridVertices": 1715,
+      "totalTriangles": 4927,
+      "visualGoal": "smooth pubic mound, asymmetric external labia, central cleft and upper hood, without shorts-like V"
+    },
+    {
+      "name": "Integrate explicit nipple and areola rings into existing skinned breast primitive",
+      "primitive": 2,
+      "caps": 2,
+      "addedTriangles": 432,
+      "colors": "subtle warm brown areola, darker papilla"
+    }
+  ],
+  "jointCount": 63,
+  "addedPrimitives": 0,
+  "outputSHA256": "7010611c25321d19c23405a16c8cdc15801d38940a690c65b216d090329bdef3",
+  "outputBytes": 2720268,
+  "totalTriangles": 15915,
+  "unchangedJoints": 63,
+  "limitations": [
+    "Pelvic front rebuilt in the original primitive but the interface with the separate thigh primitive needs native-pose review",
+    "Nipple ring geometry is integral to breast primitive yet may require calibration against real-time S2 shading",
+    "CPU preview is not the native S2 renderer"
+  ]
+}
