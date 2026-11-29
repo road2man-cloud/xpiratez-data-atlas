@@ -137,13 +137,15 @@ export function produceForwardCareer({data,snapshot,graph,graphFile,graphSha256,
    step({type:'conditionalPromotion',soldier:'origin',rank,assumption:true},{funded});
    promotions.push(rank);
   }
-  const beforeStep=careerStatVectors(member(),data),fundsBeforeTraining=world.funds;
+  const beforeStep=careerStatVectors(member(),data),fundsBeforeTraining=world.funds,itemsBeforeTraining={...world.items};
   const rolled=rollBand!==null&&hasConditionalRoll(training);
   step(rolled?{type:'conditionalTransformRoll',transform:training.id,soldier:'origin',band:rollBand,assumption:true}:{type:'transform',transform:training.id,soldier:'origin'},{funded});
   if(funded&&world.funds!==fundsBeforeTraining-training.cost)throw Error('training-cost-not-debited:'+training.id);
   if(!member().state.history.has(training.id))throw Error('training-history-missing:'+training.id);
   const afterStep=careerStatVectors(member(),data);
-  trainingResults.push({id:training.id,rollBand:rolled?rollBand:null,promotions,before:beforeStep,after:afterStep,cost:training.cost,recoveryTime:training.recoveryTime??null,fundsAfter:funded?world.funds:null});
+  const itemDelta=Object.fromEntries([...new Set([...Object.keys(itemsBeforeTraining),...Object.keys(world.items)])].sort().map(k=>[k,(world.items[k]||0)-(itemsBeforeTraining[k]||0)]).filter(([,v])=>v!==0));
+  const materialReceipt=Object.fromEntries(Object.entries(training.requiredItems||{}).sort(([a],[b])=>a.localeCompare(b)).map(([k,required])=>[k,{required,before:itemsBeforeTraining[k]||0,after:world.items[k]||0,delta:itemDelta[k]||0}]));
+  trainingResults.push({id:training.id,rollBand:rolled?rollBand:null,promotions,before:beforeStep,after:afterStep,cost:training.cost,recoveryTime:training.recoveryTime??null,fundsAfter:funded?world.funds:null,itemDelta,materialReceipt});
  }
  growAt(trainings.length);
  const after=careerStatVectors(member(),data);

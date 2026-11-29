@@ -183,6 +183,10 @@ if(args.herbalistTileRecovery==='1'){
  const {buildTileRecoveryEvidence}=await import('./atlas-v76-tile-recovery.mjs');
  d.campaignAssets.tileRecoveryEvidence=buildTileRecoveryEvidence({game,repo,yaml,files,data:d});
 }
+if(args.herbalistAcademyRecovery==='1'){
+ const {buildAcademyEvidence}=await import('./atlas-v77-academy-route.mjs');
+ d.campaignAssets.academyRecoveryEvidence=buildAcademyEvidence({game,repo,yaml,files,data:d});
+}
 // V71: opt-in goal compiler; same bounded recipe policy for graph and career replay.
 let herbalistGoal=null;
 if(args.herbalistGoal==='1'){
@@ -242,6 +246,7 @@ if(args.forwardOut){
  if(resume?.huntRecoveryEvidence&&JSON.stringify(resume.huntRecoveryEvidence)!==JSON.stringify(d.campaignAssets.huntRecoveryEvidence))throw Error('forward-resume-hunt-evidence-mismatch');
  if(resume?.foodRecoveryEvidence&&JSON.stringify(resume.foodRecoveryEvidence)!==JSON.stringify(d.campaignAssets.foodRecoveryEvidence))throw Error('forward-resume-food-evidence-mismatch');
  if(resume?.tileRecoveryEvidence&&JSON.stringify(resume.tileRecoveryEvidence)!==JSON.stringify(d.campaignAssets.tileRecoveryEvidence))throw Error('forward-resume-tile-evidence-mismatch');
+ if(resume?.academyRecoveryEvidence&&JSON.stringify(resume.academyRecoveryEvidence)!==JSON.stringify(d.campaignAssets.academyRecoveryEvidence))throw Error('forward-resume-academy-evidence-mismatch');
  const eventRoutes=[];
  if(args.forwardBlessings==='1')eventRoutes.push(blessingsRoute);
  if(args.forwardSchoolEvent==='1')eventRoutes.push(schoolRoute);
@@ -268,7 +273,7 @@ if(args.forwardOut){
  if(herbalistGoal&&(args.forwardManufactureFocus!=='supply'||args.forwardConstruction!=='1'))throw Error('herbalist-goal-requires-supply-and-construction');
  const merge=(arg,extra)=>[...new Set([...(arg?arg.split(','):[]),...(extra||[])])];
  const result=buildCampaignForwardTree(d,snapshot,{herbalistGoal,resume,eventRoutes,financeMode:args.forwardFinanceMode||'unlimited',allowSupplyExpansion:args.forwardAllowSupplyExpansion==='1'||!!herbalistGoal,allowEventExpansion:args.forwardAllowEventExpansion==='1',monthScenario:args.forwardMonthScenario==='1',monthTwoScenario:args.forwardMonthTwoScenario==='1',monthFiveScenario:args.forwardMonthFiveScenario==='1',preferSupply:args.forwardPreferSupply!=='0',allowConstructionExpansion:args.forwardAllowConstructionExpansion==='1',focusFacilities:merge(args.forwardFocusFacilities,herbalistGoal?.focusFacilities),focusFreeAwards:args.forwardFocusFreeAwards?.split(',')??[],samplePurchases:args.forwardPurchases==='1',fixedItems:args.forwardFixedItems==='1',construction:args.forwardConstruction==='1',manufacturing:args.forwardManufacture==='1',missions:args.forwardMissions==='1',manufactureFocus:args.forwardManufactureFocus||'all',supplyTargets:merge(args.forwardSupplyTargets,herbalistGoal?.supplyTargets),fixedEventFilter:args.forwardFixedEventFilter?args.forwardFixedEventFilter.split(','):null,focusNodes:args.forwardFocusNodes?args.forwardFocusNodes.split(',').map(Number):null,priorityResearch:merge(args.forwardPriorityResearch,herbalistGoal?.priorityResearch),priorityOnly:args.forwardPriorityOnly==='1',maxDepth:Number(args.forwardDepth??5),maxNodes:Number(args.forwardNodes??600),captainEvent:args.forwardCaptain==='1'?{event:'STR_CAPTAIN_PERSONALITY_TEST',script:'STR_CAPTAIN_PERSONALITY_TEST',research:'STR_CAPTAIN_PERSONALITY_TEST'}:null});
- const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,...(d.campaignAssets.geographicFunctionEvidence?{geographicFunctionEvidence:d.campaignAssets.geographicFunctionEvidence}:{}),...(d.campaignAssets.huntRecoveryEvidence?{huntRecoveryEvidence:d.campaignAssets.huntRecoveryEvidence}:{}),...(d.campaignAssets.foodRecoveryEvidence?{foodRecoveryEvidence:d.campaignAssets.foodRecoveryEvidence}:{}),...(d.campaignAssets.tileRecoveryEvidence?{tileRecoveryEvidence:d.campaignAssets.tileRecoveryEvidence}:{}),...(rebasedFrom?{sourceRebase:{previousSourceCommit:rebasedFrom,newSourceCommit:ref,previousGraphSha256:createHash('sha256').update(fs.readFileSync(args.forwardResume)).digest('hex'),replayedStates:resume.nodes.length,gameCertified:false}}:{}),initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
+ const content=JSON.stringify({...result,sourceCommit:ref,sourceFiles:files,...(d.campaignAssets.geographicFunctionEvidence?{geographicFunctionEvidence:d.campaignAssets.geographicFunctionEvidence}:{}),...(d.campaignAssets.huntRecoveryEvidence?{huntRecoveryEvidence:d.campaignAssets.huntRecoveryEvidence}:{}),...(d.campaignAssets.foodRecoveryEvidence?{foodRecoveryEvidence:d.campaignAssets.foodRecoveryEvidence}:{}),...(d.campaignAssets.tileRecoveryEvidence?{tileRecoveryEvidence:d.campaignAssets.tileRecoveryEvidence}:{}),...(d.campaignAssets.academyRecoveryEvidence?{academyRecoveryEvidence:d.campaignAssets.academyRecoveryEvidence}:{}),...(rebasedFrom?{sourceRebase:{previousSourceCommit:rebasedFrom,newSourceCommit:ref,previousGraphSha256:createHash('sha256').update(fs.readFileSync(args.forwardResume)).digest('hex'),replayedStates:resume.nodes.length,gameCertified:false}}:{}),initialFundingEvidence:{raw:initialFundingRule,modeledOpeningFunds:snapshot.funds,reason:'engine-8.7.1-country-funding-initialization-unconfirmed'}});
  fs.writeFileSync(args.forwardOut+'.tmp',content);fs.renameSync(args.forwardOut+'.tmp',args.forwardOut);
  console.log(JSON.stringify(result.summary));process.exit(0);
 }
