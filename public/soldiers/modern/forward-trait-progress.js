@@ -19,7 +19,9 @@ export function validateProgress(d){
  for(const p of profilePromotionRoutes.values())if(p.finalAdmission!==false||p.actualGameCertified!==false||!profileGrowthRoutes.has(p.parentRoute)||p.seedHash!==profileGrowthRoutes.get(p.parentRoute).stateHash||p.rankBefore!==0||p.rank!==2||p.promotion?.assumption!==true||p.promotion?.eligibleCount!==5||p.supportRecruitIds?.length!==3||p.statKeys?.length!==12||p.effectiveBefore?.length!==12||p.effective?.length!==12||p.salary?.accrued!==false)throw Error('병종 승급 경로 연결 불일치');
  const weapon=d.profileWeaponResearch||null;
  if(weapon&&(weapon.finalAdmission!==false||weapon.actualGameCertified!==false||weapon.seedHash!==profileGrowthRoutes.get('v182-loknar')?.stateHash||weapon.policy?.moneySufficient!==true||!Array.isArray(weapon.blockers)||!Array.isArray(weapon.newResearch)||weapon.summary.newResearch!==weapon.newResearch.length||weapon.summary.directPrerequisitesAfter>weapon.summary.directPrerequisitesTotal))throw Error('건카타 연구 연결 불일치');
- return {groups,goals,branches,acquisitions,partials,hybridPartials,culturePartials,profileRoutes,profileGrowthRoutes,profilePromotionRoutes,weapon};
+ const collection=d.profileCollection||null;
+ if(collection&&(!weapon||collection.seedHash!==weapon.stateHash||collection.finalAdmission!==false||collection.actualGameCertified!==false||collection.policy?.moneySufficient!==true||!Array.isArray(collection.blockers)||collection.summary.newResearch!==collection.newResearch?.length||collection.summary.finishAfter>collection.summary.finishTotal||collection.summary.bookMissingAfter>collection.summary.bookTotal||collection.summary.rank4Score!==collection.batchScore?.modelScore))throw Error('총기 수집 연구 연결 불일치');
+ return {groups,goals,branches,acquisitions,partials,hybridPartials,culturePartials,profileRoutes,profileGrowthRoutes,profilePromotionRoutes,weapon,collection};
 }
 export function rowsFor(d,filter={},index=validateProgress(d)){
  const name=id=>d.names?.[id]||id;
@@ -49,7 +51,7 @@ function loadPanel(panel){
  async function load(){
   if(loading||loaded)return;loading=true;status.textContent='순방향 연구 연결 자료를 불러오는 중…';
   try{
-   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v184.json',import.meta.url));
+   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v185.json',import.meta.url));
    if(!response.ok)throw Error('HTTP '+response.status);
    const d=await response.json(),index=validateProgress(d);
    render(d,index,body,status);loaded=true;
@@ -150,6 +152,21 @@ function render(d,index,root,status){
   detail.append(node('p','가정 자금 $'+q.assumedFunding.toLocaleString('en-US')+' · 연구 체크포인트 '+p.month+'개월차 · 기존 병종 육성 경로와 별도 분기'));
   section.append(detail);root.append(section);
  }
+ if(index.collection){
+  const p=index.collection,q=p.summary,section=node('section',null,{class:'scope-note'});
+  section.append(node('h3','V185 · 총기 잡지 수집 및 선장 승급'));
+  section.append(node('p','총기 잡지 무료 연구 '+(q.bookTotal-q.bookMissingAfter)+'/'+q.bookTotal+' · 수집 조건 '+q.finishBefore+' → '+q.finishAfter+'/'+q.finishTotal+' · 총기 수집 트로피 '+(q.trophy?'완료':'미완료')+' · 건카타 선행 '+q.kataPrerequisites+'/'+q.kataTotal));
+  section.append(node('p','신규 연구 '+q.newResearch+'개 · 행동 '+q.newActions+'개 · 잡지 회수 '+q.bookRecoveries+'회 / 소비 '+q.bookConsumed+'개 · 후원 이벤트 '+q.sponsorEvents+'회 · 현상금 보상 '+q.prizes.length+'개'));
+  section.append(node('p','집중 연구 월 '+p.batchScore.month+'개월차 · 연구·이벤트 점수 '+p.batchScore.researchAndEventScore.toLocaleString('en-US')+' + 기본 '+p.batchScore.baseBonus+' = '+q.rank4Score.toLocaleString('en-US')+' / 5,000 · 선장 4단계 '+(q.rank4?'완료':'미완료')+' · 선장 5단계 '+(q.rank5?'완료':'미완료')));
+  section.append(node('p','별도 가정 자금 $'+q.assumedFunding.toLocaleString('en-US')+' · 실제 수입으로 계산하지 않음. 임무·후원 발생, 선택 연구 보상과 월내 완료는 조건부이며 실제 전투 및 소요 기간 미인증.'));
+  const detail=node('details');
+  detail.append(node('summary','현상금 보상 및 남은 연구 조건'),node('p','획득 보상: '+names(q.prizes)),node('p','신규 연구: '+names(p.newResearch)));
+  for(const b of p.blockers.filter(x=>!x.active)){
+   const missing=[...b.missingDependencies.map(name),...b.missingRequires.map(name),...b.missingFunctions.map(k=>'시설 '+k),...(b.missingSample?['견본 '+name(b.missingSample)]:[]),...(b.minimumScore?['별도 월간 점수 '+b.minimumScore]:[])];
+   detail.append(node('p',name(b.id)+' — '+(missing.join(' · ')||'별도 해금 조건 확인 필요')));
+  }
+  section.append(detail);root.append(section);
+ }
  let page=0;const size=25;
  function refresh(reset=false){
   if(reset)page=0;
@@ -164,6 +181,7 @@ function render(d,index,root,status){
   if(d.profileGrowthVersion>=182)checkpoint.textContent+=' · V182 성장 경로 '+index.profileGrowthRoutes.size+'개 · 후속 훈련 '+[...index.profileGrowthRoutes.values()].reduce((n,p)=>n+p.newTraining.length,0)+'회 (조건부)';
   if(d.profilePromotionVersion>=183)checkpoint.textContent+=' · V183 승급 경로 '+index.profilePromotionRoutes.size+'개 · 성직자 훈련 '+[...index.profilePromotionRoutes.values()].reduce((n,p)=>n+p.newTraining.length,0)+'회 (조건부)';
   if(d.profileWeaponResearchVersion>=184)checkpoint.textContent+=' · V184 건카타 선행 '+index.weapon.summary.directPrerequisitesAfter+'/'+index.weapon.summary.directPrerequisitesTotal+' · 신규 연구 '+index.weapon.summary.newResearch+'개 (조건부)';
+  if(d.profileCollectionVersion>=185)checkpoint.textContent+=' · V185 총기 수집 '+index.collection.summary.finishAfter+'/'+index.collection.summary.finishTotal+' · 건카타 선행 '+index.collection.summary.kataPrerequisites+'/'+index.collection.summary.kataTotal+' · 선장 4단계 '+(index.collection.summary.rank4?'완료':'미완료')+' (조건부)';
   counter.textContent=rows.length+'개 목표 · '+(BRANCH_LABELS[branch.value]||branch.value)+' 단독 · 최종 인증 0건';
   pageLabel.textContent=(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page+1>=pages;tbody.replaceChildren();
   for(const r of rows.slice(page*size,(page+1)*size)){
