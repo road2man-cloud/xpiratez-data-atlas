@@ -250,7 +250,9 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   const payroll=scientists*economy.scientistSalary+s.engineers*economy.engineerSalary;
   const facilities=s.grid.reduce((n,f)=>{assert(economy.facilities[f.id],"FACILITY_UPKEEP_UNKNOWN");return n+economy.facilities[f.id].monthlyCost;},0);
   const craft=data.forwardStartingBase.crafts.reduce((n,c)=>{assert(Number.isInteger(economy.craftRent[c.type]));return n+economy.craftRent[c.type];},0);
-  const maintenance=payroll+facilities+craft+input.otherMaintenance;
+  const cohortPayroll=s.cohort?.salary??0;
+  assert(Number.isSafeInteger(cohortPayroll)&&cohortPayroll>=0,"COHORT_PAYROLL_INVALID");
+  const maintenance=payroll+facilities+craft+input.otherMaintenance+cohortPayroll;
   const bonus=Math.max(0,Math.trunc(rating*economy.performanceFactor));
   const before=s.world.funds,after=before+input.countryFunding-maintenance+bonus;
   const loss=rating<=threshold&&s.monthlyLedger.at(-1).rating<=threshold;
@@ -262,6 +264,7 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   if(eventScenario&&nextMonth===2)queueEvent(s,nextMonth,rating,after);
   s.world.funds=after;s.world.month=nextMonth;
   const row={month:nextMonth,before,countryFunding:input.countryFunding,maintenance,payroll,facilities,craft,otherMaintenance:input.otherMaintenance,researchIds:discovered,researchPoints,eventPoints,councilBonus,regionalNet:input.regionalNet,rating,threshold,bonus,after,debtWarning:debt,conditional:true,eventScheduler:eventScenario?"ONE_EXPLICIT_SCRIPT_ONLY":"NO_SELECTED_EVENT_SCENARIO",countryFundingChanges:"NOT_SIMULATED"};
+  if(s.cohort)row.cohortPayroll=cohortPayroll;
   const unresolvedRaidDebriefs=(s.raidReceipts||[]).filter(r=>r.returnedMonth===nextMonth-1&&!r.actualDebrief).map(r=>r.id);
   if(unresolvedRaidDebriefs.length){row.unresolvedRaidDebriefs=unresolvedRaidDebriefs;row.ratingCompleteness="PARTIAL_NO_NATIVE_RAID_DEBRIEF";}
   s.monthlyLedger.push(row);s.monthResearchIds=[];s.monthEventPoints=0;record(s,"monthlySettlement",row);
