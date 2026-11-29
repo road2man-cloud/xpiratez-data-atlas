@@ -1,0 +1,93 @@
+name: XPZ3D F11 V55 local topology refinement
+on:
+  push:
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/**'
+      - '.github/workflows/xpz3d-r36hw-v55-local-topology.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpz3d-v55-local-topology
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          filter: blob:none
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36kz-chest-center-shape-20261128
+            experimental/xpz3d/f11/r36hw-v42-continuous-anatomy-20261130
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130
+          sparse-checkout-cone-mode: true
+      - name: Check V55 Node.js sources
+        run: |
+          node --check experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/build.cjs
+          node --check experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/package.cjs
+          node --check experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/render.cjs
+      - name: Build V55 actual local surface topology and skin weights
+        run: |
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/build.cjs \
+            experimental/xpz3d/f11/r36hw-v48-compact-glb-20261130/output/R36HW_F11_V48_COMPACT_ANATOMY.glb \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/intermediate/R36HW_F11_V55_RAW.glb
+      - name: Pack final compact V55 GLB with lineage report
+        run: |
+          node --max-old-space-size=6144 experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/package.cjs \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/intermediate/R36HW_F11_V55_RAW.glb \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/output/R36HW_F11_V55_LOCAL_TOPOLOGY.glb
+      - name: Publish V55 model first with retry on concurrent branch updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/output \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "build(xpz3d): publish V55 locally tessellated skinned GLB"
+            published=0
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then published=1; break; fi
+              sleep 2
+            done
+            test "$published" -eq 1
+          fi
+      - name: Render V55 full and pelvic views from real GLB
+        continue-on-error: true
+        run: |
+          node experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/source/render.cjs \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/output/R36HW_F11_V55_LOCAL_TOPOLOGY.glb \
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/captures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R36HW-F11-V55-LOCAL-TOPOLOGY
+          if-no-files-found: warn
+          path: |
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/output/*.glb
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/reports/*.json
+            experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/captures/*
+      - name: Publish optional real V55 renders
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -d experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/captures; then
+            git add experimental/xpz3d/f11/r36hw-v55-local-topology-20261130/captures
+            if ! git diff --cached --quiet; then
+              git commit -m "render(xpz3d): publish V55 real GLB diagnostic captures"
+              published=0
+              for attempt in 1 2 3 4 5; do
+                git fetch origin main
+                git rebase origin/main
+                if git push origin HEAD:main; then published=1; break; fi
+                sleep 2
+              done
+              test "$published" -eq 1
+            fi
+          fi
