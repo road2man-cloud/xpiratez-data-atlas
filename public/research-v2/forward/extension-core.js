@@ -38,7 +38,7 @@ function estimate(index,c,w,covered){
 }
 // One complete transaction includes immediate free rewards, not an illegal
 // intermediate world with a pending lottery. The caller's world is untouched.
-export function tryExtensionTransaction(data,index,world,prefix,candidate,covered,protectedIds,{freeLimit=8}={}){
+export function tryExtensionTransaction(data,index,world,prefix,candidate,covered,protectedIds,{freeLimit=8,preferredFree=null}={}){
   if(world.pendingFree||!allowed.has(candidate.step?.type)||candidate.step.type==='freeResearch'||
     Object.keys(candidate.missing?.items||{}).length||candidate.missing?.functions?.length)return null;
   const history=[],added=new Set();
@@ -54,7 +54,7 @@ export function tryExtensionTransaction(data,index,world,prefix,candidate,covere
   let w=apply(world,candidate.step);if(!w)return null;
   for(let i=0;w.pendingFree&&i<freeLimit;i++){
     const choices=forwardCandidates(index,w).filter(c=>c.kind==='free')
-      .sort((a,b)=>estimate(index,b,w,covered)-estimate(index,a,w,covered)||ordinal(a.id,b.id));
+      .sort((a,b)=>Number(b.id===preferredFree)-Number(a.id===preferredFree)||estimate(index,b,w,covered)-estimate(index,a,w,covered)||ordinal(a.id,b.id));
     let next=null;
     for(const c of choices){
       const trial=apply(w,c.step);

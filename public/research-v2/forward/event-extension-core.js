@@ -4,7 +4,7 @@
 import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
-import {planResourceInputs,validateResourceEvidence,validateFixedManufacture} from './resource-core.js';
+import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,fundedManufactureMatches} from './resource-core.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
 export const EVENT_EXTENSION_SCHEMA='XPZ_VO2_EVENT_FORWARD_EXTENSIONS_V1';
@@ -166,7 +166,7 @@ export function replayEventSuffix(data,world,suffix,prefix=[]){
   const planner=makeEventPlanner(data),history=[...prefix],purchases=new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item));
   let current=world;
   for(const [i,step] of suffix.entries()){
-    if(!actions.has(step.type))return {ok:false,reason:'Unsupported event suffix action'};
+    if(!actions.has(step.type)||!fundedManufactureMatches(history.at(-1),step))return {ok:false,reason:'Unsupported event suffix action or unsettled manufacture funding'};
     if(step.type==='externalInputs'){
       if(!validateResourceEvidence(data,current,step,history))return {ok:false,reason:'Invalid resource evidence'};
       if(step.resourceEvidence.kind==='purchase'){
@@ -186,7 +186,7 @@ export function replayEventSuffix(data,world,suffix,prefix=[]){
     const out=applyOriginWitnessStep(current,step,data);
     if(!out.ok)return out;current=out.world;history.push(step);
   }
-  return current.pendingFree?{ok:false,reason:'Pending free reward'}:{ok:true,world:current};
+  return current.pendingFree||history.at(-1)?.resourceEvidence?.kind==='manufactureFunds'?{ok:false,reason:'Pending free reward or manufacture funding'}:{ok:true,world:current};
 }
 export async function eventSourceHash(data){return shaJSON([data.eventResearchSources,data.missionResearchSources,data.itemSupply,data.baseFacilityFunctions]);}
 export async function mergeEventExtensions(base,extra,data){

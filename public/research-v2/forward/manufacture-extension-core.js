@@ -160,7 +160,7 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
     const repeat=p.world.researched.has(id),step=repeat?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id};
     const avoid=new Set(covered);
     if(prefer!==id){for(const k of Object.keys(rules))if(k!==prefer)avoid.add(k);avoid.delete(prefer);}
-    const tx=tryExtensionTransaction(data,index,p.world,history(p),{id,kind:repeat?'repeat':'lab',step,missing:{items:{},functions:[]}},avoid,protect);
+    const tx=tryExtensionTransaction(data,index,p.world,history(p),{id,kind:repeat?'repeat':'lab',step,missing:{items:{},functions:[]}},avoid,protect,{preferredFree:prefer!==id?prefer:null});
     return tx?append(p,tx.steps,tx.world,tx.added):null;
   }
   function ensureResearch(n,id,seen,depth,forceMake){
