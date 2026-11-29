@@ -3,7 +3,7 @@
   const kind=document.body.dataset.techKind;
   if(!['research','manufacture'].includes(kind)) return;
   const $=id=>document.getElementById(id);
-  const state={entries:[],limit:100,reverse:false};
+  const state={entries:[],limit:100,reverse:false,meta:null};
   const elt=(parent,tag,text,className)=>{
     const e=document.createElement(tag);
     if(className)e.className=className;
@@ -96,6 +96,12 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
+    const chronologyHost=elt($('detail-links'),'section','','relation');
+    import('../tech-research-chronology.js?v=20261130-tech-chronology-1').then(({mountTechResearchChronology})=>{
+      if(!chronologyHost.isConnected)return;
+      mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
+        ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind});
+    }).catch(e=>{if(chronologyHost.isConnected)chronologyHost.textContent='미해결 연구경로: '+e.message;});
     $('detail').scrollIntoView({behavior:'smooth',block:'start'});
   }
   const change=()=>{state.limit=100;rows();};
@@ -113,7 +119,7 @@
     .then(data=>{
       if(data.meta?.schema!=='xpiratez-v2-mod-'+kind+'/v1'||data.meta?.sourceVersion!=='v.o2'||
         !Array.isArray(data.entries))throw new Error('X-Piratez 2.1 '+kind+' 데이터가 아닙니다');
-      state.entries=data.entries;rows();
+      state.meta=data.meta;state.entries=data.entries;rows();
       const deep=new URL(location.href).searchParams.get('id');
       if(deep) {
         const found=state.entries.find(row=>row.id===deep);

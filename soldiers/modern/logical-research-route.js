@@ -410,6 +410,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
+ if(result.scope==='manufacture-research-gates')el(host,'p','제조식이 요구하는 연구를 동일한 연구 상태에서 순차 활성화했습니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
   const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
   li.dataset.milestoneStatus=g.status;
