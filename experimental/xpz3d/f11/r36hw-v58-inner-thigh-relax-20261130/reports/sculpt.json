@@ -1,0 +1,37 @@
+{
+  "version": "V58",
+  "sourceSHA256": "c2a0979d40d01feb71947affe492463bd0b2dc6b6743ae1e0e8580d66b59702e",
+  "rawOutputSHA256": "8683fba43948640c0b14366e573f748716a185f6db3b57c74de3adf406436459",
+  "rawOutputBytes": 39839908,
+  "originalVertices": 260139,
+  "outputVertices": 260139,
+  "originalTriangles": 516249,
+  "outputTriangles": 516249,
+  "selectedCandidateOriginal": 141952,
+  "selectedCandidateAdded": 8153,
+  "movedVertices": 116684,
+  "movedOriginal": 108554,
+  "movedAdded": 8130,
+  "updatedNormals": 137764,
+  "maxMoveMeters": 0.0007946246703029837,
+  "maxProposed": 0.0007946246703029808,
+  "activeFaces": 307222,
+  "faceSafety": {
+    "failures": 0,
+    "minAlignment": 0.6006992287533989,
+    "minAreaRatio": 0.36394051919920123,
+    "iterations": 15,
+    "damped": 8499,
+    "frozen": 0
+  },
+  "rigJoints": 63,
+  "primitiveCount": 6,
+  "addedPrimitives": 0,
+  "skinWeightsUntouched": true,
+  "indicesUntouched": true,
+  "originalOpeningUnbridged": true,
+  "limitations": [
+    "Native S2 skinned animation is not rendered here",
+    "Smoothing target constrained to anterior thigh-pelvis band"
+  ]
+}
