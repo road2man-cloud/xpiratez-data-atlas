@@ -10,7 +10,8 @@ canvas{display:block;width:100%;height:100%}.status{position:absolute;bottom:10p
 </style></head><body><header><h1>V48 원본 ↔ V52 통합 그래피컬 피부 비교</h1>
 <div class="actions"><button data-camera="full">전신</button><button data-camera="pelvis">골반 정면</button>
 <button data-camera="close">골반 확대</button><button id="oblique">사선 비교</button>
-<button id="wire">와이어프레임</button><button id="pigment">정점 색상 표시 전환</button><button id="reset">초기화</button></div></header>
+<button id="wire">와이어프레임</button><button id="pigment">정점 색상 표시 전환</button>
+<label style="display:flex;gap:6px;align-items:center">V52 조형 강도 <input id="morph" type="range" min="0" max="100" step="5" value="100" aria-label="V52 조형 강도"/><output id="morphText">100%</output></label><button id="reset">초기화</button></div></header>
 <main><section><h2>V48 원본 연속 피부</h2><canvas id="left"></canvas><div class="status" id="s0">GLB 불러오는 중</div></section>
 <section><h2>V52 원형 메시 내 각진 굴곡·색상 통합</h2><canvas id="right"></canvas><div class="status" id="s1">GLB 불러오는 중</div></section></main>
 <script type="module">
@@ -24,7 +25,7 @@ const files=[
 ];
 const poses={full:{target:[0,0,1.00],distance:3.1},pelvis:{target:[0,0,.91],distance:.48},
  close:{target:[0,0,.906],distance:.25}};
-let current='full',oblique=false,wire=false,pigment=true;
+let current='full',oblique=false,wire=false,pigment=true;let morphValue=1;
 const loader=new GLTFLoader(),panels=[];
 for(let i=0;i<2;i++){
  const canvas=document.getElementById(i?'right':'left'),scene=new THREE.Scene();
@@ -43,11 +44,55 @@ for(let i=0;i<2;i++){
    o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();
   });
   document.getElementById('s'+i).textContent='실제 GLB 로딩 완료 · 드래그 회전 · 휠 확대';
-  setCamera(current);
+  setCamera(current);prepareMorph();
  },undefined,e=>{
   document.getElementById('s'+i).textContent='GLB 파일을 읽을 수 없습니다: '+e.message;
  });
 }
+let sourceGeometry=null,finalGeometry=null,reference=null,final=null;
+function findBody(model){
+ let candidate=null;
+ model.traverse(o=>{
+  if(!o.isMesh||!o.geometry?.attributes?.position)return;
+  const count=o.geometry.attributes.position.count;
+  if(count>200000 && (!candidate || count>candidate.geometry.attributes.position.count))candidate=o;
+ });
+ return candidate;
+}
+function prepareMorph(){
+ if(!panels[0].model||!panels[1].model||finalGeometry)return;
+ const a=findBody(panels[0].model),b=findBody(panels[1].model);
+ if(!a||!b)return;
+ const an=a.geometry.attributes,bn=b.geometry.attributes;
+ if(an.position.count!==bn.position.count)return;
+ const keys=['position','normal','color'];
+ if(keys.some(k=>!an[k]||!bn[k]||an[k].array.length!==bn[k].array.length))return;
+ sourceGeometry=a.geometry;finalGeometry=b.geometry;
+ reference=Object.fromEntries(keys.map(k=>[k,an[k].array.slice()]));
+ final=Object.fromEntries(keys.map(k=>[k,bn[k].array.slice()]));
+ applyMorph(morphValue);
+}
+function applyMorph(t){
+ morphValue=t;
+ if(!finalGeometry)return;
+ for(const kind of ['position','normal','color']){
+  const att=finalGeometry.attributes[kind],array=att.array,A=reference[kind],B=final[kind];
+  for(let i=0;i<array.length;i++)array[i]=A[i]*(1-t)+B[i]*t;
+  if(kind==='normal'){
+   for(let i=0;i<array.length;i+=3){
+    const l=Math.hypot(array[i],array[i+1],array[i+2])||1;
+    array[i]/=l;array[i+1]/=l;array[i+2]/=l;
+   }
+  }
+  att.needsUpdate=true;
+ }
+ finalGeometry.computeBoundingSphere();
+}
+document.getElementById('morph').oninput=()=>{
+ const v=Number(document.getElementById('morph').value)/100;
+ document.getElementById('morphText').textContent=Math.round(v*100)+'%';
+ applyMorph(v);
+};
 function setCamera(name){
  current=name;const pose=poses[name],d=pose.distance;
  for(const p of panels){
