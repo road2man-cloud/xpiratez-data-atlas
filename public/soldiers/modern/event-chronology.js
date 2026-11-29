@@ -201,7 +201,7 @@ export function researchStep(state,id,rules={},options={}){
     // Cost-zero rules often represent auto-processed or event-only flags.
     // Do not manufacture a manual research action without direct evidence
     // that the project is selectable in the laboratory.
-    if(rule.cost===0&&!options.labAvailabilityObserved)
+    if(rule.cost===0&&!options.labAvailabilityObserved&&!(id==='STR_NEWSPAPER'&&rule.needItem===true&&rule.destroyItem===true&&!arr(rule.requires).length&&state.activeResearch instanceof Set&&!state.activeResearch.has(id)&&present(state.items,rule.neededItem||id)===true))
       return {kind:"conditional",reason:["비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: "+id],state};
     // NewResearchListState filters ALL research having "requires", even
     // after those flags were discovered; such zero-cost projects are

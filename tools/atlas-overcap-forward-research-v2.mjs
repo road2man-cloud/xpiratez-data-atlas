@@ -20,7 +20,8 @@ export function createForwardResearch(data,{maxMonth=3}={}){
  assert.equal(data.meta.mod.version,"v.o2");
  const rules=data.researchRules,supply=createForwardSupply(data);
  for(const id of roots)assert(rules[id]&&rules[id].cost>0);
- const labs=Object.entries(rules).filter(([,r])=>r.cost>0&&!arr(r.requires).length);
+ const sampleProject=(id,r)=>r.cost>0||(id==='STR_NEWSPAPER'&&Number(r.cost||0)===0&&r.needItem&&r.destroyItem);
+ const labs=Object.entries(rules).filter(([id,r])=>sampleProject(id,r)&&!arr(r.requires).length);
 
  // Native OXCE GeoscapeState.cpp 3381-3397: direct completed lab
  // projects queue spawnedItem and spawnedItemList in a one-hour transfer.
@@ -38,7 +39,7 @@ export function createForwardResearch(data,{maxMonth=3}={}){
  const missions=[];
  for(const [research,sources] of Object.entries(data.missionResearchSources||{}))for(const m of arr(sources))if(m.reward==="mission-success")for(const s of arr(m.scripts))missions.push({research,event:"MISSION:"+m.deployment,script:{...s,mode:"fixed"},action:{type:"missionResearch",research,deployment:m.deployment,script:s.script,assumeOutcome:true}});
  function labAccess(w,id,started){
-  const r=rules[id];if(!r||!(r.cost>0)||arr(r.requires).length||w.pendingFree||w.disabled.has(id)||w.researched.has(id))return null;
+  const r=rules[id];if(!r||!sampleProject(id,r)||arr(r.requires).length||w.pendingFree||w.disabled.has(id)||w.researched.has(id))return null;
   if(!started&&!rootSet.has(id))return null;
   const by=arr(unlockBy.get(id)).filter(src=>w.researched.has(src));
   const deps=arr(r.dependencies);
