@@ -1,5 +1,5 @@
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
-const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','missionResearch','advanceMonth']);
+const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','missionResearch','advanceMonth','manufacture']);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validateRootPack(pack,data){
   if(pack?.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||
@@ -54,7 +54,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   const field=(parent,txt,tag)=>el(el(parent,'label',txt+' '),tag);
   const opt=(sel,value,txt)=>{const e=el(sel,'option',txt);e.value=String(value);return e;};
   const label=id=>name(id)+' · '+id;
-  const stepText=s=>s.type==='externalInputs'?'외부 자원 확보 가정: '+[...(s.functions||[]),...Object.entries(s.items||{}).map(([k,v])=>name(k)+' ×'+v)].join(', '):
+  const stepText=s=>s.type==='manufacture'?'제조: '+label(s.item)+' ×'+s.count+' / '+s.recipe:s.type==='externalInputs'?'외부 자원 확보 가정: '+[...(s.functions||[]),...Object.entries(s.items||{}).map(([k,v])=>name(k)+' ×'+v)].join(', '):
     s.type==='campaignContext'?'시작 난이도 가정: '+s.difficulty:
     (s.type==='freeResearch'?'무료 지급: ':s.type==='eventResearch'?'이벤트 지급 가정: ':s.type==='missionResearch'?'임무 승리 가정: ':'연구 단계: ')+label(s.research||s.id||s.type)+(s.event||s.deployment?' · 출처 '+(s.event||s.deployment)+' / '+s.script:'');
   el(host,'h2','시작 연구별 생산 경로');
