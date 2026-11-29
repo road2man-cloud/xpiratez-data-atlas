@@ -18,6 +18,7 @@ on:
       - 'tools/expand-target-research-forward.mjs'
       - 'tools/test-research-target-forward.mjs'
       - 'tools/expand-adaptive-research-forward.mjs'
+      - 'tools/expand-adaptive-research-forward-v16.mjs'
       - 'tools/test-research-adaptive-forward.mjs'
       - 'tools/expand-reward-research-forward.mjs'
       - 'tools/test-research-reward-forward.mjs'
@@ -67,6 +68,7 @@ jobs:
             tools/expand-target-research-forward.mjs
             tools/test-research-target-forward.mjs
             tools/expand-adaptive-research-forward.mjs
+            tools/expand-adaptive-research-forward-v16.mjs
             tools/test-research-adaptive-forward.mjs
             tools/expand-reward-research-forward.mjs
             tools/test-research-reward-forward.mjs
@@ -129,7 +131,15 @@ jobs:
             node tools/expand-specimen-research-forward.mjs --targets=160 --parents=4 --max-routes=64 --follow-rounds=3 --out=public/research-v2/forward/specimen-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v14.json --index-out=public/research-v2/forward/specimen-source-index.json
           fi
       - name: Produce conditional random manufacture specimen continuations
-        run: node tools/expand-random-research-forward.mjs --targets=160 --parents=6 --max-routes=64 --follow-rounds=4 --out=public/research-v2/forward/random-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v15.json --index-out=public/research-v2/forward/random-specimen-index.json
+        run: |
+          if [ ! -s public/research-v2/forward/random-expansions.json ]; then
+            node tools/expand-random-research-forward.mjs --targets=160 --parents=6 --max-routes=64 --follow-rounds=4 --out=public/research-v2/forward/random-expansions.json --gaps-out=public/research-v2/forward/research-gaps-v15.json --index-out=public/research-v2/forward/random-specimen-index.json
+          fi
+      - name: Produce V16 adaptive continuations from full V15 library
+        run: |
+          if [ ! -s public/research-v2/forward/adaptive-expansions-v16.json ]; then
+            node tools/expand-adaptive-research-forward-v16.mjs --targets=320 --parents=5 --max-routes=96 --follow-rounds=10 --out=public/research-v2/forward/adaptive-expansions-v16.json --gaps-out=public/research-v2/forward/research-gaps-v16.json
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: resource-linked-research-production
@@ -151,13 +161,15 @@ jobs:
             public/research-v2/forward/random-expansions.json
             public/research-v2/forward/research-gaps-v15.json
             public/research-v2/forward/random-specimen-index.json
+            public/research-v2/forward/adaptive-expansions-v16.json
+            public/research-v2/forward/research-gaps-v16.json
           if-no-files-found: error
       - name: Publish only generated JSON to resource worker branch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json
+          git add -- public/research-v2/forward/random-expansions.json public/research-v2/forward/research-gaps-v15.json public/research-v2/forward/random-specimen-index.json public/research-v2/forward/adaptive-expansions-v16.json public/research-v2/forward/research-gaps-v16.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(research): publish conditional random manufacture continuations"
+          git commit -m "data(research): publish V16 adaptive continuations"
           git push origin HEAD:refs/heads/worker/research-resource-forward-20261129
