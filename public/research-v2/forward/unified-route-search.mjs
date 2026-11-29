@@ -1,5 +1,5 @@
 // Search persisted discoveries across the production packs; no inferred prerequisites.
-const files=['unified-index-a.json','unified-index-b.json'];
+const files=['unified-index-a.json','unified-index-b.json','unified-index-c.json'];
 const schema='XPZ_VO2_UNIFIED_ROUTE_INDEX_V1';
 export function mergeUnifiedIndexes(shards,data){
   const byResearch=new Map(),packs=new Map(),quarantine=[];
@@ -30,7 +30,7 @@ export function mergeUnifiedIndexes(shards,data){
 export function mountUnifiedRouteSearch({host,data,name,onSelect,initialQuery=''}){
   const el=(p,t,text='')=>{const e=document.createElement(t);e.textContent=text;p.append(e);return e;};
   el(host,'h3','전체 생산 경로 목표 연구 검색');
-  el(host,'p','10개 생산 묶음의 실제 발견 기록을 한 번에 검색합니다. 시작 지리 조건 혼합 경로는 제외합니다. 검색 결과는 게임 인증 또는 전역 최단 경로가 아닙니다.');
+  el(host,'p','등록된 모든 생산 묶음의 실제 발견 기록을 한 번에 검색합니다. 시작 지리 조건 혼합 경로는 제외합니다. 검색 결과는 게임 인증 또는 전역 최단 경로가 아닙니다.');
   const input=el(el(host,'label','목표 연구 '),'input');input.type='search';input.placeholder='연구명 또는 STR_ID';input.value=initialQuery;
   const loadButton=el(host,'button','통합 연구 경로 검색');loadButton.type='button';
   const status=el(host,'p','통합 인덱스 미로딩');status.setAttribute('role','status');

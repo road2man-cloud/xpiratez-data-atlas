@@ -66,6 +66,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   el(host,'p','저장된 시간순 경로를 탐색합니다. 경로 생산과 실제 게임 인증은 다르며 미탐색 분기는 불가능 판정이 아닙니다.');
   const unifiedHost=el(host,'section');
   const sources=field(host,'생산 묶음','select');
+  opt(sources,'root-routes-event-independent-001.json','독립 이벤트 복구 경로 · 11노드');
   opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
   opt(sources,'root-routes-reward-chain-disk-001.json','교육 보상 → 디스크 제조 · 31노드');
   opt(sources,'root-routes-manufacture-002.json','제조 기반 표본 경로 · 신규 7노드');
