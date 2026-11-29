@@ -1,6 +1,6 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
 import {loadRuntime} from '../../db-runtime.js';
-import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js';
+import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=178';
 import {mountHeroCareer} from './hero-career-v171.js';
 import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=111-overcap-successors';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
