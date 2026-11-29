@@ -3,7 +3,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const arr=x=>Array.isArray(x)?x:[];
 const url=new URL('../../data/soldier-structural-routes-v175.json',import.meta.url);
 let pending,conditionPending,indirectPending;
-const indirectUrl=new URL('../../data/soldier-indirect-routes-v178.json',import.meta.url);
+const indirectUrl=new URL('../../data/soldier-indirect-routes-v179.json',import.meta.url);
 const conditionsUrl=new URL('../../data/soldier-route-conditions-v177.json',import.meta.url);
 export function indexStructuralRoutes(snapshot,data){
  if(snapshot.schema!=='xpz-structural-training-routes-v175'||snapshot.gameCertified!==false||snapshot.sourceFingerprint!==data.meta?.source?.metadataSha256)throw Error('병종 구조 경로 데이터 출처 불일치');
@@ -60,7 +60,7 @@ function loadConditions(snapshot){
  return conditionPending.then(c=>indexRouteConditions(snapshot,c));
 }
 export function indexIndirectRoutes(snapshot,expanded){
- if(expanded.schema!=='xpz-indirect-route-candidates-v178'||expanded.gameCertified!==false||expanded.sourceFingerprint!==snapshot.sourceFingerprint||expanded.sourceFileSha256!==snapshot.sourceFileSha256)throw Error('간접 연구 경로 데이터 출처 불일치');
+ if(expanded.schema!=='xpz-indirect-route-candidates-v179'||expanded.gameCertified!==false||expanded.sourceFingerprint!==snapshot.sourceFingerprint||expanded.sourceFileSha256!==snapshot.sourceFileSha256)throw Error('간접 연구 경로 데이터 출처 불일치');
  const counts=new Map();
  for(const row of snapshot.rows)for(const c of [...row.direct,...row.bridge]){const key=c.path.join('|');counts.set(key,(counts.get(key)||0)+1);}
  const records=new Map();
@@ -76,7 +76,7 @@ function loadIndirect(snapshot){
  if(!indirectPending)indirectPending=fetch(indirectUrl).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(async d=>{
   if(d.shards){
    const records={};
-   for(const name of d.shards){if(!/^soldier-indirect-routes-v178-[0-9]+\.json$/.test(name))throw Error('간접 연구 경로 분할 파일명 오류');const response=await fetch(new URL(name,indirectUrl));if(!response.ok)throw Error('HTTP '+response.status);const shard=await response.json();if(shard.schema!==d.schema||shard.sourceFingerprint!==d.sourceFingerprint||shard.sourceFileSha256!==d.sourceFileSha256||shard.conditionsBlobSha!==d.conditionsBlobSha)throw Error('분할 파일 출처 불일치');Object.assign(records,shard.records);}
+   for(const name of d.shards){if(!/^soldier-indirect-routes-v179-[0-9]+\.json$/.test(name))throw Error('간접 연구 경로 분할 파일명 오류');const response=await fetch(new URL(name,indirectUrl));if(!response.ok)throw Error('HTTP '+response.status);const shard=await response.json();if(shard.schema!==d.schema||shard.sourceFingerprint!==d.sourceFingerprint||shard.sourceFileSha256!==d.sourceFileSha256||shard.conditionsBlobSha!==d.conditionsBlobSha)throw Error('분할 파일 출처 불일치');Object.assign(records,shard.records);}
    return {...d,records};
   }
   return d;
@@ -88,7 +88,7 @@ export function mountStructuralRoutes(host,data,profiles,{names={}}={}){
  const byId=new Map(data.transformations.map(t=>[t.id,t])),bodyNames=new Map(data.soldiers.map(b=>[b.id,b.koName||b.id]));
  const labels=id=>byId.get(id)?.koName||names[id]||id;
  const button=id=>'<button type="button" data-canonical-training="'+esc(id)+'">'+esc(labels(id))+'</button>';
- host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 요구 조건 (V178 생산)</summary><p class="scope-note">병종·변신 이력 후보에 직접 요구 연구의 명목 순서와 재료·기지·훈장·비용 규칙값을 결합했습니다. 연구실 선행·이벤트·재고·계급·능력치·생존 상태의 실제 충족은 미판정입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
+ host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 요구 조건 (V179 생산)</summary><p class="scope-note">병종·변신 이력 후보에 직접 요구 연구의 명목 순서와 재료·기지·훈장·비용 규칙값을 결합했습니다. 연구실 선행·이벤트·재고·계급·능력치·생존 상태의 실제 충족은 미판정입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
  const d=host.querySelector('details'),select=host.querySelector('[data-v175-profile]'),out=host.querySelector('[data-v175-output]');
  let loaded=null,loading=false,conditions=null,conditionError='',indirect=null,indirectError='';
  const term={ 'nominal-order':'직접 요구 연구 순서 후보','nominal-reactivation':'재활성화 포함 명목 후보','direct-conflict':'직접 플래그 충돌 (다른 획득 경로 미탐색)','missing-rule':'연구 원본 누락','search-limit':'탐색 한도 도달'};
@@ -108,7 +108,7 @@ export function mountStructuralRoutes(host,data,profiles,{names={}}={}){
   d.dataset.rendered='true';
   const segments=rec.segments.map(s=>'<details><summary>훈련 '+s.beforeStep+' 이전 · '+esc(labels(rec.path[s.beforeStep-1]))+' · 연구 행동 '+s.actions.length+'개</summary><p>직접 요구 연구: '+labelList(s.required)+'</p><ol>'+s.actions.map(a=>'<li>'+researchButton(a[0])+' <small>('+esc(a[0])+') · '+esc(actionTerm[a[1]]||a[1])+'</small>'+(a[2]?' · 출처 '+researchButton(a[2]):'')+(a[3]?' · 보호 조건 '+researchButton(a[3]):'')+'</li>').join('')+'</ol></details>').join('');
   const issues=arr(rec.issues).map(x=>'<li>훈련 '+esc(x.beforeStep)+' · '+esc(x.code)+' · '+researchButton(x.id)+'</li>').join('');
-  out.innerHTML='<p class="scope-note">빈 연구 상태에서 선택한 선행조건과 직접 폐쇄 효과를 반영한 제한 탐색 결과입니다. 실제 시작 연구·이벤트·임무·표본·시설·시간은 미재생이며, 무료 지급 '+rec.assumedFree+'건 및 자동 연구 '+rec.zeroCost+'건은 가정입니다.</p>'+segments+(rec.failedTarget?'<p>다음 미해결 연구: '+researchButton(rec.failedTarget)+'</p>':'')+(issues?'<details><summary>미해결 진단</summary><ul>'+issues+'</ul></details>':'')+'<p><a href="'+esc(indirectUrl.href)+'">V178 간접 연구 경로 생산 JSON</a></p>';
+  out.innerHTML='<p class="scope-note">빈 연구 상태에서 선택한 선행조건과 직접 폐쇄 효과를 반영한 제한 탐색 결과입니다. 실제 시작 연구·이벤트·임무·표본·시설·시간은 미재생이며, 무료 지급 '+rec.assumedFree+'건 및 자동 연구 '+rec.zeroCost+'건은 가정입니다.</p>'+segments+(rec.failedTarget?'<p>다음 미해결 연구: '+researchButton(rec.failedTarget)+'</p>':'')+(issues?'<details><summary>미해결 진단</summary><ul>'+issues+'</ul></details>':'')+'<p><a href="'+esc(indirectUrl.href)+'">V179 간접 연구 경로 생산 JSON</a></p>';
  }
  function conditionHtml(record){
   if(!record)return '';
