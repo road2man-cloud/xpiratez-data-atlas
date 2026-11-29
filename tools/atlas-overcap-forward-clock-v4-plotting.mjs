@@ -122,6 +122,9 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
    for(const [id,n] of Object.entries(outputs))s.world.items[id]=qty(s.world,id)+n;
    s.industry=s.industry.filter(x=>x!==p);s.industryFinished.push({...p,completed:s.elapsedHours,outputs});
    record(s,"manufactureComplete",{...p,outputs,elapsedManufactureHours:s.elapsedHours-p.started,stock:Object.fromEntries(Object.keys(outputs).map(id=>[id,qty(s.world,id)])),stateHash:exactStateHash(s.world)});
+   if(p.batchRemaining>0){
+    expeditionManufacture(s,p.id,p.outcome,p.assigned);s.industry.at(-1).batchRemaining=p.batchRemaining-1;
+   }
   }
  }
  function sell(s,id,count=1){
@@ -152,16 +155,17 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   }
  }
  const available=s=>Math.min(s.scientists,s.labCapacity)-s.projects.reduce((n,p)=>n+p.assigned,0);
- const options=s=>engine.options(s.world,s.firstRoot).choices.filter(o=>!s.projects.some(p=>p.id===o.action.id&&o.action.type==="research"));
- function begin(s,id,assigned,roll=100){
+ const options=s=>engine.options(s.world,s.firstRoot).choices.filter(o=>!s.projects.some(p=>p.id===o.action.id&&["research","repeatResearch"].includes(o.action.type)));
+ function begin(s,id,assigned,roll=100,repeat=false){
   assert(Number.isInteger(assigned)&&assigned>0&&assigned<=available(s),"RESEARCH_CAPACITY");
   assert(s.firstRoot||!s.projects.length,"FIRST_ROOT_MUST_FINISH");
-  assert(options(s).some(o=>o.action.type==="research"&&o.action.id===id),"LAB_NOT_AVAILABLE");
+  assert(options(s).some(o=>o.action.type===(repeat?"repeatResearch":"research")&&o.action.id===id),"LAB_NOT_AVAILABLE");
+  if(repeat)assert(s.world.researched.has(id)&&!s.world.disabled.has(id),"REPEAT_SOURCE_NOT_RESEARCHED");
   assert(Number.isInteger(roll)&&roll>=50&&roll<=150,"COST_ROLL_RANGE");
   const r=rules[id],sample=r.needItem?(r.neededItem||id):null,held=!!(sample&&(r.destroyItem||r.returnsItem));
   if(sample)assert(qty(s.world,sample)>0,"SAMPLE_NOT_AVAILABLE");
   if(!Object.hasOwn(s.fixedCosts,id))s.fixedCosts[id]={cost:Math.max(1,Math.floor(r.cost*roll/100)),roll};
-  const p={id,assigned,cost:s.fixedCosts[id].cost,spent:0,sample,held,returns:!!r.returnsItem,destroys:!!r.destroyItem};
+  const p={id,assigned,cost:s.fixedCosts[id].cost,spent:0,sample,held,returns:!!r.returnsItem,destroys:!!r.destroyItem,...(repeat?{repeat:true}:{})};
   if(held)s.world.items[sample]=qty(s.world,sample)-1;
   s.world.activeResearch.add(id);s.projects.push(p);
   record(s,"researchStart",{...p,roll:s.fixedCosts[id].roll,stock:sample?qty(s.world,sample):null,available:available(s),stateHash:exactStateHash(s.world)});
@@ -196,14 +200,15 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
  function free(s){
   while(s.world.pendingFree){
    const opts=options(s).filter(x=>x.action.type==="freeResearch");
-   const preferred=freeResearchSelections[s.world.pendingFree.source]??{STR_ACADEMY_NURSE:"STR_GDX_001",STR_SECTOID_SOLDIER:"STR_ELECTRONIC_PIECES",STR_PARTY:"CIVILIAN_YOUNG_UBER",STR_SOCIALIZING:"STR_BEASTMEN",STR_SECTOID_LEADER:"STR_MIND_PROBE",STR_NAZI_LEADER:"STR_GDX_006",STR_ACADEMY_STUDENT:"STR_ACADEMY_RECRUITMENT",STR_SECTOID_EXPLORER:"STR_CONSUMER_GOODS",STR_SECTOID_ENGINEER:"STR_OLD_BOOKS",STR_BANDIT_BOY:"STR_CASH_BAG",STR_RAIDER_SCOUT:"STR_MONEY_PURSE"}[s.world.pendingFree.source];
+   const selected=freeResearchSelections[s.world.pendingFree.source];
+   const preferred=(Array.isArray(selected)?selected.find(id=>opts.some(o=>o.action.research===id)):selected)??{STR_ACADEMY_NURSE:"STR_GDX_001",STR_SECTOID_SOLDIER:"STR_ELECTRONIC_PIECES",STR_PARTY:"CIVILIAN_YOUNG_UBER",STR_SOCIALIZING:"STR_BEASTMEN",STR_SECTOID_LEADER:"STR_MIND_PROBE",STR_NAZI_LEADER:"STR_GDX_006",STR_ACADEMY_STUDENT:"STR_ACADEMY_RECRUITMENT",STR_SECTOID_EXPLORER:"STR_CONSUMER_GOODS",STR_SECTOID_ENGINEER:"STR_OLD_BOOKS",STR_BANDIT_BOY:"STR_CASH_BAG",STR_RAIDER_SCOUT:"STR_MONEY_PURSE"}[s.world.pendingFree.source];
    const explicit=Object.hasOwn(freeResearchSelections,s.world.pendingFree.source);
    const o=opts.find(x=>x.action.research===preferred)||(explicit?null:opts[0]);assert(o,"FREE_RESEARCH_UNRESOLVED_OR_SELECTED_RESULT_UNAVAILABLE");
    if(explicit)record(s,"freeResearchSelection",{source:s.world.pendingFree.source,selected:preferred,available:opts.map(x=>x.action.research),conditional:true});apply(s,o.action);
   }
  }
  function complete(s,p){
-  assert(!s.world.researched.has(p.id)&&!s.world.disabled.has(p.id),"COMPLETION_CONFLICT_UNMODELED");
+  assert(s.world.researched.has(p.id)===!!p.repeat&&!s.world.disabled.has(p.id),"COMPLETION_CONFLICT_UNMODELED");
   s.world.activeResearch.delete(p.id);s.projects=s.projects.filter(x=>x!==p);
   // V3 consumes destroyItem after its completion cascade. Do not let a
   // temporary validation sample create a phantom zero-cost item unlock.
@@ -212,12 +217,12 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   }
   // Temporarily restore the held sample for the stricter V3 verifier.
   if(p.held)s.world.items[p.sample]=qty(s.world,p.sample)+1;
-  apply(s,{type:"research",id:p.id});
+  apply(s,p.repeat?{type:"repeatResearch",id:p.id,assumeAvailability:true}:{type:"research",id:p.id});
   if(p.held&&p.returns&&p.destroys)s.world.items[p.sample]=qty(s.world,p.sample)+1;
   // Native archive clears the roll only on completion, not on cancellation.
   delete s.fixedCosts[p.id];
   if(p.held&&["STR_ACADEMY_NURSE","STR_SECTOID_SOLDIER","STR_SECTOID_MEDIC","STR_SECTOID_LEADER","STR_NAZI_LEADER","STR_ACADEMY_STUDENT","STR_SECTOID_EXPLORER","STR_SECTOID_ENGINEER","STR_BANDIT_BOY","STR_RAIDER_SCOUT"].includes(p.sample)&&!p.returns)s.containmentAssumedFree++;
-  record(s,"researchSettlement",{id:p.id,cost:p.cost,spent:p.spent,sample:p.sample,held:p.held,returned:p.held&&p.returns,consumed:p.held&&!p.returns,stock:p.sample?qty(s.world,p.sample):null,stateHash:exactStateHash(s.world)});
+  record(s,"researchSettlement",{id:p.id,cost:p.cost,spent:p.spent,sample:p.sample,held:p.held,returned:p.held&&p.returns,consumed:p.held&&!p.returns,stock:p.sample?qty(s.world,p.sample):null,stateHash:exactStateHash(s.world),...(p.repeat?{repeat:true}:{})});
   free(s);
  }
  function deliver(s,until){
@@ -475,6 +480,16 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   const p={id,assigned,spent:0,effort:r.time,outcome,weight:result.weight,totalWeight:r.totalWeight,started:s.elapsedHours,cost:r.cost,inputs:r.inputs};
   s.industry.push(p);record(s,"manufactureStart",{...p,funds:s.world.funds,conditional:true});
  }
+ // Finite deterministic batches restart each unit only after completion.
+ function manufactureBatch(s,id,count,assigned=s.engineers){
+  const r=extraRecipes.get(id);
+  assert(r&&r.deterministic&&Number.isSafeInteger(r.cost)&&r.cost>=0&&r.outcomes.length===1&&Object.keys(r.outcomes[0].items).length===0,"BATCH_RECIPE_NOT_DETERMINISTIC");
+  assert(Number.isSafeInteger(count)&&count>=1&&count<=1000,"BATCH_COUNT");
+  checkFunds(s,count*r.cost);
+  for(const [k,n] of Object.entries(r.inputs))assert(qty(s.world,k)>=n*count,"BATCH_INPUT_RESERVATION");
+  expeditionManufacture(s,id,0,assigned);s.industry.at(-1).batchRemaining=count-1;
+  record(s,"manufactureBatchOrdered",{id,count,assigned,inputsPerUnit:r.inputs,outputsPerUnit:r.fixed,costPerUnit:r.cost,conditional:true});
+ }
  // Mission victory and recovery are separate from research. A victory with
  // the document missing can close the only mapped source. Expiry does not.
  function queuePrison(s){
@@ -574,5 +589,5 @@ export function createPlottingClock(data,{labCapacity=12,quarters=50,budget=3250
   assert(until<next&&until<limitHours,"DELIVERY_REQUIRES_DAY_ADVANCE");
   const t=structuredClone(s);while(t.elapsedHours<until){const h=t.elapsedHours+1;deliver(t,h);resourceArrivals(t,h);t.elapsedHours=h;productionHour(t);eventHour(t);missionHour(t);bridgeHour(t);captainHour(t);persuasionHour(t);prisonHour(t);hierarchyHour(t);raidRecovery.hour(t);}Object.assign(s,t);
  }
- return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture};
+ return {start,options,begin,assign,cancel,tick,flush,available,stamp,build,hire,buy,buyStock,extract,sell,extractBackpack,expeditionOrder,expeditionManufacture,manufactureBatch};
 }
