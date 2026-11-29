@@ -2,7 +2,7 @@
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
-import {validateResourceEvidence} from './resource-core.js';
+import {validateResourceEvidence,validateFixedManufacture,fundedManufactureMatches} from './resource-core.js';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
 const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth']);
@@ -88,7 +88,8 @@ export function newForwardSession(data,{contextual=false}={}){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
-    const before=current();
+    const before=current(),last=snapshots.at(-1).step;
+    if(!fundedManufactureMatches(last,step)||last?.resourceEvidence?.kind==='manufactureFunds'&&!validateFixedManufacture(data,before,step))return {ok:false,reason:'제조 부족액을 확보한 직후에는 해당 확정 제조만 실행할 수 있습니다'};
     if(step.resourceEvidence&&!validateResourceEvidence(data,before,step,snapshots.slice(1).map(s=>s.step)))return {ok:false,reason:'표본/시설의 원본 획득 조건 불충족'};
     const result=applyOriginWitnessStep(before,step,data);
     if(!result.ok)return result;

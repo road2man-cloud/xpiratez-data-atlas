@@ -4,7 +4,7 @@ import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {makeForwardIndex,forwardCandidates} from './forward-core.js';
 import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './extension-core.js';
 import {shaJSON,registeredRouteHash,buildRegisteredCoverage,REGISTERED_SCHEMA} from './registered-routes.js';
-import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,sourcePotential} from './resource-core.js';
+import {planResourceInputs,validateResourceEvidence,validateFixedManufacture,sourcePotential,fundedManufactureMatches} from './resource-core.js';
 export const RESOURCE_EXTENSION_SCHEMA='XPZ_VO2_RESOURCE_FORWARD_EXTENSIONS_V1';
 const arr=x=>Array.isArray(x)?x:[];
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
@@ -64,7 +64,7 @@ export function expandResourceWorld(data,world,prefix,covered,{rounds=10,trials=
 export function replayResourceSuffix(data,world,suffix,prefix=[]){
   const purchases=new Set();let current=world;const history=[...prefix];
   for(const step of suffix){
-    if(!allowed.has(step.type))return {ok:false,reason:'Unsupported resource suffix action'};
+    if(!allowed.has(step.type)||!fundedManufactureMatches(history.at(-1),step))return {ok:false,reason:'Unsupported resource suffix action or unspent manufacture funding'};
     if(step.type==='externalInputs'){
       if(!validateResourceEvidence(data,current,step,history))return {ok:false,reason:'Missing/invalid resource source evidence'};
       const e=step.resourceEvidence;
@@ -74,7 +74,7 @@ export function replayResourceSuffix(data,world,suffix,prefix=[]){
     const result=applyOriginWitnessStep(current,step,data);
     if(!result.ok)return result;current=result.world;history.push(step);
   }
-  return current.pendingFree?{ok:false,reason:'Unresolved free reward'}:{ok:true,world:current};
+  return current.pendingFree||history.at(-1)?.resourceEvidence?.kind==='manufactureFunds'?{ok:false,reason:'Unresolved free reward or manufacture funding'}:{ok:true,world:current};
 }
 export async function resourceSourceHash(data){return shaJSON([data.itemSupply,data.baseFacilityFunctions]);}
 export async function mergeResourceExtensions(base,extra,data){
