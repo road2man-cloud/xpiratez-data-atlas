@@ -47,8 +47,17 @@ jobs:
             experimental/xpz3d/f11/r36hw-v54-focused-graphics-20261130/reports
           if ! git diff --cached --quiet; then
             git commit -m "build(xpz3d): publish V54 skin-graphic GLB"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            published=0
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                published=1
+                break
+              fi
+              sleep 2
+            done
+            test "$published" -eq 1
           fi
       - name: Render actual V54 geometry and local shading
         continue-on-error: true
