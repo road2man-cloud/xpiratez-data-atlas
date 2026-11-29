@@ -178,3 +178,41 @@ const blockedAwardProof=verifyOrderInvariant(ambiguousWorld,[
 assert(blockedAwardProof.chronology[1].some(x=>x.kind==='source-blocked'&&x.id==='TEST_AWARD_SOURCE'));
 assert(!blockedAwardProof.world.researched.has('TEST_AWARD_SOURCE'));
 assert(!blockedAwardProof.chronology[1].some(x=>x.kind==='complete'&&x.id==='TEST_AWARD_SOURCE'));
+
+
+// A protected award can require completion of its own source first.
+// The initial lab run does not grant the guarded reward prematurely.
+const selfGuardData={...data,researchRules:{
+ TEST_GUARD_SOURCE:{cost:1,getOneFreeProtected:{TEST_GUARD_SOURCE:['TEST_GUARD_REWARD']}},
+ TEST_GUARD_REWARD:{cost:1,requires:['TEST_NO_LAB']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const selfGuardRoute=produceLogicalResearchRoute('TEST_GUARD_REWARD',selfGuardData);
+assert.equal(selfGuardRoute.kind,'conditional-replayed',selfGuardRoute.reason);
+assert.deepEqual(selfGuardRoute.history.map(x=>[x.step.type,x.step.research||x.step.id]),[
+ ['research','TEST_GUARD_SOURCE'],['repeatResearch','TEST_GUARD_SOURCE'],['freeResearch','TEST_GUARD_REWARD']]);
+assert.deepEqual(replayLogicalResearchRoute(selfGuardRoute.history.map(x=>x.step),selfGuardData).history,selfGuardRoute.history);
+const lateGuardData={...selfGuardData,researchRules:{
+ TEST_GUARD_SOURCE:{cost:1,getOneFreeProtected:{TEST_GUARD_FLAG:['TEST_GUARD_REWARD']}},
+ TEST_GUARD_FLAG:{cost:1,dependencies:['TEST_GUARD_SOURCE']},
+ TEST_GUARD_REWARD:{cost:1,requires:['TEST_NO_LAB']}
+}};
+const lateGuardRoute=produceLogicalResearchRoute('TEST_GUARD_REWARD',lateGuardData);
+assert.equal(lateGuardRoute.kind,'conditional-replayed',lateGuardRoute.reason);
+assert.deepEqual(lateGuardRoute.history.map(x=>[x.step.type,x.step.research||x.step.id]),[
+ ['research','TEST_GUARD_SOURCE'],['research','TEST_GUARD_FLAG'],['repeatResearch','TEST_GUARD_SOURCE'],['freeResearch','TEST_GUARD_REWARD']]);
+assert.deepEqual(replayLogicalResearchRoute(lateGuardRoute.history.map(x=>x.step),lateGuardData).history,lateGuardRoute.history);
+const impossibleGuard={...lateGuardData,researchRules:{...lateGuardData.researchRules,TEST_GUARD_FLAG:{cost:1,dependencies:['TEST_UNINDEXED_GATE']}}};
+assert.equal(produceLogicalResearchRoute('TEST_GUARD_REWARD',impossibleGuard).kind,'unresolved');
+
+// A free payout may legally close its own source before source completion.
+// The reward, not the uncompleted source, is the requested target.
+const closingDrawData={...selfGuardData,researchRules:{
+ TEST_GUARD_SOURCE:{cost:1,getOneFree:['TEST_GUARD_REWARD']},
+ TEST_GUARD_REWARD:{cost:1,requires:['TEST_NO_LAB'],disables:['TEST_GUARD_SOURCE']}
+}};
+const closingDraw=produceLogicalResearchRoute('TEST_GUARD_REWARD',closingDrawData);
+assert.equal(closingDraw.kind,'conditional-replayed',closingDraw.reason);
+assert(closingDraw.history.at(-1).trace.added.includes('TEST_GUARD_REWARD'));
+assert(closingDraw.history.at(-1).trace.closed.includes('TEST_GUARD_SOURCE'));
+assert(!closingDraw.history.some(x=>x.trace.added.includes('TEST_GUARD_SOURCE')));
+assert.deepEqual(replayLogicalResearchRoute(closingDraw.history.map(x=>x.step),closingDrawData).history,closingDraw.history);

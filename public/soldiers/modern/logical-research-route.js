@@ -60,7 +60,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   const choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
   const possible=t.sequential?choices.slice(0,1):choices;
   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
-  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)));
+  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)));
   if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
   const rank=id=>id===preferred?0:visiting.has(id)?1:2;
   safe.sort((a,b)=>rank(a)-rank(b));
@@ -105,7 +105,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     else if(rule.cost===0)out.push({kind:"auto",deps:[...arr(rule.requires),m.source],rank:2,source:m.source});
    }
   }
-  for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,rank:m.kind==="lookup"?2:4});
+  for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,guard:m.guard,rank:m.kind==="lookup"?2:4});
   for(const [kind,map] of [["event",data.eventResearchSources||data.researchEventSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
    if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success")continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
@@ -137,6 +137,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  }
  function ensure(id,depth=0,preferred=null){
   if(++visits>maxVisits)budget=true;
+  if(preferred&&active(preferred))return true;
   if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
   if(active(id)){
    if(!preferred||active(preferred))return true;
@@ -157,6 +158,19 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     if(budget)break;
     rollback(branch);let ok=true;
     if(o.kind==="auto"&&!supplies(rules[id],id))continue;
+    // A protected draw is a separate action from obtaining its source.
+    // In particular, guard===source or a guard discovered by the source
+    // cannot be satisfied by the initial laboratory payout.
+    if(o.kind==="free-protected"){
+     const guard=o.guard,src=o.source;
+     const sourceFirst=guard===src||deps[0]===src;
+     if(sourceFirst){
+      if(!ensure(src,depth+1)||!ensure(guard,depth+1))continue;
+     }else if(!ensure(guard,depth+1))continue;
+     if(!active(id)&&!ensure(src,depth+1,id))continue;
+     if(active(id)&&finishPreferred(id,preferred))return true;
+     continue;
+    }
     for(const dep of deps){
      if(active(id)&&!preferred)break;
      const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
@@ -176,6 +190,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
      const step=o.kind==="event"?{type:"eventResearch",research:id,event:o.source.event,script:script.script,assumeOutcome:true}:{type:"missionResearch",research:id,deployment:o.source.deployment,script:script.script,assumeOutcome:true};
      ok=append(step)&&drain(preferred);
     }else ok=active(id);
+    if(ok&&preferred&&active(preferred))return true;
     if(ok&&active(id)&&finishPreferred(id,preferred))return true;
     if(ok&&!active(id))record("원천 완료 후에도 대상 활성화 안 됨: "+id);
    }
