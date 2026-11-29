@@ -149,7 +149,7 @@ jobs:
       - name: Produce V17 targeted historical reward and automatic research continuations
         run: |
           if [ ! -s public/research-v2/forward/reward-expansions-v17.json ]; then
-            node tools/expand-reward-research-forward-v17.mjs --targets=300 --checkpoints=10 --max-routes=90 --follow-rounds=6 --out=public/research-v2/forward/reward-expansions-v17.json --gaps-out=public/research-v2/forward/research-gaps-v17.json
+            node tools/expand-reward-research-forward-v17.mjs --targets=300 --checkpoints=5 --max-routes=90 --follow-rounds=0 --mode=direct --seconds=420 --out=public/research-v2/forward/reward-expansions-v17.json --gaps-out=public/research-v2/forward/research-gaps-v17.json
           fi
       - uses: actions/upload-artifact@v4
         with:

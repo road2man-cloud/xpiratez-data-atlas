@@ -182,6 +182,35 @@ function explicitSource(planner,world,prefix,row,link,covered){
  }
  return null;
 }
+// Fast lane: reuse only the real pending lottery or an immediately available
+// source action. No recursive gate planning, no synthetic sample, no union
+// of parent worlds. It is intentionally incomplete and safe to stop early.
+export function planDirectRewardAtCheckpoint(planner,world,prefix,row,covered,{sourceHint=null,followRounds=0}={}){
+ if(active(world,row.id)||world.disabled.has(row.id)||prefix.at(-1)?.resourceEvidence?.kind==='manufactureFunds')return null;
+ const data=planner.data,index=planner.lab.index,protect=activeIds(world);
+ let resolved=null;
+ if(world.pendingFree){
+  resolved=settlePending(planner,world,prefix,row.id,covered).find(p=>active(p.world,row.id))||null;
+ }else{
+  const links=rewardLinks(planner,row.id).slice().sort((a,b)=>Number(b.source===sourceHint)-Number(a.source===sourceHint));
+  const available=forwardCandidates(index,world);
+  for(const link of links.slice(0,6)){
+   if(link.guards.some(id=>!active(world,id)))continue;
+   const candidates=available.filter(c=>c.id===link.source&&['research','repeatResearch','eventResearch','missionResearch'].includes(c.step?.type));
+   for(const c of candidates.slice(0,2)){
+    const prep=planResourceInputs(data,world,c,{history:prefix,usedPurchases:new Set(prefix.filter(s=>s.resourceEvidence?.kind==='purchase').map(s=>s.resourceEvidence.item)),maxDepth:2,maxActions:5});
+    if(!prep)continue;
+    const tx=tryExtensionTransaction(data,index,prep.world,[...prefix,...prep.steps],{...c,missing:{items:{},functions:[]}},covered,new Set(protect),{preferredFree:link.kind==='FREE'?row.id:null});
+    if(tx&&active(tx.world,row.id)){resolved={world:tx.world,steps:[...prep.steps,...tx.steps]};break;}
+   }
+   if(resolved)break;
+  }
+ }
+ if(!resolved||!resolved.steps.length||resolved.world.pendingFree||protect.some(id=>!active(resolved.world,id))||prefix.length+resolved.steps.length>1200)return null;
+ const follow=followRounds>0?expandAdaptiveFrontier(data,resolved.world,[...prefix,...resolved.steps],new Set([...covered,...activeIds(resolved.world)]),{rounds:followRounds,trials:3,scanLimit:24}):{world:resolved.world,suffix:[]};
+ if(!active(follow.world,row.id)||protect.some(id=>!active(follow.world,id)))return null;
+ return {world:follow.world,suffix:[...resolved.steps,...follow.suffix],targetReachedAfter:resolved.steps.length,prefixActive:protect,mode:world.pendingFree?'PENDING_FREE':'SOURCE_CHAIN'};
+}
 export function planRewardAtCheckpoint(planner,world,prefix,row,covered,{followRounds=4}={}){
  if(active(world,row.id)||world.disabled.has(row.id)||prefix.at(-1)?.resourceEvidence?.kind==='manufactureFunds')return null;
  const protectedIds=activeIds(world),links=rewardLinks(planner,row.id);
