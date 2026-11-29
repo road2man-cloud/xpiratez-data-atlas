@@ -26,3 +26,15 @@ node experimental/xpz3d/f11/r36hw-athletic-v38-asymmetric-manual-sculpt-20261130
 ```
 
 Native S2/F11 뷰어에서의 실제 렌더 품질은 별도로 확인해야 합니다. 빌드 완료와 시각적 유사도는 구분합니다.
+
+## 실제 GitHub Actions 빌드 결과 (2026-11-30 확인)
+- GitHub Actions 실행: [성공 기록](https://github.com/road2man-cloud/xpiratez-data-atlas/actions/runs/46285246582)
+- 완성 GLB: `output/R36HW_F11_ATHLETIC_SUIT_V38_ASYMMETRIC_MANUAL_SCULPT.glb`
+- 출력 GLB 크기: 1,774,516바이트 / SHA-256: `fb9170fd7361668a8b4c6021fd3c320fcbb073bd7165ee47f7e2803f60a2f2a1`
+- 선택한 핸들 21개 중 **실제 적용 20개**, 전면 안전 조건에 의해 제외된 핸들 ID **1044**
+- 실제 수정 정점 523개, 최대 변위 0.366mm, 평균 변위 0.108mm
+- 전체 삼각형 6,900개, 운동복 정점 3,257개, UV 이음새 오차 0, 면 정렬도 최솟값 0.9735
+- 운동복 원래 불투명 재질·63관절 보존, 패널 추가 없음
+- 전면 시각 비교용: `V38_V37_COMPARE_VIEWER.html` (GitHub Pages 또는 HTTP 서버에서 실행, Three.js 사용, 네이티브 S2 렌더러 아님)
+
+수정량은 수치 보고서 기준이며 기준 이미지와 시각적 일치를 보장하지 않습니다.
