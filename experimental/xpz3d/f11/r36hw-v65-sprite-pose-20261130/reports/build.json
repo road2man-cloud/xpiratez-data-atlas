@@ -1,0 +1,18 @@
+{
+  "version": "V65",
+  "inputV64SHA256": "b4c3969f536ec8c2cee094a474f77ed5549b33d1afd71322d6b9e60d8886de5a",
+  "spriteSHA256": "6b7efbd519abb09503ce4817a39ea7f02366e5acfc16717bcf15aba49e40f99e",
+  "rawSHA256": "2299ab22559204d4d20fd96fe5d95bb421fec73da49d4364793079b1ba54e055",
+  "finalSHA256": "060fc62ab5b1983a26f53a3826445988f98a28f7bd30a1d0e89b3f4e87bbe631",
+  "bytes": 392956,
+  "finalTriangles": 2098,
+  "limit": 2100,
+  "vertices": 1104,
+  "joints": 63,
+  "rebasedIBMs": 63,
+  "armDegrees": 38,
+  "legDegrees": 12,
+  "silhouettePixelErrorBefore": 13.079323000891659,
+  "silhouettePixelErrorAfter": 7.846850920958412,
+  "status": "Published skinned sprite-constrained GLB, not yet validated in S2 runtime"
+}

@@ -60,7 +60,7 @@ try{
   const drill=page.locator('#acquisitionTraceDialog');
   assert.equal(await drill.evaluate(el=>el.open),true,
     'Choice research must open in the full-width non-nesting explorer');
-  await drill.locator('#acquisitionTraceContent .tech-viewer, #acquisitionTraceContent[data-logical-research-status], #acquisitionTraceContent [data-logical-research-status]').first().waitFor({timeout:30000});
+  assert.equal(await drill.locator('#acquisitionTraceContent .tech-viewer').count(),1);
   await drill.locator('#acquisitionTraceClose').click();
   assert.equal(await early.locator('.origin-complete-tree').count(),0,
     'Opening a separate research step cannot mutate the original choice card');
@@ -71,7 +71,7 @@ try{
     await expand.click();
     assert.equal(await drill.evaluate(el=>el.open),true,
       'Continuation button must open the same independent explorer');
-    await drill.locator('#acquisitionTraceContent .tech-viewer, #acquisitionTraceContent[data-logical-research-status], #acquisitionTraceContent [data-logical-research-status]').first().waitFor({timeout:30000});
+    assert.equal(await drill.locator('#acquisitionTraceContent .tech-viewer').count(),1);
     assert.equal(await drill.locator('.origin-readable-guide .origin-readable-guide').count(),0,
       'A continuation must never introduce recursively nested readable guides');
     await drill.locator('#acquisitionTraceClose').click();
@@ -84,7 +84,7 @@ try{
     if(await button.count()){
       await button.click();
       assert.equal(await drill.evaluate(el=>el.open),true);
-      await drill.locator('#acquisitionTraceContent .tech-viewer, #acquisitionTraceContent[data-logical-research-status], #acquisitionTraceContent [data-logical-research-status]').first().waitFor({timeout:30000});
+      assert.equal(await drill.locator('#acquisitionTraceContent .tech-viewer').count(),1);
       assert.equal(await transform.locator('.origin-complete-tree').count(),0);
       await drill.locator('#acquisitionTraceClose').click();
     }

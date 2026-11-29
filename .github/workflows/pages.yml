@@ -42,10 +42,11 @@ jobs:
           # One canonical gate for all DB, choices, start bonuses, assets and JS.
           npm run check:no-legacy-rules
           npm run check
+
+          node tools/check-ogre-logical-chronology.mjs
           node tools/check-branch-soldier-publication.mjs
           node tools/check-all-origin-cap12.mjs
           node tools/check-atlas-completion.mjs
-          node tools/check-ogre-logical-chronology.mjs
           test ! -e public/data/items-index.json
           test ! -e public/data/research-index.json
           grep -Fq 'data-data-base="./data"' public/items/index.html

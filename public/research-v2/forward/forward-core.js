@@ -7,7 +7,8 @@ import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
 const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward']);
-const contextTypes=new Set(['recruit','transform','equip']);
+import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep} from '../../soldiers/modern/career-context-step.js?v=20261130-canonical-chronology-2';
+const contextTypes=new Set(['recruit','transform','equip',...CAREER_CONTEXT_TYPES]);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const diff=(a,b)=>[...a].filter(id=>!b.has(id)).sort();
 export const FORWARD_SCHEMA='XPZ_VO2_FORWARD_WITNESS_V1';
@@ -93,7 +94,10 @@ export function newForwardSession(data,{contextual=false}={}){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
-    const before=current(),result=step.type==='collectItemReward'?applyItemReward(data,snapshots.slice(1),before,step,structuredClone):applyOriginWitnessStep(before,step,data);
+    if(step.type==='transform'&&(step.flatRoll!=null||step.lifecycle!=null))return {ok:false,reason:'무작위 능력치 추첨 또는 부활 맥락은 별도 원본 정책 재생이 필요합니다'};
+    const before=current(),result=CAREER_CONTEXT_TYPES.has(step.type)
+      ?applyConditionalCareerStep(before,step,data,{allowDefaultRanks:true})
+      :step.type==='collectItemReward'?applyItemReward(data,snapshots.slice(1),before,step,structuredClone):applyOriginWitnessStep(before,step,data);
     if(!result.ok)return result;
     const after=result.world,trace={added:diff(after.researched,before.researched),
       removed:diff(before.researched,after.researched),closed:diff(after.disabled,before.disabled),

@@ -31,9 +31,31 @@ assert.equal(broken.kind,'unresolved');
 assert.equal(broken.history.length,0);
 console.log('Ogre logical chronology regression passed; production path actions:',route.history.length);
 
-const group=produceLogicalResearchGroups([{label:'Ogre hiring',ids:[goal]},{label:'Ogre worker research',ids:['STR_OGRE_WORKERS']}],data);
-assert.equal(group.stages[0].status,'ready');
-assert(group.history.some(x=>x.trace.added.includes(goal)));
-assert(replayLogicalResearchRoute(group.history.map(x=>x.step),data).kind==='conditional-replayed');
-const failedGroup=produceLogicalResearchGroups([{label:'blocked',ids:['STR_UNAVAILABLE']},{label:'later',ids:[goal]}],data);
-assert.equal(failedGroup.kind,'unresolved');assert.equal(failedGroup.stages[1].status,'unprocessed');assert.equal(failedGroup.history.length,0);
+
+import {applyConditionalCareerStep} from '../public/soldiers/modern/career-context-step.js';
+import {STAT_KEYS} from '../public/soldiers/modern/eligibility.js';
+const fixtureBody={id:'TEST_BODY',allowPromotion:true,raw:{rankStrings:['r0','r1']},statCaps:Object.fromEntries(STAT_KEYS.map(k=>[k,85]))};
+const fixtureData={soldiers:[fixtureBody],growthRules:{manaPrimary:false,manaSecondary:false},commendationIndex:{TEST_MEDAL:{bonusLevels:['b0','b1']}}};
+const original={researched:new Set(['TEST_RESEARCH']),disabled:new Set(),soldiers:[{id:'origin',state:{soldierType:'TEST_BODY',exactStats:true,status:'healthy',rank:0,currentStats:Object.fromEntries(STAT_KEYS.map(k=>[k,k==='tu'?90:k==='bravery'?50:40]))},commendations:{}}]};
+const grown=applyConditionalCareerStep(original,{type:'conditionalCapGrowth',soldier:'origin',assumption:true},fixtureData);
+assert(grown.ok,grown.reason);assert.equal(grown.world.soldiers[0].state.currentStats.bravery,80);
+assert.equal(grown.world.soldiers[0].state.currentStats.tu,90);
+assert.equal(grown.world.soldiers[0].state.currentStats.mana,40);
+assert.equal(original.soldiers[0].state.currentStats.bravery,50);
+const promoted=applyConditionalCareerStep(grown.world,{type:'conditionalPromotion',soldier:'origin',rank:1,assumption:true},fixtureData);
+assert(promoted.ok,promoted.reason);
+const decorated=applyConditionalCareerStep(promoted.world,{type:'conditionalMedal',soldier:'origin',medal:'TEST_MEDAL',level:0,assumption:true},fixtureData);
+assert(decorated.ok,decorated.reason);assert.deepEqual(decorated.world.researched,original.researched);
+assert(!applyConditionalCareerStep({...original,pendingFree:{source:'TEST_RESEARCH'}},{type:'conditionalCapGrowth',soldier:'origin',assumption:true},fixtureData).ok);
+assert(!applyConditionalCareerStep(original,{type:'conditionalPromotion',soldier:'origin',rank:2,assumption:true},fixtureData).ok);
+
+// A staged path must reuse the same state; it may never silently proceed past a blocked gate.
+const staged=produceLogicalResearchGroups([{label:'Ogre hiring',ids:[goal]},{label:'same requirement',ids:[goal]}],data);
+assert.equal(staged.kind,'conditional-replayed',staged.reason);
+assert.deepEqual(staged.stages.map(g=>g.status),['ready','ready']);
+assert.equal(staged.stages[1].from,staged.stages[1].to,'Do not acquire the same active research again');
+assert.deepEqual(replayLogicalResearchRoute(staged.history.map(x=>x.step),data).history,staged.history);
+const stopped=produceLogicalResearchGroups([{label:'impossible',ids:['STR_UNAVAILABLE']},{label:'later',ids:[goal]}],data);
+assert.equal(stopped.kind,'unresolved');assert.equal(stopped.stages[1].status,'unprocessed');assert.equal(stopped.history.length,0);
+const bounded=produceLogicalResearchGroups([{label:'bound',ids:[goal]}],data,{maxTotalAttempts:0});
+assert.equal(bounded.kind,'unresolved');assert.equal(bounded.history.length,0);

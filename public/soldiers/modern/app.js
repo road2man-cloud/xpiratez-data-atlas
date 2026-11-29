@@ -1,7 +1,6 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
 import {loadRuntime} from '../../db-runtime.js';
-import {mountLogicalResearchRoute} from './logical-research-route.js?v=20261130-canonical-chronology-2';
-import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-canonical-chronology-2';
+import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-staged-chronology-3';
 import {mountHeroCareer} from './hero-career-v171.js';
 import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-canonical-chronology-2';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
@@ -23,7 +22,7 @@ import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transforma
 import {SHARED_TERMINALS,originRankingCandidates,sharedTerminalCandidates,sharedTerminalSourceAudit} from './shared-terminal-targets.js?v=20261106-chort-separated-1';
 import {renderAcquisitionPaths} from './acquisition-paths.js?v=20261105-compact-supply-1';
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree} from './acquisition-condition-tree.js?v=20261105-compact-supply-1';
-import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-canonical-chronology-2';
+import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-existing-chronology-1';
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';
@@ -85,8 +84,8 @@ function renderTraceStep(){
   $('#acquisitionTraceTitle').textContent=label&&label!==active.id?label:
     (active.kind==='research'?'선택한 연구의 획득 조건':'선택한 획득 경로');
   activeTraceViewer?.dispose();
-  activeTraceViewer=active.kind==='research'?mountLogicalResearchRoute($('#acquisitionTraceContent'),DATA,[{label:name(active.id),ids:[active.id]}],name):mountAcquisitionTechViewer($('#acquisitionTraceContent'),{
-    data:DATA,kind:active.kind,id:active.id,offset:active.offset,name,
+  activeTraceViewer=mountAcquisitionTechViewer($('#acquisitionTraceContent'),{
+    data:DATA,catalog:CATALOG,kind:active.kind,id:active.id,offset:active.offset,name,
     onNavigate:steps=>{
       $('#acquisitionTraceBack').disabled=steps.length<2&&traceHistory.length<2;
     }
@@ -1029,7 +1028,7 @@ function showBirthTech(profile){
   activeBirthViewer?.dispose();
   const origin=REPORT?.records?.find(r=>r.profileId===profile.id);
   activeBirthViewer=mountAcquisitionTechViewer(box,{
-    data:DATA,profile,name,logicalResearch:true,rootLabel:origin?.name||name(profile.sourceId)
+    data:DATA,catalog:CATALOG,profile,name,rootLabel:origin?.name||name(profile.sourceId)
   });
   const button=$('#originDetails [data-expand-origin-tree]');
   if(button){button.textContent='테크뷰어 접기';button.setAttribute('aria-expanded','true');}
@@ -1296,14 +1295,26 @@ async function openOrigin(id,candidateId=null,{sharedTerminal=false,originCapRou
   }
   showBirthTech(profile);
 }
+const logicalResearchCache=new Map();
+function showLogicalResearchOutput(output,id){
+  import('./logical-research-route.js?v=20261130-canonical-chronology-2').then(({produceLogicalResearchRoute,prepareForwardData,renderLogicalResearchRoute})=>{
+    if(!output.isConnected)return;
+    let result=logicalResearchCache.get(id);
+    if(!result){
+      result=produceLogicalResearchRoute(id,prepareForwardData(DATA,CATALOG));
+      logicalResearchCache.set(id,result);
+    }
+    if(output.isConnected)renderLogicalResearchRoute(output,result,name,DATA.researchRules);
+  }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+}
 function showResearch(id){
   const dialog=$('#researchDialog'),detail=$('#researchDetail');
   detail.innerHTML='<p class="eyebrow">X-PIRATEZ 2.1 연구 원본</p><h2>'+esc(name(id))+'</h2><p class="id">'+esc(id)+'</p>'+
-    '<button type="button" class="research-trace-launch" data-trace-research-root="'+esc(id)+'">게임 시작부터 이 연구의 시간순 경로 보기</button>'+
+    '<button type="button" class="research-trace-launch" data-trace-research-root="'+esc(id)+'">게임 시작부터 이 연구의 시간순 획득 경로 보기</button>'+
     '<h3>게임 시작 → 선택 연구 · 시간순 연구경로</h3><div data-logical-research-route>원본 순방향 경로 생성 중…</div>'+
     renderResearchRelations(id,DATA.researchRules,CATALOG.names);
   const output=detail.querySelector('[data-logical-research-route]');
-  mountLogicalResearchRoute(output,DATA,[{label:name(id),ids:[id]}],name);
+  showLogicalResearchOutput(output,id);
   if(!dialog.open)dialog.showModal();
 }
 function showTraining(id){
@@ -1316,7 +1327,7 @@ async function init(){try{
   const json=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()};
   [DATA,REPORT,CATALOG,DIAGNOSTICS,PRUNING,DEPENDENCIES,ITERATIVE]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),json('../../data/soldier-origin-candidates.json').then(expandOriginArchive),json('../../data/soldier-source-catalog.json'),json('../../data/soldier-unresolved-diagnostics.json'),json('../../data/soldier-route-pruning-audit.json'),json('../../data/soldier-route-dependency-audit.json'),json('../../data/soldier-route-iterative-audit.json')]);
   await validate();
-  mountCanonicalRuleCatalog(DATA,{openTraining:showTraining,names:CATALOG?.names});
+  mountCanonicalRuleCatalog(DATA,{openTraining:showTraining,names:CATALOG?.names,catalog:CATALOG});
   void mountHeroCareer(DATA,{openTraining:showTraining,names:CATALOG?.names}).catch(error=>console.warn('영웅 생산 경로:',error));
   try{const registry=await loadBranchSoldierResults();sharedRegistry=registry;branchScope=registry.branches.find(b=>b.id===activeBranch)||null;integratedOrigins=buildOriginGrowthIndex(registry,DATA,DISPLAY_STATS,{branchId:activeBranch});integratedCoverage=registryCoverage(registry,integratedOrigins,REPORT.records.length);if(!activeBranch)integratedOrigins=mergeAllOriginRows(registry,integratedOrigins,DISPLAY_STATS);integratedOrigins=mergeOriginExtensionRows(registry,integratedOrigins,DISPLAY_STATS,activeBranch);bodyRows=buildBodyGrowthIndex(registry,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}
   catch(error){integratedLoadError=error.message;console.warn('통합 육성 상계 미연결:',error.message);bodyRows=buildBodyGrowthIndex(null,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}

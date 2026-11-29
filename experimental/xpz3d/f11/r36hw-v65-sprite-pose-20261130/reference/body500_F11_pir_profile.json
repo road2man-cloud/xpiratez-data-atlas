@@ -1,0 +1,187 @@
+{
+  "sourceImage": "body500_F11_pir.gif",
+  "sha256": "6b7efbd519abb09503ce4817a39ea7f02366e5acfc16717bcf15aba49e40f99e",
+  "imageSize": [
+    320,
+    200
+  ],
+  "backgroundRGB": [
+    0,
+    255,
+    0
+  ],
+  "silhouetteMethod": "exact foreground vs pure green, sampled every four rows",
+  "imageTopY": 41,
+  "imageBottomY": 147,
+  "imageCenterX": 79,
+  "worldReferenceTopZ": 1.9762877225875854,
+  "worldReferenceBottomZ": 0.04482201486825943,
+  "rows": [
+    [
+      44,
+      75,
+      87
+    ],
+    [
+      48,
+      72,
+      87
+    ],
+    [
+      52,
+      71,
+      86
+    ],
+    [
+      56,
+      71,
+      87
+    ],
+    [
+      60,
+      71,
+      87
+    ],
+    [
+      64,
+      62,
+      95
+    ],
+    [
+      68,
+      62,
+      97
+    ],
+    [
+      72,
+      60,
+      98
+    ],
+    [
+      76,
+      58,
+      100
+    ],
+    [
+      80,
+      56,
+      103
+    ],
+    [
+      84,
+      54,
+      104
+    ],
+    [
+      88,
+      52,
+      105
+    ],
+    [
+      92,
+      50,
+      107
+    ],
+    [
+      96,
+      50,
+      108
+    ],
+    [
+      100,
+      62,
+      95
+    ],
+    [
+      104,
+      62,
+      96
+    ],
+    [
+      108,
+      62,
+      96
+    ],
+    [
+      112,
+      63,
+      96
+    ],
+    [
+      116,
+      63,
+      96
+    ],
+    [
+      120,
+      61,
+      98
+    ],
+    [
+      124,
+      60,
+      99
+    ],
+    [
+      128,
+      60,
+      100
+    ],
+    [
+      132,
+      60,
+      101
+    ],
+    [
+      136,
+      59,
+      101
+    ],
+    [
+      140,
+      58,
+      101
+    ],
+    [
+      144,
+      57,
+      104
+    ]
+  ],
+  "poseOptimization": {
+    "rightUpperArmAngleDegrees": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55
+    ],
+    "leftUpperArmAngleDegrees": [
+      -30,
+      -35,
+      -40,
+      -45,
+      -50,
+      -55
+    ],
+    "rightThighAngleDegrees": [
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "leftThighAngleDegrees": [
+      -8,
+      -12,
+      -16,
+      -20,
+      -24
+    ]
+  },
+  "limitations": [
+    "Single 2D sprite silhouette cannot determine full 3D geometry, skin deformation, camera or animation",
+    "Arm and leg pose differences may be intentional renderer-specific animation; keep prior V64 model unchanged"
+  ]
+}

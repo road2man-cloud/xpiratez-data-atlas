@@ -15,7 +15,7 @@ const keys=[pageHtml.match(/src="app\.js\?v=([^"]+)"/)?.[1],
   appSource.match(/acquisition-tech-view\.js\?v=([^']+)'/)?.[1]];
 assert(keys.every(Boolean)&&new Set(keys).size===1,
   'Entry script, tech viewer JS and CSS must share a fresh cache key: '+JSON.stringify(keys));
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8',
   '.gz':'application/gzip'};
 const server=http.createServer(async(req,res)=>{
@@ -208,11 +208,11 @@ try{
     'Research details must launch the common horizontal tech viewer');
   assert.equal(await researchDialog.evaluate(el=>el.open),false,
     'Opening research trace must close the old modal instead of stacking dialogs');
-  const chronological=traceDialog.locator('[data-logical-research-status="conditional-replayed"]');
-  await chronological.waitFor({timeout:30000});
-  assert((await chronological.innerText()).includes('STR_OGRE_RECRUITMENT'));
-  assert((await chronological.innerText()).includes('무료 연구 지급'));
-  assert.equal(await traceDialog.locator('.tech-node').count(),0,'Old research dependency graph cannot masquerade as chronology');
+  const chronology=traceDialog.locator('[data-logical-research-status="conditional-replayed"]');
+  await chronology.waitFor({timeout:30000});
+  assert((await chronology.innerText()).includes('STR_OGRE_RECRUITMENT'));
+  assert((await chronology.innerText()).includes('무료 연구 지급'));
+  assert.equal(await traceDialog.locator('.tech-node').count(),0,'The research dialog must show a replay, not the dependency graph');
   await traceDialog.locator('#acquisitionTraceClose').click();
   // A soldier required by another route must expose all of its independent
   // birth sources, not just the first eight or a merged prerequisite list.
@@ -224,7 +224,7 @@ try{
       ['eventBodyFixture','STR_SOLDIER_GNOME']]){
       const host=document.createElement('div');host.id=fixture;
       document.querySelector('#originDetails').append(host);
-      mountAcquisitionTechViewer(host,{data,kind:'soldier-body',id:body,
+      mountAcquisitionTechViewer(host,{data,catalog,kind:'soldier-body',id:body,
         name:id=>catalog.names[id]||id});
     }
   });
