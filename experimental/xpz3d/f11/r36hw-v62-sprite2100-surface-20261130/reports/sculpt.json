@@ -1,0 +1,450 @@
+{
+  "version": "V62",
+  "sourceV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "referenceV61Build": "2020 triangles; rejected misplaced vulvar-center anchor",
+  "rawOutputSHA256": "16227847402e9ae5701b34bddad04cbdbbad91d7715eb7009f0236c3dad2a370",
+  "rawBytes": 29532488,
+  "wholeCharacterTriangles": 2062,
+  "triangleLimit": 2100,
+  "wholeCharacterVertices": 1086,
+  "rigJoints": 63,
+  "anatomicalPatches": [
+    {
+      "name": "nipple-left",
+      "requestedAnchorXZ": [
+        -0.105,
+        1.35
+      ],
+      "basePoint": [
+        -0.10643250012993813,
+        -0.11183185982976089,
+        1.3453353257179261
+      ],
+      "tipPoint": [
+        -0.10643250012993813,
+        -0.12033185982976088,
+        1.3453353257179261
+      ],
+      "positionErrorMm": 4.88,
+      "faceAreaSqm": 0.0013485810864745308,
+      "faceIndex": 147,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "nipple-right",
+      "requestedAnchorXZ": [
+        0.105,
+        1.35
+      ],
+      "basePoint": [
+        0.10712241390943528,
+        -0.10950542847235009,
+        1.3460331709384918
+      ],
+      "tipPoint": [
+        0.10712241390943528,
+        -0.1180054284723501,
+        1.3460331709384918
+      ],
+      "positionErrorMm": 4.5,
+      "faceAreaSqm": 0.0014120541185891186,
+      "faceIndex": 182,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "hood-left",
+      "requestedAnchorXZ": [
+        -0.018,
+        0.868
+      ],
+      "basePoint": [
+        -0.01760656432233751,
+        -0.049832217978589124,
+        0.8692291556930543
+      ],
+      "tipPoint": [
+        -0.01760656432233751,
+        -0.05333221797858913,
+        0.8692291556930543
+      ],
+      "positionErrorMm": 1.29,
+      "faceAreaSqm": 0.0007473526347589647,
+      "faceIndex": 1316,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "hood-right",
+      "requestedAnchorXZ": [
+        0.018,
+        0.868
+      ],
+      "basePoint": [
+        0.016925878415183327,
+        -0.047410634488567784,
+        0.8660993489027735
+      ],
+      "tipPoint": [
+        0.016925878415183327,
+        -0.05091063448856779,
+        0.8660993489027735
+      ],
+      "positionErrorMm": 2.18,
+      "faceAreaSqm": 0.0007040167214470687,
+      "faceIndex": 842,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "labia-left-upper",
+      "requestedAnchorXZ": [
+        -0.015,
+        0.846
+      ],
+      "basePoint": [
+        -0.016244307029063338,
+        -0.04748662990980631,
+        0.8451898841684516
+      ],
+      "tipPoint": [
+        -0.016244307029063338,
+        -0.05298662990980631,
+        0.8451898841684516
+      ],
+      "positionErrorMm": 1.48,
+      "faceAreaSqm": 0.0008061757778212134,
+      "faceIndex": 1352,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "labia-right-upper",
+      "requestedAnchorXZ": [
+        0.015,
+        0.846
+      ],
+      "basePoint": [
+        0.01521832804493606,
+        -0.01873180256062491,
+        0.8457200451683997
+      ],
+      "tipPoint": [
+        0.01521832804493606,
+        -0.02423180256062491,
+        0.8457200451683997
+      ],
+      "positionErrorMm": 0.36,
+      "faceAreaSqm": 0.0006514437600178679,
+      "faceIndex": 833,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "labia-left-lower",
+      "requestedAnchorXZ": [
+        -0.018,
+        0.82
+      ],
+      "basePoint": [
+        -0.016955532399222786,
+        -0.06383908716934908,
+        0.8213260488911591
+      ],
+      "tipPoint": [
+        -0.016955532399222786,
+        -0.06703908716934907,
+        0.8213260488911591
+      ],
+      "positionErrorMm": 1.69,
+      "faceAreaSqm": 0.00038185947872162356,
+      "faceIndex": 1401,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    },
+    {
+      "name": "labia-right-lower",
+      "requestedAnchorXZ": [
+        0.018,
+        0.82
+      ],
+      "basePoint": [
+        0.017905058446113373,
+        -0.07039805973266201,
+        0.8183519051727377
+      ],
+      "tipPoint": [
+        0.017905058446113373,
+        -0.07359805973266201,
+        0.8183519051727377
+      ],
+      "positionErrorMm": 1.65,
+      "faceAreaSqm": 0.000050676812824824016,
+      "faceIndex": 878,
+      "newVertices": 7,
+      "addedTriangles": 14,
+      "topologicallyAttached": true
+    }
+  ],
+  "primitives": [
+    {
+      "primitive": 0,
+      "originalTriangles": 644,
+      "weldedTriangles": 644,
+      "triangles": 127,
+      "vertices": 82,
+      "method": "topology-preserving-permissive",
+      "error": 0.054684143513441086,
+      "features": []
+    },
+    {
+      "primitive": 1,
+      "originalTriangles": 294,
+      "weldedTriangles": 294,
+      "triangles": 57,
+      "vertices": 40,
+      "method": "topology-preserving-permissive",
+      "error": 0.07202469557523727,
+      "features": []
+    },
+    {
+      "primitive": 2,
+      "originalTriangles": 112,
+      "weldedTriangles": 112,
+      "triangles": 22,
+      "vertices": 19,
+      "method": "topology-preserving-permissive",
+      "error": 0.015741892158985138,
+      "features": []
+    },
+    {
+      "primitive": 3,
+      "originalTriangles": 14,
+      "weldedTriangles": 14,
+      "triangles": 2,
+      "vertices": 6,
+      "method": "topology-preserving-permissive",
+      "error": 0.0634949803352356,
+      "features": []
+    },
+    {
+      "primitive": 4,
+      "originalTriangles": 4,
+      "weldedTriangles": 4,
+      "triangles": 2,
+      "vertices": 6,
+      "method": "topology-preserving-permissive",
+      "error": 0.011881262063980103,
+      "features": []
+    },
+    {
+      "primitive": 5,
+      "originalTriangles": 516249,
+      "weldedTriangles": 516241,
+      "triangles": 1852,
+      "vertices": 933,
+      "method": "topology-preserving-permissive",
+      "error": 0.007795791141688824,
+      "features": [
+        {
+          "name": "nipple-left",
+          "requestedAnchorXZ": [
+            -0.105,
+            1.35
+          ],
+          "basePoint": [
+            -0.10643250012993813,
+            -0.11183185982976089,
+            1.3453353257179261
+          ],
+          "tipPoint": [
+            -0.10643250012993813,
+            -0.12033185982976088,
+            1.3453353257179261
+          ],
+          "positionErrorMm": 4.88,
+          "faceAreaSqm": 0.0013485810864745308,
+          "faceIndex": 147,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "nipple-right",
+          "requestedAnchorXZ": [
+            0.105,
+            1.35
+          ],
+          "basePoint": [
+            0.10712241390943528,
+            -0.10950542847235009,
+            1.3460331709384918
+          ],
+          "tipPoint": [
+            0.10712241390943528,
+            -0.1180054284723501,
+            1.3460331709384918
+          ],
+          "positionErrorMm": 4.5,
+          "faceAreaSqm": 0.0014120541185891186,
+          "faceIndex": 182,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "hood-left",
+          "requestedAnchorXZ": [
+            -0.018,
+            0.868
+          ],
+          "basePoint": [
+            -0.01760656432233751,
+            -0.049832217978589124,
+            0.8692291556930543
+          ],
+          "tipPoint": [
+            -0.01760656432233751,
+            -0.05333221797858913,
+            0.8692291556930543
+          ],
+          "positionErrorMm": 1.29,
+          "faceAreaSqm": 0.0007473526347589647,
+          "faceIndex": 1316,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "hood-right",
+          "requestedAnchorXZ": [
+            0.018,
+            0.868
+          ],
+          "basePoint": [
+            0.016925878415183327,
+            -0.047410634488567784,
+            0.8660993489027735
+          ],
+          "tipPoint": [
+            0.016925878415183327,
+            -0.05091063448856779,
+            0.8660993489027735
+          ],
+          "positionErrorMm": 2.18,
+          "faceAreaSqm": 0.0007040167214470687,
+          "faceIndex": 842,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "labia-left-upper",
+          "requestedAnchorXZ": [
+            -0.015,
+            0.846
+          ],
+          "basePoint": [
+            -0.016244307029063338,
+            -0.04748662990980631,
+            0.8451898841684516
+          ],
+          "tipPoint": [
+            -0.016244307029063338,
+            -0.05298662990980631,
+            0.8451898841684516
+          ],
+          "positionErrorMm": 1.48,
+          "faceAreaSqm": 0.0008061757778212134,
+          "faceIndex": 1352,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "labia-right-upper",
+          "requestedAnchorXZ": [
+            0.015,
+            0.846
+          ],
+          "basePoint": [
+            0.01521832804493606,
+            -0.01873180256062491,
+            0.8457200451683997
+          ],
+          "tipPoint": [
+            0.01521832804493606,
+            -0.02423180256062491,
+            0.8457200451683997
+          ],
+          "positionErrorMm": 0.36,
+          "faceAreaSqm": 0.0006514437600178679,
+          "faceIndex": 833,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "labia-left-lower",
+          "requestedAnchorXZ": [
+            -0.018,
+            0.82
+          ],
+          "basePoint": [
+            -0.016955532399222786,
+            -0.06383908716934908,
+            0.8213260488911591
+          ],
+          "tipPoint": [
+            -0.016955532399222786,
+            -0.06703908716934907,
+            0.8213260488911591
+          ],
+          "positionErrorMm": 1.69,
+          "faceAreaSqm": 0.00038185947872162356,
+          "faceIndex": 1401,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        },
+        {
+          "name": "labia-right-lower",
+          "requestedAnchorXZ": [
+            0.018,
+            0.82
+          ],
+          "basePoint": [
+            0.017905058446113373,
+            -0.07039805973266201,
+            0.8183519051727377
+          ],
+          "tipPoint": [
+            0.017905058446113373,
+            -0.07359805973266201,
+            0.8183519051727377
+          ],
+          "positionErrorMm": 1.65,
+          "faceAreaSqm": 0.000050676812824824016,
+          "faceIndex": 878,
+          "newVertices": 7,
+          "addedTriangles": 14,
+          "topologicallyAttached": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "2D source sprite does not specify hidden geometry; proportions require visual comparison",
+    "Direct GLB raster renders are not the native S2 renderer",
+    "The eight localized anatomical surface patches are connected to preexisting triangles and do not bridge the central opening",
+    "Full 63-joint deformation must be tested in the game"
+  ]
+}

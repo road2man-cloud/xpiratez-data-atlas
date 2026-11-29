@@ -1,0 +1,22 @@
+{
+  "version": "V62",
+  "inputV60SHA256": "1f37f73879da51b0a05babb162db7850ea9ff141614d415fa1eb98bb253e6c98",
+  "rawSHA256": "16227847402e9ae5701b34bddad04cbdbbad91d7715eb7009f0236c3dad2a370",
+  "finalSHA256": "be89fd97375b0b13e90245cfa895eb64e9514b35b2315ecf15fe055af9843201",
+  "bytes": 389916,
+  "wholeCharacterTriangles": 2062,
+  "triangleBudget": 2100,
+  "rigJoints": 63,
+  "retainedPrimitiveCount": 6,
+  "integratedAnatomicalPatches": [
+    "nipple-left",
+    "nipple-right",
+    "hood-left",
+    "hood-right",
+    "labia-left-upper",
+    "labia-right-upper",
+    "labia-left-lower",
+    "labia-right-lower"
+  ],
+  "status": "Generated GLB and polygon/skin structural constraints verified; S2 engine unverified"
+}
