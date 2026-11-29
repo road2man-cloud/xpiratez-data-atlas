@@ -5,6 +5,7 @@ import {makeEventPlanner,planEventContinuation,earliestEventMonth} from './event
 import {expandRegisteredWorld,baseRouteFingerprint,extensionHash} from './extension-core.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 import {simplePurchase,fundedManufactureMatches} from './resource-core.js';
+import {mapRecoverySources} from './map-recovery-core.js';
 export const TARGET_SCHEMA='XPZ_VO2_TARGET_FORWARD_EXTENSIONS_V1';
 const arr=x=>Array.isArray(x)?x:[];
 const uniq=x=>[...new Set(x)].sort();
@@ -36,6 +37,7 @@ function sourcesOf(planner,id){
   if(lab.recipes.has(item))supply.push('FIXED_MANUFACTURE');
   if(data.researchSpawnGrants?.[item]?.length)supply.push('FIXED_RESEARCH_GRANT');
   if(arr(s?.eventGrants).some(e=>arr(e.grants).some(g=>['every','everyMulti'].includes(g.mode))))supply.push('EVENT_GRANT');
+  if(data.specimenSupplement&&mapRecoverySources(data,item).length)supply.push('MAP_RECOVERY_AFTER_WITNESSED_MISSION');
  }
  const unlockers=uniq(lab.index.unlockers.get(id)||[]),lookup=uniq(lab.lookups.get(id)||[]),
   free=(lab.free.get(id)||[]).map(x=>({source:x.id,guards:x.guards})),event=awards.get(id)||[];

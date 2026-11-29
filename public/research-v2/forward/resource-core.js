@@ -5,6 +5,7 @@
 import {applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js';
 import {planEventGrant,validateEventGrant,fixedEventAllowance} from './event-material-core.js';
 import {planResearchGrant,validateResearchGrant,fixedResearchAllowance} from './research-grant-core.js';
+import {planMapRecovery,validateMapRecovery,mapRecoveryAllowance} from './map-recovery-core.js';
 const arr=x=>Array.isArray(x)?x:[];
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const own=(w,id)=>Number(w.items?.[id]||0);
@@ -32,6 +33,7 @@ export function validateResourceEvidence(data,w,step,history=[]){
   if(step.funds!=null)return false;
   if(e.kind==='eventGrant')return validateEventGrant(data,w,step,history);
   if(e.kind==='researchGrant')return validateResearchGrant(data,w,step,history);
+  if(e.kind==='mapRecovery')return !!data.specimenSupplement&&validateMapRecovery(data,w,step,history);
   if(e.kind==='purchase'){
     const s=data.itemSupply?.[e.item];
     return simplePurchase(s)&&e.cost===s.buyCost&&hasResearch(w,s.buyRequires)&&hasFunctions(w,s.buyRequiresBaseFunc)&&
@@ -92,7 +94,7 @@ export function planResourceInputs(data,world,candidate,{usedPurchases=new Set()
     if(own(n.world,id)>=qty)return n;
     if(!safePositive(qty)||depth>maxDepth||seen.has(id))return null;
     const s=data.itemSupply?.[id];if(!s?.exists)return null;
-    const award=planResearchGrant(data,n.world,[...history,...n.steps],id,qty-own(n.world,id))||planEventGrant(data,n.world,[...history,...n.steps],id,qty-own(n.world,id));
+    const award=planResearchGrant(data,n.world,[...history,...n.steps],id,qty-own(n.world,id))||planEventGrant(data,n.world,[...history,...n.steps],id,qty-own(n.world,id))||(data.specimenSupplement?planMapRecovery(data,n.world,[...history,...n.steps],id,qty-own(n.world,id)):null);
     if(award){const next=apply(n,award);if(next)return next;}
     if(simplePurchase(s)&&!n.purchases.has(id)&&qty-own(n.world,id)===1&&hasResearch(n.world,s.buyRequires)){
       const trial=ensureFunctions(n,s.buyRequiresBaseFunc);
@@ -129,7 +131,7 @@ export function planResourceInputs(data,world,candidate,{usedPurchases=new Set()
 export function sourcePotential(data,w,candidate,history=[]){
   for(const id of Object.keys(candidate.missing?.items||{})){
     const s=data.itemSupply?.[id];if(!s?.exists)return false;
-    if(fixedResearchAllowance(data,w,history,id).length||fixedEventAllowance(data,w,history,id).length)continue;
+    if(fixedResearchAllowance(data,w,history,id).length||fixedEventAllowance(data,w,history,id).length||data.specimenSupplement&&mapRecoveryAllowance(data,w,history,id).length)continue;
     if(simplePurchase(s)&&hasResearch(w,s.buyRequires))continue;
     if(arr(s.manufacture).some(r=>fixedRecipe(data,id,r.id)&&hasResearch(w,r.requires)))continue;
     return false;

@@ -8,6 +8,7 @@ import {tryExtensionTransaction,baseRouteFingerprint,extensionHash} from './exte
 import {simplePurchase,fixedRecipe,validateResourceEvidence,validateFixedManufacture,planManufactureFunding,fundedManufactureMatches} from './resource-core.js';
 import {planResearchGrant} from './research-grant-core.js';
 import {planEventGrant} from './event-material-core.js';
+import {planMapRecovery} from './map-recovery-core.js';
 import {buildRegisteredCoverage,registeredRouteHash,shaJSON,REGISTERED_SCHEMA} from './registered-routes.js';
 export const MANUFACTURE_EXTENSION_SCHEMA='XPZ_VO2_MANUFACTURE_FORWARD_EXTENSIONS_V1';
 const arr=x=>Array.isArray(x)?x:[];
@@ -97,7 +98,7 @@ export function planManufactureContinuation(planner,world,prefix,target,covered,
   function grant(n,item,qty){
     const count=qty-own(n.world,item);
     if(count<=0)return n;
-    const step=planResearchGrant(data,n.world,history(n),item,count)||planEventGrant(data,n.world,history(n),item,count);
+    const step=planResearchGrant(data,n.world,history(n),item,count)||planEventGrant(data,n.world,history(n),item,count)||(data.specimenSupplement?planMapRecovery(data,n.world,history(n),item,count):null);
     return step?apply(n,step):null;
   }
   function ensureItem(n,item,qty,seen,depth,forceMake=false){
