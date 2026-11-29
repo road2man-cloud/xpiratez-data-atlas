@@ -44,7 +44,7 @@ function loadPanel(panel){
  async function load(){
   if(loading||loaded)return;loading=true;status.textContent='순방향 연구 연결 자료를 불러오는 중…';
   try{
-   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v177.json',import.meta.url));
+   const response=await fetch(new URL('../../data/soldier-forward-trait-progress-v178.json',import.meta.url));
    if(!response.ok)throw Error('HTTP '+response.status);
    const d=await response.json(),index=validateProgress(d);
    render(d,index,body,status);loaded=true;
@@ -83,6 +83,7 @@ function render(d,index,root,status){
   const pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages-1);
   const b=index.branches.get(branch.value),cp=b.checkpoint;
   checkpoint.textContent=cp?.version>=176?'V'+cp.version+' · 신규 행동 '+cp.newActions+'개 · 신규 연구 '+cp.newResearch+'개 · '+(cp.decision?'권능 거부 선택 · 독립 분기':'권능 선택 미정 · 공통 경로')+' · 노움 고문서 '+cp.tomes+'/5 · 박물관 '+cp.museumDone+'/'+cp.museumTotal+' · 문화인 훈련 '+cp.cultureDone+'/'+cp.cultureTotal+' · 훈련 재료 '+cp.cultureStock+'/25개 · 금속 방어구 '+(cp.metalArmor?'연구 완료':'미완료')+(cp.version>=177?' · 문화인 적용 '+cp.cultureApplications+'개 · 연결 목표 '+cp.linkedGoals+'개':'')+' · 조건부 재생 결과':cp?'V'+cp.version+' · 신규 행동 '+cp.newActions+'개 · 신규 활성 연구 '+cp.newResearch+'개 · GDX '+cp.gdx.length+'/6 · 도서관 '+(cp.library?'건설':'미건설')+' · 마법기술 개론 '+(cp.magitech?'완료':'미완료')+' · 사이오닉 교감 '+cp.psiDone+'/'+cp.psiTotal+' · 섹토위드 재고 '+cp.weed+'개'+(cp.version>=174?' · 신규 시설 '+names(cp.facilities)+' · 부분 경로 '+cp.partialRoutes+'개'+(cp.version>=175?' · 검투사 적용 목표 '+cp.gladiatorGoals+'개':''):'')+' · 조건부 재생 결과':'선택한 분기의 독립 체크포인트 · '+b.actionCount+'개 누적 행동';
+  if(cp?.version>=178)checkpoint.textContent+=' · 약리학/심문 경로 · 심문 '+(cp.interrogation?'완료':'미완료')+' · 아카데미 의학 '+(cp.academyMedicine?'완료':'미완료')+' · 돌연변이 생리학 '+(cp.mutantPhysiology?'완료':'미완료')+' · MED '+(cp.medicalFacilityExisting?'기존 시설 확보':'미확보');
   counter.textContent=rows.length+'개 목표 · '+(BRANCH_LABELS[branch.value]||branch.value)+' 단독 · 최종 인증 0건';
   pageLabel.textContent=(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page+1>=pages;tbody.replaceChildren();
   for(const r of rows.slice(page*size,(page+1)*size)){
