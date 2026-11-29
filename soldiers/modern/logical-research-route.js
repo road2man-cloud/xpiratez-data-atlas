@@ -36,6 +36,24 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(!append(repeat?{type:"repeatResearch",id,assumeAvailability:true}:{type:"research",id}))return false;
   return drain(preferred);
  }
+ // Sequential getOneFree may put several mandatory payouts ahead of a
+ // requested topic. Replay each legal repetition instead of skipping the
+ // earlier payouts or abandoning a valid path after the first draw.
+ function finishPreferred(source,preferred){
+  if(!preferred||active(preferred))return true;
+  while(!budget&&active(source)&&!active(preferred)){
+   const before=session.current();
+   const known=new Set(before.researched),closed=new Set(before.disabled);
+   if(!manual(source,preferred,true))return false;
+   if(active(preferred))return true;
+   const after=session.current();
+   const changed=known.size!==after.researched.size||closed.size!==after.disabled.size||
+     [...known].some(x=>!after.researched.has(x))||[...closed].some(x=>!after.disabled.has(x));
+   if(!changed){record("반복 무료 지급에서 연구 상태 변화 없음: "+source);return false;}
+  }
+  if(!active(preferred))record("순차 무료 지급 목표 미해결: "+preferred);
+  return active(preferred);
+ }
  function options(id){
   const rule=rules[id],out=[],inbound=reverse.get(id)||[];
   if(rule){
@@ -47,7 +65,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    }
   }
   for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,rank:m.kind==="lookup"?2:4});
-  for(const [kind,map] of [["event",data.eventResearchSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
+  for(const [kind,map] of [["event",data.eventResearchSources||data.researchEventSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
    if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success")continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
@@ -60,7 +78,9 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
   if(active(id)){
    if(!preferred||active(preferred))return true;
-   return manual(id,preferred,true)&&active(preferred);
+   const n=session.history().length;
+   if(finishPreferred(id,preferred))return true;
+   rollback(n);return false;
   }
   const start=session.history().length;visiting.add(id);
   try{
@@ -69,6 +89,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     for(const x of (reverse.get(id)||[]).filter(x=>x.kind==="reenable")){const n=session.history().length;if(ensure(x.source,depth+1)&&!session.current().disabled.has(id)){ok=true;break;}rollback(n);}
     if(!ok){record("폐쇄 연구 재활성화 경로 미해결: "+id);rollback(start);return false;}
    }
+   if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=session.history().length;
    for(const o of options(id)){
     if(budget)break;
@@ -92,7 +113,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
      const step=o.kind==="event"?{type:"eventResearch",research:id,event:o.source.event,script:script.script,assumeOutcome:true}:{type:"missionResearch",research:id,deployment:o.source.deployment,script:script.script,assumeOutcome:true};
      ok=append(step)&&drain(preferred);
     }else ok=active(id);
-    if(ok&&active(id)&&(!preferred||active(preferred)))return true;
+    if(ok&&active(id)&&finishPreferred(id,preferred))return true;
     if(ok&&!active(id))record("원천 완료 후에도 대상 활성화 안 됨: "+id);
    }
    record("실행 가능한 획득 대안 미해결: "+id);rollback(start);return false;
