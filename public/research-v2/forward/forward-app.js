@@ -233,7 +233,15 @@ async function init(){
         merged={...next,adaptiveV16Summary:extra.summary,adaptiveExtensionSummary:merged.adaptiveExtensionSummary};
       }else if(response.status!==404)throw Error('HTTP '+response.status);
     }catch(e){notice+=' · V16 후속 연구 미연결: '+e.message;}
+    try{
+      const response=await fetch('./reward-expansions-v17.json',{cache:'no-cache'});
+      if(response.ok){
+        const extra=await response.json(),next=await mergeRewardExtensions(merged,extra,data);
+        merged={...next,rewardV17Summary:extra.summary,rewardExtensionSummary:merged.rewardExtensionSummary};
+      }else if(response.status!==404)throw Error('HTTP '+response.status);
+    }catch(e){notice+=' · V17 지급/자동 연구 미연결: '+e.message;}
     await loadPack(Promise.resolve(merged));
+    if(merged.rewardV17Summary){const s=merged.rewardV17Summary;node($('coverage-status'),'span',' · V17 지급/자동 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
     if(merged.adaptiveV16Summary){const s=merged.adaptiveV16Summary;node($('coverage-status'),'span',' · V16 후속 연구 '+s.extensionRoutes+'경로 / 신규 '+s.newDiscoveries+'종');}
     if(merged.extensionSummary)node($('coverage-status'),'span',' · 후속 확장 신규 연구 '+merged.extensionSummary.newDiscoveries+'개');
     if(merged.resourceExtensionSummary){const s=merged.resourceExtensionSummary;node($('coverage-status'),'span',' · 추가 확장 신규 연구 '+s.newDiscoveries+'개 · 자원 연결 '+s.resourceRoutes+'경로 / 일반 후속 '+s.bridgeRoutes+'경로 · 이벤트 확정 지급 '+s.eventGrantActions+'단계');}
