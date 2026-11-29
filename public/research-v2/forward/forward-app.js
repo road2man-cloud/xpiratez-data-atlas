@@ -1,6 +1,7 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js';
+import {mountRootRouteBrowser} from './root-route-browser.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
@@ -103,6 +104,16 @@ async function init(){
   const [raw,cat]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),loadRuntime('../../data/soldier-source-catalog.json')]);
   catalog=cat;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
   $('controls').hidden=false;render();setMessage('2.1 연구 재생 원본 출처 해시 일치. 시작 상태는 연구 0개의 조건부 모형입니다.');
+  const rootHost=document.createElement('section');
+  rootHost.className='forward-panel';
+  rootHost.id='root-route-browser';
+  $('controls').insertBefore(rootHost,$('controls').children[1]||null);
+  mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
+    if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
+    session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
+    render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
+    return true;
+  }});
   for(const id of ['query','kind'])$(id).addEventListener('input',()=>{limit=80;render();});
   $('more').onclick=()=>{limit+=80;render();};
   $('undo').onclick=()=>{if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
