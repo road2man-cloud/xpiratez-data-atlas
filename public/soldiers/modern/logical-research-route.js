@@ -71,6 +71,27 @@ export function researchClosureRisk(rules,id,future,{maxDepth=5,maxNodes=128}={}
  }
  return [...hits.values()].reduce((sum,n)=>sum+n,0);
 }
+// Bounded combinations retain useful partial rewards in a single replay state.
+export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16}){
+ let extraTrials=0;
+ function search(depth){
+  if(stock()>=needed)return true;
+  if(exhausted())return false;
+  if(depth<maxDepth)for(const source of sources){
+   if(exhausted()||(depth>0&&extraTrials>=maxExtraTrials))break;
+   if(depth>0)extraTrials++;
+   const mark=checkpoint(),before=stock();
+   if(source()&&stock()>before&&search(depth+1))return true;
+   rollback(mark);
+  }
+  if(exhausted())return false;
+  const mark=checkpoint();
+  if(finish()&&stock()>=needed)return true;
+  rollback(mark);return false;
+ }
+ return search(0);
+}
+
 export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -109,37 +130,32 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    }
    const supply=data.itemSupply?.[item];
    if(!supply?.exists)return false;
-   for(const grant of arr(supply.researchGrants).slice(0,4)){
-    if(budget||visiting.has(grant.research)||active(grant.research))continue;
-    const n=session.history().length;
-    if(ensure(grant.research,depth+1)){
-     for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
-      if(!append(reward.step))break;
-      if(stock()>=count)return true;
-     }
+   const collect=predicate=>{
+    for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0&&predicate(x))){
+     if(!append(reward.step))break;
+     if(stock()>=count)break;
     }
-    rollback(n);
-   }
-   // Trigger only events with an indexed research award and fixed item reward.
-   // Keep the original event verifier authoritative; no standalone invented event.
-   for(const route of fixedSpecimenEventRoutes(data,item).slice(0,8)){
-    if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))continue;
-    if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))continue;
-    const n=session.history().length,script=route.script;
-    let ok=arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1));
-    if(ok&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active)){
+   };
+   const sources=[
+    ...arr(supply.researchGrants).slice(0,4).map(grant=>()=>{
+     if(budget||visiting.has(grant.research)||active(grant.research))return false;
+     if(!ensure(grant.research,depth+1))return false;
+     collect(()=>true);
+     return true;
+    }),
+    ...fixedSpecimenEventRoutes(data,item).slice(0,8).map(route=>()=>{
+     if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))return false;
+     if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))return false;
+     const script=route.script;
+     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
-     if(month===null)ok=false;
-     else if(month>w.month)ok=append({type:"advanceMonth",month,assumeContinuity:true});
-     if(ok&&append({type:"eventResearch",research:route.research,event:route.event,script:script.script,assumeOutcome:true})&&drain(null)){
-      for(const reward of (session.itemRewards?.()||[]).filter(x=>x.sourceType==='event'&&x.source===route.event&&Number(x.items?.[item])>0)){
-       if(!append(reward.step))break;
-       if(stock()>=count)return true;
-      }
-     }
-    }
-    rollback(n);
-   }
+     if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
+     if(!append({type:"eventResearch",research:route.research,event:route.event,script:script.script,assumeOutcome:true})||!drain(null))return false;
+     collect(x=>x.sourceType==='event'&&x.source===route.event);
+     return true;
+    })
+   ];
+   const finish=()=>{
    for(const recipe of arr(supply.manufacture).slice(0,6)){
     if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
@@ -157,6 +173,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     }
     rollback(n);
    }
+   if(stock()>=count)return true;
    const purchase=specimenPurchase(data,item,count-stock());
    if(purchase&&!budget){
     const n=session.history().length;
@@ -169,7 +186,9 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     }
     rollback(n);
    }
-   return stock()>=count;
+    return stock()>=count;
+   };
+   return combineSpecimenSources({stock,needed:count,checkpoint:()=>session.history().length,rollback,sources,finish,exhausted:()=>budget});
   }finally{acquiring.delete(item);}
  }
  function supplies(rule,id){
