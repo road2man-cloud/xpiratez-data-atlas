@@ -435,3 +435,26 @@ assert.equal(reservedRetry.kind,'conditional-replayed');
 assert.equal(reservedRetry.attempts,69);
 assert.equal(reservedRetry.visits,42);
 assert.equal(reservedRetry.choiceRetry.reservedPasses,1);
+
+// Shared live-candidate completion-trigger regression.
+{
+
+ const rd=(researchRules,itemSupply={})=>({researchRules,itemSupply,profiles:[],transformations:[],sourceItemIds:new Set(Object.keys(itemSupply)),meta:{source:{metadataSha256:'fixture'}}});
+ const root='STR_WAT_DO',guard='STR_RECRUIT_PEASANTS';
+ const d=rd({[root]:{cost:5},[guard]:{cost:5},Z:{cost:0,dependencies:[root],unlocks:['P']},P:{cost:0,requires:[guard],dependencies:['Z'],needItem:true,neededItem:'I'},T:{cost:5,dependencies:[root]}},{I:{}});
+ const s=newForwardSession(d);
+ for(const step of [{type:'research',id:root},{type:'research',id:guard},{type:'externalInputs',items:{I:1},functions:[],assumption:true,reason:'fixture stock'}])assert(s.append(step).ok);
+ assert(s.current().researched.has('Z'));assert(!s.current().researched.has('P'));
+ const r=produceLogicalResearchRoute('P',d,{newSession:()=>s,maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(r.kind,'conditional-replayed',r.reason);assert.equal(r.history.at(-1).step.id,'T');
+ assert(s.current().researched.has('P'));
+ const d2=rd({[root]:{cost:5,reenables:['GOAL'],unlocks:['SECRET']},CLOSE:{cost:5,dependencies:[root],disables:['GOAL']},GOAL:{cost:5,dependencies:[root]},SECRET:{cost:0,requires:['LOCKED'],dependencies:[root]},LOCKED:{cost:5,dependencies:['NEVER']},NEVER:{cost:5,dependencies:['NEVER']}});
+ const s2=newForwardSession(d2);for(const id of [root,'CLOSE'])assert(s2.append({type:'research',id}).ok);
+ const r2=produceLogicalResearchRoute('GOAL',d2,{newSession:()=>s2,maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(r2.kind,'conditional-replayed',r2.reason);assert(r2.history.some(h=>h.step.type==='repeatResearch'&&h.step.id===root));assert(s2.current().researched.has('GOAL'));
+ const d3=rd({[root]:{cost:5,reenables:['GOAL']},CLOSE:{cost:5,dependencies:[root],disables:['GOAL']},GOAL:{cost:5,dependencies:[root]}});
+ const s3=newForwardSession(d3);for(const id of [root,'CLOSE'])assert(s3.append({type:'research',id}).ok);
+ const r3=produceLogicalResearchRoute('GOAL',d3,{newSession:()=>s3,maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(r3.kind,'unresolved');assert(s3.current().disabled.has('GOAL'));assert.equal(s3.history().length,2);
+
+}

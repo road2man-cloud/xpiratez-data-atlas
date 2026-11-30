@@ -1,6 +1,6 @@
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-supply-2';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-shared-trigger-1';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261130-item-event-1';
@@ -35,17 +35,7 @@ export function forwardCandidates(index,w){
       conditional:award.conditional,eligibility:{kind:'free',...award,phase:token.phase},
       step:{type:'freeResearch',source:token.source,research:award.id,assumeOutcome:award.conditional}}));
   }
-  const result=[];
-  for(const [id,r] of Object.entries(rules)){
-    if(id==='STR_UNAVAILABLE'||!(r.cost>0))continue;
-    const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
-    if(gate.reasons.length)continue;
-    const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
-    result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
-      missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
-      ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
-      step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
-  }
+  const result=forwardLabCandidates(index,w);
   // Do not insert cost-zero flags as laboratory research. Automatic queues are
   // evaluated only by the existing verifier after a completion.
   function awards(map,kind){
@@ -66,6 +56,23 @@ export function forwardCandidates(index,w){
   }
   awards(data.eventResearchSources||data.researchEventSources,'event');
   awards(data.missionResearchSources,'mission');
+  return result;
+}
+// Shared with target-route acquisition; no second lab eligibility model.
+export function forwardLabCandidates(index,w){
+  if(w.pendingFree)return [];
+  const {rules,unlockers}=index;
+  const result=[];
+  for(const [id,r] of Object.entries(rules)){
+    if(id==='STR_UNAVAILABLE'||!(r.cost>0))continue;
+    const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
+    if(gate.reasons.length)continue;
+    const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
+    result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
+      missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
+      ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
+      step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
+  }
   return result;
 }
 export function newForwardSession(data,{contextual=false}={}){

@@ -1,7 +1,7 @@
 import {applySpecimenPurchase} from './specimen-supply.js?v=20261130-supply-2';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
-import {verifyCampaignSequence} from './campaign-proof.js?v=20261130-event-timeline-5';
+import {verifyCampaignSequence} from './campaign-proof.js?v=20261201-shared-trigger-1';
 import {initialState,bonusStats,STAT_KEYS} from './eligibility.js';
 import {eventScriptVerdict} from './event-chronology.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261105-campaign-context-1';

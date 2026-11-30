@@ -8,7 +8,7 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261201-free-tickets-1';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-shared-trigger-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -240,7 +240,7 @@ export function produceLogicalResearchRoute(target,data,options={}){
 }
 
 function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false}={}){
- const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
+ const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
  // This checks the external-supply model, not in-game impossibility.
@@ -479,37 +479,65 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   for(const method of out){const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);}
   return [...distinct.values()].sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
  }
- // Automatic research is produced by a real, approved completion, never
- // by a fabricated manual action for a zero-cost topic.
+ // The live explorer and target search consume the same laboratory candidates.
+ // A real completion can requeue a discovered zero-cost protected unlocker.
+ function runCompletionTrigger(id,preferred,accept,{sourceIds=[]}={}){
+  if(budget||session.current().pendingFree)return false;
+  const sourceSet=new Set(sourceIds),graph=closureGraph(rules);
+  function related(src){
+   if(sourceSet.has(src))return 0;
+   const seen=new Set([src]),q=[[src,0]];
+   for(let i=0;i<q.length&&i<128;i++){
+    const [topic,depth]=q[i];
+    if(topic===id||sourceSet.has(topic))return depth+1;
+    if(depth>=4)continue;
+    for(const next of graph.get(topic)||[])if(!seen.has(next)){seen.add(next);q.push([next,depth+1]);}
+   }
+   return 20;
+  }
+  const w=session.current(),candidates=[];
+  for(const c of forwardLabCandidates(forwardIndex,w)){
+   const src=c.id,r=rules[src],distance=related(src),direct=sourceSet.has(src);
+   if(src===id||visiting.has(src)&&!direct)continue;
+   if(distance===20&&(c.kind==='repeat'||r.repeatable||Object.keys(c.missing.items).length||c.missing.functions.length))continue;
+   if(!samplePossible(r,src))continue;
+   if(arr(r.disables).some(x=>x===id||visiting.has(x)&&x!==src))continue;
+   const missing=Object.keys(c.missing.items).length+c.missing.functions.length;
+   const score=distance*20+closurePenalty(src)+missing*4+arr(r.getOneFree).length+
+    Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5;
+   candidates.push({c,score});
+  }
+  candidates.sort((a,b)=>a.score-b.score||a.c.id.localeCompare(b.c.id,'en'));
+  const shortlist=candidates.slice(0,12),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(x=>x.c.id);
+  for(const {c} of rankResearchChoices(shortlist,key,choiceBias,x=>x.c.id)){
+   const n=session.history().length;
+   if(manual(c.id,preferred,c.kind==='repeat')&&accept())return noteChoice(key,c.id,alternatives,n);
+   rollback(n);if(budget)break;
+  }
+  return false;
+ }
  function activateAutomatic(id,preferred){
   if(active(id))return true;
   if(session.current().pendingFree)return false;
   const w=session.current(),rule=rules[id];
-  if(arr(rule?.requires).length){
-   if(!arr(rule.requires).every(active))return false;
-   const sources=(reverse.get(id)||[]).filter(x=>x.kind==="unlock"&&active(x.source)&&rules[x.source]?.cost>0&&!arr(rules[x.source].requires).length);
-   for(const source of sources){
-    const n=session.history().length;
-    if(manual(source.source,preferred,true)&&active(id))return true;
-    rollback(n);if(budget)break;
-   }
-   record("보호 자동 연구를 발생시키는 원천 재완료 경로 미해결: "+id);return false;
+  const sources=(reverse.get(id)||[]).filter(x=>x.kind==='unlock').map(x=>x.source);
+  if(!arr(rule.requires).every(d=>w.researched.has(d)))return false;
+  if(!arr(rule.dependencies).every(d=>w.researched.has(d))&&!sources.some(s=>w.researched.has(s)))return false;
+  if(runCompletionTrigger(id,preferred,()=>active(id),{sourceIds:sources}))return true;
+  record("자동 연구를 발생시키는 실제 완료·재완료 단계 미해결: "+id);return false;
+ }
+ // Already discovered reenablers are NOT guaranteed to be repeatable.
+ // Reopen only through a successful real completion, never a fabricated flag.
+ function runReenabler(source,target,depth,preferred){
+  const rule=rules[source],w=session.current();
+  if(!rule)return false;
+  if(!active(source)&&!rule.repeatable)return ensure(source,depth);
+  if(rule.cost>0&&!arr(rule.requires).length){
+   const c=forwardLabCandidates(forwardIndex,w).find(c=>c.id===source);
+   return !!c&&manual(source,preferred,c.kind==='repeat')&&!session.current().disabled.has(target);
   }
-  if(!arr(rule.dependencies).every(active)&&!(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source)))return false;
-  const candidates=Object.entries(rules).filter(([src,r])=>src!==id&&src!=="STR_UNAVAILABLE"&&!visiting.has(src)&&
-    !w.researched.has(src)&&!w.disabled.has(src)&&r.cost>0&&!r.repeatable&&!r.needItem&&
-    !arr(r.requires).length&&arr(r.requiresBaseFunc).every(f=>w.baseFunctions.has(f))&&
-    !arr(r.disables).some(x=>visiting.has(x)||x===id)&&
-    (arr(r.dependencies).every(active)||(reverse.get(src)||[]).some(x=>x.kind==="unlock"&&active(x.source))));
-  const score=([src,r])=>closurePenalty(src)+Number(!arr(r.unlocks).includes(id))*10+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5+arr(r.reenables).length*2+Number(!!r.lookup);
-  candidates.sort((a,b)=>score(a)-score(b)||a[0].localeCompare(b[0],"en"));
-  const shortlist=candidates.slice(0,6),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(([src])=>src);
-  for(const [src] of rankResearchChoices(shortlist,key,choiceBias,x=>x[0])){
-   const n=session.history().length;
-   if(manual(src,preferred)&&active(id))return noteChoice(key,src,alternatives,n);
-   rollback(n);if(budget)break;
-  }
-  record("자동 연구를 발생시키는 실제 완료 단계 미해결: "+id);return false;
+  if(rule.cost===0)return runCompletionTrigger(target,preferred,()=>!session.current().disabled.has(target),{sourceIds:[source]});
+  return false;
  }
  // Reopening a topic is not sufficient: the same recovery branch must
  // also leave an executable route to its completion (or desired payout).
@@ -588,14 +616,14 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   const start=session.history().length;visiting.add(id);
   try{
    if(session.current().disabled.has(id)){
-    const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&!active(x.source)&&!visiting.has(x.source));
+    const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&x.source!==id&&!visiting.has(x.source));
     // Ranking remains a hint; the forward session checks actual reopening.
     recovery.sort((a,b)=>closurePenalty(a.source)-closurePenalty(b.source));
     const key=choiceKey('reenable',id,preferred),alternatives=recovery.map(x=>x.source);
     for(const x of rankResearchChoices(recovery,key,choiceBias,x=>x.source)){
      if(budget)break;
      rollback(start);
-     if(!ensure(x.source,depth+1))continue;
+     if(!runReenabler(x.source,id,depth+1,preferred))continue;
      if(preferred&&active(preferred)&&!session.current().pendingFree)return noteChoice(key,x.source,alternatives,start);
      if(session.current().disabled.has(id)){
       record("재활성화 원천 이후에도 폐쇄 상태: "+id+" / "+x.source);continue;
