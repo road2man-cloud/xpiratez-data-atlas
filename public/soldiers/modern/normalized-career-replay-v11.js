@@ -64,22 +64,31 @@ export function matchesCareerIdentity(result,row){
  const order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
  return same(order,row.order)&&[p.current,p.cap].every(v=>Array.isArray(v)&&v.length===12&&v.every(Number.isSafeInteger));
 }
+// The same admission rule is used by browser repairs and cloud production.
+export function acceptsCareerRepair(result,row,original,rules){
+ if(result?.kind!=='conditional-replayed'||!matchesCareerIdentity(result,row))return false;
+ const repairChanges=arr(result.repairChanges),actions=result.history.map(x=>x.step);
+ return preservesOriginalActions(original,{kind:repairChanges.length?'repaired':'replayed',actions,repairChanges},rules||{});
+}
 export function tryNormalizedCareer(saved,row,original,data,{replay,contextual=true}={}){
  // A malformed or outdated shortcut must never prevent the original route
  // from being repaired by the current engine.
  try {
   if(!saved||!contextual||typeof replay!=='function'||!preservesOriginalActions(original,saved,data?.researchRules||{}))return null;
   const r=replay(saved.actions,data,{contextual});
-  if(r?.kind!=='conditional-replayed'||!matchesCareerIdentity(r,row))return null;
+  const result={...r,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':r?.scope,precomputed:true};
   // Always use the new projection, not the archived projection or a stored status.
-  return {...r,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':r.scope,precomputed:true};
+  return acceptsCareerRepair(result,row,original,data?.researchRules)?result:null;
  } catch {
   return null;
  }
 }
-export function visibleCareerResult(result,row){
+export function visibleCareerResult(result,row,{original=null,rules=null}={}){
  if(result?.kind!=='conditional-replayed')return result;
- if(matchesCareerIdentity(result,row))return result;
+ if(matchesCareerIdentity(result,row)){
+  if(original===null||acceptsCareerRepair(result,row,original,rules))return result;
+  return {...result,kind:'unresolved',careerProjection:null,reason:'복구 경로의 기존 행동·무료 지급 출처·캠페인 순서 보존 조건 불일치. 정상 경로로 표시하지 않습니다.'};
+ }
  return {...result,kind:'unresolved',careerProjection:null,reason:'현재 재생 결과의 출생처·최종 병종·시술 순서 또는 12능력치가 기존 행과 일치하지 않음. 원장 수치를 정상 경로로 표시하지 않습니다.'};
 }
 // Scope follows the original ledger membership for the existing complete

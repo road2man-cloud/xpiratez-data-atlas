@@ -99,3 +99,20 @@ test('closure repair delays closing research rather than moving the purchase or 
   assert.equal(result.repairActions[1],action);
  }
 });
+
+test('cloud and browser admit the same source-preserving repaired path',async()=>{
+ const {acceptsCareerRepair,tryNormalizedCareer,visibleCareerResult}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
+ const draw={type:'freeResearch',source:'DRAW',research:'AWARD',assumeOutcome:true};
+ const original=[lab('DRAW'),transform,draw];
+ const actions=[lab('DRAW'),draw,transform],repairChanges=[{kind:'moved',id:'AWARD',from:2,before:1,reason:'recorded-free-award-window'}];
+ const rules={DRAW:{cost:1,getOneFree:['AWARD']},AWARD:{cost:0}};
+ const saved={kind:'repaired',actions,repairChanges};
+ const row={origin:'P',body:'B',order:['T']};
+ const result={kind:'conditional-replayed',history:actions.map(step=>({step})),careerProjection:{origin:'P',body:'B',current:Array(12).fill(10),cap:Array(12).fill(20)}};
+ assert.equal(acceptsCareerRepair({...result,repairChanges},row,original,rules),true);
+ assert.equal(tryNormalizedCareer(saved,row,original,{researchRules:rules},{replay:()=>result})?.precomputed,true);
+ assert.equal(acceptsCareerRepair({...result,repairChanges:[{...repairChanges[0],reason:'unrecorded'}]},row,original,rules),false);
+ assert.equal(acceptsCareerRepair({...result,repairChanges}, {...row,body:'OTHER'},original,rules),false);
+ const broken={...result,history:[{step:actions[0]},{step:{...draw,research:'OTHER'}},{step:transform}],repairChanges};
+ assert.equal(visibleCareerResult(broken,row,{original,rules}).kind,'unresolved');
+});

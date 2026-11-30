@@ -20,7 +20,7 @@ const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness,readCanoni
 const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v171.js');
 const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
 const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
-const {tryNormalizedCareer,visibleCareerResult,matchesCareerIdentity}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
+const {tryNormalizedCareer,visibleCareerResult,acceptsCareerRepair}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
 const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute,projectReplayedCareer}=await import('../public/soldiers/modern/logical-research-route.js');
 const {newForwardSession}=await import('../public/research-v2/forward/forward-core.js');
 const {completionEvidence}=await import('../public/soldiers/modern/research-completion-view-v6.js');
@@ -164,7 +164,13 @@ for(const r of eligible){
 const score=r=>Array.isArray(r.cap)?r.cap.reduce((n,x)=>n+(Number.isFinite(x)?x:0),0):0;
 const pair=r=>JSON.stringify([r.origin,r.body]);
 const covered=new Set(eligible.filter(r=>rows[r.key]).map(pair));
-const fresh=pending.filter(r=>!attempts[r.key]),retry=pending.filter(r=>attempts[r.key]);
+// Old-engine failures are not proof of impossibility. Reserve a repair
+// lane for them rather than spending every batch on already-valid candidates.
+const priorRepairKeys=new Set(pending.filter(r=>packs.some(p=>{
+ const a=p.attempts?.[r.key];return match(r,a)&&['unresolved','projectionMismatch'].includes(a.kind);
+})).map(r=>r.key));
+summary.priorRepairCandidates=priorRepairKeys.size;summary.priorRepairAttempted=0;summary.priorRepairAccepted=0;
+const fresh=pending.filter(r=>!attempts[r.key]&&!priorRepairKeys.has(r.key)),retry=pending.filter(r=>attempts[r.key]&&!priorRepairKeys.has(r.key));
 function grouped(list){
  const groups=new Map();
  for(const r of list){
@@ -181,14 +187,15 @@ function grouped(list){
  return out;
 }
 const ogre=grouped(fresh.filter(r=>priority(r)===0)),other=grouped(fresh.filter(r=>priority(r)!==0));
-const retryQueue=grouped(retry);
-// In each cycle, one Ogre and two other routes, plus a bounded old failure
-// retry when available. Once a lane is empty its budget goes to the others.
-let oi=0,ni=0,ri=0,cycle=0;
-while(oi<ogre.length||ni<other.length||ri<retryQueue.length){
+const retryQueue=grouped(retry),repairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)));
+// One known broken route, one Ogre and two other candidates per cycle.
+// Same-engine failures still obey the existing retry policy.
+let oi=0,ni=0,ri=0,pi=0,cycle=0;
+while(pi<repairQueue.length||oi<ogre.length||ni<other.length||ri<retryQueue.length){
+ if(pi<repairQueue.length)queue.push(repairQueue[pi++]);
  if(oi<ogre.length)queue.push(ogre[oi++]);
  for(let n=0;n<2&&ni<other.length;n++)queue.push(other[ni++]);
- if(ri<retryQueue.length&&(++cycle%8===0||oi>=ogre.length&&ni>=other.length))queue.push(retryQueue[ri++]);
+ if(ri<retryQueue.length&&(++cycle%8===0||pi>=repairQueue.length&&oi>=ogre.length&&ni>=other.length))queue.push(retryQueue[ri++]);
 }
 summary.initialCoveredPairs=covered.size;
 summary.totalPairs=new Set(eligible.map(pair)).size;
@@ -215,8 +222,8 @@ function begin(r){
  if(started.size>=maxRows)return false;
  started.add(r.key);return true;
 }
-function accept(r,result){
- result=visibleCareerResult(result,r);
+function accept(r,result,original){
+ result=visibleCareerResult(result,r,{original,rules:prepared.researchRules});
  if(result.kind!=='conditional-replayed')return false;
  const steps=result.history.map(x=>x.step),projection=result.careerProjection;
  const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);
@@ -224,18 +231,19 @@ function accept(r,result){
  const repairChanges=result.repairChanges||[],kind=repairChanges.length?'repaired':'replayed';
  rows[r.key]={hash:r.hash,origin:r.origin,body:r.body,order,kind,projection,actions:steps,repairChanges,...completionFields(result.history)};
  delete attempts[r.key];summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
+ if(priorRepairKeys.has(r.key)&&kind==='repaired')summary.priorRepairAccepted++;
  return true;
 }
 function counted(r){summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;}
 const scanMs=Math.min(60000,Math.floor(maxMs/5)),scanRows=Math.floor(maxRows/2);
 for(const r of queue){
  if(summary.directScanned>=scanRows||Date.now()-start>=scanMs)break;
- if(candidateFor(r)||attempts[r.key]||!begin(r))continue;
+ if(priorRepairKeys.has(r.key)||candidateFor(r)||attempts[r.key]||!begin(r))continue;
  summary.directScanned++;
  try{
   const actions=await input(r);if(!Array.isArray(actions))continue;
   const direct=replayWithPrefix(actions,prepared,{contextual:true});
-  if(accept(r,direct)){counted(r);summary.directAccepted++;continue;}
+  if(accept(r,direct,actions)){counted(r);summary.directAccepted++;continue;}
   directMisses.add(r.key);
   // Cache only a small number of original ledgers, not large world snapshots.
   if(directInputs.size<32)directInputs.set(r.key,actions);
@@ -245,7 +253,7 @@ for(const r of queue){
  if(Date.now()-start>=maxMs)break;
  if(rows[r.key])continue;
  if(!begin(r))continue;
- counted(r);
+ counted(r);if(priorRepairKeys.has(r.key))summary.priorRepairAttempted++;
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
   const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
@@ -257,10 +265,10 @@ for(const r of queue){
    const direct=replayWithPrefix(actions,prepared,{contextual:true});
    if(direct.kind==='conditional-replayed')result=direct;
   }
-  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true,acceptRepair:candidate=>matchesCareerIdentity(candidate,r)});
-  result=visibleCareerResult(result,r);
+  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
+  result=visibleCareerResult(result,r,{original:actions,rules:prepared.researchRules});
   if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
-  if(!accept(r,result)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
+  if(!accept(r,result,actions)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
  }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }

@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test all original ledger reconstructions
-        run: node --test tools/test-career-original-ledger-extension.mjs
+        run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
       - name: Produce canonical normalized action sequences
         env:
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
