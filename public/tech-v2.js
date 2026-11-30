@@ -74,8 +74,12 @@
       const td=elt(tr,'td','');elt(td,'pre',label(value));$('detail-fields').appendChild(tr);
     }
     $('detail-links').replaceChildren();
+    // The chronological route is the primary detail, not another relation list.
+    const chronologyHost=elt($('detail-links'),'section','','relation');
+    chronologyHost.setAttribute('aria-label','공통 시간순 연구경로');
+    chronologyHost.textContent='공통 연구경로 준비 중…';
     if(kind==='research'){
-      const forwardLink=elt($('detail-links'),'a','이 연구까지 정방향 재생하기');
+      const forwardLink=elt($('detail-links'),'a','이 시간순 경로를 재생하고 이어서 연구하기');
       forwardLink.href='./forward/?target='+encodeURIComponent(row.id);
       forwardLink.className='link-chip';
     }
@@ -84,9 +88,11 @@
       plannerLink.href='./planner/?id='+encodeURIComponent(row.id);
       plannerLink.className='link-chip';
     }
+    const relations=elt($('detail-links'),'details','','relation');
+    elt(relations,'summary','원본 선행·후속·아이템·제조 관계 (실행 순서 아님)');
     for(const [relation,refs] of Object.entries(row.links)){
       if(!Array.isArray(refs)||!refs.length)continue;
-      const wrap=elt($('detail-links'),'div','', 'relation');
+      const wrap=elt(relations,'div','', 'relation');
       elt(wrap,'strong',relation+': ');
       for(const ref of refs.slice(0,100)){
         const url=routeFor(ref,relation);
@@ -97,9 +103,9 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    const chronologyHost=elt($('detail-links'),'section','','relation');
     import(new URL('tech-research-chronology.js?v=20261201-canonical-target-1',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected)return;
+      chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
         ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind,initiallyOpen:true});
     }).catch(e=>{if(chronologyHost.isConnected)chronologyHost.textContent='미해결 연구경로: '+e.message;});
