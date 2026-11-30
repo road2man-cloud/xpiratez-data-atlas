@@ -60,20 +60,47 @@ const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null),carryover=Object.create(null);
 const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0,revalidated:0,revalidationRejected:0,revalidationDeferred:0};
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
-let prior=null;
-if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
+// Merge checkpoints from main and recent successful/partially published cloud
+// artifacts. A carryover is only a candidate, even if its container's engine
+// fingerprint is current. Never promote it without replay.
+const prior={rows:Object.create(null),attempts:Object.create(null)},priorRanks=new Map();
+const eligibleByKey=new Map(eligible.map(r=>[r.key,r]));
+const inputPacks=[];
+for(const file of [...new Set(process.argv.slice(3).filter(Boolean))]){
+ try{
+  const p=JSON.parse(gunzipSync(await readFile(resolve(file))));
+  if(p.schema!==schema||p.sourceMetadataSha256!==metadata||JSON.stringify(p.sourceHashes)!==JSON.stringify(modern.meta.source.rules))continue;
+  let candidates=0;
+  for(const [collection,isAccepted] of [[p.rows,true],[p.carryover,false]]){
+   for(const [key,v] of Object.entries(collection||{})){
+    const r=eligibleByKey.get(key);
+    if(!r||!match(r,v)||!Array.isArray(v.actions)||!Array.isArray(v.repairChanges)||!v.projection||!['replayed','repaired'].includes(v.kind))continue;
+    const rank=isAccepted?(p.fingerprint===fingerprint?3:2):1;
+    if(rank>(priorRanks.get(key)||0)){prior.rows[key]=v;priorRanks.set(key,rank);candidates++;}
+   }
+  }
+  if(p.fingerprint===fingerprint)for(const [key,v] of Object.entries(p.attempts||{})){
+   const r=eligibleByKey.get(key);
+   if(r&&match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind)&&(v.tries||0)>(prior.attempts[key]?.tries||0))prior.attempts[key]=v;
+  }
+  inputPacks.push({source:p.sourceCommit||null,candidates});
+ }catch(e){console.log('No reusable prior pack:',file,e.message);}
+}
+summary.priorPacks=inputPacks.length;
+summary.priorCandidates=priorRanks.size;
+console.log(JSON.stringify({priorPacks:inputPacks,priorCandidates:summary.priorCandidates}));
 for(const r of eligible){
- const old=prior?.rows?.[r.key],failure=prior?.attempts?.[r.key];
- if(prior?.fingerprint===fingerprint&&match(r,old)&&Array.isArray(old.actions)&&old.projection&&['replayed','repaired'].includes(old.kind)){
+ const old=prior.rows[r.key],failure=prior.attempts[r.key];
+ if(priorRanks.get(r.key)===3){
   rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
- }else if(prior?.fingerprint===fingerprint&&match(r,failure)&&['unresolved','unavailable','projectionMismatch'].includes(failure.kind)){
+ }else if(failure){
   attempts[r.key]=failure;summary.reusedFailures++;
  }
 }
 // Revalidate prior successes separately from the expensive repair budget.
 const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
 const candidateFor=r=>{
- const v=prior?.rows?.[r.key]||prior?.carryover?.[r.key];
+ const v=prior.rows[r.key];
  return match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['replayed','repaired'].includes(v.kind)?v:null;
 };
 for(const r of eligible){
@@ -122,7 +149,7 @@ for(const r of queue){
  try{
   const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
-  const old=prior?.rows?.[r.key];
+  const old=prior.rows[r.key];
   if(match(r,old)&&Array.isArray(old.actions)&&Array.isArray(old.repairChanges)){
    result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayLogicalResearchRoute,contextual:true});
   }
@@ -142,6 +169,8 @@ summary.failed=Object.keys(attempts).length;
 summary.remaining=summary.eligible-summary.accepted-summary.failed;
 summary.notNormalized=summary.eligible-summary.accepted;
 summary.carryover=Object.keys(carryover).length;
+summary.knownCandidates=summary.accepted+summary.carryover;
+summary.ogreCarryover=eligible.filter(r=>priority(r)===0&&carryover[r.key]).length;
 summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
 const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};

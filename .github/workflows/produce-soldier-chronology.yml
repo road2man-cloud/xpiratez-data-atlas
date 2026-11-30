@@ -34,6 +34,7 @@ jobs:
         run: node --test tools/test-career-original-ledger-extension.mjs
       - name: Produce canonical normalized action sequences
         env:
+          GH_TOKEN: ${{ github.token }}
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
           ATLAS_NORMALIZE_MAX_MS: '300000'
         run: |
@@ -46,7 +47,24 @@ jobs:
           elif git cat-file -e "origin/gh-pages:$file" 2>/dev/null; then
             git show "origin/gh-pages:$file" > "$prior"
           fi
-          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$prior"
+          prior_paths=()
+          if [ -s "$prior" ]; then prior_paths+=("$prior"); fi
+          # Recover output from runs which completed production but could not
+          # commit because main advanced. The first full Ogre batch is retained.
+          mapfile -t runs < <(gh run list --repo "$GITHUB_REPOSITORY" --workflow produce-soldier-chronology.yml --branch main --status completed --limit 5 --json databaseId --jq '.[].databaseId')
+          runs+=(46441525534)
+          declare -A seen
+          for id in "${runs[@]}"; do
+            if [[ ! "$id" =~ ^[0-9]+$ ]] || [[ -n "${seen[$id]:-}" ]] || [[ "$id" == "$GITHUB_RUN_ID" ]]; then continue; fi
+            seen[$id]=1
+            dir="$RUNNER_TEMP/soldier-prior-$id"
+            mkdir -p "$dir"
+            if timeout 75s gh run download "$id" --repo "$GITHUB_REPOSITORY" --name soldier-career-normalized --dir "$dir"; then
+              pack="$dir/soldier-career-normalized-v1.json.gz"
+              if [ -s "$pack" ]; then prior_paths+=("$pack"); fi
+            fi
+          done
+          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "${prior_paths[@]}"
       - name: Preserve produced action data even if deployment is blocked
         uses: actions/upload-artifact@v4
         with:
@@ -69,9 +87,11 @@ jobs:
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            # A concurrent writer's pack or changed original data must not be overwritten.
-            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz public/soldiers/modern/logical-research-route.js public/soldiers/modern/normalized-career-replay-v11.js public/branch-soldier-atlas-career-core.js public/research-v2/forward public/research-methods-v173.js; then
-              echo "Source inputs changed; produced pack retained as artifact."
+            # Reject competing data writers and changed original source data.
+            # Engine-only changes are safe: the pack retains its fingerprint,
+            # and both the table and next producer replay against current rules.
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz; then
+              echo "Original data or checkpoint changed; recover the produced pack from artifacts in the next batch."
               exit 0
             fi
             if [ "$(git rev-parse "$parent:$file" 2>/dev/null || true)" = "$blob" ]; then exit 0; fi
