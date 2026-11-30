@@ -758,12 +758,19 @@ export function getLogicalResearchRoute(data,id,catalog=null){
    // Use the replay session's final state, not a second reconstruction of
    // completion/closure deltas from the presentation chronology.
    if(replay.kind==='conditional-replayed'&&replay.activeResearch?.includes(id))result={...replay,target:id,remaining:[],precomputed:true};
+   else if(replay.kind==='unresolved'&&Array.isArray(seed.steps)&&seed.steps.length<=128){
+    // Repair stale order using the existing replay-based repair functions.
+    const repaired=repairClosedResearchWindow(seed.steps,cache.prepared,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3})||
+      repairDeferredResearch(seed.steps,cache.prepared,{contextual:false,maxTrials:12,maxMoves:3});
+    if(repaired?.kind==='conditional-replayed'&&repaired.activeResearch?.includes(id)&&
+       initialGroupSeedAllowed({steps:repaired.repairActions},cache.prepared))result={...repaired,target:id,remaining:[],precomputed:true};
+   }
   }
   if(result){
    const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
    const initial=review(result);
    if(initial.upgradeableUnits){
-    const upgraded=upgradeSeedSupply(seed.steps,input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
+    const upgraded=upgradeSeedSupply(result.repairActions||seed.steps,input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
     if(upgraded&&review(upgraded).externalUnits<initial.externalUnits)result=upgraded;
     const remaining=review(result);
     if(remaining.firstFiniteAt!==null||remaining.upgradeableUnits){
