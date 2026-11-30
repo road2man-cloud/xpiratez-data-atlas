@@ -1,4 +1,5 @@
-import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-gate-repair-6';
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-2';
+import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-2';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
@@ -67,6 +68,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   el(host,'p','저장된 시간순 경로를 탐색합니다. 경로 생산과 실제 게임 인증은 다르며 미탐색 분기는 불가능 판정이 아닙니다.');
   const unifiedHost=el(host,'section');
   const sources=field(host,'생산 묶음','select');
+  opt(sources,'four-roots','초기 4개 통합 · 일반 + SHOP 조건부');
   opt(sources,'root-routes-fixed-specimen-001.json','고정 보상 표본 대체 경로 · 12노드');
   opt(sources,'root-routes-event-independent-001.json','독립 이벤트 복구 경로 · 11노드');
   opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
@@ -90,7 +92,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   el(specimenPanel,'h3','표본 연구 목표 바로가기');
   const specimenSelect=field(specimenPanel,'표본 연구','select');
   const specimenInfo=el(specimenPanel,'p');
-  const stats=el(controls,'p'),detail=el(controls,'div');
+  const stats=el(controls,'p'),treeView=el(controls,'section'),detail=el(controls,'div');
   const replay=btn(controls,'선택한 노드까지 실제 재생 후 자유 탐색',()=>{
     try{
       const tree=currentTree(),id=Number(nodeSelect.value);
@@ -123,6 +125,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     const tree=currentTree(),id=nodeSelect.value===''?-1:Number(nodeSelect.value),n=tree?.nodes[id];
     const held=n&&isHeld(tree,id);
     replay.disabled=!n||held;
+    renderProducedRootChoices(treeView,pack,rootSelect.value,id,jump,name,{isHeld:node=>isHeld(tree,node),showHeld:showHeld.checked});
     if(!tree)return;
     const counts={};for(const x of tree.nodes)for(const c of x.choices)counts[c.status]=(counts[c.status]||0)+1;
     stats.textContent=label(tree.root.id)+' · '+(tree.rootStatus==='blocked-root'?'시작 조건 미충족':tree.rootStatus==='produced'?'생산됨':'미생산')+
@@ -192,16 +195,23 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
         if(!n||!n.trace.added.includes(selection.research)||isHeld(t,selection.node))throw Error('통합 인덱스 대상이 원본과 불일치하거나 보류됨');
       }
       pack=candidate;rootSelect.replaceChildren();search.value='';showHeld.checked=false;
-      for(const r of pack.roots)opt(rootSelect,r.root.id,label(r.root.id)+' ('+r.nodes.length+'노드)');
+      for(const id of [...new Set([...START_ROOTS,...pack.roots.map(r=>r.root.id)])]){const r=pack.roots.find(x=>x.root.id===id);opt(rootSelect,id,label(id)+' ('+(r?r.nodes.length+'노드':'이 묶음 미생산')+')');}
       const first=pack.roots.find(r=>r.nodes.length);
       if(selection)rootSelect.value=selection.root;else if(first)rootSelect.value=first.root.id;
       controls.hidden=false;fillSpecimens();fillNodes(selection?.node);
       status.textContent=source+' · '+pack.roots.reduce((a,r)=>a+r.nodes.length,0)+'노드 · 생산기 '+(pack.engineRevision||'미표기')+' · 미완결 데이터';
     }catch(e){if(mine===ticket)status.textContent='불러오기 실패: '+e.message+(pack?' · 이전 묶음 유지':'');}
   }
-  const loadSelected=(selection=null)=>load(fetch('./generated/'+sources.value,{cache:'no-cache'}).then(r=>{
-    if(!r.ok)throw Error('HTTP '+r.status+' — 아직 게시되지 않았다면 파일로 불러오세요.');return r.json();
-  }),sources.value,selection);
+  const getPack=file=>fetch('./generated/'+file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' · '+file);return r.json();});
+  const loadSelected=(selection=null)=>{
+    if(sources.value!=='four-roots')return load(getPack(sources.value),sources.value,selection);
+    return load(Promise.all([getPack('root-routes-batch-004.json'),getPack('root-routes-shop-001.json')]).then(([a,b])=>{
+      validateRootPack(a,data);validateRootPack(b,data);
+      const shop=b.roots.find(r=>r.root.id==='STR_INSPECT_MACHINERY'&&r.nodes.length);
+      if(!shop)throw Error('SHOP 시작 경로 미생산');
+      return {...a,engineRevision:'batch-004 + shop-001',roots:a.roots.map(r=>r.root.id===shop.root.id?shop:r),exhaustive:false};
+    }),'초기 4개 통합',selection);
+  };
   const loadButton=btn(host,'선택 묶음 불러오기',()=>loadSelected());
   const file=field(host,'생산 JSON 파일','input');file.type='file';file.accept='.json,application/json';
   // Keep loading controls before the explorer.
