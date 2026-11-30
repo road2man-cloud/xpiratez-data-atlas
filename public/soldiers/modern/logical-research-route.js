@@ -1103,6 +1103,47 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
  return null;
 }
 
+// Move a recorded free award into its pending window without inventing a
+// draw, deleting an action, or changing the recorded outcome. Only move a
+// unique matching payout before the next occurrence of the same source.
+export function repairDeferredFreeAwards(actions,data,{contextual=true,maxMoves=12,returnProgress=false}={}){
+ if(!Array.isArray(actions)||!actions.length)return null;
+ const seq=actions.map((action,index)=>({action,index})),changes=[];
+ let result=replayLogicalResearchRoute(actions,data,{contextual});
+ const initialAt=result.failedAt||0;
+ for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
+  const at=result.failedAt-1;
+  if(at<1||at>=seq.length||result.history?.length!==at)break;
+  // Rebuild the exact accepted prefix to read its pending payout state.
+  const session=newForwardSession(data,{contextual});
+  let ok=true;
+  for(let i=0;i<at;i++)if(!session.append(seq[i].action).ok){ok=false;break;}
+  const pending=ok?session.current().pendingFree:null;
+  if(!pending)break;
+  const matches=[];
+  for(let j=at+1;j<seq.length;j++){
+   const a=seq[j].action;
+   if(a.type==='campaignContext'||(['research','repeatResearch'].includes(a.type)&&a.id===pending.source)||
+      (['eventResearch','missionResearch','freeResearch'].includes(a.type)&&a.research===pending.source))break;
+   if(a.type==='freeResearch'&&a.source===pending.source)matches.push(j);
+  }
+  if(matches.length!==1)break;
+  const from=matches[0],candidate=seq[from],a=candidate.action;
+  // Receipt sourceIndex is positional; do not shift an action referenced
+  // by an original receipt unless the index remains exactly unchanged.
+  if(seq.some(({action:x})=>x.type==='collectItemReward'&&
+     Number.isInteger(x.sourceIndex)&&x.sourceIndex>=at&&x.sourceIndex<=from))break;
+  if(!session.append(a).ok)break;
+  const next=seq.slice();next.splice(from,1);next.splice(at,0,candidate);
+  const replay=replayLogicalResearchRoute(next.map(x=>x.action),data,{contextual});
+  if(replay.kind!=='conditional-replayed'&&!(replay.failedAt>at+1))break;
+  changes.push({kind:'moved',id:a.research,from:candidate.index,before:seq[at].index,reason:'recorded-free-award-window'});
+  seq.splice(0,seq.length,...next);result=replay;
+ }
+ if(!changes.length||result.kind!=='conditional-replayed'&&(!returnProgress||result.failedAt<=initialAt))return null;
+ return {...result,scope:'repaired-ledger',repairChanges:changes,repairActions:seq.map(x=>x.action),originalPositions:seq.map(x=>x.index)};
+}
+
 // Recover the research window that actually closed in the replay, including
 // closures caused by automatic research. Do not infer a closure from an edge
 // alone. Never reorder recruits, transformations, events or random grants.
@@ -1205,6 +1246,11 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
  const reorderCandidates=[];
+ try{
+  const awards=repairDeferredFreeAwards(actions,data,{contextual,returnProgress:true});
+  if(awards?.kind==='conditional-replayed')return awards;
+  if(awards)reorderCandidates.push(awards);
+ }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original,returnProgress:true});
   if(recovered?.kind==='conditional-replayed')return recovered;
