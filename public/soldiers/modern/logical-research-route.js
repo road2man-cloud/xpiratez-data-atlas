@@ -760,10 +760,85 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
  return null;
 }
 
+// Recover the research window that actually closed in the replay, including
+// closures caused by automatic research. Do not infer a closure from an edge
+// alone. Never reorder recruits, transformations, events or random grants.
+export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4}={}){
+ if(!Array.isArray(actions)||!actions.length)return null;
+ const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
+ const reverse=researchMethodIndex(rules);
+ const initial=initialReplay||replay(actions,data,{contextual});
+ if(initial.kind==='conditional-replayed')return null;
+ const isPlainLab=a=>{
+  const r=rules[a?.id];
+  return a?.type==='research'&&typeof a.id==='string'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup;
+ };
+ // Do not move the closing action away from its own free/lookup/repeat
+ // block. Automatic closures without a draw remain subject to full replay.
+ const mayMove=(seq,from,to)=>isPlainLab(seq[from]?.action)&&
+  !seq.slice(Math.min(from,to),Math.max(from,to)+1).some(x=>x.action.type==='campaignContext')&&
+  !seq.slice(from+1,from+2).some(x=>x.action.type==='freeResearch'&&x.action.source===seq[from].action.id);
+ function goals(step){
+  const found=new Set();
+  let roots=[];
+  if(step.type==='research'||step.type==='repeatResearch'){
+   roots=[step.id,...arr(rules[step.id]?.dependencies)];
+  }else if(step.type==='transform')roots=arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
+  else if(step.type==='recruit')roots=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
+  else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];roots=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+  else if(['freeResearch','eventResearch','missionResearch'].includes(step.type))roots=[step.research];
+  function walk(id){if(typeof id!=='string'||found.has(id)||found.size>=128)return;found.add(id);for(const x of arr(rules[id]?.dependencies))walk(x);for(const x of reverse.get(id)||[])if(x.kind==='unlock')walk(x.source);}
+  for(const id of roots)walk(id);return found;
+ }
+ const sequence=actions.map((action,index)=>({action,index}));
+ const seen=new Set([sequence.map(x=>x.index).join(',')]);let trials=0;
+ let beam=[{sequence,result:initial,changes:[]}];
+ for(let depth=0;depth<maxMoves&&beam.length&&trials<maxTrials;depth++){
+  const nextBeam=[];
+  for(const state of beam){
+   const seq=state.sequence,at=state.result.failedAt-1,step=seq[at]?.action;
+   if(!step||at<1||state.result.history?.length!==at)continue;
+   const target=goals(step),closedAt=new Map();
+   for(const [i,row] of state.result.history.entries()){
+    const t=row.trace||{};
+    for(const id of [...arr(t.closed),...arr(t.removed)])closedAt.set(id,i);
+    for(const id of [...arr(t.reopened),...arr(t.added)])if(!arr(t.closed).includes(id)&&!arr(t.removed).includes(id))closedAt.delete(id);
+   }
+   const cuts=[...new Set([...target].filter(id=>closedAt.has(id)).map(id=>closedAt.get(id)))].sort((a,b)=>b-a);
+   const moves=[];
+   for(const cut of cuts){
+    // Complete the failed ordinary lab research while the gate is open.
+    if(plainMovableResearch(step,rules)&&mayMove(seq,at,cut))moves.push([at,cut,cut,'before-closure']);
+    // Alternatively postpone the closing research until after the blocked
+    // action. All other original actions keep their relative order.
+    if(mayMove(seq,cut,at))moves.push([cut,at,at,'delay-closure']);
+   }
+   for(const [from,to,cut,why] of moves){
+    if(trials>=maxTrials)break;
+    const candidate=seq.slice(),[moved]=candidate.splice(from,1);candidate.splice(to,0,moved);
+    const key=candidate.map(x=>x.index).join(',');if(seen.has(key))continue;seen.add(key);trials++;
+    const steps=candidate.map(x=>x.action),result=replay(steps,data,{contextual});
+    const changes=[...state.changes,{kind:'moved',id:moved.action.id,from:moved.index,before:candidate[to+1]?.index??actions.length,closureAt:seq[cut]?.index,reason:why}];
+    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger'};
+    // Keep bounded alternative branches, including equal-length prefixes
+    // when two independent closures must be postponed together.
+    if(result.failedAt>=at&&result.history?.length>=at-1)nextBeam.push({sequence:candidate,result,changes});
+   }
+  }
+  nextBeam.sort((a,b)=>(b.result.failedAt||0)-(a.result.failedAt||0)||a.changes.length-b.changes.length);
+  beam=nextBeam.slice(0,beamWidth);
+ }
+ return null;
+}
+
 export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
+ try{
+  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original});
+  if(recovered)return recovered;
+ }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const moved=repairDeferredResearch(actions,data,{contextual});
   if(moved)return moved;
