@@ -867,16 +867,21 @@ function routeCache(data,catalog){
 }
 // Reuse immutable prefixes from the canonical seed pack only after current
 // forward replay. The index is a hint, not proof of a completed research.
-export function indexedResearchPrefixes(pack,id,metadata,{maxActions=256,maxCandidates=3}={}){
+export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCandidates=3,maxTotalActions=1024}={}){
  const index=pack?.prefixIndex;
  if(!metadata||pack?.sourceMetadataSha256!==metadata||index?.sourceMetadataSha256!==metadata||
     index.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||index.sourceVersion!==pack.sourceVersion)return [];
  const rows=index.rows?.[id];
  if(!Array.isArray(rows))return [];
  const result=[];
- for(const entry of rows.slice(0,maxCandidates)){
+ let total=0;
+ for(const entry of rows){
+  if(result.length>=maxCandidates)break;
+  if(!entry||typeof entry.source!=='string')continue;
   const steps=pack.rows?.[entry.source]?.steps;
   if(!Array.isArray(steps)||!Number.isSafeInteger(entry.end)||entry.end<1||entry.end>steps.length||entry.end>maxActions)continue;
+  if(total+entry.end>maxTotalActions)continue;
+  total+=entry.end;
   result.push({source:entry.source,steps:steps.slice(0,entry.end)});
  }
  return result;
