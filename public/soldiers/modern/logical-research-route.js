@@ -332,8 +332,13 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
       if(rule.needItem&&(rule.neededItem||grant.research)===item&&Number(w.items[item]||0)<1)return false;
       return manual(grant.research,null,c.kind==='repeat');
      };
-     if(active(grant.research)||rule.repeatable){if(!runGrant())return false;}
-     else if(!ensure(grant.research,depth+1))return false;
+     // A repeatable topic may still be undiscovered and have unmet gates.
+     // Try its available completion, then establish its initial prerequisites.
+     const checkpoint=session.history().length;
+     if(!runGrant()){
+      rollback(checkpoint);
+      if(active(grant.research)||!ensure(grant.research,depth+1))return false;
+     }
      collect(()=>true);
      if(stock()<count&&active(grant.research)&&runGrant())collect(()=>true);
      return true;
@@ -927,6 +932,8 @@ export function getLogicalResearchRoute(data,id,catalog=null){
     // Do not move receipt-bearing ledgers: their source action indices are immutable.
     if(replay.kind==='unresolved'&&!seed.steps.some(step=>step.type==='collectItemReward')){
      const repairs=[
+      // Preserve the recorded free outcome before trying a newly chosen draw.
+      ()=>repairDeferredFreeAwards(seed.steps,input,{contextual:false,maxMoves:6}),
       ()=>repairClosedResearchWindow(seed.steps,input,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3}),
       ()=>repairDeferredResearch(seed.steps,input,{contextual:false,maxTrials:12,maxMoves:3})
      ];
@@ -973,14 +980,21 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   }
   // Existing target details, single-goal milestones and acquisition screens
   // all use this same route. Never combine independently completed flags.
-  if(!result){
-   const input=cache.prepared;
-   for(const candidate of indexedResearchPrefixes(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256)){
-    const replay=replayLogicalResearchRoute(candidate.steps,input,{contextual:false});
-    if(replay.kind!=='conditional-replayed'||!replay.activeResearch?.includes(id))continue;
-    if(reviewSeedSupply(replay.history,input,indexedFiniteSupply).firstFiniteAt!==null)continue;
-    result={...replay,target:id,remaining:[],precomputed:true,prefixSource:candidate.source};
-    break;
+  {
+   const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
+   let current=result?review(result):null;
+   // A valid but assumption-heavy direct seed must not mask an existing
+   // prefix that establishes the same active target with fewer unknown items.
+   if(!result||current.externalUnits>0||current.firstFiniteAt!==null){
+    for(const candidate of indexedResearchPrefixes(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256)){
+     const replay=replayLogicalResearchRoute(candidate.steps,input,{contextual:false});
+     if(replay.kind!=='conditional-replayed'||!replay.activeResearch?.includes(id))continue;
+     const checked=review(replay);
+     if(checked.firstFiniteAt!==null)continue;
+     if(result&&current.firstFiniteAt===null&&checked.externalUnits>=current.externalUnits)continue;
+     result={...replay,target:id,remaining:[],precomputed:true,prefixSource:candidate.source};current=checked;
+     if(!checked.externalUnits)break;
+    }
    }
   }
   if(result){
