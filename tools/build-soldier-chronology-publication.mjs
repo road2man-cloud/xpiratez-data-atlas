@@ -122,10 +122,33 @@ const validCandidate=(r,v)=>match(r,v)&&Array.isArray(v.actions)&&Array.isArray(
 // Older V2 packs can contain successful action sequences but no completion
 // index. Reuse those actions as candidates, not as completed index entries.
 const hasCompletionFields=v=>Array.isArray(v?.completionIds)&&v.completionIds.every(id=>typeof id==='string'&&id.length>0)&&typeof v.completionUncertain==='boolean';
-const candidateFor=r=>{
- for(const p of packs){for(const v of [p.rows?.[r.key],p.carryover?.[r.key]])if(validCandidate(r,v))return v;}
- return null;
-};
+// A failed candidate from the first pack must not shadow a different
+// sequence recovered from a successful or interrupted production run.
+const candidateCache=new Map();
+function candidatesFor(r){
+ if(candidateCache.has(r.key))return candidateCache.get(r.key);
+ const seen=new Set(),out=[];
+ for(const p of [...currentPacks,...packs]){
+  for(const v of [p.rows?.[r.key],p.carryover?.[r.key]]){
+   if(!validCandidate(r,v))continue;
+   const key=JSON.stringify([v.kind,v.actions,v.repairChanges]);
+   if(seen.has(key))continue;seen.add(key);out.push(v);
+  }
+ }
+ candidateCache.set(r.key,out);return out;
+}
+const candidateFor=r=>candidatesFor(r)[0]||null;
+summary.archivedAlternativesTried=0;summary.archivedAlternativesAccepted=0;
+function replayArchived(r,original,expired=()=>false){
+ const candidates=candidatesFor(r);
+ for(const [i,old] of candidates.entries()){
+  if(expired())return {deferred:old};
+  if(i)summary.archivedAlternativesTried++;
+  const result=tryNormalizedCareer(old,r,original,prepared,{replay:replayWithPrefix,contextual:true});
+  if(result){if(i)summary.archivedAlternativesAccepted++;return {old,result};}
+ }
+ return {};
+}
 for(const r of eligible){
  const old=currentPacks.map(p=>p.rows?.[r.key]).find(v=>validCandidate(r,v)&&hasCompletionFields(v));
  const failure=currentPacks.map(p=>p.attempts?.[r.key]).find(v=>match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind));
@@ -145,9 +168,11 @@ for(const r of eligible){
  }
  try{
   const original=await input(r);
-  const result=Array.isArray(original)?tryNormalizedCareer(old,r,original,prepared,{replay:replayWithPrefix,contextual:true}):null;
+  const archived=Array.isArray(original)?replayArchived(r,original,()=>Date.now()-revalidationStart>=maxRevalidateMs):{};
+  if(archived.deferred){carryover[r.key]=archived.deferred;delete attempts[r.key];summary.revalidationDeferred++;continue;}
+  const result=archived.result;
   if(result){
-   rows[r.key]={...old,projection:result.careerProjection,actions:result.history.map(x=>x.step),...completionFields(result.history)};
+   rows[r.key]={...archived.old,projection:result.careerProjection,actions:result.history.map(x=>x.step),...completionFields(result.history)};
    delete attempts[r.key];summary.revalidated++;if(priority(r)===0)summary.ogreAccepted++;continue;
   }
  }catch(e){if(errors.length<80)errors.push(r.key+': archived replay: '+e.message);}
@@ -259,8 +284,11 @@ for(const r of queue){
   const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
   if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
-  const old=candidateFor(r);
-  if(old)result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayWithPrefix,contextual:true});
+  if(candidateFor(r)){
+   const archived=replayArchived(r,actions,()=>Date.now()-start>=maxMs);
+   if(archived.deferred){carryover[r.key]=archived.deferred;delete attempts[r.key];break;}
+   result=archived.result||null;
+  }
   if(!result&&!directMisses.has(r.key)){
    const direct=replayWithPrefix(actions,prepared,{contextual:true});
    if(direct.kind==='conditional-replayed')result=direct;
