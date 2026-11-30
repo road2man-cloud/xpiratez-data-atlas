@@ -2,25 +2,26 @@
 // The source archive is never rewritten; row keys and original action hashes
 // bind every replacement to its exact input. Only complete replay successes ship.
 import {readFile,writeFile,rename} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
-import {resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve,sep} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-const publicRoot=new URL('../public/',import.meta.url);
+const publicRoot=process.env.ATLAS_PUBLIC_ROOT?pathToFileURL(resolve(process.env.ATLAS_PUBLIC_ROOT)+sep):new URL('../public/',import.meta.url);
+const publicImport=path=>import(new URL(path,publicRoot).href);
 const page=new URL('soldiers/modern/',publicRoot);
 globalThis.fetch=async input=>{
  const u=new URL(input instanceof Request?input.url:String(input),page);
  if(u.protocol!=='file:'||!u.pathname.startsWith(publicRoot.pathname))throw Error('Unsupported source URL '+u);
  try{return new Response(await readFile(fileURLToPath(u)),{status:200});}catch{return new Response(null,{status:404});}
 };
-const {loadRuntime}=await import('../public/db-runtime.js');
-const {loadOriginRows}=await import('../public/soldiers/modern/comparison-main.js');
-const {loadBranchSoldierResults}=await import('../public/branch-soldier-catalog.js');
-const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness}=await import('../public/branch-soldier-atlas-career-core.js');
-const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v171.js');
-const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
-const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
-const {prepareForwardData,repairLogicalResearchRoute}=await import('../public/soldiers/modern/logical-research-route.js');
+const {loadRuntime}=await publicImport('db-runtime.js');
+const {loadOriginRows}=await publicImport('soldiers/modern/comparison-main.js');
+const {loadBranchSoldierResults}=await publicImport('branch-soldier-catalog.js');
+const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness}=await publicImport('branch-soldier-atlas-career-core.js');
+const {loadHeroCareerRows}=await publicImport('soldiers/modern/hero-career-v171.js');
+const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await publicImport('branch-soldier-overcap-unified.js');
+const {unifyCareerRows}=await publicImport('branch-soldier-unified-career-core.js');
+const {prepareForwardData,repairLogicalResearchRoute}=await publicImport('soldiers/modern/logical-research-route.js');
 const modern=await loadRuntime('../../data/soldiers-modern-index.json');
 const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
 const archive=await loadOriginRows(modern,catalog);
@@ -101,6 +102,6 @@ summary.remaining=summary.eligible-summary.accepted-summary.failed;
 summary.notNormalized=summary.eligible-summary.accepted;
 summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
-const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts};
+const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.ATLAS_SOURCE_COMMIT||process.env.GITHUB_SHA||null,summary,errors,rows,attempts};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
 console.log(JSON.stringify({output,summary,errors:errors.slice(0,10)}));

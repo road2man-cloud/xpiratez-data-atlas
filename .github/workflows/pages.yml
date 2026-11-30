@@ -37,6 +37,24 @@ jobs:
       - name: Install atlas verification dependencies
         run: npm install --no-save --package-lock=false playwright-core@1.64.0
 
+      - name: Produce normalized soldier comparison rows
+        continue-on-error: true
+        run: |
+          git fetch origin gh-pages
+          PRIOR="$RUNNER_TEMP/soldier-career-normalized-prior.json.gz"
+          if git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
+            git show origin/gh-pages:data/soldier-career-normalized-v1.json.gz > "$PRIOR"
+          fi
+          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$PRIOR"
+
+      - name: Retain normalized career data even if unrelated release gates fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: normalized-soldier-career-main
+          path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
+          if-no-files-found: warn
+
       - name: Verify atlas data and frontend
         run: |
           # One canonical gate for all DB, choices, start bonuses, assets and JS.
@@ -79,16 +97,6 @@ jobs:
           # including original archive loading without DecompressionStream.
           node tools/check-origin-complete-condition-tree-browser.mjs
           node tools/check-site-functional.mjs
-
-      - name: Produce normalized soldier comparison rows
-        continue-on-error: true
-        run: |
-          git fetch origin gh-pages
-          PRIOR="$RUNNER_TEMP/soldier-career-normalized-prior.json.gz"
-          if git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
-            git show origin/gh-pages:data/soldier-career-normalized-v1.json.gz > "$PRIOR"
-          fi
-          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$PRIOR"
 
       - name: Publish public tree to gh-pages
         run: |

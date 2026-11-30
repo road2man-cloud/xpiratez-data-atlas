@@ -1,0 +1,84 @@
+name: Produce and publish live soldier chronology
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "tools/build-soldier-chronology-publication.mjs"
+      - ".github/workflows/produce-soldier-chronology.yml"
+      - "public/soldiers/modern/**"
+      - "public/research-v2/forward/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-live-soldier-chronology
+  cancel-in-progress: false
+jobs:
+  produce-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Acquire the exact currently deployed atlas
+        run: |
+          git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          LIVE=$(git rev-parse origin/gh-pages)
+          echo "ATLAS_SOURCE_COMMIT=$LIVE" >> "$GITHUB_ENV"
+          git worktree add --detach "$GITHUB_WORKSPACE/.atlas-live" "$LIVE"
+          test -f .atlas-live/soldiers/modern/comparison-main.js
+          echo "ATLAS_PUBLIC_ROOT=$GITHUB_WORKSPACE/.atlas-live" >> "$GITHUB_ENV"
+      - name: Produce actual chronology data against live rules
+        env:
+          ATLAS_NORMALIZE_MAX_ROWS: "1200"
+          ATLAS_NORMALIZE_MAX_MS: "300000"
+        run: |
+          OUT="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+          PRIOR="$GITHUB_WORKSPACE/.atlas-live/data/soldier-career-normalized-v1.json.gz"
+          node tools/build-soldier-chronology-publication.mjs "$OUT" "$PRIOR"
+          node --input-type=module - "$OUT" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const p=JSON.parse(gunzipSync(readFileSync(process.argv[2])));
+          if(p.schema!=='ATLAS_CAREER_NORMALIZED_V2'||p.sourceCommit!==process.env.ATLAS_SOURCE_COMMIT||p.summary.accepted!==Object.keys(p.rows).length)throw Error('Invalid production result');
+          console.log(JSON.stringify(p.summary,null,2));
+          JS
+      - name: Upload produced data
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-normalized-soldier-career
+          path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
+          if-no-files-found: error
+      - name: Publish only the generated pack on the exact live snapshot
+        run: |
+          OUT="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+          node --input-type=module - "$OUT" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const p=JSON.parse(gunzipSync(readFileSync(process.argv[2])));
+          if(!p.summary.accepted)throw Error('No successful rows; do not replace public data');
+          JS
+          git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          LIVE=$(git rev-parse origin/gh-pages)
+          if [ "$LIVE" != "$ATLAS_SOURCE_COMMIT" ]; then
+            echo "Live source changed; retain the artifact without overwriting newer deployment."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          INDEX=$(mktemp)
+          rm -f "$INDEX"
+          trap 'rm -f "$INDEX"' EXIT
+          export GIT_INDEX_FILE="$INDEX"
+          git read-tree "$LIVE"
+          BLOB=$(git hash-object -w "$OUT")
+          git update-index --add --cacheinfo 100644 "$BLOB" data/soldier-career-normalized-v1.json.gz
+          TREE=$(git write-tree)
+          if [ "$TREE" = "$(git rev-parse "$LIVE^{tree}")" ]; then exit 0; fi
+          test "$(git diff-tree --no-commit-id --name-only -r "$LIVE" "$TREE")" = "data/soldier-career-normalized-v1.json.gz"
+          COMMIT=$(printf 'Produce live soldier chronology data\n\nAtlas-Soldier-Source: %s\n' "$LIVE" | git commit-tree "$TREE" -p "$LIVE")
+          git push origin "$COMMIT":refs/heads/gh-pages

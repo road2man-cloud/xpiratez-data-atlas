@@ -12,13 +12,16 @@ assert(!home.includes('href="./trainings/'),'Retired training DB entrance must n
 const redirect=read('soldiers/index.html'),retired=read('trainings/index.html'),modern=read('soldiers/modern/index.html');
 assert(redirect.includes('location.replace(target.href)'));
 assert(retired.includes('location.replace(target.href)')&&!retired.includes('id="trainingTable"'));
-assert(modern.includes('id="originTable"')&&modern.includes('id="catalogMetric"'));
-assert(modern.includes('value="provisional"')&&modern.includes('value="certified"'));
+assert(modern.includes('id="originTable"')&&modern.includes('id="metric"')&&modern.includes('id="routeStatus"'));
+assert.equal((modern.match(/<table\b/g)||[]).length,1,'Soldier DB must have one comparison table');
+assert(modern.includes('value="combined"')&&modern.includes('value="complete"')&&modern.includes('value="conditional"'));
+for(const removed of ['catalogMetric','originDetails','allOriginCapFrontier','integratedCaps','chortTarget','researchReference'])assert(!modern.includes('id="'+removed+'"'),'Retired soldier panel: '+removed);
 assert(!modern.includes('id="legacyMaximaArchive"')&&!modern.includes('id="maximaTable"'));
 assert(!modern.includes('type="file"')&&!modern.includes('modernSaveFile')&&!modern.includes('transformationPlanner'));
 assert(!fs.existsSync(path.join(root,'soldiers/app.js'))&&!fs.existsSync(path.join(root,'trainings/app-2.1.js')));
-const modernApp=read('soldiers/modern/app.js');
-assert(modernApp.includes('replayOriginWitness')&&modernApp.includes('renderResearchRelations'));
+const modernApp=read('soldiers/modern/comparison-main.js');
+assert(modern.includes('src="comparison-main.js?')&&modernApp.includes('mountRouteTable')&&modernApp.includes('loadOriginRows'));
+assert(read('branch-soldier-atlas-career.js').includes('repairLogicalResearchRoute'));
 assert(!modernApp.includes('initModernSaveControls'));
 assert(!modernApp.includes('../../items/#item=')&&!modernApp.includes('function dbLink('));
 const errors=[];let linkCount=0,jsCount=0;
@@ -28,7 +31,7 @@ for(const file of readerPages){
   const html=read(file);
   const prefix=file==='index.html'?'':file==='soldiers/modern/index.html'?'../../':'../';
   assert(html.includes(prefix+'atlas-reader-guide.css'),file+' missing shared readable typography');
-  assert(html.includes(prefix+'atlas-reader-guide.js'),file+' missing purpose-based categories');
+  if(file!=='soldiers/modern/index.html')assert(html.includes(prefix+'atlas-reader-guide.js'),file+' missing purpose-based categories');
 }
 assert(read('atlas-reader-guide.js').includes('출생 방법 → 준비물 → 연구·이벤트 조건'));
 assert(read('soldiers/modern/acquisition-condition-tree.js').includes('guide-technical-evidence'));
