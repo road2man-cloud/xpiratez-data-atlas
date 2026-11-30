@@ -2,7 +2,7 @@ import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from 
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-frontier-original-full-1';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
 import {statValue,filterTable,sortTable,writeStatMinimums} from './branch-soldier-atlas-table-core.js?v=20261130-unified-production-1';
@@ -122,6 +122,8 @@ const loadOriginal=async r=>{
   if(r.production)return {actions:r.production.actions,full:true,contextual:true};
   if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true};}
   const source=sourceOf(r);if(!source?.index)return null;
+  const full=await readCanonicalCareerActions(registry,r,metadata);
+  if(full)return {actions:full,full:true,contextual:true};
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
  };

@@ -16,7 +16,7 @@ globalThis.fetch=async input=>{
 const {loadRuntime}=await import('../public/db-runtime.js');
 const {loadOriginRows}=await import('../public/soldiers/modern/comparison-main.js');
 const {loadBranchSoldierResults}=await import('../public/branch-soldier-catalog.js');
-const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness}=await import('../public/branch-soldier-atlas-career-core.js');
+const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness,readCanonicalCareerActions}=await import('../public/branch-soldier-atlas-career-core.js');
 const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v171.js');
 const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
 const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
@@ -54,6 +54,7 @@ async function fingerprintModule(url){
 }
 await fingerprintModule(new URL('soldiers/modern/logical-research-route.js',publicRoot));
 await fingerprintModule(new URL('soldiers/modern/normalized-career-replay-v11.js',publicRoot));
+await fingerprintModule(new URL('branch-soldier-atlas-career-core.js',publicRoot));
 engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
 const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null);
@@ -86,6 +87,7 @@ async function input(r){
  if(r.production)return r.production.actions;
  if(r.overcapEvidence)return (await loadOvercapEvidence(modern,r)).actions;
  const src=ledgers.find(s=>s.key===r.source);if(!src?.index)return null;
+ const full=await readCanonicalCareerActions(registry,r,metadata);if(full)return full;
  if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }

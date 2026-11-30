@@ -67,9 +67,10 @@ if(process.argv.includes('--check')){
   const existing=JSON.parse(fs.readFileSync('public/data/soldier-observed-final-body-census.json','utf8'));
   assert.deepEqual(existing,audit,'Published observed final-body census does not match original 2.1 witnesses');
   const html=fs.readFileSync('public/soldiers/modern/index.html','utf8');
-  assert(html.includes('data-other-final-body-census="true"'),'User-facing census explanation missing');
-  assert(html.includes('코르트 외 최종 병종 '+bodies.length+'종'),'Displayed body count stale');
-  assert(html.includes('추가 분리 검토 후보 '+multiclass.length+'종'),'Displayed shared-target count stale');
+  // The census remains verified above, but its retired standalone display is
+  // not required. The sole comparison table is now the public entry.
+  assert(html.includes('id="originTable"')&&html.includes('src="comparison-main.js?'),'Unified Soldier comparison table missing');
+  assert(!html.includes('data-other-final-body-census="true"'),'Retired standalone census restored');
   console.log('PASS observed other-final-body census: '+ordinaryCount+' paths / '+bodies.length+
     ' final bodies / '+multiclass.length+' multi-birth-type shared targets; no automatic exclusions');
 }else process.stdout.write(JSON.stringify(audit,null,2)+'\n');

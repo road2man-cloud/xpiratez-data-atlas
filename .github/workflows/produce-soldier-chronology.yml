@@ -10,7 +10,7 @@ on:
       limit:
         description: Maximum career rows to process in this batch
         required: false
-        default: '100'
+        default: '300'
 permissions:
   contents: write
   actions: write
@@ -31,7 +31,7 @@ jobs:
           node-version: '22'
       - name: Produce canonical normalized action sequences
         env:
-          ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '100' }}
+          ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '300' }}
           ATLAS_NORMALIZE_MAX_MS: '180000'
         run: |
           set -euo pipefail
@@ -67,7 +67,7 @@ jobs:
             git fetch origin main
             parent=$(git rev-parse origin/main)
             # A concurrent writer's pack or changed original data must not be overwritten.
-            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz public/soldiers/modern/logical-research-route.js public/research-v2/forward public/research-methods-v173.js; then
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz public/soldiers/modern/logical-research-route.js public/soldiers/modern/normalized-career-replay-v11.js public/branch-soldier-atlas-career-core.js public/research-v2/forward public/research-methods-v173.js; then
               echo "Source inputs changed; produced pack retained as artifact."
               exit 0
             fi
