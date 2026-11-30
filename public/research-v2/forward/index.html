@@ -19,8 +19,8 @@
 <label>검색 <input id="query" type="search" placeholder="이름 또는 STR_ID"></label>
 <label>출처 <select id="kind"><option value="ready" selected>현재 모형 연구실/무료지급 후보</option><option value="">조건부 포함 전체</option><option value="lab">연구실</option><option value="repeat">반복 연구</option><option value="event">이벤트</option><option value="mission">임무</option><option value="free">무료 지급</option></select></label>
 <p id="count"></p><div id="results"></div><button id="more" hidden>80개 더 보기</button></section>
-<section class="forward-panel"><h2 id="history-heading">실행한 정방향 연구 트리</h2><p id="canonical-result" aria-live="polite"></p><section id="canonical-research-root-tree"></section><details><summary>시간순 행동 원장</summary><ol id="history"></ol></details></section>
+<section class="forward-panel"><h2 id="history-heading">실행한 시간순 연구경로</h2><p id="canonical-result" aria-live="polite"></p><details open data-canonical-chronology="true"><summary>시간순 연구·행동 원장</summary><p>기록 완료 번호는 재생기의 완료 사건 순서입니다. 무료 지급 대기와 반복 처리는 신규 완료가 아닙니다.</p><ol id="history"></ol></details><section id="canonical-research-root-tree"></section></section>
 <section class="forward-panel"><h2>경로 저장 및 재개</h2><p>출처 해시와 순서가 동일한 연구 전용 JSON 이력만 가져올 수 있습니다. 다른 버전 또는 실패한 단계는 건너뛰지 않고 거부합니다. 모집·시술이 포함된 경로는 등록 출생 원본 묶음을 먼저 로드해야 합니다. 세이브 파일은 수정하지 않습니다.</p>
 <label>내보내기<textarea id="export" readonly rows="8"></textarea></label><button id="copy">JSON 선택 / 복사</button>
 <label>가져오기<textarea id="import" rows="6" placeholder="위에서 내보낸 JSON"></textarea></label><button id="import-button">처음부터 재생</button></section></div></main>
-<script type="module" src="./forward-app.js?v=20261201-shared-prefix-award-1"></script></body></html>
+<script type="module" src="./forward-app.js?v=20261201-canonical-timeline-2"></script></body></html>

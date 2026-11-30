@@ -1,9 +1,9 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-shared-prefix-award-1';
-import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-canonical-timeline-2';
+import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-canonical-timeline-2';
 import {loadRuntime} from '../../db-runtime.js';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-event-primary-1';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-canonical-timeline-2';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-5';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-canonical-timeline-2';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};

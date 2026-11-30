@@ -118,7 +118,7 @@ const make=(p,t,s)=>{const n=p.ownerDocument.createElement(t);if(s!==undefined)n
 export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidates=[],visibleCandidates=candidates,onAdvance=null,startCandidates=[],onStartRoot=null,activeResearch=null,discoveredResearch=null,newlyOpened=new Set(),researchHref=null}={}){
  const model=buildResearchRootTree(history,rules);host.replaceChildren();host.dataset.researchRootTree='true';
  make(host,'h3','초기 4개 연구에서 시작하는 연구경로');
- make(host,'p','게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.');
+ make(host,'p','게임 시작 → 초기 연구 4개. 연구 관계별 분기 보기이며 화면 배치 자체는 시간순이 아닙니다. #번호는 재생된 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.');
  const byKey=new Map(model.nodes.map(n=>[n.key,n])),label=n=>(n.kind==='pending'?'무료 지급 대기 (완료 전)':n.kind==='source-blocked'?'원천 완료 거부':n.ordinal===null?'재처리 (신규 발견 없음)':'#'+n.ordinal)+' '+name(n.id);
  const cards=make(host,'div');cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-block:12px';
  const branches=make(host,'div'),nodeHosts=new Map(),rootButtons=new Set();

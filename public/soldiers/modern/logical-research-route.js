@@ -4,11 +4,11 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
-import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
-import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
+import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-canonical-timeline-2';
+import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-canonical-timeline-2';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-event-receipt-2';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-canonical-timeline-2';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -1692,10 +1692,13 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   li.dataset.milestoneStatus=g.status;li.dataset.milestoneAcquisition=assumed?'specimen-unresolved':g.status==='ready'?'no-external-item-injection':'unresolved';
  }}
  const modern=result.sourceVersion!=='v.o1.1.1';
- if(modern){const branch=el(host,'section');renderResearchRootTree(branch,result.history,name,rules);}
- const ledger=el(host,'details');ledger.open=!modern;el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
+ // Primary route is the replay ledger, not a branch-grouped graph.
+ const ledger=el(host,'details');ledger.open=true;el(ledger,'summary','시간순 연구·행동 원장 및 완료 순서 검색');
+ ledger.dataset.canonicalChronology='true';
+ el(ledger,'p','위에서 아래로 재생한 행동입니다. 연구 완료 순서는 각 행동의 기록 완료 번호를 따릅니다. 무료 지급 대기 및 반복 처리는 신규 완료가 아닙니다.');
  const ol=el(ledger,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
  mountCompletionSearch(ledger,ol,result.history,name,{unresolved:result.kind==='unresolved'});
+ if(modern){const branch=el(host,'details');el(branch,'summary','초기 연구별 분기 보기 (시간순 아님)');const body=el(branch,'section');renderResearchRootTree(body,result.history,name,rules);}
  if(!result.history.length)el(host,'p','아직 재생된 연구 단계 없음.');
 }
 export {prepareForwardData};
