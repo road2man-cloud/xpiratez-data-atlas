@@ -349,12 +349,12 @@ function eventBirthActions(registry,variant){
  return [...root.slice(0,variant.insertionAt),...variant.extraBeforeBirth,...variant.inserted,...root.slice(variant.insertionAt)];
 }
 export async function readCanonicalCareerActions(registry,row,metadata){
- if(!['frontier','newpair'].includes(row.source))return null;
+ if(!['frontier','newpair','research','chronological','growth'].includes(row.source))return null;
  if(!registry||registry.sourceMetadataSha256!==metadata)throw Error('공통 출생 원장 버전 불일치');
  const source=ledgers.find(s=>s.key===row.source),ledger=await canonicalCareerLedger(registry,source,metadata),r=ledger.routes[row.id];
- if(!r||r.fullActionHash!==row.hash||r.origin!==row.origin||r.branch!==row.branch||r.body!==row.body||!checkedActions(r.actions))throw Error('전체 육성 행동의 원본 행 불일치');
+ if(!r||r.fullActionHash!==row.hash||r.origin!==row.origin||r.branch!==row.branch||r.body!==row.body||JSON.stringify(r.order)!==JSON.stringify(row.order)||!checkedActions(r.actions))throw Error('전체 육성 행동의 원본 행 불일치');
  let prefix;
- if(row.source==='frontier'){
+ if(row.source!=='newpair'){
   const kind=r.kind,book=kind==='unlock'?registry.originUnlockSearch:registry.originEventBirth;
   if(!['unlock','event'].includes(kind)||typeof r.input!=='string'||!r.input.startsWith(kind+':'))throw Error('알 수 없는 출생 종류');
   const birth=kind==='unlock'?book?.pairs?.[r.pair]:book?.variants?.[r.input.slice(6)];
@@ -369,7 +369,7 @@ export async function readCanonicalCareerActions(registry,row,metadata){
   const entry=registry.populationNewPairEntry,s=entry?.routes?.[r.seed];
   if(s){
    const root=entry.roots?.[s.root]?.actions;
-   if(!checkedActions(root)||!checkedActions(s.actions))throw Error('신규 모집 출생 접두부 누락');
+   if(!checkedActions(root)||!checkedActions(s.actions)||s.origin!==r.origin||s.branch!==r.branch||s.root!==r.root)throw Error('신규 모집 출생 접두부 누락 또는 원본 불일치');
    prefix=[...root,...(s.actions.at(-1)?.type==='conditionalCapGrowth'?s.actions.slice(0,-1):s.actions)];
   }else{
    const variant=registry.originEventBirth?.variants?.[r.seed];

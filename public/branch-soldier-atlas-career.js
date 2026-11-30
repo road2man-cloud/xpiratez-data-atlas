@@ -2,7 +2,7 @@ import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from 
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-frontier-original-full-1';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-all-original-ledgers-2';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
 import {statValue,filterTable,sortTable,writeStatMinimums} from './branch-soldier-atlas-table-core.js?v=20261130-unified-production-1';
@@ -106,7 +106,7 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
  ids.forEach((id,i)=>{if(i)td.append(document.createTextNode(sep));const a=link(name(id)+(counts?.[id]>1?' ×'+counts[id]:''),search(kind,id));a.title=id;td.append(a)});
 }
 // The historical ledger flag and the current chronology result are distinct.
-const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)?.index&&!r.birthOnly&&!r.legacy&&!r.missing;
+const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
 const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
@@ -121,9 +121,10 @@ const loadOriginal=async r=>{
   }
   if(r.production)return {actions:r.production.actions,full:true,contextual:true};
   if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true};}
-  const source=sourceOf(r);if(!source?.index)return null;
+  const source=sourceOf(r);if(!source)return null;
   const full=await readCanonicalCareerActions(registry,r,metadata);
   if(full)return {actions:full,full:true,contextual:true};
+  if(!source.index)return null;
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
  };
@@ -273,7 +274,7 @@ function renderRow(r,f){
    }break;
   case 'traitCount':if(r.traits!==null){td.textContent=fmt(r.traits.length);filled=true}break;
   case 'traits':if(r.traits!==null){appendList(td,r.traits,'bonus',' · ',r.traitCounts);filled=true}break;
-  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',source?.index||r.production||r.overcapEvidence||r.originWitness?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.requiredResearch?.length){const req=el('div');detailsList(req,r.requiredResearch,'research','요구 연구 '+r.requiredResearch.length+'개');td.append(req)}filled=true}break;
+  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.requiredResearch?.length){const req=el('div');detailsList(req,r.requiredResearch,'research','요구 연구 '+r.requiredResearch.length+'개');td.append(req)}filled=true}break;
   case 'blocked':if(r.replayProjection){detailsList(td,r.disabled,'research');filled=true;break;}if(b?.blockedResearch){detailsList(td,b.blockedResearch,'research');filled=true}break;
   case 'acquisition':if(p){
    const items=p.acquisitionRequiredItems||{},req=p.requires||[];const d=el('details'),label=p.sourceType||'획득';
