@@ -24,6 +24,7 @@ export function acquisitionResearchRequest(profile,{script=null,steps=null}={}){
   if(recruitment>=0)return {mode:'ledger',actions:steps.slice(0,recruitment+1)};
   const ids=[...new Set([...list(profile.requires),...list(script?.researchPositive)])];
   return {mode:'gates',ids,blocked:[...new Set(list(script?.researchNegative))],
+    items:profile.sourceType==='event'?{}:(profile.acquisitionRequiredItems||{}),
     eventWindow:script?{firstMonth:script.firstMonth??null,lastMonth:script.lastMonth??null,executionOdds:script.executionOdds??null,mode:script.mode??null,monthWeights:script.monthWeights}:null,
     script:script?.script||null,chooseEvent:profile.sourceType==='event'&&!script};
 }
@@ -48,7 +49,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
     '선택한 출생 방법의 직접 연구 요구를 같은 상태에서 재생합니다. 실제 모집·시설·실물·월·확률 조건은 아래 원본 조건을 확인하세요.';
   section.append(note);
   const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
-  if(request.mode==='gates'&&!request.ids.length&&!request.eventWindow&&!request.blocked.length){
+  if(request.mode==='gates'&&!request.ids.length&&!request.eventWindow&&!request.blocked.length&&!Object.keys(request.items||{}).length){
     output.dataset.logicalResearchStatus='no-direct-gates';
     output.textContent='이 선택에 기록된 직접 연구 요구 없음 · 실제 획득 또는 이벤트 발생을 입증하지 않습니다.';
     if(request.blocked.length){const p=document.createElement('p');p.textContent='이 이벤트의 금지 연구: '+request.blocked.map(name).join(' · ');output.append(p);}
@@ -58,13 +59,13 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=20261201-event-milestone-window-1').then(engine=>{
+      const promise=import('./logical-research-route.js?v=20261201-stock-milestone-1').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
           return {engine,result,rules:input.researchRules};
         }
-        const {result,rules}=engine.getLogicalResearchGroups(data,[{label:(name(profile.sourceId)||profile.sourceId)+' · 동시 연구 요구',ids:request.ids,blocked:request.blocked,eventWindow:request.eventWindow}],catalog);
+        const {result,rules}=engine.getLogicalResearchGroups(data,[{label:(name(profile.sourceId)||profile.sourceId)+' · 동시 연구 요구',ids:request.ids,blocked:request.blocked,eventWindow:request.eventWindow,items:request.items}],catalog);
         const conflicts=acquisitionBlockedResearch(result.history,request.blocked);
         const checked=conflicts.length&&result.kind==='conditional-replayed'?{...result,kind:'unresolved',reason:'현재 재생 경로가 선택한 출생 이벤트의 금지 연구를 활성화함: '+conflicts.map(name).join(' · ')+' · 다른 분기는 미탐색',remaining:request.ids}:result;
         return {engine,result:checked,rules};
@@ -80,7 +81,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
 }
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-event-milestone-window-1');
+  const engine=await import('./logical-research-route.js?v=20261201-stock-milestone-1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
