@@ -1,0 +1,1140 @@
+{
+  "version": "V78",
+  "sourceV77GitBlob": "41e5041247be4cc0523926986ffa0b566bf07ebe",
+  "triangles": 2098,
+  "vertices": 1116,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 576084,
+  "removedBodyTriangles": [
+    991,
+    1011
+  ],
+  "orphanedBodyVertex": 501,
+  "topologyBefore": [
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 25,
+      "boundaryKeys": [
+        "32:37",
+        "32:41",
+        "37:41",
+        "53:55",
+        "53:57",
+        "54:55",
+        "54:56",
+        "56:58",
+        "57:58",
+        "58:64",
+        "58:65",
+        "59:61",
+        "59:62",
+        "60:61",
+        "60:63",
+        "62:64",
+        "63:65",
+        "70:71",
+        "70:73",
+        "71:72",
+        "72:73",
+        "78:79",
+        "78:80",
+        "79:81",
+        "80:81"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 27,
+      "boundaryKeys": [
+        "10:12",
+        "12:14",
+        "14:17",
+        "17:40",
+        "18:27",
+        "1:3",
+        "1:5",
+        "27:43",
+        "28:29",
+        "28:30",
+        "29:31",
+        "30:31",
+        "32:33",
+        "32:34",
+        "33:35",
+        "34:35",
+        "36:37",
+        "36:38",
+        "37:39",
+        "38:39",
+        "3:18",
+        "40:41",
+        "41:42",
+        "42:43",
+        "5:7",
+        "7:8",
+        "8:10"
+      ],
+      "unreferenced": 1
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 8,
+      "boundaryKeys": [
+        "10:11",
+        "11:12",
+        "13:14",
+        "13:18",
+        "14:17",
+        "17:18",
+        "9:10",
+        "9:12"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 10,
+      "boundaryKeys": [
+        "0:1",
+        "0:3",
+        "1:2",
+        "2:4",
+        "3:4",
+        "5:6",
+        "5:7",
+        "6:8",
+        "7:9",
+        "8:9"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 10,
+      "boundaryKeys": [
+        "0:1",
+        "0:3",
+        "1:2",
+        "2:4",
+        "3:4",
+        "5:6",
+        "5:7",
+        "6:8",
+        "7:9",
+        "8:9"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 1,
+      "degenerate": 0,
+      "nonmanifold": 1,
+      "inconsistentEdges": 0,
+      "boundary": 16,
+      "boundaryKeys": [
+        "145:146",
+        "145:150",
+        "146:162",
+        "150:152",
+        "152:156",
+        "156:158",
+        "158:160",
+        "160:162",
+        "272:273",
+        "272:275",
+        "273:276",
+        "275:276",
+        "381:382",
+        "381:383",
+        "382:384",
+        "383:384"
+      ],
+      "unreferenced": 0
+    }
+  ],
+  "topologyAfter": [
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 25,
+      "boundaryKeys": [
+        "32:37",
+        "32:41",
+        "37:41",
+        "53:55",
+        "53:57",
+        "54:55",
+        "54:56",
+        "56:58",
+        "57:58",
+        "58:64",
+        "58:65",
+        "59:61",
+        "59:62",
+        "60:61",
+        "60:63",
+        "62:64",
+        "63:65",
+        "70:71",
+        "70:73",
+        "71:72",
+        "72:73",
+        "78:79",
+        "78:80",
+        "79:81",
+        "80:81"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 27,
+      "boundaryKeys": [
+        "10:12",
+        "12:14",
+        "14:17",
+        "17:40",
+        "18:27",
+        "1:3",
+        "1:5",
+        "27:43",
+        "28:29",
+        "28:30",
+        "29:31",
+        "30:31",
+        "32:33",
+        "32:34",
+        "33:35",
+        "34:35",
+        "36:37",
+        "36:38",
+        "37:39",
+        "38:39",
+        "3:18",
+        "40:41",
+        "41:42",
+        "42:43",
+        "5:7",
+        "7:8",
+        "8:10"
+      ],
+      "unreferenced": 1
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 8,
+      "boundaryKeys": [
+        "10:11",
+        "11:12",
+        "13:14",
+        "13:18",
+        "14:17",
+        "17:18",
+        "9:10",
+        "9:12"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 10,
+      "boundaryKeys": [
+        "0:1",
+        "0:3",
+        "1:2",
+        "2:4",
+        "3:4",
+        "5:6",
+        "5:7",
+        "6:8",
+        "7:9",
+        "8:9"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 10,
+      "boundaryKeys": [
+        "0:1",
+        "0:3",
+        "1:2",
+        "2:4",
+        "3:4",
+        "5:6",
+        "5:7",
+        "6:8",
+        "7:9",
+        "8:9"
+      ],
+      "unreferenced": 0
+    },
+    {
+      "duplicates": 0,
+      "degenerate": 0,
+      "nonmanifold": 0,
+      "inconsistentEdges": 0,
+      "boundary": 16,
+      "boundaryKeys": [
+        "145:146",
+        "145:150",
+        "146:162",
+        "150:152",
+        "152:156",
+        "156:158",
+        "158:160",
+        "160:162",
+        "272:273",
+        "272:275",
+        "273:276",
+        "275:276",
+        "381:382",
+        "381:383",
+        "382:384",
+        "383:384"
+      ],
+      "unreferenced": 1
+    }
+  ],
+  "normalMetricsBefore": [
+    {
+      "corners": 381,
+      "negative": 7,
+      "severe": 4,
+      "mean": 0.7932618088882631,
+      "negativeSquared": 1.487126974247272,
+      "worst": -0.9733265986522956
+    },
+    {
+      "corners": 153,
+      "negative": 2,
+      "severe": 0,
+      "mean": 0.8438593546171219,
+      "negativeSquared": 0.0022677528133688944,
+      "worst": -0.03629974404723957
+    },
+    {
+      "corners": 78,
+      "negative": 2,
+      "severe": 1,
+      "mean": 0.5700387014011766,
+      "negativeSquared": 0.3027220955446978,
+      "worst": -0.5490732267607177
+    },
+    {
+      "corners": 18,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.9838122875309298,
+      "negativeSquared": 0,
+      "worst": 0.9495694191019465
+    },
+    {
+      "corners": 18,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.8991726182280756,
+      "negativeSquared": 0,
+      "worst": 0.7877412190257511
+    },
+    {
+      "corners": 5646,
+      "negative": 34,
+      "severe": 33,
+      "mean": 0.9167433369721542,
+      "negativeSquared": 21.043421114210034,
+      "worst": -0.9898613169045661
+    }
+  ],
+  "normalMetricsAfter": [
+    {
+      "corners": 381,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.7907756406349714,
+      "negativeSquared": 0,
+      "worst": 0.014002729086029453
+    },
+    {
+      "corners": 153,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.8446901821375584,
+      "negativeSquared": 0,
+      "worst": 0.0741348142877501
+    },
+    {
+      "corners": 78,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.5677849109514538,
+      "negativeSquared": 0,
+      "worst": 0.05123469271334759
+    },
+    {
+      "corners": 18,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.9838122875309298,
+      "negativeSquared": 0,
+      "worst": 0.9495694191019465
+    },
+    {
+      "corners": 18,
+      "negative": 0,
+      "severe": 0,
+      "mean": 0.8991726182280756,
+      "negativeSquared": 0,
+      "worst": 0.7877412190257511
+    },
+    {
+      "corners": 5646,
+      "negative": 6,
+      "severe": 2,
+      "mean": 0.9175635588140113,
+      "negativeSquared": 0.4015739161755284,
+      "worst": -0.3876007472899436
+    }
+  ],
+  "normalChangesPerPrimitive": [
+    7,
+    1,
+    2,
+    0,
+    0,
+    21
+  ],
+  "changedGroups": [
+    {
+      "vertices": [
+        [
+          1,
+          15
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 0,
+        "loss": 0.0047529300394140985,
+        "angle": 0,
+        "mean": 0.5498945187740739
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0,
+        "angle": 6.471820267291719,
+        "mean": 0.5710806106171251
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          45
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.02794846890777084,
+        "angle": 0,
+        "mean": 0.37861436496633727
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00024968158153939164,
+        "angle": 32.29914398862526,
+        "mean": 0.3728381387624029
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          46
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.028627983043358056,
+        "angle": 0,
+        "mean": 0.591174424826549
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.000030893298506512013,
+        "angle": 15.199443425639375,
+        "mean": 0.5892045863297173
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          47
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.5420808866829414,
+        "angle": 0,
+        "mean": 0.33800224239529947
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00035579228474883547,
+        "angle": 79.21685099395762,
+        "mean": 0.10240595741510555
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          48
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.024098298757619336,
+        "angle": 0,
+        "mean": 0.3665118666838796
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.000012208682541839058,
+        "angle": 14.661586581519927,
+        "mean": 0.3437574430108293
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          68
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.05546303769761709,
+        "angle": 0,
+        "mean": 0.5356017305438261
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00001804127316422195,
+        "angle": 20.98979071708762,
+        "mean": 0.5131212689094062
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          70
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.08192701358629689,
+        "angle": 8.537736462515939e-7,
+        "mean": 0.5240775493205284
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00001499924324148011,
+        "angle": 21.91062091639185,
+        "mean": 0.5211002814444244
+      }
+    },
+    {
+      "vertices": [
+        [
+          0,
+          77
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.006247870145113051,
+        "angle": 0.0000012074182697257333,
+        "mean": 0.4602483943219167
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 1.1033515877631365e-8,
+        "angle": 7.184321281977879,
+        "mean": 0.47138015139380407
+      }
+    },
+    {
+      "vertices": [
+        [
+          2,
+          8
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.002286715917894038,
+        "angle": 0,
+        "mean": 0.2574480934350599
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.0000036683992777133,
+        "angle": 5.790568404653343,
+        "mean": 0.25967749587957617
+      }
+    },
+    {
+      "vertices": [
+        [
+          2,
+          16
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.18307611515098662,
+        "angle": 8.537736462515939e-7,
+        "mean": 0.340838659086837
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00017348138498483065,
+        "angle": 36.42544051114073,
+        "mean": 0.278524429356746
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          123
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.0034865726599898395,
+        "angle": 0,
+        "mean": 0.8259716909483802
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.0001319532428474418,
+        "angle": 14.953289402335288,
+        "mean": 0.8186419603145701
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          404
+        ]
+      ],
+      "before": {
+        "neg": 4,
+        "severe": 4,
+        "loss": 0.5239017312076188,
+        "angle": 0.0000012074182697257333,
+        "mean": -0.4963328770517477
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00034545334569599414,
+        "angle": 99.70773637760414,
+        "mean": 0.15245122109817166
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          405
+        ]
+      ],
+      "before": {
+        "neg": 3,
+        "severe": 3,
+        "loss": 0.4316611375805058,
+        "angle": 0,
+        "mean": -0.26243401142322087
+      },
+      "after": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.002075090277642381,
+        "angle": 94.57287520956218,
+        "mean": 0.052675818417300846
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          410
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.06591498815960321,
+        "angle": 0.0000012074182697257333,
+        "mean": 0.5746946975077778
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.000028516805041113537,
+        "angle": 23.85517644260955,
+        "mean": 0.5670537833654411
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          420
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.5633339042063,
+        "angle": 0,
+        "mean": -0.3929642395069341
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.0006121173305723525,
+        "angle": 98.0352984500243,
+        "mean": 0.21607350307856044
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          887
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.0024263244832661074,
+        "angle": 0.0000014787793334710982,
+        "mean": 0.6117687949170163
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.000012384693061883664,
+        "angle": 8.373302792163626,
+        "mean": 0.6258199165641505
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          899
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.011783303151421582,
+        "angle": 8.537736462515939e-7,
+        "mean": 0.6565637243857475
+      },
+      "after": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.0009275959941418084,
+        "angle": 32.142669451299795,
+        "mean": 0.6088254019718511
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          900
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.004054028622150413,
+        "angle": 0,
+        "mean": 0.6650635431809064
+      },
+      "after": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.0009619508632542737,
+        "angle": 21.601751159435416,
+        "mean": 0.6766284240626835
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          902
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.2445673873666101,
+        "angle": 0.0000012074182697257333,
+        "mean": 0.440207399067692
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00006764008765636427,
+        "angle": 42.57338956231143,
+        "mean": 0.41409640777163553
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          913
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.27241782662357134,
+        "angle": 0,
+        "mean": 0.31542160750245885
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00003726440986172544,
+        "angle": 56.25422217813966,
+        "mean": 0.40018419541119393
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          914
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.006669254357651978,
+        "angle": 0,
+        "mean": 0.6326494613572421
+      },
+      "after": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.0020602718341268156,
+        "angle": 26.240805805007014,
+        "mean": 0.6833089962909236
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          915
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.007812632234987373,
+        "angle": 8.537736462515939e-7,
+        "mean": 0.6585319518898756
+      },
+      "after": {
+        "neg": 1,
+        "severe": 0,
+        "loss": 0.0014858715095070211,
+        "angle": 27.8312617066313,
+        "mean": 0.6448501576777046
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          916
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.3301919472327938,
+        "angle": 0,
+        "mean": -0.1388092570898257
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00006326364216587723,
+        "angle": 58.918608124423315,
+        "mean": 0.2069350603648302
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          921
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.10491131375343536,
+        "angle": 0,
+        "mean": 0.5840541862512426
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00030095725157692365,
+        "angle": 63.72726591394731,
+        "mean": 0.4182667120737145
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          922
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.012506606916442765,
+        "angle": 0,
+        "mean": 0.5979729749731558
+      },
+      "after": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.0024206993081038767,
+        "angle": 39.69580303460331,
+        "mean": 0.6425692486253893
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          923
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.44278383709262154,
+        "angle": 0.0000014787793334710982,
+        "mean": 0.3458941629321055
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.00003145080005263348,
+        "angle": 65.88873714394497,
+        "mean": 0.29450197422594465
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          925
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.018713836716043004,
+        "angle": 0,
+        "mean": 0.33581196177222133
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0,
+        "angle": 79.71900320168356,
+        "mean": 0.20915899352264855
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          926
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.07999144240691204,
+        "angle": 0.0000012074182697257333,
+        "mean": 0.6476684272329446
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.0002638163529818041,
+        "angle": 72.29299577575978,
+        "mean": 0.2186355153477166
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          928
+        ]
+      ],
+      "before": {
+        "neg": 2,
+        "severe": 2,
+        "loss": 0.49481700614286983,
+        "angle": 8.537736462515939e-7,
+        "mean": 0.21191111299146365
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.000264184992710871,
+        "angle": 76.60226873016116,
+        "mean": 0.17589812648790243
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          929
+        ]
+      ],
+      "before": {
+        "neg": 3,
+        "severe": 3,
+        "loss": 0.24955661952547428,
+        "angle": 0,
+        "mean": -0.08427887883017211
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.0002804837934984682,
+        "angle": 43.43163431670562,
+        "mean": 0.07018482571276385
+      }
+    },
+    {
+      "vertices": [
+        [
+          5,
+          930
+        ]
+      ],
+      "before": {
+        "neg": 1,
+        "severe": 1,
+        "loss": 0.5448794439469165,
+        "angle": 0,
+        "mean": 0.3148171930666862
+      },
+      "after": {
+        "neg": 0,
+        "severe": 0,
+        "loss": 0.001076929565657329,
+        "angle": 79.80856139541947,
+        "mean": 0.04069185681862555
+      }
+    }
+  ],
+  "unresolvedGroups": [],
+  "roughness": {
+    "skinBefore": 0.9,
+    "skinAfter": 0.94
+  },
+  "unchanged": [
+    "all vertex positions, UVs, colors, skin weights and joint hierarchy",
+    "all textures and other materials",
+    "all eye geometry and normals",
+    "original BIN bytes"
+  ],
+  "limitations": [
+    "Normal metrics compare authored normals against local geometric face normals after duplicate removal; remaining negative corners can arise at strongly concave or folded regions.",
+    "No S2 rendering or visual quality validation. The orphan vertex and unused bufferViews/accessors remain until compaction.",
+    "No sprite palette or geometry reference newly recovered."
+  ],
+  "finalGitBlobSHA": "b74e9a6ad0ff436337333b07595967eefab26e94",
+  "productionEnvironment": "ChatGPT internal JavaScript"
+}
