@@ -508,17 +508,33 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
 // Repair only conservative laboratory prefixes, then revalidate the entire
 // candidate with the authoritative contextual forward session. Never certify
 // the original career ledger or replace its hash with the display candidate.
+// A plain one-time lab completion may be moved, never a draw, event, repeat,
+// lookup or action with explicit parameters. Replaying the entire candidate is mandatory.
+function plainMovableResearch(action,rules){
+ const r=rules[action?.id],arr=x=>Array.isArray(x)?x:[];
+ return action?.type==="research"&&typeof action.id==="string"&&Object.keys(action).every(k=>k==="type"||k==="id")&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;
+}
 // Repair a missing research gate inside the same campaign. Preserve every
-// original action; never discard a failed non-research action or move a draw.
+// non-research action and every draw; a moved completion is represented once.
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],history=()=>session.chronologicalHistory?.()||session.history();
+ const movedLater=new Map(),originalResearch=new Map();
+ for(const [i,a] of actions.entries())if(a.type==="research"||a.type==="repeatResearch"){if(!originalResearch.has(a.id))originalResearch.set(a.id,[]);originalResearch.get(a.id).push(i);}
+ const futureMatch=(action,i)=>{
+  if(!plainMovableResearch(action,rules))return null;
+  const positions=originalResearch.get(action.id)||[];
+  if(positions.length!==1||positions[0]<=i||movedLater.has(positions[0]))return null;
+  const j=positions[0];
+  if(!plainMovableResearch(actions[j],rules)||actions.slice(i+1,j).some(a=>a.type==="campaignContext"))return null;
+  return j;
+ };
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  let attempts=0,visits=0,processed=0;
  const rollback=n=>{while(session.history().length>n)session.undo();};
  function output(reason=null,originalReason=null){
   return {kind:reason?"unresolved":"conditional-replayed",history:history(),failedAt:reason?processed+1:null,
-   reason,originalReason,originalProcessed:processed,repairChanges:changes,scope:"repaired-ledger",
+   reason,originalReason,originalProcessed:processed,repairChanges:changes,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
    actualGameCertified:false,finalAdmission:false};
  }
  function alternatives(step){
@@ -549,6 +565,10 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   return [...uniq.values()].sort((a,b)=>a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
+  if(movedLater.has(i)){
+   if(session.current().pendingFree||!active(step.id))return output("앞으로 이동한 연구가 원래 시점에서 비활성 또는 지급 대기: "+step.id);
+   processed++;continue;
+  }
   const direct=session.append(step);
   if(direct.ok){processed++;continue;}
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
@@ -569,7 +589,11 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     if(!inserted.length)continue;
     const retry=session.append(step);
     if(!retry.ok){last=retry.reason;continue;}
-    for(const action of inserted)changes.push({kind:"inserted",id:action.id||action.research||action.type,before:i,action});
+    for(const action of inserted){
+     const from=futureMatch(action,i);
+     if(from!==null){movedLater.set(from,i);changes.push({kind:"moved",id:action.id,from,before:i,action});}
+     else changes.push({kind:"inserted",id:action.id||action.research||action.type,before:i,action});
+    }
     repaired=true;break;
    }
    if(repaired)break;
@@ -578,7 +602,9 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   processed++;
  }
  if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
- return output();
+ const result=output();
+ const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
+ return replay.kind==="conditional-replayed"?{...result,history:replay.history}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
 }
 
 // Move an existing deterministic lab action before its first unmet gate.
@@ -588,6 +614,7 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
  if(!Array.isArray(actions))return null;
  const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
  const safe=a=>{const r=rules[a?.id];return a?.type==='research'&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;};
+ const reverse=researchMethodIndex(rules);
  let sequence=actions.map((action,index)=>({action,index})),changes=[],trials=0;
  let result=replayLogicalResearchRoute(actions,data,{contextual});
  for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
@@ -599,7 +626,7 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
   else if(step.type==='recruit')gates=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
   else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];gates=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
   if(!gates.length)break;
-  const targets=new Set(),visit=id=>{if(targets.has(id)||targets.size>=128)return;targets.add(id);for(const dep of arr(rules[id]?.dependencies))visit(dep);};for(const id of gates)visit(id);
+  const targets=new Set(),visit=id=>{if(targets.has(id)||targets.size>=128)return;targets.add(id);for(const dep of arr(rules[id]?.dependencies))visit(dep);for(const m of reverse.get(id)||[])if(m.kind==='unlock'||m.kind==='reenable')visit(m.source);};for(const id of gates)visit(id);
   let best=null;
   for(let j=at+1;j<sequence.length&&trials<maxTrials;j++){
    const candidate=sequence[j];if(candidate.action.type==='campaignContext')break;

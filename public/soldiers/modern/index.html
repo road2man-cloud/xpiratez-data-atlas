@@ -52,7 +52,7 @@
 <p id="catalogStatus" class="status" role="status" aria-live="polite">연구 경로 자료 확인 중…</p>
 <p class="scope-note">현재 화면의 경로는 자동 시간순 재생합니다. 보충 경로는 원래 능력치와 종결을 재인증하기 전까지 수치를 표시하지 않습니다. 미해결 경로는 실행 가능한 경로로 표시하지 않습니다.</p>
 <section class="card table-card" id="originMaxima" aria-label="획득처별 능력치와 연구 경로">
-<div class="table-head"><h2>전체 병종 최대값 <small>최종 병종 기준 · 12능력치</small></h2><span id="rowCount"></span></div>
+<div class="table-head"><h2>통합 병종 비교표 <small>12능력치 · 출생처 · 육성 경로</small></h2><span id="rowCount"></span></div>
 <div class="table-scroll-guide"><span>12종 능력치 비교표 · 모바일에서는 좌우로 밀어 모든 열을 확인하세요.</span><div class="table-scroll-actions"><button type="button" id="scrollStatsLeft" aria-label="표 이전 열 보기">← 이전</button><button type="button" id="scrollStatsRight" aria-label="표 다음 열 보기">다음 →</button></div></div>
 <div id="routeTools"><div class="route-toolbar"><label class="tick"><input type="checkbox" id="selectedOnly"> 선택 행만</label><button id="clearSelection" type="button">선택 해제</button><label>행 수<select id="pageSize"><option>50</option><option selected>100</option><option>200</option></select></label><button type="button" id="prev" aria-label="이전 페이지">‹</button><span id="page" aria-live="polite"></span><button type="button" id="next" aria-label="다음 페이지">›</button></div><p id="routeErrors" role="alert" hidden></p></div>
 <div id="originTableScroll" class="table-shell" role="region" tabindex="0" aria-label="Mana 포함 12종 능력치 가로 스크롤 표">
@@ -61,6 +61,6 @@
 </section>
 </main>
 <dialog id="routeResearchDialog"><div class="dialog-head"><h2 id="routeResearchTitle">연구 이력</h2><button type="button" id="routeResearchClose">닫기</button></div><div id="routeResearchContent"></div></dialog>
-<script type="module" src="comparison-main.js?v=20261130-single-table-2"></script>
+<script type="module" src="comparison-main.js?v=20261130-single-table-repair-3"></script>
 </body>
 </html>
