@@ -408,6 +408,11 @@ assert(hiddenDirected.history.some(x=>x.step.id==='TEST_HIDDEN_A_GOOD'));
 assert(!hiddenDirected.history.some(x=>x.step.id==='TEST_HIDDEN_A_BAD'));
 assert.deepEqual(replayLogicalResearchRoute(hiddenDirected.history.map(x=>x.step),stageHiddenSourceData).history,hiddenDirected.history);
 assert(hiddenDirected.attempts<=4200&&hiddenDirected.visits<=12000);
+const hiddenLookahead=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:0});
+assert.equal(hiddenLookahead.kind,'conditional-replayed',hiddenLookahead.reason);
+assert(hiddenLookahead.history.some(x=>x.step.id==='TEST_HIDDEN_A_GOOD'));
+assert(!hiddenLookahead.history.some(x=>x.step.id==='TEST_HIDDEN_A_BAD'));
+assert.deepEqual(replayLogicalResearchRoute(hiddenLookahead.history.map(x=>x.step),stageHiddenSourceData).history,hiddenLookahead.history);
 
 import {retryResearchChoices,stageChoiceVariants,canReserveResearchRetry} from '../public/soldiers/modern/logical-research-route.js';
 const acceptedChoices=[
