@@ -97,7 +97,7 @@
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
     const chronologyHost=elt($('detail-links'),'section','','relation');
-    import('../tech-research-chronology.js?v=20261130-tech-chronology-1').then(({mountTechResearchChronology})=>{
+    import('../tech-research-chronology.js?v=20261130-shared-chronology-12').then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected)return;
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
         ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind});
