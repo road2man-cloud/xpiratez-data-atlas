@@ -1759,10 +1759,10 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   li.dataset.milestoneStatus=g.status;li.dataset.milestoneAcquisition=assumed?'specimen-unresolved':g.status==='ready'?'no-external-item-injection':'unresolved';
  }}
  const modern=result.sourceVersion!=='v.o1.1.1';
- if(modern){const branch=el(host,'section');renderResearchRootTree(branch,result.history,name,rules);}
- const ledger=el(host,'details');ledger.open=!modern;el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
+ const ledger=el(host,'details');ledger.open=true;ledger.dataset.canonicalChronology='true';el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
  const ol=el(ledger,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
  mountCompletionSearch(ledger,ol,result.history,name,{unresolved:result.kind==='unresolved'});
+ if(modern){const branch=el(host,'details');el(branch,'summary','초기 연구별 분기 보기 (시간순 아님)');const body=el(branch,'section');renderResearchRootTree(body,result.history,name,rules);}
  if(!result.history.length)el(host,'p','아직 재생된 연구 단계 없음.');
 }
 export {prepareForwardData};
