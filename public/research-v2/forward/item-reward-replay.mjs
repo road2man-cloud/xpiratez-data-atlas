@@ -92,8 +92,7 @@ function eventReceiptFor(data,history,index){
   const items={};
   for(const [id,g] of ix.event.get(s.event))if(g.scriptIds.includes(s.script))items[id]=g.count;
   if(Object.keys(items).length)return {sourceType:'event',source:s.event,script:s.script,items,
-   // Deliberately one credit per event ID even for repeatable events.
-   receiptKey:'event:'+s.event,sourceIndex:index};
+   sourceIndex:index};
  }
  return null;
 }
@@ -101,7 +100,20 @@ export function availableItemRewards(data,history,world){
  if(world.pendingFree)return [];
  const seen=new Set(history.filter(h=>h.step?.type==='collectItemReward').map(h=>h.step.receiptKey));
  const candidates=researchReceiptRows(data,history);
- for(let i=0;i<history.length;i++){const r=eventReceiptFor(data,history,i);if(r)candidates.push(r);}
+ // Preserve the legacy first receipt key, but a separately replayed
+ // research event occurrence also transfers its fixed items (OXCE
+ // GeoscapeEventState). The replay, not a guessed repeat count, proves
+ // that the occurrence was accepted. Legacy traces and item-only routes
+ // retain the old one-credit restriction.
+ const occurrences=new Map();
+ for(let i=0;i<history.length;i++){
+  const r=eventReceiptFor(data,history,i);if(!r)continue;
+  const n=(occurrences.get(r.source)||0)+1;
+  const row=history[i];
+  if(n>1&&(row.step.type!=='eventResearch'||!donePreviousEvent(row,row.step.research)))continue;
+  occurrences.set(r.source,n);
+  candidates.push({...r,receiptKey:'event:'+r.source+(n===1?'':':run:'+n)});
+ }
  candidates.sort((a,b)=>a.sourceIndex-b.sourceIndex);
  const result=[];
  for(const r of candidates){

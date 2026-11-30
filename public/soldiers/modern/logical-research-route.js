@@ -8,7 +8,7 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-event-primary-1';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-event-receipt-2';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -354,15 +354,25 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      return true;
     }),
     ...fixedRoutes.map(route=>()=>{
-     if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))return false;
-     if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))return false;
+     if(budget||visiting.has(route.research)||session.current().disabled.has(route.research))return false;
      const script=route.script;
      if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
-     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
-     if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
-     if(!append({type:"eventResearch",research:route.research,event:route.event,script:script.script,assumeOutcome:true})||!drain(null))return false;
-     collect(x=>x.sourceType==='event'&&x.source===route.event);
-     return true;
+     // A previously discovered event topic can still be selected while
+     // it has an available getOneFree award. Use the common live frontier,
+     // never bypass one-time, closure, month or event trigger checks.
+     let progressed=false;
+     for(let run=0;run<16&&!budget&&stock()<count;run++){
+      const mark=session.history().length,before=stock();
+      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
+      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true})){rollback(mark);break;}
+      const candidate=forwardGrantCandidates(forwardIndex,session.current(),{researchId:route.research,includeMissions:false})
+       .find(c=>c.step.event===route.event&&c.step.script===script.script);
+      if(!candidate||!append(candidate.step)||!drain(null)){rollback(mark);break;}
+      collect(x=>x.sourceType==='event'&&x.source===route.event);
+      if(stock()<=before){rollback(mark);break;}
+      progressed=true;
+     }
+     return progressed;
     })
    ];
    const finish=()=>{

@@ -546,3 +546,33 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  const noBonus={...data,researchRules:{...rules,SRC:{cost:5}},itemSupply:{I:grant('SRC')},eventResearchSources:{SRC:[event]}};
  const n=newForwardSession(noBonus);assert(n.append(step).ok);assert.equal(n.itemRewards().length,1);assert.equal(n.itemRewards()[0].source,'SRC');
 }
+
+
+// Repeated research events have independent fixed item receipts, but
+// the same receipt and a one-time event cannot be replayed for extra stock.
+{
+ const script={script:'FIXED_EVENT_SCRIPT',mode:'weighted',executionOdds:100,firstMonth:0,lastMonth:12,monthWeights:[{month:0,weight:1,totalWeight:1}]};
+ const source={event:'FIXED_EVENT',choiceCount:1,scripts:[script]};
+ const d={researchRules:{SRC:{cost:5,getOneFree:['A','B'],sequentialGetOneFree:true},A:{cost:5},B:{cost:5}},
+  eventResearchSources:{SRC:[source]},itemSupply:{SAMPLE:{exists:true,eventGrants:[{event:source.event,scriptIds:[script.script],grants:[{mode:'everyMulti',count:2}]}]}},
+  profiles:[],transformations:[],meta:{source:{metadataSha256:'fixture'}}};
+ const step={type:'eventResearch',event:source.event,script:script.script,research:'SRC',assumeOutcome:true};
+ const s=newForwardSession(d);
+ assert(s.append(step).ok);
+ assert.equal(s.itemRewards().length,0);
+ assert(s.append({type:'freeResearch',source:'SRC',research:'A'}).ok);
+ const first=s.itemRewards()[0].step;
+ assert.equal(first.receiptKey,'event:FIXED_EVENT');
+ assert(s.append(first).ok);assert.equal(s.current().items.SAMPLE,2);
+ assert(!s.append(first).ok);
+ assert(s.append(step).ok);
+ assert(s.append({type:'freeResearch',source:'SRC',research:'B'}).ok);
+ const second=s.itemRewards()[0].step;
+ assert.equal(second.receiptKey,'event:FIXED_EVENT:run:2');
+ assert(s.append(second).ok);assert.equal(s.current().items.SAMPLE,4);
+ assert(!s.append(second).ok);assert(!s.append(step).ok);
+ s.undo();assert.equal(s.itemRewards()[0].step.receiptKey,second.receiptKey);
+ const once={...d,eventResearchSources:{SRC:[{...source,scripts:[{...script,mode:'oneTimeSequential'}]}]}};
+ const t=newForwardSession(once);assert(t.append(step).ok);assert(t.append({type:'freeResearch',source:'SRC',research:'A'}).ok);
+ assert(t.append(t.itemRewards()[0].step).ok);assert(!t.append(step).ok);assert.equal(t.itemRewards().length,0);
+}
