@@ -120,11 +120,15 @@
     .then(data=>{
       if(data.meta?.schema!=='xpiratez-v2-mod-'+kind+'/v1'||data.meta?.sourceVersion!=='v.o2'||
         !Array.isArray(data.entries))throw new Error('X-Piratez 2.1 '+kind+' 데이터가 아닙니다');
-      state.meta=data.meta;state.entries=data.entries;rows();
-      const deep=new URL(location.href).searchParams.get('id');
+      state.meta=data.meta;state.entries=data.entries;
+      const params=new URL(location.href).searchParams;
+      $('search').value=params.get('q')||'';
+      rows();
+      const deep=params.get('id');
       if(deep) {
         const found=state.entries.find(row=>row.id===deep);
         if(found)detail(found);
+        else $('status').textContent+=' · 요청 ID '+deep+'은 현재 2.1 '+(kind==='research'?'연구':'제조')+' DB에 없습니다. 다른 버전으로 자동 대체하지 않습니다.';
       }
     }).catch(e=>{$('status').textContent='2.1 데이터를 불러오지 못했습니다: '+e.message;});
 })();
