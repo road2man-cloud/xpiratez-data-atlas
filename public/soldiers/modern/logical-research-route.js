@@ -1132,7 +1132,7 @@ export function repairDeferredFreeAwards(actions,data,{contextual=true,maxMoves=
   // Receipt sourceIndex is positional; do not shift an action referenced
   // by an original receipt unless the index remains exactly unchanged.
   if(seq.some(({action:x})=>x.type==='collectItemReward'&&
-     Number.isInteger(x.sourceIndex)&&x.sourceIndex>=at&&x.sourceIndex<=from))break;
+     (!Number.isInteger(x.sourceIndex)||x.sourceIndex>=at&&x.sourceIndex<=from)))break;
   if(!session.append(a).ok)break;
   const next=seq.slice();next.splice(from,1);next.splice(at,0,candidate);
   const replay=replayLogicalResearchRoute(next.map(x=>x.action),data,{contextual});
@@ -1279,7 +1279,14 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
   // Continue a complete reordered ledger, never a truncated prefix.
   // A later independent gate must not discard an earlier valid order repair.
   reorderCandidates.sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
-  for(const reordered of reorderCandidates.slice(0,1)){
+  // Preserve distinct complete permutations: the longest local prefix can
+  // still close a gate needed later. Try one additional original-ledger order.
+  const triedOrders=new Set();
+  for(const reordered of reorderCandidates){
+   const orderKey=JSON.stringify(reordered.originalPositions);
+   if(triedOrders.has(orderKey))continue;
+   if(triedOrders.size>=2)break;
+   triedOrders.add(orderKey);
    const positions=reordered.originalPositions,steps=reordered.repairActions;
    if(!Array.isArray(steps)||!Array.isArray(positions)||positions.length!==actions.length||steps.length!==actions.length||new Set(positions).size!==actions.length||!positions.every((j,i)=>Number.isInteger(j)&&j>=0&&j<actions.length&&steps[i]===actions[j]))continue;
    const combined=repairCareerGateAlternatives(steps,data,{contextual,maxRetries:1});
