@@ -1,4 +1,4 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-3';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-shared-specimen-policy-1';
 import {renderResearchRootTree} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-3';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
