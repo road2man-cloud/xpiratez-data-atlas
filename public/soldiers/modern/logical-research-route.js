@@ -473,7 +473,10 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   }
   const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0)+
     [...new Set(o.deps)].reduce((n,id)=>n+closurePenalty(id),0);
-  return out.sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
+  // Exact duplicate candidates must not consume the bounded method slots.
+  const distinct=new Map();
+  for(const method of out){const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);}
+  return [...distinct.values()].sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
  }
  // Automatic research is produced by a real, approved completion, never
  // by a fabricated manual action for a zero-cost topic.
@@ -489,9 +492,10 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     (arr(r.dependencies).every(active)||(reverse.get(src)||[]).some(x=>x.kind==="unlock"&&active(x.source))));
   const score=([src,r])=>closurePenalty(src)+Number(!arr(r.unlocks).includes(id))*10+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5+arr(r.reenables).length*2+Number(!!r.lookup);
   candidates.sort((a,b)=>score(a)-score(b)||a[0].localeCompare(b[0],"en"));
-  for(const [src] of candidates.slice(0,6)){
+  const shortlist=candidates.slice(0,6),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(([src])=>src);
+  for(const [src] of rankResearchChoices(shortlist,key,choiceBias,x=>x[0])){
    const n=session.history().length;
-   if(manual(src,preferred)&&active(id))return true;
+   if(manual(src,preferred)&&active(id))return noteChoice(key,src,alternatives,n);
    rollback(n);if(budget)break;
   }
   record("자동 연구를 발생시키는 실제 완료 단계 미해결: "+id);return false;
@@ -576,15 +580,16 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&!active(x.source)&&!visiting.has(x.source));
     // Ranking remains a hint; the forward session checks actual reopening.
     recovery.sort((a,b)=>closurePenalty(a.source)-closurePenalty(b.source));
-    for(const x of recovery){
+    const key=choiceKey('reenable',id,preferred),alternatives=recovery.map(x=>x.source);
+    for(const x of rankResearchChoices(recovery,key,choiceBias,x=>x.source)){
      if(budget)break;
      rollback(start);
      if(!ensure(x.source,depth+1))continue;
-     if(preferred&&active(preferred)&&!session.current().pendingFree)return true;
+     if(preferred&&active(preferred)&&!session.current().pendingFree)return noteChoice(key,x.source,alternatives,start);
      if(session.current().disabled.has(id)){
       record("재활성화 원천 이후에도 폐쇄 상태: "+id+" / "+x.source);continue;
      }
-     if(acquireOpenResearch(id,depth,preferred))return true;
+     if(acquireOpenResearch(id,depth,preferred))return noteChoice(key,x.source,alternatives,start);
      record("재활성화 이후 획득 경로 미해결: "+id+" / "+x.source);
     }
     record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
