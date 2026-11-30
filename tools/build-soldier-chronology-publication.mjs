@@ -60,22 +60,31 @@ const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null),carryover=Object.create(null);
 const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0,revalidated:0,revalidationRejected:0,revalidationDeferred:0};
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
-let prior=null;
-if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
+// Recover completed output artifacts even when a concurrent source change
+// prevented their commit. A different engine fingerprint is only a proposal.
+const packs=[];
+for(const file of process.argv.slice(3))try{
+ const p=JSON.parse(gunzipSync(await readFile(resolve(file))));
+ if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))packs.push(p);
+}catch(e){console.log('No reusable prior pack:',file,e.message);}
+const prior=packs[0]||null,currentPacks=packs.filter(p=>p.fingerprint===fingerprint);
+summary.importedPacks=packs.length;
+const validCandidate=(r,v)=>match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&v.projection&&['replayed','repaired'].includes(v.kind);
+const candidateFor=r=>{
+ for(const p of packs){for(const v of [p.rows?.[r.key],p.carryover?.[r.key]])if(validCandidate(r,v))return v;}
+ return null;
+};
 for(const r of eligible){
- const old=prior?.rows?.[r.key],failure=prior?.attempts?.[r.key];
- if(prior?.fingerprint===fingerprint&&match(r,old)&&Array.isArray(old.actions)&&old.projection&&['replayed','repaired'].includes(old.kind)){
+ const old=currentPacks.map(p=>p.rows?.[r.key]).find(v=>validCandidate(r,v));
+ const failure=currentPacks.map(p=>p.attempts?.[r.key]).find(v=>match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind));
+ if(old){
   rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
- }else if(prior?.fingerprint===fingerprint&&match(r,failure)&&['unresolved','unavailable','projectionMismatch'].includes(failure.kind)){
+ }else if(failure){
   attempts[r.key]=failure;summary.reusedFailures++;
  }
 }
 // Revalidate prior successes separately from the expensive repair budget.
 const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
-const candidateFor=r=>{
- const v=prior?.rows?.[r.key]||prior?.carryover?.[r.key];
- return match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['replayed','repaired'].includes(v.kind)?v:null;
-};
 for(const r of eligible){
  if(rows[r.key])continue;
  const old=candidateFor(r);if(!old)continue;
@@ -122,8 +131,8 @@ for(const r of queue){
  try{
   const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
-  const old=prior?.rows?.[r.key];
-  if(match(r,old)&&Array.isArray(old.actions)&&Array.isArray(old.repairChanges)){
+  const old=candidateFor(r);
+  if(old){
    result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayLogicalResearchRoute,contextual:true});
   }
   result??=visibleCareerResult(repairLogicalResearchRoute(actions,prepared,{contextual:true}),r);
