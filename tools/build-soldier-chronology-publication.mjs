@@ -215,15 +215,18 @@ function grouped(list){
  return out;
 }
 const ogre=grouped(fresh.filter(r=>priority(r)===0)),other=grouped(fresh.filter(r=>priority(r)!==0));
-const retryQueue=grouped(retry),repairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)));
-// One known broken route, one Ogre and two other candidates per cycle.
-// Same-engine failures still obey the existing retry policy.
-let oi=0,ni=0,ri=0,pi=0,cycle=0;
-while(pi<repairQueue.length||oi<ogre.length||ni<other.length||ri<retryQueue.length){
+const retryQueue=grouped(retry),repairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)&&priority(r)!==0));
+const ogreRepairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)&&priority(r)===0));
+summary.ogreRepairCandidates=ogreRepairQueue.length;summary.ogreRepairAttempted=0;summary.ogreRepairAccepted=0;
+// A previously broken Ogre must receive actual repair time, not just
+// compete in the broad historical-failure lane. Retain cross-body coverage.
+let oi=0,ni=0,ri=0,pi=0,gi=0,cycle=0;
+while(gi<ogreRepairQueue.length||pi<repairQueue.length||oi<ogre.length||ni<other.length||ri<retryQueue.length){
+ if(gi<ogreRepairQueue.length)queue.push(ogreRepairQueue[gi++]);
  if(pi<repairQueue.length)queue.push(repairQueue[pi++]);
  if(oi<ogre.length)queue.push(ogre[oi++]);
  for(let n=0;n<2&&ni<other.length;n++)queue.push(other[ni++]);
- if(ri<retryQueue.length&&(++cycle%8===0||pi>=repairQueue.length&&oi>=ogre.length&&ni>=other.length))queue.push(retryQueue[ri++]);
+ if(ri<retryQueue.length&&(++cycle%8===0||gi>=ogreRepairQueue.length&&pi>=repairQueue.length&&oi>=ogre.length&&ni>=other.length))queue.push(retryQueue[ri++]);
 }
 summary.initialCoveredPairs=covered.size;
 summary.totalPairs=new Set(eligible.map(pair)).size;
@@ -243,7 +246,7 @@ async function input(r){
 // Keep successful cheap forward replays from being starved by the first
 // expensive repair. Both lanes publish the same canonical record format.
 // A failed direct scan is not a failed repair and is never counted as one.
-summary.directScanned=0;summary.directAccepted=0;summary.directDeferred=0;
+summary.directScanned=0;summary.directAccepted=0;summary.directDeferred=0;summary.directAdmissionRejected=0;
 const started=new Set(),directInputs=new Map(),directMisses=new Set();
 function begin(r){
  if(started.has(r.key))return true;
@@ -259,7 +262,7 @@ function accept(r,result,original){
  const repairChanges=result.repairChanges||[],kind=repairChanges.length?'repaired':'replayed';
  rows[r.key]={hash:r.hash,origin:r.origin,body:r.body,order,kind,projection,actions:steps,repairChanges,...completionFields(result.history)};
  delete attempts[r.key];summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
- if(priorRepairKeys.has(r.key)&&kind==='repaired')summary.priorRepairAccepted++;
+ if(priorRepairKeys.has(r.key)&&kind==='repaired'){summary.priorRepairAccepted++;if(priority(r)===0)summary.ogreRepairAccepted++;}
  return true;
 }
 function counted(r){summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;}
@@ -272,6 +275,7 @@ for(const r of queue){
   const actions=await input(r);if(!Array.isArray(actions))continue;
   const direct=replayWithPrefix(actions,prepared,{contextual:true});
   if(accept(r,direct,actions)){counted(r);summary.directAccepted++;continue;}
+  if(direct.kind==='conditional-replayed')summary.directAdmissionRejected++;
   directMisses.add(r.key);
   // Cache only a small number of original ledgers, not large world snapshots.
   if(directInputs.size<32)directInputs.set(r.key,actions);
@@ -281,7 +285,7 @@ for(const r of queue){
  if(Date.now()-start>=maxMs)break;
  if(rows[r.key])continue;
  if(!begin(r))continue;
- counted(r);if(priorRepairKeys.has(r.key))summary.priorRepairAttempted++;
+ counted(r);if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted++;if(priority(r)===0)summary.ogreRepairAttempted++;}
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
   const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
@@ -294,7 +298,10 @@ for(const r of queue){
   }
   if(!result&&!directMisses.has(r.key)){
    const direct=replayWithPrefix(actions,prepared,{contextual:true});
-   if(direct.kind==='conditional-replayed')result=direct;
+   if(direct.kind==='conditional-replayed'){
+    if(acceptsCareerRepair(direct,r,actions,prepared.researchRules))result=direct;
+    else summary.directAdmissionRejected++;
+   }
   }
   if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
   result=visibleCareerResult(result,r,{original:actions,rules:prepared.researchRules});
@@ -317,6 +324,8 @@ summary.carryover=Object.keys(carryover).length;
 summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
 summary.knownCandidates=summary.accepted+summary.carryover;
 summary.ogreCarryover=eligible.filter(r=>priority(r)===0&&carryover[r.key]).length;
+summary.ogreFailed=eligible.filter(r=>priority(r)===0&&attempts[r.key]).length;
+summary.ogreRemaining=summary.ogreTotal-summary.ogreAccepted-summary.ogreFailed;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
 const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
