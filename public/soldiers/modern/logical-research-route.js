@@ -237,7 +237,7 @@ export function produceLogicalResearchRoute(target,data,options={}){
  return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null}={}){
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -385,7 +385,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    acquireSample(sample,1);
   }
   const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
-  if(sample&&!(Number(w.items[sample])>=1)){if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
+  if(sample&&!(Number(w.items[sample])>=1)){if(requireAcquiredSpecimens){record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);return false;}if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
  }
@@ -773,7 +773,18 @@ export function getLogicalResearchRoute(data,id,catalog=null){
     }
    }
   }
-  cache.rows.set(id,result||produceLogicalResearchRoute(id,cache.prepared));
+  const input=cache.prepared;
+  result=result||produceLogicalResearchRoute(id,input);
+  // A route with an external specimen is a useful conditional fallback, not
+  // the preferred acquisition route. Try alternative research methods and
+  // indexed supply chains with direct external item injection forbidden.
+  if(input.meta?.mod?.version==='v.o2'&&result.kind==='conditional-replayed'&&externalSpecimenAssumptions(result.history).length){
+   const strict=produceLogicalResearchRoute(id,input,{requireAcquiredSpecimens:true,maxAttempts:350,maxVisits:1200});
+   if(strict.kind==='conditional-replayed'&&!externalSpecimenAssumptions(strict.history).length){
+    result={...strict,specimenSearch:{attempted:true,selected:true}};
+   }else result={...result,specimenSearch:{attempted:true,selected:false,reason:strict.reason||'외부 표본 없이 승인된 경로 미발견'}};
+  }
+  cache.rows.set(id,result);
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
 }
@@ -1249,10 +1260,28 @@ export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
   if(r.notes.length){const details=el(li,'details');el(details,'summary','처리 근거 및 조건 ('+r.notes.length+')');for(const note of r.notes)el(details,'p',note);}
  }
 }
+// Report actual external item injections, independently of logical replay.
+export function externalSpecimenAssumptions(history=[]){
+ const rows=[];
+ for(const [i,row] of history.entries()){
+  if(row.step?.type!=='externalInputs')continue;
+  for(const [id,count] of Object.entries(row.step.items||{})){
+   if(Number.isSafeInteger(count)&&count>0)rows.push({index:i+1,id,count});
+  }
+ }
+ return rows;
+}
 export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};host.replaceChildren();
  host.dataset.logicalResearchStatus=result.kind;
+ const external=externalSpecimenAssumptions(result.history);
+ host.dataset.externalSpecimenStatus=external.length?'assumed':'no-external-item-injection';
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
+ if(external.length){
+  const warning=el(host,'p','실물 표본·재료 확보 미해결: '+external.map(x=>'#'+x.index+' '+name(x.id)+' ('+x.id+') ×'+x.count).join(' / ')+'. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.');
+  warning.className='warning';
+  if(result.specimenSearch?.attempted&&!result.specimenSearch.selected)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
+ }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
  if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
