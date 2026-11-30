@@ -2,7 +2,7 @@ import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
-import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=10';
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=19';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
@@ -182,6 +182,47 @@ export function createResearchActionFailureMemo(limit=256){
   },
   get hits(){return hits;}
  };
+}
+
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(session.history().length>n)session.undo();},maxAppend=64,protectedIds=[]}={}){
+ const steps=seed?.steps;
+ const history=session.history();
+ const start=history.length;
+ const fail=reason=>({ok:false,reason,matched:0,appended:0});
+ if(!Array.isArray(steps)||!steps.length||!target||session.current().pendingFree)return fail('seed-input');
+ const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+ const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+ const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
+ const preserve=[...new Set(protectedIds)].filter(active);
+ const indices=new Map();
+ let cursor=0,matched=0,appended=0,committed=false;
+ const rebase=(step,i)=>{
+  if(!allowed.has(step?.type))return null;
+  if(step.type!=='collectItemReward')return step;
+  const old=step.sourceIndex;
+  if(!Number.isSafeInteger(old)||old<0||old>=i||!indices.has(old))return null;
+  return {...step,sourceIndex:indices.get(old)};
+ };
+ try{
+  for(let i=0;i<steps.length;i++){
+   const step=rebase(steps[i],i);if(!step)return fail('seed-action');
+   const key=canonical(step);let found=-1;
+   for(let j=cursor;j<history.length;j++)if(canonical(history[j].step)===key){found=j;break;}
+   if(found<0)break;
+   indices.set(i,found);cursor=found+1;matched++;
+  }
+  if(steps.length-matched>Math.max(0,maxAppend))return fail('seed-budget');
+  for(let i=matched;i<steps.length;i++){
+   const step=rebase(steps[i],i);if(!step)return fail('seed-action');
+   if(step.type==='campaignContext'&&session.history().length)return fail('seed-context');
+   if(step.type==='externalInputs'&&Object.keys(step.items||{}).length)return fail('seed-external-items');
+   const n=session.history().length;
+   if(!append(step)||session.history().length!==n+1)return fail('seed-replay');
+   indices.set(i,n);appended++;
+  }
+  if(session.current().pendingFree||!active(target)||preserve.some(id=>!active(id)))return fail('seed-final-state');
+  committed=true;return {ok:true,matched,appended};
+ }finally{if(!committed)rollback(start);}
 }
 
 export function produceLogicalResearchRoute(target,data,options={}){
@@ -547,8 +588,21 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     }
     record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
    }
-   if(acquireOpenResearch(id,depth,preferred))return true;
-   rollback(start);return false;
+   // Reuse a source-backed sequence only in the same continuous campaign.
+   const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
+   const usable=!!seed&&initialGroupSeedAllowed(seed,data);
+   const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
+   const trySeed=()=>{
+    if(!usable||budget)return false;
+    const r=replayCompatibleResearchSeed(seed,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals]});
+    return r.ok&&noteChoice(seedKey,'seed',seedOptions,start);
+   };
+   const searchFirst=choiceBias.get(seedKey)==='search';
+   if(!searchFirst&&trySeed())return true;
+   if(acquireOpenResearch(id,depth,preferred))return usable?noteChoice(seedKey,'search',seedOptions,start):true;
+   rollback(start);
+   if(searchFirst&&trySeed())return true;
+   return false;
   }finally{visiting.delete(id);}
  }
  const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
