@@ -277,3 +277,28 @@ assert.equal(drawForkRoute.crossStageRetry.selected,true);
 assert(drawForkRoute.history.some(x=>x.step.research==='TEST_INDIRECT_GOOD'));
 assert(!drawForkRoute.history.some(x=>x.step.research==='TEST_INDIRECT_BAD'));
 assert.deepEqual(replayLogicalResearchRoute(drawForkRoute.history.map(x=>x.step),drawFork).history,drawForkRoute.history);
+
+// The same visible target must reuse the canonical chronology in the
+// research detail and one-requirement milestone, including the Ogre case.
+import {getLogicalResearchRoute,getLogicalResearchGroups} from '../public/soldiers/modern/logical-research-route.js';
+const sharedOgre=getLogicalResearchRoute(modern,goal,catalog);
+const sharedOgreGroup=getLogicalResearchGroups(modern,[{label:'Ogre recruitment',ids:[goal,goal]}],catalog);
+assert.equal(sharedOgreGroup.result.kind,'conditional-replayed',sharedOgreGroup.result.reason);
+assert.strictEqual(sharedOgreGroup.result.history,sharedOgre.result.history);
+assert.equal(sharedOgreGroup.result.stages[0].status,'ready');
+assert.strictEqual(getLogicalResearchGroups(modern,[{label:'Ogre recruitment',ids:[goal]}],catalog).result,sharedOgreGroup.result);
+const blockedShared=getLogicalResearchGroups(modern,[{ids:['STR_UNAVAILABLE']}],catalog).result;
+assert.equal(blockedShared.kind,'unresolved');
+assert.equal(blockedShared.stages[0].status,'unresolved');
+assert.deepEqual(blockedShared.remaining,['STR_UNAVAILABLE']);
+// A valid catalog replacement must invalidate a previous result even if
+// its source version/hash is unchanged: the specimen ID set is input data.
+const cacheRules={...modern,researchRules:{TEST_CACHE_SAMPLE:{cost:1,needItem:true,neededItem:'TEST_CACHE_ITEM'}},itemSupply:{},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const cacheWith={...catalog,itemIds:['TEST_CACHE_ITEM']},cacheWithout={...catalog,itemIds:[]};
+const cacheGoals=[{ids:['TEST_CACHE_SAMPLE']}];
+const cachedWith=getLogicalResearchGroups(cacheRules,cacheGoals,cacheWith);
+assert.equal(cachedWith.result.kind,'conditional-replayed',cachedWith.result.reason);
+const cachedWithout=getLogicalResearchGroups(cacheRules,cacheGoals,cacheWithout);
+assert.equal(cachedWithout.result.kind,'unresolved');
+assert.notStrictEqual(cachedWithout.result,cachedWith.result);
+assert.equal(getLogicalResearchGroups(cacheRules,cacheGoals,cacheWith).result.kind,'conditional-replayed');

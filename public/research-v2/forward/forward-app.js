@@ -1,4 +1,4 @@
-import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-gate-repair-6';
+import {renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261130-shared-route-cache-1';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-event-timeline-5';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';

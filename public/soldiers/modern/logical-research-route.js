@@ -419,12 +419,18 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
   crossStageRetry:{attempted:true,selected:chosen===retry,initialReason:first.reason}};
 }
 // All existing detail entry points share the same prepared dataset and route.
-const singleRouteCache=new WeakMap();
-export function getLogicalResearchRoute(data,id,catalog=null){
- let cache=singleRouteCache.get(data);
+const sharedRouteCache=new WeakMap();
+function routeCache(data,catalog){
+ let cache=sharedRouteCache.get(data);
+ // The same rules object can be mounted with a different validated catalog
+ // (or raw adapter input). Do not reuse specimen-dependent results across it.
  if(!cache||cache.catalog!==catalog){
-  cache={catalog,prepared:catalog?prepareForwardData(data,catalog):data,rows:new Map()};singleRouteCache.set(data,cache);
+  cache={catalog,prepared:catalog?prepareForwardData(data,catalog):data,rows:new Map(),groups:new Map()};sharedRouteCache.set(data,cache);
  }
+ return cache;
+}
+export function getLogicalResearchRoute(data,id,catalog=null){
+ const cache=routeCache(data,catalog);
  if(!cache.rows.has(id)){
   if(cache.rows.size>=64)cache.rows.delete(cache.rows.keys().next().value);
   const seed=RESEARCH_SEED_PACK.sourceMetadataSha256===cache.prepared.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
@@ -457,18 +463,34 @@ export function getLogicalResearchRoute(data,id,catalog=null){
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
 }
-const groupCache=new WeakMap();
+// A one-topic milestone is the exact same acquisition question as the
+// existing single research detail. Reuse its seed/replay and unresolved
+// prefix instead of presenting a second independently chosen chronology.
+export function getLogicalResearchGroups(data,groups,catalog=null){
+ const cache=routeCache(data,catalog),input=cache.prepared;
+ if(!catalog&&!(input.sourceItemIds instanceof Set))throw Error('동일 버전 원본 표본 색인 미연결');
+ const normalized=groups.map(g=>({label:g.label||'목표',ids:[...new Set(Array.isArray(g.ids)?g.ids:[])]}));
+ const key=JSON.stringify(normalized);
+ if(!cache.groups.has(key)){
+  let result;
+  if(normalized.length===1&&normalized[0].ids.length===1){
+   const g=normalized[0],id=g.ids[0],single=getLogicalResearchRoute(data,id,catalog).result;
+   const ready=single.kind==='conditional-replayed',remaining=ready?[]:[id];
+   result={...single,scope:'research-gates-only',remaining,
+    stages:[{...g,status:ready?'ready':'unresolved',from:0,to:single.history.length,remaining,
+     orderCandidatesTried:1,orderCandidatesAvailableAtLeast:1,orderSearchTruncated:false}]};
+  }else result=produceLogicalResearchGroups(normalized,input);
+  if(cache.groups.size>=32)cache.groups.delete(cache.groups.keys().next().value);
+  cache.groups.set(key,result);
+ }
+ return {result:cache.groups.get(key),rules:input.researchRules};
+}
 export function mountLogicalResearchRoute(host,data,groups,name=x=>x,catalog=null){
  host.textContent='원본 순방향 연구 경로 재생 중…';host.dataset.logicalResearchStatus='loading';let disposed=false;
  const run=()=>{if(disposed||!host.isConnected)return;
   try{
-   const input=catalog?prepareForwardData(data,catalog):data;
-   if(!catalog&&!(input.sourceItemIds instanceof Set))throw Error('동일 버전 원본 표본 색인 미연결');
-   let cache=groupCache.get(data);if(!cache){cache=new Map();groupCache.set(data,cache);}
-   const key=JSON.stringify(groups);
-   let result=cache.get(key);
-   if(!result){result=produceLogicalResearchGroups(groups,input);if(cache.size>=32)cache.delete(cache.keys().next().value);cache.set(key,result);}
-   renderLogicalResearchRoute(host,result,name,input.researchRules);
+   const {result,rules}=getLogicalResearchGroups(data,groups,catalog);
+   renderLogicalResearchRoute(host,result,name,rules);
   }catch(e){renderLogicalResearchRoute(host,{kind:'unresolved',history:[],reason:e.message},name,data.researchRules);}
  };
  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(run,0));else run();
