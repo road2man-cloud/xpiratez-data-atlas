@@ -331,3 +331,36 @@ const groupSeedData={researchRules:{},itemSupply:{TEST_BUY:{exists:true,buyCost:
 assert.equal(initialGroupSeedAllowed({steps:[{type:'externalInputs',items:{TEST_BUY:1},functions:[],funds:0}]},groupSeedData),false);
 assert.equal(initialGroupSeedAllowed({steps:[{type:'externalInputs',items:{},functions:['TEST_LAB'],funds:0}]},groupSeedData),true);
 assert.equal(initialGroupSeedAllowed(null,groupSeedData),false);
+
+
+// Reopening is a branch, not a commitment. The first reenabler closes a
+// mandatory input; a different reenabler leaves the target executable.
+import {newForwardSession as recoverySession} from '../public/research-v2/forward/forward-core.js';
+const recoveryData={...data,researchRules:{
+ TEST_REC_CLOSE:{cost:1,disables:['TEST_REC_GOAL']},
+ TEST_REC_BAD:{cost:1,reenables:['TEST_REC_GOAL'],disables:['TEST_REC_INPUT']},
+ TEST_REC_GOOD:{cost:1,reenables:['TEST_REC_GOAL']},
+ TEST_REC_INPUT:{cost:1},
+ TEST_REC_GOAL:{cost:1,dependencies:['TEST_REC_INPUT']}
+},itemSupply:{},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const recoveryTrial=recoverySession(recoveryData);
+assert(recoveryTrial.append({type:'research',id:'TEST_REC_CLOSE'}).ok);
+const recoveredRoute=produceLogicalResearchRoute('TEST_REC_GOAL',recoveryData,{newSession:()=>recoveryTrial});
+assert.equal(recoveredRoute.kind,'conditional-replayed',recoveredRoute.reason);
+assert(recoveredRoute.history.some(x=>x.step.id==='TEST_REC_GOOD'&&x.trace.reopened.includes('TEST_REC_GOAL')));
+assert(!recoveredRoute.history.some(x=>x.step.id==='TEST_REC_BAD'));
+assert(recoveryTrial.current().researched.has('TEST_REC_GOAL'));
+assert.deepEqual(replayLogicalResearchRoute(recoveredRoute.history.map(x=>x.step),recoveryData).history,recoveredRoute.history);
+const onlyBadRecovery={...recoveryData,researchRules:Object.fromEntries(Object.entries(recoveryData.researchRules).filter(([id])=>id!=='TEST_REC_GOOD'))};
+const failedRecovery=recoverySession(onlyBadRecovery);
+assert(failedRecovery.append({type:'research',id:'TEST_REC_CLOSE'}).ok);
+assert.equal(produceLogicalResearchRoute('TEST_REC_GOAL',onlyBadRecovery,{newSession:()=>failedRecovery}).kind,'unresolved');
+assert.deepEqual(failedRecovery.history().map(x=>x.step.id),['TEST_REC_CLOSE']);
+assert(failedRecovery.current().disabled.has('TEST_REC_GOAL'));
+assert(!failedRecovery.current().disabled.has('TEST_REC_INPUT'));
+// A once-completed reenabler cannot be reused as though it completed again.
+const spentRecovery=recoverySession(recoveryData);
+assert(spentRecovery.append({type:'research',id:'TEST_REC_GOOD'}).ok);
+assert(spentRecovery.append({type:'research',id:'TEST_REC_CLOSE'}).ok);
+assert.equal(produceLogicalResearchRoute('TEST_REC_GOAL',recoveryData,{newSession:()=>spentRecovery}).kind,'unresolved');
+assert.deepEqual(spentRecovery.history().map(x=>x.step.id),['TEST_REC_GOOD','TEST_REC_CLOSE']);

@@ -288,23 +288,11 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   }
   record("자동 연구를 발생시키는 실제 완료 단계 미해결: "+id);return false;
  }
- function ensure(id,depth=0,preferred=null){
-  if(++visits>maxVisits)budget=true;
-  if(preferred&&active(preferred))return true;
-  if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
-  if(active(id)){
-   if(!preferred||active(preferred))return true;
-   const n=session.history().length;
-   if(finishPreferred(id,preferred))return true;
-   rollback(n);return false;
-  }
-  const start=session.history().length;visiting.add(id);
-  try{
-   if(session.current().disabled.has(id)){
-    let ok=false;
-    for(const x of (reverse.get(id)||[]).filter(x=>x.kind==="reenable")){const n=session.history().length;if(ensure(x.source,depth+1)&&!session.current().disabled.has(id)){ok=true;break;}rollback(n);}
-    if(!ok){record("폐쇄 연구 재활성화 경로 미해결: "+id);rollback(start);return false;}
-   }
+ // Reopening a topic is not sufficient: the same recovery branch must
+ // also leave an executable route to its completion (or desired payout).
+ // Keep each reenabler trial independent and roll back the whole branch
+ // before trying another. A completed reenabler is not a fresh grant.
+ function acquireOpenResearch(id,depth,preferred){
    if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=session.history().length;
    for(const o of options(id))for(const deps of researchOrderVariants(o.deps,maxDependencyOrders)){
@@ -350,7 +338,39 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     if(ok&&active(id)&&finishPreferred(id,preferred))return true;
     if(ok&&!active(id))record("원천 완료 후에도 대상 활성화 안 됨: "+id);
    }
-   record("실행 가능한 획득 대안 미해결: "+id);rollback(start);return false;
+   record("실행 가능한 획득 대안 미해결: "+id);return false;
+ }
+ function ensure(id,depth=0,preferred=null){
+  if(++visits>maxVisits)budget=true;
+  if(preferred&&active(preferred))return true;
+  if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
+  if(active(id)){
+   if(!preferred||active(preferred))return true;
+   const n=session.history().length;
+   if(finishPreferred(id,preferred))return true;
+   rollback(n);return false;
+  }
+  const start=session.history().length;visiting.add(id);
+  try{
+   if(session.current().disabled.has(id)){
+    const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&!active(x.source)&&!visiting.has(x.source));
+    // Ranking remains a hint; the forward session checks actual reopening.
+    recovery.sort((a,b)=>closurePenalty(a.source)-closurePenalty(b.source));
+    for(const x of recovery){
+     if(budget)break;
+     rollback(start);
+     if(!ensure(x.source,depth+1))continue;
+     if(preferred&&active(preferred)&&!session.current().pendingFree)return true;
+     if(session.current().disabled.has(id)){
+      record("재활성화 원천 이후에도 폐쇄 상태: "+id+" / "+x.source);continue;
+     }
+     if(acquireOpenResearch(id,depth,preferred))return true;
+     record("재활성화 이후 획득 경로 미해결: "+id+" / "+x.source);
+    }
+    record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
+   }
+   if(acquireOpenResearch(id,depth,preferred))return true;
+   rollback(start);return false;
   }finally{visiting.delete(id);}
  }
  const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
