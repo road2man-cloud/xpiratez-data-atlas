@@ -82,7 +82,13 @@ jobs:
 
       - name: Produce normalized soldier comparison rows
         continue-on-error: true
-        run: node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+        run: |
+          git fetch origin gh-pages
+          PRIOR="$RUNNER_TEMP/soldier-career-normalized-prior.json.gz"
+          if git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
+            git show origin/gh-pages:data/soldier-career-normalized-v1.json.gz > "$PRIOR"
+          fi
+          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$PRIOR"
 
       - name: Publish public tree to gh-pages
         run: |

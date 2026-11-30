@@ -4,7 +4,7 @@
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 const publicRoot=new URL('../public/',import.meta.url);
 const page=new URL('soldiers/modern/',publicRoot);
@@ -40,7 +40,34 @@ const names=new Map(modern.soldiers.map(x=>[x.id,x.koName||x.enName||x.id]));
 const priority=r=>/OGRE|오우거/i.test(r.body+' '+names.get(r.body)+' '+r.origin)?0:r.originWitness?1:r.complete?2:3;
 const eligible=all.filter(r=>r.hash&&!r.birthOnly&&!r.missing&&(r.originWitness||r.production||r.overcapEvidence||ledgers.find(s=>s.key===r.source)?.index));
 eligible.sort((a,b)=>priority(a)-priority(b)||a.key.localeCompare(b.key));
-const cache=new Map(),rows=Object.create(null),summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0};
+// Fingerprint the actual engine and its local static imports. A changed rule,
+// replay implementation or policy invalidates prior successful projections.
+const engineHash=createHash('sha256'),visited=new Set();
+async function fingerprintModule(url){
+ const u=new URL(url);u.search='';u.hash='';
+ if(visited.has(u.href))return;visited.add(u.href);
+ const source=await readFile(fileURLToPath(u),'utf8');
+ engineHash.update(u.pathname.slice(publicRoot.pathname.length)+'\0'+source+'\0');
+ const imports=[...source.matchAll(/\b(?:from\s*|import\s*\(\s*|import\s*)['"](\.[^'"]+)['"]/g)].map(m=>new URL(m[1],u)).filter(v=>v.pathname.startsWith(publicRoot.pathname)&&/\.(?:m?js|json)$/.test(v.pathname));
+ for(const child of imports.sort((a,b)=>a.href.localeCompare(b.href)))await fingerprintModule(child);
+}
+await fingerprintModule(new URL('soldiers/modern/logical-research-route.js',publicRoot));
+engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
+const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
+const cache=new Map(),rows=Object.create(null),attempts=Object.create(null);
+const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0};
+const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
+let prior=null;
+if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&p.fingerprint===fingerprint)prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
+for(const r of eligible){
+ const old=prior?.rows?.[r.key],failure=prior?.attempts?.[r.key];
+ if(match(r,old)&&Array.isArray(old.actions)&&old.projection&&['replayed','repaired'].includes(old.kind)){
+  rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
+ }else if(match(r,failure)&&['unresolved','unavailable','projectionMismatch'].includes(failure.kind)){
+  attempts[r.key]=failure;summary.reusedFailures++;
+ }
+}
+const queue=eligible.filter(r=>!rows[r.key]).sort((a,b)=>Number(!!attempts[a.key])-Number(!!attempts[b.key])||((attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0))||priority(a)-priority(b)||a.key.localeCompare(b.key));
 const maxRows=Number(process.env.ATLAS_NORMALIZE_MAX_ROWS||600),maxMs=Number(process.env.ATLAS_NORMALIZE_MAX_MS||180000);
 const start=Date.now();
 async function input(r){
@@ -51,24 +78,29 @@ async function input(r){
  if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }
-for(const r of eligible){
+for(const r of queue){
  if(summary.attempted>=maxRows||Date.now()-start>=maxMs)break;
  summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;
+ const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
-  const actions=await input(r);if(!Array.isArray(actions)){summary.unavailable++;continue;}
+  const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   const result=repairLogicalResearchRoute(actions,prepared,{contextual:true});
-  if(result.kind!=='conditional-replayed'){summary.unresolved++;continue;}
+  if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
   const steps=result.history.map(x=>x.step),projection=result.careerProjection;
   const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);
-  if(!projection||projection.origin!==r.origin||projection.body!==r.body||JSON.stringify(order)!==JSON.stringify(r.order)){summary.projectionMismatch++;continue;}
+  if(!projection||projection.origin!==r.origin||projection.body!==r.body||JSON.stringify(order)!==JSON.stringify(r.order)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
   const repairChanges=result.repairChanges||[],kind=repairChanges.length?'repaired':'replayed';
   rows[r.key]={hash:r.hash,origin:r.origin,body:r.body,order,kind,projection,actions:steps,repairChanges};
-  summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
- }catch(e){summary.unavailable++;if(errors.length<80)errors.push(r.key+': '+e.message);}
+  delete attempts[r.key];summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
+ }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }
-summary.remaining=summary.eligible-summary.attempted;
+summary.accepted=Object.keys(rows).length;
+summary.failed=Object.keys(attempts).length;
+summary.remaining=summary.eligible-summary.accepted-summary.failed;
+summary.notNormalized=summary.eligible-summary.accepted;
+summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
-const pack={schema:'ATLAS_CAREER_NORMALIZED_V1',sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows};
+const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
 console.log(JSON.stringify({output,summary,errors:errors.slice(0,10)}));
