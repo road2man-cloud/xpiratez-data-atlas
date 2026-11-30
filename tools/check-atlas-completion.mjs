@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {applyContextualTransformStep} from '../public/soldiers/modern/career-context-step.js';
+import {foundationWorld} from '../public/soldiers/modern/origin-witness.js';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
 import {ledgers,project,loadCareerRows,completionScope,readResearchWitness} from '../public/branch-soldier-atlas-career-core.js';
@@ -92,6 +94,25 @@ if(a.summary.lifecyclePolicy){
    assert(q.deathAssumed&&q.quartersAvailableAssumed&&q.recoveryCompletedAssumed);
   }
  }
+}
+// Exercise the same concrete production context in the public forward verifier.
+// Prefer the Ogre career representative when the published ledger contains one.
+for(const field of ['flatRoll','lifecycle']){
+ const candidates=Object.entries(a.routes).filter(([,r])=>r[field]);
+ if(!candidates.length)continue;
+ const [id]=candidates.find(([id])=>/OGRE/i.test(rows.get(id)?.origin||''))||candidates[0];
+ const actions=readResearchWitness(idx,rows.get(id),db.sourceMetadataSha256).fullActions;
+ const at=actions.findIndex(x=>x[field]);assert(at>=0);
+ const producer=createSharedCareerReplay(modern,a.summary);
+ let before=foundationWorld();
+ for(const step of actions.slice(0,at))before=producer.apply(before,step);
+ const d={...sharedRankData(modern,a.summary.defaultRankPolicy),careerReplayPolicies:a.summary};
+ const expected=producer.apply(before,actions[at]),actual=applyContextualTransformStep(before,actions[at],d);
+ assert(actual.ok,actual.reason);assert(actual.assumed);
+ assert.deepEqual(actual.world,expected);
+ const bad=structuredClone(actions[at]);bad[field].ruleHash='0'.repeat(64);
+ assert(!applyContextualTransformStep(before,bad,d).ok);
+ console.log('Public contextual transform parity:',field,id,at+1);
 }
 let ready=0,advanced=0;
 for(const r of Object.values(a.terminalResearch.records)){

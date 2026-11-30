@@ -1,7 +1,7 @@
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-event-timeline-5';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-context-transform-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
