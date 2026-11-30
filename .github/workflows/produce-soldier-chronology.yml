@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
+      - tools/build-canonical-research-prefix-index.mjs
       - public/branch-soldier-atlas-career-core.js
       - public/soldiers/modern/**
       - public/research-v2/forward/**
@@ -40,6 +41,36 @@ jobs:
           node-version: '22'
       - name: Test all original ledger reconstructions
         run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
+      - name: Refresh canonical research prefix index
+        run: |
+          node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js"
+      - name: Persist refreshed research prefix index
+        run: |
+          set -euo pipefail
+          file=public/soldiers/modern/precomputed-research-seeds-v10.js
+          out="$RUNNER_TEMP/precomputed-research-seeds-v10.js"
+          if cmp -s "$file" "$out"; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          index=$(mktemp)
+          rm -f "$index"
+          trap 'rm -f "$index"' EXIT
+          export GIT_INDEX_FILE="$index"
+          blob=$(git hash-object -w "$out")
+          for n in 1 2 3; do
+            git fetch origin main
+            parent=$(git rev-parse origin/main)
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/research-v2/forward public/soldiers/modern; then
+              echo "Concurrent research inputs changed; retaining current canonical pack."
+              exit 0
+            fi
+            git read-tree "$parent"
+            git update-index --add --cacheinfo 100644 "$blob" "$file"
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$parent" -m "Refresh canonical research prefixes by forward replay")
+            if git push origin "$commit":refs/heads/main; then exit 0; fi
+          done
+          echo "Concurrent main update prevented prefix persistence."
       - name: Produce canonical normalized action sequences
         env:
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
