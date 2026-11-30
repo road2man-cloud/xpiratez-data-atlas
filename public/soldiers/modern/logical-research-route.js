@@ -1,3 +1,4 @@
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v9.js?v=9';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
@@ -412,7 +413,16 @@ export function getLogicalResearchRoute(data,id,catalog=null){
  }
  if(!cache.rows.has(id)){
   if(cache.rows.size>=64)cache.rows.delete(cache.rows.keys().next().value);
-  cache.rows.set(id,produceLogicalResearchRoute(id,cache.prepared));
+  const seed=RESEARCH_SEED_PACK.sourceMetadataSha256===cache.prepared.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
+  let result=null;
+  if(seed){
+   // A seed is only a search shortcut; current rules must accept every action.
+   const replay=replayLogicalResearchRoute(seed.steps,cache.prepared,{contextual:false});
+   const active=new Set(),disabled=new Set();
+   for(const {trace} of replay.history){for(const x of trace.added||[])active.add(x);for(const x of trace.removed||[])active.delete(x);for(const x of trace.closed||[])disabled.add(x);for(const x of trace.reopened||[])disabled.delete(x);}
+   if(replay.kind==='conditional-replayed'&&active.has(id)&&!disabled.has(id))result={...replay,target:id,remaining:[],precomputed:true};
+  }
+  cache.rows.set(id,result||produceLogicalResearchRoute(id,cache.prepared));
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
 }
