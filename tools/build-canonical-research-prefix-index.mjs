@@ -42,7 +42,9 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
   }
   if(!stopped&&row.steps.length>maxActions)stopped='action-cap';
   if(!stopped&&session.current().pendingFree)stopped='pending-free';
-  sources.push({source,actions:end,...(stopped?{stopped}:{})});
+  const world=session.current();
+  const targetActive=!stopped&&world.researched.has(source)&&!world.disabled.has(source)&&!world.pendingFree;
+  sources.push({source,actions:end,targetActive,...(stopped?{stopped}:{})});
  }
  const ranked=Object.fromEntries([...rows].sort(([a],[b])=>a.localeCompare(b,'en')).map(([id,list])=>{
   list.sort((a,b)=>a.externalUnits-b.externalUnits||a.end-b.end||a.source.localeCompare(b.source,'en'));
@@ -66,8 +68,17 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
 }={}){
  const rows={...pack.rows},attempts={...pack.seedExpansion?.attempts},started=now();
  const priority=new Set((pack.attempts||[]).filter(x=>x.kind==='unresolved').map(x=>x.id));
+ // Stored rows are not proof that the current engine still accepts them.
+ // Repair an invalid existing direct seed only if no alternate prefix already
+ // establishes that target. Retain the old row unless replacement replay succeeds.
+ const sourceStates=new Map((index.sources||[]).map(x=>[x.source,x.targetActive]));
  const missing=[...new Set(pack.targets||[])].filter(id=>typeof id==='string'&&
-  id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&!rows[id]&&!index.rows[id]?.length);
+  id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&(!rows[id]||sourceStates.get(id)===false)&&!index.rows[id]?.length);
+ const searchTiers=[
+  {maxAttempts:700,maxVisits:2400,maxChoiceRetries:2},
+  {maxAttempts:1400,maxVisits:4800,maxChoiceRetries:3,maxDepth:48,maxMethods:30,maxDependencyOrders:20},
+  {maxAttempts:2600,maxVisits:8500,maxChoiceRetries:4,maxDepth:60,maxMethods:40,maxDependencyOrders:32}
+ ];
  missing.sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||
   Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en'));
  let tried=0,added=0,chars=JSON.stringify(pack).length;
@@ -78,7 +89,8 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   const tries=(attempts[id]?.tries||0)+1;
   let result;
   try{
-   const route=produce(id,data,{maxAttempts:700,maxVisits:2400,maxChoiceRetries:2});
+   const limits=searchTiers[Math.min(tries-1,searchTiers.length-1)];
+   const route=produce(id,data,limits);
    const steps=route.history?.map(row=>row.step);
    if(route.kind!=='conditional-replayed'||!Array.isArray(steps)||!steps.length||steps.length>maxActions){
     attempts[id]={tries,kind:'unresolved',reason:route.reason||'bounded-search'};
@@ -93,7 +105,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    }
    // Keep action indices unchanged (receipts refer to their original prefix).
    const candidate={steps,actions:steps.length};
-   const bytes=JSON.stringify([id,candidate]).length;
+   const bytes=JSON.stringify([id,candidate]).length-(rows[id]?JSON.stringify([id,rows[id]]).length:0);
    if(chars+bytes>maxPackChars)break;
    chars+=bytes;rows[id]=candidate;added++;
    attempts[id]={tries,kind:'replayable',actions:steps.length};
