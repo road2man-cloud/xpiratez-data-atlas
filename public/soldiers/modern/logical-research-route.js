@@ -996,29 +996,44 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   if(seed){
    // A seed is only a search shortcut; the current replay state is authoritative.
    const input=cache.prepared,replay=replayLogicalResearchRoute(seed.steps,input,{contextual:false});
+   const targetReady=candidate=>candidate?.kind==='conditional-replayed'&&candidate.activeResearch?.includes(id)===true;
    const accept=candidate=>{
-    if(candidate?.kind!=='conditional-replayed'||!candidate.activeResearch?.includes(id))return false;
+    if(!targetReady(candidate))return false;
     result={...candidate,target:id,remaining:[],precomputed:true};return true;
    };
    accept(replay);
    if(!result&&Array.isArray(seed.steps)&&seed.steps.length<=128){
+    const repairedPrefixes=[];
     // Do not move receipt-bearing ledgers: their source action indices are immutable.
     if(replay.kind==='unresolved'&&!seed.steps.some(step=>step.type==='collectItemReward')){
      const repairs=[
       // Preserve the recorded free outcome before trying a newly chosen draw.
-      ()=>repairDeferredFreeAwards(seed.steps,input,{contextual:false,maxMoves:6}),
-      ()=>repairClosedResearchWindow(seed.steps,input,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3}),
-      ()=>repairDeferredResearch(seed.steps,input,{contextual:false,maxTrials:12,maxMoves:3})
+      ()=>repairDeferredFreeAwards(seed.steps,input,{contextual:false,maxMoves:6,returnProgress:true}),
+      ()=>repairClosedResearchWindow(seed.steps,input,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3,returnProgress:true,acceptRepair:targetReady}),
+      ()=>repairDeferredResearch(seed.steps,input,{contextual:false,maxTrials:12,maxMoves:3,returnProgress:true,acceptRepair:targetReady})
      ];
      for(const repair of repairs){
-      try{if(accept(repair()))break;}catch(e){/* optional repair: retain fresh search fallback */}
+      try{
+       const candidate=repair();
+       if(accept(candidate))break;
+       // Preserve actual replayed progress, not flags reconstructed from the seed.
+       if(candidate?.repairChanges?.length&&candidate.history?.length)repairedPrefixes.push(candidate);
+      }catch(e){/* optional repair: retain fresh search fallback */}
      }
     }
     // If reordering did not recover the target, continue the genuinely accepted
     // prefix in the same campaign, rather than injecting its completion flags.
-    if(!result&&replay.history.length){
-     const prefix=replay.history.map(row=>row.step);
-     if(initialGroupSeedAllowed({steps:prefix},input)){
+    const resumeCandidates=[replay,...repairedPrefixes.sort((a,b)=>b.history.length-a.history.length)];
+    const resumedKeys=new Set();
+    let resumeCount=0;
+    for(const candidate of resumeCandidates){
+     if(result||resumeCount>=2)break;
+     const prefix=(candidate.history||[]).map(row=>row.step);
+     if(!prefix.length||!initialGroupSeedAllowed({steps:prefix},input))continue;
+     const key=JSON.stringify(prefix);
+     if(resumedKeys.has(key))continue;
+     resumedKeys.add(key);resumeCount++;
+     {
       try{
        const resumed=newForwardSession(input);
        const ok=prefix.every(step=>resumed.append(step).ok);
@@ -1042,7 +1057,7 @@ export function getLogicalResearchRoute(data,id,catalog=null){
          attempts-=continued.attempts||0;visits-=continued.visits||0;
          if(continued.kind==='conditional-replayed'){
           const verified=replayLogicalResearchRoute(continued.history.map(row=>row.step),input,{contextual:false});
-          accept({...continued,...verified,seedContinuation:prefix.length,seedPendingAwards:awards});
+          accept({...continued,...verified,seedContinuation:prefix.length,seedPendingAwards:awards,seedPrefixRepaired:candidate!==replay});
          }
         }
        }
