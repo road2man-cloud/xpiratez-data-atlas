@@ -1,9 +1,9 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-4';
-import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-independent-roots-1';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-5';
+import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-5';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-4';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-5';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
@@ -120,26 +120,11 @@ function render(){
       action.disabled=!!guide;
     }
   }
-  for(const c of rows.slice(0,limit)){
-    const card=node($('results'),'article','');
-    node(card,'h3',label(c.id));
-    node(card,'p',(newly.has(key(c))?'새 후보 · ':'')+names[c.kind]+(c.conditional?' · 조건부':''));
-    if(c.sources?.length)node(card,'p','직접 해금: '+c.sources.map(name).join(', '));
-    else if(c.dependencies?.length)node(card,'p','충족한 선행: '+c.dependencies.map(name).join(', '));
-    if(c.source)node(card,'p','출처: '+label(c.source)+(c.script?' / '+c.script:''));
-    if(c.conditions?.length)node(card,'p','추가 조건: '+c.conditions.join(' / '));
-    const missing=c.missing,need=missing&&(Object.keys(missing.items).length||missing.functions.length);
-    if(need){
-      node(card,'p','미확보 표본·기지 기능: '+[...Object.keys(missing.items).map(label),...missing.functions].join(', '));
-      button(card,'표본·기지 기능 확보 가정만 추가',()=>advance({type:'externalInputs',items:missing.items,functions:missing.functions,
-        reason:'연구 표본·기지 기능 확보 가정: '+c.id,assumption:true}));
-    }else button(card,c.kind==='free'?'이 지급 결과로 계속':c.conditional?'조건부 단계 재생':'연구 완료 단계 재생',()=>advance(c.step));
-    const a=node(card,'a','2.1 연구 원본 보기');a.href='../?id='+encodeURIComponent(c.id);
-  }
   $('more').hidden=rows.length<=limit;
   if(!rows.length)node($('results'),'p','현재 검색 조건의 후보 없음. 최종 완료나 도달 불가능을 뜻하지 않습니다.');
   renderResearchRootTree($('canonical-research-root-tree'),history,name,index.rules,{
-    candidates:guide?[]:frontier,onAdvance:advance,
+    candidates:guide?[]:frontier,visibleCandidates:guide?[]:rows.slice(0,limit),onAdvance:guide?null:advance,
+    activeResearch:new Set([...w.researched].filter(id=>!w.disabled.has(id))),newlyOpened:newly,researchHref:id=>'../?id='+encodeURIComponent(id),
     startCandidates:guide?[]:forwardCandidates(makeForwardIndex(data),newForwardSession(data).current()),
     onStartRoot:guide?null:startRoot
   });
@@ -244,7 +229,7 @@ async function init(){
   rootHost.id='root-route-browser';
   evidence.append(rootHost);
   const primary=$('history-heading').closest('section');
-  if(primary)$('controls').prepend(primary);
+  if(primary){$('controls').prepend(primary);const filters=$('live-research-controls');if(filters)primary.insertBefore(filters,$('canonical-research-root-tree'));}
   $('controls').append(evidence);
   mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
     if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;

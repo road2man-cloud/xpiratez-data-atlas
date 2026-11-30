@@ -1,5 +1,5 @@
-import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-4';
-import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-4';
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-5';
+import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-5';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
