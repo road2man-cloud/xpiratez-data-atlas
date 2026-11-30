@@ -13,7 +13,7 @@ import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69'
 import {overcapSource,overcapSuccessorSource,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
 const root=new URL('./',import.meta.url);
-export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[]}){
+export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
 const $=id=>id==='head'?document.querySelector('#originTable thead'):id==='results'?document.querySelector('#originTable tbody'):document.getElementById(aliases[id]||id);
 const params=new URLSearchParams(location.search);
@@ -107,6 +107,9 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 // The historical ledger flag and the current chronology result are distinct.
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)?.index&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
+const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
+const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+const statusFor=r=>{const p=recordFor(r);return p?{kind:p.kind,repairs:p.repairChanges.length,reason:null}:tracker.state(r);};
 const tracker=createCareerReplayTracker({
  load:async r=>{
   if(r.originWitness){
@@ -122,7 +125,7 @@ const tracker=createCareerReplayTracker({
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
  },
- replay:(actions,options)=>repairLogicalResearchRoute(actions,preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null},options),
+ replay:(actions,options)=>repairLogicalResearchRoute(actions,prepared(),options),
  onChange:(r,status)=>{
   for(const node of $('results').querySelectorAll('[data-chronology-key]'))if(node.dataset.chronologyKey===tracker.key(r)){
    node.textContent=describeCareerReplay(status);node.dataset.chronologyStatus=status.kind;node.title=status.reason||'';
@@ -130,7 +133,7 @@ const tracker=createCareerReplayTracker({
  }
 });
 function chronologyBadge(r){
- const status=canReplay(r)?tracker.state(r):{kind:r.birthOnly||r.legacy?'notApplicable':'unavailable'};
+ const status=canReplay(r)?statusFor(r):{kind:r.birthOnly||r.legacy?'notApplicable':'unavailable'};
  const node=el('div',describeCareerReplay(status),'small');node.dataset.chronologyKey=tracker.key(r);
  node.dataset.chronologyStatus=status.kind;node.title=status.reason||'';
  return node;
@@ -141,7 +144,16 @@ function chronologyNotice(content,status){
 }
 let visibleReplayRows=[],viewGeneration=0;
 const projectedRows=new Map();
-const projected=r=>projectedRows.get(tracker.key(r))||r;
+const projected=r=>{
+ const k=tracker.key(r);
+ if(projectedRows.has(k))return projectedRows.get(k);
+ const saved=recordFor(r);
+ if(saved&&(saved.kind==='repaired'||r.originWitness)){
+  const p=applyRepairProjection(r,{careerProjection:saved.projection,history:saved.actions.map(step=>({step}))});
+  if(p){projectedRows.set(k,p);return p;}
+ }
+ return r;
+};
 function applyRepairProjection(r,result){
  const p=result?.careerProjection;
  if(!p||p.origin!==r.origin||p.body!==r.body)return null;
@@ -153,7 +165,7 @@ async function replayVisible(list,f,generation){
  for(const r of list){
   if(generation!==viewGeneration)return;
   if(!canReplay(r))continue;
-  if(projectedRows.has(tracker.key(r)))continue;
+  if(recordFor(r)||projectedRows.has(tracker.key(r)))continue;
   const {status,result}=await tracker.resolve(r);
   if(status.kind==='repaired'||r.originWitness&&status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
   if(generation!==viewGeneration)return;
@@ -164,7 +176,7 @@ async function replayVisible(list,f,generation){
 }
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
- const status=canReplay(r)?tracker.state(r):{kind:'unavailable'};
+ const status=canReplay(r)?statusFor(r):{kind:'unavailable'};
  if(status.kind==='replayed'&&!r.originWitness)return renderRow(r,f);
  if(status.kind==='replayed'&&r.originWitness&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
  if(status.kind==='repaired'&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
@@ -203,7 +215,12 @@ async function showResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
  content.replaceChildren(el('p','재생 중…'));if(!dialog.open)dialog.showModal();
- const {result,status}=await tracker.resolve(r);
+ let result,status;
+ const saved=recordFor(r);
+ if(saved){result=replayLogicalResearchRoute(saved.actions,prepared(),{contextual:true});
+  if(result.kind==='conditional-replayed'){result={...result,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':result.scope};status=statusFor(r);}
+ }
+ if(!status)({result,status}=await tracker.resolve(r));
  if(token!==dialogToken)return;
  content.replaceChildren();chronologyNotice(content,status);
  const host=el('section');content.append(host);
