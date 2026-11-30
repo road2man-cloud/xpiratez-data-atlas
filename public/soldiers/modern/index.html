@@ -20,8 +20,6 @@
 <p class="eyebrow">X-PIRATEZ 2.1 · 출생처별 경로 기록</p>
 <h1>병종 DB</h1>
 <p class="lede">출생처 · 병종 · 능력치 · 연구 분기 · 시술 · 특성</p>
-<p><a href="../../research-v2/forward/">통합 정방향 연구경로 · 목표 연구 검색 및 재생</a> · <a href="../../research-v2/">2.1 연구 원본</a></p>
-<p><a href="?group=routes&amp;careerClass=all&amp;routeStatus=combined#originMaxima">최종·조건부 육성 통합 비교 (성장캡 초과 훈련 포함)</a></p>
 </div></header>
 <main class="wrap">
 <section class="toolbar card" aria-label="병종 DB 검색">
@@ -53,7 +51,7 @@
 <label>최소 보유 특성 수<input id="minTraits" type="number" min="0" step="1" placeholder="전체"></label>
 <label>난이도<select id="difficulty"><option value="">전체</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
 <label>육성 분류<select id="careerClass"><option value="all" selected>전체 병종 (코르트 포함)</option><option value="ordinary">일반 육성 (코르트 제외)</option><option value="chort">코르트만 비교</option></select></label>
-<label>경로 상태<select id="routeStatus"><option value="complete">최종 고유 조합만</option><option value="combined">최종·조건부 통합 비교</option><option value="all">탐색 원장 전체 (최종 제외)</option><option value="conditional">조건부 탐색만</option><option value="birth">출생 기준값만</option><option value="missing">미연결만</option></select></label>
+<label>경로 상태<select id="routeStatus"><option value="combined" selected>최종·조건부 통합 비교</option><option value="complete">최종 고유 조합만</option><option value="all">탐색 원장 전체 (최종 제외)</option><option value="conditional">조건부 탐색만</option><option value="birth">출생 기준값만</option><option value="missing">미연결만</option></select></label>
 <label id="maxViewWrap">완결 경로 비교<select id="maxView"><option value="all">전체 고유 최종 조합</option><option value="frontier">최종 능력치 파레토</option><option value="material">최종 능력치 · 한정 재료 파레토</option></select></label>
 <label>수치<select id="metric"><option value="cap">성장캡 (훈장 제외)</option><option value="current">현재 능력치 (훈장 제외)</option><option value="birthMin">출생 최소</option><option value="birthMax">출생 최대</option></select></label>
 <label class="tick"><input type="checkbox" id="certified"> 전역 최고치 인증만</label>
@@ -71,9 +69,9 @@
 <details id="branchCompare" class="route-branch-filter"><summary>두 분기 함께 보기</summary><div class="pair-controls"><label>A<select id="a"><option value="">선택</option></select></label><label>B<select id="b"><option value="">선택</option></select></label><label class="tick"><input id="sameChoices" type="checkbox"> 선장 외 동일 선택</label><button id="clearPair" type="button">해제</button></div></details></div>
 <p id="compareStatus" class="status" role="status" aria-live="polite">각 행의 '기준으로 비교' 버튼이나 위 선택 메뉴로 비교를 시작할 수 있습니다.</p>
 <p id="catalogStatus" class="status" role="status" aria-live="polite">연구 경로 자료 확인 중…</p>
-<p class="scope-note">기본 표는 후속 연구·시술 종결이 증명된 고유 최종 조합만 표시합니다. 모든 경로의 현재 능력치·성장캡·합계·파레토 비교에서 훈장 보너스를 제외합니다. 요구 훈장은 시술 조건 충족 가정으로만 표시합니다. 경로 상태를 최종·조건부 통합 비교로 변경하면 같은 표에서 성장캡 초과 훈련을 포함한 탐색 경로를 함께 비교할 수 있습니다. 조건부 경로는 최종 고유 조합 수에 합산하지 않습니다. 성장캡 초과 기초·후속 육성 경로의 한정품 소비 열 및 원본 이력에는 재료별 소비량과 공급 근거를 연결하며, 실제 획득·예산은 미인증입니다.</p>
+<p class="scope-note">모든 병종·출생처·육성 경로를 아래 표에서 비교합니다. 훈장 보너스는 능력치에서 제외합니다. 조건부 경로의 수치는 기록 또는 가정이며 최종 완결 인증이 아닙니다. 각 행의 연구 이력에서 시간순 재생 결과와 남은 조건을 확인할 수 있습니다.</p>
 <section class="card table-card" id="originMaxima" aria-label="획득처별 능력치와 연구 경로">
-<div class="table-head"><h2>전체 병종 최대값 <small>최종 병종 기준 · 12능력치</small></h2><span id="rowCount"></span></div>
+<div class="table-head"><h2>통합 병종 비교표 <small>12능력치 · 출생처 · 육성 경로</small></h2><span id="rowCount"></span></div>
 <div class="table-scroll-guide"><span>12종 능력치 비교표 · 모바일에서는 좌우로 밀어 모든 열을 확인하세요.</span><div class="table-scroll-actions"><button type="button" id="scrollStatsLeft" aria-label="표 이전 열 보기">← 이전</button><button type="button" id="scrollStatsRight" aria-label="표 다음 열 보기">다음 →</button></div></div>
 <div id="routeTools" hidden><div class="route-toolbar"><label class="tick"><input type="checkbox" id="selectedOnly"> 선택 행만</label><button id="clearSelection" type="button">선택 해제</button><label>행 수<select id="pageSize"><option>50</option><option selected>100</option><option>200</option></select></label><button type="button" id="prev" aria-label="이전 페이지">‹</button><span id="page" aria-live="polite"></span><button type="button" id="next" aria-label="다음 페이지">›</button></div><p id="routeErrors" role="alert" hidden></p></div>
 <div id="originTableScroll" class="table-shell" role="region" tabindex="0" aria-label="Mana 포함 12종 능력치 가로 스크롤 표">
@@ -81,46 +79,6 @@
 </div>
 </section>
 <section id="originDetails" class="card detail" hidden aria-live="polite"></section>
-<details class="card"><summary>코르트 전용 변신·출생 조건 상세</summary><section id="chortTarget" class="shared-terminal-catalog" aria-label="공통 변신 병종 코르트 상세" data-target-type="STR_SOLDIER_CHORT"></section></details>
-<details class="card" id="allOriginCapFrontier"><summary>탐색 참고 자료 · 성장 배치 Pareto (최종 조합 제외)</summary><section class="bs-results" data-all-origin-cap-frontier aria-label="전체 출생처 최종 성장 비교"><p>펼치면 공통 성장 원장을 불러옵니다.</p></section></details>
-<details class="card"><summary>내부 탐색 진행 현황 · 계산 재사용</summary><section data-origin-numeric-cache><p>펼치면 공통 원장의 수치 계산 진척을 불러옵니다.</p></section></details>
-<details id="integratedCaps" class="card"><summary>탐색 근거 참고 · 조건부 수치 및 자원 조건 (최종 조합 제외)</summary><section class="bs-results" data-branch-soldier-results="soldier" aria-label="선택 수치의 육성 경로"><p role="status">공통 원장의 경로를 불러오는 중입니다.</p></section></details>
-<details class="methodology card" id="originProofMeaning"><summary>통합 육성경로 집계 및 수치 해석</summary>
-<section id="catalogSummary" class="metrics" aria-live="polite"><p>원본과 경로 증거를 확인하는 중…</p></section>
-<p class="scope-note" id="registryCoverage" role="status" data-registry-status="loading">최신 통합 원장의 실제 연결 범위를 읽는 중입니다.</p>
-<p class="scope-note">최종 행은 게임 시작부터 최종 연구까지의 시간순 재생과 후속 육성 종결을 함께 증명한 연구경로·최종 특성 조합입니다. 단순 연구 도달, 탐색 중간 상태와 미확인 후속 시술은 최종 집계에서 제외합니다. 실제 게임 승리와 전역 최고점은 별도입니다.</p>
-<details class="card"><summary>원본 게임 종료 목표와 조건부 연구 생산 근거</summary><div id="terminalResearchProgress">최종 목표 자료 읽는 중…</div></details>
-<p class="scope-note" id="routePruningScope">훈련·연구·자원 단축 검증을 확인하는 중…</p>
-<p class="scope-note"><a href="?minDepth=5#integratedCaps">5회 이상 시술 검색</a> · <a href="?q=manufacture%3ASTR_THEBAN_ASSAULT_CLONE#originMaxima" data-assault-clone-link="true">돌격 클론 출생처</a> · <a href="./chort-readiness.html" data-chort-readiness-link="true">코르트 출생·획득 근거</a></p>
-<p>각 출생처는 독립된 병사입니다. 기본 비교는 <strong>출생 가능 최댓값에서 시작해 같은 병사의 병종 변경·훈련을 순서대로 반영</strong>하며, 각 시술 전후에 전투와 체력훈련을 충분히 반복했을 때의 조건부 상한을 계산합니다. 출생 RNG·전투 경험치 획득·시설·훈련 자격·동시 능력치 달성은 보장되지 않습니다. 이전 연구·시술 잠정값(출생 최솟값 출발, 전투 성장 제외)은 별도로 선택할 수 있습니다.</p>
-<p><strong>코르트 최종 변신 경로는 별도 코르트 병종에만 표시하고, 원래 출생처의 최고 후보·능력치 순위에는 사용하지 않습니다.</strong> 출생처 원본 재생 후보는 삭제하지 않습니다.</p>
-<p>세 교육(문화 교육·군사 훈련·얼간이 교육)은 출생 병종의 성장캡 도달 시점에 교육을 적용한 가상 효과와 실제 원본 재생 후보를 분리해 표시합니다. 문화 교육은 생성 최대치(maxStats)를, 군사 훈련과 얼간이 교육은 성장 상한(statCaps)을 직접 증가의 상한으로 적용합니다. <strong>이 가상 비교를 실제 연구·육성 경로로 검증했다고 주장하지 않습니다.</strong> 선택 후 이력으로 직접 막히는 후속 훈련 및 선행조건 연쇄 차단은 최종 병종에서 가능한 규칙만 계산합니다. 연구·시설·아이템·개체별 선행 능력치가 없으면 그 훈련을 자동으로 획득 가능하다고 보지 않습니다.</p>
-<p>등록한 연구·획득·훈련 경로 안에서 성장 상한이 큰 후보를 비교합니다. <strong>최종 병종과 12종 능력치별 상한까지 동일할 때만</strong> 기록된 훈련 선택지 배제와 시술 단계 수가 적은 경로를 우선합니다. 합계만 같고 능력치 배분이 다른 후보는 동등한 성능으로 취급하지 않습니다. 또한 동일 상한이라도 연구·시술 직후 능력치와 성장에 필요한 노력은 다를 수 있으므로, 두 수치를 상세에서 구분해 표시합니다. 연구·재료·시간의 비교 난이도는 원본에서 확정되지 않았으면 순위를 만들지 않습니다.</p>
-<p>재료·표본·시설·자금·이벤트, 전투/체력 성장 가능성과 난수 가정을 상세에 기록하며, 연구 공급 경로가 완결되지 않은 출생처에는 최종 수치를 임의로 넣지 않습니다. 각 능력치의 상한 합산이 한 병사에게 동시에 실현 가능하다는 증거는 아닙니다.</p>
-<p>더 높은 후보를 찾더라도 원본 버전·출생 이력·연구 순서·배제를 다시 검사한 뒤 갱신합니다. 기존 후보는 비교용으로 남깁니다. 목표 A인 영구 보너스 합계, 연구·시술 직후 합계, 성장 완료 가정의 조건부 상한 합계를 각각 구별합니다.</p>
-<p>조건부 상한 <strong>합계가 같아도 12개 능력치의 분포가 다르면 동일 성능으로 단정하지 않습니다.</strong> 최종 병종과 12종이 모두 같은 등록 경로끼리는 훈련 상호배제 손실이 적은 경로, 시술·변신 횟수가 적은 경로 순서로 우선 표시합니다. 연구·자원·시간의 비교 우열이 증명되지 않으면 추측하지 않습니다.</p>
-<p>시술 생략 감사에서는 훈련을 제거한 뒤 병사 상태와 12종 조건부 성장 상한을 다시 계산합니다. 이어 훈련에 연결된 연구·지급 단계와 외부 자원 가정을 제한적으로 제거하고 남은 연구·자원·이벤트 선행관계를 처음부터 재생합니다. 통과한 경로에서 두 번째 훈련도 추가 생략할 수 있는지 재귀적으로 검사합니다. 원본 후보와 연구 기록은 변경하지 않으며, 입력 가정의 생략을 실제 캠페인 지출 절감이나 전역 최소 경로로 단정하지 않습니다.</p>
-<p><strong>출생 추첨 기대값</strong>은 OXCE 병사 생성자의 균등 추첨 범위를 각 능력치별로 열거하고 출생 템플릿 및 최초 영구 보너스를 적용한 결과입니다. 합계 승률은 서로 독립적으로 생성한 신병 두 명의 비교입니다. 실제 모집 가능성, 성장 확률, 전투 RNG·훈련·변신 후 결과의 확률은 이 계산에 포함되지 않습니다.</p>
-<p><strong>등록 경로별 조건부 기대값 비교</strong>는 출생처를 열어 동일한 캠페인 조건으로 기록된 각각의 시술 경로를 독립적으로 계산합니다. 능력치 요건을 통과한 경우의 12종 기대 합계 또는 개별 능력치 기대값을 정렬하고, 통과 확률은 별도 열로 표시합니다. 통과 확률을 기대값에 곱한 점수는 사용하지 않습니다. 동일 최종 병종 안에서 선택 목표 기대값과 통과율이라는 두 축에 국한된 비지배 후보를 구별하며, 훈련·자원·연구·시간·실제 전투 성장의 달성 가능성이나 전역 최적 육성 경로를 인증하지 않습니다.</p>
-<p><strong>초기 선발선 역산</strong>은 선택한 등록 시술 경로 한 개에 대하여 출생 시 관측 가능한 능력치 한 종의 모든 최솟값을 열거합니다. 입력한 독립 신규 추첨 횟수 N에서 선발과 능력치 시술 조건을 모두 만족하는 개체를 1명 이상 만날 확률은 1-(1-p)^N으로 계산합니다. p는 해당 출생처의 신규 추첨 1회에 대한 선발률 × 선발된 대원의 능력치 요건 통과율입니다. 비능력치 연구·재료·훈련·실제 모집 기회는 확률에 포함하지 않습니다. 최고 조건부 기대값과 성공 가능성이 상충할 수 있으므로 같은 목표 기대값·모집 성공확률을 두 축으로 표시합니다.</p>
-<p><strong>검토 가능한 대원 수 제한(K명)</strong>을 설정하면 신규 대원 N명을 서로 독립적으로 추첨할 때 초기 능력치 선발 기준을 통과한 순서대로 최대 K명만 같은 등록 경로의 능력치 요건을 검사한다고 가정합니다. 기준을 만족한 대원의 비율을 q, 그 대원이 시술 능력치 요건을 통과할 조건부 확률을 g라 할 때, S가 이항분포 Bin(N,q)를 따르면 적어도 한 명이 요건을 충족할 확률은 E[1-(1-g)^min(S,K)]입니다. K가 제한되지 않는 1-(1-qg)^N 결과와 나란히 표시합니다. 성공하면 검토를 중단할 때의 예상 검사 인원도 구하지만, 이것은 실제 연구·시술 비용이나 훈련 성공률이 아닙니다.</p>
-<p><strong>실제 신병 초기 능력치 또는 채용 최솟값</strong>은 출생처 상세의 등록 경로 전체 비교에서 입력합니다. 실측값 정확히 일치와 최솟값 이상을 구분하며, 원본 초기 영구 보너스가 이미 포함된 12종 화면 능력치를 사용합니다. 조건과 일치하지 않는 출생 능력치는 계산을 중단합니다. 선발 조건을 만족한 신병의 훈련 가능성(능력치 요건 통과율)과 신규 신병 추첨에서 그 선발 조건에 도달할 확률을 구분합니다. 출생 직후가 아닌 성장 후의 현재 능력치를 출생 난수의 관측값으로 입력하면 올바른 사후 분포가 아닙니다.</p>
-<p><strong>확정 최종 최대치</strong>는 실행 가능성과 더 높은 경로가 없다는 전역 최적성이 모두 증명된 경우에만 사용합니다. 현재 인증은 0건입니다.</p>
-</details>
-<details class="methodology card" id="otherSharedTerminals" data-other-final-body-census="true">
-<summary>다른 공통 최종 변신 검토 · 추가 분리 검토 후보 0종 (등록 후보 기준)</summary>
-<p><strong>코르트 외 최종 병종 25종</strong>을 72개 출생처의 원본 시간순 경로로 조사했습니다. 코르트 61건을 별도로 보존한 뒤 일반 비교의 난이도 호환 후보 <strong id="originRankedCount">집계 중</strong>건을 집계한 결과, <strong>서로 다른 출발 병종 유형 2종 이상에서 동일한 최종 병종으로 도달한 사례는 0종</strong>입니다.</p>
-<p>따라서 현재 등록된 증거만으로는 코르트 외 병종을 공통 최종 변신으로 추가 분리하지 않습니다. 이는 <strong>미발견 경로가 없다는 증명은 아닙니다.</strong> 새로운 원본 근거가 나오면 동일한 규칙으로 다시 검사합니다.</p>
-<details><summary>출발 병종·최종 병종별 수치와 원본 ID 보기</summary>
-<p>출생처별 최종 병종, 출발 병종 유형 수, 재생 후보 수, 대표 조건부 상한을 <a href="../../data/soldier-observed-final-body-census.json">원본 근거 집계 JSON</a>으로 확인할 수 있습니다. 실제 실행·전역 최적성 인증은 아닙니다.</p>
-</details>
-</details>
-<details class="methodology card" id="researchReference"><summary>연구 관계 · 조건과 영향</summary>
-<p><a href="../../research-v2/forward/">생산 경로의 목표 연구 검색 · 시작부터 시간순 재생</a> — 미해결 지리 조건은 정상 검색에서 제외합니다.</p>
-<p>현재 2.1 원본의 연구를 검색하면 무조건 필요·조건 충족·직접 해금과 반대 방향의 영향, 무료 지급 후보 및 일방향·양방향 배제를 확인합니다.</p>
-<label>연구 이름 또는 ID<input id="researchSearch" type="search" placeholder="CAPTAIN · CODEX · 연구 ID"></label>
-<div id="researchMatches" class="research-matches"></div>
-</details>
 </main>
 <dialog id="routeResearchDialog"><div class="dialog-head"><h2 id="routeResearchTitle">연구 이력</h2><button type="button" id="routeResearchClose">닫기</button></div><div id="routeResearchContent"></div></dialog>
 <dialog id="researchDialog"><button id="closeResearchDialog" type="button" class="close" aria-label="닫기">닫기</button><div id="researchDetail"></div></dialog>
@@ -133,10 +91,7 @@
   <p class="trace-dialog-instructions">노드를 선택하면 해당 선행 경로가 왼쪽으로 확장됩니다. 연결선의 실선은 필수 조건, 점선은 대체 방법입니다. 화면을 가로로 밀어 탐색하세요.</p>
   <div id="acquisitionTraceContent" aria-live="polite"></div>
 </dialog>
-<script type="module" src="app.js?v=20261130-context-transform-1"></script>
-<script type="module" src="../../branch-soldier-results.js?v=20261130-branch-live-4"></script>
+<script type="module" src="app.js?v=20261130-single-table-1"></script>
 <script defer src="../../atlas-reader-guide.js?v=20261105-horizontal-flow-1"></script>
-<script type="module" src="../../all-origin-cap-frontier.js?v=20261124-population-baseline-1"></script>
-<script type="module" src="../../origin-numeric-cache.js?v=20261124-cache-1"></script>
 </body>
 </html>
