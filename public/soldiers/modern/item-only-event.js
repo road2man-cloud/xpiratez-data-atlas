@@ -1,0 +1,51 @@
+// Conservative item-only event evidence and occurrence replay.
+import {eventScriptVerdict} from './event-chronology.js';
+const cache=new WeakMap();
+export function itemOnlyEventIndex(data){
+ if(cache.has(data))return cache.get(data);
+ const arr=x=>Array.isArray(x)?x:[],excluded=new Set(),routes=new Map();
+ for(const sources of Object.values(data.eventResearchSources||data.researchEventSources||{}))
+  for(const r of arr(sources))if(r?.event)excluded.add(r.event);
+ for(const s of Object.values(data.itemSupply||{}))for(const g of arr(s?.eventGrants))
+  if(arr(g.directResearchAwards).length)excluded.add(g.event);
+ for(const [item,s] of Object.entries(data.itemSupply||{})){
+  if(!s?.exists)continue;
+  for(const g of arr(s.eventGrants)){
+   if(typeof g.event!=='string'||excluded.has(g.event)||!Array.isArray(g.directResearchAwards)||g.directResearchAwards.length)continue;
+   const fixed=arr(g.grants).filter(x=>['every','everyMulti'].includes(x.mode));
+   if(!fixed.length||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<1))continue;
+   const qty=fixed.reduce((n,x)=>n+x.count,0);
+   if(!Number.isSafeInteger(qty)||qty>1000000)continue;
+   for(const script of arr(g.scriptRoutes)){
+    if(typeof script?.script!=='string'||!arr(g.scriptIds).includes(script.script)||Number(script.executionOdds)===0)continue;
+    const key=JSON.stringify([g.event,script.script]),old=routes.get(key);
+    if(old?.conflict)continue;
+    if(old&&JSON.stringify(old.script)!==JSON.stringify(script)){routes.set(key,{conflict:true});continue;}
+    const row=old||{event:g.event,script,items:{}};
+    row.items[item]=Math.max(row.items[item]||0,qty);routes.set(key,row);
+   }
+  }
+ }
+ const result=[...routes.values()].filter(x=>!x.conflict);
+ cache.set(data,result);return result;
+}
+
+export function itemOnlyEventScript(data,event,script){
+ return itemOnlyEventIndex(data).find(r=>r.event===event&&r.script.script===script)?.script||null;
+}
+
+export function applyItemOnlyEvent(world,step,data,verdict=eventScriptVerdict,clone=structuredClone){
+ const fail=reason=>({ok:false,world,reason});
+ if(world.pendingFree)return fail('무료 지급 처리 전 이벤트 발생 불가');
+ const script=itemOnlyEventScript(data,step.event,step.script);
+ if(!script||step.assumeOutcome!==true)return fail('연구 지급 없는 고정 아이템 이벤트의 원본 근거 또는 발생 가정 없음');
+ if(world.generatedEvents==null)return fail('이벤트 발생 이력 미확인');
+ if(Number(world.generatedEvents[step.event]||0)>0)return fail('동일 아이템 이벤트 중복 발생 차단');
+ const triggerItems=world.otherItems==null?null:{...world.otherItems};
+ if(triggerItems)for(const [id,count] of Object.entries(world.items||{}))triggerItems[id]=Number(triggerItems[id]||0)+Number(count||0);
+ const judgment=verdict({...script,eventId:step.event},{...world,triggerItems,triggerFacilities:world.globalFacilities??null},{mode:'current'});
+ if(judgment.kind==='blocked')return fail(judgment.blocked.join('; '));
+ if(!['eligible','conditional'].includes(judgment.kind))return fail('이벤트 조건 미확인');
+ const next=clone(world);next.generatedEvents[step.event]=1;
+ return {ok:true,world:next,assumed:true,notes:['연구 지급 없는 원본 아이템 이벤트 발생 가정: '+step.event,...(judgment.pending||[]),...(judgment.unknown||[]),'고정 아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증']};
+}

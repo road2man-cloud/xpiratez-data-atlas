@@ -1,3 +1,4 @@
+import {itemOnlyEventScript} from './item-only-event.js?v=20261130-item-event-1';
 // Joint campaign-context audit, separate from numerical soldier/stat replay.
 // A route can replay its local rules yet combine mutually exclusive assumptions.
 // Difficulty is one fixed campaign choice; unknown does NOT mean it may change
@@ -34,6 +35,8 @@ export function auditOriginCampaignContext(steps,data){
     let rule=null,sourceId=null;
     if(step.type==='eventResearch'){
       sourceId=step.event;rule=source.events.get([step.research,step.event,step.script].join('|'));
+    }else if(step.type==='eventItem'){
+      sourceId=step.event;rule=itemOnlyEventScript(data,step.event,step.script);
     }else if(step.type==='missionResearch'){
       sourceId=step.deployment;rule=source.missions.get([step.research,step.deployment,step.script].join('|'));
     }else if(step.type==='recruit'&&step.script){

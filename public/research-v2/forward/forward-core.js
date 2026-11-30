@@ -1,12 +1,13 @@
+import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-supply-2';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
-import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
-import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs';
-import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
+import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
+import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261130-item-event-1';
+import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
-const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
 import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=20261130-context-transform-1';
 const contextTypes=new Set(['recruit','transform','equip',...CAREER_CONTEXT_TYPES]);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
@@ -90,12 +91,12 @@ export function newForwardSession(data,{contextual=false}={}){
       const geography=auditStartGeography([...snapshots.slice(1).map(s=>s.step),step]);
       if(geography.kind==='unresolved')return {ok:false,reason:'시작 국가/지역 양립 미입증: '+geography.events.join(' / ')};
     }
-    if(['eventResearch','missionResearch','recruit','campaignContext'].includes(step.type)){
+    if(['eventResearch','eventItem','missionResearch','recruit','campaignContext'].includes(step.type)){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
     const contextualTransform=step.type==='transform'&&(step.flatRoll!=null||step.lifecycle!=null);
-    const before=current(),result=contextualTransform?applyContextualTransformStep(before,step,data):CAREER_CONTEXT_TYPES.has(step.type)
+    const before=current(),result=step.type==='eventItem'?applyItemOnlyEvent(before,step,data):contextualTransform?applyContextualTransformStep(before,step,data):CAREER_CONTEXT_TYPES.has(step.type)
       ?applyConditionalCareerStep(before,step,data,{allowDefaultRanks:true})
       :step.type==='collectItemReward'?applyItemReward(data,snapshots.slice(1),before,step,structuredClone):applyOriginWitnessStep(before,step,data);
     if(!result.ok)return result;

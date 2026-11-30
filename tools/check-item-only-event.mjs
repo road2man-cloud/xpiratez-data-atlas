@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {itemOnlyEventIndex,itemOnlyEventScript,applyItemOnlyEvent} from '../public/soldiers/modern/item-only-event.js';
+const data={"itemSupply":{"A":{"exists":true,"eventGrants":[{"event":"E","scriptIds":["S"],"scriptRoutes":[{"script":"S","executionOdds":100,"researchPositive":["R"]}],"directResearchAwards":[],"grants":[{"mode":"every","count":2}]}]},"B":{"exists":true,"eventGrants":[{"event":"E","scriptIds":["S"],"scriptRoutes":[{"script":"S","executionOdds":100,"researchPositive":["R"]}],"directResearchAwards":[],"grants":[{"mode":"everyMulti","count":3}]}]},"C":{"exists":true,"eventGrants":[{"event":"MISSING","scriptIds":["S"],"scriptRoutes":[{"script":"S"}],"grants":[{"mode":"every","count":4}]}]},"D":{"exists":true,"eventGrants":[{"event":"RESEARCH","scriptIds":["S"],"scriptRoutes":[{"script":"S"}],"directResearchAwards":[],"grants":[{"mode":"every","count":1}]}]}},"eventResearchSources":{"R":[{"event":"RESEARCH","scripts":[{"script":"S"}]}]}};
+const w={generatedEvents:{},items:{},otherItems:{},researched:new Set(['R']),disabled:new Set(),month:0};
+const a={type:'eventItem',event:'E',script:'S',assumeOutcome:true};
+const rows=itemOnlyEventIndex(data);
+assert.equal(rows.length,1);assert.deepEqual(rows[0].items,{A:2,B:3});
+assert.equal(itemOnlyEventScript(data,'MISSING','S'),null);
+assert.equal(itemOnlyEventScript(data,'RESEARCH','S'),null);
+assert(!applyItemOnlyEvent({...w,pendingFree:{}},a,data).ok);
+assert(!applyItemOnlyEvent({...w,researched:new Set()},a,data).ok);
+const r=applyItemOnlyEvent(w,a,data);assert(r.ok,r.reason);assert.equal(r.world.generatedEvents.E,1);assert.deepEqual(r.world.items,{});assert.deepEqual(w.generatedEvents,{});
+assert(!applyItemOnlyEvent(r.world,a,data).ok);assert(!applyItemOnlyEvent(w,{...a,assumeOutcome:false},data).ok);
+console.log('PASS explicit item-only event evidence and occurrence replay');
