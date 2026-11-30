@@ -4,44 +4,62 @@ const arr=x=>Array.isArray(x)?x:[];
 const completed=e=>e?.kind==='complete'||e?.kind==='auto-zero';
 export function buildResearchRootTree(history,rules={}){
  const roots=START_ROOTS.map(id=>({id,children:[],completed:0}));
- const nodes=[],independent=[],active=new Map(),latest=new Map(),pending=new Map();
+ const nodes=[],independent=[],active=new Map(),latest=new Map(),pending=new Map(),support=[];
  let ordinal=0,uncertain=false;
+ function gate(id){
+  const rule=rules[id]||{},deps=arr(rule.dependencies),satisfied=deps.every(d=>active.has(d));
+  const unlockers=[...active.values()].filter(n=>arr(rules[n.id]?.unlocks).includes(id));
+  const methods=[];
+  if(satisfied)methods.push({kind:'dependencies',nodes:deps.map(d=>active.get(d))});
+  for(const n of unlockers)methods.push({kind:'unlock',nodes:[n]});
+  return methods;
+ }
+ function supportFor(id){
+  const rule=rules[id]||{},item=rule.needItem?(rule.neededItem||id):null,functions=arr(rule.requiresBaseFunc);
+  return support.filter(s=>(item&&Object.hasOwn(s.items,item))||s.functions.some(f=>functions.includes(f))).map(s=>({action:s.action,items:Object.fromEntries(Object.entries(s.items).filter(([k])=>k===item)),functions:s.functions.filter(f=>functions.includes(f))}));
+ }
  for(const [i,row] of arr(history).entries()){
   const events=arr(row.chronology),known=new Set(events.filter(completed).map(e=>e.id));
+  if(row.step?.type==='externalInputs')support.push({action:i+1,items:row.step.items||{},functions:arr(row.step.functions)});
   if(arr(row.trace?.added).some(id=>!known.has(id)))uncertain=true;
   for(const [j,e] of events.entries()){
    if(e.kind==='unordered-cascade'){uncertain=true;continue;}
-   if(e.kind==='free-pending'){pending.set(e.id,i+1);continue;}
-   if(!completed(e)&&e.kind!=='repeat')continue;
-   const rule=rules[e.id]||{},parents=[],alternatives=[];
+   if(e.kind==='source-blocked'){pending.delete(e.id);continue;}
+   const waiting=e.kind==='free-pending'&&e.phase==='before-source';
+   if(!waiting&&!completed(e)&&e.kind!=='repeat')continue;
+   const rule=rules[e.id]||{},parents=[],methods=[];
    const add=n=>{if(n&&!parents.includes(n))parents.push(n);};
-   const method=e.method;
-   if(['free','lookup','lab-after-free','auto-zero'].includes(method)){
-    add(latest.get(e.source));
-    if(method==='free'&&!arr(rules[e.source]?.getOneFree).includes(e.id)){
+   const method=waiting?'research':e.method;
+   if(method==='free'){
+    // A repeat or a before-source award must reference the current lab attempt,
+    // never an older completion of the same topic.
+    add(pending.get(e.source)||latest.get(e.source));pending.delete(e.source);
+    if(!arr(rules[e.source]?.getOneFree).includes(e.id)){
      const guards=Object.entries(rules[e.source]?.getOneFreeProtected||{}).filter(([g,ids])=>arr(ids).includes(e.id)&&active.has(g));
-     if(guards.length===1)add(active.get(guards[0][0]));else alternatives.push(...guards.map(([g])=>g));
+     if(guards.length===1)add(active.get(guards[0][0]));
+     else for(const [g] of guards)methods.push({kind:'protected',nodes:[active.get(g)]});
     }
+   }else if(['lookup','lab-after-free','auto-zero'].includes(method)){
+    add(latest.get(e.source));
    }else if(method==='research'||e.kind==='repeat'){
-    const deps=arr(rule.dependencies),satisfied=deps.every(id=>active.has(id));
-    const unlockers=[...active.values()].filter(n=>arr(rules[n.id]?.unlocks).includes(e.id));
-    if(satisfied&&!unlockers.length)deps.forEach(id=>add(active.get(id)));
-    else if(!satisfied&&unlockers.length===1)add(unlockers[0]);
-    else if(unlockers.length)alternatives.push(...unlockers.map(n=>n.id),...(satisfied?deps:[]));
+    const choices=gate(e.id);
+    if(choices.length===1)choices[0].nodes.forEach(add);
+    else if(choices.length>1)methods.push(...choices);
    }
-   const n={id:e.id,key:(i+1)+':'+(j+1),index:nodes.length,ordinal:completed(e)?++ordinal:null,action:i+1,method,source:e.source,
-    parents:parents.map(x=>x.key),parentIds:parents.map(x=>x.id),alternatives:[...new Set(alternatives)],children:[],
-    closed:arr(e.disables),reopened:arr(e.reenables),conditional:e.conditional===true||row.trace?.conditional===true,
-    pendingSource:method==='free'&&!latest.has(e.source)?pending.get(e.source)||null:null};
+   const n={id:e.id,key:(i+1)+':'+(j+1),index:nodes.length,kind:waiting?'pending':e.kind,ordinal:completed(e)?++ordinal:null,action:i+1,method,source:e.source,
+    parents:parents.map(x=>x.key),parentIds:parents.map(x=>x.id),methods:methods.map(m=>({kind:m.kind,keys:m.nodes.map(x=>x.key),ids:m.nodes.map(x=>x.id)})),children:[],
+    support:method==='research'||method==='lab-after-free'?supportFor(e.id):[],needsItem:rule.needItem?(rule.neededItem||e.id):null,
+    closed:arr(e.disables),reopened:arr(e.reenables),conditional:e.conditional===true||row.trace?.conditional===true};
    nodes.push(n);
    const root=roots.find(r=>r.id===n.id),primary=parents.length?parents.reduce((a,b)=>a.index>b.index?a:b):null;
-   const pendingRoot=n.pendingSource?roots.find(r=>r.id===n.source):null;
-   if(root&&root.completed===0&&completed(e)){
-    root.completed++;n.rootId=root.id;
-    if(primary?.rootId===root.id)primary.children.push(n);else root.children.push(n);
-   }else if(primary){n.rootId=primary.rootId;primary.children.push(n);}
-   else if(pendingRoot){n.rootId=pendingRoot.id;pendingRoot.children.push(n);}
+   // OR alternatives are visual references, not a fabricated mandatory edge.
+   const optional=!primary&&methods.length&&methods.every(m=>m.nodes.length)?methods.flatMap(m=>m.nodes).reduce((a,b)=>a.index>b.index?a:b):null;
+   if(root&&completed(e))root.completed++;
+   if(primary){n.rootId=primary.rootId;primary.children.push(n);}
+   else if(root){n.rootId=root.id;root.children.push(n);}
+   else if(optional){n.rootId=optional.rootId;n.visualAlternative=true;optional.children.push(n);}
    else independent.push(n);
+   if(waiting){pending.set(e.id,n);continue;}
    latest.set(e.id,n);if(completed(e))active.set(e.id,n);
    for(const id of n.closed)active.delete(id);
   }
@@ -50,22 +68,29 @@ export function buildResearchRootTree(history,rules={}){
  return {roots,nodes,independent,uncertain,completed:ordinal};
 }
 const make=(p,t,s)=>{const n=p.ownerDocument.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};
-export function renderResearchRootTree(host,history,name=x=>x,rules={}){
+export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidates=[],onAdvance=null}={}){
  const model=buildResearchRootTree(history,rules);host.replaceChildren();host.dataset.researchRootTree='true';
  make(host,'h3','초기 4개 연구에서 시작하는 연구경로');
- make(host,'p','승인된 원장의 완료 기록입니다. #번호는 완료 순서이며 분기 사이의 독립 실행 순서는 원장을 참조하세요.');
- const byKey=new Map(model.nodes.map(n=>[n.key,n])),label=n=>(n.ordinal===null?'반복':'#'+n.ordinal)+' '+name(n.id);
+ make(host,'p','게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.');
+ const byKey=new Map(model.nodes.map(n=>[n.key,n])),label=n=>(n.kind==='pending'?'무료 지급 대기 (완료 전)':n.ordinal===null?'반복':'#'+n.ordinal)+' '+name(n.id);
  const cards=make(host,'div');cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-block:12px';
  const branches=make(host,'div');
  for(const root of model.roots){
-  const card=make(cards,'button',name(root.id)+' · '+(root.completed?'완료 기록 있음':'이 경로 미완료'));card.type='button';card.dataset.initialResearch=root.id;
+  const slot=make(cards,'div');slot.style.cssText='display:grid;gap:4px;align-content:start';
+  const card=make(slot,'button',name(root.id)+' · '+(root.completed?'완료 기록 있음':'이 경로 미완료'));card.type='button';card.dataset.initialResearch=root.id;
   card.style.cssText='white-space:normal;text-align:left;overflow-wrap:anywhere;padding:10px';
   const group=make(branches,'details');group.open=root.completed>0||root.children.length>0;group.dataset.rootBranch=root.id;
   make(group,'summary',name(root.id)+' · '+root.id);
   if(!rules[root.id])make(group,'p','연구 규칙 미확인');
   const functions=arr(rules[root.id]?.requiresBaseFunc);if(functions.length)make(group,'p','필요 기지 기능: '+functions.join(' / '));
-  if(!root.children.length)make(group,'p','현재 경로에서는 완료되지 않았습니다.');else draw(group,root.children,0);
+  if(!root.children.length)make(group,'p',root.completed?'완료 기록은 다른 분기의 합류 위치에 표시됩니다.':'현재 경로에서는 완료되지 않았습니다.');else draw(group,root.children,0);
   card.onclick=()=>{group.open=true;group.scrollIntoView?.({block:'nearest'});};
+  const candidate=candidates.find(c=>c.id===root.id&&c.kind==='lab');
+  if(candidate&&onAdvance){
+   const missing=candidate.missing||{},items=missing.items||{},functions=arr(missing.functions);
+   if(Object.keys(items).length||functions.length){const p=make(slot,'small','필요 조건: '+[...Object.keys(items).map(name),...functions].join(' / '));if(!Object.keys(items).length){const b=make(slot,'button','기지 기능 확보 가정 추가');b.type='button';b.onclick=()=>onAdvance({type:'externalInputs',items:{},functions,assumption:true,reason:'초기 연구 필요 기지 기능 확보 가정: '+root.id});}}
+   else{const b=make(slot,'button','이 연구 진행');b.type='button';b.onclick=()=>onAdvance(candidate.step);}
+  }
  }
  function draw(parent,children,depth){
   const ul=make(parent,'ul');ul.style.cssText='margin-block:6px;padding-inline-start:'+(depth<5?'18px':'4px')+';border-inline-start:1px solid currentColor;overflow-wrap:anywhere';
@@ -73,15 +98,17 @@ export function renderResearchRootTree(host,history,name=x=>x,rules={}){
    const li=make(ul,'li');li.dataset.researchId=n.id;li.dataset.completionKey=n.key;
    make(li,'strong',label(n));make(li,'small',' · '+n.id+' · 행동 #'+n.action+(n.conditional?' · 조건부':''));
    if(n.parents.length>1)make(li,'p','합류 선행: '+n.parents.map(k=>label(byKey.get(k))).join(' + '));
-   if(n.alternatives.length)make(li,'p','해금 원천 대안 (선택 원천 미확정): '+n.alternatives.map(name).join(' / '));
-   if(n.pendingSource)make(li,'p','원천 완료 전 무료 지급 · 행동 #'+n.pendingSource+' '+name(n.source));
-   else if(n.source)make(li,'p','기록 원천: '+name(n.source));
+   if(n.methods.length)make(li,'p',(n.visualAlternative?'점선 의미: 가능한 연결 중 표시 위치만 선택 · ':'')+'해금 경로 대안 (OR): '+n.methods.map(m=>m.kind==='dependencies'?(m.keys.length?'선행 모두 충족: '+m.keys.map(k=>label(byKey.get(k))).join(' + '):'선행 연구 없음'): (m.kind==='protected'?'보호 조건: ':'직접 해금: ')+m.keys.map(k=>label(byKey.get(k))).join(' + ')).join(' / '));
+   if(n.kind==='pending')make(li,'p','연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.');
+   if(n.source)make(li,'p','기록 원천: '+name(n.source));
+   if(n.needsItem&&(n.method==='research'||n.method==='lab-after-free'))make(li,'p','필요 실물 표본: '+name(n.needsItem));
+   for(const s of n.support)make(li,'p','앞선 외부 확보 가정 · 행동 #'+s.action+': '+[...Object.entries(s.items).map(([id,count])=>name(id)+' ×'+count),...s.functions].join(' / ')+' (실제 입수 근거 아님)');
    if(n.closed.length)make(li,'p','폐쇄: '+n.closed.map(name).join(' / '));
    if(n.reopened.length)make(li,'p','재활성화: '+n.reopened.map(name).join(' / '));
    if(n.children.length)draw(li,n.children,depth+1);
   }
  }
- if(model.independent.length){const g=make(host,'details');g.open=true;make(g,'summary','독립 지급 / 연결 근거 미확정');make(g,'p','연결 원천을 단정할 수 없는 기록을 초기 연구에 임의로 연결하지 않습니다.');draw(g,model.independent,0);}
+ if(model.independent.length){const g=make(host,'details');g.open=true;make(g,'summary','초기 연구 외의 출발 조건 · 표본 / 이벤트 / 미확정');make(g,'p','선행 연구 없이 표본이나 이벤트로 시작하는 경로도 있습니다. 실제 입수·이벤트 발생을 증명하지 않은 경로를 초기 4개 연구에 강제로 연결하지 않습니다.');draw(g,model.independent,0);}
  if(model.uncertain)make(host,'p','일부 완료 기록의 순서 미확정: 행동 원장을 확인하세요.');
  return model;
 }

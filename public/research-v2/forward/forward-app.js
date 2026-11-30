@@ -1,9 +1,9 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-shared-specimen-policy-1';
-import {renderResearchRootTree} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-3';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-4';
+import {renderResearchRootTree} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-4';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-3';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-4';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
@@ -69,7 +69,7 @@ function render(){
   }
   $('more').hidden=rows.length<=limit;
   if(!rows.length)node($('results'),'p','현재 검색 조건의 후보 없음. 최종 완료나 도달 불가능을 뜻하지 않습니다.');
-  renderResearchRootTree($('canonical-research-root-tree'),history,name,data.researchRules);
+  renderResearchRootTree($('canonical-research-root-tree'),history,name,index.rules,{candidates:guide?[]:frontier,onAdvance:advance});
   renderLogicalResearchTimeline($('history'),history,name,data.researchRules);
   $('completed').textContent=[...w.researched].sort().map(label).join('\n');
   $('disabled').textContent=[...w.disabled].sort().map(label).join('\n');
@@ -164,10 +164,12 @@ async function init(){
   const rootHost=document.createElement('section');
   const evidence=document.createElement('details');
   evidence.className='forward-panel';
-  evidence.open=true;node(evidence,'summary','초기 4개 연구 · 실제 생산 분기 탐색');
+  evidence.open=false;node(evidence,'summary','저장된 시작 연구별 분기 탐색 (보조 자료)');
   rootHost.id='root-route-browser';
   evidence.append(rootHost);
-  $('controls').prepend(evidence);
+  const primary=$('history-heading').closest('section');
+  if(primary)$('controls').prepend(primary);
+  $('controls').append(evidence);
   mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
     if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
     session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;

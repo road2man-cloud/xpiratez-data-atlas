@@ -3,7 +3,7 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=19';
-import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-3';
+import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-4';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
