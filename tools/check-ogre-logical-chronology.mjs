@@ -364,3 +364,24 @@ assert(spentRecovery.append({type:'research',id:'TEST_REC_GOOD'}).ok);
 assert(spentRecovery.append({type:'research',id:'TEST_REC_CLOSE'}).ok);
 assert.equal(produceLogicalResearchRoute('TEST_REC_GOAL',recoveryData,{newSession:()=>spentRecovery}).kind,'unresolved');
 assert.deepEqual(spentRecovery.history().map(x=>x.step.id),['TEST_REC_GOOD','TEST_REC_CLOSE']);
+
+
+// A locally valid method for A may permanently close B. Trying the
+// dependency permutations alone cannot fix this; the accepted A method
+// must be retried from the same starting state.
+const alternativeMethodData={...data,researchRules:{
+ TEST_ALT_X:{cost:1,disables:['TEST_ALT_B']},
+ TEST_ALT_S:{cost:1,unlocks:['TEST_ALT_A']},
+ TEST_ALT_A:{cost:1,dependencies:['TEST_ALT_X']},
+ TEST_ALT_B:{cost:1},
+ TEST_ALT_GOAL:{cost:1,dependencies:['TEST_ALT_A','TEST_ALT_B']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const greedyAlternative=produceLogicalResearchRoute('TEST_ALT_GOAL',alternativeMethodData,{maxChoiceRetries:0});
+assert.equal(greedyAlternative.kind,'unresolved');
+const recoveredAlternative=produceLogicalResearchRoute('TEST_ALT_GOAL',alternativeMethodData);
+assert.equal(recoveredAlternative.kind,'conditional-replayed',recoveredAlternative.reason);
+assert(recoveredAlternative.history.some(x=>x.step.id==='TEST_ALT_S'));
+assert(!recoveredAlternative.history.some(x=>x.step.id==='TEST_ALT_X'));
+assert(recoveredAlternative.choiceRetry?.selectedAlternative);
+assert.equal(recoveredAlternative.finalAdmission,false);
+assert.deepEqual(replayLogicalResearchRoute(recoveredAlternative.history.map(x=>x.step),alternativeMethodData).history,recoveredAlternative.history);
