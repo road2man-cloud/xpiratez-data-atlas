@@ -7,6 +7,22 @@ const list = x => Array.isArray(x) ? x.filter(y => typeof y === 'string') :
   typeof x === 'string' ? [x] : [];
 const sortedIds = array => [...new Set(array)].sort((a, b) => a.localeCompare(b, 'en'));
 
+// The selected production tree determines stage order, not the unordered
+// nominal dependency closure. Keep repeated recipe occurrences separate.
+export function productionResearchStages(tree) {
+  const stages=[];
+  function visit(node) {
+    if (!node || node.kind !== 'recipe') return;
+    for (const item of node.inputs || [])
+      for (const child of item.children || []) visit(child);
+    const ids=[...new Set(list(node.prerequisites))];
+    if (ids.length) stages.push({recipeId:node.id,label:node.name || node.id,
+      batches:node.count,ids});
+  }
+  visit(tree);
+  return stages;
+}
+
 export function createManufacturingPlanner({ manufacture, research, items }) {
   if (manufacture?.meta?.schema !== 'xpiratez-v2-mod-manufacture/v1' ||
       research?.meta?.schema !== 'xpiratez-v2-mod-research/v1' ||
@@ -318,6 +334,7 @@ export function createManufacturingPlanner({ manufacture, research, items }) {
     }
     const tree = expand(root, batches, 0, [root.id]);
     const research = researchClosure(recipesUsed);
+    research.productionStages = productionResearchStages(tree);
     if (settings.saveDiscoveredResearchIds !== undefined) {
       if (!Array.isArray(settings.saveDiscoveredResearchIds) ||
           settings.saveDiscoveredResearchIds.length > 120000 ||
