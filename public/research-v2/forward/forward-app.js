@@ -1,4 +1,4 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-event-primary-1';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-unified-repeat-repair-1';
 import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-event-primary-1';

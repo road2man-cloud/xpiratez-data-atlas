@@ -154,12 +154,55 @@ jobs:
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            # An engine edit does not discard completed action candidates. The
-            # pack keeps its actual source fingerprint; consumers replay it.
-            # Concurrent pack changes and changed canonical data remain guarded.
-            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz; then
+            # An engine edit does not discard completed action candidates. Keep
+            # the actual fingerprint. Never merge across changed source data.
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- public/data ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
               echo "Source inputs changed; produced pack retained as artifact."
               exit 0
+            fi
+            # A concurrent pack-only publication is not a source change.
+            # Reuse the existing canonical producer with zero replay budget to
+            # combine same-engine accepted rows and carryover candidates.
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file"; then
+              current="$RUNNER_TEMP/soldier-career-concurrent.gz"
+              merged="$RUNNER_TEMP/soldier-career-merged.gz"
+              out="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+              if ! git show "$parent:$file" > "$current"; then
+                echo "Concurrent pack unavailable; retaining artifact."
+                exit 0
+              fi
+              if ! node --input-type=module - "$out" "$current" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
+          const [a,b]=process.argv.slice(2).map(read);
+          process.exit(a.schema==='ATLAS_CAREER_NORMALIZED_V2'&&a.schema===b.schema&&a.fingerprint===b.fingerprint&&a.sourceMetadataSha256===b.sourceMetadataSha256&&JSON.stringify(a.sourceHashes)===JSON.stringify(b.sourceHashes)&&a.summary?.eligible===b.summary?.eligible?0:1);
+          JS
+              then
+                echo "Concurrent pack has different engine/source; retaining both via artifact recovery."
+                exit 0
+              fi
+              if ! timeout 120s env ATLAS_NORMALIZE_MAX_ROWS=0 ATLAS_NORMALIZE_MAX_MS=0 ATLAS_NORMALIZE_REVALIDATE_MS=0 node tools/build-soldier-chronology-publication.mjs "$merged" "$out" "$current"; then
+                echo "Concurrent pack merge stopped; retaining artifact."
+                exit 0
+              fi
+              if ! node --input-type=module - "$out" "$current" "$merged" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
+          const [a,b,c]=process.argv.slice(2).map(read);
+          const same=(x,y)=>!!y&&x.hash===y.hash&&x.origin===y.origin&&x.body===y.body&&JSON.stringify(x.order)===JSON.stringify(y.order);
+          const compatible=c.schema===a.schema&&c.fingerprint===a.fingerprint&&c.sourceMetadataSha256===a.sourceMetadataSha256&&JSON.stringify(c.sourceHashes)===JSON.stringify(a.sourceHashes)&&c.summary?.eligible===a.summary?.eligible;
+          const preserved=[a,b].every(p=>Object.entries(p.rows||{}).every(([k,v])=>same(v,c.rows?.[k]))&&Object.entries(p.carryover||{}).every(([k,v])=>same(v,c.rows?.[k]||c.carryover?.[k])));
+          console.log(JSON.stringify({concurrentMerge:compatible&&preserved,accepted:c.summary?.accepted,knownCandidates:c.summary?.knownCandidates}));
+          process.exit(compatible&&preserved?0:1);
+          JS
+              then
+                echo "Concurrent merge would discard existing candidates; retaining artifact."
+                exit 0
+              fi
+              mv "$merged" "$out"
+              blob=$(git hash-object -w "$out")
             fi
             if [ "$(git rev-parse "$parent:$file" 2>/dev/null || true)" = "$blob" ]; then
               echo "ATLAS_PERSISTED_PACK=$blob" >> "$GITHUB_ENV"

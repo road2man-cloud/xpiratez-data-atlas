@@ -159,6 +159,8 @@ for(const r of eligible){
  }
 }
 // Revalidate prior successes separately from the expensive repair budget.
+// A rejected archived witness is a real candidate for repair, not a fresh easy row.
+const rejectedArchiveKeys=new Set();
 const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
 for(const r of eligible){
  if(rows[r.key])continue;
@@ -171,6 +173,7 @@ for(const r of eligible){
   const archived=Array.isArray(original)?replayArchived(r,original,()=>Date.now()-revalidationStart>=maxRevalidateMs):{};
   if(archived.deferred){carryover[r.key]=archived.deferred;delete attempts[r.key];summary.revalidationDeferred++;continue;}
   const result=archived.result;
+ if(Array.isArray(original)&&!result)rejectedArchiveKeys.add(r.key);
   if(result){
    rows[r.key]={...archived.old,projection:result.careerProjection,actions:result.history.map(x=>x.step),...completionFields(result.history)};
    delete attempts[r.key];summary.revalidated++;if(priority(r)===0)summary.ogreAccepted++;continue;
@@ -191,10 +194,10 @@ const pair=r=>JSON.stringify([r.origin,r.body]);
 const covered=new Set(eligible.filter(r=>rows[r.key]).map(pair));
 // Old-engine failures are not proof of impossibility. Reserve a repair
 // lane for them rather than spending every batch on already-valid candidates.
-const priorRepairKeys=new Set(pending.filter(r=>packs.some(p=>{
+const priorRepairKeys=new Set(pending.filter(r=>rejectedArchiveKeys.has(r.key)||packs.some(p=>{
  const a=p.attempts?.[r.key];return match(r,a)&&['unresolved','projectionMismatch'].includes(a.kind);
 })).map(r=>r.key));
-summary.priorRepairCandidates=priorRepairKeys.size;summary.priorRepairAttempted=0;summary.priorRepairAccepted=0;
+summary.archivedRepairCandidates=rejectedArchiveKeys.size;summary.priorRepairCandidates=priorRepairKeys.size;summary.priorRepairAttempted=0;summary.priorRepairAccepted=0;
 const fresh=pending.filter(r=>!attempts[r.key]&&!priorRepairKeys.has(r.key)),retry=pending.filter(r=>attempts[r.key]&&!priorRepairKeys.has(r.key));
 function grouped(list){
  const groups=new Map();

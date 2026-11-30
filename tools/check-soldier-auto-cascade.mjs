@@ -135,14 +135,21 @@ test("previously discovered zero topic can re-run for new protected unlock",()=>
   assert(result.automatic.includes("P"));
   assert(result.finalState.researched.has("P"));
 });
-test("repeatable source cannot be treated as a simple first-time auto queue",()=>{
+test("repeatable source processes a non-discovering queue without granting research flags",()=>{
   const rulebook={researchRules:{
     REPEATABLE:{cost:5,repeatable:true},
-    ZERO:{cost:0,dependencies:["REPEATABLE"]}
+    ZERO:{cost:0,dependencies:["REPEATABLE"]},
+    READY:{cost:0,dependencies:["GUARD"]}
   }};
   const answer=inspectAutoZeroCascade(rulebook,"REPEATABLE",w(),o);
-  assert.equal(answer.kind,"unverified");
-  assert.deepEqual(answer.steps,[]);
+  assert.equal(answer.kind,"conditional");
+  assert.deepEqual(answer.steps.map(s=>[s.id,s.kind]),[["REPEATABLE","assumed-source"],["READY","non-discovering-zero"]]);
+  assert.deepEqual(answer.automatic,[]);
+  assert.deepEqual(answer.processed,[]);
+  assert.deepEqual([...answer.finalState.researched],["GUARD"]);
+  assert(!answer.finalState.researched.has("REPEATABLE"));
+  assert(!answer.finalState.researched.has("ZERO"));
+  assert(!answer.finalState.researched.has("READY"));
 });
 test("zero-cost chain does not pretend a free-research RNG grant is automatic",()=>{
   const rulebook={researchRules:{

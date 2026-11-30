@@ -1093,7 +1093,7 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
 // lookup or action with explicit parameters. Replaying the entire candidate is mandatory.
 function plainMovableResearch(action,rules){
  const r=rules[action?.id],arr=x=>Array.isArray(x)?x:[];
- return action?.type==="research"&&typeof action.id==="string"&&Object.keys(action).every(k=>k==="type"||k==="id")&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;
+ return action?.type==="research"&&typeof action.id==="string"&&Object.keys(action).every(k=>k==="type"||k==="id")&&r&&r.cost>0&&!r.repeatable&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;
 }
 // Repair a missing research gate inside the same campaign. Preserve every
 // non-research action and every draw; a moved completion is represented once.
@@ -1374,7 +1374,7 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
  if(initial.kind==='conditional-replayed')return null;
  const isPlainLab=a=>{
   const r=rules[a?.id];
-  return a?.type==='research'&&typeof a.id==='string'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup;
+  return a?.type==='research'&&typeof a.id==='string'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!r.repeatable&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup;
  };
  // Do not move the closing action away from its own free/lookup/repeat
  // block. Automatic closures without a draw remain subject to full replay.

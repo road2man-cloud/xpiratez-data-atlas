@@ -6,7 +6,7 @@ const activeActions=new Set(['recruit','transform','equip','campaignContext','co
 const insertionTypes=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','externalInputs','manufacture','collectItemReward','purchaseSpecimen']);
 function movable(a,rules,allowClosure=false){
  const r=rules[a?.id];
- return a?.type==='research'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&(allowClosure||!arr(r.disables).length&&!arr(r.reenables).length);
+ return a?.type==='research'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!r.repeatable&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&(allowClosure||!arr(r.disables).length&&!arr(r.reenables).length);
 }
 export function preservesOriginalActions(original,saved,rules){
  if(!Array.isArray(original)||!Array.isArray(saved?.actions))return false;

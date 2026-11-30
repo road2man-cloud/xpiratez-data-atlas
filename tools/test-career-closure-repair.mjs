@@ -116,3 +116,11 @@ test('cloud and browser admit the same source-preserving repaired path',async()=
  const broken={...result,history:[{step:actions[0]},{step:{...draw,research:'OTHER'}},{step:transform}],repairChanges};
  assert.equal(visibleCareerResult(broken,row,{original,rules}).kind,'unresolved');
 });
+
+test('repeatable source actions cannot be relocated as ordinary lab discoveries',async()=>{
+ const {preservesOriginalActions}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
+ const repeat=lab('REPEATABLE');
+ const original=[repeat,transform],saved={kind:'repaired',actions:[transform,repeat],repairChanges:[{kind:'moved',id:'REPEATABLE',from:0,before:2,reason:'delay-closure'}]};
+ assert.equal(preservesOriginalActions(original,saved,{REPEATABLE:{cost:5,repeatable:true}}),false);
+ assert.equal(preservesOriginalActions(original,saved,{REPEATABLE:{cost:5}}),true);
+});
