@@ -5,12 +5,13 @@ on:
     paths:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
+      - public/branch-soldier-atlas-career-core.js
   workflow_dispatch:
     inputs:
       limit:
         description: Maximum career rows to process in this batch
         required: false
-        default: '300'
+        default: '800'
 permissions:
   contents: write
   actions: write
@@ -29,10 +30,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test all original ledger reconstructions
+        run: node --test tools/test-career-original-ledger-extension.mjs
       - name: Produce canonical normalized action sequences
         env:
-          ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '300' }}
-          ATLAS_NORMALIZE_MAX_MS: '180000'
+          ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
+          ATLAS_NORMALIZE_MAX_MS: '300000'
         run: |
           set -euo pipefail
           file=data/soldier-career-normalized-v1.json.gz

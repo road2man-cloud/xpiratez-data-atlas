@@ -39,7 +39,7 @@ const successor=await load(()=>loadOvercapSuccessorRows(modern),'successor');
 const all=unifyCareerRows(final,[...exploration,...production,...overcap,...successor],archive.rows);
 const names=new Map(modern.soldiers.map(x=>[x.id,x.koName||x.enName||x.id]));
 const priority=r=>/OGRE|오우거/i.test(r.body+' '+names.get(r.body)+' '+r.origin)?0:r.originWitness?1:r.complete?2:3;
-const eligible=all.filter(r=>r.hash&&!r.birthOnly&&!r.missing&&(r.originWitness||r.production||r.overcapEvidence||ledgers.find(s=>s.key===r.source)?.index));
+const eligible=all.filter(r=>r.hash&&!r.birthOnly&&!r.missing&&(r.originWitness||r.production||r.overcapEvidence||ledgers.some(s=>s.key===r.source)));
 eligible.sort((a,b)=>priority(a)-priority(b)||a.key.localeCompare(b.key));
 // Fingerprint the actual engine and its local static imports. A changed rule,
 // replay implementation or policy invalidates prior successful projections.
@@ -108,8 +108,10 @@ async function input(r){
  if(r.originWitness){const w=r.originWitness,hash=createHash('sha256').update(JSON.stringify({steps:w.steps,raw:w.raw,stats:w.stats,total:w.total,branches:w.branchChoices})).digest('hex');if(hash!==r.hash)throw Error('Origin witness hash mismatch');return w.steps;}
  if(r.production)return r.production.actions;
  if(r.overcapEvidence)return (await loadOvercapEvidence(modern,r)).actions;
- const src=ledgers.find(s=>s.key===r.source);if(!src?.index)return null;
- const full=await readCanonicalCareerActions(registry,r,metadata);if(full)return full;
+ const src=ledgers.find(s=>s.key===r.source);if(!src)return null;
+ const full=await readCanonicalCareerActions(registry,r,metadata);
+ if(full){summary.recoveredOriginal=(summary.recoveredOriginal||0)+1;summary.originalBySource??={};summary.originalBySource[r.source]=(summary.originalBySource[r.source]||0)+1;return full;}
+ if(!src.index)return null;
  if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }
