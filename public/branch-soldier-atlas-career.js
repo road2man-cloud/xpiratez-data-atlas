@@ -1,5 +1,5 @@
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
-import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=8';
+import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=20261130-persisted-origin-replay-1';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-replayed-stats-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
@@ -107,6 +107,18 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 // The historical ledger flag and the current chronology result are distinct.
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)?.index&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
+const chronologyData=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
+let normalizedArchivePromise;
+function normalizedArchive(){
+ return normalizedArchivePromise??=json('data/soldier-normalized-origin-routes.json').then(d=>{
+  if(d.schema!=='ATLAS_NORMALIZED_ORIGIN_ROUTES_V1'||d.sourceVersion!=='v.o2'||d.sourceMetadataSha256!==modern.meta.source.metadataSha256||d.archiveSourceHash!==modern.originArchiveSourceHash||!d.routes||typeof d.routes!=='object')return null;
+  return d.routes;
+ }).catch(()=>null);
+}
+const sameOrder=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function matchingNormalized(r,entry){
+ return entry?.originalHash===r.hash&&entry.origin===r.origin&&entry.body===r.body&&sameOrder(entry.order,r.order)&&Array.isArray(entry.actions)&&entry.actions.length>0&&Array.isArray(entry.repairChanges)&&entry.repairChanges.length>0;
+}
 const tracker=createCareerReplayTracker({
  load:async r=>{
   if(r.originWitness){
@@ -114,7 +126,8 @@ const tracker=createCareerReplayTracker({
    const bytes=new TextEncoder().encode(JSON.stringify({steps:w.steps,raw:w.raw,stats:w.stats,total:w.total,branches:w.branchChoices}));
    const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
    if(actual!==r.hash)throw Error('출생 행동 원장 지문 불일치');
-   return {actions:w.steps,full:true,contextual:true};
+   const normalized=(await normalizedArchive())?.[r.key];
+   return {actions:w.steps,full:true,contextual:true,normalized:matchingNormalized(r,normalized)?normalized:null};
   }
   if(r.production)return {actions:r.production.actions,full:true,contextual:true};
   if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true};}
@@ -122,7 +135,16 @@ const tracker=createCareerReplayTracker({
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
  },
- replay:(actions,options)=>repairLogicalResearchRoute(actions,preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null},options),
+ replay:(actions,options)=>{
+  const data=chronologyData(),n=options.normalized;
+  if(n){
+   const result=replayLogicalResearchRoute(n.actions,data,{contextual:true}),p=result.careerProjection;
+   const order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
+   if(result.kind==='conditional-replayed'&&p?.origin===n.origin&&p?.body===n.body&&sameOrder(order,n.order))
+    return {...result,repairChanges:n.repairChanges,scope:'repaired-ledger',persistedNormalization:true};
+  }
+  return repairLogicalResearchRoute(actions,data,{contextual:options.contextual});
+ },
  onChange:(r,status)=>{
   for(const node of $('results').querySelectorAll('[data-chronology-key]'))if(node.dataset.chronologyKey===tracker.key(r)){
    node.textContent=describeCareerReplay(status);node.dataset.chronologyStatus=status.kind;node.title=status.reason||'';

@@ -1,6 +1,6 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-origin-archive-replay-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-persisted-origin-replay-1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {projectCandidateStats} from './score-12.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
@@ -32,7 +32,7 @@ async function loadOriginRows(modern,catalog){
   const originSources=report.records.map(r=>r.sourceProof).sort((a,b)=>a.id.localeCompare(b.id,'en'));
   if(await hashJSON({rules:modern.meta.source.rules,profiles:modern.profiles,soldiers:modern.soldiers,bonuses:modern.bonuses,transforms:modern.transformations,research:modern.researchRules,missionResearch:modern.missionResearchSources||{},itemIds:catalog.itemIds,originSources})!==report.sourceHash)throw Error('출생 원장과 현재 원본 지문 불일치');
   // The same origin evidence is mandatory for recruit steps in every ledger.
-  modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);
+  modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);modern.originArchiveSourceHash=report.sourceHash;
   const seen=new Set();let rejected=0;
   for(const record of report.records){
    const profile=profiles.get(record.profileId);
