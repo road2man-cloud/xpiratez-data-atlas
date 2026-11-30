@@ -385,3 +385,48 @@ assert(!recoveredAlternative.history.some(x=>x.step.id==='TEST_ALT_X'));
 assert(recoveredAlternative.choiceRetry?.selectedAlternative);
 assert.equal(recoveredAlternative.finalAdmission,false);
 assert.deepEqual(replayLogicalResearchRoute(recoveredAlternative.history.map(x=>x.step),alternativeMethodData).history,recoveredAlternative.history);
+
+
+// The next milestone obtains its topic through a reverse free-award source,
+// not through a nominal dependency. Closure-only lookahead cannot see this
+// hidden source; retry the actual earlier accepted acquisition choice.
+const stageHiddenSourceData={...data,researchRules:{
+ TEST_HIDDEN_A_BAD:{cost:1,getOneFree:['TEST_HIDDEN_FIRST'],disables:['TEST_HIDDEN_SOURCE']},
+ TEST_HIDDEN_A_GOOD:{cost:1,getOneFree:['TEST_HIDDEN_FIRST']},
+ TEST_HIDDEN_FIRST:{cost:1,requires:['TEST_NO_LAB']},
+ TEST_HIDDEN_SOURCE:{cost:1,getOneFree:['TEST_HIDDEN_LATER']},
+ TEST_HIDDEN_LATER:{cost:1,requires:['TEST_NO_LAB']}
+},itemSupply:{},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const hiddenStages=[{label:'First milestone',ids:['TEST_HIDDEN_FIRST']},{label:'Later free award',ids:['TEST_HIDDEN_LATER']}];
+const hiddenWithoutDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:0});
+assert.equal(hiddenWithoutDirected.kind,'unresolved');
+const hiddenDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:2});
+assert.equal(hiddenDirected.kind,'conditional-replayed',hiddenDirected.reason);
+assert(hiddenDirected.crossStageRetry?.directed>0);
+assert(hiddenDirected.stages.every(g=>g.status==='ready'));
+assert(hiddenDirected.history.some(x=>x.step.id==='TEST_HIDDEN_A_GOOD'));
+assert(!hiddenDirected.history.some(x=>x.step.id==='TEST_HIDDEN_A_BAD'));
+assert.deepEqual(replayLogicalResearchRoute(hiddenDirected.history.map(x=>x.step),stageHiddenSourceData).history,hiddenDirected.history);
+assert(hiddenDirected.attempts<=4200&&hiddenDirected.visits<=12000);
+
+import {retryResearchChoices,stageChoiceVariants,canReserveResearchRetry} from '../public/soldiers/modern/logical-research-route.js';
+const acceptedChoices=[
+ {key:'stage0:A',selected:'lab',alternatives:['lab','other','third']},
+ {key:'stage1:B',selected:'first',alternatives:['first','next','last']}
+];
+const biased=stageChoiceVariants(acceptedChoices,3);
+assert.equal(biased[0].get('stage1:B'),'next');
+assert.equal(biased[0].get('stage0:A'),'lab');
+assert.equal(biased[1].get('stage0:A'),'other');
+assert.equal(biased[2].get('stage1:B'),'last');
+assert(canReserveResearchRetry({attempts:65,visits:30,maxAttempts:100,maxVisits:200,prefixLength:10,choicePoints:acceptedChoices}));
+assert(!canReserveResearchRetry({attempts:65,visits:30,maxAttempts:100,maxVisits:200,prefixLength:36,choicePoints:acceptedChoices}));
+const reservedRetry=retryResearchChoices(({choiceBias,maxAttempts,maxVisits})=>{
+ const ok=choiceBias.get('stage1:B')==='next';
+ if(ok){assert.equal(maxAttempts,40);assert.equal(maxVisits,170);}
+ return {kind:ok?'conditional-replayed':'unresolved',history:[1,2],attempts:ok?9:60,visits:ok?12:30,reason:ok?null:'closure',choicePoints:acceptedChoices,reserveStopped:!ok};
+},{maxAttempts:100,maxVisits:200,retainChoicePoints:true});
+assert.equal(reservedRetry.kind,'conditional-replayed');
+assert.equal(reservedRetry.attempts,69);
+assert.equal(reservedRetry.visits,42);
+assert.equal(reservedRetry.choiceRetry.reservedPasses,1);
