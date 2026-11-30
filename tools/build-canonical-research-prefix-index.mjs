@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {RESEARCH_SEED_PACK} from '../public/soldiers/modern/precomputed-research-seeds-v10.js';
 import {newForwardSession,prepareForwardData} from '../public/research-v2/forward/forward-core.js';
 import {indexedFiniteSupply} from '../public/soldiers/modern/specimen-supply.js';
+import {produceLogicalResearchRoute,replayLogicalResearchRoute} from '../public/soldiers/modern/logical-research-route.js';
 
 export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSession,finite=indexedFiniteSupply,maxCandidates=3,maxActions=512}={}){
  if(pack?.schema!=='ATLAS_CANONICAL_RESEARCH_SEEDS_V10'||pack.sourceVersion!=='v.o2'||
@@ -54,17 +55,67 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
   sourceMetadataSha256:pack.sourceMetadataSha256,requiresCurrentReplay:true,
   method:'shared-forward-session',sourceRows:Object.keys(pack.rows||{}).length,sources,rows:ranked};
 }
+// Extend the canonical pack itself, not a parallel candidate database.
+// Previously replayed prefixes already answer their target; spend fresh
+// search on the missing targets. Preserve old source rows and never splice
+// paths or promote a result from completion flags without replaying actions.
+export function expandCanonicalResearchSeeds(pack,data,index,{
+ produce=produceLogicalResearchRoute,replay=replayLogicalResearchRoute,
+ finite=indexedFiniteSupply,maxTargets=6,maxMs=45000,maxActions=512,
+ maxPackChars=600000,now=Date.now
+}={}){
+ const rows={...pack.rows},attempts={...pack.seedExpansion?.attempts},started=now();
+ const priority=new Set((pack.attempts||[]).filter(x=>x.kind==='unresolved').map(x=>x.id));
+ const missing=[...new Set(pack.targets||[])].filter(id=>typeof id==='string'&&
+  id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&!rows[id]&&!index.rows[id]?.length);
+ missing.sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||
+  Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en'));
+ let tried=0,added=0,chars=JSON.stringify(pack).length;
+ for(const id of missing){
+  if(tried>=maxTargets||now()-started>=maxMs||chars>=maxPackChars)break;
+  if((attempts[id]?.tries||0)>=3)continue;
+  tried++;
+  const tries=(attempts[id]?.tries||0)+1;
+  let result;
+  try{
+   const route=produce(id,data,{maxAttempts:700,maxVisits:2400,maxChoiceRetries:2});
+   const steps=route.history?.map(row=>row.step);
+   if(route.kind!=='conditional-replayed'||!Array.isArray(steps)||!steps.length||steps.length>maxActions){
+    attempts[id]={tries,kind:'unresolved',reason:route.reason||'bounded-search'};
+    continue;
+   }
+   if(steps.some(step=>step.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){
+    attempts[id]={tries,kind:'unresolved',reason:'finite-external-input'};continue;
+   }
+   result=replay(steps,data,{contextual:false});
+   if(result.kind!=='conditional-replayed'||!result.activeResearch?.includes(id)){
+    attempts[id]={tries,kind:'unresolved',reason:result.reason||'target-not-active'};continue;
+   }
+   // Keep action indices unchanged (receipts refer to their original prefix).
+   const candidate={steps,actions:steps.length};
+   const bytes=JSON.stringify([id,candidate]).length;
+   if(chars+bytes>maxPackChars)break;
+   chars+=bytes;rows[id]=candidate;added++;
+   attempts[id]={tries,kind:'replayable',actions:steps.length};
+  }catch(e){attempts[id]={tries,kind:'unresolved',reason:String(e?.message||e).slice(0,240)};}
+ }
+ return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,missing:missing.length};
+}
+
 function main(){
  const base=new URL('../public/',import.meta.url);
  const modern=JSON.parse(gunzipSync(readFileSync(new URL('data/soldiers-modern-index.json.gz',base))));
  const catalog=JSON.parse(readFileSync(new URL('data/soldier-source-catalog.json',base),'utf8'));
- const data=prepareForwardData(modern,catalog),pack=RESEARCH_SEED_PACK;
- const prefixIndex=produceResearchPrefixIndex(pack,data);
+ const data=prepareForwardData(modern,catalog);
+ const initialIndex=produceResearchPrefixIndex(RESEARCH_SEED_PACK,data);
+ const expanded=expandCanonicalResearchSeeds(RESEARCH_SEED_PACK,data,initialIndex);
+ const pack=expanded.pack;
+ const prefixIndex=expanded.added?produceResearchPrefixIndex(pack,data):initialIndex;
  if(!Object.keys(prefixIndex.rows).length)throw Error('No replayable chronological prefixes; preserve existing pack');
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({expanded:expanded.added,attempted:expanded.tried,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
