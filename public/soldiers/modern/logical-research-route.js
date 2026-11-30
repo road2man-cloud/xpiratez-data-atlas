@@ -755,9 +755,9 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   if(seed){
    // A seed is only a search shortcut; current rules must accept every action.
    const replay=replayLogicalResearchRoute(seed.steps,cache.prepared,{contextual:false});
-   const active=new Set(),disabled=new Set();
-   for(const {trace} of replay.history){for(const x of trace.added||[])active.add(x);for(const x of trace.removed||[])active.delete(x);for(const x of trace.closed||[])disabled.add(x);for(const x of trace.reopened||[])disabled.delete(x);}
-   if(replay.kind==='conditional-replayed'&&active.has(id)&&!disabled.has(id))result={...replay,target:id,remaining:[],precomputed:true};
+   // Use the replay session's final state, not a second reconstruction of
+   // completion/closure deltas from the presentation chronology.
+   if(replay.kind==='conditional-replayed'&&replay.activeResearch?.includes(id))result={...replay,target:id,remaining:[],precomputed:true};
   }
   if(result){
    const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
@@ -864,7 +864,7 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
  const s=newForwardSession(data,{contextual});let failedAt=null,reason=null;
  for(const [i,a] of actions.entries()){const r=s.append(a);if(!r.ok){failedAt=i+1;reason=r.reason;break;}}
  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
- return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,careerProjection:failedAt===null&&contextual?projectReplayedCareer(s.current(),data):null,actualGameCertified:false,finalAdmission:false};
+ return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,activeResearch:[...s.current().researched].filter(id=>!s.current().disabled.has(id)),careerProjection:failedAt===null&&contextual?projectReplayedCareer(s.current(),data):null,actualGameCertified:false,finalAdmission:false};
 }
 
 // Repair only conservative laboratory prefixes, then revalidate the entire
