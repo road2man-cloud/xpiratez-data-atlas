@@ -1,0 +1,332 @@
+{
+  "version": "V75",
+  "sourceV74GitBlob": "ffb501128e002f1d8a9709d673d058877f517d75",
+  "triangles": 2100,
+  "vertices": 1116,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 410076,
+  "nose": {
+    "vertex": 49,
+    "baseMm": [
+      -4.139999821782112,
+      -82.80350267887115,
+      1695.701344013214
+    ],
+    "newMm": [
+      -4.139999821782112,
+      -90.80350267887115,
+      1695.701344013214
+    ],
+    "forwardReliefMm": 8
+  },
+  "reallocation": {
+    "internalTrianglesBefore": 12,
+    "internalTrianglesAfter": 10,
+    "outerTrianglesBefore": 85,
+    "outerTrianglesAfter": 87,
+    "contractedEdge": [
+      45,
+      49
+    ],
+    "contraction": 0.5,
+    "minAreaRatio": 1.024730626526134,
+    "minNormalDot": 0.964257688792204
+  },
+  "movedVertices": [
+    {
+      "i": 0,
+      "from": [
+        0,
+        -80.2750289440155,
+        1641.7195796966553
+      ],
+      "to": [
+        0,
+        -82.2750289440155,
+        1641.7195796966553
+      ]
+    },
+    {
+      "i": 1,
+      "from": [
+        -10.456329211592674,
+        -81.32317662239075,
+        1630.5129528045654
+      ],
+      "to": [
+        -8.956329211592674,
+        -80.52317662239075,
+        1630.5129528045654
+      ]
+    },
+    {
+      "i": 3,
+      "from": [
+        19.500000402331352,
+        -87.49999850988388,
+        1674.0000247955322
+      ],
+      "to": [
+        19.500000402331352,
+        -86.49999850988388,
+        1674.0000247955322
+      ]
+    },
+    {
+      "i": 4,
+      "from": [
+        0,
+        -89.00000154972076,
+        1669.46542263031
+      ],
+      "to": [
+        0,
+        -87.50000154972076,
+        1669.46542263031
+      ]
+    },
+    {
+      "i": 45,
+      "from": [
+        0,
+        -66.50002300739288,
+        1658.961296081543
+      ],
+      "to": [
+        3.7499999161809683,
+        -68.84883716702461,
+        1650.8788466453552
+      ]
+    },
+    {
+      "i": 49,
+      "from": [
+        7.499999832361937,
+        -71.19765132665634,
+        1642.7963972091675
+      ],
+      "to": [
+        -4.139999821782112,
+        -90.80350267887115,
+        1695.701344013214
+      ]
+    }
+  ],
+  "normalChanges": 20,
+  "cavityBefore": {
+    "visible": 0,
+    "total": 2772,
+    "minCoverMm": 4.642737621480364
+  },
+  "cavityAfter": {
+    "visible": 0,
+    "total": 2310,
+    "minCoverMm": 6.864888029690775
+  },
+  "topoBefore": {
+    "boundary": 25,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "duplicates": 0
+  },
+  "topoAfter": {
+    "boundary": 25,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "duplicates": 0
+  },
+  "eyeBefore": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -20,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 20,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": -12,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": 12,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -15,
+      "pitch": 8,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 15,
+      "pitch": 8,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -30,
+      "pitch": 5,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 30,
+      "pitch": 5,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -10,
+      "pitch": -18,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 10,
+      "pitch": -18,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    }
+  ],
+  "eyeAfter": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -20,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 20,
+      "pitch": 0,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": -12,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": 12,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -15,
+      "pitch": 8,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 15,
+      "pitch": 8,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -30,
+      "pitch": 5,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 30,
+      "pitch": 5,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": -10,
+      "pitch": -18,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    {
+      "yaw": 10,
+      "pitch": -18,
+      "hidden": {
+        "positive": 0,
+        "negative": 0
+      }
+    }
+  ],
+  "unchanged": [
+    "all other primitives",
+    "all textures and materials",
+    "UVs, skin weights, joint hierarchy, inverse bind matrices",
+    "original BIN bytes"
+  ],
+  "limitations": [
+    "Nose relief and lip/chin transition are inferred sculpt choices, not measured against original sprite or high-poly surface.",
+    "Cavity visibility and eye occlusion use orthographic sample rays only, not textured or S2 rendering.",
+    "No native engine import tested."
+  ],
+  "finalGitBlobSHA": "6df1df939b3013582a18827c4affe6306071358f",
+  "productionEnvironment": "ChatGPT internal JavaScript"
+}
