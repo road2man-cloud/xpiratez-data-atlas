@@ -1,8 +1,9 @@
+import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v9.js?v=9';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-context-transform-1';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-supply-2';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -134,6 +135,18 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     }
     rollback(n);
    }
+   const purchase=specimenPurchase(data,item,count-stock());
+   if(purchase&&!budget){
+    const n=session.history().length;
+    let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
+    const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
+    const funds=Math.max(0,purchase.cost-Number(w.funds||0));
+    if(ok&&purchase.research.every(active)){
+     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
+     if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return true;
+    }
+    rollback(n);
+   }
    return stock()>=count;
   }finally{acquiring.delete(item);}
  }
@@ -143,7 +156,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    acquireSample(sample,1);
   }
   const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
-  if(sample&&!(Number(w.items[sample])>=1)){if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}items[sample]=1;}
+  if(sample&&!(Number(w.items[sample])>=1)){if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
  }
@@ -556,14 +569,14 @@ export function researchTimelineRows(history,rules={}){
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
   const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))],previous=history[i-1]?.step;
   const preSource=step.type==='freeResearch'&&['research','repeatResearch'].includes(previous?.type)&&previous.id===step.source;
-  const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
+  const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',purchaseSpecimen:'조건부 상점 구매',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
   return {index:i+1,step,id,label,research,added,unlocks,preSource,chronology,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
  });
 }
 export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};ol.replaceChildren();const evidence=completionEvidence(history);
  for(const r of researchTimelineRows(history,rules)){
-  const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
+  const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='purchaseSpecimen'||a.type==='manufacture'?name(a.item)+' ×'+(a.count||1)+(a.recipe?' · '+name(a.recipe):''):a.type==='collectItemReward'?name(a.source):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
   const li=el(ol,'li',r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
   renderCompletionEvidence(li,r,evidence,name);
   if(r.notes.length){const details=el(li,'details');el(details,'summary','처리 근거 및 조건 ('+r.notes.length+')');for(const note of r.notes)el(details,'p',note);}

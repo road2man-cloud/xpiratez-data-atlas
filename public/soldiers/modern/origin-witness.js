@@ -1,3 +1,4 @@
+import {applySpecimenPurchase} from './specimen-supply.js?v=20261130-supply-2';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
 import {verifyCampaignSequence} from './campaign-proof.js?v=20261130-event-timeline-5';
@@ -16,7 +17,7 @@ function knownBaseFunctions(data){
   if(known)return known;
   known=new Set([...Object.values(data.researchRules).flatMap(r=>arr(r.requiresBaseFunc)),
     ...data.transformations.flatMap(t=>arr(t.requiresBaseFunc)),
-    ...data.profiles.flatMap(p=>arr(p.requiresBaseFunc))]);
+    ...data.profiles.flatMap(p=>arr(p.requiresBaseFunc)),...Object.values(data.itemSupply||{}).flatMap(s=>[...arr(s.buyRequiresBaseFunc),...arr(s.manufacture).flatMap(r=>arr(r.requiresBaseFunc))])]);
   knownFunctionCache.set(data,known);
   return known;
 }
@@ -73,6 +74,7 @@ export function applyOriginWitnessStep(input,step,data){
   const world=structuredClone(input);
   try{
     if(world.pendingFree&&step.type!=='freeResearch')throw Error('무료 지급 추첨을 처리하기 전 다른 단계 삽입 금지');
+    if(step.type==='purchaseSpecimen')return applySpecimenPurchase(input,step,data);
     if(step.type==='campaignContext'){
       if(step.assumption!==true||!Number.isInteger(step.difficulty)||step.difficulty<0||step.difficulty>4)
         throw Error('게임 시작 난이도 가정은 0~4 정수여야 함');
