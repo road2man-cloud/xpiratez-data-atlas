@@ -1,3 +1,4 @@
+import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=10';
@@ -115,6 +116,26 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
      for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
       if(!append(reward.step))break;
       if(stock()>=count)return true;
+     }
+    }
+    rollback(n);
+   }
+   // Trigger only events with an indexed research award and fixed item reward.
+   // Keep the original event verifier authoritative; no standalone invented event.
+   for(const route of fixedSpecimenEventRoutes(data,item).slice(0,8)){
+    if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))continue;
+    if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))continue;
+    const n=session.history().length,script=route.script;
+    let ok=arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1));
+    if(ok&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active)){
+     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
+     if(month===null)ok=false;
+     else if(month>w.month)ok=append({type:"advanceMonth",month,assumeContinuity:true});
+     if(ok&&append({type:"eventResearch",research:route.research,event:route.event,script:script.script,assumeOutcome:true})&&drain(null)){
+      for(const reward of (session.itemRewards?.()||[]).filter(x=>x.sourceType==='event'&&x.source===route.event&&Number(x.items?.[item])>0)){
+       if(!append(reward.step))break;
+       if(stock()>=count)return true;
+      }
      }
     }
     rollback(n);

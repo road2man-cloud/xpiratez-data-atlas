@@ -1,0 +1,56 @@
+// Source-backed fixed specimen event candidates. No event-only or random award is invented.
+// Reuse existing eventResearch replay, including campaign/geography and free-award checks.
+const routeCache=new WeakMap();
+export function fixedSpecimenEventRoutes(data,item){
+ const arr=x=>Array.isArray(x)?x:[];
+ if(!data?.itemSupply?.[item]?.exists)return [];
+ let ix=routeCache.get(data);
+ if(!ix){
+  ix=new Map();
+  for(const [research,sources] of Object.entries(data.eventResearchSources||data.researchEventSources||{})){
+   if(research==='STR_UNAVAILABLE'||!data.researchRules?.[research])continue;
+   for(const src of arr(sources)){
+    if(typeof src.event!=='string')continue;
+    const rows=ix.get(src.event)||[];
+    for(const script of arr(src.scripts))
+     if(typeof script.script==='string'&&Number(script.executionOdds)!==0)
+      rows.push({research,event:src.event,script});
+    ix.set(src.event,rows);
+   }
+  }
+  routeCache.set(data,ix);
+ }
+ const result=[],seen=new Set();
+ for(const grant of arr(data.itemSupply[item].eventGrants)){
+  const fixed=arr(grant.grants).filter(x=>['every','everyMulti'].includes(x.mode));
+  if(!fixed.length||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<=0))continue;
+  const quantity=fixed.reduce((n,x)=>n+x.count,0);
+  if(!Number.isSafeInteger(quantity)||quantity>1000000)continue;
+  const scripts=new Set(arr(grant.scriptIds));
+  for(const route of ix.get(grant.event)||[]){
+   if(!scripts.has(route.script.script))continue;
+   const key=JSON.stringify([route.event,route.research,route.script.script]);
+   if(seen.has(key))continue;
+   seen.add(key);result.push({...route,quantity});
+  }
+ }
+ return result;
+}
+
+export function earliestSpecimenEventMonth(script,current){
+ if(!Number.isSafeInteger(current)||current<0||Number(script.executionOdds)===0)return null;
+ const first=script.firstMonth==null?0:Number(script.firstMonth),last=script.lastMonth==null?-1:Number(script.lastMonth);
+ if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))return null;
+ let month=Math.max(current,first,0);
+ if(script.mode==='weighted'){
+  const weights=(Array.isArray(script.monthWeights)?script.monthWeights:[]).slice().sort((a,b)=>Number(a.month)-Number(b.month));
+  if(weights.some(w=>!Number.isSafeInteger(Number(w.month))||!Number.isFinite(Number(w.weight))))return null;
+  const selected=weights.filter(w=>Number(w.month)<=month).at(-1);
+  if(!selected||Number(selected.weight)<=0){
+   const next=weights.find(w=>Number(w.month)>month&&Number(w.weight)>0);
+   if(!next)return null;
+   month=Number(next.month);
+  }
+ }
+ return last>=0&&month>last?null:month;
+}
