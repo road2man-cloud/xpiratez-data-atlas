@@ -68,7 +68,7 @@ export function buildResearchRootTree(history,rules={}){
  return {roots,nodes,independent,uncertain,completed:ordinal};
 }
 const make=(p,t,s)=>{const n=p.ownerDocument.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};
-export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidates=[],onAdvance=null}={}){
+export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidates=[],onAdvance=null,startCandidates=[],onStartRoot=null}={}){
  const model=buildResearchRootTree(history,rules);host.replaceChildren();host.dataset.researchRootTree='true';
  make(host,'h3','초기 4개 연구에서 시작하는 연구경로');
  make(host,'p','게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.');
@@ -85,6 +85,14 @@ export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidat
   const functions=arr(rules[root.id]?.requiresBaseFunc);if(functions.length)make(group,'p','필요 기지 기능: '+functions.join(' / '));
   if(!root.children.length)make(group,'p',root.completed?'완료 기록은 다른 분기의 합류 위치에 표시됩니다.':'현재 경로에서는 완료되지 않았습니다.');else draw(group,root.children,0);
   card.onclick=()=>{group.open=true;group.scrollIntoView?.({block:'nearest'});};
+  if(onStartRoot){
+   const start=startCandidates.find(c=>c.id===root.id&&c.kind==='lab');
+   const missing=start?.missing||{},items=Object.keys(missing.items||{}),functions=arr(missing.functions);
+   const assumptions=[...items.map(name),...functions];
+   const b=make(slot,'button',!start?'독립 시작 미해결':assumptions.length?'독립 시작 · '+assumptions.join(' / ')+' 확보 가정':'독립 분기 시작');
+   b.type='button';b.disabled=!start;b.dataset.startIndependentRoot=root.id;
+   if(start)b.onclick=()=>onStartRoot(root.id);
+  }
   const candidate=candidates.find(c=>c.id===root.id&&c.kind==='lab');
   if(candidate&&onAdvance){
    const missing=candidate.missing||{},items=missing.items||{},functions=arr(missing.functions);
