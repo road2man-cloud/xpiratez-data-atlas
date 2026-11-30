@@ -116,6 +116,16 @@ function beginGuide(route){
   guide=guideRegisteredRoute(boundData,route);session=guide.session;index=makeForwardIndex(boundData);newly=new Set();
   return true;
 }
+function showCanonicalMatches(){
+ const q=$('target-search').value.trim().toLocaleLowerCase('ko'),host=$('canonical-matches');
+ host.replaceChildren();
+ if(!q)return;
+ const ids=Object.keys(data.researchRules).filter(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q))
+ .sort((a,b)=>Number(b.toLocaleLowerCase('ko')===q)-Number(a.toLocaleLowerCase('ko')===q)||name(a).localeCompare(name(b),'ko'));
+ node(host,'p',ids.length+'개 원본 연구 검색 결과');
+ for(const id of ids.slice(0,20))button(host,label(id),()=>void runCanonicalTarget(id));
+ if(ids.length>20)node(host,'p','검색어를 구체화하면 나머지 연구를 확인할 수 있습니다.');
+}
 function showTargets(){
   const q=$('target-search').value.trim().toLocaleLowerCase('ko'),host=$('target-results');host.replaceChildren();
   if(!pack){node(host,'p','등록 경로 묶음을 먼저 불러오세요.');return;}
@@ -147,9 +157,12 @@ async function init(){
   catalog=cat;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
   $('controls').hidden=false;render();setMessage('2.1 연구 재생 원본 출처 해시 일치. 시작 상태는 연구 0개의 조건부 모형입니다.');
   const rootHost=document.createElement('section');
-  rootHost.className='forward-panel';
+  const evidence=document.createElement('details');
+  evidence.className='forward-panel';
+  node(evidence,'summary','보조 근거 · 저장된 생산 연구경로');
   rootHost.id='root-route-browser';
-  $('controls').insertBefore(rootHost,$('controls').children[1]||null);
+  evidence.append(rootHost);
+  $('controls').append(evidence);
   mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
     if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
     session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
@@ -198,9 +211,9 @@ async function init(){
     setMessage(guide.next()?'등록 단계 재생 승인':'등록 경로 마지막 단계 도달 (게임 승리 또는 전체 연구 완료 아님)');
   };
   $('guide-stop').onclick=()=>{guide=null;render();setMessage('안내 종료. 현재 재생 상태에서 자유 탐색을 계속할 수 있습니다.');};
-  $('target-search').addEventListener('input',showTargets);
+  $('target-search').addEventListener('input',()=>{showCanonicalMatches();showTargets();});
   $('canonical-target').onclick=()=>void runCanonicalTarget($('target-search').value);
-  if(targetParam){$('target-search').value=targetParam;void runCanonicalTarget(targetParam,{initial:true});}
+  if(targetParam){$('target-search').value=targetParam;showCanonicalMatches();void runCanonicalTarget(targetParam,{initial:true});}
   $('copy').onclick=()=>{ $('export').select();navigator.clipboard?.writeText($('export').value).catch(()=>{}); };
 }
 init().catch(e=>setMessage('정방향 연구 원본 로딩 실패: '+e.message));
