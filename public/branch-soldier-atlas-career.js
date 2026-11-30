@@ -109,7 +109,7 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
-const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
 const statusFor=r=>tracker.state(r);
 const loadOriginal=async r=>{
   if(r.originWitness){
@@ -312,7 +312,7 @@ function render(){
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  if(completion)document.getElementById('catalogStatus').textContent='기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion);
- if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 사전 정상화 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
+ if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);
