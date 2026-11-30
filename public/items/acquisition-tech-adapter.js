@@ -28,6 +28,33 @@ export function createLegacyResearchAndItemTechAdapter(items,research,goalId){
       ' 연구 ↔ 실물 아이템 ↔ 제조 ↔ 시설 통합 선행 경로입니다. 2.1 병종 DB와 원본 규칙을 혼합하지 않습니다. 실제 상점 재고·이벤트·임무 발생과 현재 세이브 조건은 별도 검증합니다.'};
 }
 
+// The chosen acquisition method is a single research milestone, not a
+// union of independently reachable research topics or alternative producers.
+export function legacyAcquisitionResearchGroup(node,index,research){
+ const n=node||{};
+ let fields,label,scope;
+ if(n.sourceKind==='buy'){
+  const item=index.items?.[n.owner];
+  if(!item)return {error:'구매 아이템 원본 미색인'};
+  if(!(Number(item.costBuy)>0))return {error:'원본 양수 구매가 미확인 · 구매 경로 미해결'};
+  fields=[item.requires,item.requiresBuy];label='구매 일반·전용 동시 활성 연구 요구';scope='item-purchase-research-gates';
+ }else if(n.sourceKind==='make'){
+  const recipe=index.recipes?.[n.recipe];
+  if(!recipe)return {error:'제조식 원본 미색인'};
+  fields=[recipe.directRequires];label='선택 제조식 동시 활성 연구 요구';scope='item-manufacture-research-gates';
+ }else if(n.sourceKind==='facility-build'){
+  const facility=index.facilities?.facilities?.[n.facility];
+  if(!facility||!facility.available||facility.stateOnly)return {error:'일반 시설 건설 원본 경로 미확인'};
+  fields=[facility.requires];label='선택 시설 건설 동시 활성 연구 요구';scope='facility-research-gates';
+ }else return null;
+ if(fields.some(ids=>!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!id)))
+  return {error:'직접 요구 연구 필드 형식 미확인'};
+ const ids=[...new Set(fields.flat())];
+ const missing=ids.filter(id=>!Object.hasOwn(research.topics||{},id)||id==='STR_UNAVAILABLE');
+ if(missing.length)return {error:'미색인 또는 사용 불가 연구: '+missing.join(', ')};
+ return {label,ids,scope};
+}
+
 export function createLegacyItemTechAdapter(index,research,goalId){
   if(index?.meta?.schemaVersion!==1||!index?.items?.[goalId])
     throw Error('아이템 획득 인덱스의 버전 또는 ID가 잘못되었습니다: '+goalId);
@@ -354,7 +381,7 @@ export function createLegacyItemTechAdapter(index,research,goalId){
     n?.kind==='item'&&n.id!==goalId&&items[n.id]?
       {href:'../items/#item='+encodeURIComponent(n.id),label:'이 재료의 아이템 DB 상세 열기'}:null);
   const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256,chunkSha256:research.meta.chunkSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:{}};
-  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,
+  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,researchGroup:node=>legacyAcquisitionResearchGroup(node,index,research),
     notice:'X-Piratez '+index.meta.sourceVersion+' / OXCE '+
     index.meta.requiredEngine+' · 실물 획득 근거: 상점 구매 후보(일반 requires + 구매 전용 requiresBuy · 상점 재고/현재 세이브 구매 실행 미검증), 제조 산출, 이벤트 지급. '+
     '확률은 해당 랜덤표 내부 비중이며 이벤트 출현률이 아닙니다. 2.1 병종 DB와 조건을 합치지 않습니다.'};

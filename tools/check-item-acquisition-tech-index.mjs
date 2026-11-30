@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createLegacyItemTechAdapter} from '../public/items/acquisition-tech-adapter.js';
+import {createLegacyItemTechAdapter,legacyAcquisitionResearchGroup} from '../public/items/acquisition-tech-adapter.js';
 
 const items=JSON.parse(fs.readFileSync('public/items/acquisition-index.json','utf8'));
 const research=JSON.parse(fs.readFileSync('public/research/acquisition-index.json','utf8'));
@@ -283,3 +283,16 @@ console.log('PASS legacy item paths: 4007 items / 2105 recipes / '+verifiedPurch
   ' first-supply specimen cycles / '+positiveStores+' storage-valued shop items / '+liveBuyItems+
   ' live containment items / 3 monthly caps / 1 purchase facility / '+verifiedScripts+
   ' event occurrence scripts / conditional RNG / original source audit / version isolation');
+
+
+// A selected acquisition method must use all its direct research gates at
+// once; alternative production methods must not be concatenated.
+assert.deepEqual(electron.researchGroup(electronBuy).ids.slice().sort(),
+ ['STR_CONTACT_RETICULANS','STR_RETICULAN_ELECTROGUN']);
+assert.deepEqual(g.researchGroup(mfg).ids,[...new Set(items.recipes[mfg.recipe].directRequires)]);
+assert.equal(g.researchGroup(g.root),null);
+assert.equal(g.researchGroup({sourceKind:'make',recipe:'NOT_INDEXED'}).error,'제조식 원본 미색인');
+assert(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
+ {items:{X:{costBuy:1,requires:['A'],requiresBuy:['MISSING']}}},{topics:{A:{}}}).error);
+assert.deepEqual(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
+ {items:{X:{costBuy:1,requires:['A'],requiresBuy:['A','B']}}},{topics:{A:{},B:{}}}).ids,['A','B']);
