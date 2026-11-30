@@ -126,15 +126,26 @@ function pendingResearch(r){
 function candidateResearch(r){
  const k=tracker.key(r);
  if(researchSequenceCache.has(k))return researchSequenceCache.get(k);
- const actions=recordFor(r)?.actions||r.originWitness?.steps||r.production?.actions;
- const ids=Array.isArray(actions)?actions.map(researchActionId).filter(Boolean):null;
+ const saved=recordFor(r);
+ // The cloud producer records the same ordered completion events as the
+ // live detail view. This is a priority hint until current replay succeeds.
+ const indexed=Array.isArray(saved?.completionIds)&&saved.completionIds.every(id=>typeof id==='string'&&id.length>0)&&typeof saved.completionUncertain==='boolean';
+ const actions=saved?.actions||r.originWitness?.steps||r.production?.actions;
+ const ids=indexed?saved.completionIds:Array.isArray(actions)?actions.map(researchActionId).filter(Boolean):null;
  researchSequenceCache.set(k,ids);return ids;
 }
 function researchCandidateRank(r,f){
  if(recordedResearch(r)!==null)return 0;
+ const sequence=String(f.researchSequence||'').split(',').map(x=>x.trim()).filter(Boolean);
  const ids=[...new Set([f.researchAction,f.researchSequence].flatMap(x=>String(x||'').split(',')).map(x=>x.trim()).filter(Boolean))];
- const candidate=candidateResearch(r);
- return (candidate&&ids.every(id=>candidate.includes(id))||researchFilters.index()?.matches(r,ids)===true)?1:2;
+ const candidate=candidateResearch(r),saved=recordFor(r);
+ const indexed=Array.isArray(saved?.completionIds)&&candidate===saved.completionIds;
+ if(indexed&&ids.every(id=>candidate.includes(id))&&containsOrderedActions(candidate,sequence))return 1;
+ if(candidate&&ids.every(id=>candidate.includes(id))&&containsOrderedActions(candidate,sequence))return 2;
+ if(candidate&&ids.every(id=>candidate.includes(id))||researchFilters.index()?.matches(r,ids)===true)return 3;
+ // A missing or stale index cannot exclude a route: the current engine
+ // can discover extra completions or a repaired order.
+ return 4;
 }
 function currentResearchIndex(){
  return {
