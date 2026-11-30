@@ -118,7 +118,7 @@ export function filterTable(rows,f,context){
   if(f.selectedOnly&&!selected.has(r.key))return false;
   if(!tokens.length)return true;
   const b=branches.get(r.branch),p=profiles.get(r.origin);
-  const hay=norm([r.id,r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...(b?.captain||[]).flatMap(i=>[i,name(i)]),...Object.values(b?.choices||{}).flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
+  const hay=norm([r.id,r.powerChoice,name(r.powerChoice),r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...(b?.captain||[]).flatMap(i=>[i,name(i)]),...Object.values(b?.choices||{}).flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
   return tokens.every(t=>hay.includes(t));
  });
 }

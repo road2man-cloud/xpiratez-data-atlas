@@ -1,8 +1,8 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
 import {loadRuntime} from '../../db-runtime.js';
 import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-gate-repair-6';
-import {mountHeroCareer} from './hero-career-v171.js';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-replay-status-8';
+
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-unified-production-1';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=49-economy';
 import {loadBranchSoldierResults,buildOriginGrowthIndex,buildBodyGrowthIndex,registryCoverage} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
@@ -1350,7 +1350,7 @@ async function init(){try{
   [DATA,REPORT,CATALOG,DIAGNOSTICS,PRUNING,DEPENDENCIES,ITERATIVE]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),json('../../data/soldier-origin-candidates.json').then(expandOriginArchive),json('../../data/soldier-source-catalog.json'),json('../../data/soldier-unresolved-diagnostics.json'),json('../../data/soldier-route-pruning-audit.json'),json('../../data/soldier-route-dependency-audit.json'),json('../../data/soldier-route-iterative-audit.json')]);
   await validate();
   mountCanonicalRuleCatalog(DATA,{openTraining:showTraining,names:CATALOG?.names,catalog:CATALOG});
-  void mountHeroCareer(DATA,{openTraining:showTraining,names:CATALOG?.names}).catch(error=>console.warn('영웅 생산 경로:',error));
+  
   try{const registry=await loadBranchSoldierResults();sharedRegistry=registry;branchScope=registry.branches.find(b=>b.id===activeBranch)||null;integratedOrigins=buildOriginGrowthIndex(registry,DATA,DISPLAY_STATS,{branchId:activeBranch});integratedCoverage=registryCoverage(registry,integratedOrigins,REPORT.records.length);if(!activeBranch)integratedOrigins=mergeAllOriginRows(registry,integratedOrigins,DISPLAY_STATS);integratedOrigins=mergeOriginExtensionRows(registry,integratedOrigins,DISPLAY_STATS,activeBranch);bodyRows=buildBodyGrowthIndex(registry,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}
   catch(error){integratedLoadError=error.message;console.warn('통합 육성 상계 미연결:',error.message);bodyRows=buildBodyGrowthIndex(null,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}
   if(DIAGNOSTICS.sourceVersion!=='v.o2'||
