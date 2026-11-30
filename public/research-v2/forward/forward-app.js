@@ -175,7 +175,7 @@ async function runCanonicalTarget(value,{initial=false}={}){
   $('history-heading').scrollIntoView({block:'start'});
   return ready;
  }catch(e){setMessage('목표 연구 경로 생산 실패: '+e.message);return false;}
- finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;}
+ finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;renderBranches(session.chronologicalHistory());}
 }
 async function runCurrentTarget(value){
  if(canonicalBusy||guide||!session.history().length)return false;
@@ -199,7 +199,7 @@ async function runCurrentTarget(value){
   $('history-heading').scrollIntoView({block:'start'});
   return true;
  }catch(e){setMessage('현재 분기 목표 계산 실패: '+e.message);return false;}
- finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;}
+ finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;renderBranches(session.chronologicalHistory());}
 }
 function beginGuide(route){
   if(canonicalBusy||!route)return false;
@@ -259,6 +259,7 @@ async function init(){
   if(primary){$('controls').prepend(primary);const filters=$('live-research-controls');if(filters)primary.insertBefore(filters,$('canonical-research-root-tree'));}
   $('controls').append(evidence);
   mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
+    if(canonicalBusy)return false;
     if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
     session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
     render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
@@ -269,7 +270,7 @@ async function init(){
   $('undo').onclick=()=>{if(canonicalBusy)return;if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
   $('set-difficulty').onclick=()=>advance({type:'campaignContext',difficulty:Number($('difficulty').value),assumption:true});
   $('advance-month').onclick=()=>advance({type:'advanceMonth',month:Number($('month').value),assumeContinuity:true});
-  $('import-button').onclick=()=>{try{
+  $('import-button').onclick=()=>{if(canonicalBusy)return;try{
     const next=restoreForwardSession(boundData||data,JSON.parse($('import').value));session=next;guide=null;
     index=makeForwardIndex(boundData||data);newly=new Set();render();setMessage('경로 전체를 시작부터 시간순 재생했습니다.');
   }catch(e){setMessage('가져오기 거부: '+e.message);}};

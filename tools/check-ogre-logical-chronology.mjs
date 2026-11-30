@@ -335,7 +335,7 @@ assert.equal(initialGroupSeedAllowed(null,groupSeedData),false);
 
 // Reopening is a branch, not a commitment. The first reenabler closes a
 // mandatory input; a different reenabler leaves the target executable.
-import {newForwardSession as recoverySession} from '../public/research-v2/forward/forward-core.js';
+import {newForwardSession,newForwardSession as recoverySession} from '../public/research-v2/forward/forward-core.js';
 const recoveryData={...data,researchRules:{
  TEST_REC_CLOSE:{cost:1,disables:['TEST_REC_GOAL']},
  TEST_REC_BAD:{cost:1,reenables:['TEST_REC_GOAL'],disables:['TEST_REC_INPUT']},
