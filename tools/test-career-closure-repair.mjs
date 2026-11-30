@@ -65,3 +65,37 @@ test('retains partial closure repair for a later independent gate',()=>{
  assert.deepEqual(partial.repairActions.map(x=>x.id),['A','B','CLOSE','D']);
  assert.deepEqual(actions.map(x=>x.id),['A','CLOSE','B','D']);
 });
+
+test('purchase repair uses both declared research gates and refuses opaque country conditions',()=>{
+ const purchase={type:'purchaseSpecimen',item:'I',count:1,assumeAvailability:true};
+ const input={itemSupply:{I:{exists:true,buyCost:10,generalRequires:['A'],buyRequires:['B','A'],buyRequiresBaseFunc:[]}}};
+ assert.deepEqual(careerStepResearchGates(purchase,input),['A','B']);
+ assert.deepEqual(careerStepResearchGates({...purchase,assumeAvailability:false},input),[]);
+ assert.deepEqual(careerStepResearchGates(purchase,{itemSupply:{I:{...input.itemSupply.I,buyRequiresCountry:'COUNTRY'}}}),[]);
+});
+test('item-only event repair uses only the selected indexed script',()=>{
+ const input={itemSupply:{I:{exists:true,eventGrants:[{event:'E',directResearchAwards:[],grants:[{mode:'every',count:1}],scriptIds:['S1','S2'],scriptRoutes:[{script:'S1',executionOdds:100,researchPositive:['A']},{script:'S2',executionOdds:100,researchPositive:['B']}]}]}}};
+ const step={type:'eventItem',event:'E',script:'S2',assumeOutcome:true};
+ assert.deepEqual(careerStepResearchGates(step,input),['B']);
+ assert.deepEqual(careerStepResearchGates({...step,script:'UNKNOWN'},input),[]);
+ assert.deepEqual(careerStepResearchGates(step,{...input,eventResearchSources:{X:[{event:'E'}]}}),[]);
+});
+test('closure repair delays closing research rather than moving the purchase or event',()=>{
+ const input={...data,itemSupply:{I:{exists:true,buyCost:10,generalRequires:['A'],buyRequires:[],eventGrants:[{event:'E',directResearchAwards:[],grants:[{mode:'every',count:1}],scriptIds:['S'],scriptRoutes:[{script:'S',executionOdds:100,researchPositive:['A']}]}]}}};
+ for(const action of [{type:'purchaseSpecimen',item:'I',count:1,assumeAvailability:true},{type:'eventItem',event:'E',script:'S',assumeOutcome:true}]){
+  const check=steps=>{
+   const known=new Set(),closed=new Set(),history=[];
+   for(const [i,step] of steps.entries()){
+    if(step===action&&careerStepResearchGates(step,input).some(id=>!known.has(id)||closed.has(id)))return {kind:'unresolved',failedAt:i+1,history,reason:'gate closed'};
+    const trace={added:[],removed:[],closed:[],reopened:[]};
+    if(step.type==='research'){known.add(step.id);trace.added.push(step.id);for(const id of input.researchRules[step.id]?.disables||[]){closed.add(id);trace.closed.push(id);}}
+    history.push({step,trace});
+   }
+   return {kind:'conditional-replayed',history,failedAt:null};
+  };
+  const original=[lab('A'),lab('CLOSE'),action,lab('END')],result=repairClosedResearchWindow(original,input,{replay:check});
+  assert.equal(result?.kind,'conditional-replayed');
+  assert.deepEqual(result.repairActions,[lab('A'),action,lab('CLOSE'),lab('END')]);
+  assert.equal(result.repairActions[1],action);
+ }
+});

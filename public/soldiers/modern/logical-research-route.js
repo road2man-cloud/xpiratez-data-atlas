@@ -874,6 +874,11 @@ export function careerStepResearchGates(step,data){
  if(step.type==='transform')return arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
  if(step.type==='recruit')return arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
  if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];return arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+ // Use the same eligibility parser and exact event/script as the executor.
+ if(step.type==='purchaseSpecimen'&&step.assumeAvailability===true)
+  return specimenPurchase(data,step.item,step.count)?.research||[];
+ if(step.type==='eventItem'&&step.assumeOutcome===true)
+  return arr(itemOnlyEventIndex(data).find(x=>x.event===step.event&&x.script.script===step.script)?.script?.researchPositive);
  if(step.type==='eventResearch'||step.type==='missionResearch'){
   const source=step.type==='eventResearch'?arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(x=>x.event===step.event):arr(data.missionResearchSources?.[step.research]).find(x=>x.deployment===step.deployment);
   return arr(arr(source?.scripts).find(x=>x.script===step.script)?.researchPositive);
@@ -970,16 +975,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     const recovery=(reverse.get(target)||[]).filter(x=>x.kind==="reenable"&&!active(x.source));
     groups=groups.flatMap(g=>recovery.map(x=>[x.source,...g]));
    }
-  }else if(step.type==="transform"){
-   const r=arr(data.transformations).find(x=>x.id===step.transform);if(!r)return [];
-   groups=[arr(r.requires)];
-  }else if(step.type==="recruit"){
-   const r=arr(data.profiles).find(x=>x.id===step.profile);if(!r)return [];
-   groups=[arr(r.requires)];
-  }else if(step.type==="manufacture"){
-   const supply=data.itemSupply?.[step.item],r=[...arr(supply?.manufacture),...arr(supply?.randomManufacture)].find(x=>x.id===step.recipe);
-   if(!r)return [];groups=[arr(r.requires)];
-  }else if(step.type==="eventResearch"||step.type==="missionResearch"){
+  }else if(['transform','recruit','manufacture','purchaseSpecimen','eventItem','eventResearch','missionResearch'].includes(step.type)){
    groups=[careerStepResearchGates(step,data)];
   }
   const uniq=new Map();
@@ -1014,7 +1010,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      return result;
     };
     const exhausted=()=>attempts>=maxAttempts||visits>=maxVisits;
-    const joint=['transform','recruit','manufacture'].includes(step.type);
+    const joint=['transform','recruit','manufacture','purchaseSpecimen','eventItem','eventResearch','missionResearch'].includes(step.type);
     if(joint){
      // Include requirements that were active before the repair but could
      // have been closed by an inserted research or its automatic awards.
@@ -1068,11 +1064,9 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
  for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
   const at=result.failedAt-1,step=sequence[at]?.action;
   if(!step||at<0)break;
-  let gates=[];
-  if(step.type==='research')gates=[...arr(rules[step.id]?.dependencies)];
-  else if(step.type==='transform')gates=arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
-  else if(step.type==='recruit')gates=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
-  else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];gates=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+  // Same action-to-gate mapping as missing-gate repair.
+  const gates=step.type==='research'?arr(rules[step.id]?.dependencies):
+    careerStepResearchGates(step,data).filter(id=>step.type!=='repeatResearch'||id!==step.id);
   if(!gates.length)break;
   const targets=new Set(),visit=id=>{if(targets.has(id)||targets.size>=128)return;targets.add(id);for(const dep of arr(rules[id]?.dependencies))visit(dep);for(const m of reverse.get(id)||[])if(m.kind==='unlock'||m.kind==='reenable')visit(m.source);};for(const id of gates)visit(id);
   let best=null;
@@ -1116,13 +1110,9 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
   seq.filter(x=>['research','repeatResearch'].includes(x.action.type)&&x.action.id===seq[from].action.id).length===1;
  function goals(step){
   const found=new Set();
-  let roots=[];
-  if(step.type==='research'||step.type==='repeatResearch'){
-   roots=[step.id,...arr(rules[step.id]?.dependencies)];
-  }else if(step.type==='transform')roots=arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
-  else if(step.type==='recruit')roots=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
-  else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];roots=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
-  else if(['freeResearch','eventResearch','missionResearch'].includes(step.type))roots=[step.research];
+  // Both the awarded topic and actual script gates can be closed.
+  const roots=[...careerStepResearchGates(step,data),
+   ...(['freeResearch','eventResearch','missionResearch'].includes(step.type)?[step.research]:[])];
   function walk(id){if(typeof id!=='string'||found.has(id)||found.size>=128)return;found.add(id);for(const x of arr(rules[id]?.dependencies))walk(x);for(const x of reverse.get(id)||[])if(x.kind==='unlock')walk(x.source);}
   for(const id of roots)walk(id);return found;
  }
