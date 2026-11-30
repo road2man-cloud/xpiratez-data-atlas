@@ -2,7 +2,7 @@ import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
-import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=19';
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-5';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
@@ -798,6 +798,23 @@ function routeCache(data,catalog){
  }
  return cache;
 }
+// Reuse immutable prefixes from the canonical seed pack only after current
+// forward replay. The index is a hint, not proof of a completed research.
+export function indexedResearchPrefixes(pack,id,metadata,{maxActions=256,maxCandidates=3}={}){
+ const index=pack?.prefixIndex;
+ if(!metadata||pack?.sourceMetadataSha256!==metadata||index?.sourceMetadataSha256!==metadata||
+    index.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||index.sourceVersion!==pack.sourceVersion)return [];
+ const rows=index.rows?.[id];
+ if(!Array.isArray(rows))return [];
+ const result=[];
+ for(const entry of rows.slice(0,maxCandidates)){
+  const steps=pack.rows?.[entry.source]?.steps;
+  if(!Array.isArray(steps)||!Number.isSafeInteger(entry.end)||entry.end<1||entry.end>steps.length||entry.end>maxActions)continue;
+  result.push({source:entry.source,steps:steps.slice(0,entry.end)});
+ }
+ return result;
+}
+
 export function getLogicalResearchRoute(data,id,catalog=null){
  const cache=routeCache(data,catalog);
  if(!cache.rows.has(id)){
@@ -858,6 +875,18 @@ export function getLogicalResearchRoute(data,id,catalog=null){
       }catch(e){/* optional continuation: retain fresh search fallback */}
      }
     }
+   }
+  }
+  // Existing target details, single-goal milestones and acquisition screens
+  // all use this same route. Never combine independently completed flags.
+  if(!result){
+   const input=cache.prepared;
+   for(const candidate of indexedResearchPrefixes(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256)){
+    const replay=replayLogicalResearchRoute(candidate.steps,input,{contextual:false});
+    if(replay.kind!=='conditional-replayed'||!replay.activeResearch?.includes(id))continue;
+    if(reviewSeedSupply(replay.history,input,indexedFiniteSupply).firstFiniteAt!==null)continue;
+    result={...replay,target:id,remaining:[],precomputed:true,prefixSource:candidate.source};
+    break;
    }
   }
   if(result){
