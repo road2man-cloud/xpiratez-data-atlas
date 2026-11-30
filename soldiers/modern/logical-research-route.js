@@ -2,7 +2,7 @@ import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
-import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=10';
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=19';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
@@ -73,22 +73,24 @@ export function researchClosureRisk(rules,id,future,{maxDepth=5,maxNodes=128}={}
  return [...hits.values()].reduce((sum,n)=>sum+n,0);
 }
 // Bounded combinations retain useful partial rewards in a single replay state.
-export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16}){
+export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16,rankChoices=(choices)=>choices,onAccepted=()=>{}}){
  let extraTrials=0;
  function search(depth){
-  if(stock()>=needed)return true;
+  const before=stock();
+  if(before>=needed)return true;
   if(exhausted())return false;
-  if(depth<maxDepth)for(const source of sources){
-   if(exhausted()||(depth>0&&extraTrials>=maxExtraTrials))break;
-   if(depth>0)extraTrials++;
-   const mark=checkpoint(),before=stock();
-   if(source()&&stock()>before&&search(depth+1))return true;
+  const choices=[...(depth<maxDepth?sources.map((run,index)=>({kind:'source',index,run})):[]),{kind:'finish',index:-1,run:finish}];
+  for(const choice of rankChoices(choices,depth,before)){
+   if(exhausted())break;
+   if(choice.kind==='source'&&depth>0&&extraTrials>=maxExtraTrials)continue;
+   if(choice.kind==='source'&&depth>0)extraTrials++;
+   const mark=checkpoint();
+   if(choice.run()&&(choice.kind==='finish'?stock()>=needed:stock()>before&&search(depth+1))){
+    onAccepted(choice,choices,depth,before,mark);return true;
+   }
    rollback(mark);
   }
-  if(exhausted())return false;
-  const mark=checkpoint();
-  if(finish()&&stock()>=needed)return true;
-  rollback(mark);return false;
+  return false;
  }
  return search(0);
 }
@@ -182,6 +184,47 @@ export function createResearchActionFailureMemo(limit=256){
  };
 }
 
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(session.history().length>n)session.undo();},maxAppend=64,protectedIds=[]}={}){
+ const steps=seed?.steps;
+ const history=session.history();
+ const start=history.length;
+ const fail=reason=>({ok:false,reason,matched:0,appended:0});
+ if(!Array.isArray(steps)||!steps.length||!target||session.current().pendingFree)return fail('seed-input');
+ const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+ const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+ const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
+ const preserve=[...new Set(protectedIds)].filter(active);
+ const indices=new Map();
+ let cursor=0,matched=0,appended=0,committed=false;
+ const rebase=(step,i)=>{
+  if(!allowed.has(step?.type))return null;
+  if(step.type!=='collectItemReward')return step;
+  const old=step.sourceIndex;
+  if(!Number.isSafeInteger(old)||old<0||old>=i||!indices.has(old))return null;
+  return {...step,sourceIndex:indices.get(old)};
+ };
+ try{
+  for(let i=0;i<steps.length;i++){
+   const step=rebase(steps[i],i);if(!step)return fail('seed-action');
+   const key=canonical(step);let found=-1;
+   for(let j=cursor;j<history.length;j++)if(canonical(history[j].step)===key){found=j;break;}
+   if(found<0)break;
+   indices.set(i,found);cursor=found+1;matched++;
+  }
+  if(steps.length-matched>Math.max(0,maxAppend))return fail('seed-budget');
+  for(let i=matched;i<steps.length;i++){
+   const step=rebase(steps[i],i);if(!step)return fail('seed-action');
+   if(step.type==='campaignContext'&&session.history().length)return fail('seed-context');
+   if(step.type==='externalInputs'&&Object.keys(step.items||{}).length)return fail('seed-external-items');
+   const n=session.history().length;
+   if(!append(step)||session.history().length!==n+1)return fail('seed-replay');
+   indices.set(i,n);appended++;
+  }
+  if(session.current().pendingFree||!active(target)||preserve.some(id=>!active(id)))return fail('seed-final-state');
+  committed=true;return {ok:true,matched,appended};
+ }finally{if(!committed)rollback(start);}
+}
+
 export function produceLogicalResearchRoute(target,data,options={}){
  const session=(options.newSession||newForwardSession)(data),start=session.history().length;
  const actionFailureMemo=(!options.newSession||options.trustedForwardSession===true)?createResearchActionFailureMemo():null;
@@ -254,14 +297,22 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      if(stock()>=count)break;
     }
    };
+   const grants=arr(supply.researchGrants).slice(0,4);
+   const itemRoutes=itemOnlyEventIndex(data).filter(route=>route.items[item]>0).slice(0,8);
+   const fixedRoutes=fixedSpecimenEventRoutes(data,item).slice(0,8);
+   const sourceKeys=[
+    ...grants.map(x=>JSON.stringify(['research',x.research])),
+    ...itemRoutes.map(x=>JSON.stringify(['eventItem',x.event,x.script.script])),
+    ...fixedRoutes.map(x=>JSON.stringify(['eventResearch',x.research,x.event,x.script.script]))
+   ];
    const sources=[
-    ...arr(supply.researchGrants).slice(0,4).map(grant=>()=>{
+    ...grants.map(grant=>()=>{
      if(budget||visiting.has(grant.research)||active(grant.research))return false;
      if(!ensure(grant.research,depth+1))return false;
      collect(()=>true);
      return true;
     }),
-    ...itemOnlyEventIndex(data).filter(route=>route.items[item]>0).slice(0,8).map(route=>()=>{
+    ...itemRoutes.map(route=>()=>{
      if(budget||session.current().generatedEvents?.[route.event])return false;
      const script=route.script;
      if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
@@ -271,7 +322,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      collect(x=>x.sourceType==='event'&&x.source===route.event);
      return true;
     }),
-    ...fixedSpecimenEventRoutes(data,item).slice(0,8).map(route=>()=>{
+    ...fixedRoutes.map(route=>()=>{
      if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))return false;
      if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))return false;
      const script=route.script;
@@ -284,7 +335,25 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     })
    ];
    const finish=()=>{
-   for(const recipe of arr(supply.manufacture).slice(0,6)){
+   if(stock()>=count)return true;
+   const recipes=arr(supply.manufacture).slice(0,6);
+   const purchase=specimenPurchase(data,item,count-stock());
+   const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
+   const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
+   for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
+    if(budget)break;
+    if(option.kind==='purchase'){
+     const n=session.history().length;
+     let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
+     const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
+     const funds=Math.max(0,purchase.cost-Number(w.funds||0));
+     if(ok&&purchase.research.every(active)){
+      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
+      if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     }
+     rollback(n);continue;
+    }
+    const recipe=option.recipe;
     if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
     const n=session.history().length,units=Math.ceil((count-stock())/recipe.quantity);
@@ -297,26 +366,17 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
     if(ok&&arr(recipe.requires).every(active)&&funds<=1000000000){
      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
-     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return true;
+     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     }
     rollback(n);
    }
-   if(stock()>=count)return true;
-   const purchase=specimenPurchase(data,item,count-stock());
-   if(purchase&&!budget){
-    const n=session.history().length;
-    let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
-    const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
-    const funds=Math.max(0,purchase.cost-Number(w.funds||0));
-    if(ok&&purchase.research.every(active)){
-     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
-     if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return true;
-    }
-    rollback(n);
-   }
-    return stock()>=count;
+   return stock()>=count;
    };
-   return combineSpecimenSources({stock,needed:count,checkpoint:()=>session.history().length,rollback,sources,finish,exhausted:()=>budget});
+   const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
+   const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
+   return combineSpecimenSources({stock,needed:count,checkpoint:()=>session.history().length,rollback,sources,finish,exhausted:()=>budget,
+    rankChoices:(choices,level,before)=>rankResearchChoices(choices,sourceChoiceKey(level,before),choiceBias,keyOf),
+    onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
   }finally{acquiring.delete(item);}
  }
  function supplies(rule,id){
@@ -528,8 +588,21 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     }
     record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
    }
-   if(acquireOpenResearch(id,depth,preferred))return true;
-   rollback(start);return false;
+   // Reuse a source-backed sequence only in the same continuous campaign.
+   const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
+   const usable=!!seed&&initialGroupSeedAllowed(seed,data);
+   const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
+   const trySeed=()=>{
+    if(!usable||budget)return false;
+    const r=replayCompatibleResearchSeed(seed,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals]});
+    return r.ok&&noteChoice(seedKey,'seed',seedOptions,start);
+   };
+   const searchFirst=choiceBias.get(seedKey)==='search';
+   if(!searchFirst&&trySeed())return true;
+   if(acquireOpenResearch(id,depth,preferred))return usable?noteChoice(seedKey,'search',seedOptions,start):true;
+   rollback(start);
+   if(searchFirst&&trySeed())return true;
+   return false;
   }finally{visiting.delete(id);}
  }
  const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
@@ -796,6 +869,33 @@ export function careerStepResearchGates(step,data){
  }
  return [];
 }
+export function repairPendingResearchAwards(session,rules,{remaining=[],preferred=[],offset=0,maxTrials=32,maxDepth=16,risk=()=>0}={}){
+ const start=session.history().length;
+ const rollback=n=>{while(session.history().length>n)session.undo();};
+ const wanted=new Set(preferred);
+ const explicit=new Set(remaining.filter(a=>a?.type==='freeResearch').map(a=>a.source));
+ let attempts=0,completeChoices=0;
+ function visit(depth){
+  const w=session.current(),t=w.pendingFree;
+  if(!t)return completeChoices++>=offset;
+  // Do not manufacture a second draw where the original ledger already
+  // records a payout for the same source. Leave such ambiguity unresolved.
+  if(depth>=maxDepth||explicit.has(t.source)||attempts>=maxTrials)return false;
+  const legal=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
+  const options=[...new Set(t.sequential?legal.slice(0,1):legal)].filter(id=>id!=='STR_UNAVAILABLE'&&rules[id]);
+  options.sort((a,b)=>Number(wanted.has(b))-Number(wanted.has(a))||risk(a,wanted)-risk(b,wanted));
+  const n=session.history().length;
+  for(const id of options){
+   if(attempts>=maxTrials)break;
+   rollback(n);attempts++;
+   if(session.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:!t.sequential&&legal.length>1}).ok&&visit(depth+1))return true;
+  }
+  rollback(n);return false;
+ }
+ if(visit(0))return {ok:true,attempts,choice:completeChoices-1,actions:session.history().slice(start).map(x=>x.step)};
+ rollback(start);return {ok:false,attempts,actions:[]};
+}
+
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
@@ -812,6 +912,17 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  let attempts=0,visits=0,processed=0;
  const rollback=n=>{while(session.history().length>n)session.undo();};
+ function fillMissingAwards(i){
+  if(!session.current().pendingFree)return true;
+  const key='free:'+i,remaining=actions.slice(i);
+  const preferred=[...new Set(remaining.slice(0,25).flatMap(a=>careerStepResearchGates(a,data)))];
+  const result=repairPendingResearchAwards(session,rules,{remaining,preferred,offset:choiceOffsets[key]||0,maxTrials:Math.min(32,Math.max(0,maxAttempts-attempts)),risk:(id,future)=>researchClosureRisk(rules,id,future)});
+  attempts+=result.attempts;
+  if(!result.ok)return false;
+  gateDecisions.push({index:key,choice:result.choice});
+  for(const action of result.actions)changes.push({kind:'inserted',id:action.research,before:i,action,reason:'missing-free-award'});
+  return true;
+ }
  function output(reason=null,originalReason=null){
   return {kind:reason?"unresolved":"conditional-replayed",history:history(),failedAt:reason?processed+1:null,
    reason,originalReason,originalProcessed:processed,repairChanges:changes,gateDecisions,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
@@ -851,8 +962,13 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    if(session.current().pendingFree||!active(step.id))return output("앞으로 이동한 연구가 원래 시점에서 비활성 또는 지급 대기: "+step.id);
    processed++;continue;
   }
-  const direct=session.append(step);
+  let direct=session.append(step);
   if(direct.ok){processed++;continue;}
+  if(session.current().pendingFree){
+   if(!fillMissingAwards(i))return output(direct.reason,direct.reason);
+   direct=session.append(step);
+   if(direct.ok){processed++;continue;}
+  }
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
   const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason,localChoices=0;
   const future=[...new Set(actions.slice(i+1,i+25).flatMap(a=>careerStepResearchGates(a,data)))].filter(id=>rules[id]).slice(0,96);
@@ -889,7 +1005,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   if(!repaired){rollback(n);return output("선행 연구 보충 후에도 원본 행동 미해결: "+last,direct.reason);}
   processed++;
  }
- if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
+ if(session.current().pendingFree&&!fillMissingAwards(actions.length))return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
  const result=output();
  const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
  return replay.kind==="conditional-replayed"?{...result,history:replay.history,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
@@ -898,13 +1014,13 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
 // Move an existing deterministic lab action before its first unmet gate.
 // Never cross a campaign-context boundary, move a draw or delete an action.
 // Accept only a complete replay, not a sorted dependency list.
-export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=32,maxMoves=8}={}){
+export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=32,maxMoves=8,returnProgress=false}={}){
  if(!Array.isArray(actions))return null;
  const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
- const safe=a=>{const r=rules[a?.id];return a?.type==='research'&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;};
+ const safe=a=>plainMovableResearch(a,rules);
  const reverse=researchMethodIndex(rules);
  let sequence=actions.map((action,index)=>({action,index})),changes=[],trials=0;
- let result=replayLogicalResearchRoute(actions,data,{contextual});
+ let result=replayLogicalResearchRoute(actions,data,{contextual});const initialAt=result.failedAt||0;
  for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
   const at=result.failedAt-1,step=sequence[at]?.action;
   if(!step||at<0)break;
@@ -922,7 +1038,7 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
    if(sequence.slice(0,j).some(x=>x.action.type==='research'&&x.action.id===candidate.action.id))continue;
    const next=sequence.slice();next.splice(j,1);next.splice(at,0,candidate);trials++;
    const replay=replayLogicalResearchRoute(next.map(x=>x.action),data,{contextual});
-   if(replay.kind==='conditional-replayed')return {...replay,scope:'repaired-ledger',repairChanges:[...changes,{kind:'moved',id:candidate.action.id,from:candidate.index,before:sequence[at].index}],repairActions:next.map(x=>x.action)};
+   if(replay.kind==='conditional-replayed')return {...replay,scope:'repaired-ledger',repairChanges:[...changes,{kind:'moved',id:candidate.action.id,from:candidate.index,before:sequence[at].index}],repairActions:next.map(x=>x.action),originalPositions:next.map(x=>x.index)};
    // A move may unlock another unmet gate at the same original action.
    // Require the moved action itself to have succeeded.
    if(replay.failedAt>at+1&&(!best||replay.failedAt>best.replay.failedAt))best={next,replay,candidate};
@@ -931,13 +1047,14 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
   changes.push({kind:'moved',id:best.candidate.action.id,from:best.candidate.index,before:sequence[at].index});
   sequence=best.next;result=best.replay;
  }
+ if(returnProgress&&changes.length&&(result.failedAt||0)>initialAt)return {...result,scope:'repaired-ledger',repairChanges:changes,repairActions:sequence.map(x=>x.action),originalPositions:sequence.map(x=>x.index)};
  return null;
 }
 
 // Recover the research window that actually closed in the replay, including
 // closures caused by automatic research. Do not infer a closure from an edge
 // alone. Never reorder recruits, transformations, events or random grants.
-export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4}={}){
+export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4,returnProgress=false}={}){
  if(!Array.isArray(actions)||!actions.length)return null;
  const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
  const reverse=researchMethodIndex(rules);
@@ -967,7 +1084,7 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
  }
  const sequence=actions.map((action,index)=>({action,index}));
  const seen=new Set([sequence.map(x=>x.index).join(',')]);let trials=0;
- let beam=[{sequence,result:initial,changes:[]}];
+ let beam=[{sequence,result:initial,changes:[]}],best=null;
  for(let depth=0;depth<maxMoves&&beam.length&&trials<maxTrials;depth++){
   const nextBeam=[];
   for(const state of beam){
@@ -994,15 +1111,19 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
     const key=candidate.map(x=>x.index).join(',');if(seen.has(key))continue;seen.add(key);trials++;
     const steps=candidate.map(x=>x.action),result=replay(steps,data,{contextual});
     const changes=[...state.changes,{kind:'moved',id:moved.action.id,from:moved.index,before:candidate[to+1]?.index??actions.length,closureAt:seq[cut]?.index,reason:why}];
-    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger'};
+    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger',originalPositions:candidate.map(x=>x.index)};
     // Keep bounded alternative branches, including equal-length prefixes
     // when two independent closures must be postponed together.
-    if(result.failedAt>=at&&result.history?.length>=at-1)nextBeam.push({sequence:candidate,result,changes});
+    if(result.failedAt>=at&&result.history?.length>=at-1){
+     const trial={sequence:candidate,result,changes};nextBeam.push(trial);
+     if((result.failedAt||0)>(initial.failedAt||0)&&(!best||result.failedAt>best.result.failedAt))best=trial;
+    }
    }
   }
   nextBeam.sort((a,b)=>(b.result.failedAt||0)-(a.result.failedAt||0)||a.changes.length-b.changes.length);
   beam=nextBeam.slice(0,beamWidth);
  }
+ if(returnProgress&&best)return {...best.result,scope:'repaired-ledger',repairChanges:best.changes,repairActions:best.sequence.map(x=>x.action),originalPositions:best.sequence.map(x=>x.index)};
  return null;
 }
 
@@ -1035,13 +1156,16 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
+ const reorderCandidates=[];
  try{
-  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original});
-  if(recovered)return recovered;
+  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original,returnProgress:true});
+  if(recovered?.kind==='conditional-replayed')return recovered;
+  if(recovered)reorderCandidates.push(recovered);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
-  const moved=repairDeferredResearch(actions,data,{contextual});
-  if(moved)return moved;
+  const moved=repairDeferredResearch(actions,data,{contextual,returnProgress:true});
+  if(moved?.kind==='conditional-replayed')return moved;
+  if(moved)reorderCandidates.push(moved);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
@@ -1057,7 +1181,19 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  try{
   const stateful=repairCareerGateAlternatives(actions,data,{contextual});
   if(stateful.kind==='conditional-replayed')return stateful;
-  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))return stateful;
+  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))partial=stateful;
+  // Continue a complete reordered ledger, never a truncated prefix.
+  // A later independent gate must not discard an earlier valid order repair.
+  reorderCandidates.sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
+  for(const reordered of reorderCandidates.slice(0,1)){
+   const positions=reordered.originalPositions,steps=reordered.repairActions;
+   if(!Array.isArray(steps)||!Array.isArray(positions)||positions.length!==actions.length||steps.length!==actions.length||new Set(positions).size!==actions.length||!positions.every((j,i)=>Number.isInteger(j)&&j>=0&&j<actions.length&&steps[i]===actions[j]))continue;
+   const combined=repairCareerGateAlternatives(steps,data,{contextual,maxRetries:1});
+   if(combined.kind!=='conditional-replayed')continue;
+   const originalIndex=i=>i===steps.length?actions.length:positions[i];
+   const extra=combined.repairChanges.map(change=>({...change,...(Number.isInteger(change.from)?{from:originalIndex(change.from)}:{}),...(Number.isInteger(change.before)?{before:originalIndex(change.before)}:{})}));
+   return {...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+  }
   return {...partial,repairReason:stateful.reason};
  }catch(e){return {...partial,repairReason:String(e.message||e)};}
 }
@@ -1085,7 +1221,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  host.dataset.logicalResearchStatus=result.kind;
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
- if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
+ if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.choiceRetry?.selectedAlternative)el(host,'p','이전 해금 방식 또는 무료 지급 후보를 변경하여 동일 시작 상태부터 다시 재생했습니다.');
  if(result.crossStageRetry?.selected)el(host,'p','동일 단계 및 후속 연구 요구의 폐쇄 위험을 고려해 처음부터 다시 재생한 경로입니다.');

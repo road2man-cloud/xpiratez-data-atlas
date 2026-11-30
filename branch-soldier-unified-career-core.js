@@ -18,9 +18,9 @@ export function unifiedStatusRows(rows,status){
 // Group independently by evidence status: conditional scores cannot replace
 // the representative of a complete line. Preserve original ordered witnesses.
 export function groupUnifiedRows(sorted,group){
+ if(group==='routes')return sorted.slice();
  const seen=new Set();
  return sorted.slice().sort((a,b)=>order[rowStatus(a)]-order[rowStatus(b)]).filter(r=>{
-  if(group==="routes")return true;
   const id=group==="body"?(r.body||r.origin):r.origin;
   const k=JSON.stringify([rowStatus(r),id,r.body==="STR_SOLDIER_CHORT"]);
   if(seen.has(k))return false;seen.add(k);return true;

@@ -1,12 +1,13 @@
+import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=6';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from './soldiers/modern/normalized-career-replay-v11.js?v=11';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
-import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-all-original-ledgers-2';
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-unified-repair-5';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
-import {statValue,filterTable,sortTable,writeStatMinimums} from './branch-soldier-atlas-table-core.js?v=20261130-unified-production-1';
-import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=68';
+import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=20261130-current-replay-filter-1';
+import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=20261130-current-replay-filter-1';
 import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-frontier.js?v=82-repeat-compact';
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
 import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85-final-closure';
@@ -50,7 +51,7 @@ const name=id=>names[id]||id||'—',originName=id=>profiles.get(id)?.sourceKoNam
 const branchName=id=>{const b=branches.get(id);return b?'#'+b.rank+' · '+b.captain.map(name).join(' → ')+' / '+[b.choices.path,b.choices.cause,b.choices.queen,b.choices.codex].map(name).join(' / '):id;};
 const link=(text,path)=>{const a=el('a',text);a.href=new URL(path,root);return a};
 const search=(kind,id)=>'search/?'+new URLSearchParams({kind,q:id});
-const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:researchFilters.index()});
+const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:currentResearchIndex()});
 const sourceOf=r=>r.successorEvidence?overcapSuccessorSource:r.overcapEvidence?overcapSource:ledgers.find(s=>s.key===r.source);
 const multiChanged=()=>{if(!initial&&isActive()){page=0;sync();render();}};
 const multi=Object.fromEntries([['training','시술'],['trait','보유 특성']].map(([id,label])=>[id,mountMultiFilter($(id),{initial:params.getAll(id),excludeInitial:params.getAll(id==='training'?'excludeTraining':'excludeTrait'),sequenceInitial:id==='training'?params.getAll('trainingSequence'):null,label,onChange:multiChanged})]));
@@ -110,6 +111,37 @@ const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sou
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
 const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+// The detail timeline and comparison filter use the same completion events.
+// Original action indexes only prioritize unresolved candidates: repairs and
+// automatic awards can add completions absent from those indexes.
+const researchSequenceCache=new Map();
+const hasResearchQuery=f=>!!(f.researchAction||f.researchSequence);
+function recordedResearch(r){
+ const live=projectedRows.get(tracker.key(r));
+ return Array.isArray(live?.replayResearchIds)?live.replayResearchIds:null;
+}
+function pendingResearch(r){
+ return canReplay(r)&&['pending','running'].includes(statusFor(r).kind);
+}
+function candidateResearch(r){
+ const k=tracker.key(r);
+ if(researchSequenceCache.has(k))return researchSequenceCache.get(k);
+ const actions=recordFor(r)?.actions||r.originWitness?.steps||r.production?.actions;
+ const ids=Array.isArray(actions)?actions.map(researchActionId).filter(Boolean):null;
+ researchSequenceCache.set(k,ids);return ids;
+}
+function researchCandidateRank(r,f){
+ if(recordedResearch(r)!==null)return 0;
+ const ids=[...new Set([f.researchAction,f.researchSequence].flatMap(x=>String(x||'').split(',')).map(x=>x.trim()).filter(Boolean))];
+ const candidate=candidateResearch(r);
+ return (candidate&&ids.every(id=>candidate.includes(id))||researchFilters.index()?.matches(r,ids)===true)?1:2;
+}
+function currentResearchIndex(){
+ return {
+  matches(r,ids){const seq=recordedResearch(r);return seq!==null?ids.every(id=>seq.includes(id)):pendingResearch(r);},
+  matchesSequence(r,ids){const seq=recordedResearch(r);return seq!==null?containsOrderedActions(seq,ids):pendingResearch(r);}
+ };
+}
 const statusFor=r=>tracker.state(r);
 const loadOriginal=async r=>{
   if(r.originWitness){
@@ -169,20 +201,40 @@ function applyRepairProjection(r,result){
  if(!p||p.origin!==r.origin||p.body!==r.body)return null;
  const order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
  if(JSON.stringify(order)!==JSON.stringify(r.order))return null;
- return {...r,...p,order,replayProjection:true,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
+ const evidence=completionEvidence(result.history),ids=evidence.rows.flatMap(row=>row.events.filter(e=>e.ordinal!==null).map(e=>e.id));
+ return {...r,...p,order,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
 }
 async function replayVisible(list,f,generation){
+ let refresh=false;
  for(const r of list){
   if(generation!==viewGeneration)return;
-  if(!canReplay(r))continue;
-  if(projectedRows.has(tracker.key(r)))continue;
+  if(!canReplay(r)||projectedRows.has(tracker.key(r)))continue;
+  if(['unresolved','unavailable'].includes(statusFor(r).kind))continue;
+  const oldValue=columnValue(r,sort,f.metric,context());
   const {status,result}=await tracker.resolve(r);
-  if(status.kind==='repaired'||status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
+  let p=null;
+  if(status.kind==='repaired'||status.kind==='replayed'){
+   p=applyRepairProjection(r,result);
+   if(p)projectedRows.set(tracker.key(r),p);
+  }
   if(generation!==viewGeneration)return;
   const node=[...$('results').children].find(n=>n.dataset.routeKey===r.key);
-  if(node)node.replaceWith(displayRow(r,f));
+  if((p||hasResearchQuery(f))&&!filterTable([p||r],f,context()).length){
+   // A repaired route can lose an old-index match or change its stats/traits.
+   // Do not present it as satisfying the active query, even momentarily.
+   if(node)node.remove();
+   refresh=true;
+  }else{
+   if(node)node.replaceWith(displayRow(r,f));
+   if(p&&(hasResearchQuery(f)||columnValue(p,sort,f.metric,context())!==oldValue))refresh=true;
+  }
   await new Promise(resolve=>setTimeout(resolve,0));
  }
+ // Recalculate membership and ordering after the visible page is replayed.
+ // Already resolved rows are not replayed again on the refreshed page.
+ // Avoid automatically scanning every ledger in one filter interaction.
+ // Recompute counts and expose the next page of pending candidates for replay.
+ if(refresh&&generation===viewGeneration)render(!hasResearchQuery(f));
 }
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
@@ -192,8 +244,8 @@ function displayRow(r,f){
  const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.chronologyStatus=status.kind;
  const td=el('td',originName(r.origin)+' · '+name(r.body)+' · '+describeCareerReplay(status));
  td.colSpan=columns.length;
- if(canReplay(r)&&['repaired','replayed','unresolved','unavailable'].includes(status.kind)){
-  const btn=el('button',status.kind==='repaired'?'복구된 시간순 경로':'중단 지점 및 재생된 경로');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);
+ if(canReplay(r)&&(hasResearchQuery(f)||['repaired','replayed','unresolved','unavailable'].includes(status.kind))){
+  const btn=el('button',['pending','running'].includes(status.kind)?'시간순 재생 및 확인':status.kind==='repaired'?'복구된 시간순 경로':'중단 지점 및 재생된 경로');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);
  }
  tr.append(td);return tr;
 }
@@ -229,6 +281,12 @@ async function showResearch(r){
  content.replaceChildren();chronologyNotice(content,status);
  const host=el('section');content.append(host);
  renderLogicalResearchRoute(host,result,name,modern.researchRules);
+ if(status.kind==='replayed'||status.kind==='repaired'){
+  const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);
+ }
+ // A detail replay must update the same table projection even without a research filter.
+ // Do not start another automatic replay while the user reads the detail.
+ render(false);
 }
 
 function detailsList(td,items,kind,title){
@@ -268,13 +326,13 @@ function renderRow(r,f){
     appendList(td,r.order,'training',' → ');
     const compact=compactRecords[r.id],betterId=compact?.status==="COMPACT_REPLAY"?"MISSCAR:"+compact.graph+":"+compact.to:null,better=registry?.populationMissingOriginCareer?.routes?.[betterId];
     if(better&&r.source==="missingbirth"&&better.canonicalStateHash===compact.targetStateHash&&registry.populationMissingOriginCareer.routes[r.id]?.canonicalStateHash===compact.sourceStateHash&&better.order.length<r.order.length){
-     const note=el('div',undefined,'small');note.append(link('동일 효과 단축 경로 ('+fmt(r.order.length-better.order.length)+'회 절약)',routeUrl({id:betterId,...better})));td.append(note);
+     const note=el('div',undefined,'small');note.append(link('동일 효과 단축 경로 ('+fmt(r.order.length-better.order.length)+'회 절약)',routeUrl({id:betterId,...better,key:'missingbirth:'+betterId})));td.append(note);
     }else if(compactTargets.has(r.id)){td.append(el('div','반복 압축 재생 근거 확보','small'));}
     filled=true
    }break;
   case 'traitCount':if(r.traits!==null){td.textContent=fmt(r.traits.length);filled=true}break;
   case 'traits':if(r.traits!==null){appendList(td,r.traits,'bonus',' · ',r.traitCounts);filled=true}break;
-  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.requiredResearch?.length){const req=el('div');detailsList(req,r.requiredResearch,'research','요구 연구 '+r.requiredResearch.length+'개');td.append(req)}filled=true}break;
+  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.replayProjection){td.append(el('div','기록된 연구 완료 '+fmt(r.replayResearchCount)+'회 · 전체 행동 '+fmt(r.replayActionCount)+'개'+(r.replayResearchUncertain?' · 내부 순서 일부 미확정':''),'small'));if(r.replayRepairCount)td.append(el('div','시간순 복구 '+fmt(r.replayRepairCount)+'건','small'));}filled=true}break;
   case 'blocked':if(r.replayProjection){detailsList(td,r.disabled,'research');filled=true;break;}if(b?.blockedResearch){detailsList(td,b.blockedResearch,'research');filled=true}break;
   case 'acquisition':if(p){
    const items=p.acquisitionRequiredItems||{},req=p.requires||[];const d=el('details'),label=p.sourceType||'획득';
@@ -288,8 +346,8 @@ function renderRow(r,f){
   case 'difficulty':if(r.difficulties.length){td.textContent=r.difficulties.join(', ');filled=true}break;
   case 'rank':if(r.rank!=null){td.textContent=String(r.rank);if(registry?.populationMissingOriginCareer?.routes?.[r.id]?.rankDefault){td.append(el('div','기본 계급 가정','small'));}filled=true}break;
   case 'medals':if(r.medals){const entries=Object.entries(r.medals);if(entries.length){for(const [id,level] of entries){const d=el('div');d.append(link(name(id)+' '+(Number.isInteger(level)?String(level+1)+'단계':'단계 미확인'),search('bonus',id)));td.append(d);}td.title='시술 조건 충족을 위해 가정한 훈장. 이 열의 보너스는 비교 능력치에 포함되지 않습니다.';}else td.textContent='—';filled=true}break;
-  case 'status':td.textContent=r.replayProjection?'복구 경로 · 재생 능력치 · 종결 미인증':r.complete?(r.globalOptimal?'원장상 전역 최고치 인증':r.modelComplete?'원장상 최종 후보 (조건부)':'원장상 완결 후보'):r.birthOnly?'출생 기준값':r.legacy?'기존 조건부 수치':r.missing?'미연결':r.production?'조건부 생산 기록 · 성장캡 미확정':r.successorEvidence?'후속 육성 · 종결 미인증':r.overcapEvidence?'성장캡 초과 육성 · 종결 미인증':r.researchTraitPair?.goals.length?'최종 연구 도달 · 후속 탐색':r.researchTraitPair?'최종 연구 계통·결합 후보':r.fixedModelOptimum?'고정 연구 상계 도달':r.conditionalScopeComplete?'조건부 종결':'조건부 탐색';td.append(chronologyBadge(r));if(registry?.populationMissingOriginCareer?.routes?.[r.id]?.flatRoll)td.append(el('div','난수 결과 가정','small'));filled=true;break;
-  case 'source':if(r.originWitness){const b=el('button','기존 출생 원장 · 시간순 재생','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);td.title=r.id;filled=true;break;}if(r.birthOnly){td.textContent='출생 프로필 원본';filled=true;break;}if(r.production){const b=el('button','생산 근거','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);filled=true;break;}if(r.legacy||r.birthOnly){td.append(link(r.birthOnly?'출생 원본':'기존 출생 원장',r.detailUrl));filled=true;}else if(source){td.append(link(source.label,routeUrl(r)));if(r.rootRoute)td.append(el('span','출발 경로','small'));td.title=r.id;filled=true}break;
+  case 'status':td.textContent=r.replayProjection?(r.replayRepairCount?'복구 경로':'원본 순서 재생')+' · 재생 능력치 · 종결 미인증':r.complete?(r.globalOptimal?'원장상 전역 최고치 인증':r.modelComplete?'원장상 최종 후보 (조건부)':'원장상 완결 후보'):r.birthOnly?'출생 기준값':r.legacy?'기존 조건부 수치':r.missing?'미연결':r.production?'조건부 생산 기록 · 성장캡 미확정':r.successorEvidence?'후속 육성 · 종결 미인증':r.overcapEvidence?'성장캡 초과 육성 · 종결 미인증':r.researchTraitPair?.goals.length?'최종 연구 도달 · 후속 탐색':r.researchTraitPair?'최종 연구 계통·결합 후보':r.fixedModelOptimum?'고정 연구 상계 도달':r.conditionalScopeComplete?'조건부 종결':'조건부 탐색';td.append(chronologyBadge(r));if(registry?.populationMissingOriginCareer?.routes?.[r.id]?.flatRoll)td.append(el('div','난수 결과 가정','small'));filled=true;break;
+  case 'source':if(r.originWitness){const b=el('button','기존 출생 원장 · 시간순 재생','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);td.title=r.id;filled=true;break;}if(r.birthOnly){td.textContent='출생 프로필 원본';filled=true;break;}if(r.production){const b=el('button','생산 근거','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);filled=true;break;}if(r.legacy||r.birthOnly){td.append(link(r.birthOnly?'출생 원본':'기존 출생 원장',r.detailUrl));filled=true;}else if(source){td.append(link(source.label+' · 해당 경로',routeUrl(r)));td.title=r.id;filled=true}break;
   }
   if(!filled){td.textContent='—';td.classList.add('missing')}
   tr.append(td);
@@ -297,7 +355,7 @@ function renderRow(r,f){
  return tr;
 }
 function updateSelection(){$('clearSelection').textContent='선택 해제 ('+selected.size+')';$('clearSelection').disabled=!selected.size}
-function render(){
+function render(autoReplay=true){
  if(!isActive())return;
  const f=filter(),all=rows.map(projected);
  const scoped=all.filter((r,i)=>keepOriginalCompleteScope(rows[i],r,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
@@ -307,13 +365,20 @@ function render(){
  const materialView=useFrontier&&f.maxView==='material';
  const comparison=useFrontier?(materialView?materialComparisonRows(completeRows,materialIndex):maxComparisonRows(completeRows)):completeRows;
  const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
+ const researchQuery=hasResearchQuery(f);
+ if(researchQuery)sorted.sort((a,b)=>researchCandidateRank(a,f)-researchCandidateRank(b,f));
  const matches=groupUnifiedRows(sorted,group());
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
- if(completion)document.getElementById('catalogStatus').textContent='기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion);
+ document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
  if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
+ if(researchQuery){
+  const pending=filtered.filter(r=>recordedResearch(r)===null).length;
+  $('status').append(document.createTextNode(' · 기록된 완료 조건 일치 '+fmt(filtered.length-pending)+'개 · 재생 대기 후보 '+fmt(pending)+'개 (일치 미확정)'));
+  if(pending&&!autoReplay){const btn=el('button','현재 페이지 연구경로 재생');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}
+ }
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);
  $('status').dataset.completeCount=String(rawCompleteRows.length);
@@ -323,7 +388,7 @@ function render(){
  renderHead();const frag=document.createDocumentFragment();
  visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(displayRow(r,f));
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
- $('results').replaceChildren(frag);updateSelection();void replayVisible(visibleReplayRows,f,++viewGeneration);
+ $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(visibleReplayRows,f,generation);
 }
 for(const id of controls){
  if(checks.has(id))$(id).checked=params.get(id)==='1';

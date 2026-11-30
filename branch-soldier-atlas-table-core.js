@@ -118,7 +118,7 @@ export function filterTable(rows,f,context){
   if(f.selectedOnly&&!selected.has(r.key))return false;
   if(!tokens.length)return true;
   const b=branches.get(r.branch),p=profiles.get(r.origin);
-  const hay=norm([r.id,r.powerChoice,name(r.powerChoice),r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...(b?.captain||[]).flatMap(i=>[i,name(i)]),...Object.values(b?.choices||{}).flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
+  const hay=norm([r.key,r.id,r.powerChoice,name(r.powerChoice),r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...(b?.captain||[]).flatMap(i=>[i,name(i)]),...Object.values(b?.choices||{}).flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
   return tokens.every(t=>hay.includes(t));
  });
 }
@@ -134,7 +134,7 @@ export function columnValue(r,col,metric,{profiles,branches,names}){
  case 'depth':return r.missing?null:r.order.length;
  case 'traitCount':return r.traits?.length??null;
  case 'difficulty':return r.difficulties.length?r.difficulties.join(', '):null;
- case 'blocked':return b?.blockedResearch?.length??null;
+ case 'blocked':return r.replayProjection?r.disabled?.length??null:b?.blockedResearch?.length??null;
  case 'rank':return r.rank??null;
  case 'source':return r.source;
  case 'status':return r.complete?(r.globalOptimal?'전역 최고치 인증':'완결 조합'):r.missing?'미등록':r.certified?'인증':r.fixedModelOptimum?'고정 연구 모형 상계 도달':r.jointResearch?.applied.length>=2?'공동 연구·복수 시술':r.researchTransition?.exceededAxes>0?'연구 전 상계 초과':r.conditionalScopeComplete?'조건부 종결':'조건부';

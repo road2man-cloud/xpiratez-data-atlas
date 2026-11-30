@@ -299,7 +299,14 @@ export function rankRows(rows,metric='cap',stat='total'){
  const i=statKeys.indexOf(stat),value=r=>i<0?sum(r[metric]):r[metric][i];
  return rows.slice().sort((a,b)=>value(b)-value(a)||sum(b[metric])-sum(a[metric])||a.key.localeCompare(b.key));
 }
-export function routeUrl(r){if(r.overcapEvidence)return 'soldiers/modern/?'+new URLSearchParams({group:'routes',routeStatus:'conditional',careerClass:'all',origin:r.origin,body:r.body,q:r.id})+'#originMaxima';if(r.birthEvidence)return 'soldiers/modern/?'+new URLSearchParams({group:'routes',routeStatus:'all',maxView:'all',origin:r.origin,branch:r.branch,populationRoute:r.id})+'#originMaxima';return 'soldiers/modern/?'+new URLSearchParams({profile:r.origin,branch:r.branch,populationRoute:r.rootRoute||r.id})+'#originDetails';}
+export function routeUrl(r){
+ // Never link a specific career to its root route or retired originDetails.
+ // The canonical row key identifies the exact witness within the sole table.
+ const q=new URLSearchParams({group:'routes',routeStatus:'combined',careerClass:'all',maxView:'all'});
+ if(r.key)q.set('q',r.key);else if(r.id)q.set('q',r.id);
+ else if(r.origin)q.set('origin',r.origin);
+ return 'soldiers/modern/?'+q+'#originMaxima';
+}
 export function branchUrl(id){return 'captains/?'+new URLSearchParams({branch:id})+'#integratedBranches';}
 export function readResearchWitness(index,r,metadata){
  if(index.sourceMetadataSha256!==metadata)throw Error('연구 인덱스 버전 불일치');

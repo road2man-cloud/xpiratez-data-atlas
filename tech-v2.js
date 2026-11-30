@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const root=new URL('.',document.currentScript.src);
   const kind=document.body.dataset.techKind;
   if(!['research','manufacture'].includes(kind)) return;
   const $=id=>document.getElementById(id);
@@ -73,8 +74,12 @@
       const td=elt(tr,'td','');elt(td,'pre',label(value));$('detail-fields').appendChild(tr);
     }
     $('detail-links').replaceChildren();
+    // The chronological route is the primary detail, not another relation list.
+    const chronologyHost=elt($('detail-links'),'section','','relation');
+    chronologyHost.setAttribute('aria-label','공통 시간순 연구경로');
+    chronologyHost.textContent='공통 연구경로 준비 중…';
     if(kind==='research'){
-      const forwardLink=elt($('detail-links'),'a','이 연구의 정방향 발견 경로 보기');
+      const forwardLink=elt($('detail-links'),'a','이 시간순 경로를 재생하고 이어서 연구하기');
       forwardLink.href='./forward/?target='+encodeURIComponent(row.id);
       forwardLink.className='link-chip';
     }
@@ -83,9 +88,11 @@
       plannerLink.href='./planner/?id='+encodeURIComponent(row.id);
       plannerLink.className='link-chip';
     }
+    const relations=elt($('detail-links'),'details','','relation');
+    elt(relations,'summary','원본 선행·후속·아이템·제조 관계 (실행 순서 아님)');
     for(const [relation,refs] of Object.entries(row.links)){
       if(!Array.isArray(refs)||!refs.length)continue;
-      const wrap=elt($('detail-links'),'div','', 'relation');
+      const wrap=elt(relations,'div','', 'relation');
       elt(wrap,'strong',relation+': ');
       for(const ref of refs.slice(0,100)){
         const url=routeFor(ref,relation);
@@ -96,11 +103,11 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    const chronologyHost=elt($('detail-links'),'section','','relation');
-    import('../tech-research-chronology.js?v=20261130-shared-chronology-12').then(({mountTechResearchChronology})=>{
+    import(new URL('tech-research-chronology.js?v=20261201-unified-repair-5',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected)return;
+      chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
-        ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind});
+        ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind,initiallyOpen:true});
     }).catch(e=>{if(chronologyHost.isConnected)chronologyHost.textContent='미해결 연구경로: '+e.message;});
     $('detail').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -119,11 +126,15 @@
     .then(data=>{
       if(data.meta?.schema!=='xpiratez-v2-mod-'+kind+'/v1'||data.meta?.sourceVersion!=='v.o2'||
         !Array.isArray(data.entries))throw new Error('X-Piratez 2.1 '+kind+' 데이터가 아닙니다');
-      state.meta=data.meta;state.entries=data.entries;rows();
-      const deep=new URL(location.href).searchParams.get('id');
+      state.meta=data.meta;state.entries=data.entries;
+      const params=new URL(location.href).searchParams;
+      $('search').value=params.get('q')||'';
+      rows();
+      const deep=params.get('id');
       if(deep) {
         const found=state.entries.find(row=>row.id===deep);
         if(found)detail(found);
+        else $('status').textContent+=' · 요청 ID '+deep+'은 현재 2.1 '+(kind==='research'?'연구':'제조')+' DB에 없습니다. 다른 버전으로 자동 대체하지 않습니다.';
       }
     }).catch(e=>{$('status').textContent='2.1 데이터를 불러오지 못했습니다: '+e.message;});
 })();
