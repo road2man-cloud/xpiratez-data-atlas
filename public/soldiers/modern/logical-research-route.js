@@ -628,7 +628,7 @@ export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=fals
 }
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,stageChoiceBias=new Map(),reserveStageChoices=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
- const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
+ const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))],blocked:[...new Set(arr(g.blocked))]}));
  let accepted=[],acceptedPoints=[],failed=false,reason=null,attempts=0,visits=0;
  for(const [stageIndex,g] of goals.entries()){
   // On the retry, include future targets and their nominal dependencies.
@@ -689,10 +689,14 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    }
     if(error||ids.every(id=>active(trial,id))||trial.history().length===before)break;
    }
-   const remaining=g.ids.filter(id=>!active(trial,id)),history=trial.chronologicalHistory?.()||trial.history();
-   const candidate={history,remaining,error,points:trialPoints};
-   if(!best||remaining.length<best.remaining.length||remaining.length===best.remaining.length&&trialPoints.length>best.points.length)best=candidate;
-   if(!error&&!remaining.length&&!trial.current().pendingFree){winner=candidate;break;}
+   const remaining=g.ids.filter(id=>!active(trial,id)),conflicts=g.blocked.filter(id=>active(trial,id)),history=trial.chronologicalHistory?.()||trial.history();
+   // A forbidden research is a milestone-state constraint, not a blanket
+   // historical ban: a previously completed but now disabled topic is allowed.
+   if(conflicts.length&&!error)error='금지 연구 활성 상태: '+conflicts.join(' / ');
+   const candidate={history,remaining,conflicts,error,points:trialPoints};
+   const gap=x=>x.remaining.length+x.conflicts.length;
+   if(!best||gap(candidate)<gap(best)||gap(candidate)===gap(best)&&trialPoints.length>best.points.length)best=candidate;
+   if(!error&&!remaining.length&&!conflicts.length&&!trial.current().pendingFree){winner=candidate;break;}
    if(reserveStageChoices&&canReserveResearchRetry({attempts,visits,maxAttempts:maxTotalAttempts,maxVisits:maxTotalVisits,prefixLength:history.length,choicePoints:[...acceptedPoints,...trialPoints]})){
     reason='이전 해금 대안 재탐색 예산 확보';break;
    }
@@ -700,7 +704,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
   const chosen=winner||best,from=accepted.length;
   if(chosen){accepted=chosen.history.map(x=>x.step);acceptedPoints.push(...chosen.points);}
   const complete=!!winner,orderSearchTruncated=!complete&&ordersTried<ordersAvailableAtLeast;
-  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids,
+  stages.push({...g,status:complete?'ready':'unresolved',from,to:accepted.length,remaining:chosen?.remaining||g.ids,conflicts:chosen?.conflicts||[],
    orderCandidatesTried:ordersTried,orderCandidatesAvailableAtLeast:ordersAvailableAtLeast,orderSearchTruncated});
   if(!complete){failed=true;const cause=reason||chosen?.error||'같은 시점에 모든 요구 연구를 활성 상태로 유지하지 못함';
    reason=orderSearchTruncated?'미탐색 연구 순서 존재 ('+ordersTried+'/'+ordersAvailableAtLeast+'개 이상) · '+cause:cause;}
@@ -718,12 +722,13 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
 // stage histories. The second pass shares the same total search budget.
 export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxStageChoiceRetries=2,...options}={}){
  const limit=Math.max(0,Math.min(4,Number.isFinite(maxStageChoiceRetries)?Math.floor(maxStageChoiceRetries):2));
- const multipleGoals=groups.length>1||groups.some(g=>new Set(Array.isArray(g.ids)?g.ids:[]).size>1);
+ const multipleGoals=groups.length>1||groups.some(g=>new Set(Array.isArray(g.ids)?g.ids:[]).size>1||Array.isArray(g.blocked)&&g.blocked.length>0);
  const first=produceLogicalResearchGroupsPass(groups,data,{...options,maxTotalAttempts,maxTotalVisits,reserveStageChoices:multipleGoals&&limit>0});
  let chosen=first,attempts=first.attempts,visits=first.visits,passes=1,directed=0;
  const available=()=>attempts<maxTotalAttempts&&visits<maxTotalVisits;
  const ready=x=>x.stages.filter(s=>s.status==='ready').length;
- const better=x=>x.kind==='conditional-replayed'||ready(x)>ready(chosen)||ready(x)===ready(chosen)&&x.remaining.length<chosen.remaining.length;
+ const gap=x=>x.remaining.length+x.stages.reduce((n,s)=>n+(s.conflicts?.length||0),0);
+ const better=x=>x.kind==='conditional-replayed'||ready(x)>ready(chosen)||ready(x)===ready(chosen)&&gap(x)<gap(chosen);
  const run=(stageChoiceBias,reserveStageChoices)=>{
   const next=produceLogicalResearchGroupsPass(groups,data,{...options,lookahead:true,stageChoiceBias,reserveStageChoices,
    maxTotalAttempts:maxTotalAttempts-attempts,maxTotalVisits:maxTotalVisits-visits});
@@ -855,11 +860,11 @@ export function getLogicalResearchRoute(data,id,catalog=null){
 export function getLogicalResearchGroups(data,groups,catalog=null){
  const cache=routeCache(data,catalog),input=cache.prepared;
  if(!catalog&&!(input.sourceItemIds instanceof Set))throw Error('동일 버전 원본 표본 색인 미연결');
- const normalized=groups.map(g=>({label:g.label||'목표',ids:[...new Set(Array.isArray(g.ids)?g.ids:[])]}));
+ const normalized=groups.map(g=>({label:g.label||'목표',ids:[...new Set(Array.isArray(g.ids)?g.ids:[])],blocked:[...new Set(Array.isArray(g.blocked)?g.blocked:[])]}));
  const key=JSON.stringify(normalized);
  if(!cache.groups.has(key)){
   let result;
-  if(normalized.length===1&&normalized[0].ids.length===1){
+  if(normalized.length===1&&normalized[0].ids.length===1&&!normalized[0].blocked.length){
    const g=normalized[0],id=g.ids[0],single=getLogicalResearchRoute(data,id,catalog).result;
    const ready=single.kind==='conditional-replayed',remaining=ready?[]:[id];
    result={...single,scope:'research-gates-only',remaining,
@@ -870,7 +875,7 @@ export function getLogicalResearchGroups(data,groups,catalog=null){
    // single research detail. All remaining requirements are solved jointly.
    const first=normalized.find(g=>g.ids.length)?.ids[0];
    let initialResearchRoute=null;
-   if(first&&input.meta?.mod?.version==='v.o2'&&input.researchRules[first]){
+   if(first&&!normalized.some(g=>g.blocked.length)&&input.meta?.mod?.version==='v.o2'&&input.researchRules[first]){
     const single=getLogicalResearchRoute(data,first,catalog).result;
     if(single.kind==='conditional-replayed'&&single.history.length<=128){
      const candidate={id:first,steps:single.history.map(row=>row.step)};
