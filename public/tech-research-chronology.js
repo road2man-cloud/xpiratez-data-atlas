@@ -24,15 +24,15 @@ function checkModern(meta,catalog){
  const source=new Map(arr(meta?.sourceFiles).map(x=>[x.path,x.sha256]));
  if(meta?.sourceVersion!=='v.o2'||catalog?.sourceVersion!=='v.o2'||!catalog.sourceHashes?.length||catalog.sourceHashes.some(x=>source.get('Ruleset/'+x.file)!==x.sha256))throw Error('2.1 제조·연구 재생 원본 해시 불일치');
 }
-export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,ids,meta=null,kind='manufacture'}){
+export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,ids,meta=null,kind='manufacture',initiallyOpen=false}){
  const goals=unique(ids),panel=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p'),output=document.createElement('div');
  summary.textContent=kind==='research'?'게임 시작부터 시간순 연구경로':'제조 해금까지 시간순 연구경로';
- note.textContent=sourceVersion+' · 동일 연구 상태에서 순차 처리 · 제조 실행·재료·시설·실제 날짜는 별도';
+ note.textContent=sourceVersion+' · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도'+(kind==='manufacture'?' · 제조 실행 미포함':'');
  output.textContent='상세를 열면 공통 순방향 엔진으로 재생합니다.';panel.append(summary,note,output);host.append(panel);
  let started=false;
- panel.addEventListener('toggle',async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
+ const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-canonical-target-1');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();const recipe=source.recipes?.[recipeId];
    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');
@@ -46,6 +46,8 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
   if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,source.data,goals);
   engine.renderLogicalResearchRoute(output,{...result,scope:kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,rules);
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
- });
+ };
+ panel.addEventListener('toggle',()=>void run());
+ if(initiallyOpen){panel.open=true;setTimeout(()=>void run(),0);}
  return panel;
 }
