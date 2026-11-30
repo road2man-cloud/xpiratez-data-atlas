@@ -19,7 +19,12 @@ try{
  await page.goto(base+'soldiers/modern/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
  const count=()=>page.locator('#originTable tbody tr[data-route-key]').count();
- assert.equal(await count(),Math.min(summary.completeCombinations,100));
+ const admission=await page.locator('#rowCount').evaluate(el=>({...el.dataset}));
+ assert.equal(admission.admissionStatus,'ready');
+ assert.equal(Number(admission.expectedAdmissionCount),summary.completeCombinations);
+ assert.equal(Number(admission.admittedCount),summary.completeCombinations);
+ assert.equal(await count(),Math.min(Number(admission.displayedCount),100));
+ assert.equal(await page.locator('#originTable tbody tr[data-route-key]:not([data-career-status="complete"])').count(),0);
  assert((await page.locator('#catalogStatus').innerText()).includes('완결 조합 '+summary.completeCombinations.toLocaleString('ko-KR')+'개'));
  assert.equal(await page.locator('[data-terminal-supply-plan]').count(),db.careerCompletion.terminalSupply.terminalPlans);
  assert((await page.locator('#terminalResearchProgress').textContent()).includes('실제 자금 조달'));
@@ -100,13 +105,17 @@ try{
   await page.locator('#catalogGrouping').selectOption(group);
   if(!summary.completeCombinations)assert.equal(await count(),0);
  }
- await page.locator('#careerScopeLink').click();
- await page.waitForSelector('#originTable tbody tr[data-origin-id]',{timeout:60000});
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),72);
+ await page.locator('#routeStatus').selectOption('birth');
+ await page.locator('#careerClass').selectOption('all');
+ await page.locator('#catalogGrouping').selectOption('origin');
+ const source=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'data/soldiers-modern-index.json.gz'))));
+ const actual=await page.locator('#originTable tbody tr[data-origin-id]').evaluateAll(xs=>xs.map(x=>x.dataset.originId).sort());
+ assert.deepEqual(actual,source.profiles.map(p=>p.id).sort());
+ await page.locator('#routeStatus').selectOption('conditional');
  await page.locator('#catalogGrouping').selectOption('routes');
  await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
  assert(await count()>0);
- assert((await page.locator('#rowCount').innerText()).includes('완결 조합 아님'));
+ assert.equal(await page.locator('#originTable tbody tr[data-route-key]:not([data-career-status="conditional"])').count(),0);
  await page.goto(base+'captains/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#bsCount[data-career-status="loaded"]',{timeout:60000});
  if(!summary.completeCombinations)assert.equal(await page.locator('#bsTable tr[data-selected-route]').count(),0);

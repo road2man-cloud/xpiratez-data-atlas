@@ -1,4 +1,4 @@
-import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-gate-repair-6';
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261130-admission-ui-9';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';

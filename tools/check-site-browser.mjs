@@ -81,37 +81,49 @@ try {
         await page.waitForFunction(()=>document.querySelector("#originMaxima")
           ?.dataset.validation==="validated",{timeout:30000});
         await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
-        if(!/0개 완결 조합/.test(await page.locator('#rowCount').innerText()))errors.push('Complete table admission mismatch');
-        await page.goto(new URL('soldiers/modern/?scope=reference&group=body',base).href);
-        await page.waitForSelector('#rowCount[data-body-career-status="loaded"]',{timeout:60000});
-        const bodyCount=await page.locator("#originTable tbody tr[data-body-id]").count();
-        if(bodyCount!==29)errors.push("Final body rows: "+bodyCount+"/29");
-        await page.locator("#catalogGrouping").selectOption("origin");
-        count=await page.locator("#originTable tbody tr").count();
-        if(count!==72)errors.push("2.1 original birth profiles: "+count+"/72");
-        if(await page.locator("#legacyMaximaArchive").count()||
-          await page.locator(".soldier-db-views").count())
-          errors.push("Duplicate or 1.1.1 Soldier navigation remains");
-        if(await page.locator("#catalogMetric").inputValue()!=="growth")
-          errors.push("Endgame growth ceilings must be the comparison default");
-        if(await page.locator('input[type="file"]').count())errors.push("Local save interface was not removed");
-        await page.locator("#search").fill("direct:STR_SOLDIER_PEASANT");
-        const narrowed=await page.locator("#originTable tbody tr").count();
-        search=count+"->"+narrowed;
-        if(narrowed!==1)errors.push("Acquisition source search mismatch "+narrowed);
-        await page.locator("#originTable .origin-open").first().click();
-        await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('연구 경로 재생 완료'),null,{timeout:45000});
-        detail=String((await page.locator("#originDetails").innerText()).length);
-        if(Number(detail)<150)errors.push("2.1 acquisition proof detail incomplete");
-        await page.locator('#catalogMetric').selectOption('certified');
-        if((await page.locator('#originTable .score').innerText()).trim()!=='—')errors.push('Provisional silently upgraded to certified');
-        await page.locator('#catalogMetric').selectOption('growth');
+        // Read the authoritative source registry and profile IDs, not stale labels
+        // or DOM selectors from the retired parallel tables.
+        const source=await page.evaluate(async()=>{
+          const {loadBranchSoldierResults}=await import('../../branch-soldier-catalog.js?v=20261128-economy-codec-108');
+          const {loadRuntime}=await import('../../db-runtime.js');
+          const [db,modern]=await Promise.all([loadBranchSoldierResults(),loadRuntime('../../data/soldiers-modern-index.json')]);
+          return {admitted:db.careerCompletion.summary.completeCombinations,profiles:modern.profiles.map(p=>({id:p.id,body:p.soldierType}))};
+        });
+        const state=await page.locator('#rowCount').evaluate(el=>({...el.dataset}));
+        if(state.admissionStatus!=='ready'||Number(state.admittedCount)!==source.admitted||Number(state.expectedAdmissionCount)!==source.admitted)errors.push('Complete table admission mismatch');
+        const strictRows=page.locator('#originTable tbody tr[data-route-key]');
+        if(await strictRows.count()!==Math.min(Number(state.displayedCount),100)||await page.locator('#originTable tbody tr[data-route-key]:not([data-career-status="complete"])').count())errors.push('Non-admitted row in strict complete view');
+        if(source.admitted===0){
+          if(await strictRows.count()!==0)errors.push('Unexpected complete row');
+          await page.locator('[data-switch-route-status="birth"]').click();
+        }else await page.locator('#routeStatus').selectOption('birth');
+        await page.locator('#careerClass').selectOption('all');
+        await page.locator('#catalogGrouping').selectOption('body');
+        const bodyIds=await page.locator('#originTable tbody tr[data-body-id]').evaluateAll(xs=>xs.map(x=>x.dataset.bodyId));
+        const expectedBodies=[...new Set(source.profiles.map(p=>p.body))].sort();
+        if(JSON.stringify(bodyIds.slice().sort())!==JSON.stringify(expectedBodies))errors.push('Birth body grouping mismatch '+bodyIds.length+'/'+expectedBodies.length);
+        await page.locator('#catalogGrouping').selectOption('origin');
+        const profileIds=await page.locator('#originTable tbody tr[data-origin-id]').evaluateAll(xs=>xs.map(x=>x.dataset.originId));
+        count=profileIds.length;
+        if(JSON.stringify(profileIds.slice().sort())!==JSON.stringify(source.profiles.map(p=>p.id).sort()))errors.push('2.1 original birth profiles mismatch '+count+'/'+source.profiles.length);
+        if(await page.locator('#legacyMaximaArchive, .soldier-db-views').count())errors.push('Duplicate or 1.1.1 Soldier navigation remains');
+        if(await page.locator('#catalogMetric').inputValue()!=='growth')errors.push('Endgame growth ceilings must be the comparison default');
+        if(await page.locator('input[type="file"]').count())errors.push('Local save interface was not removed');
+        await page.locator('#search').fill('direct:STR_SOLDIER_PEASANT');
+        const narrowed=await page.locator('#originTable tbody tr[data-route-key]').count();
+        search=count+'->'+narrowed;
+        if(narrowed!==1)errors.push('Acquisition source search mismatch '+narrowed);
+        await page.locator('#originTable [data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
+        await page.locator('#originDetails [data-origin-chronology]').waitFor({timeout:45000});
+        detail=String((await page.locator('#originDetails').innerText()).length);
+        if(Number(detail)<150)errors.push('2.1 acquisition proof detail incomplete');
+        if(await page.locator('#originTable tbody tr[data-career-status="complete"]').count())errors.push('Birth reference silently upgraded to complete');
         if(!(await page.locator('#catalogStatus').innerText()).includes('조건부'))errors.push('Growth-ceiling assumptions hidden');
         const networkPaths=await page.evaluate(()=>performance.getEntriesByType("resource")
           .map(r=>new URL(r.name).pathname));
         if(networkPaths.some(x=>x.endsWith("/soldiers-runtime.json.gz")))
           errors.push("Retired 1.1.1 Soldier runtime loaded");
-        const ok=count===72&&!errors.length&&!httpErrors.length;
+        const ok=count===source.profiles.length&&!errors.length&&!httpErrors.length;
         results.push(ok);
         console.log((ok?"PASS":"FAIL")+" soldiers rows="+count+
           " search="+search+" detail="+detail+" errors="+JSON.stringify(errors)+
