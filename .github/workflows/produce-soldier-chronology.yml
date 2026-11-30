@@ -1,0 +1,84 @@
+name: Produce Soldier career chronology
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/produce-soldier-chronology.yml
+      - tools/build-soldier-chronology-publication.mjs
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum career rows to process in this batch
+        required: false
+        default: '100'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: soldier-career-chronology-producer
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Produce canonical normalized action sequences
+        env:
+          ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '100' }}
+          ATLAS_NORMALIZE_MAX_MS: '180000'
+        run: |
+          set -euo pipefail
+          file=data/soldier-career-normalized-v1.json.gz
+          prior="$RUNNER_TEMP/soldier-career-prior.gz"
+          git fetch origin gh-pages
+          if [ -s "public/$file" ]; then
+            cp "public/$file" "$prior"
+          elif git cat-file -e "origin/gh-pages:$file" 2>/dev/null; then
+            git show "origin/gh-pages:$file" > "$prior"
+          fi
+          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$prior"
+      - name: Preserve produced action data even if deployment is blocked
+        uses: actions/upload-artifact@v4
+        with:
+          name: soldier-career-normalized
+          path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
+          if-no-files-found: error
+      - name: Persist canonical pack on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=public/data/soldier-career-normalized-v1.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          index=$(mktemp)
+          rm -f "$index"
+          trap 'rm -f "$index"' EXIT
+          export GIT_INDEX_FILE="$index"
+          blob=$(git hash-object -w "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz")
+          for n in 1 2 3; do
+            git fetch origin main
+            parent=$(git rev-parse origin/main)
+            # A concurrent writer's pack or changed original data must not be overwritten.
+            if ! git diff --quiet "$GITHUB_SHA" "$parent" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/data/branch-soldier-results.json.gz public/soldiers/modern/logical-research-route.js public/research-v2/forward public/research-methods-v173.js; then
+              echo "Source inputs changed; produced pack retained as artifact."
+              exit 0
+            fi
+            if [ "$(git rev-parse "$parent:$file" 2>/dev/null || true)" = "$blob" ]; then exit 0; fi
+            git read-tree "$parent"
+            git update-index --add --cacheinfo 100644 "$blob" "$file"
+            tree=$(git write-tree)
+            commit=$(printf 'Persist normalized Soldier career action sequences\n\nAtlas-Normalized-Source: %s\n' "$GITHUB_SHA" | git commit-tree "$tree" -p "$parent")
+            if git push origin "$commit":refs/heads/main; then
+              gh workflow run pages.yml --ref main
+              exit 0
+            fi
+          done
+          exit 1
