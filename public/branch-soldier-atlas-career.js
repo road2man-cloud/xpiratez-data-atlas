@@ -390,11 +390,18 @@ function render(autoReplay=true){
  const filtered=filterTable(scoped,f,context()),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
  // Research is a path predicate, not a final-stat equivalence predicate.
  // Never hide a different chronology behind an unresolved stronger row.
- const completeRows=!researchQuery&&f.maxView!=='all'&&!f.selectedOnly?repeatComparison.filter(rawCompleteRows):rawCompleteRows;
- const useFrontier=!researchQuery&&f.maxView!=='all'&&!f.selectedOnly&&!['birthMin','birthMax'].includes(f.metric)&&dir==='desc'&&(sort==='total'||statKeys.includes(sort));
+ // Unreplayed archive scores are not comparable with current-engine scores.
+ const completeRows=rawCompleteRows;
+ const useFrontier=false; // Historical completion flags cannot certify replayed dominance.
  const materialView=useFrontier&&f.maxView==='material';
  const comparison=useFrontier?(materialView?materialComparisonRows(completeRows,materialIndex):maxComparisonRows(completeRows)):completeRows;
  const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
+ // Prefer replayed rows, then cloud-produced candidates, then unexplored
+ // archives. Keep the user's objective ordering within each evidence tier.
+ if(!researchQuery&&!['birthMin','birthMax'].includes(f.metric)){
+  const ranks=new Map(sorted.map(r=>[tracker.key(r),r.replayProjection||r.birthOnly?0:pendingResearch(r)&&recordFor(r)?1:pendingResearch(r)?2:3]));
+  sorted.sort((a,b)=>ranks.get(tracker.key(a))-ranks.get(tracker.key(b)));
+ }
  if(researchQuery){const ranks=new Map(sorted.map(r=>[tracker.key(r),researchCandidateRank(r,f)]));sorted.sort((a,b)=>ranks.get(tracker.key(a))-ranks.get(tracker.key(b)));}
  const matches=groupUnifiedRows(sorted,group());
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
@@ -402,6 +409,7 @@ function render(autoReplay=true){
  // currently displayed page. A page full of confirmed hits cannot
  // prevent the search from progressing to the remaining candidates.
  const searchBatch=researchQuery?sorted.filter(pendingResearch).slice(0,size):[];
+ const preparedBatch=!researchQuery?sorted.filter(r=>pendingResearch(r)&&recordFor(r)).slice(0,size):[];
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+(researchQuery?'개 검색 후보':'개 필터 일치')+' · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
@@ -425,9 +433,14 @@ function render(autoReplay=true){
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
  renderHead();const frag=document.createDocumentFragment();
  visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(displayRow(r,f));
- if(!researchQuery&&!autoReplay){const pending=visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button','현재 페이지 미재생 경로 '+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
+ if(!researchQuery){
+  const confirmed=filtered.filter(r=>r.replayProjection).length;
+  const archived=filtered.filter(r=>pendingResearch(r)&&recordFor(r)).length;
+  $('status').append(document.createTextNode(' · 현재 재생 완료 '+fmt(confirmed)+'개 · 생산 경로 재생 대기 '+fmt(archived)+'개 · 기존 원장 지배 판정 미적용'));
+  if(!autoReplay){const pending=preparedBatch.length||visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button',(preparedBatch.length?'다음 생산 경로 ':'현재 페이지 미재생 경로 ')+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
+ }
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
- $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(researchQuery?searchBatch:visibleReplayRows,f,generation);
+ $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(researchQuery?searchBatch:preparedBatch.length?preparedBatch:visibleReplayRows,f,generation);
 }
 for(const id of controls){
  if(checks.has(id))$(id).checked=params.get(id)==='1';
