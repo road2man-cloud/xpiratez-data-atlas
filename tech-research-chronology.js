@@ -1,3 +1,4 @@
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from './research/legacy-free-order.js?v=20261130-free-order-1';
 // Version-isolated research chronology for manufacture and tech detail pages.
 import {loadRuntime} from './db-runtime.js';
 const root=new URL('./',import.meta.url),arr=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];
@@ -13,7 +14,7 @@ function legacy(){if(!legacyPromise)legacyPromise=Promise.all([
  if(manifest?.mod?.version!=='v.o1.1.1'||!hash||[research,items].some(x=>x?.meta?.schemaVersion!==1||x.meta.sourceVersion!=='v.o1.1.1'||x.meta.sourceMetadataSha256!==hash))throw Error('구버전 연구·아이템 원본 해시 불일치');
  const seed=Object.keys(items.items||{})[0];if(!seed)throw Error('아이템 원본 미연결');
  const a=adapter.createLegacyItemTechAdapter(items,research,seed);
- return {data:a.chronologyData,name:a.chronologyName,recipes:items.recipes};
+ return hydrateLegacyResearchOrder(a.chronologyData).then(data=>({data,name:a.chronologyName,recipes:items.recipes}));
 }).catch(e=>{legacyPromise=null;throw e;});return legacyPromise;}
 function modern(){if(!modernPromise)modernPromise=Promise.all([
  loadRuntime(new URL('data/soldiers-modern-index.json',root).href),
@@ -22,12 +23,6 @@ function modern(){if(!modernPromise)modernPromise=Promise.all([
 function checkModern(meta,catalog){
  const source=new Map(arr(meta?.sourceFiles).map(x=>[x.path,x.sha256]));
  if(meta?.sourceVersion!=='v.o2'||catalog?.sourceVersion!=='v.o2'||!catalog.sourceHashes?.length||catalog.sourceHashes.some(x=>source.get('Ruleset/'+x.file)!==x.sha256))throw Error('2.1 제조·연구 재생 원본 해시 불일치');
-}
-function truncateLegacy(result,rules,goals){
- const i=result.history.findIndex(({step,trace})=>[step.source,step.research,step.id,...(trace?.added||[])].filter(Boolean).some(id=>{
-  const r=rules[id];return r&&!Object.prototype.hasOwnProperty.call(r,'sequentialGetOneFree')&&(arr(r.getOneFree).length||Object.keys(r.getOneFreeProtected||{}).length);
- }));
- return i<0?result:{...result,kind:'unresolved',history:result.history.slice(0,i),remaining:goals,reason:'구버전 무료 연구 지급 순서 필드 미수록 · 이후 경로 미해결'};
 }
 export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,ids,meta=null,kind='manufacture'}){
  const goals=unique(ids),panel=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p'),output=document.createElement('div');
@@ -48,7 +43,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
   if(goals.some(id=>!source.data.researchRules?.[id]))throw Error('미색인 연구 ID: '+goals.filter(id=>!source.data.researchRules?.[id]).join(', '));
   const data=source.catalog?engine.prepareForwardData(source.data,source.catalog):source.data;
   let result=kind==='research'?engine.produceLogicalResearchRoute(goals[0],data):engine.produceLogicalResearchGroups([{label:'제조식 동시 활성 연구 요구',ids:goals}],data);
-  if(sourceVersion==='v.o1.1.1')result=truncateLegacy(result,data.researchRules,goals);
+  if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,data,goals);
   engine.renderLogicalResearchRoute(output,{...result,scope:kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,data.researchRules);
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
  });
