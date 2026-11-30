@@ -6,6 +6,14 @@ on:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
       - public/branch-soldier-atlas-career-core.js
+      - public/soldiers/modern/**
+      - public/research-v2/forward/**
+      - public/research-methods-v173.js
+      - public/branch-soldier-atlas-career.js
+      - public/data/soldier-origin-candidates.json
+      - public/data/soldiers-modern-index.json.gz
+      - public/data/soldier-source-catalog.json
+      - public/data/branch-soldier-results.json.gz
   workflow_dispatch:
     inputs:
       limit:
