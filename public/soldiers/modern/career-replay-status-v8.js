@@ -33,7 +33,7 @@ export function createCareerReplayTracker({load,replay,onChange=()=>{},maxDetail
     const result={kind:'unresolved',history:[],reason:status.reason,actualGameCertified:false,finalAdmission:false};
     const value={result,status};set(row,status);remember(k,value);return value;
    }
-   let result=await replay(input.actions,{contextual:input.contextual!==false});
+   let result=await replay(input.actions,{contextual:input.contextual!==false,normalized:input.normalized??null});
    if(input.full===false)result={...result,kind:'unresolved',reason:'연구 전용 색인에 모집·자원·훈련 전체 행동이 없음. '+(result.reason||'전체 경로 미재생')};
    const status=classifyCareerReplay(result,{full:input.full!==false});
    const value={result,status};set(row,status);remember(k,value);return value;

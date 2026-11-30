@@ -1,5 +1,5 @@
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
-import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=8';
+import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=20261130-normalized-pack-resume-2';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-replayed-stats-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
@@ -109,23 +109,33 @@ const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sou
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
 const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
-const statusFor=r=>{const p=recordFor(r);return p?{kind:p.kind,repairs:p.repairChanges.length,reason:null}:tracker.state(r);};
+const statusFor=r=>tracker.state(r);
 const tracker=createCareerReplayTracker({
  load:async r=>{
+  const normalized=recordFor(r);
   if(r.originWitness){
    const w=r.originWitness;
    const bytes=new TextEncoder().encode(JSON.stringify({steps:w.steps,raw:w.raw,stats:w.stats,total:w.total,branches:w.branchChoices}));
    const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
    if(actual!==r.hash)throw Error('출생 행동 원장 지문 불일치');
-   return {actions:w.steps,full:true,contextual:true};
+   return {actions:w.steps,full:true,contextual:true,normalized};
   }
-  if(r.production)return {actions:r.production.actions,full:true,contextual:true};
-  if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true};}
+  if(r.production)return {actions:r.production.actions,full:true,contextual:true,normalized};
+  if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true,normalized};}
   const source=sourceOf(r);if(!source?.index)return null;
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
-  return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
+  return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions,normalized};
  },
- replay:(actions,options)=>repairLogicalResearchRoute(actions,prepared(),options),
+ replay:(actions,options)=>{
+  const data=prepared(),n=options.normalized;
+  if(n){
+   const result=replayLogicalResearchRoute(n.actions,data,{contextual:true});
+   const p=result.careerProjection,order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
+   if(result.kind==='conditional-replayed'&&p?.origin===n.origin&&p?.body===n.body&&JSON.stringify(order)===JSON.stringify(n.order))
+    return {...result,repairChanges:n.repairChanges,scope:n.kind==='repaired'?'repaired-ledger':result.scope,persistedNormalization:true};
+  }
+  return repairLogicalResearchRoute(actions,data,{contextual:options.contextual});
+ },
  onChange:(r,status)=>{
   for(const node of $('results').querySelectorAll('[data-chronology-key]'))if(node.dataset.chronologyKey===tracker.key(r)){
    node.textContent=describeCareerReplay(status);node.dataset.chronologyStatus=status.kind;node.title=status.reason||'';
@@ -144,16 +154,7 @@ function chronologyNotice(content,status){
 }
 let visibleReplayRows=[],viewGeneration=0;
 const projectedRows=new Map();
-const projected=r=>{
- const k=tracker.key(r);
- if(projectedRows.has(k))return projectedRows.get(k);
- const saved=recordFor(r);
- if(saved&&(saved.kind==='repaired'||r.originWitness)){
-  const p=applyRepairProjection(r,{careerProjection:saved.projection,history:saved.actions.map(step=>({step}))});
-  if(p){projectedRows.set(k,p);return p;}
- }
- return r;
-};
+const projected=r=>projectedRows.get(tracker.key(r))||r;
 function applyRepairProjection(r,result){
  const p=result?.careerProjection;
  if(!p||p.origin!==r.origin||p.body!==r.body)return null;
@@ -165,7 +166,7 @@ async function replayVisible(list,f,generation){
  for(const r of list){
   if(generation!==viewGeneration)return;
   if(!canReplay(r))continue;
-  if(recordFor(r)||projectedRows.has(tracker.key(r)))continue;
+  if(projectedRows.has(tracker.key(r)))continue;
   const {status,result}=await tracker.resolve(r);
   if(status.kind==='repaired'||r.originWitness&&status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
   if(generation!==viewGeneration)return;
@@ -215,12 +216,7 @@ async function showResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
  content.replaceChildren(el('p','재생 중…'));if(!dialog.open)dialog.showModal();
- let result,status;
- const saved=recordFor(r);
- if(saved){result=replayLogicalResearchRoute(saved.actions,prepared(),{contextual:true});
-  if(result.kind==='conditional-replayed'){result={...result,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':result.scope};status=statusFor(r);}
- }
- if(!status)({result,status}=await tracker.resolve(r));
+ const {result,status}=await tracker.resolve(r);
  if(token!==dialogToken)return;
  content.replaceChildren();chronologyNotice(content,status);
  const host=el('section');content.append(host);

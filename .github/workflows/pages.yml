@@ -34,6 +34,61 @@ jobs:
         with:
           node-version: "22"
 
+      # Produce independently of legacy browser gates; keep the exact artifact even if a later check fails.
+      - name: Produce normalized soldier comparison rows
+        id: normalize
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          file=data/soldier-career-normalized-v1.json.gz
+          prior="$RUNNER_TEMP/prior-normalized.gz"
+          git fetch origin gh-pages
+          if [ -s "public/$file" ]; then
+            cp "public/$file" "$prior"
+          elif git cat-file -e "origin/gh-pages:$file" 2>/dev/null; then
+            git show "origin/gh-pages:$file" > "$prior"
+          fi
+          ATLAS_NORMALIZE_PREVIOUS_PACK="$prior" node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+
+      - name: Preserve generated normalized paths
+        if: steps.normalize.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: soldier-career-normalized
+          path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
+          if-no-files-found: error
+
+      - name: Persist normalized path data to main
+        if: steps.normalize.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          file=public/data/soldier-career-normalized-v1.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          INDEX=$(mktemp)
+          rm -f "$INDEX"
+          trap 'rm -f "$INDEX"' EXIT
+          export GIT_INDEX_FILE="$INDEX"
+          BLOB=$(git hash-object -w "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz")
+          for n in 1 2 3; do
+            git fetch origin main
+            PARENT=$(git rev-parse origin/main)
+            # A generated candidate is never allowed to replace a concurrently updated pack
+            # or a different ruleset/original archive. Current UI replays each accepted sequence.
+            if ! git diff --quiet "$GITHUB_SHA" "$PARENT" -- "$file" public/data/soldier-origin-candidates.json public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json; then
+              echo "Original data or the checkpoint changed; keep the generated artifact."
+              exit 0
+            fi
+            if [ "$(git rev-parse "$PARENT:$file" 2>/dev/null || true)" = "$BLOB" ]; then exit 0; fi
+            git read-tree "$PARENT"
+            git update-index --add --cacheinfo 100644 "$BLOB" "$file"
+            TREE=$(git write-tree)
+            COMMIT=$(printf 'Persist normalized Soldier career actions\n\nAtlas-Normalized-Source: %s\n' "$GITHUB_SHA" | git commit-tree "$TREE" -p "$PARENT")
+            if git push origin "$COMMIT":refs/heads/main; then exit 0; fi
+          done
+          exit 1
+
       - name: Install atlas verification dependencies
         run: npm install --no-save --package-lock=false playwright-core@1.64.0
 
@@ -79,10 +134,6 @@ jobs:
           # including original archive loading without DecompressionStream.
           node tools/check-origin-complete-condition-tree-browser.mjs
           node tools/check-site-functional.mjs
-
-      - name: Produce normalized soldier comparison rows
-        continue-on-error: true
-        run: node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
 
       - name: Publish public tree to gh-pages
         run: |
