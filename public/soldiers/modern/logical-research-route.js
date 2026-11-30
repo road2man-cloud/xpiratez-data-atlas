@@ -531,12 +531,35 @@ export function mountLogicalResearchRoute(host,data,groups,name=x=>x,catalog=nul
  return {back:()=>false,getPath:()=>[],dispose:()=>{disposed=true;}};
 }
 
+// The public comparison uses the same 12-stat order and medal exclusion as
+// branch-soldier-stat-comparison-policy.js. No independently optimized axes.
+import {bonusStats} from './eligibility.js';
+import {scalarGrowth} from './career-context-step.js?v=20261130-context-transform-1';
+const careerKeys=['tu','stamina','health','bravery','reactions','firing','throwing','strength','psiStrength','psiSkill','melee','mana'];
+export function projectReplayedCareer(world,data){
+ const member=world?.soldiers?.find(x=>x.id==='origin'),s=member?.state;
+ if(!s?.exactStats||s.retired||s.status!=='healthy'||!s.sourceId)return null;
+ const body=data.soldiers.find(x=>x.id===s.soldierType);
+ if(!body||!careerKeys.every(k=>Number.isSafeInteger(s.currentStats?.[k])))return null;
+ const traits=[...(s.bonusIds||[])],counts=Object.fromEntries(s.bonusCounts||[]);
+ if(traits.some(id=>!data.bonuses?.some(b=>b.id===id)))return null;
+ const bonus=bonusStats(s,data),raw=careerKeys.map(k=>s.currentStats[k]);
+ const capRaw=careerKeys.map(k=>scalarGrowth(body,k,s.currentStats[k],data));
+ const permanent=careerKeys.map(k=>bonus[k]||0);
+ if(![raw,capRaw,permanent].every(v=>v.every(Number.isSafeInteger)))return null;
+ const effective=v=>v.map((n,i)=>i===9&&n<=0&&permanent[i]>0?n:Math.max(i===2?1:0,n+permanent[i]));
+ return {origin:s.sourceId,body:s.soldierType,current:effective(raw),cap:effective(capRaw),
+  raw,capRaw,permanent,traits,traitCounts:counts,rank:s.rank,medals:{...member.commendations},
+  disabled:[...world.disabled],active:[...world.researched].filter(x=>!world.disabled.has(x)),
+  difficulty:world.difficulty??null,scope:'CONDITIONAL_REPLAY_NO_COMMENDATION_BONUS'};
+}
+
 export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
  if(!Array.isArray(actions))return {kind:'unresolved',history:[],reason:'전체 행동 원장 미연결',actualGameCertified:false,finalAdmission:false};
  const s=newForwardSession(data,{contextual});let failedAt=null,reason=null;
  for(const [i,a] of actions.entries()){const r=s.append(a);if(!r.ok){failedAt=i+1;reason=r.reason;break;}}
  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
- return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,actualGameCertified:false,finalAdmission:false};
+ return {kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,careerProjection:failedAt===null&&contextual?projectReplayedCareer(s.current(),data):null,actualGameCertified:false,finalAdmission:false};
 }
 
 // Repair only conservative laboratory prefixes, then revalidate the entire
@@ -638,7 +661,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
  const result=output();
  const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
- return replay.kind==="conditional-replayed"?{...result,history:replay.history}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
+ return replay.kind==="conditional-replayed"?{...result,history:replay.history,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
 }
 
 // Move an existing deterministic lab action before its first unmet gate.
