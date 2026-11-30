@@ -1,6 +1,6 @@
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
-import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v9.js?v=9';
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=10';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
@@ -362,6 +362,19 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    ordersTried++;
    const trial=newForwardSession(data);let error=null;
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
+   // Only use a seed at the initial campaign state, never splice independent
+   // histories into a later milestone. The normal pass and future-aware retry
+   // remain authoritative if a seed cannot satisfy every current gate.
+   if(!error&&!accepted.length&&!lookahead&&!options.newSession&&
+      RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256){
+    const seed=RESEARCH_SEED_PACK.rows[ids[0]];
+    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts){
+     let ok=true;for(const step of seed.steps){attempts++;if(!trial.append(step).ok){ok=false;break;}}
+     if(!ok||trial.current().pendingFree||!ids.every(id=>active(trial,id))){
+      while(trial.history().length)trial.undo();
+     }
+    }
+   }
    if(error){reason=error;break;}
    // Later requirements may close an earlier one and then reopen it.
    // Reacquire only the missing flags in this same world, with a bounded
