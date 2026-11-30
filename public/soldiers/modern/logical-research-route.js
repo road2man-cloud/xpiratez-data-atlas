@@ -869,6 +869,33 @@ export function careerStepResearchGates(step,data){
  }
  return [];
 }
+export function repairPendingResearchAwards(session,rules,{remaining=[],preferred=[],offset=0,maxTrials=32,maxDepth=16,risk=()=>0}={}){
+ const start=session.history().length;
+ const rollback=n=>{while(session.history().length>n)session.undo();};
+ const wanted=new Set(preferred);
+ const explicit=new Set(remaining.filter(a=>a?.type==='freeResearch').map(a=>a.source));
+ let attempts=0,completeChoices=0;
+ function visit(depth){
+  const w=session.current(),t=w.pendingFree;
+  if(!t)return completeChoices++>=offset;
+  // Do not manufacture a second draw where the original ledger already
+  // records a payout for the same source. Leave such ambiguity unresolved.
+  if(depth>=maxDepth||explicit.has(t.source)||attempts>=maxTrials)return false;
+  const legal=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
+  const options=[...new Set(t.sequential?legal.slice(0,1):legal)].filter(id=>id!=='STR_UNAVAILABLE'&&rules[id]);
+  options.sort((a,b)=>Number(wanted.has(b))-Number(wanted.has(a))||risk(a,wanted)-risk(b,wanted));
+  const n=session.history().length;
+  for(const id of options){
+   if(attempts>=maxTrials)break;
+   rollback(n);attempts++;
+   if(session.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:!t.sequential&&legal.length>1}).ok&&visit(depth+1))return true;
+  }
+  rollback(n);return false;
+ }
+ if(visit(0))return {ok:true,attempts,choice:completeChoices-1,actions:session.history().slice(start).map(x=>x.step)};
+ rollback(start);return {ok:false,attempts,actions:[]};
+}
+
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
@@ -885,6 +912,17 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  let attempts=0,visits=0,processed=0;
  const rollback=n=>{while(session.history().length>n)session.undo();};
+ function fillMissingAwards(i){
+  if(!session.current().pendingFree)return true;
+  const key='free:'+i,remaining=actions.slice(i);
+  const preferred=[...new Set(remaining.slice(0,25).flatMap(a=>careerStepResearchGates(a,data)))];
+  const result=repairPendingResearchAwards(session,rules,{remaining,preferred,offset:choiceOffsets[key]||0,maxTrials:Math.min(32,Math.max(0,maxAttempts-attempts)),risk:(id,future)=>researchClosureRisk(rules,id,future)});
+  attempts+=result.attempts;
+  if(!result.ok)return false;
+  gateDecisions.push({index:key,choice:result.choice});
+  for(const action of result.actions)changes.push({kind:'inserted',id:action.research,before:i,action,reason:'missing-free-award'});
+  return true;
+ }
  function output(reason=null,originalReason=null){
   return {kind:reason?"unresolved":"conditional-replayed",history:history(),failedAt:reason?processed+1:null,
    reason,originalReason,originalProcessed:processed,repairChanges:changes,gateDecisions,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
@@ -924,8 +962,13 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    if(session.current().pendingFree||!active(step.id))return output("앞으로 이동한 연구가 원래 시점에서 비활성 또는 지급 대기: "+step.id);
    processed++;continue;
   }
-  const direct=session.append(step);
+  let direct=session.append(step);
   if(direct.ok){processed++;continue;}
+  if(session.current().pendingFree){
+   if(!fillMissingAwards(i))return output(direct.reason,direct.reason);
+   direct=session.append(step);
+   if(direct.ok){processed++;continue;}
+  }
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
   const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason,localChoices=0;
   const future=[...new Set(actions.slice(i+1,i+25).flatMap(a=>careerStepResearchGates(a,data)))].filter(id=>rules[id]).slice(0,96);
@@ -962,7 +1005,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   if(!repaired){rollback(n);return output("선행 연구 보충 후에도 원본 행동 미해결: "+last,direct.reason);}
   processed++;
  }
- if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
+ if(session.current().pendingFree&&!fillMissingAwards(actions.length))return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
  const result=output();
  const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
  return replay.kind==="conditional-replayed"?{...result,history:replay.history,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
