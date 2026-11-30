@@ -156,18 +156,45 @@ function rankResearchChoices(values,key,bias,identify=x=>x){
  return at>0?[values[at],...values.slice(0,at),...values.slice(at+1)]:values;
 }
 
+// V15: remember only deterministic action rejections, not failed research
+// searches. The full ordered replay prefix includes reward receipts, campaign
+// choices, stock and free-draw history. Scope the memo to one forward session.
+export function createResearchActionFailureMemo(limit=256){
+ const failures=new Map();
+ let hits=0;
+ const known=reason=>reason==='무료 지급 추첨을 처리하기 전 다른 단계 삽입 금지'||
+  reason==='진행 중 난이도 변경 또는 시작 상태 재설정 금지'||
+  (typeof reason==='string'&&reason.startsWith('연구 표본 소모 부족: '));
+ return {
+  run(session,step){
+   const history=session.history();
+   // A conservative cap bounds both memory and serialization overhead.
+   const key=history.length<=128?JSON.stringify([history.map(h=>h.step),step]):null;
+   if(key!==null&&failures.has(key)){hits++;return {result:{ok:false,reason:failures.get(key)},cached:true};}
+   const result=session.append(step);
+   if(key!==null&&key.length<=32768&&!result.ok&&known(result.reason)&&limit>0){
+    if(failures.size>=limit)failures.delete(failures.keys().next().value);
+    failures.set(key,result.reason);
+   }
+   return {result,cached:false};
+  },
+  get hits(){return hits;}
+ };
+}
+
 export function produceLogicalResearchRoute(target,data,options={}){
  const session=(options.newSession||newForwardSession)(data),start=session.history().length;
+ const actionFailureMemo=(!options.newSession||options.trustedForwardSession===true)?createResearchActionFailureMemo():null;
  const reset=()=>{while(session.history().length>start)session.undo();};
  const result=retryResearchChoices(limits=>{
   reset();
-  return produceLogicalResearchRoutePass(target,data,{...options,...limits,newSession:()=>session});
+  return produceLogicalResearchRoutePass(target,data,{...options,...limits,actionFailureMemo,newSession:()=>session});
  },options);
  if(result.kind!=='conditional-replayed')reset();
- return result;
+ return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false}={}){
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -203,7 +230,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}attempts++;const result=session.append(step);if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
  const acquiring=new Set();
@@ -555,7 +582,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=trial.history().length;
-    const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,choiceScope:JSON.stringify([stageIndex,id]),preferOpen:future,priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],newSession:()=>trial,
+    const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,choiceScope:JSON.stringify([stageIndex,id]),preferOpen:future,priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],newSession:()=>trial,trustedForwardSession:true,
      maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),
      maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
     attempts+=result.attempts||0;visits+=result.visits||0;
