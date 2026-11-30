@@ -12,8 +12,9 @@ assert(!home.includes('href="./trainings/'),'Retired training DB entrance must n
 const redirect=read('soldiers/index.html'),retired=read('trainings/index.html'),modern=read('soldiers/modern/index.html');
 assert(redirect.includes('location.replace(target.href)'));
 assert(retired.includes('location.replace(target.href)')&&!retired.includes('id="trainingTable"'));
-assert(modern.includes('id="originTable"')&&modern.includes('id="catalogMetric"'));
-assert(modern.includes('value="provisional"')&&modern.includes('value="certified"'));
+assert(modern.includes('id="originTable"')&&modern.includes('id="metric"'));
+assert(modern.includes('id="routeStatus"')&&modern.includes('value="combined" selected')&&modern.includes('value="complete"'));
+assert(modern.includes('src="comparison-main.js?')&&!modern.includes('id="catalogMetric"'),'Only the current comparison table is mounted');
 assert(!modern.includes('id="legacyMaximaArchive"')&&!modern.includes('id="maximaTable"'));
 assert(!modern.includes('type="file"')&&!modern.includes('modernSaveFile')&&!modern.includes('transformationPlanner'));
 assert(!fs.existsSync(path.join(root,'soldiers/app.js'))&&!fs.existsSync(path.join(root,'trainings/app-2.1.js')));
@@ -28,7 +29,7 @@ for(const file of readerPages){
   const html=read(file);
   const prefix=file==='index.html'?'':file==='soldiers/modern/index.html'?'../../':'../';
   assert(html.includes(prefix+'atlas-reader-guide.css'),file+' missing shared readable typography');
-  assert(html.includes(prefix+'atlas-reader-guide.js'),file+' missing purpose-based categories');
+  if(file!=='soldiers/modern/index.html')assert(html.includes(prefix+'atlas-reader-guide.js'),file+' missing purpose-based categories');
 }
 assert(read('atlas-reader-guide.js').includes('출생 방법 → 준비물 → 연구·이벤트 조건'));
 assert(read('soldiers/modern/acquisition-condition-tree.js').includes('guide-technical-evidence'));
