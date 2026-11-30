@@ -1,0 +1,3 @@
+# F11 V73 static eye contour restoration
+
+V72 leaves eight triangles available under the 2,100 triangle character limit. V73 assigns them to the existing two eye primitives: each eye grows from two triangles to a six-triangle contour fan mapped to the original embedded 192x96 eye atlas. Five retained UV-position anchors per eye guide the surface fit; new outline/center samples are inferred rather than recovered from the full-density source. The head bone, rig, all four non-eye primitives and original material/texture data are preserved. No animation is embedded. Native S2 appearance/import and rendered visibility are untested. Reproduce: `node source/build.cjs V72.glb output/R36HW_F11_V73_STATIC_EYES_2100.glb`.
