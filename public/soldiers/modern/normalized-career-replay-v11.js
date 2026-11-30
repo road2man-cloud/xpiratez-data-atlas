@@ -23,7 +23,8 @@ export function preservesOriginalActions(original,saved,rules){
  // All nonmovable original actions must remain in order, not just in a bag.
  // The common closure-window repair can postpone a deterministic closing
  // lab action. Accept only its explicitly recorded unique original move;
- // all free/lookup/repeated actions and lifecycle actions stay anchored.
+ // free/lookup/repeated actions and lifecycle actions stay anchored unless
+ // a unique original free award has an explicit pending-window repair.
  const delayed=new Set();
  for(const ch of saved.repairChanges){
   if(ch?.kind!=='moved'||ch.reason!=='delay-closure'||!Number.isInteger(ch.from))continue;
@@ -31,7 +32,23 @@ export function preservesOriginalActions(original,saved,rules){
   if(a?.id!==ch.id||!movable(a,rules,true)||original.filter(x=>['research','repeatResearch'].includes(x.type)&&x.id===a.id).length!==1)continue;
   delayed.add(ch.from);
  }
- const required=original.filter((a,j)=>!movable(a,rules)&&!delayed.has(j)).map(canonical);let i=0;
+ // Explicitly moved recorded payouts may leave their old position, but
+ // never change the source, selected topic, parameters or occurrence count.
+ // A repeated identical payout or ambiguous destination stays anchored.
+ const movedAwards=new Set();
+ for(const ch of saved.repairChanges){
+  if(ch?.kind!=='moved'||ch.reason!=='recorded-free-award-window'||!Number.isInteger(ch.from)||!Number.isInteger(ch.before))continue;
+  const a=original[ch.from],anchor=original[ch.before];
+  if(a?.type!=='freeResearch'||a.research!==ch.id||!a.source||!anchor||ch.before<0||ch.before>=ch.from)continue;
+  if(original.slice(ch.before,ch.from+1).some(x=>x.type==='campaignContext'))continue;
+  if(original.some(x=>x.type==='collectItemReward'&&(!Number.isInteger(x.sourceIndex)||x.sourceIndex>=ch.before&&x.sourceIndex<=ch.from)))continue;
+  const key=canonical(a),dest=canonical(anchor);
+  if(original.filter(x=>canonical(x)===key).length!==1||saved.actions.filter(x=>canonical(x)===key).length!==1||
+     original.filter(x=>canonical(x)===dest).length!==1||saved.actions.filter(x=>canonical(x)===dest).length!==1)continue;
+  if(saved.actions.findIndex(x=>canonical(x)===key)>=saved.actions.findIndex(x=>canonical(x)===dest))continue;
+  movedAwards.add(ch.from);
+ }
+ const required=original.filter((a,j)=>!movable(a,rules)&&!delayed.has(j)&&!movedAwards.has(j)).map(canonical);let i=0;
  // No movable research may cross a campaign-context boundary. Compare
  // original occurrences within each exact campaign segment; extra repair
  // actions are allowed but every original occurrence must remain there.
