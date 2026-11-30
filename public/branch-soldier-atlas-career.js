@@ -373,27 +373,37 @@ function renderRow(r,f){
 function updateSelection(){$('clearSelection').textContent='선택 해제 ('+selected.size+')';$('clearSelection').disabled=!selected.size}
 function render(autoReplay=true){
  if(!isActive())return;
- const f=filter(),all=rows.map(projected);
+ const f=filter(),all=rows.map(projected),researchQuery=hasResearchQuery(f);
  const scoped=all.filter((r,i)=>keepOriginalCompleteScope(rows[i],r,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
  const filtered=filterTable(scoped,f,context()),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
- const completeRows=f.maxView!=='all'&&!f.selectedOnly?repeatComparison.filter(rawCompleteRows):rawCompleteRows;
- const useFrontier=f.maxView!=='all'&&!f.selectedOnly&&!['birthMin','birthMax'].includes(f.metric)&&dir==='desc'&&(sort==='total'||statKeys.includes(sort));
+ // Research is a path predicate, not a final-stat equivalence predicate.
+ // Never hide a different chronology behind an unresolved stronger row.
+ const completeRows=!researchQuery&&f.maxView!=='all'&&!f.selectedOnly?repeatComparison.filter(rawCompleteRows):rawCompleteRows;
+ const useFrontier=!researchQuery&&f.maxView!=='all'&&!f.selectedOnly&&!['birthMin','birthMax'].includes(f.metric)&&dir==='desc'&&(sort==='total'||statKeys.includes(sort));
  const materialView=useFrontier&&f.maxView==='material';
  const comparison=useFrontier?(materialView?materialComparisonRows(completeRows,materialIndex):maxComparisonRows(completeRows)):completeRows;
  const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
- const researchQuery=hasResearchQuery(f);
  if(researchQuery)sorted.sort((a,b)=>researchCandidateRank(a,f)-researchCandidateRank(b,f));
  const matches=groupUnifiedRows(sorted,group());
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
- $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
+ // The next batch comes from all ranked, unprocessed paths, not the
+ // currently displayed page. A page full of confirmed hits cannot
+ // prevent the search from progressing to the remaining candidates.
+ const searchBatch=researchQuery?sorted.filter(pendingResearch).slice(0,size):[];
+ $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+(researchQuery?'개 검색 후보':'개 필터 일치')+' · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
  if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
  if(researchQuery){
-  const pending=filtered.filter(r=>recordedResearch(r)===null).length;
-  $('status').append(document.createTextNode(' · 기록된 완료 조건 일치 '+fmt(filtered.length-pending)+'개 · 재생 대기 후보 '+fmt(pending)+'개 (일치 미확정)'));
-  if(pending&&!autoReplay){const btn=el('button','현재 페이지 연구경로 재생');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}
+  const pending=filtered.filter(pendingResearch).length;
+  const confirmed=filtered.filter(r=>recordedResearch(r)!==null).length;
+  $('status').append(document.createTextNode(' · 기록된 완료 조건 일치 '+fmt(confirmed)+'개 · 재생 대기 후보 '+fmt(pending)+'개 (일치 미확정) · 연구 검색 중 능력치 지배·동일효과 경로 숨김 해제'));
+  $('status').dataset.researchConfirmed=String(confirmed);
+  $('status').dataset.researchPending=String(pending);
+  if(searchBatch.length&&!autoReplay){const btn=el('button','다음 미재생 연구경로 '+fmt(searchBatch.length)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}
+ }else{
+  delete $('status').dataset.researchConfirmed;delete $('status').dataset.researchPending;
  }
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);
@@ -404,7 +414,7 @@ function render(autoReplay=true){
  renderHead();const frag=document.createDocumentFragment();
  visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(displayRow(r,f));
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
- $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(visibleReplayRows,f,generation);
+ $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(researchQuery?searchBatch:visibleReplayRows,f,generation);
 }
 for(const id of controls){
  if(checks.has(id))$(id).checked=params.get(id)==='1';
