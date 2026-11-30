@@ -23,6 +23,11 @@ const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-co
 const {tryNormalizedCareer,visibleCareerResult}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
 const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute,projectReplayedCareer}=await import('../public/soldiers/modern/logical-research-route.js');
 const {newForwardSession}=await import('../public/research-v2/forward/forward-core.js');
+const {completionEvidence}=await import('../public/soldiers/modern/research-completion-view-v6.js');
+function completionFields(history){
+ const evidence=completionEvidence(history);
+ return {completionIds:evidence.rows.flatMap(row=>row.events.filter(e=>e.ordinal!==null).map(e=>e.id)),completionUncertain:evidence.uncertain};
+}
 const modern=await loadRuntime('../../data/soldiers-modern-index.json');
 const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
 const archive=await loadOriginRows(modern,catalog);
@@ -139,7 +144,7 @@ for(const r of eligible){
   const original=await input(r);
   const result=Array.isArray(original)?tryNormalizedCareer(old,r,original,prepared,{replay:replayWithPrefix,contextual:true}):null;
   if(result){
-   rows[r.key]={...old,projection:result.careerProjection,actions:result.history.map(x=>x.step)};
+   rows[r.key]={...old,projection:result.careerProjection,actions:result.history.map(x=>x.step),...completionFields(result.history)};
    delete attempts[r.key];summary.revalidated++;if(priority(r)===0)summary.ogreAccepted++;continue;
   }
  }catch(e){if(errors.length<80)errors.push(r.key+': archived replay: '+e.message);}
@@ -197,32 +202,66 @@ async function input(r){
  if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }
+// Keep successful cheap forward replays from being starved by the first
+// expensive repair. Both lanes publish the same canonical record format.
+// A failed direct scan is not a failed repair and is never counted as one.
+summary.directScanned=0;summary.directAccepted=0;summary.directDeferred=0;
+const started=new Set(),directInputs=new Map(),directMisses=new Set();
+function begin(r){
+ if(started.has(r.key))return true;
+ if(started.size>=maxRows)return false;
+ started.add(r.key);return true;
+}
+function accept(r,result){
+ result=visibleCareerResult(result,r);
+ if(result.kind!=='conditional-replayed')return false;
+ const steps=result.history.map(x=>x.step),projection=result.careerProjection;
+ const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);
+ if(!projection||projection.origin!==r.origin||projection.body!==r.body||JSON.stringify(order)!==JSON.stringify(r.order))return false;
+ const repairChanges=result.repairChanges||[],kind=repairChanges.length?'repaired':'replayed';
+ rows[r.key]={hash:r.hash,origin:r.origin,body:r.body,order,kind,projection,actions:steps,repairChanges,...completionFields(result.history)};
+ delete attempts[r.key];summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
+ return true;
+}
+function counted(r){summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;}
+const scanMs=Math.min(60000,Math.floor(maxMs/5)),scanRows=Math.floor(maxRows/2);
 for(const r of queue){
- if(summary.attempted>=maxRows||Date.now()-start>=maxMs)break;
- summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;
+ if(summary.directScanned>=scanRows||Date.now()-start>=scanMs)break;
+ if(candidateFor(r)||attempts[r.key]||!begin(r))continue;
+ summary.directScanned++;
+ try{
+  const actions=await input(r);if(!Array.isArray(actions))continue;
+  const direct=replayWithPrefix(actions,prepared,{contextual:true});
+  if(accept(r,direct)){counted(r);summary.directAccepted++;continue;}
+  directMisses.add(r.key);
+  // Cache only a small number of original ledgers, not large world snapshots.
+  if(directInputs.size<32)directInputs.set(r.key,actions);
+ }catch(e){if(errors.length<80)errors.push(r.key+': direct scan: '+e.message);}
+}
+for(const r of queue){
+ if(Date.now()-start>=maxMs)break;
+ if(rows[r.key])continue;
+ if(!begin(r))continue;
+ counted(r);
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
-  const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
+  const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
+  if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
   const old=candidateFor(r);
-  if(old){
-   result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayWithPrefix,contextual:true});
-  }
-  if(!result){
+  if(old)result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayWithPrefix,contextual:true});
+  if(!result&&!directMisses.has(r.key)){
    const direct=replayWithPrefix(actions,prepared,{contextual:true});
-   result=direct.kind==='conditional-replayed'?direct:repairLogicalResearchRoute(actions,prepared,{contextual:true});
+   if(direct.kind==='conditional-replayed')result=direct;
   }
+  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true});
   result=visibleCareerResult(result,r);
   if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
-  const steps=result.history.map(x=>x.step),projection=result.careerProjection;
-  const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);
-  if(!projection||projection.origin!==r.origin||projection.body!==r.body||JSON.stringify(order)!==JSON.stringify(r.order)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
-  const repairChanges=result.repairChanges||[],kind=repairChanges.length?'repaired':'replayed';
-  rows[r.key]={hash:r.hash,origin:r.origin,body:r.body,order,kind,projection,actions:steps,repairChanges};
-  delete attempts[r.key];summary[kind]++;if(priority(r)===0)summary.ogreAccepted++;
+  if(!accept(r,result)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
  }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }
+summary.directDeferred=Math.max(0,started.size-summary.attempted);
 summary.accepted=Object.keys(rows).length;
 summary.coveredPairs=new Set(eligible.filter(r=>rows[r.key]).map(pair)).size;
 summary.repairedTotal=Object.values(rows).filter(r=>r.kind==='repaired').length;
