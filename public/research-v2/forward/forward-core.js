@@ -3,7 +3,7 @@ import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=202
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-event-primary-1';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
-import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261201-event-primary-1';
+import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261201-event-receipt-2';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
