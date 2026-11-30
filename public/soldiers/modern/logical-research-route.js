@@ -274,7 +274,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(requireAcquiredSpecimens&&step.type==='externalInputs'&&Object.keys(step.items||{}).length){record('외부 표본·재료 주입 없는 경로 탐색: '+Object.keys(step.items).join(', '));return false;}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
  const acquiring=new Set();
@@ -591,7 +591,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    }
    // Reuse a source-backed sequence only in the same continuous campaign.
    const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
-   const usable=!!seed&&initialGroupSeedAllowed(seed,data);
+   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens});
    const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
    const trySeed=()=>{
     if(!usable||budget)return false;
@@ -616,8 +616,10 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
 // Initial multi-goal seeds must obey the same specimen policy as a
 // single-goal route. Prefer fresh acquisition over retaining an avoidable
 // external item assumption; finite-only stock must never be injected.
-export function initialGroupSeedAllowed(seed,data){
- return Array.isArray(seed?.steps)&&reviewSeedSupply(seed.steps.map(step=>({step})),data,indexedFiniteSupply).upgradeableUnits===0;
+export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=false}={}){
+ if(!Array.isArray(seed?.steps))return false;
+ const history=seed.steps.map(step=>({step}));
+ return (!requireAcquiredSpecimens||!externalSpecimenAssumptions(history).length)&&reviewSeedSupply(history,data,indexedFiniteSupply).upgradeableUnits===0;
 }
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,stageChoiceBias=new Map(),reserveStageChoices=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
@@ -648,7 +650,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    if(!error&&!accepted.length&&!lookahead&&!stageChoiceBias.size&&!options.newSession&&
       RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256){
     const seed=RESEARCH_SEED_PACK.rows[ids[0]];
-    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data)){
+    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data,options)){
      let ok=true;for(const step of seed.steps){attempts++;if(!trial.append(step).ok){ok=false;break;}}
      if(!ok||trial.current().pendingFree||!ids.every(id=>active(trial,id))){
       while(trial.history().length)trial.undo();
@@ -805,7 +807,18 @@ export function getLogicalResearchGroups(data,groups,catalog=null){
    result={...single,scope:'research-gates-only',remaining,
     stages:[{...g,status:ready?'ready':'unresolved',from:0,to:single.history.length,remaining,
      orderCandidatesTried:1,orderCandidatesAvailableAtLeast:1,orderSearchTruncated:false}]};
-  }else result=produceLogicalResearchGroups(normalized,input);
+  }else{
+   result=produceLogicalResearchGroups(normalized,input);
+   // All multi-goal details must obey the same acquisition preference as
+   // single research targets. Retry the entire milestone sequence, not
+   // individually generated and potentially incompatible routes.
+   if(input.meta?.mod?.version==='v.o2'&&result.kind==='conditional-replayed'&&externalSpecimenAssumptions(result.history).length){
+    const strict=produceLogicalResearchGroups(normalized,input,{requireAcquiredSpecimens:true,maxTotalAttempts:1400,maxTotalVisits:4000,maxAttempts:350,maxVisits:1200,maxStageChoiceRetries:1});
+    if(strict.kind==='conditional-replayed'&&!externalSpecimenAssumptions(strict.history).length){
+     result={...strict,specimenSearch:{attempted:true,selected:true}};
+    }else result={...result,specimenSearch:{attempted:true,selected:false,reason:strict.reason||'외부 표본 없이 전체 연구 요구를 충족하는 경로 미발견'}};
+   }
+  }
   if(cache.groups.size>=32)cache.groups.delete(cache.groups.keys().next().value);
   cache.groups.set(key,result);
  }
