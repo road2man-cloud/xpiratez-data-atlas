@@ -1014,13 +1014,13 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
 // Move an existing deterministic lab action before its first unmet gate.
 // Never cross a campaign-context boundary, move a draw or delete an action.
 // Accept only a complete replay, not a sorted dependency list.
-export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=32,maxMoves=8}={}){
+export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=32,maxMoves=8,returnProgress=false}={}){
  if(!Array.isArray(actions))return null;
  const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
- const safe=a=>{const r=rules[a?.id];return a?.type==='research'&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;};
+ const safe=a=>plainMovableResearch(a,rules);
  const reverse=researchMethodIndex(rules);
  let sequence=actions.map((action,index)=>({action,index})),changes=[],trials=0;
- let result=replayLogicalResearchRoute(actions,data,{contextual});
+ let result=replayLogicalResearchRoute(actions,data,{contextual});const initialAt=result.failedAt||0;
  for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
   const at=result.failedAt-1,step=sequence[at]?.action;
   if(!step||at<0)break;
@@ -1038,7 +1038,7 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
    if(sequence.slice(0,j).some(x=>x.action.type==='research'&&x.action.id===candidate.action.id))continue;
    const next=sequence.slice();next.splice(j,1);next.splice(at,0,candidate);trials++;
    const replay=replayLogicalResearchRoute(next.map(x=>x.action),data,{contextual});
-   if(replay.kind==='conditional-replayed')return {...replay,scope:'repaired-ledger',repairChanges:[...changes,{kind:'moved',id:candidate.action.id,from:candidate.index,before:sequence[at].index}],repairActions:next.map(x=>x.action)};
+   if(replay.kind==='conditional-replayed')return {...replay,scope:'repaired-ledger',repairChanges:[...changes,{kind:'moved',id:candidate.action.id,from:candidate.index,before:sequence[at].index}],repairActions:next.map(x=>x.action),originalPositions:next.map(x=>x.index)};
    // A move may unlock another unmet gate at the same original action.
    // Require the moved action itself to have succeeded.
    if(replay.failedAt>at+1&&(!best||replay.failedAt>best.replay.failedAt))best={next,replay,candidate};
@@ -1047,13 +1047,14 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
   changes.push({kind:'moved',id:best.candidate.action.id,from:best.candidate.index,before:sequence[at].index});
   sequence=best.next;result=best.replay;
  }
+ if(returnProgress&&changes.length&&(result.failedAt||0)>initialAt)return {...result,scope:'repaired-ledger',repairChanges:changes,repairActions:sequence.map(x=>x.action),originalPositions:sequence.map(x=>x.index)};
  return null;
 }
 
 // Recover the research window that actually closed in the replay, including
 // closures caused by automatic research. Do not infer a closure from an edge
 // alone. Never reorder recruits, transformations, events or random grants.
-export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4}={}){
+export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4,returnProgress=false}={}){
  if(!Array.isArray(actions)||!actions.length)return null;
  const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
  const reverse=researchMethodIndex(rules);
@@ -1083,7 +1084,7 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
  }
  const sequence=actions.map((action,index)=>({action,index}));
  const seen=new Set([sequence.map(x=>x.index).join(',')]);let trials=0;
- let beam=[{sequence,result:initial,changes:[]}];
+ let beam=[{sequence,result:initial,changes:[]}],best=null;
  for(let depth=0;depth<maxMoves&&beam.length&&trials<maxTrials;depth++){
   const nextBeam=[];
   for(const state of beam){
@@ -1110,15 +1111,19 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
     const key=candidate.map(x=>x.index).join(',');if(seen.has(key))continue;seen.add(key);trials++;
     const steps=candidate.map(x=>x.action),result=replay(steps,data,{contextual});
     const changes=[...state.changes,{kind:'moved',id:moved.action.id,from:moved.index,before:candidate[to+1]?.index??actions.length,closureAt:seq[cut]?.index,reason:why}];
-    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger'};
+    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger',originalPositions:candidate.map(x=>x.index)};
     // Keep bounded alternative branches, including equal-length prefixes
     // when two independent closures must be postponed together.
-    if(result.failedAt>=at&&result.history?.length>=at-1)nextBeam.push({sequence:candidate,result,changes});
+    if(result.failedAt>=at&&result.history?.length>=at-1){
+     const trial={sequence:candidate,result,changes};nextBeam.push(trial);
+     if((result.failedAt||0)>(initial.failedAt||0)&&(!best||result.failedAt>best.result.failedAt))best=trial;
+    }
    }
   }
   nextBeam.sort((a,b)=>(b.result.failedAt||0)-(a.result.failedAt||0)||a.changes.length-b.changes.length);
   beam=nextBeam.slice(0,beamWidth);
  }
+ if(returnProgress&&best)return {...best.result,scope:'repaired-ledger',repairChanges:best.changes,repairActions:best.sequence.map(x=>x.action),originalPositions:best.sequence.map(x=>x.index)};
  return null;
 }
 
@@ -1151,13 +1156,16 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
+ const reorderCandidates=[];
  try{
-  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original});
-  if(recovered)return recovered;
+  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original,returnProgress:true});
+  if(recovered?.kind==='conditional-replayed')return recovered;
+  if(recovered)reorderCandidates.push(recovered);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
-  const moved=repairDeferredResearch(actions,data,{contextual});
-  if(moved)return moved;
+  const moved=repairDeferredResearch(actions,data,{contextual,returnProgress:true});
+  if(moved?.kind==='conditional-replayed')return moved;
+  if(moved)reorderCandidates.push(moved);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
@@ -1173,7 +1181,19 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  try{
   const stateful=repairCareerGateAlternatives(actions,data,{contextual});
   if(stateful.kind==='conditional-replayed')return stateful;
-  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))return stateful;
+  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))partial=stateful;
+  // Continue a complete reordered ledger, never a truncated prefix.
+  // A later independent gate must not discard an earlier valid order repair.
+  reorderCandidates.sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
+  for(const reordered of reorderCandidates.slice(0,1)){
+   const positions=reordered.originalPositions,steps=reordered.repairActions;
+   if(!Array.isArray(steps)||!Array.isArray(positions)||positions.length!==actions.length||steps.length!==actions.length||new Set(positions).size!==actions.length||!positions.every((j,i)=>Number.isInteger(j)&&j>=0&&j<actions.length&&steps[i]===actions[j]))continue;
+   const combined=repairCareerGateAlternatives(steps,data,{contextual,maxRetries:1});
+   if(combined.kind!=='conditional-replayed')continue;
+   const originalIndex=i=>i===steps.length?actions.length:positions[i];
+   const extra=combined.repairChanges.map(change=>({...change,...(Number.isInteger(change.from)?{from:originalIndex(change.from)}:{}),...(Number.isInteger(change.before)?{before:originalIndex(change.before)}:{})}));
+   return {...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+  }
   return {...partial,repairReason:stateful.reason};
  }catch(e){return {...partial,repairReason:String(e.message||e)};}
 }
@@ -1201,7 +1221,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  host.dataset.logicalResearchStatus=result.kind;
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
- if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
+ if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.choiceRetry?.selectedAlternative)el(host,'p','이전 해금 방식 또는 무료 지급 후보를 변경하여 동일 시작 상태부터 다시 재생했습니다.');
  if(result.crossStageRetry?.selected)el(host,'p','동일 단계 및 후속 연구 요구의 폐쇄 위험을 고려해 처음부터 다시 재생한 경로입니다.');

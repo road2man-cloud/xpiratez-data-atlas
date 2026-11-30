@@ -1,4 +1,4 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261201-canonical-target-1';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261201-unified-repair-5';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
