@@ -1,12 +1,12 @@
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-event-timeline-5';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-supply-2';
 import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
-const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward']);
+const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
 import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=20261130-context-transform-1';
 const contextTypes=new Set(['recruit','transform','equip',...CAREER_CONTEXT_TYPES]);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);

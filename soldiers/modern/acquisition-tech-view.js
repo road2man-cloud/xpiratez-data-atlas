@@ -17,7 +17,7 @@ const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261130-gate-repair-6');
+  const engine=await import('./logical-research-route.js?v=20261130-shared-route-cache-1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);

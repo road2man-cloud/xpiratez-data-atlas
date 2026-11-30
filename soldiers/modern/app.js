@@ -1303,7 +1303,7 @@ function mountOriginChronology(details,steps){
   const run=()=>{
     if(!details.open||started||!output.isConnected)return;
     started=true;output.dataset.logicalResearchStatus='loading';output.textContent='선택한 원장의 공통 시간순 재생 중…';
-    import('./logical-research-route.js?v=20261130-context-transform-1').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
+    import('./logical-research-route.js?v=20261130-shared-route-cache-1').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
       if(!output.isConnected)return;
       const data=prepareForwardData(DATA,CATALOG);
       const result=repairLogicalResearchRoute(steps,data,{contextual:true});
@@ -1316,13 +1316,13 @@ function mountTrainingResearch(detail,training){
   const output=detail.querySelector('[data-training-chronology-output]');
   if(!output)return;
   output.dataset.logicalResearchStatus='loading';
-  import('./logical-research-route.js?v=20261130-context-transform-1').then(({mountLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=20261130-shared-route-cache-1').then(({mountLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     mountLogicalResearchRoute(output,DATA,[{label:(training.koName||training.id)+' 직접 요구 연구',ids:training.requires||[]}],name,CATALOG);
   }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
 }
 function showLogicalResearchOutput(output,id){
-  import('./logical-research-route.js?v=20261130-context-transform-1').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=20261130-shared-route-cache-1').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     const {result,rules}=getLogicalResearchRoute(DATA,id,CATALOG);
     renderLogicalResearchRoute(output,result,name,rules);
