@@ -381,4 +381,40 @@ test("wrong soldier armor cannot be equipped",()=>{
     {type:"equip",soldier:"S",armor:"P_ONLY"}],r);
   assert.equal(result.kind,"blocked");
 });
+
+// Direct engine order regressions: base inventory settlement, then bonus and
+// its queue, then source and source lookup. No extra lab start for direct grants.
+test("consumed sample cannot feed the source's automatic queue",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,needItem:true,neededItem:"I",destroyItem:true},ZERO:{cost:0,dependencies:["SOURCE"],needItem:true,neededItem:"I"}}};
+  const result=verifyCampaignSequence(world({items:{I:1},activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"SOURCE"}],data);
+  assert(result.world.researched.has("SOURCE"));assert.equal(result.world.items.I,0);assert(!result.world.researched.has("ZERO"));
+});
+test("returnsItem restores a held specimen before the automatic queue",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,needItem:true,neededItem:"I",destroyItem:true,returnsItem:true},ZERO:{cost:0,dependencies:["SOURCE"],needItem:true,neededItem:"I"}}};
+  const result=verifyCampaignSequence(world({items:{I:1},activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"SOURCE"}],data);
+  assert.equal(result.world.items.I,1);assert(result.world.researched.has("ZERO"));
+});
+test("sample is settled before a free award, not a second time at source finish",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,needItem:true,neededItem:"I",destroyItem:true,getOneFree:["GIFT"]},GIFT:{cost:5},ZERO:{cost:0,dependencies:["GIFT"],needItem:true,neededItem:"I"}}};
+  const result=verifyCampaignSequence(world({items:{I:1},activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"GIFT"}],data);
+  assert.equal(result.world.items.I,0);assert(result.world.researched.has("SOURCE"));assert(result.world.researched.has("GIFT"));assert(!result.world.researched.has("ZERO"));
+});
+test("source lookup still executes when a preceding free award disables its source",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,lookup:"LOOK",getOneFree:["GIFT"]},GIFT:{cost:5,disables:["SOURCE"]},LOOK:{cost:5}}};
+  const result=verifyCampaignSequence(world({activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"GIFT"}],data,{includeChronology:true});
+  assert(result.world.disabled.has("SOURCE"));assert(!result.world.researched.has("SOURCE"));assert(result.world.researched.has("LOOK"));
+  assert.deepEqual(result.chronology[1].map(e=>e.kind),["complete","source-blocked","complete"]);
+});
+test("existing lookup reruns protected unlock after the new guard",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,lookup:"OLD"},OLD:{cost:5,unlocks:["SECRET"]},SECRET:{cost:0,requires:["SOURCE"],dependencies:["OLD"]}}};
+  const result=verifyCampaignSequence(world({researched:new Set(["OLD"]),activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"SOURCE"}],data,{includeChronology:true});
+  assert(result.world.researched.has("SECRET"));
+  assert(result.chronology[0].some(e=>e.id==="OLD"&&e.kind==="repeat"));
+});
+test("failed laboratory start preserves all sample stock",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,needItem:true,neededItem:"I",destroyItem:true,dependencies:["LOCK"]},LOCK:{cost:5}}};
+  const result=verifyCampaignSequence(world({items:{I:1}}),[{type:"research",id:"SOURCE"}],data);
+  assert.equal(result.kind,"blocked");assert.equal(result.world.items.I,1);
+});
+
 console.log(JSON.stringify({result:"PASS",tests}));

@@ -101,16 +101,8 @@ export function applyOriginWitnessStep(input,step,data){
     const result=verifyCampaignSequence(world,[step],data,{includeChronology:true});
     if(result.trace?.length!==1||result.trace[0].kind!=='applied')
       throw Error(result.trace?.at(-1)?.reason?.join('; ')||result.message||'기존 재생기에서 승인되지 않음');
-    // OXCE consumes a destroyItem sample when its laboratory project starts.
-    // The legacy completion verifier validates the sample but does not deduct
-    // it; this wrapper accounts for the one consumption, not for free grants.
-    if(step.type==='research'||step.type==='repeatResearch'){
-      const r=data.researchRules[step.id];
-      if(r.needItem&&r.destroyItem){const id=r.neededItem||step.id;
-        if(own(result.world.items,id)<1)throw Error('연구 표본 소모 부족: '+id);
-        result.world.items[id]--;
-      }
-    }
+    // Sample settlement belongs to the common campaign completion action.
+    // Do not deduct here: the queue has already seen the settled inventory.
     return {ok:true,world:result.world,chronology:result.chronology?.[0]||[],notes:result.trace[0].notes||[],
       assumed:result.kind==='conditional'||step.type==='advanceMonth'};
   }catch(error){return {ok:false,world:input,reason:error.message};}

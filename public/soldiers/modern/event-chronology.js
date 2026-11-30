@@ -249,7 +249,7 @@ export function researchStep(state,id,rules={},options={}){
   if(completed.has(id)){
     if(method==="research"&&!options.repeatableProof&&!options.labAvailabilityObserved)
       return {kind:"conditional",reason:["완료된 연구의 재실행 가능성은 실제 연구실 표시 또는 반복 연구 증거가 필요: "+id],state};
-    if(method!=="research"&&!(options.resolveBaseFree===true&&options.repeatableProof===true))return {kind:"conditional",
+    if(method!=="research"&&!(options.resolveBaseFree===true&&options.repeatableProof===true)&&options.directFinish!==true)return {kind:"conditional",
       reason:["이미 완료된 연구의 이벤트/보상 반복 실행 근거 미증명: "+id],state};
     for(const enable of arr(rule.reenables))disabled.delete(enable);
     return {kind:"applied",reason:[],repeatRun:true,

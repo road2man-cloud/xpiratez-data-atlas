@@ -58,18 +58,31 @@ function completionEvent(id,rule,{method,source=null,kind="complete",conditional
 function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential};}
 function grantResearch(world,id,data,method="research",options={}){
   const rule=data.researchRules?.[id];
+  let labResult=null;const sampleNotes=[];
   // Base-lab completions select their getOneFree BEFORE addFinishedResearch.
   // The engine pays the free topic and its zero-cost queue before finishing
   // the source. Keep the source uncommitted until the free outcome is supplied.
   // Event and mission paths instead select after source completion.
   if(method==="research"&&!options.resolveBaseFree){
-    const result=researchStep(world,id,data.researchRules||{},{method,...options});
-    if(result.kind!=="applied")return fail(result.kind,result.reason);
+    labResult=researchStep(world,id,data.researchRules||{},{method,...options});
+    if(labResult.kind!=="applied")return fail(labResult.kind,labResult.reason);
+    // The combined start/finish action must settle the held sample BEFORE
+    // the first free/core addFinishedResearch call sees base inventory.
+    // ResearchInfoState reserves it at start; Base::removeResearch returns
+    // returnsItem specimens before GeoscapeState selects getOneFree.
+    if(rule.needItem&&rule.destroyItem&&!rule.returnsItem){
+      const item=rule.neededItem||id;
+      if(own(world.items,item)<1)return fail("blocked","연구 표본 소모 부족: "+item);
+      world.items[item]=own(world.items,item)-1;
+      sampleNotes.push("무료 지급·자동 연구 처리 전 표본 소모: "+item+" ×1 (시체 반환 옵션 별도 미모델링)");
+    }else if(rule.needItem&&rule.returnsItem){
+      sampleNotes.push("연구 완료 시 표본 반환: "+(rule.neededItem||id)+" ×1 · 순재고 유지");
+    }
     const bonusBefore=availableFreeCandidates(rule,world);
     if(bonusBefore.length){
       world.pendingFree={source:id,choices:bonusBefore,
         sequential:rule?.sequentialGetOneFree===true,phase:"before-source"};
-      return {kind:"applied",assumed:false,chronology:[pendingEvent(id,world.pendingFree)],notes:[
+      return {kind:"applied",assumed:false,chronology:[pendingEvent(id,world.pendingFree)],notes:[...sampleNotes,
         "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 "+bonusBefore.join(", ")]};
     }
   }
@@ -80,13 +93,13 @@ function grantResearch(world,id,data,method="research",options={}){
   const beforeResearch={researched:new Set(world.researched),disabled:new Set(world.disabled),
     items:world.items,baseFunctions:world.baseFunctions,
     activeResearch:world.activeResearch};
-  const result=researchStep(world,id,data.researchRules||{},{method,...options});
+  const result=labResult||researchStep(world,id,data.researchRules||{},{method,...options});
   if(result.kind!=="applied")return fail(result.kind,result.reason);
   world.researched=result.state.researched;world.disabled=result.state.disabled;
   // A candidate cascade is never a witness by itself. Replay only when the
   // caller attests a complete same-base snapshot, and refuse truncated queues,
   // unknown active projects and random free-result chains.
-  const autoNotes=[];
+  const autoNotes=[...sampleNotes];
   const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)})];
   let autoAssumed=false;
   const speculativeAuto=world.autoZeroScenario===true;
@@ -138,27 +151,14 @@ function grantResearch(world,id,data,method="research",options={}){
       }
     }
   }
-  // OXCE lab/event/mission code explicitly completes a directly rewarded
-  // topic's getLookup() AFTER that topic's cascade. Auto-queued zero-cost
-  // topics do not automatically execute lookup; lookup-of-lookup is omitted.
-  const lookup=rule?.lookup;
-  if(lookup&&options.skipLookup!==true){
-    if(!data.researchRules?.[lookup])
-      return fail("unknown","원천 연구 "+id+"의 lookup 규칙 누락: "+lookup);
-    if(world.disabled.has(lookup)){
-      autoNotes.push("lookup "+lookup+"은 현재 폐쇄 상태여서 엔진에서 완료를 거부함");
-    }else if(world.researched.has(lookup)){
-      // An already discovered lookup may still re-enable or unlock research.
-      // Never claim this unmodeled repeat is a certified world state.
-      autoAssumed=true;
-      autoNotes.push("이미 완료된 lookup "+lookup+"의 재실행·보호 해금은 미검증");
-    }else{
-      const extra=grantResearch(world,lookup,data,"free",{skipLookup:true,chronologyMethod:"lookup",chronologySource:id});
-      if(extra.kind!=="applied")return extra;
-      autoAssumed ||= extra.assumed===true;
-      chronology.push(...arr(extra.chronology));
-      autoNotes.push("OXCE lookup 후속 연구: "+id+" → "+lookup,...arr(extra.notes));
-    }
+  // A lookup is a separate explicit addFinishedResearch call even when the
+  // topic was previously discovered. No lookup-of-lookup or extra free draw.
+  if(options.skipLookup!==true){
+    const extra=finishResearchLookup(world,id,data);
+    if(extra.kind!=="applied")return extra;
+    autoAssumed ||= extra.assumed===true;
+    chronology.push(...arr(extra.chronology));
+    autoNotes.push(...arr(extra.notes));
   }
   // Base lab selects getOneFree BEFORE the source/lookup, while event/mission
   // selects AFTER both source and lookup have finished.
@@ -170,6 +170,17 @@ function grantResearch(world,id,data,method="research",options={}){
   if(world.pendingFree)chronology.push(pendingEvent(id,world.pendingFree));
   return {kind:"applied",assumed:autoAssumed,chronology,notes:[...autoNotes,...(freeCandidates.length?
     ["이벤트·임무 원천·lookup 완료 후 무료 연구 후보 "+freeCandidates.join(", ")]:[])]};
+}
+function finishResearchLookup(world,id,data){
+  const lookup=data.researchRules?.[id]?.lookup;
+  if(!lookup)return {kind:"applied",notes:[],chronology:[]};
+  if(!data.researchRules?.[lookup])return fail("unknown","원천 연구 "+id+"의 lookup 규칙 누락: "+lookup);
+  if(world.disabled.has(lookup))return {kind:"applied",chronology:[],notes:["lookup "+lookup+"은 현재 폐쇄 상태여서 엔진에서 완료를 거부함"]};
+  const old=world.researched.has(lookup);
+  const result=grantResearch(world,lookup,data,"free",{skipLookup:true,directFinish:true,chronologyMethod:"lookup",chronologySource:id});
+  if(result.kind!=="applied")return result;
+  return {...result,assumed:old||result.assumed===true,notes:[
+    (old?"OXCE lookup 재실행: ":"OXCE lookup 후속 연구: ")+id+" → "+lookup,...arr(result.notes)]};
 }
 function repeatResearch(world,step,data){
   const rule=data.researchRules?.[step.id];
@@ -185,13 +196,6 @@ function repeatResearch(world,step,data){
     return fail('blocked','현재 해금되어 남아 있는 무료 연구 보상 또는 보호 해금이 없음');
   // OXCE retains completed topics with unclaimed available free research
   // OR undiscovered protected unlocks. Reuse the existing zero queue on rerun.
-  const lookup=rule.lookup&&rule.lookup!==step.id?data.researchRules?.[rule.lookup]:null;
-  const safeExistingLookup=!rule.lookup||rule.lookup===step.id||
-    (lookup&&world.researched.has(rule.lookup)&&!world.disabled.has(rule.lookup)&&
-      !arr(lookup.reenables).length&&!arr(lookup.unlocks).length&&
-      !arr(lookup.getOneFree).length&&!Object.keys(lookup.getOneFreeProtected||{}).length);
-  if(!safeExistingLookup)
-    return fail('conditional','재완료 보호 해금·lookup 부수효과는 별도 증거 필요');
   const result=grantResearch(world,step.id,data,'research',{repeatableProof:true});
   if(result.kind!=='applied')return result;
   return {...result,assumed:true,notes:[...arr(result.notes),
@@ -286,25 +290,19 @@ function freeResearch(world,step,data){
       chronology.push({kind:"source-blocked",id:token.source,source:step.research,conditional:true,
         reason:"선지급 보상 이후 원천 연구가 폐쇄되어 신규 완료되지 않았습니다."});
       assumed=true;
-    }else if(world.researched.has(token.source)){
-      // The free award precedes addFinishedResearch even on repeated lab runs.
-      // Reapply only the supported closure/reopen/zero-queue effects, not
-      // first-discovery flags or a second lab-start gate.
-      if(remainingProtectedUnlocks(source,data.researchRules,world).length||arr(source.reenables).length){
-        const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,repeatableProof:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
-        if(core.kind!=="applied")return core;
-        notes.push(...arr(core.notes));chronology.push(...arr(core.chronology));
-      }else notes.push("무료 보상에서 원천 연구가 이미 완료됨: 재완료 보호 해금은 별도 검증 필요");
-      assumed=true;
+      // GeoscapeState still calls addFinishedResearch(source.lookup) even
+      // when the source's own completion was rejected by the disabled gate.
+      const lookup=finishResearchLookup(world,token.source,data);
+      if(lookup.kind!=="applied")return lookup;
+      assumed ||= lookup.assumed===true;
+      notes.push(...arr(lookup.notes));chronology.push(...arr(lookup.chronology));
     }else{
-      // Completion was validated as an actual lab project at the previous
-      // action. The engine does not recheck lab availability AFTER a reward;
-      // use direct finish rather than fabricating a second research start.
-      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
+      // Laboratory entry, sample and facility checks were settled before
+      // the reward. Finish the source directly, including discovered reruns.
+      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,directFinish:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
       if(core.kind!=="applied")return core;
       assumed ||= core.assumed===true;
-      notes.push(...arr(core.notes));
-      chronology.push(...arr(core.chronology));
+      notes.push(...arr(core.notes));chronology.push(...arr(core.chronology));
     }
   }
   return {kind:"applied",assumed,notes,chronology};
