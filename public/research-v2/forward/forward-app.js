@@ -1,7 +1,7 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-shared-prefix-award-1';
+import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-continue-prefix-1';
 import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
 import {loadRuntime} from '../../db-runtime.js';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-event-primary-1';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-map-condition-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
 import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-5';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
@@ -17,6 +17,7 @@ const label=id=>name(id)+' · '+id;
 const key=c=>JSON.stringify(c.step);
 function setMessage(s){$('message').textContent=s;}
 function advance(step){
+  if(canonicalBusy)return false;
   if(guide){setMessage('등록 경로 안내 중에는 다음 등록 단계 또는 안내 종료를 선택하세요.');return false;}
   const before=new Set(forwardCandidates(index,session.current()).map(key));
   const result=session.append(step);
@@ -100,7 +101,8 @@ function render(){
   const itemRewards=(session.itemRewards?.()||[]).filter(r=>compatible(r.step)),frontier=forwardCandidates(index,w).filter(c=>compatible(c.step));
   $('summary').textContent='원본 연구 '+Object.keys(index.rules).length+'개 · 현재 완료 '+w.researched.size+'개 · 배제 '+w.disabled.size+'개 · '+history.length+'단계 · '+w.month+'개월차';
   $('pending').textContent=w.pendingFree?'무료 연구 지급을 먼저 처리해야 다음 단계로 진행할 수 있습니다: '+label(w.pendingFree.source):'연구를 한 단계씩 진행하면 아래 후보가 다시 계산됩니다.';
-  $('undo').disabled=!history.length;
+  $('undo').disabled=!history.length||canonicalBusy;
+  $('continue-target').disabled=!history.length||!!guide||canonicalBusy;
   $('guide-next').disabled=!guide?.next();$('guide-stop').disabled=!guide;
   $('guide-status').textContent=guide?'등록 경로 '+guide.cursor()+'/'+guide.route.steps.length+' · 다음: '+(guide.next()?stepLabel(guide.next()):'마지막 단계 도달'):'등록 경로를 선택하면 연구·모집·제조 등 원래 시간순 단계가 안내됩니다.';
   $('difficulty').disabled=history.length>0;$('set-difficulty').disabled=history.length>0;
@@ -147,7 +149,7 @@ async function runCanonicalTarget(value,{initial=false}={}){
  const id=exactTarget(value);
  if(!id){setMessage('목표 연구를 하나로 특정할 수 없습니다. 정확한 연구명 또는 내부 ID를 입력하세요.');return false;}
  if(!initial&&session.history().length&&!confirm('현재 진행 이력을 대체하고 공통 엔진으로 게임 시작부터 재생할까요?'))return false;
- canonicalBusy=true;$('canonical-target').disabled=true;
+ canonicalBusy=true;$('canonical-target').disabled=true;$('continue-target').disabled=true;$('undo').disabled=true;
  setMessage('공통 순방향 연구경로 계산 중: '+label(id));
  await new Promise(resolve=>setTimeout(resolve,0));
  try{
@@ -173,10 +175,34 @@ async function runCanonicalTarget(value,{initial=false}={}){
   $('history-heading').scrollIntoView({block:'start'});
   return ready;
  }catch(e){setMessage('목표 연구 경로 생산 실패: '+e.message);return false;}
- finally{canonicalBusy=false;$('canonical-target').disabled=false;}
+ finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;renderBranches(session.chronologicalHistory());}
+}
+async function runCurrentTarget(value){
+ if(canonicalBusy||guide||!session.history().length)return false;
+ const id=exactTarget(value);
+ if(!id){setMessage('정확한 목표 연구명 또는 내부 ID를 입력하세요.');return false;}
+ const start=session,input=index.data;
+ canonicalBusy=true;$('canonical-target').disabled=true;$('continue-target').disabled=true;$('undo').disabled=true;
+ setMessage('현재 분기에 이어 목표 연구 계산 중: '+label(id));
+ await new Promise(resolve=>setTimeout(resolve,0));
+ try{
+  if(session!==start||guide)throw Error('계산 시작 전 분기가 변경되었습니다.');
+  const r=continueLogicalResearchRoute(start,input,id);
+  if(!r.ok){const msg='현재 분기 목표 미해결: '+label(id)+' · '+r.reason+' · 기존 '+r.prefixLength+'단계 보존';setMessage(msg);$('canonical-result').textContent=msg;return false;}
+  if(r.appended)saveBranch();
+  activateBranch(r.session,input,'현재 분기에서 목표 활성 상태 도달: '+label(id));
+  $('target-search').value=id;
+  const external=externalSpecimenAssumptions(session.chronologicalHistory()).filter(x=>x.index>r.prefixLength);
+  const msg='현재 분기 '+r.prefixLength+'단계 유지 · '+r.appended+'단계 추가 · '+label(id)+' 활성 상태 도달 (조건부 재생, 실제 게임 인증 아님)'+
+   (external.length?' · 새 외부 실물 확보 가정: '+external.map(x=>label(x.id)+' ×'+x.count).join(' / '):'');
+  setMessage(msg);$('canonical-result').textContent=msg;
+  $('history-heading').scrollIntoView({block:'start'});
+  return true;
+ }catch(e){setMessage('현재 분기 목표 계산 실패: '+e.message);return false;}
+ finally{canonicalBusy=false;$('canonical-target').disabled=false;$('undo').disabled=!session.history().length;$('continue-target').disabled=!session.history().length||!!guide;renderBranches(session.chronologicalHistory());}
 }
 function beginGuide(route){
-  if(!route)return false;
+  if(canonicalBusy||!route)return false;
   if(session.history().length&&!confirm('현재 진행 이력을 대체하고 연구 0개부터 안내할까요?'))return false;
   guide=guideRegisteredRoute(boundData,route);session=guide.session;index=makeForwardIndex(boundData);newly=new Set();
   return true;
@@ -233,6 +259,7 @@ async function init(){
   if(primary){$('controls').prepend(primary);const filters=$('live-research-controls');if(filters)primary.insertBefore(filters,$('canonical-research-root-tree'));}
   $('controls').append(evidence);
   mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
+    if(canonicalBusy)return false;
     if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
     session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
     render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
@@ -240,10 +267,10 @@ async function init(){
   }});
   for(const id of ['query','kind'])$(id).addEventListener('input',()=>{limit=80;render();});
   $('more').onclick=()=>{limit+=80;render();};
-  $('undo').onclick=()=>{if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
+  $('undo').onclick=()=>{if(canonicalBusy)return;if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
   $('set-difficulty').onclick=()=>advance({type:'campaignContext',difficulty:Number($('difficulty').value),assumption:true});
   $('advance-month').onclick=()=>advance({type:'advanceMonth',month:Number($('month').value),assumeContinuity:true});
-  $('import-button').onclick=()=>{try{
+  $('import-button').onclick=()=>{if(canonicalBusy)return;try{
     const next=restoreForwardSession(boundData||data,JSON.parse($('import').value));session=next;guide=null;
     index=makeForwardIndex(boundData||data);newly=new Set();render();setMessage('경로 전체를 시작부터 시간순 재생했습니다.');
   }catch(e){setMessage('가져오기 거부: '+e.message);}};
@@ -282,6 +309,7 @@ async function init(){
   $('guide-stop').onclick=()=>{guide=null;render();setMessage('안내 종료. 현재 재생 상태에서 자유 탐색을 계속할 수 있습니다.');};
   $('target-search').addEventListener('input',()=>{showCanonicalMatches();showTargets();});
   $('canonical-target').onclick=()=>void runCanonicalTarget($('target-search').value);
+  $('continue-target').onclick=()=>void runCurrentTarget($('target-search').value);
   if(targetParam){$('target-search').value=targetParam;showCanonicalMatches();void runCanonicalTarget(targetParam,{initial:true});}
   $('copy').onclick=()=>{ $('export').select();navigator.clipboard?.writeText($('export').value).catch(()=>{}); };
 }

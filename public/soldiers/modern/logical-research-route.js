@@ -8,7 +8,7 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-map-condition-1';
+import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-map-condition-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js?v=20261201-map-condition-1';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -282,6 +282,17 @@ export function produceLogicalResearchRoute(target,data,options={}){
  },options);
  if(result.kind!=='conditional-replayed')reset();
  return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
+}
+
+// Continue an accepted ledger using the canonical planner on a replayed copy.
+export function continueLogicalResearchRoute(current,data,target,options={}){
+ const trial=restoreForwardSession(data,current.exportRoute());
+ const prefixLength=trial.history().length;
+ const result=produceLogicalResearchRoute(target,data,{...options,newSession:()=>trial,trustedForwardSession:true});
+ const w=trial.current();
+ if(result.kind!=='conditional-replayed'||!w.researched.has(target)||w.disabled.has(target)||w.pendingFree)
+  return {ok:false,reason:result.reason||'목표 활성 상태 미해결',result,prefixLength,appended:0};
+ return {ok:true,session:trial,result,prefixLength,appended:trial.history().length-prefixLength};
 }
 
 function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false}={}){
@@ -771,7 +782,8 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    return false;
   }finally{visiting.delete(id);}
  }
- const complete=ensure(target)&&active(target)&&!session.current().pendingFree;
+ // Resolve a continued prefix's pending mandatory award before any other action.
+ const complete=(!session.current().pendingFree||drain(target))&&ensure(target)&&active(target)&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
  return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,remaining:complete?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
 }
