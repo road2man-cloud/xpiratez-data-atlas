@@ -1,0 +1,352 @@
+{
+  "version": "V77",
+  "sourceV76GitBlob": "35722127b277160c081da52c1b6b7ca123d888e3",
+  "triangles": 2100,
+  "vertices": 1116,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 550260,
+  "handPrimitiveTriangles": [
+    22,
+    26
+  ],
+  "bodyTriangles": [
+    1888,
+    1884
+  ],
+  "handPrimitiveVertices": [
+    19,
+    21
+  ],
+  "bodyVertices": [
+    951,
+    949
+  ],
+  "thumbReports": [
+    {
+      "side": "L",
+      "sourceFace": 14,
+      "newVertex": 19,
+      "baseMm": [
+        600.0409489870071,
+        -18.980000391602516,
+        939.3264871835709
+      ],
+      "positionMm": [
+        602.5997026081823,
+        -41.771973841842126,
+        937.6005885336797
+      ],
+      "reliefMm": 23,
+      "joints": [
+        26,
+        33,
+        39,
+        0
+      ],
+      "weights": [
+        0.25,
+        0.15,
+        0.6,
+        0
+      ],
+      "restShiftMm": 0.000051833543180642436,
+      "initialRestShiftMm": 0.000051833543180642436,
+      "newTriangles": [
+        [
+          9,
+          8,
+          19
+        ],
+        [
+          8,
+          12,
+          19
+        ],
+        [
+          12,
+          9,
+          19
+        ]
+      ]
+    },
+    {
+      "side": "R",
+      "sourceFace": 20,
+      "newVertex": 20,
+      "baseMm": [
+        -599.9239987134933,
+        -19.048790782690048,
+        938.5706025362015
+      ],
+      "positionMm": [
+        -601.9775863562885,
+        -38.86441856792216,
+        936.8032108788442
+      ],
+      "reliefMm": 20,
+      "joints": [
+        24,
+        30,
+        36,
+        0
+      ],
+      "weights": [
+        0.25,
+        0.15,
+        0.6,
+        0
+      ],
+      "restShiftMm": 0.000008797895133627127,
+      "initialRestShiftMm": 0.000008797895133627127,
+      "newTriangles": [
+        [
+          17,
+          15,
+          20
+        ],
+        [
+          15,
+          14,
+          20
+        ],
+        [
+          14,
+          17,
+          20
+        ]
+      ]
+    }
+  ],
+  "seam": [
+    {
+      "handVertex": 9,
+      "bodyVertex": 273,
+      "gapBeforeMm": 0,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 10,
+      "bodyVertex": 272,
+      "gapBeforeMm": 0,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 11,
+      "bodyVertex": 275,
+      "gapBeforeMm": 0,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 12,
+      "bodyVertex": 276,
+      "gapBeforeMm": 0,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 13,
+      "bodyVertex": 382,
+      "gapBeforeMm": 0.9580009861798299,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 14,
+      "bodyVertex": 381,
+      "gapBeforeMm": 0.10305661774420627,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 17,
+      "bodyVertex": 383,
+      "gapBeforeMm": 2.229150192608808,
+      "gapAfterMm": 0
+    },
+    {
+      "handVertex": 18,
+      "bodyVertex": 384,
+      "gapBeforeMm": 0.5100899385259282,
+      "gapAfterMm": 0
+    }
+  ],
+  "soleReports": [
+    {
+      "center": 619,
+      "toeJoint": 15,
+      "boundary": [
+        609,
+        618,
+        617,
+        616,
+        613,
+        612,
+        611,
+        610
+      ],
+      "trianglesBefore": 8,
+      "trianglesAfter": 6,
+      "triangulationsCompared": 132,
+      "maxHeightErrorMm": 1.684740879033484,
+      "maxToeWeightDifference": 0.18294453292011437,
+      "weightedCombinedRms": 0.8155159365716185,
+      "minTriangleQuality": 0.6347984241227111,
+      "newTriangles": [
+        [
+          616,
+          613,
+          612
+        ],
+        [
+          617,
+          616,
+          612
+        ],
+        [
+          617,
+          612,
+          611
+        ],
+        [
+          618,
+          617,
+          611
+        ],
+        [
+          618,
+          611,
+          610
+        ],
+        [
+          609,
+          618,
+          610
+        ]
+      ]
+    },
+    {
+      "center": 860,
+      "toeJoint": 16,
+      "boundary": [
+        853,
+        852,
+        859,
+        858,
+        857,
+        856,
+        854
+      ],
+      "trianglesBefore": 7,
+      "trianglesAfter": 5,
+      "triangulationsCompared": 42,
+      "maxHeightErrorMm": 1.6021213780549175,
+      "maxToeWeightDifference": 0.12640955753005545,
+      "weightedCombinedRms": 0.759780847283722,
+      "minTriangleQuality": 0.6555290904111303,
+      "newTriangles": [
+        [
+          853,
+          852,
+          859
+        ],
+        [
+          853,
+          859,
+          858
+        ],
+        [
+          853,
+          858,
+          857
+        ],
+        [
+          857,
+          856,
+          854
+        ],
+        [
+          853,
+          857,
+          854
+        ]
+      ]
+    }
+  ],
+  "toeChanges": [
+    {
+      "index": 599,
+      "forwardMm": 1.5,
+      "liftMm": 0.5
+    },
+    {
+      "index": 600,
+      "forwardMm": 3.5,
+      "liftMm": 1.5
+    },
+    {
+      "index": 601,
+      "forwardMm": 1.5,
+      "liftMm": 0.5
+    },
+    {
+      "index": 844,
+      "forwardMm": 1.5,
+      "liftMm": 0.5
+    },
+    {
+      "index": 845,
+      "forwardMm": 3.5,
+      "liftMm": 1.5
+    },
+    {
+      "index": 846,
+      "forwardMm": 1.5,
+      "liftMm": 0.5
+    }
+  ],
+  "topologyBefore": {
+    "hand": {
+      "boundary": 8,
+      "nonmanifold": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "inconsistentEdges": 0
+    },
+    "body": {
+      "boundary": 16,
+      "nonmanifold": 1,
+      "degenerate": 0,
+      "duplicates": 1,
+      "inconsistentEdges": 0
+    }
+  },
+  "topologyAfter": {
+    "hand": {
+      "boundary": 8,
+      "nonmanifold": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "inconsistentEdges": 0
+    },
+    "body": {
+      "boundary": 16,
+      "nonmanifold": 1,
+      "degenerate": 0,
+      "duplicates": 1,
+      "inconsistentEdges": 0
+    }
+  },
+  "unchanged": [
+    "all face, hair and eye primitives",
+    "all retained body and hand joint weights except new thumb vertices",
+    "all joint hierarchy and inverse bind matrices",
+    "all textures and materials",
+    "all retained body vertex positions outside six toe crown vertices",
+    "original BIN bytes"
+  ],
+  "limitations": [
+    "Thumbs are low-poly attached reliefs, not individually separated full fingers. Relief and toe shape are inferred from existing model and bones, not measured from source sprite.",
+    "Sole changes evaluated using sampled height and toe-weight interpolation; native S2 motion, hand grip and lighting remain untested.",
+    "Original BIN is retained, so file size grows despite fixed triangle/vertex totals."
+  ],
+  "finalGitBlobSHA": "41e5041247be4cc0523926986ffa0b566bf07ebe",
+  "productionEnvironment": "ChatGPT internal JavaScript"
+}
