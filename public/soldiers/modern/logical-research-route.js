@@ -56,8 +56,60 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  const rollback=n=>{while(session.history().length>n)session.undo();};
  function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.chronologicalHistory?.()||session.history();if(h.length>best.length){best=h;bestReason=reason;}}
  function append(step){if(++attempts>maxAttempts){budget=true;return false;}const result=session.append(step);if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ // Prefer already-earned fixed rewards and executable deterministic recipes.
+ // A failed supply branch is rolled back before trying another source.
+ const acquiring=new Set();
+ function acquireSample(item,count,depth=0){
+  const stock=()=>Number(session.current().items[item]||0);
+  if(stock()>=count)return true;
+  if(budget||depth>4||acquiring.has(item)||session.current().pendingFree)return false;
+  acquiring.add(item);
+  try{
+   for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
+    if(budget)break;
+    const n=session.history().length;
+    if(!append(reward.step))rollback(n);
+    if(stock()>=count)return true;
+   }
+   const supply=data.itemSupply?.[item];
+   if(!supply?.exists)return false;
+   for(const grant of arr(supply.researchGrants).slice(0,4)){
+    if(budget||visiting.has(grant.research)||active(grant.research))continue;
+    const n=session.history().length;
+    if(ensure(grant.research,depth+1)){
+     for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
+      if(!append(reward.step))break;
+      if(stock()>=count)return true;
+     }
+    }
+    rollback(n);
+   }
+   for(const recipe of arr(supply.manufacture).slice(0,6)){
+    if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
+      !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
+    const n=session.history().length,units=Math.ceil((count-stock())/recipe.quantity);
+    const materials=Object.entries(recipe.requiredItems||{});
+    if(units<1||units>100||materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1||q*units>1000000))continue;
+    let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1));
+    if(ok)for(const [id,q] of materials){if(!acquireSample(id,q*units,depth+1)){ok=false;break;}}
+    const w=session.current();
+    const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
+    const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
+    if(ok&&arr(recipe.requires).every(active)&&funds<=1000000000){
+     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
+     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return true;
+    }
+    rollback(n);
+   }
+   return stock()>=count;
+  }finally{acquiring.delete(item);}
+ }
  function supplies(rule,id){
-  const w=session.current(),sample=rule.needItem?(rule.neededItem||id):null,items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
+  const sample=rule.needItem?(rule.neededItem||id):null;
+  if(sample&&!(Number(session.current().items[sample])>=1)){
+   acquireSample(sample,1);
+  }
+  const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
   if(sample&&!(Number(w.items[sample])>=1)){if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}items[sample]=1;}
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
