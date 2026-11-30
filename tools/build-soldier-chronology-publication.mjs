@@ -57,8 +57,8 @@ await fingerprintModule(new URL('soldiers/modern/normalized-career-replay-v11.js
 await fingerprintModule(new URL('branch-soldier-atlas-career-core.js',publicRoot));
 engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
 const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
-const cache=new Map(),rows=Object.create(null),attempts=Object.create(null);
-const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0};
+const cache=new Map(),rows=Object.create(null),attempts=Object.create(null),carryover=Object.create(null);
+const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0,revalidated:0,revalidationRejected:0,revalidationDeferred:0};
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
 let prior=null;
 if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
@@ -70,7 +70,29 @@ for(const r of eligible){
   attempts[r.key]=failure;summary.reusedFailures++;
  }
 }
-const queue=[],pending=eligible.filter(r=>!rows[r.key]);
+// Revalidate prior successes separately from the expensive repair budget.
+const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
+const candidateFor=r=>{
+ const v=prior?.rows?.[r.key]||prior?.carryover?.[r.key];
+ return match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['replayed','repaired'].includes(v.kind)?v:null;
+};
+for(const r of eligible){
+ if(rows[r.key])continue;
+ const old=candidateFor(r);if(!old)continue;
+ if(Date.now()-revalidationStart>=maxRevalidateMs){
+  carryover[r.key]=old;delete attempts[r.key];summary.revalidationDeferred++;continue;
+ }
+ try{
+  const original=await input(r);
+  const result=Array.isArray(original)?tryNormalizedCareer(old,r,original,prepared,{replay:replayLogicalResearchRoute,contextual:true}):null;
+  if(result){
+   rows[r.key]={...old,projection:result.careerProjection,actions:result.history.map(x=>x.step)};
+   delete attempts[r.key];summary.revalidated++;if(priority(r)===0)summary.ogreAccepted++;continue;
+  }
+ }catch(e){if(errors.length<80)errors.push(r.key+': archived replay: '+e.message);}
+ summary.revalidationRejected++;
+}
+const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]);
 const band=r=>priority(r)===0&&!attempts[r.key]?0:!attempts[r.key]?1:2;
 for(const n of [0,1,2]){
  const groups=new Map();
@@ -117,8 +139,9 @@ summary.accepted=Object.keys(rows).length;
 summary.failed=Object.keys(attempts).length;
 summary.remaining=summary.eligible-summary.accepted-summary.failed;
 summary.notNormalized=summary.eligible-summary.accepted;
+summary.carryover=Object.keys(carryover).length;
 summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
-const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts};
+const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
 console.log(JSON.stringify({output,summary,errors:errors.slice(0,10)}));
