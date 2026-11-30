@@ -644,15 +644,19 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    ordersTried++;
    const trial=newForwardSession(data);let error=null;const trialPoints=[];
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
-   // Only use a seed at the initial campaign state, never splice independent
-   // histories into a later milestone. The normal pass and future-aware retry
-   // remain authoritative if a seed cannot satisfy every current gate.
-   if(!error&&!accepted.length&&!lookahead&&!stageChoiceBias.size&&!options.newSession&&
-      RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256){
-    const seed=RESEARCH_SEED_PACK.rows[ids[0]];
-    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data,options)){
+   // Only reuse a complete single-topic route at the initial campaign state.
+   // Its other milestones must be acquired in this SAME world. Never merge
+   // independent completed/disabled flags from separate research details.
+   if(!error&&!accepted.length&&!lookahead&&!stageChoiceBias.size&&!options.newSession&&ids.length){
+    const shared=options.initialResearchRoute;
+    const canonical=shared?.id===ids[0]&&Array.isArray(shared.steps)?shared:null;
+    const stored=RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[ids[0]]:null;
+    const seed=canonical&&initialGroupSeedAllowed(canonical,data,options)?canonical:stored;
+    if(seed&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data,options)){
      let ok=true;for(const step of seed.steps){attempts++;if(!trial.append(step).ok){ok=false;break;}}
-     if(!ok||trial.current().pendingFree||!ids.every(id=>active(trial,id))){
+     // A valid first goal is a starting prefix, not proof of simultaneous
+     // readiness. The existing group pass below acquires the remaining goals.
+     if(!ok||trial.current().pendingFree||!active(trial,ids[0])){
       while(trial.history().length)trial.undo();
      }
     }
@@ -857,7 +861,18 @@ export function getLogicalResearchGroups(data,groups,catalog=null){
     stages:[{...g,status:ready?'ready':'unresolved',from:0,to:single.history.length,remaining,
      orderCandidatesTried:1,orderCandidatesAvailableAtLeast:1,orderSearchTruncated:false}]};
   }else{
-   result=produceLogicalResearchGroups(normalized,input);
+   // Seed at most one initial target from the exact same route used by the
+   // single research detail. All remaining requirements are solved jointly.
+   const first=normalized.find(g=>g.ids.length)?.ids[0];
+   let initialResearchRoute=null;
+   if(first&&input.meta?.mod?.version==='v.o2'&&input.researchRules[first]){
+    const single=getLogicalResearchRoute(data,first,catalog).result;
+    if(single.kind==='conditional-replayed'&&single.history.length<=128){
+     const candidate={id:first,steps:single.history.map(row=>row.step)};
+     if(initialGroupSeedAllowed(candidate,input))initialResearchRoute=candidate;
+    }
+   }
+   result=produceLogicalResearchGroups(normalized,input,{initialResearchRoute});
    // All multi-goal details must obey the same acquisition preference as
    // single research targets. Retry the entire milestone sequence, not
    // individually generated and potentially incompatible routes.
