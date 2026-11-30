@@ -2,7 +2,7 @@
 const start=/^STR_START_(?:COUNTRY|LOCATION)_[A-Z0-9_]+$/;
 export function startGeographyIds(step){
   if(!step||typeof step!=='object')return [];
-  const values=step.type==='eventResearch'?[step.event]:step.type==='collectItemReward'&&step.sourceType==='event'?[step.source]:[];
+  const values=(step.type==='eventResearch'||step.type==='eventItem')?[step.event]:step.type==='collectItemReward'&&step.sourceType==='event'?[step.source]:[];
   return [...new Set(values.filter(x=>typeof x==='string'&&start.test(x)))];
 }
 export function auditStartGeography(steps){

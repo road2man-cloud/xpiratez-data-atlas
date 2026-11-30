@@ -48,7 +48,7 @@ function receiptFor(data,history,index){
     return {sourceType:'research',source:research,items:ix.research.get(research),
       receiptKey:'research:'+research,sourceIndex:index};
   }
-  if(s.type==='eventResearch'&&ix.event.has(s.event)){
+  if((s.type==='eventResearch'||s.type==='eventItem')&&ix.event.has(s.event)){
     const items={};
     for(const [id,g] of ix.event.get(s.event))if(g.scriptIds.includes(s.script))items[id]=g.count;
     if(Object.keys(items).length)return {sourceType:'event',source:s.event,script:s.script,items,
