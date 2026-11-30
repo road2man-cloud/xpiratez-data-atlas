@@ -630,9 +630,25 @@ function plainMovableResearch(action,rules){
 }
 // Repair a missing research gate inside the same campaign. Preserve every
 // non-research action and every draw; a moved completion is represented once.
-export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8}={}){
+// Future gates are ranking hints, never fabricated activations. Retain
+// explicit event/mission conditions and the original irreversible choices.
+export function careerStepResearchGates(step,data){
+ if(!step)return [];
+ const arr=x=>Array.isArray(x)?x:[];
+ const r=data.researchRules?.[step.id];
+ if(step.type==='research'||step.type==='repeatResearch')return [step.id,...arr(r?.dependencies)];
+ if(step.type==='transform')return arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
+ if(step.type==='recruit')return arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
+ if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];return arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+ if(step.type==='eventResearch'||step.type==='missionResearch'){
+  const source=step.type==='eventResearch'?arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(x=>x.event===step.event):arr(data.missionResearchSources?.[step.research]).find(x=>x.deployment===step.deployment);
+  return arr(arr(source?.scripts).find(x=>x.script===step.script)?.researchPositive);
+ }
+ return [];
+}
+export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
- const arr=x=>Array.isArray(x)?x:[],changes=[],history=()=>session.chronologicalHistory?.()||session.history();
+ const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
  const movedLater=new Map(),originalResearch=new Map();
  for(const [i,a] of actions.entries())if(a.type==="research"||a.type==="repeatResearch"){if(!originalResearch.has(a.id))originalResearch.set(a.id,[]);originalResearch.get(a.id).push(i);}
  const futureMatch=(action,i)=>{
@@ -648,7 +664,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  const rollback=n=>{while(session.history().length>n)session.undo();};
  function output(reason=null,originalReason=null){
   return {kind:reason?"unresolved":"conditional-replayed",history:history(),failedAt:reason?processed+1:null,
-   reason,originalReason,originalProcessed:processed,repairChanges:changes,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
+   reason,originalReason,originalProcessed:processed,repairChanges:changes,gateDecisions,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
    actualGameCertified:false,finalAdmission:false};
  }
  function alternatives(step){
@@ -670,6 +686,8 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   }else if(step.type==="manufacture"){
    const supply=data.itemSupply?.[step.item],r=[...arr(supply?.manufacture),...arr(supply?.randomManufacture)].find(x=>x.id===step.recipe);
    if(!r)return [];groups=[arr(r.requires)];
+  }else if(step.type==="eventResearch"||step.type==="missionResearch"){
+   groups=[careerStepResearchGates(step,data)];
   }
   const uniq=new Map();
   for(const group of groups){
@@ -686,7 +704,8 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   const direct=session.append(step);
   if(direct.ok){processed++;continue;}
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
-  const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason;
+  const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason,localChoices=0;
+  const future=[...new Set(actions.slice(i+1,i+25).flatMap(a=>careerStepResearchGates(a,data)))].filter(id=>rules[id]).slice(0,96);
   for(const group of groups){
    for(const order of researchOrderVariants(group,maxGateOrders)){
     if(attempts>=maxAttempts||visits>=maxVisits)break;
@@ -694,15 +713,20 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     for(const id of order){
      if(active(id))continue;
      if(attempts>=maxAttempts||visits>=maxVisits){ok=false;break;}
-     const result=produceLogicalResearchRoute(id,data,{priorityGoals:order.filter(x=>x!==id&&!active(x)),newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     const result=produceLogicalResearchRoute(id,data,{preferOpen:future,priorityGoals:order.filter(x=>x!==id&&!active(x)),newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
      attempts+=result.attempts||0;visits+=result.visits||0;
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
-    if(!ok||!group.every(active)||session.current().pendingFree)continue;
+    if(!ok||session.current().pendingFree)continue;
+    // The original action, not a stale list of prerequisite flags, is the
+    // authority. A reenabler may have fired and subsequently become inactive.
     const inserted=history().slice(n).map(x=>x.step);
     if(!inserted.length)continue;
     const retry=session.append(step);
     if(!retry.ok){last=retry.reason;continue;}
+    const choice=localChoices++;
+    if(choice<(choiceOffsets[i]||0))continue;
+    gateDecisions.push({index:i,choice});
     for(const action of inserted){
      const from=futureMatch(action,i);
      if(from!==null){movedLater.set(from,i);changes.push({kind:"moved",id:action.id,from,before:i,action});}
@@ -760,10 +784,111 @@ export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=3
  return null;
 }
 
+// Recover the research window that actually closed in the replay, including
+// closures caused by automatic research. Do not infer a closure from an edge
+// alone. Never reorder recruits, transformations, events or random grants.
+export function repairClosedResearchWindow(actions,data,{contextual=true,initialReplay=null,replay=replayLogicalResearchRoute,maxTrials=32,maxMoves=4,beamWidth=4}={}){
+ if(!Array.isArray(actions)||!actions.length)return null;
+ const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
+ const reverse=researchMethodIndex(rules);
+ const initial=initialReplay||replay(actions,data,{contextual});
+ if(initial.kind==='conditional-replayed')return null;
+ const isPlainLab=a=>{
+  const r=rules[a?.id];
+  return a?.type==='research'&&typeof a.id==='string'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup;
+ };
+ // Do not move the closing action away from its own free/lookup/repeat
+ // block. Automatic closures without a draw remain subject to full replay.
+ const mayMove=(seq,from,to)=>isPlainLab(seq[from]?.action)&&
+  !seq.slice(Math.min(from,to),Math.max(from,to)+1).some(x=>x.action.type==='campaignContext')&&
+  !seq.slice(from+1,from+2).some(x=>x.action.type==='freeResearch'&&x.action.source===seq[from].action.id)&&
+  seq.filter(x=>['research','repeatResearch'].includes(x.action.type)&&x.action.id===seq[from].action.id).length===1;
+ function goals(step){
+  const found=new Set();
+  let roots=[];
+  if(step.type==='research'||step.type==='repeatResearch'){
+   roots=[step.id,...arr(rules[step.id]?.dependencies)];
+  }else if(step.type==='transform')roots=arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
+  else if(step.type==='recruit')roots=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
+  else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];roots=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+  else if(['freeResearch','eventResearch','missionResearch'].includes(step.type))roots=[step.research];
+  function walk(id){if(typeof id!=='string'||found.has(id)||found.size>=128)return;found.add(id);for(const x of arr(rules[id]?.dependencies))walk(x);for(const x of reverse.get(id)||[])if(x.kind==='unlock')walk(x.source);}
+  for(const id of roots)walk(id);return found;
+ }
+ const sequence=actions.map((action,index)=>({action,index}));
+ const seen=new Set([sequence.map(x=>x.index).join(',')]);let trials=0;
+ let beam=[{sequence,result:initial,changes:[]}];
+ for(let depth=0;depth<maxMoves&&beam.length&&trials<maxTrials;depth++){
+  const nextBeam=[];
+  for(const state of beam){
+   const seq=state.sequence,at=state.result.failedAt-1,step=seq[at]?.action;
+   if(!step||at<1||state.result.history?.length!==at)continue;
+   const target=goals(step),closedAt=new Map();
+   for(const [i,row] of state.result.history.entries()){
+    const t=row.trace||{};
+    for(const id of [...arr(t.closed),...arr(t.removed)])closedAt.set(id,i);
+    for(const id of [...arr(t.reopened),...arr(t.added)])if(!arr(t.closed).includes(id)&&!arr(t.removed).includes(id))closedAt.delete(id);
+   }
+   const cuts=[...new Set([...target].filter(id=>closedAt.has(id)).map(id=>closedAt.get(id)))].sort((a,b)=>b-a);
+   const moves=[];
+   for(const cut of cuts){
+    // Complete the failed ordinary lab research while the gate is open.
+    if(plainMovableResearch(step,rules)&&mayMove(seq,at,cut))moves.push([at,cut,cut,'before-closure']);
+    // Alternatively postpone the closing research until after the blocked
+    // action. All other original actions keep their relative order.
+    if(mayMove(seq,cut,at))moves.push([cut,at,at,'delay-closure']);
+   }
+   for(const [from,to,cut,why] of moves){
+    if(trials>=maxTrials)break;
+    const candidate=seq.slice(),[moved]=candidate.splice(from,1);candidate.splice(to,0,moved);
+    const key=candidate.map(x=>x.index).join(',');if(seen.has(key))continue;seen.add(key);trials++;
+    const steps=candidate.map(x=>x.action),result=replay(steps,data,{contextual});
+    const changes=[...state.changes,{kind:'moved',id:moved.action.id,from:moved.index,before:candidate[to+1]?.index??actions.length,closureAt:seq[cut]?.index,reason:why}];
+    if(result.kind==='conditional-replayed')return {...result,repairActions:steps,repairChanges:changes,scope:'repaired-ledger'};
+    // Keep bounded alternative branches, including equal-length prefixes
+    // when two independent closures must be postponed together.
+    if(result.failedAt>=at&&result.history?.length>=at-1)nextBeam.push({sequence:candidate,result,changes});
+   }
+  }
+  nextBeam.sort((a,b)=>(b.result.failedAt||0)-(a.result.failedAt||0)||a.changes.length-b.changes.length);
+  beam=nextBeam.slice(0,beamWidth);
+ }
+ return null;
+}
+
+// Revisit earlier locally valid gate choices if a later irreversible
+// research action fails. All candidates start from the original campaign.
+export function repairCareerGateAlternatives(actions,data,{contextual=true,first=null,maxRetries=3}={}){
+ const initial=first||repairMissingResearchGates(actions,data,{contextual});
+ if(initial.kind==='conditional-replayed')return initial;
+ let best=initial;
+ const queue=[],seen=new Set(['{}']);
+ function enqueue(result,plan){
+  for(const d of [...(result.gateDecisions||[])].reverse()){
+   const next={...plan,[d.index]:d.choice+1},key=JSON.stringify(next);
+   if(!seen.has(key)){seen.add(key);queue.push(next);}
+   if(queue.length>=12)break;
+  }
+ }
+ enqueue(initial,{});
+ for(let i=0;i<maxRetries&&queue.length;i++){
+  const plan=queue.shift();
+  const candidate=repairMissingResearchGates(actions,data,{contextual,choiceOffsets:plan,maxAttempts:900,maxVisits:2500});
+  if(candidate.kind==='conditional-replayed')return {...candidate,gateAlternativeRetry:true};
+  if((candidate.failedAt||0)>(best.failedAt||0))best=candidate;
+  enqueue(candidate,plan);
+ }
+ return best;
+}
+
 export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
+ try{
+  const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original});
+  if(recovered)return recovered;
+ }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const moved=repairDeferredResearch(actions,data,{contextual});
   if(moved)return moved;
@@ -780,7 +905,7 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
   }
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
-  const stateful=repairMissingResearchGates(actions,data,{contextual});
+  const stateful=repairCareerGateAlternatives(actions,data,{contextual});
   if(stateful.kind==='conditional-replayed')return stateful;
   if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))return stateful;
   return {...partial,repairReason:stateful.reason};
