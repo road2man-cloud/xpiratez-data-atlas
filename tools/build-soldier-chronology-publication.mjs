@@ -20,7 +20,7 @@ const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness,readCanoni
 const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v171.js');
 const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
 const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
-const {tryNormalizedCareer,visibleCareerResult}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
+const {tryNormalizedCareer,visibleCareerResult,matchesCareerIdentity}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
 const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute,projectReplayedCareer}=await import('../public/soldiers/modern/logical-research-route.js');
 const {newForwardSession}=await import('../public/research-v2/forward/forward-core.js');
 const {completionEvidence}=await import('../public/soldiers/modern/research-completion-view-v6.js');
@@ -119,12 +119,15 @@ for(const file of process.argv.slice(3))try{
 const prior=packs[0]||null,currentPacks=packs.filter(p=>p.fingerprint===fingerprint);
 summary.importedPacks=packs.length;
 const validCandidate=(r,v)=>match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&v.projection&&['replayed','repaired'].includes(v.kind);
+// Older V2 packs can contain successful action sequences but no completion
+// index. Reuse those actions as candidates, not as completed index entries.
+const hasCompletionFields=v=>Array.isArray(v?.completionIds)&&v.completionIds.every(id=>typeof id==='string'&&id.length>0)&&typeof v.completionUncertain==='boolean';
 const candidateFor=r=>{
  for(const p of packs){for(const v of [p.rows?.[r.key],p.carryover?.[r.key]])if(validCandidate(r,v))return v;}
  return null;
 };
 for(const r of eligible){
- const old=currentPacks.map(p=>p.rows?.[r.key]).find(v=>validCandidate(r,v));
+ const old=currentPacks.map(p=>p.rows?.[r.key]).find(v=>validCandidate(r,v)&&hasCompletionFields(v));
  const failure=currentPacks.map(p=>p.attempts?.[r.key]).find(v=>match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind));
  if(old){
   rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
@@ -254,7 +257,7 @@ for(const r of queue){
    const direct=replayWithPrefix(actions,prepared,{contextual:true});
    if(direct.kind==='conditional-replayed')result=direct;
   }
-  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true});
+  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true,acceptRepair:candidate=>matchesCareerIdentity(candidate,r)});
   result=visibleCareerResult(result,r);
   if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
   if(!accept(r,result)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
@@ -263,6 +266,8 @@ for(const r of queue){
 }
 summary.directDeferred=Math.max(0,started.size-summary.attempted);
 summary.accepted=Object.keys(rows).length;
+summary.completionIndexed=Object.values(rows).filter(hasCompletionFields).length;
+summary.completionUncertain=Object.values(rows).filter(v=>v.completionUncertain===true).length;
 summary.coveredPairs=new Set(eligible.filter(r=>rows[r.key]).map(pair)).size;
 summary.repairedTotal=Object.values(rows).filter(r=>r.kind==='repaired').length;
 summary.replayedTotal=summary.accepted-summary.repairedTotal;
