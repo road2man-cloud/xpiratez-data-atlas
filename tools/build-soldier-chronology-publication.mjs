@@ -20,7 +20,8 @@ const {ledgers,loadCareerRows,loadExplorationRows,readResearchWitness}=await imp
 const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v171.js');
 const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
 const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
-const {prepareForwardData,repairLogicalResearchRoute}=await import('../public/soldiers/modern/logical-research-route.js');
+const {tryNormalizedCareer,visibleCareerResult}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
+const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute}=await import('../public/soldiers/modern/logical-research-route.js');
 const modern=await loadRuntime('../../data/soldiers-modern-index.json');
 const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
 const archive=await loadOriginRows(modern,catalog);
@@ -52,22 +53,32 @@ async function fingerprintModule(url){
  for(const child of imports.sort((a,b)=>a.href.localeCompare(b.href)))await fingerprintModule(child);
 }
 await fingerprintModule(new URL('soldiers/modern/logical-research-route.js',publicRoot));
+await fingerprintModule(new URL('soldiers/modern/normalized-career-replay-v11.js',publicRoot));
 engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
 const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null);
 const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0};
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
 let prior=null;
-if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&p.fingerprint===fingerprint)prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
+if(process.argv[3])try{const p=JSON.parse(gunzipSync(await readFile(resolve(process.argv[3]))));if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))prior=p;}catch(e){console.log('No reusable prior pack:',e.message);}
 for(const r of eligible){
  const old=prior?.rows?.[r.key],failure=prior?.attempts?.[r.key];
- if(match(r,old)&&Array.isArray(old.actions)&&old.projection&&['replayed','repaired'].includes(old.kind)){
+ if(prior?.fingerprint===fingerprint&&match(r,old)&&Array.isArray(old.actions)&&old.projection&&['replayed','repaired'].includes(old.kind)){
   rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
- }else if(match(r,failure)&&['unresolved','unavailable','projectionMismatch'].includes(failure.kind)){
+ }else if(prior?.fingerprint===fingerprint&&match(r,failure)&&['unresolved','unavailable','projectionMismatch'].includes(failure.kind)){
   attempts[r.key]=failure;summary.reusedFailures++;
  }
 }
-const queue=eligible.filter(r=>!rows[r.key]).sort((a,b)=>Number(!!attempts[a.key])-Number(!!attempts[b.key])||((attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0))||priority(a)-priority(b)||a.key.localeCompare(b.key));
+const queue=[],pending=eligible.filter(r=>!rows[r.key]);
+const band=r=>priority(r)===0&&!attempts[r.key]?0:!attempts[r.key]?1:2;
+for(const n of [0,1,2]){
+ const groups=new Map();
+ for(const r of pending.filter(r=>band(r)===n).sort((a,b)=>(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||priority(a)-priority(b)||a.key.localeCompare(b.key))){
+  if(!groups.has(r.origin))groups.set(r.origin,[]);groups.get(r.origin).push(r);
+ }
+ const bins=[...groups.values()];
+ for(let i=0;bins.some(bin=>i<bin.length);i++)for(const bin of bins)if(bin[i])queue.push(bin[i]);
+}
 const maxRows=Number(process.env.ATLAS_NORMALIZE_MAX_ROWS||600),maxMs=Number(process.env.ATLAS_NORMALIZE_MAX_MS||180000);
 const start=Date.now();
 async function input(r){
@@ -84,7 +95,12 @@ for(const r of queue){
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
   const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
-  const result=repairLogicalResearchRoute(actions,prepared,{contextual:true});
+  let result=null;
+  const old=prior?.rows?.[r.key];
+  if(match(r,old)&&Array.isArray(old.actions)&&Array.isArray(old.repairChanges)){
+   result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayLogicalResearchRoute,contextual:true});
+  }
+  result??=visibleCareerResult(repairLogicalResearchRoute(actions,prepared,{contextual:true}),r);
   if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
   const steps=result.history.map(x=>x.step),projection=result.careerProjection;
   const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);

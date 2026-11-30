@@ -80,16 +80,6 @@ jobs:
           node tools/check-origin-complete-condition-tree-browser.mjs
           node tools/check-site-functional.mjs
 
-      - name: Produce normalized soldier comparison rows
-        continue-on-error: true
-        run: |
-          git fetch origin gh-pages
-          PRIOR="$RUNNER_TEMP/soldier-career-normalized-prior.json.gz"
-          if git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
-            git show origin/gh-pages:data/soldier-career-normalized-v1.json.gz > "$PRIOR"
-          fi
-          node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$PRIOR"
-
       - name: Publish public tree to gh-pages
         run: |
           git fetch origin gh-pages
@@ -103,8 +93,10 @@ jobs:
           trap 'rm -f "$INDEX"' EXIT
           export GIT_INDEX_FILE="$INDEX"
           git read-tree HEAD:public
-          if [ -s "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" ]; then
-            BLOB=$(git hash-object -w "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz")
+          # The independent producer commits the canonical pack to main.
+          # Preserve an already deployed checkpoint only until the first main pack exists.
+          if ! git cat-file -e HEAD:public/data/soldier-career-normalized-v1.json.gz 2>/dev/null && git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
+            BLOB=$(git rev-parse origin/gh-pages:data/soldier-career-normalized-v1.json.gz)
             git update-index --add --cacheinfo 100644 "$BLOB" data/soldier-career-normalized-v1.json.gz
           fi
           for name in items-index.json research-index.json entities.json schema.json manifest.json; do
