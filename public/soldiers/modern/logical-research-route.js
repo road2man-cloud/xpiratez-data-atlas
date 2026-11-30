@@ -1,3 +1,4 @@
+import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v9.js?v=9';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
@@ -435,6 +436,23 @@ export function getLogicalResearchRoute(data,id,catalog=null){
    for(const {trace} of replay.history){for(const x of trace.added||[])active.add(x);for(const x of trace.removed||[])active.delete(x);for(const x of trace.closed||[])disabled.add(x);for(const x of trace.reopened||[])disabled.delete(x);}
    if(replay.kind==='conditional-replayed'&&active.has(id)&&!disabled.has(id))result={...replay,target:id,remaining:[],precomputed:true};
   }
+  if(result){
+   const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
+   const initial=review(result);
+   if(initial.upgradeableUnits){
+    const upgraded=upgradeSeedSupply(seed.steps,input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
+    if(upgraded&&review(upgraded).externalUnits<initial.externalUnits)result=upgraded;
+    const remaining=review(result);
+    if(remaining.firstFiniteAt!==null||remaining.upgradeableUnits){
+     const fresh=produceLogicalResearchRoute(id,input);
+     const checked=review(fresh);
+     if(fresh.kind==='conditional-replayed'&&checked.firstFiniteAt===null&&(remaining.firstFiniteAt!==null||checked.externalUnits<remaining.externalUnits))result=fresh;
+     else if(remaining.firstFiniteAt!==null){
+      result={...result,kind:'unresolved',history:result.history.slice(0,remaining.firstFiniteAt),remaining:[id],reason:'사전 계산 경로의 한정 표본 공급 근거 미해결 · 신규 탐색에서도 해결되지 않음'};
+     }
+    }
+   }
+  }
   cache.rows.set(id,result||produceLogicalResearchRoute(id,cache.prepared));
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
@@ -628,6 +646,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};host.replaceChildren();
  host.dataset.logicalResearchStatus=result.kind;
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
+ if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
  if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.crossStageRetry?.selected)el(host,'p','후속 연구 요구를 고려해 앞 단계부터 다시 재생한 경로입니다.');
