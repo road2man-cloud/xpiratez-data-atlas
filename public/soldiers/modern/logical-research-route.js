@@ -40,10 +40,15 @@ export function* researchOrderVariants(ids,limit=24){
 function researchOrderCountAtLeast(length,limit){
  const cap=orderCap(limit);let n=1;for(let i=2;i<=length;i++)n=Math.min(cap+1,n*i);return n;
 }
-export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[]}={}){
+export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
- const visiting=new Set(),errors=[],future=new Set(preferOpen);
+ const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
+ // This checks the external-supply model, not in-game impossibility.
+ const samplePossible=(r,id)=>!r?.needItem||Number(session.current().items[r.neededItem||id])>=1||
+   !!data.itemSupply?.[r.neededItem||id]||data.sourceItemIds?.has(r.neededItem||id);
+ const enterDemand=ids=>{for(const id of ids)demand.set(id,(demand.get(id)||0)+1);};
+ const leaveDemand=ids=>{for(const id of ids){const n=demand.get(id)||0;if(n<=1)demand.delete(id);else demand.set(id,n-1);}};
  // Ranking only: future gates may legitimately close/reopen later.
  // The authoritative replay, not this hint, decides what is executable.
  const closurePenalty=id=>arr(rules[id]?.disables).filter(x=>future.has(x)).length*100;
@@ -66,7 +71,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
   const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)));
   if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
-  const rank=id=>id===preferred?0:visiting.has(id)?1:2;
+  const rank=id=>id===preferred?0:visiting.has(id)?1:demand.has(id)?2:laterGoals.has(id)?3:4;
   safe.sort((a,b)=>rank(a)-rank(b)||closurePenalty(a)-closurePenalty(b));
   const start=session.history().length;
   for(const id of safe){
@@ -101,7 +106,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  }
  function options(id){
   const rule=rules[id],out=[],inbound=reverse.get(id)||[];
-  if(rule){
+  if(rule&&samplePossible(rule,id)){
    if(rule.cost>0&&!arr(rule.requires).length)out.push({kind:"lab",deps:arr(rule.dependencies),rank:0});
    else if(rule.cost===0&&!arr(rule.requires).length)out.push({kind:"auto",deps:arr(rule.dependencies),rank:2});
    for(const m of inbound.filter(x=>x.kind==="unlock")){
@@ -114,7 +119,30 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success")continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
-  function estimate(id){if(active(id))return 0;const r=rules[id];if(!r)return 40;const unlock=(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source));return 1+(r.needItem?2:0)+(unlock?0:Math.min(12,arr(r.dependencies).filter(x=>!active(x)).length))+(r.cost===0?3:0);}
+  const estimates=new Map();
+  function estimate(topic){
+   if(active(topic))return 0;if(visiting.has(topic))return 50;
+   if(estimates.has(topic))return estimates.get(topic);
+   const r=rules[topic];if(!r)return 60;
+   const incoming=reverse.get(topic)||[],w=session.current();
+   const lab=samplePossible(r,topic)&&(!arr(r.requires).length||r.cost===0);
+   const missing=deps=>arr(deps).reduce((n,k)=>n+(active(k)?0:visiting.has(k)?12:1),0);
+   const baseCost=1+(r.needItem?2:0)+(r.cost===0?2:0);
+   let score=lab?baseCost+Math.min(20,missing(r.dependencies)+missing(r.requires)):45;
+   for(const m of incoming){
+    if(m.kind==="disable"||m.kind==="reenable"||visiting.has(m.source))continue;
+    if(m.kind==="unlock"){if(lab)score=Math.min(score,baseCost+(active(m.source)?0:3)+missing(r.requires));continue;}
+    const source=rules[m.source];if(!source)continue;
+    const sourceCost=active(m.source)?1:samplePossible(source,m.source)?2+(source.needItem?2:0)+Math.min(12,missing(source.dependencies)):14;
+    score=Math.min(score,sourceCost+(m.guard&&!active(m.guard)?3:0)+(m.kind==="lookup"?1:3));
+   }
+   for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])for(const source of arr(map?.[topic]))for(const script of arr(source.scripts)){
+    if(script.executionOdds===0||arr(script.researchNegative).some(active))continue;
+    score=Math.min(score,4+missing(script.researchPositive)+Math.min(5,Math.max(0,(Number(script.firstMonth)||0)-(w.month||0))));
+   }
+   if(w.disabled.has(topic))score+=incoming.some(x=>x.kind==="reenable")?6:30;
+   estimates.set(topic,score);return score;
+  }
   const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0)+
     [...new Set(o.deps)].reduce((n,id)=>n+closurePenalty(id),0);
   return out.sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
@@ -176,11 +204,14 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
      if(active(id)&&finishPreferred(id,preferred))return true;
      continue;
     }
-    for(const dep of deps){
-     if(active(id)&&!preferred)break;
-     const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
-     if(!ensure(dep,depth+1,want)){ok=false;break;}
-    }
+    enterDemand(deps);
+    try{
+     for(const dep of deps){
+      if(active(id)&&!preferred)break;
+      const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
+      if(!ensure(dep,depth+1,want)){ok=false;break;}
+     }
+    }finally{leaveDemand(deps);}
     if(!ok)continue;
     if(active(id)&&!preferred)return true;
     if(o.kind==="lab")ok=manual(id,preferred);
@@ -243,7 +274,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=trial.history().length;
-    const result=produceLogicalResearchRoute(id,data,{...options,preferOpen:future,newSession:()=>trial,
+    const result=produceLogicalResearchRoute(id,data,{...options,preferOpen:future,priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],newSession:()=>trial,
      maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),
      maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
     attempts+=result.attempts||0;visits+=result.visits||0;
@@ -382,7 +413,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     for(const id of order){
      if(active(id))continue;
      if(attempts>=maxAttempts||visits>=maxVisits){ok=false;break;}
-     const result=produceLogicalResearchRoute(id,data,{newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     const result=produceLogicalResearchRoute(id,data,{priorityGoals:order.filter(x=>x!==id&&!active(x)),newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
      attempts+=result.attempts||0;visits+=result.visits||0;
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
