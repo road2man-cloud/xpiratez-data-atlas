@@ -398,9 +398,9 @@ const stageHiddenSourceData={...data,researchRules:{
  TEST_HIDDEN_LATER:{cost:1,requires:['TEST_NO_LAB']}
 },itemSupply:{},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
 const hiddenStages=[{label:'First milestone',ids:['TEST_HIDDEN_FIRST']},{label:'Later free award',ids:['TEST_HIDDEN_LATER']}];
-const hiddenWithoutDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:0});
+const hiddenWithoutDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:0,lookaheadInbound:false});
 assert.equal(hiddenWithoutDirected.kind,'unresolved');
-const hiddenDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:2});
+const hiddenDirected=produceLogicalResearchGroups(hiddenStages,stageHiddenSourceData,{maxStageChoiceRetries:2,lookaheadInbound:false});
 assert.equal(hiddenDirected.kind,'conditional-replayed',hiddenDirected.reason);
 assert(hiddenDirected.crossStageRetry?.directed>0);
 assert(hiddenDirected.stages.every(g=>g.status==='ready'));
