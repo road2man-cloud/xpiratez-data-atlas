@@ -21,7 +21,8 @@ const {loadHeroCareerRows}=await import('../public/soldiers/modern/hero-career-v
 const {loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence}=await import('../public/branch-soldier-overcap-unified.js');
 const {unifyCareerRows}=await import('../public/branch-soldier-unified-career-core.js');
 const {tryNormalizedCareer,visibleCareerResult}=await import('../public/soldiers/modern/normalized-career-replay-v11.js');
-const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute}=await import('../public/soldiers/modern/logical-research-route.js');
+const {prepareForwardData,repairLogicalResearchRoute,replayLogicalResearchRoute,projectReplayedCareer}=await import('../public/soldiers/modern/logical-research-route.js');
+const {newForwardSession}=await import('../public/research-v2/forward/forward-core.js');
 const modern=await loadRuntime('../../data/soldiers-modern-index.json');
 const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
 const archive=await loadOriginRows(modern,catalog);
@@ -59,6 +60,49 @@ engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepar
 const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null),carryover=Object.create(null);
 const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0,revalidated:0,revalidationRejected:0,revalidationDeferred:0};
+// Exact-prefix reuse is a production acceleration, not a second research model.
+// Every distinct action still goes through the same forward session. The
+// sessions keep their complete chronological history (events, draws, context,
+// item receipts and soldier lifecycle). A prefix is shared only by byte-equal
+// serialized action sequences, never by a similar research set or final stats.
+const prefixSessions=[];
+const maxPrefixSessions=3;
+summary.prefixReusedActions=0;summary.forwardAppends=0;summary.prefixHits=0;
+function replayWithPrefix(actions,data,{contextual=true}={}){
+ if(data!==prepared||!contextual||!Array.isArray(actions))return replayLogicalResearchRoute(actions,data,{contextual});
+ const keys=actions.map(a=>JSON.stringify(a));
+ let chosen=null,common=0;
+ for(const entry of prefixSessions){
+  let n=0;
+  while(n<keys.length&&n<entry.keys.length&&keys[n]===entry.keys[n])n++;
+  if(n>common){chosen=entry;common=n;}
+ }
+ if(chosen){
+  prefixSessions.splice(prefixSessions.indexOf(chosen),1);
+  while(chosen.keys.length>common){chosen.session.undo();chosen.keys.pop();}
+  summary.prefixHits++;summary.prefixReusedActions+=common;
+ }else{
+  chosen={session:newForwardSession(data,{contextual:true}),keys:[]};
+ }
+ const s=chosen.session;
+ let failedAt=null,reason=null;
+ try{
+  for(let j=common;j<actions.length;j++){
+   summary.forwardAppends++;
+   const result=s.append(actions[j]);
+   if(!result.ok){failedAt=j+1;reason=result.reason;break;}
+   chosen.keys.push(keys[j]);
+  }
+  if(failedAt===null&&s.current().pendingFree){failedAt=actions.length+1;reason='마지막 무료 연구 지급 미해결: '+s.current().pendingFree.source;}
+  const result={kind:failedAt===null?'conditional-replayed':'unresolved',history:s.chronologicalHistory?.()||s.history(),failedAt,reason,careerProjection:failedAt===null?projectReplayedCareer(s.current(),data):null,actualGameCertified:false,finalAdmission:false};
+  prefixSessions.push(chosen);
+  while(prefixSessions.length>maxPrefixSessions)prefixSessions.shift();
+  return result;
+ }catch(e){
+  // Never reuse a session after an exception. Fall back to a cold authoritative replay.
+  return replayLogicalResearchRoute(actions,data,{contextual});
+ }
+}
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
 // Recover completed output artifacts even when a concurrent source change
 // prevented their commit. A different engine fingerprint is only a proposal.
@@ -93,7 +137,7 @@ for(const r of eligible){
  }
  try{
   const original=await input(r);
-  const result=Array.isArray(original)?tryNormalizedCareer(old,r,original,prepared,{replay:replayLogicalResearchRoute,contextual:true}):null;
+  const result=Array.isArray(original)?tryNormalizedCareer(old,r,original,prepared,{replay:replayWithPrefix,contextual:true}):null;
   if(result){
    rows[r.key]={...old,projection:result.careerProjection,actions:result.history.map(x=>x.step)};
    delete attempts[r.key];summary.revalidated++;if(priority(r)===0)summary.ogreAccepted++;continue;
@@ -101,7 +145,11 @@ for(const r of eligible){
  }catch(e){if(errors.length<80)errors.push(r.key+': archived replay: '+e.message);}
  summary.revalidationRejected++;
 }
-const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]);
+// A deterministic research failure is not a fresh route on the same engine.
+ // Retry it after a changed fingerprint; allow explicit retry for investigation.
+ const retryFailed=process.env.ATLAS_NORMALIZE_RETRY_FAILED==='1';
+ const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||attempts[r.key].kind==='unavailable'&&(attempts[r.key].tries||0)<2));
+ summary.sameEngineDeferred=eligible.length-Object.keys(rows).length-Object.keys(carryover).length-pending.length;
 const band=r=>priority(r)===0&&!attempts[r.key]?0:!attempts[r.key]?1:2;
 for(const n of [0,1,2]){
  const groups=new Map();
@@ -133,9 +181,13 @@ for(const r of queue){
   let result=null;
   const old=candidateFor(r);
   if(old){
-   result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayLogicalResearchRoute,contextual:true});
+   result=tryNormalizedCareer(old,r,actions,prepared,{replay:replayWithPrefix,contextual:true});
   }
-  result??=visibleCareerResult(repairLogicalResearchRoute(actions,prepared,{contextual:true}),r);
+  if(!result){
+   const direct=replayWithPrefix(actions,prepared,{contextual:true});
+   result=direct.kind==='conditional-replayed'?direct:repairLogicalResearchRoute(actions,prepared,{contextual:true});
+  }
+  result=visibleCareerResult(result,r);
   if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
   const steps=result.history.map(x=>x.step),projection=result.careerProjection;
   const order=steps.filter(a=>a.type==='transform'&&a.soldier==='origin').map(a=>a.transform);
@@ -152,6 +204,8 @@ summary.remaining=summary.eligible-summary.accepted-summary.failed;
 summary.notNormalized=summary.eligible-summary.accepted;
 summary.carryover=Object.keys(carryover).length;
 summary.ogreTotal=eligible.filter(r=>priority(r)===0).length;
+summary.knownCandidates=summary.accepted+summary.carryover;
+summary.ogreCarryover=eligible.filter(r=>priority(r)===0&&carryover[r.key]).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
 const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
