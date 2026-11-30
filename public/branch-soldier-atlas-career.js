@@ -6,7 +6,7 @@ import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
-import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=20261130-current-replay-filter-1';
+import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=20261201-active-branch-1';
 import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=20261130-current-replay-filter-1';
 import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-frontier.js?v=82-repeat-compact';
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
@@ -51,7 +51,7 @@ const name=id=>names[id]||id||'—',originName=id=>profiles.get(id)?.sourceKoNam
 const branchName=id=>{const b=branches.get(id);return b?'#'+b.rank+' · '+b.captain.map(name).join(' → ')+' / '+[b.choices.path,b.choices.cause,b.choices.queen,b.choices.codex].map(name).join(' / '):id;};
 const link=(text,path)=>{const a=el('a',text);a.href=new URL(path,root);return a};
 const search=(kind,id)=>'search/?'+new URLSearchParams({kind,q:id});
-const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:currentResearchIndex()});
+const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:currentResearchIndex(),pendingResearch});
 const sourceOf=r=>r.successorEvidence?overcapSuccessorSource:r.overcapEvidence?overcapSource:ledgers.find(s=>s.key===r.source);
 const multiChanged=()=>{if(!initial&&isActive()){page=0;sync();render();}};
 const multi=Object.fromEntries([['training','시술'],['trait','보유 특성']].map(([id,label])=>[id,mountMultiFilter($(id),{initial:params.getAll(id),excludeInitial:params.getAll(id==='training'?'excludeTraining':'excludeTrait'),sequenceInitial:id==='training'?params.getAll('trainingSequence'):null,label,onChange:multiChanged})]));
@@ -115,7 +115,7 @@ const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r
 // Original action indexes only prioritize unresolved candidates: repairs and
 // automatic awards can add completions absent from those indexes.
 const researchSequenceCache=new Map();
-const hasResearchQuery=f=>!!(f.researchAction||f.researchSequence);
+const hasResearchQuery=f=>!!(f.researchAction||f.researchSequence||f.captain);
 function recordedResearch(r){
  const live=projectedRows.get(tracker.key(r));
  return Array.isArray(live?.replayResearchIds)?live.replayResearchIds:null;
@@ -137,7 +137,7 @@ function candidateResearch(r){
 function researchCandidateRank(r,f){
  if(recordedResearch(r)!==null)return 0;
  const sequence=String(f.researchSequence||'').split(',').map(x=>x.trim()).filter(Boolean);
- const ids=[...new Set([f.researchAction,f.researchSequence].flatMap(x=>String(x||'').split(',')).map(x=>x.trim()).filter(Boolean))];
+ const ids=[...new Set([f.researchAction,f.researchSequence,f.captain].flatMap(x=>String(x||'').split(',')).map(x=>x.trim()).filter(Boolean))];
  const candidate=candidateResearch(r),saved=recordFor(r);
  const indexed=Array.isArray(saved?.completionIds)&&candidate===saved.completionIds;
  if(indexed&&ids.every(id=>candidate.includes(id))&&containsOrderedActions(candidate,sequence))return 1;
@@ -220,7 +220,10 @@ function applyRepairProjection(r,result){
  const evidence=completionEvidence(result.history),ids=evidence.rows.flatMap(row=>row.events.filter(e=>e.ordinal!==null).map(e=>e.id));
  // Search text must describe the replayed route, not the old required set.
  // Keep the original branch ID for provenance, never as chronological evidence.
- return {...r,...p,order,requiredResearch:[...new Set(ids)],difficulties:Number.isInteger(p.difficulty)?[p.difficulty]:r.difficulties,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
+ const captainSet=new Set([...branchCaptains.values()].flat());
+ const replayCaptainIds=ids.filter(id=>captainSet.has(id));
+ const active=new Set(p.active||[]),replayChoices=Object.fromEntries(['path','cause','queen','codex'].map(key=>[key,[...new Set([...branches.values()].map(b=>b.choices?.[key]).filter(id=>id&&active.has(id)))]]));
+ return {...r,...p,order,replayCaptainIds,replayChoices,requiredResearch:[...new Set(ids)],difficulties:Number.isInteger(p.difficulty)?[p.difficulty]:r.difficulties,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
 }
 async function replayVisible(list,f,generation){
  let refresh=false;
@@ -337,15 +340,14 @@ function renderRow(r,f){
   case 'origin':td.append(link(originName(r.origin),'soldiers/modern/?'+new URLSearchParams({group:'routes',origin:r.origin})+'#originMaxima'));if(canReplay(r)){const detail=el('button','이 경로 상세');detail.type='button';detail.onclick=()=>showResearch(r);td.append(detail);}if(p?.soldierKoName)td.append(el('span',p.soldierKoName,'small'));filled=true;break;
   case 'body':if(r.body){td.append(link(name(r.body),search('soldier',r.body)));filled=true}break;
   case 'captain':if(r.replayProjection){
-   const expected=new Set([...branchCaptains.values()].flat());
-   const completed=r.replayResearchIds.filter(id=>expected.has(id));
+   const completed=r.replayCaptainIds||[];
    appendList(td,completed,'research',' → ');
    if(r.replayResearchUncertain)td.append(el('div','완료 순서 일부 미확정','small'));
    td.title='실제 재생에서 기록된 선장 관련 연구 완료 순서. 기존 분기 원장의 순서가 아닙니다.';
    filled=true;
   }else if(b){appendList(td,b.captain,'research',' → ');filled=true}break;
-  case 'branch':if(r.replayProjection){td.textContent=(r.branch||'—')+' · 기존 분기, 재인증 전';filled=true;break;}if(r.powerChoice){td.textContent=name(r.powerChoice)+' · 전체 분기 미확정';filled=true;break;}if(r.branch){if(f.a===r.branch||f.b===r.branch)td.append(el('span',[f.a===r.branch?'A':'',f.b===r.branch?'B':''].filter(Boolean).join('/')+' ','pair-tag'));td.append(link(b?'#'+b.rank:r.branch,branchUrl(r.branch)));filled=true}break;
-  case 'path':case 'cause':case 'queen':case 'codex':if(b?.choices[key]&&(!r.replayProjection||r.active.includes(b.choices[key]))){td.append(link(name(b.choices[key]),search('research',b.choices[key])));filled=true}break;
+  case 'branch':if(r.replayProjection){td.textContent=(r.branch||'—')+' · 원장 분기 (출처)';const mismatch=b&&['path','cause','queen','codex'].some(k=>b.choices?.[k]&&!(r.replayChoices?.[k]||[]).includes(b.choices[k]));if(mismatch)td.append(el('div','실제 활성 선택과 원장 불일치','small'));else td.append(el('div','분기 재인증 전','small'));filled=true;break;}if(r.powerChoice){td.textContent=name(r.powerChoice)+' · 전체 분기 미확정';filled=true;break;}if(r.branch){if(f.a===r.branch||f.b===r.branch)td.append(el('span',[f.a===r.branch?'A':'',f.b===r.branch?'B':''].filter(Boolean).join('/')+' ','pair-tag'));td.append(link(b?'#'+b.rank:r.branch,branchUrl(r.branch)));filled=true}break;
+  case 'path':case 'cause':case 'queen':case 'codex':if(r.replayProjection){const ids=r.replayChoices?.[key]||[];appendList(td,ids,'research');if(ids.length>1)td.append(el('div','활성 선택 복수 · 분기 미확정','small'));filled=true;}else if(b?.choices[key]){td.append(link(name(b.choices[key]),search('research',b.choices[key])));filled=true}break;
   case 'material':{if(r.replayProjection){td.textContent='재료 재집계 필요';filled=true;break;}if(r.overcapEvidence&&r.materialEvidence){const m=r.materialEvidence;for(const x of m.finiteInputs){const d=el('div',undefined,'small');d.append(link(x.name+' ×'+fmt(Math.max(x.external,x.gross))+' / '+fmt(x.cap),search('item',x.id)));td.append(d);}if(!m.finiteInputs.length)td.append(el('div','색인상 한정품 없음','small'));td.append(el('div',(overcapMaterialLabel[m.status]||m.status)+(m.unresolvedCount?' · 미확인 '+fmt(m.unresolvedCount)+'종':''),'small'));td.title='경로별 재료 소비 원장 · 실제 획득 및 예산 미인증. 상세 이력에서 재료별 수량 확인.';filled=true;break;}const costs=materialIndex.cost(r.id);if(costs){const used=materialIndex.ids.flatMap((id,i)=>costs[i]>0?[[id,costs[i]]]:[]);if(used.length){for(const [id,n] of used){const d=el('div',undefined,'small');d.append(link((materialIndex.finite[id]?.name||name(id))+' ×'+n,search('item',id)));td.append(d);}}else td.textContent='0';td.title='확인된 한정 재료만 합산하지 않고 각각 표시합니다.';filled=true;}break;}
   case 'depth':if(!r.missing){td.textContent=fmt(r.order.length);filled=true}break;
   case 'order':if(!r.missing){
