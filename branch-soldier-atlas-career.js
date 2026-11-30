@@ -2,7 +2,7 @@ import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from 
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-all-original-ledgers-2';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
 import {statValue,filterTable,sortTable,writeStatMinimums} from './branch-soldier-atlas-table-core.js?v=20261130-unified-production-1';
@@ -106,10 +106,10 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
  ids.forEach((id,i)=>{if(i)td.append(document.createTextNode(sep));const a=link(name(id)+(counts?.[id]>1?' ×'+counts[id]:''),search(kind,id));a.title=id;td.append(a)});
 }
 // The historical ledger flag and the current chronology result are distinct.
-const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)?.index&&!r.birthOnly&&!r.legacy&&!r.missing;
+const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
-const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
 const statusFor=r=>tracker.state(r);
 const loadOriginal=async r=>{
   if(r.originWitness){
@@ -121,7 +121,10 @@ const loadOriginal=async r=>{
   }
   if(r.production)return {actions:r.production.actions,full:true,contextual:true};
   if(r.overcapEvidence){const v=await loadOvercapEvidence(modern,r);return {actions:v.actions,full:true};}
-  const source=sourceOf(r);if(!source?.index)return null;
+  const source=sourceOf(r);if(!source)return null;
+  const full=await readCanonicalCareerActions(registry,r,metadata);
+  if(full)return {actions:full,full:true,contextual:true};
+  if(!source.index)return null;
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
  };
@@ -271,7 +274,7 @@ function renderRow(r,f){
    }break;
   case 'traitCount':if(r.traits!==null){td.textContent=fmt(r.traits.length);filled=true}break;
   case 'traits':if(r.traits!==null){appendList(td,r.traits,'bonus',' · ',r.traitCounts);filled=true}break;
-  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',source?.index||r.production||r.overcapEvidence||r.originWitness?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.requiredResearch?.length){const req=el('div');detailsList(req,r.requiredResearch,'research','요구 연구 '+r.requiredResearch.length+'개');td.append(req)}filled=true}break;
+  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.requiredResearch?.length){const req=el('div');detailsList(req,r.requiredResearch,'research','요구 연구 '+r.requiredResearch.length+'개');td.append(req)}filled=true}break;
   case 'blocked':if(r.replayProjection){detailsList(td,r.disabled,'research');filled=true;break;}if(b?.blockedResearch){detailsList(td,b.blockedResearch,'research');filled=true}break;
   case 'acquisition':if(p){
    const items=p.acquisitionRequiredItems||{},req=p.requires||[];const d=el('details'),label=p.sourceType||'획득';
@@ -309,7 +312,7 @@ function render(){
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  if(completion)document.getElementById('catalogStatus').textContent='기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion);
- if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 사전 정상화 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
+ if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);

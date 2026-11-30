@@ -323,3 +323,64 @@ export function readResearchWitness(index,r,metadata){
  }
  return {actions:actions.reverse(),gates:w.transformGates??[],history:w.history,fullActions};
 }
+
+// The frontier/new-pair research indexes intentionally omit non-research actions.
+// Recover the original complete witness from its canonical birth prefix and route
+// suffix, not by inventing a sequence from the research-only index.
+const careerSourceCache=new WeakMap();
+const actionHash=async actions=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(actions))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const checkedActions=x=>Array.isArray(x)&&x.every(a=>a&&typeof a.type==='string');
+async function canonicalCareerLedger(registry,source,metadata){
+ const stored=registry?.[source.registryKey];
+ if(stored?.routes){if(stored.sourceMetadataSha256!==metadata)throw Error('육성 원장 버전 불일치');return stored;}
+ let cache=careerSourceCache.get(registry);if(!cache){cache=new Map();careerSourceCache.set(registry,cache);}
+ if(!cache.has(source.key))cache.set(source.key,(async()=>{
+  const res=await fetch(new URL('./data/'+source.file+'.json.gz',import.meta.url));
+  if(!res.ok)throw Error('육성 원장 HTTP '+res.status);
+  const d=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  if(d.sourceMetadataSha256!==metadata||!d.routes)throw Error('육성 원장 버전 불일치');
+  return d;
+ })().catch(e=>{cache.delete(source.key);throw e;}));
+ return cache.get(source.key);
+}
+function eventBirthActions(registry,variant){
+ const root=registry.originEventBirth?.roots?.[variant?.root]?.actions;
+ if(!checkedActions(root)||!checkedActions(variant?.extraBeforeBirth)||!checkedActions(variant?.inserted)||!Number.isSafeInteger(variant.insertionAt)||variant.insertionAt<0||variant.insertionAt>root.length)throw Error('이벤트 출생 전체 이력 누락');
+ return [...root.slice(0,variant.insertionAt),...variant.extraBeforeBirth,...variant.inserted,...root.slice(variant.insertionAt)];
+}
+export async function readCanonicalCareerActions(registry,row,metadata){
+ if(!['frontier','newpair','research','chronological','growth'].includes(row.source))return null;
+ if(!registry||registry.sourceMetadataSha256!==metadata)throw Error('공통 출생 원장 버전 불일치');
+ const source=ledgers.find(s=>s.key===row.source),ledger=await canonicalCareerLedger(registry,source,metadata),r=ledger.routes[row.id];
+ if(!r||r.fullActionHash!==row.hash||r.origin!==row.origin||r.branch!==row.branch||r.body!==row.body||JSON.stringify(r.order)!==JSON.stringify(row.order)||!checkedActions(r.actions))throw Error('전체 육성 행동의 원본 행 불일치');
+ let prefix;
+ if(row.source!=='newpair'){
+  const kind=r.kind,book=kind==='unlock'?registry.originUnlockSearch:registry.originEventBirth;
+  if(!['unlock','event'].includes(kind)||typeof r.input!=='string'||!r.input.startsWith(kind+':'))throw Error('알 수 없는 출생 종류');
+  const birth=kind==='unlock'?book?.pairs?.[r.pair]:book?.variants?.[r.input.slice(6)];
+  if(!birth||birth.origin!==r.origin||birth.branch!==r.branch||birth.root!==r.root)throw Error('육성 출생 접두부 불일치');
+  if(kind==='unlock'){
+   const root=book.roots?.[r.root]?.actions;
+   if(!checkedActions(root)||!checkedActions(birth.suffix))throw Error('고용 출생 행동 누락');
+   prefix=[...root,...birth.suffix];
+  }else prefix=eventBirthActions(registry,birth);
+  if(await actionHash(prefix)!==birth.fullActionHash||r.birthActionHash&&r.birthActionHash!==birth.fullActionHash)throw Error('출생 접두부 원본 지문 불일치');
+ }else{
+  const entry=registry.populationNewPairEntry,s=entry?.routes?.[r.seed];
+  if(s){
+   const root=entry.roots?.[s.root]?.actions;
+   if(!checkedActions(root)||!checkedActions(s.actions)||s.origin!==r.origin||s.branch!==r.branch||s.root!==r.root)throw Error('신규 모집 출생 접두부 누락 또는 원본 불일치');
+   prefix=[...root,...(s.actions.at(-1)?.type==='conditionalCapGrowth'?s.actions.slice(0,-1):s.actions)];
+  }else{
+   const variant=registry.originEventBirth?.variants?.[r.seed];
+   if(!variant||variant.origin!==r.origin||variant.branch!==r.branch)throw Error('신규 모집 이벤트 접두부 불일치');
+   prefix=eventBirthActions(registry,variant);
+   if(await actionHash(prefix)!==variant.fullActionHash)throw Error('이벤트 원본 지문 불일치');
+  }
+ }
+ const full=[...prefix,...r.actions];
+ if(await actionHash(full)!==row.hash)throw Error('복원한 전체 행동 원본 지문 불일치');
+ const births=full.filter(a=>a.type==='recruit'&&a.soldier==='origin');
+ if(births.length!==1||births[0].profile!==row.origin)throw Error('복원한 출생 행동 불일치');
+ return full;
+}
