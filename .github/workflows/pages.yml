@@ -80,6 +80,10 @@ jobs:
           node tools/check-origin-complete-condition-tree-browser.mjs
           node tools/check-site-functional.mjs
 
+      - name: Produce normalized soldier comparison rows
+        continue-on-error: true
+        run: node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
+
       - name: Publish public tree to gh-pages
         run: |
           git fetch origin gh-pages
@@ -93,6 +97,10 @@ jobs:
           trap 'rm -f "$INDEX"' EXIT
           export GIT_INDEX_FILE="$INDEX"
           git read-tree HEAD:public
+          if [ -s "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" ]; then
+            BLOB=$(git hash-object -w "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz")
+            git update-index --add --cacheinfo 100644 "$BLOB" data/soldier-career-normalized-v1.json.gz
+          fi
           for name in items-index.json research-index.json entities.json schema.json manifest.json; do
             BLOB=$(git rev-parse "HEAD:public/items/data/$name")
             git update-index --add --cacheinfo 100644 "$BLOB" "data/$name"
