@@ -3,10 +3,10 @@ const arr=x=>Array.isArray(x)?x:[];
 const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
 const same=(a,b)=>canonical(a)===canonical(b);
 const activeActions=new Set(['recruit','transform','equip','campaignContext','conditionalCapGrowth','conditionalPromotion','conditionalMedal']);
-const insertionTypes=new Set(['research','repeatResearch','freeResearch','eventResearch','missionResearch','advanceMonth','externalInputs','manufacture','collectItemReward','purchaseSpecimen']);
-function movable(a,rules){
+const insertionTypes=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','externalInputs','manufacture','collectItemReward','purchaseSpecimen']);
+function movable(a,rules,allowClosure=false){
  const r=rules[a?.id];
- return a?.type==='research'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;
+ return a?.type==='research'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&(allowClosure||!arr(r.disables).length&&!arr(r.reenables).length);
 }
 export function preservesOriginalActions(original,saved,rules){
  if(!Array.isArray(original)||!Array.isArray(saved?.actions))return false;
@@ -21,7 +21,23 @@ export function preservesOriginalActions(original,saved,rules){
  // No new lifecycle actions or unrecognized action types may be inserted.
  for(const a of saved.actions)if((counts.get(canonical(a))||0)>0&&!insertionTypes.has(a.type))return false;
  // All nonmovable original actions must remain in order, not just in a bag.
- const required=original.filter(a=>!movable(a,rules)).map(canonical);let i=0;
+ // The common closure-window repair can postpone a deterministic closing
+ // lab action. Accept only its explicitly recorded unique original move;
+ // all free/lookup/repeated actions and lifecycle actions stay anchored.
+ const delayed=new Set();
+ for(const ch of saved.repairChanges){
+  if(ch?.kind!=='moved'||ch.reason!=='delay-closure'||!Number.isInteger(ch.from))continue;
+  const a=original[ch.from];
+  if(a?.id!==ch.id||!movable(a,rules,true)||original.filter(x=>['research','repeatResearch'].includes(x.type)&&x.id===a.id).length!==1)continue;
+  delayed.add(ch.from);
+ }
+ const required=original.filter((a,j)=>!movable(a,rules)&&!delayed.has(j)).map(canonical);let i=0;
+ // No movable research may cross a campaign-context boundary. Compare
+ // original occurrences within each exact campaign segment; extra repair
+ // actions are allowed but every original occurrence must remain there.
+ const segments=xs=>{const out=[new Map()];for(const a of xs){if(a.type==='campaignContext'){out.push(new Map());continue;}const k=canonical(a),m=out.at(-1);m.set(k,(m.get(k)||0)+1);}return out;};
+ const before=segments(original),after=segments(saved.actions);
+ if(before.length!==after.length||before.some((m,j)=>[...m].some(([k,n])=>(after[j].get(k)||0)<n)))return false;
  for(const a of saved.actions)if(canonical(a)===required[i])i++;
  return i===required.length;
 }
