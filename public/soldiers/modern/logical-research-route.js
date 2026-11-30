@@ -896,6 +896,27 @@ export function repairPendingResearchAwards(session,rules,{remaining=[],preferre
  rollback(start);return {ok:false,attempts,actions:[]};
 }
 
+export function repairJointResearchGates(order,{active,produce,exhausted=()=>false,pending=()=>false,maxPasses=3}){
+ let last=null;
+ for(let pass=0;pass<maxPasses;pass++){
+  const missing=order.filter(id=>!active(id));
+  if(!missing.length)return {ok:true,reason:null};
+  for(const id of missing){
+   if(active(id))continue;
+   if(exhausted())return {ok:false,reason:'복합 선행 연구 탐색 한도'};
+   const result=produce(id,order.filter(x=>x!==id&&!active(x)));
+   if(result.kind!=='conditional-replayed')return {ok:false,reason:result.reason};
+  }
+  if(pending())return {ok:false,reason:'복합 선행 연구의 무료 지급 미해결'};
+  const remaining=order.filter(id=>!active(id));
+  if(!remaining.length)return {ok:true,reason:null};
+  // Allow another pass even with the same missing set; legitimate state
+  // changes may unlock a different acquisition method.
+  last=remaining;
+ }
+ return {ok:false,reason:'복합 선행 연구 동시 활성화 미해결: '+(last||[]).join(' / ')};
+}
+
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
@@ -976,11 +997,23 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    for(const order of researchOrderVariants(group,maxGateOrders)){
     if(attempts>=maxAttempts||visits>=maxVisits)break;
     rollback(n);let ok=true;
-    for(const id of order){
-     if(active(id))continue;
-     if(attempts>=maxAttempts||visits>=maxVisits){ok=false;break;}
-     const result=produceLogicalResearchRoute(id,data,{preferOpen:future,priorityGoals:order.filter(x=>x!==id&&!active(x)),newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+    const produce=(id,priorityGoals)=>{
+     const result=produceLogicalResearchRoute(id,data,{preferOpen:[...new Set([...future,...order.filter(x=>x!==id)])],priorityGoals,newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
      attempts+=result.attempts||0;visits+=result.visits||0;
+     return result;
+    };
+    const exhausted=()=>attempts>=maxAttempts||visits>=maxVisits;
+    const joint=['transform','recruit','manufacture'].includes(step.type);
+    if(joint){
+     // Include requirements that were active before the repair but could
+     // have been closed by an inserted research or its automatic awards.
+     const gates=[...new Set([...order,...careerStepResearchGates(step,data)])];
+     const result=repairJointResearchGates(gates,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
+     ok=result.ok;if(!ok)last=result.reason;
+    }else for(const id of order){
+     if(active(id))continue;
+     if(exhausted()){ok=false;break;}
+     const result=produce(id,order.filter(x=>x!==id&&!active(x)));
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
     if(!ok||session.current().pendingFree)continue;
