@@ -636,6 +636,41 @@ export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=fals
  const history=seed.steps.map(step=>({step}));
  return (!requireAcquiredSpecimens||!externalSpecimenAssumptions(history).length)&&reviewSeedSupply(history,data,indexedFiniteSupply).upgradeableUnits===0;
 }
+export function researchLookaheadTopics(data,targets,initial=[],{includeInbound=true,maxNodes=256,methodIndex=researchMethodIndex,reverse=null}={}){
+ const rules=data.researchRules||{},future=new Set(initial),seen=new Set(),queue=[];
+ const ids=x=>typeof x==='string'?[x]:Array.isArray(x)?x:[];
+ const add=id=>{
+  if(typeof id!=='string'||id==='STR_UNAVAILABLE'||!rules[id]||seen.has(id)||seen.size>=maxNodes)return;
+  seen.add(id);queue.push(id);future.add(id);
+ };
+ // Preserve direct requirements before spending the remaining budget on
+ // alternative acquisition sources. Initial ranking hints still get expanded.
+ for(const id of targets)add(id);
+ for(const id of initial)add(id);
+ let at=0;
+ const nominal=()=>{
+  while(at<queue.length){const r=rules[queue[at++]];for(const dep of [...ids(r.dependencies),...ids(r.requires)])add(dep);}
+ };
+ nominal();
+ if(!includeInbound)return future;
+ const index=reverse||methodIndex(rules);
+ for(let i=0;i<queue.length&&seen.size<maxNodes;i++){
+  const id=queue[i];
+  for(const m of index.get(id)||[]){
+   if(!['unlock','free','free-protected','lookup','reenable'].includes(m.kind))continue;
+   add(m.source);add(m.guard);
+  }
+  for(const [kind,map] of [['event',data.eventResearchSources||data.researchEventSources],['mission',data.missionResearchSources]]){
+   for(const source of ids(map?.[id]))for(const script of ids(source.scripts)){
+    if(script.executionOdds===0||kind==='mission'&&source.reward!=='mission-success')continue;
+    for(const dep of ids(script.researchPositive))add(dep);
+   }
+  }
+  nominal();
+ }
+ return future;
+}
+
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,stageChoiceBias=new Map(),reserveStageChoices=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))],blocked:[...new Set(arr(g.blocked))]}));
@@ -643,14 +678,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
  for(const [stageIndex,g] of goals.entries()){
   // On the retry, include future targets and their nominal dependencies.
   // This bounded hint never grants research or prohibits a valid branch.
-  const future=new Set(options.preferOpen||[]);
-  if(lookahead){
-   const pending=goals.slice(stageIndex).flatMap(x=>x.ids);
-   for(let i=0;i<pending.length&&future.size<256;i++){
-    const id=pending[i];if(future.has(id))continue;future.add(id);
-    pending.push(...arr(data.researchRules[id]?.dependencies),...arr(data.researchRules[id]?.requires));
-   }
-  }
+  const future=lookahead?researchLookaheadTopics(data,goals.slice(stageIndex).flatMap(x=>x.ids),options.preferOpen||[],{includeInbound:options.lookaheadInbound!==false,methodIndex:options.methodIndex||researchMethodIndex}):new Set(options.preferOpen||[]);
   if(failed){stages.push({...g,status:'unprocessed',remaining:g.ids});continue;}
   let winner=null,best=null,ordersTried=0;
   const ordersAvailableAtLeast=researchOrderCountAtLeast(g.ids.length,maxGoalOrders);
