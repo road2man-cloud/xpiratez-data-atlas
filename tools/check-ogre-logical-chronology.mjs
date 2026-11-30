@@ -237,3 +237,43 @@ assert(combinedFork.history.some(x=>x.step.id==='TEST_FORK_GOOD'));
 assert(!combinedFork.history.some(x=>x.step.id==='TEST_FORK_BAD'));
 assert(combinedFork.stages.every(x=>x.status==='ready'));
 assert.deepEqual(replayLogicalResearchRoute(combinedFork.history.map(x=>x.step),stageForkData).history,combinedFork.history);
+
+
+// Lookahead must prefer an acquisition route that avoids a future closure
+// caused by a linked topic, an automatic flag, or a nested free draw.
+import {researchClosureRisk} from '../public/soldiers/modern/logical-research-route.js';
+const indirectBase={...data,researchRules:{
+ TEST_INDIRECT_BAD:{cost:1,getOneFree:['TEST_INDIRECT_FIRST']},
+ TEST_INDIRECT_GOOD:{cost:1,getOneFree:['TEST_INDIRECT_FIRST']},
+ TEST_INDIRECT_FIRST:{cost:1,requires:['TEST_NO_LAB']},
+ TEST_INDIRECT_LOCK:{cost:1,requires:['TEST_NO_LAB'],disables:['TEST_INDIRECT_INPUT']},
+ TEST_INDIRECT_INPUT:{cost:1},
+ TEST_INDIRECT_LATER:{cost:1,dependencies:['TEST_INDIRECT_INPUT']}
+},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+for(const mode of ['lookup','automatic']){
+ const ir=structuredClone(indirectBase.researchRules);
+ if(mode==='lookup')ir.TEST_INDIRECT_BAD.lookup='TEST_INDIRECT_LOCK';
+ else ir.TEST_INDIRECT_LOCK={cost:0,dependencies:['TEST_INDIRECT_BAD'],disables:['TEST_INDIRECT_INPUT']};
+ const d={...indirectBase,researchRules:ir};
+ assert(researchClosureRisk(ir,'TEST_INDIRECT_BAD',new Set(['TEST_INDIRECT_INPUT']))>0);
+ assert.equal(researchClosureRisk(ir,'TEST_INDIRECT_GOOD',new Set(['TEST_INDIRECT_INPUT'])),0);
+ const route=produceLogicalResearchGroups([{ids:['TEST_INDIRECT_FIRST']},{ids:['TEST_INDIRECT_LATER']}],d);
+ assert.equal(route.kind,'conditional-replayed',route.reason);
+ assert.equal(route.crossStageRetry.selected,true);
+ assert(route.history.some(x=>x.step.id==='TEST_INDIRECT_GOOD'));
+ assert(!route.history.some(x=>x.step.id==='TEST_INDIRECT_BAD'));
+ assert.deepEqual(replayLogicalResearchRoute(route.history.map(x=>x.step),d).history,route.history);
+}
+const drawFork={...indirectBase,researchRules:{
+ TEST_INDIRECT_ROOT:{cost:1,getOneFree:['TEST_INDIRECT_BAD','TEST_INDIRECT_GOOD']},
+ TEST_INDIRECT_BAD:{cost:1,requires:['TEST_NO_LAB'],lookup:'TEST_INDIRECT_LOCK'},
+ TEST_INDIRECT_GOOD:{cost:1,requires:['TEST_NO_LAB']},
+ TEST_INDIRECT_LOCK:{cost:1,requires:['TEST_NO_LAB'],disables:['TEST_INDIRECT_INPUT']},
+ TEST_INDIRECT_INPUT:{cost:1},TEST_INDIRECT_LATER:{cost:1,dependencies:['TEST_INDIRECT_INPUT']}
+}};
+const drawForkRoute=produceLogicalResearchGroups([{ids:['TEST_INDIRECT_ROOT']},{ids:['TEST_INDIRECT_LATER']}],drawFork);
+assert.equal(drawForkRoute.kind,'conditional-replayed',drawForkRoute.reason);
+assert.equal(drawForkRoute.crossStageRetry.selected,true);
+assert(drawForkRoute.history.some(x=>x.step.research==='TEST_INDIRECT_GOOD'));
+assert(!drawForkRoute.history.some(x=>x.step.research==='TEST_INDIRECT_BAD'));
+assert.deepEqual(replayLogicalResearchRoute(drawForkRoute.history.map(x=>x.step),drawFork).history,drawForkRoute.history);

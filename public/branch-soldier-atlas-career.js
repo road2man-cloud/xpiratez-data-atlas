@@ -279,7 +279,7 @@ function renderHead(){
  $('head').replaceChildren(row);
 }
 function renderRow(r,f){
- const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
+ const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.dataset.originId=r.origin||'';tr.dataset.bodyId=r.body||'';if(r.complete&&r.completionId)tr.dataset.completionId=r.completionId;tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
  for(const [key,title,cls] of columns){
   const td=el('td',undefined,cls);let filled=false;
   if(key==='total'||statKeys.includes(key)){td.textContent=fmt(statValue(r,key,f.metric,profiles));if(r.production&&f.metric==='cap'){td.textContent='기록 '+fmt(statValue(r,key,'current',profiles));td.title='기록 영구치 · 성장캡 미확정';}filled=true}
@@ -341,6 +341,9 @@ function render(){
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  if(completion)document.getElementById('catalogStatus').textContent=completionSummaryText(completion);
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
+ $('status').dataset.matchedCount=String(matches.length);
+ $('status').dataset.filteredCount=String(filtered.length);
+ $('status').dataset.completeCount=String(rawCompleteRows.length);
  $('status').dataset.routeStatus=loaded===ledgers.length?(errors.length?'partial':'loaded'):'loading';
  $('errors').hidden=!errors.length;$('errors').textContent=errors.join(' · ');
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;

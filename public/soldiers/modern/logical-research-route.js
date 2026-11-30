@@ -40,6 +40,33 @@ export function* researchOrderVariants(ids,limit=24){
 function researchOrderCountAtLeast(length,limit){
  const cap=orderCap(limit);let n=1;for(let i=2;i<=length;i++)n=Math.min(cap+1,n*i);return n;
 }
+// Potential closure edges are a bounded ranking hint, not a grant or
+// availability proof. Reuse the immutable index across milestone retries.
+const closureGraphCache=new WeakMap();
+function closureGraph(rules){
+ let graph=closureGraphCache.get(rules);if(graph)return graph;
+ graph=new Map();
+ const ids=x=>typeof x==='string'?[x]:Array.isArray(x)?x:[];
+ const add=(from,to)=>{if(!rules[from]||!rules[to]||from===to)return;
+  if(!graph.has(from))graph.set(from,new Set());graph.get(from).add(to);};
+ for(const [id,r] of Object.entries(rules)){
+  for(const target of [...ids(r.lookup),...ids(r.getOneFree),...Object.values(r.getOneFreeProtected||{}).flatMap(ids)])add(id,target);
+  for(const target of ids(r.unlocks))if(Number(rules[target]?.cost)===0)add(id,target);
+  if(Number(r.cost)===0)for(const dep of [...ids(r.dependencies),...ids(r.requires)])add(dep,id);
+ }
+ closureGraphCache.set(rules,graph);return graph;
+}
+export function researchClosureRisk(rules,id,future,{maxDepth=5,maxNodes=128}={}){
+ if(!future.size||!rules[id])return 0;
+ const graph=closureGraph(rules),seen=new Set(),queue=[[id,0]],hits=new Map();
+ for(let i=0;i<queue.length&&seen.size<maxNodes;i++){
+  const [topic,depth]=queue[i];if(seen.has(topic))continue;seen.add(topic);
+  const weight=Math.max(20,100-depth*15);
+  for(const target of rules[topic]?.disables||[])if(future.has(target))hits.set(target,Math.max(weight,hits.get(target)||0));
+  if(depth<maxDepth)for(const next of graph.get(topic)||[])if(!seen.has(next)&&queue.length<maxNodes*4)queue.push([next,depth+1]);
+ }
+ return [...hits.values()].reduce((sum,n)=>sum+n,0);
+}
 export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -51,7 +78,12 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  const leaveDemand=ids=>{for(const id of ids){const n=demand.get(id)||0;if(n<=1)demand.delete(id);else demand.set(id,n-1);}};
  // Ranking only: future gates may legitimately close/reopen later.
  // The authoritative replay, not this hint, decides what is executable.
- const closurePenalty=id=>arr(rules[id]?.disables).filter(x=>future.has(x)).length*100;
+ const closureScores=new Map();
+ const closurePenalty=id=>{
+  if(!future.size)return 0;
+  if(!closureScores.has(id))closureScores.set(id,researchClosureRisk(rules,id,future));
+  return closureScores.get(id);
+ };
  let attempts=0,visits=0,best=[],bestReason="",budget=false;
  const rollback=n=>{while(session.history().length>n)session.undo();};
  function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.chronologicalHistory?.()||session.history();if(h.length>best.length){best=h;bestReason=reason;}}
