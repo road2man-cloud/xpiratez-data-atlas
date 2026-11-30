@@ -10,7 +10,7 @@ function movable(a,rules){
 }
 export function preservesOriginalActions(original,saved,rules){
  if(!Array.isArray(original)||!Array.isArray(saved?.actions))return false;
- if(saved.kind==='replayed')return saved.repairChanges.length===0&&same(original,saved.actions);
+ if(saved.kind==='replayed')return Array.isArray(saved.repairChanges)&&saved.repairChanges.length===0&&same(original,saved.actions);
  if(saved.kind!=='repaired'||!arr(saved.repairChanges).length)return false;
  // Preserve the precise sequence of soldier, rank, equipment and campaign actions.
  if(!same(original.filter(a=>activeActions.has(a.type)),saved.actions.filter(a=>activeActions.has(a.type))))return false;
@@ -32,11 +32,17 @@ export function matchesCareerIdentity(result,row){
  return same(order,row.order)&&[p.current,p.cap].every(v=>Array.isArray(v)&&v.length===12&&v.every(Number.isSafeInteger));
 }
 export function tryNormalizedCareer(saved,row,original,data,{replay,contextual=true}={}){
- if(!saved||!contextual||!preservesOriginalActions(original,saved,data.researchRules))return null;
- const r=replay(saved.actions,data,{contextual});
- if(r.kind!=='conditional-replayed'||!matchesCareerIdentity(r,row))return null;
- // Always use the new projection, not the archived projection or a stored status.
- return {...r,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':r.scope,precomputed:true};
+ // A malformed or outdated shortcut must never prevent the original route
+ // from being repaired by the current engine.
+ try {
+  if(!saved||!contextual||typeof replay!=='function'||!preservesOriginalActions(original,saved,data?.researchRules||{}))return null;
+  const r=replay(saved.actions,data,{contextual});
+  if(r?.kind!=='conditional-replayed'||!matchesCareerIdentity(r,row))return null;
+  // Always use the new projection, not the archived projection or a stored status.
+  return {...r,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':r.scope,precomputed:true};
+ } catch {
+  return null;
+ }
 }
 export function visibleCareerResult(result,row){
  if(result?.kind!=='conditional-replayed')return result;
