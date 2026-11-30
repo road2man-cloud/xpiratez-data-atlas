@@ -239,13 +239,26 @@ export function produceLogicalResearchRoute(target,data,options={}){
  return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false}={}){
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
- // This checks the external-supply model, not in-game impossibility.
- const samplePossible=(r,id)=>!r?.needItem||Number(session.current().items[r.neededItem||id])>=1||
-   !!data.itemSupply?.[r.neededItem||id]||data.sourceItemIds?.has(r.neededItem||id);
+ // This checks the indexed supply model, not in-game impossibility.
+ const externalLimit=requireAcquiredSpecimens?0:Number.isFinite(maxExternalUnits)?Math.max(0,Math.floor(maxExternalUnits)):Infinity;
+ const externalUsed=()=>externalSpecimenAssumptions(session.history()).reduce((n,x)=>n+x.count,0);
+ const indexedAcquisition=item=>{
+  const s=data.itemSupply?.[item];
+  return !!(s?.exists&&(specimenPurchase(data,item,1)||arr(s.manufacture).length||
+   arr(s.researchGrants).length||arr(s.eventGrants).length))||
+   (session.itemRewards?.()||[]).some(x=>Number(x.items?.[item])>0);
+ };
+ const samplePossible=(r,id)=>{
+  if(!r?.needItem)return true;
+  const item=r.neededItem||id;
+  if(Number(session.current().items[item])>=1||indexedAcquisition(item))return true;
+  return externalLimit>externalUsed()&&!indexedFiniteSupply(data,item)&&
+   (!!data.itemSupply?.[item]||data.sourceItemIds?.has(item));
+ };
  const enterDemand=ids=>{for(const id of ids)demand.set(id,(demand.get(id)||0)+1);};
  const leaveDemand=ids=>{for(const id of ids){const n=demand.get(id)||0;if(n<=1)demand.delete(id);else demand.set(id,n-1);}};
  // Ranking only: future gates may legitimately close/reopen later.
@@ -275,7 +288,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(requireAcquiredSpecimens&&step.type==='externalInputs'&&Object.keys(step.items||{}).length){record('외부 표본·재료 주입 없는 경로 탐색: '+Object.keys(step.items).join(', '));return false;}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
  const acquiring=new Set();
@@ -635,7 +648,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    }
    // Reuse a source-backed sequence only in the same continuous campaign.
    const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
-   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens});
+   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit});
    const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
    const trySeed=()=>{
     if(!usable||budget)return false;
@@ -660,10 +673,11 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
 // Initial multi-goal seeds must obey the same specimen policy as a
 // single-goal route. Prefer fresh acquisition over retaining an avoidable
 // external item assumption; finite-only stock must never be injected.
-export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=false}={}){
+export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=false,maxExternalUnits=Infinity}={}){
  if(!Array.isArray(seed?.steps))return false;
- const history=seed.steps.map(step=>({step}));
- return (!requireAcquiredSpecimens||!externalSpecimenAssumptions(history).length)&&reviewSeedSupply(history,data,indexedFiniteSupply).upgradeableUnits===0;
+ const history=seed.steps.map(step=>({step})),review=reviewSeedSupply(history,data,indexedFiniteSupply);
+ const limit=requireAcquiredSpecimens?0:Math.max(0,maxExternalUnits);
+ return review.externalUnits<=limit&&review.upgradeableUnits===0;
 }
 export function researchLookaheadTopics(data,targets,initial=[],{includeInbound=true,maxNodes=256,methodIndex=researchMethodIndex,reverse=null}={}){
  const rules=data.researchRules||{},future=new Set(initial),seen=new Set(),queue=[];
@@ -844,6 +858,28 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=256,maxCand
  return result;
 }
 
+export function preferAcquiredResearchRoute(baseline,data,run){
+ if(data.meta?.mod?.version!=='v.o2'||baseline.kind!=='conditional-replayed')return baseline;
+ const initial=reviewSeedSupply(baseline.history,data,indexedFiniteSupply);
+ if(!initial.externalUnits)return baseline;
+ const strict=run({requireAcquiredSpecimens:true,maxExternalUnits:0});
+ const sr=reviewSeedSupply(strict.history,data,indexedFiniteSupply);
+ if(strict.kind==='conditional-replayed'&&!sr.externalUnits)
+  return {...strict,specimenSearch:{attempted:true,selected:true,initialUnits:initial.externalUnits,remainingUnits:0}};
+ // If all inputs cannot be removed, a fully replayed route with fewer
+ // unknown units is still a useful improvement. The cap applies to the
+ // entire continuous history, including any first-stage seed.
+ let selected=baseline,remaining=initial.externalUnits,partial=null;
+ if(initial.externalUnits>1){
+  partial=run({requireAcquiredSpecimens:false,maxExternalUnits:initial.externalUnits-1,partial:true});
+  const pr=reviewSeedSupply(partial.history,data,indexedFiniteSupply);
+  if(partial.kind==='conditional-replayed'&&pr.firstFiniteAt===null&&pr.externalUnits<remaining){
+   selected=partial;remaining=pr.externalUnits;
+  }
+ }
+ return {...selected,specimenSearch:{attempted:true,selected:selected!==baseline,initialUnits:initial.externalUnits,remainingUnits:remaining,
+  reason:remaining?strict.reason||'외부 표본 없이 승인된 경로 미발견':null,partialAttempted:!!partial}};
+}
 export function getLogicalResearchRoute(data,id,catalog=null){
  const cache=routeCache(data,catalog);
  if(!cache.rows.has(id)){
@@ -937,15 +973,9 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   }
   const input=cache.prepared;
   result=result||produceLogicalResearchRoute(id,input);
-  // A route with an external specimen is a useful conditional fallback, not
-  // the preferred acquisition route. Try alternative research methods and
-  // indexed supply chains with direct external item injection forbidden.
-  if(input.meta?.mod?.version==='v.o2'&&result.kind==='conditional-replayed'&&externalSpecimenAssumptions(result.history).length){
-   const strict=produceLogicalResearchRoute(id,input,{requireAcquiredSpecimens:true,maxAttempts:350,maxVisits:1200});
-   if(strict.kind==='conditional-replayed'&&!externalSpecimenAssumptions(strict.history).length){
-    result={...strict,specimenSearch:{attempted:true,selected:true}};
-   }else result={...result,specimenSearch:{attempted:true,selected:false,reason:strict.reason||'외부 표본 없이 승인된 경로 미발견'}};
-  }
+  // One preference policy for every existing acquisition screen.
+  result=preferAcquiredResearchRoute(result,input,({partial,...limits})=>produceLogicalResearchRoute(id,input,{
+   ...limits,maxAttempts:partial?200:350,maxVisits:partial?700:1200,maxChoiceRetries:partial?1:3}));
   cache.rows.set(id,result);
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
@@ -979,15 +1009,10 @@ export function getLogicalResearchGroups(data,groups,catalog=null){
     }
    }
    result=produceLogicalResearchGroups(normalized,input,{initialResearchRoute});
-   // All multi-goal details must obey the same acquisition preference as
-   // single research targets. Retry the entire milestone sequence, not
-   // individually generated and potentially incompatible routes.
-   if(input.meta?.mod?.version==='v.o2'&&result.kind==='conditional-replayed'&&externalSpecimenAssumptions(result.history).length){
-    const strict=produceLogicalResearchGroups(normalized,input,{requireAcquiredSpecimens:true,maxTotalAttempts:1400,maxTotalVisits:4000,maxAttempts:350,maxVisits:1200,maxStageChoiceRetries:1});
-    if(strict.kind==='conditional-replayed'&&!externalSpecimenAssumptions(strict.history).length){
-     result={...strict,specimenSearch:{attempted:true,selected:true}};
-    }else result={...result,specimenSearch:{attempted:true,selected:false,reason:strict.reason||'외부 표본 없이 전체 연구 요구를 충족하는 경로 미발견'}};
-   }
+   // Retry the entire milestone sequence, never concatenate separate routes.
+   result=preferAcquiredResearchRoute(result,input,({partial,...limits})=>produceLogicalResearchGroups(normalized,input,{
+    ...limits,maxTotalAttempts:partial?800:1400,maxTotalVisits:partial?2400:4000,
+    maxAttempts:partial?200:350,maxVisits:partial?700:1200,maxStageChoiceRetries:1}));
   }
   if(cache.groups.size>=32)cache.groups.delete(cache.groups.keys().next().value);
   cache.groups.set(key,result);
@@ -1509,11 +1534,13 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  host.dataset.logicalResearchStatus=result.kind;
  const external=externalSpecimenAssumptions(result.history);
  host.dataset.externalSpecimenStatus=external.length?'assumed':'no-external-item-injection';
- el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
+ host.dataset.researchAcquisitionStatus=result.kind!=='conditional-replayed'?'unresolved':external.length?'specimen-unresolved':'no-external-item-injection';
+ el(host,'p',result.kind==='conditional-replayed'?(external.length?'조건부 연구 순서 재생 · 실물 확보 미해결 (게임 미인증)':'원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)'):'미해결 경로 · 승인된 접두부까지만 표시');
  if(external.length){
   const warning=el(host,'p','실물 표본·재료 확보 미해결: '+external.map(x=>'#'+x.index+' '+name(x.id)+' ('+x.id+') ×'+x.count).join(' / ')+'. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.');
   warning.className='warning';
-  if(result.specimenSearch?.attempted&&!result.specimenSearch.selected)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
+  if(result.specimenSearch?.selected)el(host,'p','공급 경로 개선: 외부 실물 확보 가정 '+result.specimenSearch.initialUnits+'개 → '+result.specimenSearch.remainingUnits+'개. 아직 남은 가정은 위에 표시했습니다.');
+  if(result.specimenSearch?.attempted)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
  }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');
  if(result.seedContinuation)el(host,'p','기존 경로의 승인된 '+result.seedContinuation+'단계에서 이어서 목표를 탐색하고 전체 순서를 다시 재생했습니다.');
  if(result.seedPendingAwards)el(host,'p','기존 경로 끝에서 대기 중이던 무료 연구 지급 '+result.seedPendingAwards+'건을 원본 지급 규칙에 따라 처리했습니다. 무작위 지급은 조건부 가정입니다.');
@@ -1527,8 +1554,9 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.scope==='manufacture-research-gates')el(host,'p','제조식이 요구하는 연구를 동일한 연구 상태에서 순차 활성화했습니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
-  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
-  li.dataset.milestoneStatus=g.status;
+  const assumed=g.status==='ready'&&external.some(x=>x.index<=g.to);
+  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?(assumed?'조건부 연구 충족 · 앞선 실물 확보 가정 포함':'요구 연구 충족 (논리 재생)'):g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
+  li.dataset.milestoneStatus=g.status;li.dataset.milestoneAcquisition=assumed?'specimen-unresolved':g.status==='ready'?'no-external-item-injection':'unresolved';
  }}
  const modern=result.sourceVersion!=='v.o1.1.1';
  if(modern){const branch=el(host,'section');renderResearchRootTree(branch,result.history,name,rules);}

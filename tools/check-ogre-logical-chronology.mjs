@@ -458,3 +458,24 @@ assert.equal(reservedRetry.choiceRetry.reservedPasses,1);
  assert.equal(r3.kind,'unresolved');assert(s3.current().disabled.has('GOAL'));assert.equal(s3.history().length,2);
 
 }
+
+import {preferAcquiredResearchRoute,externalSpecimenAssumptions} from '../public/soldiers/modern/logical-research-route.js';
+
+// Common acquisition-preference and total external-input cap regressions.
+{
+
+ const rd=(researchRules,itemSupply={},ids=[])=>({researchRules,itemSupply,profiles:[],transformations:[],sourceItemIds:new Set([...Object.keys(itemSupply),...ids]),meta:{mod:{version:'v.o2'},source:{metadataSha256:'fixture'}}});
+ const root='STR_WAT_DO',spec='SPEC',goal='GOAL';
+ const d=rd({[root]:{cost:5},MID:{cost:5,dependencies:[root],unlocks:[goal]},[goal]:{cost:5,dependencies:['NEVER']},[spec]:{cost:5,needItem:true,neededItem:'I',unlocks:[goal]},NEVER:{cost:5,dependencies:['NEVER']}},{},['I']);
+ const base={kind:'conditional-replayed',history:[{step:{type:'externalInputs',items:{I:1}}}]};
+ const result=preferAcquiredResearchRoute(base,d,limits=>produceLogicalResearchRoute(goal,d,{...limits,maxAttempts:80,maxChoiceRetries:0}));
+ assert.equal(result.kind,'conditional-replayed');assert.equal(result.specimenSearch.selected,true);assert.equal(externalSpecimenAssumptions(result.history).length,0);assert(result.history.some(h=>h.step.id==='MID'));
+ const d2=rd({[root]:{cost:5,needItem:true,neededItem:'A'},MID:{cost:5,needItem:true,neededItem:'B',dependencies:[root]},[goal]:{cost:5,dependencies:['MID']}},{},['A','B']);
+ const denied=produceLogicalResearchRoute(goal,d2,{maxExternalUnits:1,maxAttempts:80,maxChoiceRetries:0});assert.equal(denied.kind,'unresolved');
+ const allowed=produceLogicalResearchRoute(goal,d2,{maxExternalUnits:2,maxAttempts:80,maxChoiceRetries:0});assert.equal(allowed.kind,'conditional-replayed');assert.equal(externalSpecimenAssumptions(allowed.history).reduce((n,x)=>n+x.count,0),2);
+ const baseline={kind:'conditional-replayed',history:[{step:{type:'externalInputs',items:{A:2,B:1}}}]};
+ const partial=preferAcquiredResearchRoute(baseline,d2,limits=>produceLogicalResearchRoute(goal,d2,{...limits,maxAttempts:80,maxChoiceRetries:0}));
+ assert.equal(partial.specimenSearch.selected,true);assert.equal(partial.specimenSearch.initialUnits,3);assert.equal(partial.specimenSearch.remainingUnits,2);
+ assert.equal(initialGroupSeedAllowed({steps:baseline.history.map(x=>x.step)},d2,{maxExternalUnits:2}),false);
+
+}
