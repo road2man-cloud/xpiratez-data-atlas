@@ -1,8 +1,8 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
 import {loadRuntime} from '../../db-runtime.js';
 import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-gate-repair-6';
-import {mountHeroCareer} from './hero-career-v171.js';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-replay-status-8';
+
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-context-transform-1';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=49-economy';
 import {loadBranchSoldierResults,buildOriginGrowthIndex,buildBodyGrowthIndex,registryCoverage} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
@@ -1303,7 +1303,7 @@ function mountOriginChronology(details,steps){
   const run=()=>{
     if(!details.open||started||!output.isConnected)return;
     started=true;output.dataset.logicalResearchStatus='loading';output.textContent='선택한 원장의 공통 시간순 재생 중…';
-    import('./logical-research-route.js?v=20261130-gate-repair-6').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
+    import('./logical-research-route.js?v=20261130-context-transform-1').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
       if(!output.isConnected)return;
       const data=prepareForwardData(DATA,CATALOG);
       const result=repairLogicalResearchRoute(steps,data,{contextual:true});
@@ -1316,13 +1316,13 @@ function mountTrainingResearch(detail,training){
   const output=detail.querySelector('[data-training-chronology-output]');
   if(!output)return;
   output.dataset.logicalResearchStatus='loading';
-  import('./logical-research-route.js?v=20261130-gate-repair-6').then(({mountLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=20261130-context-transform-1').then(({mountLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     mountLogicalResearchRoute(output,DATA,[{label:(training.koName||training.id)+' 직접 요구 연구',ids:training.requires||[]}],name,CATALOG);
   }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
 }
 function showLogicalResearchOutput(output,id){
-  import('./logical-research-route.js?v=20261130-gate-repair-6').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=20261130-context-transform-1').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     const {result,rules}=getLogicalResearchRoute(DATA,id,CATALOG);
     renderLogicalResearchRoute(output,result,name,rules);
@@ -1350,7 +1350,7 @@ async function init(){try{
   [DATA,REPORT,CATALOG,DIAGNOSTICS,PRUNING,DEPENDENCIES,ITERATIVE]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),json('../../data/soldier-origin-candidates.json').then(expandOriginArchive),json('../../data/soldier-source-catalog.json'),json('../../data/soldier-unresolved-diagnostics.json'),json('../../data/soldier-route-pruning-audit.json'),json('../../data/soldier-route-dependency-audit.json'),json('../../data/soldier-route-iterative-audit.json')]);
   await validate();
   mountCanonicalRuleCatalog(DATA,{openTraining:showTraining,names:CATALOG?.names,catalog:CATALOG});
-  void mountHeroCareer(DATA,{openTraining:showTraining,names:CATALOG?.names}).catch(error=>console.warn('영웅 생산 경로:',error));
+  
   try{const registry=await loadBranchSoldierResults();sharedRegistry=registry;branchScope=registry.branches.find(b=>b.id===activeBranch)||null;integratedOrigins=buildOriginGrowthIndex(registry,DATA,DISPLAY_STATS,{branchId:activeBranch});integratedCoverage=registryCoverage(registry,integratedOrigins,REPORT.records.length);if(!activeBranch)integratedOrigins=mergeAllOriginRows(registry,integratedOrigins,DISPLAY_STATS);integratedOrigins=mergeOriginExtensionRows(registry,integratedOrigins,DISPLAY_STATS,activeBranch);bodyRows=buildBodyGrowthIndex(registry,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}
   catch(error){integratedLoadError=error.message;console.warn('통합 육성 상계 미연결:',error.message);bodyRows=buildBodyGrowthIndex(null,DATA,DISPLAY_STATS,REPORT.records,candidateMatchesCampaign,{branchId:activeBranch});}
   if(DIAGNOSTICS.sourceVersion!=='v.o2'||

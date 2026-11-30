@@ -1,7 +1,8 @@
+import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v9.js?v=9';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-event-timeline-5';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-context-transform-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -40,15 +41,108 @@ export function* researchOrderVariants(ids,limit=24){
 function researchOrderCountAtLeast(length,limit){
  const cap=orderCap(limit);let n=1;for(let i=2;i<=length;i++)n=Math.min(cap+1,n*i);return n;
 }
-export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12}={}){
+// Potential closure edges are a bounded ranking hint, not a grant or
+// availability proof. Reuse the immutable index across milestone retries.
+const closureGraphCache=new WeakMap();
+function closureGraph(rules){
+ let graph=closureGraphCache.get(rules);if(graph)return graph;
+ graph=new Map();
+ const ids=x=>typeof x==='string'?[x]:Array.isArray(x)?x:[];
+ const add=(from,to)=>{if(!rules[from]||!rules[to]||from===to)return;
+  if(!graph.has(from))graph.set(from,new Set());graph.get(from).add(to);};
+ for(const [id,r] of Object.entries(rules)){
+  for(const target of [...ids(r.lookup),...ids(r.getOneFree),...Object.values(r.getOneFreeProtected||{}).flatMap(ids)])add(id,target);
+  for(const target of ids(r.unlocks))if(Number(rules[target]?.cost)===0)add(id,target);
+  if(Number(r.cost)===0)for(const dep of [...ids(r.dependencies),...ids(r.requires)])add(dep,id);
+ }
+ closureGraphCache.set(rules,graph);return graph;
+}
+export function researchClosureRisk(rules,id,future,{maxDepth=5,maxNodes=128}={}){
+ if(!future.size||!rules[id])return 0;
+ const graph=closureGraph(rules),seen=new Set(),queue=[[id,0]],hits=new Map();
+ for(let i=0;i<queue.length&&seen.size<maxNodes;i++){
+  const [topic,depth]=queue[i];if(seen.has(topic))continue;seen.add(topic);
+  const weight=Math.max(20,100-depth*15);
+  for(const target of rules[topic]?.disables||[])if(future.has(target))hits.set(target,Math.max(weight,hits.get(target)||0));
+  if(depth<maxDepth)for(const next of graph.get(topic)||[])if(!seen.has(next)&&queue.length<maxNodes*4)queue.push([next,depth+1]);
+ }
+ return [...hits.values()].reduce((sum,n)=>sum+n,0);
+}
+export function produceLogicalResearchRoute(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
- const visiting=new Set(),errors=[];let attempts=0,visits=0,best=[],bestReason="",budget=false;
+ const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
+ // This checks the external-supply model, not in-game impossibility.
+ const samplePossible=(r,id)=>!r?.needItem||Number(session.current().items[r.neededItem||id])>=1||
+   !!data.itemSupply?.[r.neededItem||id]||data.sourceItemIds?.has(r.neededItem||id);
+ const enterDemand=ids=>{for(const id of ids)demand.set(id,(demand.get(id)||0)+1);};
+ const leaveDemand=ids=>{for(const id of ids){const n=demand.get(id)||0;if(n<=1)demand.delete(id);else demand.set(id,n-1);}};
+ // Ranking only: future gates may legitimately close/reopen later.
+ // The authoritative replay, not this hint, decides what is executable.
+ const closureScores=new Map();
+ const closurePenalty=id=>{
+  if(!future.size)return 0;
+  if(!closureScores.has(id))closureScores.set(id,researchClosureRisk(rules,id,future));
+  return closureScores.get(id);
+ };
+ let attempts=0,visits=0,best=[],bestReason="",budget=false;
  const rollback=n=>{while(session.history().length>n)session.undo();};
  function record(reason){if(errors.length<25&&!errors.includes(reason))errors.push(reason);const h=session.chronologicalHistory?.()||session.history();if(h.length>best.length){best=h;bestReason=reason;}}
  function append(step){if(++attempts>maxAttempts){budget=true;return false;}const result=session.append(step);if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ // Prefer already-earned fixed rewards and executable deterministic recipes.
+ // A failed supply branch is rolled back before trying another source.
+ const acquiring=new Set();
+ function acquireSample(item,count,depth=0){
+  const stock=()=>Number(session.current().items[item]||0);
+  if(stock()>=count)return true;
+  if(budget||depth>4||acquiring.has(item)||session.current().pendingFree)return false;
+  acquiring.add(item);
+  try{
+   for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
+    if(budget)break;
+    const n=session.history().length;
+    if(!append(reward.step))rollback(n);
+    if(stock()>=count)return true;
+   }
+   const supply=data.itemSupply?.[item];
+   if(!supply?.exists)return false;
+   for(const grant of arr(supply.researchGrants).slice(0,4)){
+    if(budget||visiting.has(grant.research)||active(grant.research))continue;
+    const n=session.history().length;
+    if(ensure(grant.research,depth+1)){
+     for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
+      if(!append(reward.step))break;
+      if(stock()>=count)return true;
+     }
+    }
+    rollback(n);
+   }
+   for(const recipe of arr(supply.manufacture).slice(0,6)){
+    if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
+      !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
+    const n=session.history().length,units=Math.ceil((count-stock())/recipe.quantity);
+    const materials=Object.entries(recipe.requiredItems||{});
+    if(units<1||units>100||materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1||q*units>1000000))continue;
+    let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1));
+    if(ok)for(const [id,q] of materials){if(!acquireSample(id,q*units,depth+1)){ok=false;break;}}
+    const w=session.current();
+    const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
+    const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
+    if(ok&&arr(recipe.requires).every(active)&&funds<=1000000000){
+     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
+     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return true;
+    }
+    rollback(n);
+   }
+   return stock()>=count;
+  }finally{acquiring.delete(item);}
+ }
  function supplies(rule,id){
-  const w=session.current(),sample=rule.needItem?(rule.neededItem||id):null,items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
+  const sample=rule.needItem?(rule.neededItem||id):null;
+  if(sample&&!(Number(session.current().items[sample])>=1)){
+   acquireSample(sample,1);
+  }
+  const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
   if(sample&&!(Number(w.items[sample])>=1)){if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}items[sample]=1;}
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
@@ -62,8 +156,8 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
   const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)));
   if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
-  const rank=id=>id===preferred?0:visiting.has(id)?1:2;
-  safe.sort((a,b)=>rank(a)-rank(b));
+  const rank=id=>id===preferred?0:visiting.has(id)?1:demand.has(id)?2:laterGoals.has(id)?3:4;
+  safe.sort((a,b)=>rank(a)-rank(b)||closurePenalty(a)-closurePenalty(b));
   const start=session.history().length;
   for(const id of safe){
    if(budget)break;
@@ -97,7 +191,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
  }
  function options(id){
   const rule=rules[id],out=[],inbound=reverse.get(id)||[];
-  if(rule){
+  if(rule&&samplePossible(rule,id)){
    if(rule.cost>0&&!arr(rule.requires).length)out.push({kind:"lab",deps:arr(rule.dependencies),rank:0});
    else if(rule.cost===0&&!arr(rule.requires).length)out.push({kind:"auto",deps:arr(rule.dependencies),rank:2});
    for(const m of inbound.filter(x=>x.kind==="unlock")){
@@ -110,8 +204,32 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
    if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success")continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
-  function estimate(id){if(active(id))return 0;const r=rules[id];if(!r)return 40;const unlock=(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source));return 1+(r.needItem?2:0)+(unlock?0:Math.min(12,arr(r.dependencies).filter(x=>!active(x)).length))+(r.cost===0?3:0);}
-  const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0);
+  const estimates=new Map();
+  function estimate(topic){
+   if(active(topic))return 0;if(visiting.has(topic))return 50;
+   if(estimates.has(topic))return estimates.get(topic);
+   const r=rules[topic];if(!r)return 60;
+   const incoming=reverse.get(topic)||[],w=session.current();
+   const lab=samplePossible(r,topic)&&(!arr(r.requires).length||r.cost===0);
+   const missing=deps=>arr(deps).reduce((n,k)=>n+(active(k)?0:visiting.has(k)?12:1),0);
+   const baseCost=1+(r.needItem?2:0)+(r.cost===0?2:0);
+   let score=lab?baseCost+Math.min(20,missing(r.dependencies)+missing(r.requires)):45;
+   for(const m of incoming){
+    if(m.kind==="disable"||m.kind==="reenable"||visiting.has(m.source))continue;
+    if(m.kind==="unlock"){if(lab)score=Math.min(score,baseCost+(active(m.source)?0:3)+missing(r.requires));continue;}
+    const source=rules[m.source];if(!source)continue;
+    const sourceCost=active(m.source)?1:samplePossible(source,m.source)?2+(source.needItem?2:0)+Math.min(12,missing(source.dependencies)):14;
+    score=Math.min(score,sourceCost+(m.guard&&!active(m.guard)?3:0)+(m.kind==="lookup"?1:3));
+   }
+   for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])for(const source of arr(map?.[topic]))for(const script of arr(source.scripts)){
+    if(script.executionOdds===0||arr(script.researchNegative).some(active))continue;
+    score=Math.min(score,4+missing(script.researchPositive)+Math.min(5,Math.max(0,(Number(script.firstMonth)||0)-(w.month||0))));
+   }
+   if(w.disabled.has(topic))score+=incoming.some(x=>x.kind==="reenable")?6:30;
+   estimates.set(topic,score);return score;
+  }
+  const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0)+
+    [...new Set(o.deps)].reduce((n,id)=>n+closurePenalty(id),0);
   return out.sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
  }
  // Automatic research is produced by a real, approved completion, never
@@ -126,7 +244,7 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
     !arr(r.requires).length&&arr(r.requiresBaseFunc).every(f=>w.baseFunctions.has(f))&&
     !arr(r.disables).some(x=>visiting.has(x)||x===id)&&
     (arr(r.dependencies).every(active)||(reverse.get(src)||[]).some(x=>x.kind==="unlock"&&active(x.source))));
-  const score=([src,r])=>Number(!arr(r.unlocks).includes(id))*10+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5+arr(r.reenables).length*2+Number(!!r.lookup);
+  const score=([src,r])=>closurePenalty(src)+Number(!arr(r.unlocks).includes(id))*10+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5+arr(r.reenables).length*2+Number(!!r.lookup);
   candidates.sort((a,b)=>score(a)-score(b)||a[0].localeCompare(b[0],"en"));
   for(const [src] of candidates.slice(0,6)){
    const n=session.history().length;
@@ -171,11 +289,14 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
      if(active(id)&&finishPreferred(id,preferred))return true;
      continue;
     }
-    for(const dep of deps){
-     if(active(id)&&!preferred)break;
-     const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
-     if(!ensure(dep,depth+1,want)){ok=false;break;}
-    }
+    enterDemand(deps);
+    try{
+     for(const dep of deps){
+      if(active(id)&&!preferred)break;
+      const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
+      if(!ensure(dep,depth+1,want)){ok=false;break;}
+     }
+    }finally{leaveDemand(deps);}
     if(!ok)continue;
     if(active(id)&&!preferred)return true;
     if(o.kind==="lab")ok=manual(id,preferred);
@@ -204,11 +325,21 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
 
 // Each milestone must be satisfied in one continuous research session.
 // Alternative orders are explored in independent trials from the SAME accepted prefix.
-export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,...options}={}){
+function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
  let accepted=[],failed=false,reason=null,attempts=0,visits=0;
- for(const g of goals){
+ for(const [stageIndex,g] of goals.entries()){
+  // On the retry, include future targets and their nominal dependencies.
+  // This bounded hint never grants research or prohibits a valid branch.
+  const future=new Set(options.preferOpen||[]);
+  if(lookahead){
+   const pending=goals.slice(stageIndex+1).flatMap(x=>x.ids);
+   for(let i=0;i<pending.length&&future.size<256;i++){
+    const id=pending[i];if(future.has(id))continue;future.add(id);
+    pending.push(...arr(data.researchRules[id]?.dependencies),...arr(data.researchRules[id]?.requires));
+   }
+  }
   if(failed){stages.push({...g,status:'unprocessed',remaining:g.ids});continue;}
   let winner=null,best=null,ordersTried=0;
   const ordersAvailableAtLeast=researchOrderCountAtLeast(g.ids.length,maxGoalOrders);
@@ -228,7 +359,7 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=trial.history().length;
-    const result=produceLogicalResearchRoute(id,data,{...options,newSession:()=>trial,
+    const result=produceLogicalResearchRoute(id,data,{...options,preferOpen:future,priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],newSession:()=>trial,
      maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),
      maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
     attempts+=result.attempts||0;visits+=result.visits||0;
@@ -261,6 +392,18 @@ export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,
    reason:replay.reason||reason,stages,scope:'research-gates-only',attempts,visits,
    remaining:[...new Set(stages.flatMap(x=>x.remaining))]};
 }
+// Restart from the original campaign rather than combining incompatible
+// stage histories. The second pass shares the same total search budget.
+export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,...options}={}){
+ const first=produceLogicalResearchGroupsPass(groups,data,{...options,maxTotalAttempts,maxTotalVisits});
+ if(first.kind==="conditional-replayed"||groups.length<2||first.attempts>=maxTotalAttempts||first.visits>=maxTotalVisits)return first;
+ const retry=produceLogicalResearchGroupsPass(groups,data,{...options,lookahead:true,
+  maxTotalAttempts:maxTotalAttempts-first.attempts,maxTotalVisits:maxTotalVisits-first.visits});
+ const ready=x=>x.stages.filter(s=>s.status==="ready").length;
+ const chosen=retry.kind==="conditional-replayed"||ready(retry)>ready(first)?retry:first;
+ return {...chosen,attempts:first.attempts+retry.attempts,visits:first.visits+retry.visits,
+  crossStageRetry:{attempted:true,selected:chosen===retry,initialReason:first.reason}};
+}
 // All existing detail entry points share the same prepared dataset and route.
 const singleRouteCache=new WeakMap();
 export function getLogicalResearchRoute(data,id,catalog=null){
@@ -270,7 +413,16 @@ export function getLogicalResearchRoute(data,id,catalog=null){
  }
  if(!cache.rows.has(id)){
   if(cache.rows.size>=64)cache.rows.delete(cache.rows.keys().next().value);
-  cache.rows.set(id,produceLogicalResearchRoute(id,cache.prepared));
+  const seed=RESEARCH_SEED_PACK.sourceMetadataSha256===cache.prepared.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
+  let result=null;
+  if(seed){
+   // A seed is only a search shortcut; current rules must accept every action.
+   const replay=replayLogicalResearchRoute(seed.steps,cache.prepared,{contextual:false});
+   const active=new Set(),disabled=new Set();
+   for(const {trace} of replay.history){for(const x of trace.added||[])active.add(x);for(const x of trace.removed||[])active.delete(x);for(const x of trace.closed||[])disabled.add(x);for(const x of trace.reopened||[])disabled.delete(x);}
+   if(replay.kind==='conditional-replayed'&&active.has(id)&&!disabled.has(id))result={...replay,target:id,remaining:[],precomputed:true};
+  }
+  cache.rows.set(id,result||produceLogicalResearchRoute(id,cache.prepared));
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
 }
@@ -355,7 +507,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     for(const id of order){
      if(active(id))continue;
      if(attempts>=maxAttempts||visits>=maxVisits){ok=false;break;}
-     const result=produceLogicalResearchRoute(id,data,{newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     const result=produceLogicalResearchRoute(id,data,{priorityGoals:order.filter(x=>x!==id&&!active(x)),newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
      attempts+=result.attempts||0;visits+=result.visits||0;
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
@@ -423,6 +575,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  el(host,'p',result.kind==='conditional-replayed'?'원본 규칙의 논리적 순방향 재생 통과 · 표시된 표본·시설·이벤트 가정은 실제 획득 미해결 (게임 미인증)':'미해결 경로 · 승인된 접두부까지만 표시');
  if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
+ if(result.crossStageRetry?.selected)el(host,'p','후속 연구 요구를 고려해 앞 단계부터 다시 재생한 경로입니다.');
+ else if(result.crossStageRetry?.attempted&&result.kind==='unresolved')el(host,'p','후속 폐쇄를 줄이는 대체 경로도 탐색했으나 미해결 구간이 남아 있습니다.');
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.scope==='manufacture-research-gates')el(host,'p','제조식이 요구하는 연구를 동일한 연구 상태에서 순차 활성화했습니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');
