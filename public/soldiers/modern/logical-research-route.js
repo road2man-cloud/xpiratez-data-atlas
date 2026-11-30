@@ -763,14 +763,22 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
    }
    // Reuse a source-backed sequence only in the same continuous campaign.
-   const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
-   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence});
+   const metadata=data.meta?.source?.metadataSha256;
+   const seed=!preferred&&metadata&&RESEARCH_SEED_PACK.sourceMetadataSha256===metadata?RESEARCH_SEED_PACK.rows[id]:null;
+   const seedCandidates=preferred?[]:[seed,...indexedResearchPrefixes(RESEARCH_SEED_PACK,id,metadata,{maxActions:512,maxCandidates:3,maxTotalActions:768})].filter(Boolean);
+   const usableSeeds=seedCandidates.filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
+   const usable=usableSeeds.length>0;
    const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
    let heldSeed=false;
    const trySeed=(allowConflict=false)=>{
     if(!usable||budget)return false;
     const previous=[...avoid].filter(active);
-    const r=replayCompatibleResearchSeed(seed,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals]});
+    let r={ok:false};
+    for(const candidate of usableSeeds){
+     if(budget||attempts>=maxAttempts)break;
+     r=replayCompatibleResearchSeed(candidate,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals]});
+     if(r.ok)break;
+    }
     if(r.ok&&!allowConflict&&[...avoid].some(x=>active(x)&&!previous.includes(x))){heldSeed=true;rollback(start);return false;}
     return r.ok&&noteChoice(seedKey,'seed',seedOptions,start);
    };
