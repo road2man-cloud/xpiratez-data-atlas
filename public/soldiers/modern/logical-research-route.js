@@ -443,8 +443,17 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=session.history().length;
    const methods=options(id),key=choiceKey('method',id,preferred),keys=methods.map(methodKey);
-   for(const o of rankResearchChoices(methods,key,choiceBias,methodKey))for(const deps of researchOrderVariants(o.deps,maxDependencyOrders)){
-    const accepted=()=>noteChoice(key,methodKey(o),keys,branch);
+   for(const o of rankResearchChoices(methods,key,choiceBias,methodKey)){
+   // Dependency order can alter closures and mandatory payouts even when
+   // the acquisition method is identical. Retain it as a retry choice.
+   const orderKey=choiceKey('dependency-order',id,methodKey(o));
+   const orders=[...researchOrderVariants(o.deps,maxDependencyOrders)];
+   const orderIds=orders.map(x=>JSON.stringify(x));
+   for(const deps of rankResearchChoices(orders,orderKey,choiceBias,x=>JSON.stringify(x))){
+    const accepted=()=>{
+     noteChoice(key,methodKey(o),keys,branch);
+     return noteChoice(orderKey,JSON.stringify(deps),orderIds,branch);
+    };
     if(budget)break;
     rollback(branch);let ok=true;
     if(o.kind==="auto"&&!supplies(rules[id],id))continue;
@@ -486,6 +495,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     if(ok&&preferred&&active(preferred))return accepted();
     if(ok&&active(id)&&finishPreferred(id,preferred))return accepted();
     if(ok&&!active(id))record("원천 완료 후에도 대상 활성화 안 됨: "+id);
+   }
    }
    record("실행 가능한 획득 대안 미해결: "+id);return false;
  }
