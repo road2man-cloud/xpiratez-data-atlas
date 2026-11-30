@@ -3,7 +3,7 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=19';
-import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-2';
+import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-3';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
@@ -1286,8 +1286,9 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?'요구 연구 충족':g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
   li.dataset.milestoneStatus=g.status;
  }}
- const branch=el(host,'section');renderResearchRootTree(branch,result.history,name,rules);
- const ledger=el(host,'details');el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
+ const modern=result.sourceVersion!=='v.o1.1.1';
+ if(modern){const branch=el(host,'section');renderResearchRootTree(branch,result.history,name,rules);}
+ const ledger=el(host,'details');ledger.open=!modern;el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
  const ol=el(ledger,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
  mountCompletionSearch(ledger,ol,result.history,name,{unresolved:result.kind==='unresolved'});
  if(!result.history.length)el(host,'p','아직 재생된 연구 단계 없음.');

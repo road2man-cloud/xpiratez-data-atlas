@@ -17,7 +17,7 @@ const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-unified-repair-5');
+  const engine=await import('./logical-research-route.js?v=20261201-four-root-3');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
@@ -36,7 +36,7 @@ function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigat
   const refresh=()=>{const n=++generation;output.textContent='기존 원본의 순방향 연구경로 생성 중…';
     Promise.resolve().then(()=>chronologicalResult(id,data,catalog,adapter)).then(({engine,result,rules})=>{
       if(disposed||generation!==n||!section.isConnected)return;
-      engine.renderLogicalResearchRoute(output,result,name,rules);
+      engine.renderLogicalResearchRoute(output,{...result,sourceVersion:adapter?.chronologyData?.meta?.mod?.version||'v.o2'},name,rules);
     }).catch(error=>{if(!disposed&&generation===n){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
   };
   onNavigate([{kind:'research',id}]);refresh();

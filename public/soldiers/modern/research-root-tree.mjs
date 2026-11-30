@@ -85,7 +85,7 @@ export function renderResearchRootTree(host,history,name=x=>x,rules={}){
  if(model.uncertain)make(host,'p','일부 완료 기록의 순서 미확정: 행동 원장을 확인하세요.');
  return model;
 }
-export function renderProducedRootChoices(host,pack,rootId,selected,onSelect,name=x=>x,{isHeld=()=>false,showHeld=false}={}){
+export function renderProducedRootChoices(host,pack,rootId,selected,onSelect,name=x=>x,{isHeld=()=>false,showHeld=false,onPending=null}={}){
  host.replaceChildren();host.dataset.producedRootTree='true';
  const tree=pack?.roots?.find(r=>r.root.id===rootId);
  if(!tree?.nodes?.length){make(host,'p','선택한 시작 연구의 생산 노드 없음 (미생산 또는 시작 조건 미충족).');return;}
@@ -97,7 +97,7 @@ export function renderProducedRootChoices(host,pack,rootId,selected,onSelect,nam
   const children=arr(n.choices).filter(c=>c.status==='produced'&&tree.nodes[c.child]?.parent===id);
   const remaining=arr(n.choices).filter(c=>c.status!=='produced');
   if(children.length){const d=make(li,'details');d.open=id===0||id===selected||containsSelected(id);make(d,'summary','재생 생산 분기 '+children.length+'개');const ul=make(d,'ul');for(const c of children)draw(ul,c.child);}
-  if(remaining.length){const d=make(li,'details');make(d,'summary','미탐색·동등·거부 후보 '+remaining.length+'개');const ul=make(d,'ul');for(const c of remaining)make(ul,'li',name(c.step?.research||c.step?.id||c.step?.type||'?')+' · '+c.status);}
+  if(remaining.length){const d=make(li,'details');make(d,'summary','미탐색·동등·거부 후보 '+remaining.length+'개');const ul=make(d,'ul');for(const c of remaining){const item=make(ul,'li',name(c.step?.research||c.step?.id||c.step?.type||'?')+' · '+({pending:'미탐색',equivalent:'동등 상태',rejected:'거부'}[c.status]||c.status));if(c.status==='pending'&&onPending&&!isHeld(id)){const b=make(item,'button','이 분기 순방향 재생');b.type='button';b.onclick=()=>onPending(id,c);}}}
  }
  function containsSelected(id){for(let n=tree.nodes[selected];n&&n.parent!==null;n=tree.nodes[n.parent])if(n.parent===id)return true;return false;}
  const ul=make(host,'ul');draw(ul,0);

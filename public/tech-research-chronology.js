@@ -38,7 +38,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-unified-repair-5');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-four-root-3');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();const recipe=source.recipes?.[recipeId];
    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');
@@ -55,7 +55,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
   const {result:sharedResult,rules}=kind==='research'?engine.getLogicalResearchRoute(source.data,goals[0],source.catalog||null):engine.getLogicalResearchGroups(source.data,staged?milestones:[{label:kind==='item-general'?'아이템 일반 동시 활성 연구 요구':kind==='item-buy'?'아이템 일반·구매 동시 활성 연구 요구':'제조식 동시 활성 연구 요구',ids:goals}],source.catalog||null);
   let result=sharedResult;
   if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,source.data,goals);
-  engine.renderLogicalResearchRoute(output,{...result,scope:itemGate?'item-research-gates':kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,rules);
+  engine.renderLogicalResearchRoute(output,{...result,sourceVersion,scope:itemGate?'item-research-gates':kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,rules);
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
  };
  panel.addEventListener('toggle',()=>void run());

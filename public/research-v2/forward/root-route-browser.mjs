@@ -1,5 +1,5 @@
-import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-2';
-import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-2';
+import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-3';
+import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-3';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
@@ -84,6 +84,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   opt(sources,'root-routes-batch-003.json','3차 일반 경로 · 이전 체크포인트');
   const status=el(host,'p','생산 묶음 미로딩');status.setAttribute('aria-live','polite');
   const controls=el(host,'div');controls.hidden=true;
+  const rootCards=el(controls,'div');rootCards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-block:12px';
   const rootSelect=field(controls,'시작 연구','select');
   const search=field(controls,'경로 내 연구 검색','input');search.type='search';search.placeholder='연구명 또는 STR_ID';
   const nodeSelect=field(controls,'도달 노드','select');
@@ -121,11 +122,12 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     rootSelect.value=t.root;search.value='';if(isHeld(currentTree(),t.end))showHeld.checked=true;fillNodes(t.end);
   };
   function show(){
-    detail.replaceChildren();
+    detail.replaceChildren();rootCards.replaceChildren();
+    for(const rid of START_ROOTS){const r=pack?.roots.find(x=>x.root.id===rid),button=btn(rootCards,name(rid)+' · '+(r?.nodes.length?r.nodes.length+'노드':'미생산'),()=>{rootSelect.value=rid;search.value='';fillNodes();});button.dataset.initialResearch=rid;button.setAttribute('aria-pressed',String(rootSelect.value===rid));button.style.cssText='text-align:left;white-space:normal;overflow-wrap:anywhere';if(rid==='STR_INSPECT_MACHINERY')button.append(' · SHOP 조건');}
     const tree=currentTree(),id=nodeSelect.value===''?-1:Number(nodeSelect.value),n=tree?.nodes[id];
     const held=n&&isHeld(tree,id);
     replay.disabled=!n||held;
-    renderProducedRootChoices(treeView,pack,rootSelect.value,id,jump,name,{isHeld:node=>isHeld(tree,node),showHeld:showHeld.checked});
+    renderProducedRootChoices(treeView,pack,rootSelect.value,id,jump,name,{isHeld:node=>isHeld(tree,node),showHeld:showHeld.checked,onPending:(parent,choice)=>runPending(tree,parent,choice)});
     if(!tree)return;
     const counts={};for(const x of tree.nodes)for(const c of x.choices)counts[c.status]=(counts[c.status]||0)+1;
     stats.textContent=label(tree.root.id)+' · '+(tree.rootStatus==='blocked-root'?'시작 조건 미충족':tree.rootStatus==='produced'?'생산됨':'미생산')+
@@ -173,8 +175,16 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
       const row=el(list,'div',stepText(c.step)+' · '+stateText[c.status]);
       if(c.status==='produced')btn(row,'후속 노드 보기',()=>jump(c.child));
       if(c.status==='equivalent')btn(row,'동등 상태의 별도 경로 보기',()=>jump(c.equivalentTo));
-      if(c.status==='pending')el(row,'small','선택 노드 재생 후 자유 탐색에서 시도할 수 있습니다.');
+      if(c.status==='pending'&&!held)btn(row,'이 분기 순방향 재생',()=>runPending(tree,id,c));
     }
+  }
+  function runPending(tree,parent,choice){
+    try{
+      if(!tree||choice.status!=='pending'||!tree.nodes[parent]?.choices.includes(choice))throw Error('생산 원본 분기 아님');
+      const next=replayRootNode(data,newSession,tree,parent),r=next.append(choice.step);
+      if(!r.ok)throw Error(r.reason||'후속 연구 조건 불충족');
+      if(onReplay(next,tree,parent)!==false)status.textContent='현재 엔진으로 미탐색 분기 재생 성공 · '+stepText(choice.step)+' · 저장된 생산 묶음은 변경하지 않음';
+    }catch(e){status.textContent='미탐색 분기 재생 보류: '+e.message;}
   }
   function jump(id){search.value='';if(isHeld(currentTree(),id))showHeld.checked=true;fillNodes(id);}
   function fillNodes(preferred){
