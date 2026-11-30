@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
+import {prepareForwardData,produceLogicalResearchRoute,continueLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -575,4 +575,24 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  const once={...d,eventResearchSources:{SRC:[{...source,scripts:[{...script,mode:'oneTimeSequential'}]}]}};
  const t=newForwardSession(once);assert(t.append(step).ok);assert(t.append({type:'freeResearch',source:'SRC',research:'A'}).ok);
  assert(t.append(t.itemRewards()[0].step).ok);assert(!t.append(step).ok);assert.equal(t.itemRewards().length,0);
+}
+
+
+// Continue an existing branch, including its mandatory free award.
+{
+ const d={researchRules:{SRC:{cost:5,getOneFree:['A','B'],sequentialGetOneFree:true},A:{cost:5},B:{cost:5},GOAL:{cost:5,dependencies:['A']},LOCK:{cost:5,requires:['LOCK']}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'continue'}}}};
+ const current=newForwardSession(d);
+ assert(current.append({type:'research',id:'SRC'}).ok);
+ assert(current.current().pendingFree);
+ const original=current.exportRoute();
+ const r=continueLogicalResearchRoute(current,d,'GOAL',{maxAttempts:100,maxChoiceRetries:0});
+ assert(r.ok);assert.equal(r.prefixLength,1);assert.equal(r.appended,2);
+ assert.equal(r.session.history()[1].step.type,'freeResearch');
+ assert(r.session.current().researched.has('GOAL'));assert(!r.session.current().pendingFree);
+ assert.deepEqual(current.exportRoute(),original);assert(current.current().pendingFree);
+ const failed=continueLogicalResearchRoute(current,d,'LOCK',{maxAttempts:100,maxChoiceRetries:0});
+ assert(!failed.ok);assert.deepEqual(current.exportRoute(),original);
+ const already=continueLogicalResearchRoute(r.session,d,'GOAL',{maxAttempts:100,maxChoiceRetries:0});
+ assert(already.ok);assert.equal(already.appended,0);
 }
