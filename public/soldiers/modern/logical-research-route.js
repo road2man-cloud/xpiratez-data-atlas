@@ -753,24 +753,49 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   const seed=RESEARCH_SEED_PACK.sourceMetadataSha256===cache.prepared.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
   let result=null;
   if(seed){
-   // A seed is only a search shortcut; current rules must accept every action.
-   const replay=replayLogicalResearchRoute(seed.steps,cache.prepared,{contextual:false});
-   // Use the replay session's final state, not a second reconstruction of
-   // completion/closure deltas from the presentation chronology.
-   if(replay.kind==='conditional-replayed'&&replay.activeResearch?.includes(id))result={...replay,target:id,remaining:[],precomputed:true};
-   else if(replay.kind==='unresolved'&&Array.isArray(seed.steps)&&seed.steps.length<=128){
-    // Repair stale order using the existing replay-based repair functions.
-    const repaired=repairClosedResearchWindow(seed.steps,cache.prepared,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3})||
-      repairDeferredResearch(seed.steps,cache.prepared,{contextual:false,maxTrials:12,maxMoves:3});
-    if(repaired?.kind==='conditional-replayed'&&repaired.activeResearch?.includes(id)&&
-       initialGroupSeedAllowed({steps:repaired.repairActions},cache.prepared))result={...repaired,target:id,remaining:[],precomputed:true};
+   // A seed is only a search shortcut; the current replay state is authoritative.
+   const input=cache.prepared,replay=replayLogicalResearchRoute(seed.steps,input,{contextual:false});
+   const accept=candidate=>{
+    if(candidate?.kind!=='conditional-replayed'||!candidate.activeResearch?.includes(id))return false;
+    result={...candidate,target:id,remaining:[],precomputed:true};return true;
+   };
+   accept(replay);
+   if(!result&&Array.isArray(seed.steps)&&seed.steps.length<=128){
+    // Do not move receipt-bearing ledgers: their source action indices are immutable.
+    if(replay.kind==='unresolved'&&!seed.steps.some(step=>step.type==='collectItemReward')){
+     const repairs=[
+      ()=>repairClosedResearchWindow(seed.steps,input,{contextual:false,initialReplay:replay,maxTrials:12,maxMoves:3}),
+      ()=>repairDeferredResearch(seed.steps,input,{contextual:false,maxTrials:12,maxMoves:3})
+     ];
+     for(const repair of repairs){
+      try{if(accept(repair()))break;}catch(e){/* optional repair: retain fresh search fallback */}
+     }
+    }
+    // If reordering did not recover the target, continue the genuinely accepted
+    // prefix in the same campaign, rather than injecting its completion flags.
+    if(!result&&replay.history.length){
+     const prefix=replay.history.map(row=>row.step);
+     if(initialGroupSeedAllowed({steps:prefix},input)){
+      try{
+       const resumed=newForwardSession(input);
+       const ok=prefix.every(step=>resumed.append(step).ok);
+       if(ok&&!resumed.current().pendingFree){
+        const continued=produceLogicalResearchRoute(id,input,{newSession:()=>resumed,trustedForwardSession:true,maxAttempts:140,maxVisits:500,maxChoiceRetries:1});
+        if(continued.kind==='conditional-replayed'){
+         const verified=replayLogicalResearchRoute(continued.history.map(row=>row.step),input,{contextual:false});
+         accept({...continued,...verified,seedContinuation:prefix.length});
+        }
+       }
+      }catch(e){/* optional continuation: retain fresh search fallback */}
+     }
+    }
    }
   }
   if(result){
    const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
    const initial=review(result);
    if(initial.upgradeableUnits){
-    const upgraded=upgradeSeedSupply(result.repairActions||seed.steps,input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
+    const upgraded=upgradeSeedSupply(result.history.map(row=>row.step),input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
     if(upgraded&&review(upgraded).externalUnits<initial.externalUnits)result=upgraded;
     const remaining=review(result);
     if(remaining.firstFiniteAt!==null||remaining.upgradeableUnits){
@@ -1346,6 +1371,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   warning.className='warning';
   if(result.specimenSearch?.attempted&&!result.specimenSearch.selected)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
  }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');
+ if(result.seedContinuation)el(host,'p','기존 경로의 승인된 '+result.seedContinuation+'단계에서 이어서 목표를 탐색하고 전체 순서를 다시 재생했습니다.');
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
  if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
