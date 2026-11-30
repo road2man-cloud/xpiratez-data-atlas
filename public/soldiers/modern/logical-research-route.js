@@ -1305,25 +1305,30 @@ export function repairCareerGateAlternatives(actions,data,{contextual=true,first
  return best;
 }
 
-export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
+export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptRepair=()=>true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
- let partial=original;
+ let partial=original,rejected=0;
+ const accepts=result=>{
+  if(result?.kind!=='conditional-replayed')return false;
+  if(acceptRepair(result))return true;
+  rejected++;return false;
+ };
  const reorderCandidates=[];
  try{
   const awards=repairDeferredFreeAwards(actions,data,{contextual,returnProgress:true});
-  if(awards?.kind==='conditional-replayed')return awards;
-  if(awards)reorderCandidates.push(awards);
+  if(accepts(awards))return awards;
+  if(awards&&awards.kind!=='conditional-replayed')reorderCandidates.push(awards);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const recovered=repairClosedResearchWindow(actions,data,{contextual,initialReplay:original,returnProgress:true});
-  if(recovered?.kind==='conditional-replayed')return recovered;
-  if(recovered)reorderCandidates.push(recovered);
+  if(accepts(recovered))return recovered;
+  if(recovered&&recovered.kind!=='conditional-replayed')reorderCandidates.push(recovered);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const moved=repairDeferredResearch(actions,data,{contextual,returnProgress:true});
-  if(moved?.kind==='conditional-replayed')return moved;
-  if(moved)reorderCandidates.push(moved);
+  if(accepts(moved))return moved;
+  if(moved&&moved.kind!=='conditional-replayed')reorderCandidates.push(moved);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
@@ -1331,15 +1336,15 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
    const repaired=replayLogicalResearchRoute(candidate.actions,data,{contextual});
    if(repaired.kind==='conditional-replayed'){
     const result={...repaired,repairChanges:candidate.changes,scope:'repaired-ledger'};
-    if(candidate.kind!=='blocked')return result;
+    if(candidate.kind!=='blocked'&&accepts(result))return result;
     if(candidate.failedAt+1>(original.failedAt||0))partial={...result,kind:'unresolved',failedAt:candidate.failedAt+1,reason:candidate.reason};
    }
   }
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const stateful=repairCareerGateAlternatives(actions,data,{contextual});
-  if(stateful.kind==='conditional-replayed')return stateful;
-  if(stateful.repairChanges.length&&(stateful.failedAt||0)>(partial.failedAt||0))partial=stateful;
+  if(accepts(stateful))return stateful;
+  if(stateful.kind!=='conditional-replayed'&&stateful.repairChanges?.length&&(stateful.failedAt||0)>(partial.failedAt||0))partial=stateful;
   // Continue a complete reordered ledger, never a truncated prefix.
   // A later independent gate must not discard an earlier valid order repair.
   reorderCandidates.sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
@@ -1357,9 +1362,10 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
    if(combined.kind!=='conditional-replayed')continue;
    const originalIndex=i=>i===steps.length?actions.length:positions[i];
    const extra=combined.repairChanges.map(change=>({...change,...(Number.isInteger(change.from)?{from:originalIndex(change.from)}:{}),...(Number.isInteger(change.before)?{before:originalIndex(change.before)}:{})}));
-   return {...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+   const candidate={...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+   if(accepts(candidate))return candidate;
   }
-  return {...partial,repairReason:stateful.reason};
+  return {...partial,repairReason:rejected?'재생에 성공한 복구 대안 '+rejected+'개가 기존 병종·시술 조건과 불일치: '+(stateful.reason||'일치하는 대안 미발견'):stateful.reason,rejectedRepairCandidates:rejected};
  }catch(e){return {...partial,repairReason:String(e.message||e)};}
 }
 

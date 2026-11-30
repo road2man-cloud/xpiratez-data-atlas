@@ -1,5 +1,5 @@
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=6';
-import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from './soldiers/modern/normalized-career-replay-v11.js?v=11';
+import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,matchesCareerIdentity} from './soldiers/modern/normalized-career-replay-v11.js?v=11';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-four-root-5';
@@ -169,7 +169,12 @@ const tracker=createCareerReplayTracker({
  replay:(actions,options)=>{
   const row=options.row;
   const result=options.full!==false&&row?tryNormalizedCareer(options.saved,row,actions,prepared(),{replay:replayLogicalResearchRoute,contextual:options.contextual}):null;
-  const actual=result||repairLogicalResearchRoute(actions,prepared(),options);
+  // A successful replay is not a replacement for this row unless its
+  // origin, final body and treatment sequence still match. Try the other
+  // existing repair strategies before declaring the displayed route unresolved.
+  const actual=result||repairLogicalResearchRoute(actions,prepared(),{
+   ...options,acceptRepair:row&&options.full!==false?candidate=>matchesCareerIdentity(candidate,row):()=>true
+  });
   return row&&options.full!==false?visibleCareerResult(actual,row):actual;
  },
  onChange:(r,status)=>{
