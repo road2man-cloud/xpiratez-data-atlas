@@ -1,6 +1,6 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-single-table-repair-3';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-replayed-stats-1';
 const $=id=>document.getElementById(id);
 async function init(){
  try{
