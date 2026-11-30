@@ -59,7 +59,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=20261201-stock-milestone-1').then(engine=>{
+      const promise=import('./logical-research-route.js?v=20261201-method-gates-1').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
@@ -81,13 +81,34 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
 }
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-stock-milestone-1');
+  const engine=await import('./logical-research-route.js?v=20261201-method-gates-1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
   if(adapter?.chronologyData)result=truncateUnknownLegacyFreeOrder(result,input,[id]);
   return {engine,result,rules};
 }
+// A selected method's AND gates must coexist in ONE replayed campaign.
+function mountMethodResearch(host,request,adapter,name){
+ const section=document.createElement('section');section.dataset.methodResearchChronology=request.scope||'unresolved';
+ const h=document.createElement('h3');h.textContent='선택 방법의 공통 시간순 연구경로';section.append(h);
+ const p=document.createElement('p');p.className='tech-adapter-notice';
+ p.textContent='현재 선택한 방법의 연구 요구 전체를 하나의 캠페인에서 재생합니다. 실제 구매·제조·건설 및 자금·표본·기지 조건의 확보는 별도입니다.';section.append(p);
+ const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
+ if(request.error){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+request.error;return;}
+ if(!request.ids.length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='직접 요구 연구 없음 · 실제 획득 가능 여부는 별도입니다.';return;}
+ output.dataset.logicalResearchStatus='loading';output.textContent='공통 연구경로 생성 중…';
+ Promise.resolve().then(async()=>{
+  const engine=await import('./logical-research-route.js?v=20261201-method-gates-1');
+  const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
+  if(!output.isConnected)return;
+  const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label,ids:request.ids}],null);
+  if(!output.isConnected)return;
+  const checked=truncateUnknownLegacyFreeOrder(result,input,request.ids);
+  engine.renderLogicalResearchRoute(output,{...checked,scope:request.scope,sourceVersion:input.meta.mod.version},name,rules);
+ }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+}
+
 function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
   let disposed=false,generation=0;
   const section=document.createElement('section');section.className='tech-viewer';
@@ -439,7 +460,10 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
     if(focused.kind==='research'){
       const routeHost=document.createElement('div');selectedEl.replaceChildren(routeHost);
       mountChronologicalResearch(routeHost,{id:focused.id,data,catalog,adapter,name:chronologyName});
-    }else if(!adapter){
+    }else if(adapter){
+      const group=adapter.researchGroup?.(focused);
+      if(group)mountMethodResearch(selectedEl,group,adapter,chronologyName);
+    }else{
       const sourceNode=path.slice(0,focusedStage+1).reverse().find(n=>n.id?.startsWith('BIRTH_SOURCE:'));
       const source=sourceNode?list(data.profiles).find(p=>p.id===sourceNode.id.slice('BIRTH_SOURCE:'.length)):profile;
       const script=source&&path[focusedStage-1]?.id==='BIRTH_EVENT:'+source.sourceId?focused.sourceScript:null;
