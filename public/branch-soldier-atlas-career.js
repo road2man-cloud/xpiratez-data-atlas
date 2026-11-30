@@ -43,6 +43,7 @@ const columns=[
 const sortable=new Set(columns.map(x=>x[0]).filter(k=>!['select','status','order','traits','research','acquisition','medals','material'].includes(k)));
 let sort=sortable.has(params.get('sort'))?params.get('sort'):statKeys.includes(params.get('stat'))?params.get('stat'):'total';
 let dir=params.get('dir')==='asc'?'asc':'desc',page=0,metadata,loaded=0,errors=[],rows=[],completion=null,profiles=new Map(),names={},branches=new Map(),branchCaptains=new Map(),initial=true,dialogToken=0;
+let admission={status:'loading',expected:null,actual:null};
 const selected=new Set(),indexCache=new Map(),fmt=x=>Number.isFinite(x)?x.toLocaleString('ko-KR'):'—';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const name=id=>names[id]||id||'—',originName=id=>profiles.get(id)?.sourceKoName||profiles.get(id)?.sourceEnName||id;
@@ -279,7 +280,7 @@ function renderHead(){
  $('head').replaceChildren(row);
 }
 function renderRow(r,f){
- const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
+ const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.dataset.originId=r.origin||'';tr.dataset.bodyId=r.body||'';if(r.complete&&r.completionId)tr.dataset.admissionId=r.completionId;tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
  for(const [key,title,cls] of columns){
   const td=el('td',undefined,cls);let filled=false;
   if(key==='total'||statKeys.includes(key)){td.textContent=fmt(statValue(r,key,f.metric,profiles));if(r.production&&f.metric==='cap'){td.textContent='기록 '+fmt(statValue(r,key,'current',profiles));td.title='기록 영구치 · 성장캡 미확정';}filled=true}
@@ -341,12 +342,22 @@ function render(){
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  if(completion)document.getElementById('catalogStatus').textContent=completionSummaryText(completion);
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
- $('status').dataset.routeStatus=loaded===ledgers.length?(errors.length?'partial':'loaded'):'loading';
+ // Separate strict admission from filtered display and conditional exploration.
+ const status=$('status');
+ status.dataset.routeStatus=loaded===ledgers.length?(errors.length?'partial':'loaded'):'loading';
+ status.dataset.admissionStatus=admission.status;
+ status.dataset.displayedCount=String(matches.length);
+ status.dataset.filteredCount=String(filtered.length);
+ status.dataset.viewGroup=group();
+ status.dataset.viewStatus=f.routeStatus;
+ if(admission.expected===null)delete status.dataset.expectedAdmissionCount;else status.dataset.expectedAdmissionCount=String(admission.expected);
+ if(admission.actual===null)delete status.dataset.admittedCount;else status.dataset.admittedCount=String(admission.actual);
+ status.textContent+=admission.status==='ready'?' · 전체 원장 승인 '+fmt(admission.actual)+'개':admission.status==='loading'?' · 승인 원장 연결 중':' · 승인 원장 일부 미연결 (0개로 확정하지 않음)';
  $('errors').hidden=!errors.length;$('errors').textContent=errors.join(' · ');
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
  renderHead();const frag=document.createDocumentFragment();
  visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(renderRow(r,f));
- if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
+ if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;if(f.routeStatus==='complete'&&loaded===ledgers.length){for(const [value,label] of [['conditional','조건부 육성 경로 보기'],['birth','출생 기준값 보기']]){const button=el('button',label,'small');button.type='button';button.dataset.switchRouteStatus=value;button.onclick=()=>{$('routeStatus').value=value;if(value==='birth')$('metric').value='birthMin';else if(['birthMin','birthMax'].includes($('metric').value))$('metric').value='cap';page=0;sync();render()};td.append(document.createTextNode(' '),button);}}tr.append(td);frag.append(tr)}
  $('results').replaceChildren(frag);updateSelection();
 }
 for(const id of controls){
@@ -390,11 +401,14 @@ async function load(){
  }else errors.push('공통 분기 원장 미연결');
  branchCaptains=new Map([...branches].map(([id,b])=>[id,b.captain]));
  const legacy=legacyRows();rows=legacy;populate();initial=false;render();
- const production=await loadHeroCareerRows(modern);errors.push(...production.errors);rows=unifyCareerRows([],production.rows,legacy);populate();render();
+ let production={rows:[],errors:[]};
+ try{production=await loadHeroCareerRows(modern);errors.push(...production.errors);}catch(e){errors.push('조건부 생산 원장 미연결: '+e.message);}
+ rows=unifyCareerRows([],production.rows,legacy);populate();render();
  let final={rows:[],errors:[]};
- try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);}catch(e){errors.push('완결 원장 미연결: '+e.message);}
+ try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);const expected=completion?.summary?.completeCombinations,actual=final.rows.length;admission={status:Number.isSafeInteger(expected)&&expected===actual&&!final.errors.length?'ready':'partial',expected:Number.isSafeInteger(expected)?expected:null,actual};if(admission.status!=='ready')errors.push('완결 승인 원장·표시 참조 수 불일치: '+String(expected)+' / '+actual);}catch(e){admission={status:'unavailable',expected:null,actual:null};errors.push('완결 원장 미연결: '+e.message);}
  rows=unifyCareerRows(final.rows,production.rows,legacy);render();
- const exploration=await loadExplorationRows(modern,registry);
+ let exploration={rows:[],errors:[]};
+ try{exploration=await loadExplorationRows(modern,registry);}catch(e){exploration.errors.push('탐색 원장 미연결: '+e.message);}
  const represented=new Set([...final.rows,...exploration.rows].map(r=>r.origin));
  const missing=profiles.size?[...profiles.values()].filter(p=>!represented.has(p.id)&&!legacy.some(r=>r.origin===p.id&&r.legacy)).map(p=>({key:'missing:'+p.id,id:null,origin:p.id,body:p.soldierType,branch:null,source:null,order:[],traits:null,rank:null,medals:null,difficulties:[],current:null,cap:null,certified:false,missing:true})): [];
  rows=unifyCareerRows(final.rows,[...exploration.rows,...production.rows],[...legacy,...missing]);if(!params.has('careerClass')&&rows.some(r=>r.id===$('q').value&&r.body===CHORT_BODY))$('careerClass').value='chort';

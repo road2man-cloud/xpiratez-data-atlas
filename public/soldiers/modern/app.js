@@ -1,8 +1,8 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
 import {loadRuntime} from '../../db-runtime.js';
-import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-gate-repair-6';
+import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=20261130-admission-ui-9';
 
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-context-transform-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-admission-ui-9';
 import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=49-economy';
 import {loadBranchSoldierResults,buildOriginGrowthIndex,buildBodyGrowthIndex,registryCoverage} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
@@ -22,7 +22,7 @@ import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transforma
 import {SHARED_TERMINALS,originRankingCandidates,sharedTerminalCandidates,sharedTerminalSourceAudit} from './shared-terminal-targets.js?v=20261106-chort-separated-1';
 import {renderAcquisitionPaths} from './acquisition-paths.js?v=20261105-compact-supply-1';
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree} from './acquisition-condition-tree.js?v=20261105-compact-supply-1';
-import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-gate-repair-6';
+import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261130-admission-ui-9';
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';

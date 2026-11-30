@@ -17,7 +17,7 @@ const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261130-gate-repair-6');
+  const engine=await import('./logical-research-route.js?v=20261130-admission-ui-9');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
@@ -27,7 +27,7 @@ async function chronologicalResult(id,data,catalog,adapter){
 function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
   let disposed=false,generation=0;
   const section=document.createElement('section');section.className='tech-viewer';
-  section.dataset.chronologyVersion='20261130-gate-repair-6';
+  section.dataset.chronologyVersion='20261130-admission-ui-9';
   host.replaceChildren(section);
   const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(id)||id)+' · 시간순 연구경로';section.append(h);
   const note=document.createElement('p');note.className='tech-adapter-notice';
