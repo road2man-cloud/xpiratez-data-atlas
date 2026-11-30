@@ -1,4 +1,4 @@
-import {getLogicalResearchRoute,renderLogicalResearchTimeline} from '../../soldiers/modern/logical-research-route.js?v=20261201-unified-repair-5';
+import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-specimen-evidence-3';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
@@ -103,8 +103,11 @@ async function runCanonicalTarget(value,{initial=false}={}){
   $('target-search').value=id;
   render();
   const reason=failure||result.reason||(w.pendingFree?'무료 연구 지급 미처리':'목표 활성 상태 미도달');
+  const external=externalSpecimenAssumptions(next.chronologicalHistory());
+  const caveat=external.length?' · 실물 확보 미해결: '+external.map(x=>label(x.id)+' ×'+x.count).join(' / '):'';
   const message=ready?'목표 연구 활성 상태 도달: '+label(id)+' · '+next.history().length+'단계 · 조건부 순방향 재생 (실제 게임 인증 아님)':'목표 연구 미해결: '+label(id)+' · '+next.history().length+'단계까지 표시 · '+reason;
-  setMessage(message);$('canonical-result').textContent=message;
+  setMessage(message+caveat);$('canonical-result').textContent=message+caveat;
+  $('canonical-result').dataset.externalSpecimenStatus=external.length?'assumed':'no-external-item-injection';
   $('history-heading').scrollIntoView({block:'start'});
   return ready;
  }catch(e){setMessage('목표 연구 경로 생산 실패: '+e.message);return false;}
