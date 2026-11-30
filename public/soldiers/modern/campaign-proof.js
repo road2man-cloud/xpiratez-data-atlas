@@ -2,7 +2,7 @@
 // A "verified" result means explicit supplied steps satisfy the modeled OXCE
 // research/event/production/transformation/armor gates in that order.
 // It never proves that RNG, unknown missions or future item drops will occur.
-import {researchStep,eventScriptVerdict} from "./event-chronology.js";
+import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
 const arr=x=>Array.isArray(x)?x:[];
@@ -53,12 +53,7 @@ function haveFunctions(world,required){
   const missing=arr(required).filter(id=>!world.baseFunctions.has(id));
   return missing.length?"필수 기지 기능 미확인: "+missing.join(", "):null;
 }
-function availableFreeCandidates(rule,world){
-  const candidates=[...arr(rule?.getOneFree)];
-  for(const [guard,ids] of Object.entries(rule?.getOneFreeProtected||{}))
-    if(world.researched.has(guard))candidates.push(...arr(ids));
-  return candidates.filter(id=>!world.researched.has(id)&&!world.disabled.has(id));
-}
+function availableFreeCandidates(rule,world){return availableFreeResearch(rule,world);}
 function completionEvent(id,rule,{method,source=null,kind="complete",conditional=false,disables=arr(rule?.disables),reenables=arr(rule?.reenables)}={}){return {kind,id,method,source,conditional,disables:[...disables],reenables:[...reenables],unlocks:kind==="complete"||kind==="auto-zero"?[...arr(rule?.unlocks)]:[]};}
 function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential};}
 function grantResearch(world,id,data,method="research",options={}){
@@ -81,6 +76,7 @@ function grantResearch(world,id,data,method="research",options={}){
   // The cascade must begin with the state BEFORE the source finished.
   // Feeding the post-completion disabled set back into the simulator can
   // erase a valid queue or apply the source's side effects twice.
+  const repeatEffects=remainingProtectedUnlocks(rule,data.researchRules||{},world).length>0||arr(rule?.reenables).length>0;
   const beforeResearch={researched:new Set(world.researched),disabled:new Set(world.disabled),
     items:world.items,baseFunctions:world.baseFunctions,
     activeResearch:world.activeResearch};
@@ -91,20 +87,20 @@ function grantResearch(world,id,data,method="research",options={}){
   // caller attests a complete same-base snapshot, and refuse truncated queues,
   // unknown active projects and random free-result chains.
   const autoNotes=[];
-  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:result.repeatRun===true?[]:arr(rule?.reenables)})];
+  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)})];
   let autoAssumed=false;
   const speculativeAuto=world.autoZeroScenario===true;
   if((world.autoZeroEvidence===true||speculativeAuto) && world.items!=null &&
       world.baseFunctions instanceof Set &&
       (world.activeResearch instanceof Set||speculativeAuto) &&
-      result.repeatRun!==true){
+      (result.repeatRun!==true||repeatEffects)){
     const chain=speculativeAuto?
       inspectAutoZeroCascade(data,id,beforeResearch,{
         inventoryKnown:world.autoZeroEvidence===true||world.inventoryKnown===true,
         functionsKnown:world.baseFunctionsKnown===true,
-        activeResearchKnown:world.activeResearch instanceof Set,maxSteps:180}):
+        activeResearchKnown:world.activeResearch instanceof Set,maxSteps:180,allowDiscoveredSource:result.repeatRun===true}):
       inspectInvariantAutoZeroCascade(data,id,beforeResearch,{
-        inventoryKnown:true,activeResearchKnown:true,maxSteps:180});
+        inventoryKnown:true,activeResearchKnown:true,maxSteps:180,allowDiscoveredSource:result.repeatRun===true});
     // A strict replay must never choose one guessed country/region value.
     // The hypothetical pass remains conditional and cannot upgrade proof.
     if(chain.kind!=="conditional"||chain.incomplete||!chain.finalState)
@@ -184,24 +180,22 @@ function repeatResearch(world,step,data){
     return fail('blocked','일반 연구실에서 반복 가능한 양수 연구량의 원천이 아님');
   if(!(world.activeResearch instanceof Set)||world.activeResearch.has(step.id))
     return fail('conditional','동일 기지에서 진행 중인 연구 여부 미확인 또는 이미 진행 중');
-  if(!availableFreeCandidates(rule,world).length)
-    return fail('blocked','현재 해금되어 남아 있는 무료 연구 보상이 없음');
-  // SavedGame::getAvailableResearchProjects preserves completed projects
-  // with undiscovered, non-disabled, currently available getOneFree targets.
-  // Do not widen this to unmodeled protected-unlock/lookup reruns.
+  const protectedUnlocks=remainingProtectedUnlocks(rule,data.researchRules,world);
+  if(!availableFreeCandidates(rule,world).length&&!protectedUnlocks.length)
+    return fail('blocked','현재 해금되어 남아 있는 무료 연구 보상 또는 보호 해금이 없음');
+  // OXCE retains completed topics with unclaimed available free research
+  // OR undiscovered protected unlocks. Reuse the existing zero queue on rerun.
   const lookup=rule.lookup&&rule.lookup!==step.id?data.researchRules?.[rule.lookup]:null;
   const safeExistingLookup=!rule.lookup||rule.lookup===step.id||
     (lookup&&world.researched.has(rule.lookup)&&!world.disabled.has(rule.lookup)&&
       !arr(lookup.reenables).length&&!arr(lookup.unlocks).length&&
       !arr(lookup.getOneFree).length&&!Object.keys(lookup.getOneFreeProtected||{}).length);
-  if(arr(rule.reenables).length||arr(rule.unlocks).some(id=>
-    arr(data.researchRules?.[id]?.requires).length&&!world.researched.has(id)&&!world.disabled.has(id))||
-    !safeExistingLookup)
+  if(!safeExistingLookup)
     return fail('conditional','재완료 보호 해금·lookup 부수효과는 별도 증거 필요');
   const result=grantResearch(world,step.id,data,'research',{repeatableProof:true});
   if(result.kind!=='applied')return result;
   return {...result,assumed:true,notes:[...arr(result.notes),
-    '원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증']};
+    '원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증',...(protectedUnlocks.length?['보호 해금 재검색: '+protectedUnlocks.join(', ')]:[])]};
 }
 function eventResearch(world,step,data){
   if(world.disabled.has(step.research))
@@ -293,9 +287,14 @@ function freeResearch(world,step,data){
         reason:"선지급 보상 이후 원천 연구가 폐쇄되어 신규 완료되지 않았습니다."});
       assumed=true;
     }else if(world.researched.has(token.source)){
-      // Previously discovered source re-runs require separate protected-unlock
-      // evidence; do not apply the same root a second time by assumption.
-      notes.push("무료 보상에서 원천 연구가 이미 완료됨: 재완료 보호 해금은 별도 검증 필요");
+      // The free award precedes addFinishedResearch even on repeated lab runs.
+      // Reapply only the supported closure/reopen/zero-queue effects, not
+      // first-discovery flags or a second lab-start gate.
+      if(remainingProtectedUnlocks(source,data.researchRules,world).length||arr(source.reenables).length){
+        const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,repeatableProof:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
+        if(core.kind!=="applied")return core;
+        notes.push(...arr(core.notes));chronology.push(...arr(core.chronology));
+      }else notes.push("무료 보상에서 원천 연구가 이미 완료됨: 재완료 보호 해금은 별도 검증 필요");
       assumed=true;
     }else{
       // Completion was validated as an actual lab project at the previous

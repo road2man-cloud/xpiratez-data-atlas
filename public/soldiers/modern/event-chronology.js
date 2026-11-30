@@ -183,6 +183,48 @@ export function evaluateEventResearch(id,events=[],state={},options={}){
   return {kind:"conditional",blocked:[],candidates,
     reason:"이벤트 발생·추첨·연구 직접 지급 조건을 모두 검증해야 함"};
 }
+// One eligibility model for lab candidates, completion replay and zero queues.
+// Reference: OXCE SavedGame::getAvailableResearchProjects,
+// hasUndiscoveredGetOneFree and hasUndiscoveredProtectedUnlock, plus
+// NewResearchListState::fillProjectList (MeridianOXC/OpenXcom oxce-plus).
+// Keep discovered and disabled distinct: a queued topic can be discovered
+// after it was disabled. The target's disabled status still blocks entry.
+export function availableFreeResearch(rule,state,{availableOnly=true}={}){
+ const completed=state.researched instanceof Set?state.researched:asSet(state.researched);
+ const disabled=state.disabled instanceof Set?state.disabled:asSet(state.disabled);
+ const values=[...arr(rule?.getOneFree)];
+ for(const [guard,ids] of Object.entries(rule?.getOneFreeProtected||{}))
+  if(!availableOnly||completed.has(guard))values.push(...arr(ids));
+ return [...new Set(values)].filter(id=>!completed.has(id)&&!disabled.has(id));
+}
+export function remainingProtectedUnlocks(rule,rules,state){
+ const completed=state.researched instanceof Set?state.researched:asSet(state.researched);
+ const disabled=state.disabled instanceof Set?state.disabled:asSet(state.disabled);
+ return arr(rule?.unlocks).filter(id=>arr(rules[id]?.requires).length&&!completed.has(id)&&!disabled.has(id));
+}
+export function researchAvailability(state,id,rules={},options={}){
+ const rule=rules[id],completed=state.researched instanceof Set?state.researched:asSet(state.researched);
+ const disabled=state.disabled instanceof Set?state.disabled:asSet(state.disabled);
+ const reasons=[],items={},functions=[];
+ if(!rule)return {reasons:["연구 규칙 누락: "+id],items,functions,sources:[],free:[],protectedUnlocks:[],repeated:false};
+ const repeated=completed.has(id),free=availableFreeResearch(rule,state),protectedUnlocks=remainingProtectedUnlocks(rule,rules,state);
+ const sourceIds=options.unlockSources||Object.entries(rules).filter(([,r])=>arr(r.unlocks).includes(id)).map(([src])=>src);
+ const sources=sourceIds.filter(src=>completed.has(src)),bypass=options.unlocked===true||sources.length>0;
+ if(disabled.has(id))reasons.push("비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: "+id);
+ if(options.mode==="lab"&&arr(rule.requires).length)reasons.push("requires 연구는 연구 목록에서 직접 선택 불가: "+id);
+ if(!bypass)for(const dep of arr(rule.dependencies))if(!completed.has(dep))reasons.push("필수 dependencies 미완료: "+dep);
+ if(options.mode!=="lab"){
+  for(const req of arr(rule.requires))if(!completed.has(req))reasons.push("보호 조건 "+req);
+  if(arr(rule.requires).length&&!arr(rules[options.from]?.unlocks).includes(id))reasons.push("직전 완료 연구의 직접 unlocks에 없음");
+ }
+ if(repeated&&!free.length&&!protectedUnlocks.length&&!(options.allowRuleRepeatable&&rule.repeatable))
+  reasons.push("이미 완료된 연구의 신규 보상·반복 연구 조건 없음: "+id);
+ if(options.checkOngoing!==false&&present(state.activeResearch,id)===true)reasons.push("현재 기지에서 진행 중인 연구");
+ if(rule.needItem&&present(state.items,rule.neededItem||id)!==true)items[rule.neededItem||id]=1;
+ for(const f of arr(rule.requiresBaseFunc))if(present(state.baseFunctions,f)!==true)functions.push(f);
+ return {reasons,items,functions,sources,free,protectedUnlocks,repeated,bypass};
+}
+
 export function researchStep(state,id,rules={},options={}){
   // An explicit *executed* research or event grant; never auto-choose RNG.
   const rule=rules[id];
@@ -191,39 +233,25 @@ export function researchStep(state,id,rules={},options={}){
   if(!rule)return {kind:"unknown",reason:["연구 규칙 누락: "+id],state};
   if(disabled.has(id))return {kind:"blocked",reason:["비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: "+id],state};
   const method=options.method||"research";
-  const candidates=()=>{
-    const result=[...arr(rule.getOneFree)];
-    for(const [guard,values] of Object.entries(rule.getOneFreeProtected||{}))
-      if(completed.has(guard))result.push(...arr(values));
-    return result.filter(x=>!completed.has(x)&&!disabled.has(x));
-  };
+  const candidates=()=>availableFreeResearch(rule,{researched:completed,disabled});
   if(method==="research"){
     // Cost-zero rules often represent auto-processed or event-only flags.
     // Do not manufacture a manual research action without direct evidence
     // that the project is selectable in the laboratory.
     if(rule.cost===0&&!options.labAvailabilityObserved)
       return {kind:"conditional",reason:["비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: "+id],state};
-    // NewResearchListState filters ALL research having "requires", even
-    // after those flags were discovered; such zero-cost projects are
-    // processed indirectly inside SavedGame::addFinishedResearch.
-    if(arr(rule.requires).length)reason.push("requires 연구는 연구 목록에서 직접 선택 불가: "+id);
-    const bypass=options.unlocked===true||Object.entries(rules).some(([src,r])=>
-      completed.has(src)&&arr(r.unlocks).includes(id));
-    if(!bypass)for(const dep of arr(rule.dependencies))
-      if(!completed.has(dep))reason.push("필수 dependencies 미완료: "+dep);
-    if(rule.needItem&&present(state.items,rule.neededItem||id)!==true)
-      reason.push("필수 실물 미확인: "+(rule.neededItem||id));
-    for(const f of arr(rule.requiresBaseFunc))
-      if(present(state.baseFunctions,f)!==true)reason.push("필수 기지 기능 미확인: "+f);
-    if(completed.has(id)&&!rule.repeatable&&!candidates().length)
-      reason.push("이미 완료된 연구의 신규 보상·반복 연구 조건 없음: "+id);
+    const gate=researchAvailability(state,id,rules,{mode:"lab",checkOngoing:false,unlocked:options.unlocked,allowRuleRepeatable:true});
+    reason.push(...gate.reasons);
+    for(const item of Object.keys(gate.items))reason.push("필수 실물 미확인: "+item);
+    for(const f of gate.functions)reason.push("필수 기지 기능 미확인: "+f);
   }else if(method!=="event"&&method!=="free")reason.push("지원되지 않은 연구 출처: "+method);
   if(reason.length)return {kind:"blocked",reason,state};
   if(completed.has(id)){
     if(method==="research"&&!options.repeatableProof&&!options.labAvailabilityObserved)
       return {kind:"conditional",reason:["완료된 연구의 재실행 가능성은 실제 연구실 표시 또는 반복 연구 증거가 필요: "+id],state};
-    if(method!=="research")return {kind:"conditional",
+    if(method!=="research"&&!(options.resolveBaseFree===true&&options.repeatableProof===true))return {kind:"conditional",
       reason:["이미 완료된 연구의 이벤트/보상 반복 실행 근거 미증명: "+id],state};
+    for(const enable of arr(rule.reenables))disabled.delete(enable);
     return {kind:"applied",reason:[],repeatRun:true,
       state:{...state,researched:completed,disabled},
       randomFreeCandidates:candidates(),unlocked:arr(rule.unlocks)};

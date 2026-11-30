@@ -2,6 +2,7 @@
 // queue. The output is NOT a campaign witness and MUST NOT add research flags
 // to the replay or upgrade a possible route to certain.
 // Engine evidence: SavedGame.cpp lines 1535-1676 and 1743-1850 (OXCE 8.7.1).
+import {researchAvailability,availableFreeResearch,remainingProtectedUnlocks} from './event-chronology.js';
 const arr=x=>Array.isArray(x)?x:[];
 const set=x=>x instanceof Set?new Set(x):new Set(arr(x));
 const count=(x,id)=>Number(x?.[id]||0);
@@ -49,55 +50,19 @@ function rulesIndex(rules){
   rulesIndexCache.set(rules,cached);
   return cached;
 }
-function hasPendingProtectedUnlock(id,rules,state){
-  return arr(rules[id]?.unlocks).some(target=>
-    arr(rules[target]?.requires).length>0 &&
-    !state.disabled.has(target) && !state.researched.has(target));
-}
-function hasPendingFree(rule,state,availableOnly){
-  if(arr(rule.getOneFree).some(id=>!state.disabled.has(id)&&!state.researched.has(id)))return true;
-  return Object.entries(rule.getOneFreeProtected||{}).some(([guard,ids])=>
-    (!availableOnly||state.researched.has(guard))&&
-    arr(ids).some(id=>!state.disabled.has(id)&&!state.researched.has(id)));
-}
+function hasPendingProtectedUnlock(id,rules,state){return remainingProtectedUnlocks(rules[id],rules,state).length>0;}
+function hasPendingFree(rule,state,availableOnly){return availableFreeResearch(rule,state,{availableOnly}).length>0;}
 function stateCopy(start){
   return {researched:set(start?.researched),disabled:set(start?.disabled),
     items:start?.items||null,baseFunctions:set(start?.baseFunctions),
     activeResearch:set(start?.activeResearch)};
 }
 function canRunZero(id,rule,rules,state,from,{inventoryKnown,functionsKnown,activeResearchKnown},unlockSources){
-  const reasons=[];
-  if(state.disabled.has(id))return {ok:false,reasons:["폐쇄 상태"]};
-  // OXCE exposes a previously discovered topic again when it still has
-  // unclaimed protected unlocks or an available getOneFree reward. Such a
-  // zero-cost topic may be queued AGAIN without reapplying its disables.
-  if(state.researched.has(id)&&
-      !hasPendingProtectedUnlock(id,rules,state)&&!hasPendingFree(rule,state,true))
-    return {ok:false,reasons:["이미 완료되고 남은 보상 없음"]};
-  if(state.activeResearch.has(id))return {ok:false,reasons:["현재 기지에서 진행 중인 연구"]};
-  const unlocked=arr(unlockSources.get(id)).some(src=>state.researched.has(src));
-  if(!unlocked){
-    const missing=arr(rule.dependencies).filter(x=>!state.researched.has(x));
-    if(missing.length)reasons.push("선행 연구 "+missing.join(", "));
-  }
-  const missingRequires=arr(rule.requires).filter(x=>!state.researched.has(x));
-  if(missingRequires.length)reasons.push("보호 조건 "+missingRequires.join(", "));
-  // Protected topics cannot be auto-queued solely because the prerequisites
-  // happened to be completed earlier. The current queue item must unlock it.
-  if(arr(rule.requires).length&&!arr(rules[from]?.unlocks).includes(id))
-    reasons.push("직전 완료 연구의 직접 unlocks에 없음");
-  if(rule.needItem){
-    if(count(state.items,rule.neededItem||id)<1)
-      reasons.push(inventoryKnown?"같은 기지 표본 부족":"같은 기지 표본 보유 근거 없음");
-  }
-  const functions=arr(rule.requiresBaseFunc).filter(x=>!state.baseFunctions.has(x));
-  if(functions.length)reasons.push((functionsKnown?"기지 기능 부족: ":"기지 기능 확인 불가: ")+functions.join(", "));
-  // We cannot prove that a project is NOT already ongoing without inspecting
-  // that particular base's active research projects.
-  // Unknown active research is an unproven *assumption*, not a hard
-  // exclusion of all theoretical auto-queue candidates.
-  return {ok:!reasons.length,reasons,unlocked,
-    assumedNoActiveResearch:activeResearchKnown!==true};
+  const gate=researchAvailability(state,id,rules,{mode:'auto',from,unlockSources:arr(unlockSources.get(id))});
+  const reasons=[...gate.reasons];
+  if(Object.keys(gate.items).length)reasons.push(inventoryKnown?"같은 기지 표본 부족":"같은 기지 표본 보유 근거 없음");
+  if(gate.functions.length)reasons.push((functionsKnown?"기지 기능 부족: ":"기지 기능 확인 불가: ")+gate.functions.join(", "));
+  return {ok:!reasons.length,reasons,unlocked:gate.bypass,assumedNoActiveResearch:activeResearchKnown!==true};
 }
 export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
   const rules=data?.researchRules||{};
@@ -106,7 +71,7 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
   const st=stateCopy(initial);
   if(st.disabled.has(sourceId))return {kind:"blocked",source:sourceId,
     reason:"원천 연구가 현재 폐쇄됨",steps:[]};
-  if(st.researched.has(sourceId))return {kind:"already-researched",source:sourceId,
+  if(st.researched.has(sourceId)&&opts.allowDiscoveredSource!==true)return {kind:"already-researched",source:sourceId,
     reason:"원천 연구가 이미 완료됐으므로 새로운 자동 연구를 소급 지급하지 않습니다. 재실행/보호 해금은 별도 검증 필요",steps:[]};
   if(source.repeatable)return {kind:"unverified",source:sourceId,
     reason:"반복 연구는 OXCE의 기존 발견·보호 해금 처리와 다르므로 자동 완료 경로를 추정하지 않습니다",steps:[]};

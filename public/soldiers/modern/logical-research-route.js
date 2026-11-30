@@ -482,8 +482,18 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
  // by a fabricated manual action for a zero-cost topic.
  function activateAutomatic(id,preferred){
   if(active(id))return true;
-  if(arr(rules[id]?.requires).length||session.current().pendingFree)return false;
+  if(session.current().pendingFree)return false;
   const w=session.current(),rule=rules[id];
+  if(arr(rule?.requires).length){
+   if(!arr(rule.requires).every(active))return false;
+   const sources=(reverse.get(id)||[]).filter(x=>x.kind==="unlock"&&active(x.source)&&rules[x.source]?.cost>0&&!arr(rules[x.source].requires).length);
+   for(const source of sources){
+    const n=session.history().length;
+    if(manual(source.source,preferred,true)&&active(id))return true;
+    rollback(n);if(budget)break;
+   }
+   record("보호 자동 연구를 발생시키는 원천 재완료 경로 미해결: "+id);return false;
+  }
   if(!arr(rule.dependencies).every(active)&&!(reverse.get(id)||[]).some(x=>x.kind==="unlock"&&active(x.source)))return false;
   const candidates=Object.entries(rules).filter(([src,r])=>src!==id&&src!=="STR_UNAVAILABLE"&&!visiting.has(src)&&
     !w.researched.has(src)&&!w.disabled.has(src)&&r.cost>0&&!r.repeatable&&!r.needItem&&

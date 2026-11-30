@@ -1,7 +1,7 @@
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-supply-2';
-import {eventScriptVerdict} from '../../soldiers/modern/event-chronology.js';
+import {eventScriptVerdict,researchAvailability} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261130-item-event-1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
@@ -27,16 +27,6 @@ export function makeForwardIndex(data){
   }
   return {data,rules,unlockers};
 }
-function material(rule,id,w){
-  const item=rule.needItem?(rule.neededItem||id):null;
-  const items=item&&!(Number(w.items[item])>=1)?{[item]:1}:{};
-  const functions=arr(rule.requiresBaseFunc).filter(f=>!w.baseFunctions.has(f));
-  return {items,functions};
-}
-function freeCandidates(rule,w){
-  return unique([...arr(rule.getOneFree),...Object.entries(rule.getOneFreeProtected||{}).flatMap(([guard,ids])=>
-    active(w,guard)?arr(ids):[])]).filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-}
 export function forwardCandidates(index,w){
   const {rules,unlockers,data}=index;
   if(w.pendingFree){
@@ -48,15 +38,13 @@ export function forwardCandidates(index,w){
   }
   const result=[];
   for(const [id,r] of Object.entries(rules)){
-    if(id==='STR_UNAVAILABLE'||w.disabled.has(id)||!(r.cost>0)||arr(r.requires).length)continue;
-    const repeated=w.researched.has(id);
-    if(repeated&&!freeCandidates(r,w).length)continue;
-    const sources=(unlockers.get(id)||[]).filter(s=>active(w,s));
-    if(!sources.length&&!arr(r.dependencies).every(d=>active(w,d)))continue;
-    if(w.activeResearch?.has(id))continue;
-    const missing=material(r,id,w);
+    if(id==='STR_UNAVAILABLE'||!(r.cost>0))continue;
+    const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
+    if(gate.reasons.length)continue;
+    const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
     result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
-      missing,conditional:!!(Object.keys(missing.items).length||missing.functions.length||repeated),
+      missing,conditional:!!(Object.keys(items).length||functions.length||repeated),
+      ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
       step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
   }
   // Do not insert cost-zero flags as laboratory research. Automatic queues are
