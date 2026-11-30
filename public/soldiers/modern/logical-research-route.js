@@ -1281,7 +1281,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  if(session.current().pendingFree&&!fillMissingAwards(actions.length))return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
  const result=output();
  const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
- return replay.kind==="conditional-replayed"?{...result,history:replay.history,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,failedAt:replay.failedAt,reason:replay.reason};
+ return replay.kind==="conditional-replayed"?{...result,history:replay.history,activeResearch:replay.activeResearch,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,activeResearch:replay.activeResearch,careerProjection:null,failedAt:replay.failedAt,reason:replay.reason};
 }
 
 // Move an existing deterministic lab action before its first unmet gate.
@@ -1437,10 +1437,13 @@ export function repairClosedResearchWindow(actions,data,{contextual=true,initial
 
 // Revisit earlier locally valid gate choices if a later irreversible
 // research action fails. All candidates start from the original campaign.
-export function repairCareerGateAlternatives(actions,data,{contextual=true,first=null,maxRetries=3}={}){
+export function repairCareerGateAlternatives(actions,data,{contextual=true,first=null,maxRetries=3,acceptRepair=()=>true}={}){
  const initial=first||repairMissingResearchGates(actions,data,{contextual});
- if(initial.kind==='conditional-replayed')return initial;
- let best=initial;
+ const accepted=r=>r.kind==='conditional-replayed'&&acceptRepair(r);
+ if(accepted(initial))return initial;
+ // A successful simulation can still violate the original career ledger.
+ // Its gate decisions remain useful for searching other valid alternatives.
+ let best=initial.kind==='conditional-replayed'?{...initial,kind:'unresolved',careerProjection:null,reason:'재생된 경로가 원본 승인 조건과 불일치'}:initial;
  const queue=[],seen=new Set(['{}']);
  function enqueue(result,plan){
   for(const d of [...(result.gateDecisions||[])].reverse()){
@@ -1453,8 +1456,8 @@ export function repairCareerGateAlternatives(actions,data,{contextual=true,first
  for(let i=0;i<maxRetries&&queue.length;i++){
   const plan=queue.shift();
   const candidate=repairMissingResearchGates(actions,data,{contextual,choiceOffsets:plan,maxAttempts:900,maxVisits:2500});
-  if(candidate.kind==='conditional-replayed')return {...candidate,gateAlternativeRetry:true};
-  if((candidate.failedAt||0)>(best.failedAt||0))best=candidate;
+  if(accepted(candidate))return {...candidate,gateAlternativeRetry:true};
+  if(candidate.kind!=='conditional-replayed'&&(candidate.failedAt||0)>(best.failedAt||0))best=candidate;
   enqueue(candidate,plan);
  }
  return best;
@@ -1462,13 +1465,15 @@ export function repairCareerGateAlternatives(actions,data,{contextual=true,first
 
 export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptRepair=()=>true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
- if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
+ if(!Array.isArray(actions))return original;
  let partial=original,rejected=0;
  const accepts=result=>{
   if(result?.kind!=='conditional-replayed')return false;
   if(acceptRepair(result))return true;
   rejected++;return false;
  };
+ if(accepts(original))return original;
+ if(original.kind==='conditional-replayed')partial={...original,kind:'unresolved',careerProjection:null,reason:'최초 재생 경로가 원본 병종·행동 원장 승인 조건과 불일치'};
  const reorderCandidates=[];
  try{
   const awards=repairDeferredFreeAwards(actions,data,{contextual,returnProgress:true});
@@ -1497,8 +1502,8 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptR
   }
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
-  const stateful=repairCareerGateAlternatives(actions,data,{contextual});
-  if(accepts(stateful))return stateful;
+  const stateful=repairCareerGateAlternatives(actions,data,{contextual,acceptRepair:accepts});
+  if(stateful.kind==='conditional-replayed')return stateful;
   if(stateful.kind!=='conditional-replayed'&&stateful.repairChanges?.length&&(stateful.failedAt||0)>(partial.failedAt||0))partial=stateful;
   // Continue a complete reordered ledger, never a truncated prefix.
   // A later independent gate must not discard an earlier valid order repair.
@@ -1513,12 +1518,13 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptR
    triedOrders.add(orderKey);
    const positions=reordered.originalPositions,steps=reordered.repairActions;
    if(!Array.isArray(steps)||!Array.isArray(positions)||positions.length!==actions.length||steps.length!==actions.length||new Set(positions).size!==actions.length||!positions.every((j,i)=>Number.isInteger(j)&&j>=0&&j<actions.length&&steps[i]===actions[j]))continue;
-   const combined=repairCareerGateAlternatives(steps,data,{contextual,maxRetries:1});
-   if(combined.kind!=='conditional-replayed')continue;
    const originalIndex=i=>i===steps.length?actions.length:positions[i];
-   const extra=combined.repairChanges.map(change=>({...change,...(Number.isInteger(change.from)?{from:originalIndex(change.from)}:{}),...(Number.isInteger(change.before)?{before:originalIndex(change.before)}:{})}));
-   const candidate={...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
-   if(accepts(candidate))return candidate;
+   const remap=combined=>{
+    const extra=(combined.repairChanges||[]).map(change=>({...change,...(Number.isInteger(change.from)?{from:originalIndex(change.from)}:{}),...(Number.isInteger(change.before)?{before:originalIndex(change.before)}:{})}));
+    return {...combined,repairChanges:[...reordered.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+   };
+   const combined=repairCareerGateAlternatives(steps,data,{contextual,maxRetries:1,acceptRepair:candidate=>accepts(remap(candidate))});
+   if(combined.kind==='conditional-replayed')return remap(combined);
   }
   return {...partial,repairReason:rejected?'재생에 성공한 복구 대안 '+rejected+'개가 기존 병종·시술 조건과 불일치: '+(stateful.reason||'일치하는 대안 미발견'):stateful.reason,rejectedRepairCandidates:rejected};
  }catch(e){return {...partial,repairReason:String(e.message||e)};}
