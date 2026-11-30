@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
+      - tools/career-prefix-production-order.mjs
       - public/branch-soldier-atlas-career-core.js
   workflow_dispatch:
     inputs:
@@ -12,6 +13,10 @@ on:
         description: Maximum career rows to process in this batch
         required: false
         default: '800'
+      batches:
+        description: Maximum chained Ogre production batches (1-3)
+        required: false
+        default: '1'
 permissions:
   contents: write
   actions: write
@@ -31,12 +36,13 @@ jobs:
         with:
           node-version: '22'
       - name: Test all original ledger reconstructions
-        run: node --test tools/test-career-original-ledger-extension.mjs
+        run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-prefix-production-order.mjs
       - name: Produce canonical normalized action sequences
         env:
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
           ATLAS_NORMALIZE_MAX_MS: '300000'
           ATLAS_NORMALIZE_REVALIDATE_MS: '120000'
+          ATLAS_NORMALIZE_PREFIX_BATCH: '128'
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -144,3 +150,31 @@ jobs:
           source=$(git log -1 --format=%B "$live" | sed -nE 's/^(Publish public atlas from |Atlas-Soldier-Source: )([0-9a-f]{40})$/\2/p' | head -n 1)
           commit=$(printf 'Publish generated Soldier career candidates\n\nAtlas-Soldier-Source: %s\nAtlas-Normalized-Source: %s\n' "$source" "$GITHUB_SHA" | git commit-tree "$tree" -p "$live")
           git push origin "$commit":refs/heads/gh-pages || echo 'Concurrent live publication won; canonical main pack retained.'
+
+      - name: Continue the bounded Ogre production series
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_BATCHES: ${{ inputs.batches || '3' }}
+          REQUESTED_LIMIT: ${{ inputs.limit || '800' }}
+        run: |
+          set -euo pipefail
+          [ -n "${ATLAS_PERSISTED_PACK:-}" ] || exit 0
+          remaining=$(node --input-type=module - "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          const p=JSON.parse(gunzipSync(readFileSync(process.argv[2]))),s=p.summary;
+          const b=Math.max(1,Math.min(3,Math.floor(Number(process.env.REQUESTED_BATCHES)||1)));
+          // Continue only when newly processed Ogre rows actually succeeded.
+          // A completed or stalled queue must not start an endless workflow.
+          const next=s.ogreAccepted<s.ogreTotal&&s.ogreAttempted>0&&(s.replayed+s.repaired)>0?b-1:0;
+          console.log(next);
+          JS
+          )
+          [ "$remaining" -gt 0 ] || exit 0
+          git fetch origin main
+          [ "$(git rev-parse origin/main:public/data/soldier-career-normalized-v1.json.gz)" = "$ATLAS_PERSISTED_PACK" ] || exit 0
+          # Avoid replacing a newer queued run from another contributor.
+          active=$(gh run list --workflow produce-soldier-chronology.yml --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          [ "$active" -eq 0 ] || exit 0
+          gh workflow run produce-soldier-chronology.yml --ref main -f "limit=$REQUESTED_LIMIT" -f "batches=$remaining"

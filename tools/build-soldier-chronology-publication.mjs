@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {orderActionWindows,stageActionWindows} from './career-prefix-production-order.mjs';
 const publicRoot=new URL('../public/',import.meta.url);
 const page=new URL('soldiers/modern/',publicRoot);
 globalThis.fetch=async input=>{
@@ -129,8 +130,9 @@ for(const r of eligible){
 }
 // Revalidate prior successes separately from the expensive repair budget.
 const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
-for(const r of eligible){
- if(rows[r.key])continue;
+const candidateRows=eligible.filter(r=>!rows[r.key]&&candidateFor(r));
+const prefixBatch=Number(process.env.ATLAS_NORMALIZE_PREFIX_BATCH||128);
+for(const r of orderActionWindows(candidateRows,r=>candidateFor(r)?.actions,prefixBatch)){
  const old=candidateFor(r);if(!old)continue;
  if(Date.now()-revalidationStart>=maxRevalidateMs){
   carryover[r.key]=old;delete attempts[r.key];summary.revalidationDeferred++;continue;
@@ -172,12 +174,24 @@ async function input(r){
  if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }
-for(const r of queue){
+// Stay within each existing priority band. In particular, do not allow
+// shorter non-Ogre paths to jump in front of the remaining Ogre paths.
+const orderedQueue=[0,1,2].map(n=>queue.filter(r=>band(r)===n));
+async function* stagedQueue(){
+ for(const rows of orderedQueue){
+  yield* stageActionWindows(rows,input,{size:prefixBatch,maxRows:maxRows-summary.attempted,expired:()=>Date.now()-start>=maxMs});
+  if(summary.attempted>=maxRows||Date.now()-start>=maxMs)break;
+ }
+}
+summary.prefixBatchSize=prefixBatch;
+for await(const staged of stagedQueue()){
  if(summary.attempted>=maxRows||Date.now()-start>=maxMs)break;
+ const r=staged.row;
  summary.attempted++;if(priority(r)===0)summary.ogreAttempted++;
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
-  const actions=await input(r);if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
+  if(staged.error)throw staged.error;
+  const actions=staged.actions;if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
   const old=candidateFor(r);
   if(old){
