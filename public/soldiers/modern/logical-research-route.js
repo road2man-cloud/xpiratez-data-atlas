@@ -1446,6 +1446,25 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     const recovery=(reverse.get(target)||[]).filter(x=>x.kind==="reenable"&&!active(x.source));
     groups=groups.flatMap(g=>recovery.map(x=>[x.source,...g]));
    }
+  }else if(step.type==="repeatResearch"){
+   // A recorded repeat is not a movable ordinary lab discovery. Restore
+   // its original source through the same forward acquisition engine,
+   // then replay the exact repeat action and its remaining payout window.
+   const source=rules[step.id];
+   if(step.assumeAvailability!==true||!source||!(source.cost>0)||source.repeatable||arr(source.requires).length)return [];
+   if(!active(step.id)){
+    groups=[[step.id]];
+   }else{
+    // The repeat executor still checks lab eligibility and available
+    // protected awards. Establish missing gates, never invent a draw.
+    groups=[arr(source.dependencies),...(reverse.get(step.id)||[]).filter(x=>x.kind==="unlock").map(x=>[x.source])];
+    for(const [guard,awards] of Object.entries(source.getOneFreeProtected||{})){
+     if(!active(guard)&&arr(awards).some(id=>rules[id]&&!active(id)))groups.push([guard]);
+    }
+    for(const id of arr(source.unlocks)){
+     if(rules[id]&&!active(id)&&arr(rules[id].requires).length)groups.push(arr(rules[id].requires));
+    }
+   }
   }else if(['transform','recruit','manufacture','purchaseSpecimen','eventItem','eventResearch','missionResearch'].includes(step.type)){
    groups=[careerStepResearchGates(step,data)];
   }
@@ -1501,6 +1520,8 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     if(!inserted.length)continue;
     const retry=session.append(step);
     if(!retry.ok){last=retry.reason;continue;}
+    // The complete forward replay and original-action admission still
+    // decide whether a repaired repeat and its recorded payout can ship.
     const choice=localChoices++;
     if(choice<(choiceOffsets[i]||0))continue;
     gateDecisions.push({index:i,choice});
