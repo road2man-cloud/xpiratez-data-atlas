@@ -239,7 +239,7 @@ async function replayVisible(list,f,generation){
   }
   if(generation!==viewGeneration)return;
   const node=[...$('results').children].find(n=>n.dataset.routeKey===r.key);
-  if((p||hasResearchQuery(f))&&!filterTable([p||r],f,context()).length){
+  if(!pendingResearch(r)&&!filterTable([p||r],f,context()).length){
    // A repaired route can lose an old-index match or change its stats/traits.
    // Do not present it as satisfying the active query, even momentarily.
    if(node)node.remove();
@@ -248,7 +248,7 @@ async function replayVisible(list,f,generation){
    if(node)node.replaceWith(displayRow(r,f));
    // Any successful projection can alter another stat axis, traits, scope,
    // branch evidence or dominance even when the current sort key is equal.
-   if(p)refresh=true;
+   if(p||!pendingResearch(r))refresh=true;
   }
   await new Promise(resolve=>setTimeout(resolve,0));
  }
@@ -383,19 +383,46 @@ function renderRow(r,f){
  return tr;
 }
 function updateSelection(){$('clearSelection').textContent='선택 해제 ('+selected.size+')';$('clearSelection').disabled=!selected.size}
+// Retain unresolved candidates when a replay may change the predicate.
+ // Identity, original branch provenance, recruitment and surgery constraints
+ // remain strict. Historical numeric/trait/difficulty/text hints never decide
+ // whether a live route can be searched. Exact route permalinks stay exact.
+function filterReplayCandidates(scoped,f){
+ const ctx=context(),strict=filterTable(scoped,f,ctx);
+ if(f.certified)return strict;
+ const q=String(f.q||'').trim(),exact=q&&scoped.some(r=>r.key===q||r.id===q);
+ const known=new Set(strict.map(r=>r.key));
+ const relaxed={...f,minima:{},trait:'',excludeTrait:'',minTraits:'',difficulty:'',q:exact?q:''};
+ const candidates=filterTable(scoped.filter(r=>!known.has(r.key)&&pendingResearch(r)),relaxed,ctx);
+ return [...strict,...candidates];
+}
+// Partition by current engine state as well as the old provenance scope.
+// Incomplete state evidence is retained, never used to dominate another row.
+function replayFrontier(rows){
+ const groups=new Map(),unknown=[];
+ for(const r of rows){
+  if(!Array.isArray(r.active)||!Array.isArray(r.disabled)||!Array.isArray(r.replayCaptainIds)||r.replayResearchUncertain||!r.difficulties?.length){unknown.push(r);continue;}
+  const key=JSON.stringify([[...r.active].sort(),[...r.disabled].sort(),r.replayCaptainIds]);
+  const group=groups.get(key)||[];group.push(r);groups.set(key,group);
+ }
+ return [...groups.values()].flatMap(maxComparisonRows).concat(unknown);
+}
 function render(autoReplay=true){
  if(!isActive())return;
  const f=filter(),all=rows.map(projected),researchQuery=hasResearchQuery(f);
  const scoped=all.filter((r,i)=>keepOriginalCompleteScope(rows[i],r,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
- const filtered=filterTable(scoped,f,context()),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
+ const filtered=filterReplayCandidates(scoped,f),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
  // Research is a path predicate, not a final-stat equivalence predicate.
  // Never hide a different chronology behind an unresolved stronger row.
  // Unreplayed archive scores are not comparable with current-engine scores.
  const completeRows=rawCompleteRows;
- const useFrontier=false; // Historical completion flags cannot certify replayed dominance.
- const materialView=useFrontier&&f.maxView==='material';
- const comparison=useFrontier?(materialView?materialComparisonRows(completeRows,materialIndex):maxComparisonRows(completeRows)):completeRows;
- const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
+ const replayedRows=filtered.filter(r=>r.replayProjection===true);
+ const useFrontier=f.routeStatus==='complete'&&f.maxView==='frontier'&&!researchQuery&&!String(f.q||'').trim()&&!['birthMin','birthMax'].includes(f.metric);
+ const materialView=f.routeStatus==='complete'&&f.maxView==='material';
+ // Archived material evidence belongs to old actions. Do not substitute zero
+ // or claim a new budget certificate until consumption is replayed.
+ const comparison=useFrontier?replayFrontier(replayedRows):replayedRows;
+ const sorted=sortTable([...comparison,...filtered.filter(r=>!r.replayProjection)],sort,dir,f.metric,context());
  // Prefer replayed rows, then cloud-produced candidates, then unexplored
  // archives. Keep the user's objective ordering within each evidence tier.
  if(!researchQuery&&!['birthMin','birthMax'].includes(f.metric)){
@@ -410,7 +437,7 @@ function render(autoReplay=true){
  // prevent the search from progressing to the remaining candidates.
  const searchBatch=researchQuery?sorted.filter(pendingResearch).slice(0,size):[];
  const preparedBatch=!researchQuery?sorted.filter(r=>pendingResearch(r)&&recordFor(r)).slice(0,size):[];
- $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+(researchQuery?'개 검색 후보':'개 필터 일치')+' · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
+ $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+(researchQuery?'개 검색 후보':'개 필터 일치')+' · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · 현재 재생 수치 지배 경로 '+fmt(replayedRows.length-comparison.length)+'개 숨김 (전역 최적 미인증)':'')+(materialView?' · 현재 재생 한정품 소비 미재집계: 지배 판정 보류':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
  if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
@@ -436,7 +463,7 @@ function render(autoReplay=true){
  if(!researchQuery){
   const confirmed=filtered.filter(r=>r.replayProjection).length;
   const archived=filtered.filter(r=>pendingResearch(r)&&recordFor(r)).length;
-  $('status').append(document.createTextNode(' · 현재 재생 완료 '+fmt(confirmed)+'개 · 생산 경로 재생 대기 '+fmt(archived)+'개 · 기존 원장 지배 판정 미적용'));
+  $('status').append(document.createTextNode(' · 현재 재생 완료 '+fmt(confirmed)+'개 · 생산 경로 재생 대기 '+fmt(archived)+'개 · 기존 원장 지배 판정 미적용 · 미재생 후보의 검색 조건 일치 미확정'));
   if(!autoReplay){const pending=preparedBatch.length||visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button',(preparedBatch.length?'다음 생산 경로 ':'현재 페이지 미재생 경로 ')+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
  }
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
