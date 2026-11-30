@@ -30,45 +30,78 @@ function rewardIndex(data){
   }
   const result={research,event};cache.set(data,result);return result;
 }
-function directLabSource(history,i){
-  const row=history[i],s=row?.step;if(!s)return null;
-  if(s.type==='research'&&row.trace.added.includes(s.id))return s.id;
-  // A lab completion with a pending pre-source free award adds its original
-  // topic only in the subsequent freeResearch step. Do not credit the free
-  // topic itself, lookup or zero-cost cascades without exact primary proof.
-  if(s.type==='freeResearch'&&row.trace.added.includes(s.source)&&
-    history[i-1]?.step?.type==='research'&&history[i-1].step.id===s.source&&
-    !history[i-1].trace.added.includes(s.source))return s.source;
-  return null;
+// GeoscapeState::time1Day schedules primary research side effects after
+// processing both the lab topic and its directly drawn free topic. A
+// discovery flag is neither necessary (repeatable/blocked source) nor
+// sufficient (lookup/zero queue). The completion action is the evidence.
+// Retain the original first direct-lab receipt key for existing ledgers.
+const labStep=s=>s?.type==='research'||s?.type==='repeatResearch';
+function legacyLabSource(history,i){
+ const row=history[i],s=row?.step;if(!s)return null;
+ if(s.type==='research'&&arr(row.trace?.added).includes(s.id))return s.id;
+ const prev=history[i-1];
+ if(s.type==='freeResearch'&&arr(row.trace?.added).includes(s.source)&&
+   prev?.step?.type==='research'&&prev.step.id===s.source&&!arr(prev.trace?.added).includes(s.source))return s.source;
+ return null;
 }
-function receiptFor(data,history,index){
-  const h=history[index],s=h?.step;if(!s)return null;
-  const ix=rewardIndex(data),research=directLabSource(history,index);
-  if(research&&ix.research.has(research)){
-    return {sourceType:'research',source:research,items:ix.research.get(research),
-      receiptKey:'research:'+research,sourceIndex:index};
+function primaryResearchSources(history,i){
+ const row=history[i],s=row?.step,events=row?.chronology;
+ if(!s)return [];
+ // Older trace-only consumers retain their original conservative contract.
+ if(!Array.isArray(events)){const old=legacyLabSource(history,i);return old?[old]:[];}
+ const done=(id,method)=>events.some(e=>e.id===id&&e.method===method&&['complete','repeat'].includes(e.kind));
+ if(labStep(s))return done(s.id,'research')?[s.id]:[];
+ if(s.type!=='freeResearch')return [];
+ const previous=history[i-1];
+ const before=labStep(previous?.step)&&previous.step.id===s.source&&
+   arr(previous.chronology).some(e=>e.kind==='free-pending'&&e.id===s.source&&e.phase==='before-source');
+ if(!before||!done(s.research,'free'))return [];
+ const sourceProcessed=done(s.source,'lab-after-free')||events.some(e=>e.id===s.source&&e.kind==='source-blocked');
+ if(!sourceProcessed)return [];
+ // OXCE deduplicates the primary side-effect topics for the completion batch.
+ return [...new Set([s.source,s.research])];
+}
+function researchReceiptRows(data,history){
+ const ix=rewardIndex(data),legacyKeys=new Set(),occurrences=new Map(),result=[];
+ for(let i=0;i<history.length;i++){
+  const old=legacyLabSource(history,i);
+  for(const id of primaryResearchSources(history,i)){
+   const n=(occurrences.get(id)||0)+1;occurrences.set(id,n);
+   if(!ix.research.has(id))continue;
+   const legacy=old===id&&!legacyKeys.has(id);
+   if(legacy)legacyKeys.add(id);
+   result.push({sourceType:'research',source:id,items:ix.research.get(id),
+    receiptKey:'research:'+id+(legacy?'':':run:'+n),sourceIndex:i,occurrence:n});
   }
-  if((s.type==='eventResearch'||s.type==='eventItem')&&ix.event.has(s.event)){
-    const items={};
-    for(const [id,g] of ix.event.get(s.event))if(g.scriptIds.includes(s.script))items[id]=g.count;
-    if(Object.keys(items).length)return {sourceType:'event',source:s.event,script:s.script,items,
-      // Deliberately one credit per event ID even for repeatable events.
-      receiptKey:'event:'+s.event,sourceIndex:index};
-  }
-  return null;
+ }
+ return result;
+}
+function eventReceiptFor(data,history,index){
+ const s=history[index]?.step;if(!s)return null;
+ const ix=rewardIndex(data);
+ if((s.type==='eventResearch'||s.type==='eventItem')&&ix.event.has(s.event)){
+  const items={};
+  for(const [id,g] of ix.event.get(s.event))if(g.scriptIds.includes(s.script))items[id]=g.count;
+  if(Object.keys(items).length)return {sourceType:'event',source:s.event,script:s.script,items,
+   // Deliberately one credit per event ID even for repeatable events.
+   receiptKey:'event:'+s.event,sourceIndex:index};
+ }
+ return null;
 }
 export function availableItemRewards(data,history,world){
-  if(world.pendingFree)return [];
-  const seen=new Set(history.filter(h=>h.step.type==='collectItemReward').map(h=>h.step.receiptKey));
-  const result=[];
-  for(let i=0;i<history.length;i++){
-    const r=receiptFor(data,history,i);
-    if(!r||seen.has(r.receiptKey))continue;
-    seen.add(r.receiptKey);
-    result.push({...r,step:{type:'collectItemReward',sourceType:r.sourceType,source:r.source,sourceIndex:i,
-      ...(r.script?{script:r.script}:{}),receiptKey:r.receiptKey,assumeDelivery:true}});
-  }
-  return result;
+ if(world.pendingFree)return [];
+ const seen=new Set(history.filter(h=>h.step?.type==='collectItemReward').map(h=>h.step.receiptKey));
+ const candidates=researchReceiptRows(data,history);
+ for(let i=0;i<history.length;i++){const r=eventReceiptFor(data,history,i);if(r)candidates.push(r);}
+ candidates.sort((a,b)=>a.sourceIndex-b.sourceIndex);
+ const result=[];
+ for(const r of candidates){
+  if(seen.has(r.receiptKey))continue;
+  seen.add(r.receiptKey);
+  result.push({...r,step:{type:'collectItemReward',sourceType:r.sourceType,source:r.source,sourceIndex:r.sourceIndex,
+   ...(r.script?{script:r.script}:{}),receiptKey:r.receiptKey,assumeDelivery:true}});
+ }
+ return result;
 }
 export function applyItemReward(data,history,world,step,clone){
   if(world.pendingFree)return {ok:false,reason:'무료 연구 지급 처리 전 보상 수령 불가'};

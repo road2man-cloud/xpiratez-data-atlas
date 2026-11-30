@@ -57,7 +57,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=20261201-supply-policy-1').then(engine=>{
+      const promise=import('./logical-research-route.js?v=20261201-primary-rewards-1').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
@@ -79,7 +79,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
 }
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-supply-policy-1');
+  const engine=await import('./logical-research-route.js?v=20261201-primary-rewards-1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);

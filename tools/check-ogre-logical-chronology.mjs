@@ -479,3 +479,36 @@ import {preferAcquiredResearchRoute,externalSpecimenAssumptions} from '../public
  assert.equal(initialGroupSeedAllowed({steps:baseline.history.map(x=>x.step)},d2,{maxExternalUnits:2}),false);
 
 }
+
+import {availableItemRewards} from '../public/research-v2/forward/item-reward-replay.mjs';
+
+// Primary research side effects: receipt identity and strict specimen supply.
+{
+
+const rd=(researchRules,itemSupply)=>({researchRules,itemSupply,profiles:[],transformations:[],sourceItemIds:new Set(Object.keys(itemSupply)),meta:{mod:{version:'v.o2'},source:{metadataSha256:'fixture'}}});
+const grant=(research,count=1)=>({exists:true,researchGrants:[{research,count}]});
+const d=rd({SRC:{cost:5,getOneFree:['BONUS'],lookup:'LOOK'},BONUS:{cost:5,disables:['SRC']},LOOK:{cost:5},ZERO:{cost:0,dependencies:['BONUS']}},{A:grant('SRC'),B:grant('BONUS'),C:grant('LOOK'),D:grant('ZERO')});
+const s=newForwardSession(d);
+assert(s.append({type:'research',id:'SRC'}).ok);assert.equal(s.itemRewards().length,0);
+assert(s.append({type:'freeResearch',source:'SRC',research:'BONUS'}).ok);
+assert(!s.current().researched.has('SRC'));assert(s.current().disabled.has('SRC'));
+assert.equal(s.itemRewards().length,2);
+assert(s.itemRewards().some(x=>x.source==='SRC'));assert(s.itemRewards().some(x=>x.source==='BONUS'));
+assert(!s.itemRewards().some(x=>x.source==='LOOK'||x.source==='ZERO'));
+const reward=s.itemRewards().find(x=>x.source==='BONUS').step;
+assert(s.append(reward).ok);assert.equal(s.current().items.B,1);assert(!s.append(reward).ok);s.undo();assert(s.itemRewards().some(x=>x.source==='BONUS'));
+const d2=rd({SRC:{cost:5,getOneFree:['B1','B2'],sequentialGetOneFree:true},B1:{cost:5},B2:{cost:5}},{I:grant('SRC')});
+const s2=newForwardSession(d2);assert(s2.append({type:'research',id:'SRC'}).ok);assert(s2.append({type:'freeResearch',source:'SRC',research:'B1'}).ok);
+const first=s2.itemRewards()[0].step;assert.equal(first.receiptKey,'research:SRC');assert(s2.append(first).ok);
+assert(s2.append({type:'repeatResearch',id:'SRC',assumeAvailability:true}).ok);assert.equal(s2.itemRewards().length,0);
+assert(s2.append({type:'freeResearch',source:'SRC',research:'B2'}).ok);
+const second=s2.itemRewards()[0].step;assert.equal(second.receiptKey,'research:SRC:run:2');assert(s2.append(second).ok);assert.equal(s2.current().items.I,2);assert(!s2.append(first).ok);
+const d3=rd({SRC:{cost:5,repeatable:true},GOAL:{cost:5,needItem:true,neededItem:'I'}},{I:grant('SRC')});
+const r=produceLogicalResearchRoute('GOAL',d3,{requireAcquiredSpecimens:true,maxAttempts:100,maxChoiceRetries:0});
+assert.equal(r.kind,'conditional-replayed');assert.equal(externalSpecimenAssumptions(r.history).length,0);
+assert(r.history.some(h=>h.step.type==='research'&&h.step.id==='SRC'));
+assert(r.history.some(h=>h.step.type==='collectItemReward'&&h.step.source==='SRC'));
+assert(!r.history.some(h=>h.trace.added.includes('SRC')));
+const legacy=availableItemRewards(d2,[{step:{type:'research',id:'SRC'},trace:{added:['SRC']}}],{});
+assert.equal(legacy[0].receiptKey,'research:SRC');
+}

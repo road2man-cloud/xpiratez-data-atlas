@@ -8,7 +8,7 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-shared-trigger-1';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-primary-rewards-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -322,9 +322,20 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    ];
    const sources=[
     ...grants.map(grant=>()=>{
-     if(budget||visiting.has(grant.research)||active(grant.research))return false;
-     if(!ensure(grant.research,depth+1))return false;
+     if(budget||visiting.has(grant.research))return false;
+     const rule=rules[grant.research];if(!rule)return false;
+     // A primary completion may spawn items without adding a discovery
+     // flag, or on an eligible rerun. Use the same live lab candidate.
+     const runGrant=()=>{
+      const w=session.current(),c=forwardLabCandidates(forwardIndex,w).find(c=>c.id===grant.research);
+      if(!c)return false;
+      if(rule.needItem&&(rule.neededItem||grant.research)===item&&Number(w.items[item]||0)<1)return false;
+      return manual(grant.research,null,c.kind==='repeat');
+     };
+     if(active(grant.research)||rule.repeatable){if(!runGrant())return false;}
+     else if(!ensure(grant.research,depth+1))return false;
      collect(()=>true);
+     if(stock()<count&&active(grant.research)&&runGrant())collect(()=>true);
      return true;
     }),
     ...itemRoutes.map(route=>()=>{
