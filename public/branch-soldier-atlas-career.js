@@ -2,11 +2,11 @@ import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from 
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
-import {statValue,filterTable,sortTable,writeStatMinimums} from './branch-soldier-atlas-table-core.js?v=20261130-wide-career-production-1';
-import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=68';
+import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=20261130-current-replay-filter-1';
+import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=20261130-current-replay-filter-1';
 import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-frontier.js?v=82-repeat-compact';
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
 import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85-final-closure';
@@ -50,7 +50,7 @@ const name=id=>names[id]||id||'—',originName=id=>profiles.get(id)?.sourceKoNam
 const branchName=id=>{const b=branches.get(id);return b?'#'+b.rank+' · '+b.captain.map(name).join(' → ')+' / '+[b.choices.path,b.choices.cause,b.choices.queen,b.choices.codex].map(name).join(' / '):id;};
 const link=(text,path)=>{const a=el('a',text);a.href=new URL(path,root);return a};
 const search=(kind,id)=>'search/?'+new URLSearchParams({kind,q:id});
-const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:researchFilters.index()});
+const context=()=>({profiles,branches,branchCaptains,names,selected,researchIndex:currentResearchIndex()});
 const sourceOf=r=>r.successorEvidence?overcapSuccessorSource:r.overcapEvidence?overcapSource:ledgers.find(s=>s.key===r.source);
 const multiChanged=()=>{if(!initial&&isActive()){page=0;sync();render();}};
 const multi=Object.fromEntries([['training','시술'],['trait','보유 특성']].map(([id,label])=>[id,mountMultiFilter($(id),{initial:params.getAll(id),excludeInitial:params.getAll(id==='training'?'excludeTraining':'excludeTrait'),sequenceInitial:id==='training'?params.getAll('trainingSequence'):null,label,onChange:multiChanged})]));
@@ -110,6 +110,26 @@ const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sou
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
 const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+// Research filters use current chronological evidence first. A saved or
+// original witness only discovers pending candidates; display still requires
+// the authoritative replay, and a mismatch removes the row from the filter.
+const researchSequenceCache=new Map();
+function researchSequenceFor(r){
+ const k=tracker.key(r),live=projectedRows.get(k);
+ if(Array.isArray(live?.replayResearchIds))return live.replayResearchIds;
+ if(Array.isArray(r.replayResearchIds))return r.replayResearchIds;
+ if(researchSequenceCache.has(k))return researchSequenceCache.get(k);
+ const actions=recordFor(r)?.actions||r.originWitness?.steps||r.production?.actions;
+ const ids=Array.isArray(actions)?actions.map(researchActionId).filter(Boolean):null;
+ researchSequenceCache.set(k,ids);return ids;
+}
+function currentResearchIndex(){
+ const old=researchFilters.index();
+ return {
+  matches(r,ids){const seq=researchSequenceFor(r);return seq!==null?ids.every(id=>seq.includes(id)):old?.matches(r,ids)===true;},
+  matchesSequence(r,ids){const seq=researchSequenceFor(r);return seq!==null?containsOrderedActions(seq,ids):old?.matchesSequence?.(r,ids)===true;}
+ };
+}
 const statusFor=r=>tracker.state(r);
 const loadOriginal=async r=>{
   if(r.originWitness){
@@ -169,20 +189,37 @@ function applyRepairProjection(r,result){
  if(!p||p.origin!==r.origin||p.body!==r.body)return null;
  const order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
  if(JSON.stringify(order)!==JSON.stringify(r.order))return null;
- return {...r,...p,order,replayProjection:true,replayActionCount:result.history.length,replayResearchCount:result.history.filter(x=>['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(x.step?.type)).length,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
+ return {...r,...p,order,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:result.history.map(x=>researchActionId(x.step)).filter(Boolean),replayResearchCount:result.history.filter(x=>researchActionId(x.step)!==null).length,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
 }
 async function replayVisible(list,f,generation){
+ let refresh=false;
  for(const r of list){
   if(generation!==viewGeneration)return;
-  if(!canReplay(r))continue;
-  if(projectedRows.has(tracker.key(r)))continue;
+  if(!canReplay(r)||projectedRows.has(tracker.key(r)))continue;
+  if(['unresolved','unavailable'].includes(statusFor(r).kind))continue;
+  const oldValue=columnValue(r,sort,f.metric,context());
   const {status,result}=await tracker.resolve(r);
-  if(status.kind==='repaired'||status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
+  let p=null;
+  if(status.kind==='repaired'||status.kind==='replayed'){
+   p=applyRepairProjection(r,result);
+   if(p)projectedRows.set(tracker.key(r),p);
+  }
   if(generation!==viewGeneration)return;
   const node=[...$('results').children].find(n=>n.dataset.routeKey===r.key);
-  if(node)node.replaceWith(displayRow(r,f));
+  if(p&&!filterTable([p],f,context()).length){
+   // A repaired route can lose an old-index match or change its stats/traits.
+   // Do not present it as satisfying the active query, even momentarily.
+   if(node)node.remove();
+   refresh=true;
+  }else{
+   if(node)node.replaceWith(displayRow(r,f));
+   if(p&&columnValue(p,sort,f.metric,context())!==oldValue)refresh=true;
+  }
   await new Promise(resolve=>setTimeout(resolve,0));
  }
+ // Recalculate membership and ordering after the visible page is replayed.
+ // Already resolved rows are not replayed again on the refreshed page.
+ if(refresh&&generation===viewGeneration)render();
 }
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
@@ -311,7 +348,7 @@ function render(){
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
- if(completion)document.getElementById('catalogStatus').textContent='기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion);
+ document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
  if(normalized?.summary){const n=normalized.summary;document.getElementById('catalogStatus').textContent+=' · 생산 당시 재생 성공 '+fmt(n.accepted)+'/'+fmt(n.eligible)+'개 · 미처리 '+fmt(n.remaining)+' · 미해결 '+fmt(n.failed)+' · 재생 대기 후보 '+fmt(n.carryover||0)+' · 오우거 '+fmt(n.ogreAccepted)+'/'+fmt(n.ogreTotal);}
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
  $('status').dataset.matchedCount=String(matches.length);

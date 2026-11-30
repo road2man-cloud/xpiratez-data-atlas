@@ -15,6 +15,9 @@ assert.equal(all.length,new Set(all.map(r=>r.key)).size);
 assert.equal(unifiedStatusRows(all,"complete").length,c.rows.length);
 assert.equal(unifiedStatusRows(all,"birth").length,modern.profiles.length);
 for(const r of c.rows)assert.equal(all.find(q=>q.key===r.key),r);
+// Route mode is the unified comparison: preserve the caller's numeric order.
+const routeOrder=[{key:'conditional-high',complete:false},{key:'complete-low',complete:true}];
+assert.deepEqual(groupUnifiedRows(routeOrder,'routes'),routeOrder);
 const grouped=groupUnifiedRows(all,"origin");
 assert.equal(new Set(grouped.map(r=>JSON.stringify([rowStatus(r),r.origin,r.body==="STR_SOLDIER_CHORT"]))).size,grouped.length);
 assert.equal(grouped.some(r=>r.complete),c.rows.length>0);assert(grouped.some(r=>rowStatus(r)==="conditional"));

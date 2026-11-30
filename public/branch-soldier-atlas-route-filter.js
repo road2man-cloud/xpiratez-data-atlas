@@ -83,11 +83,11 @@ export function mountResearchFilters(host,{modern,params,name,onChange}){
  const status=document.createElement('p');status.className='route-research-status';status.setAttribute('role','status');details.append(status);
  const clear=document.createElement('button');clear.type='button';clear.textContent='연구·모집 조건 해제';clear.className='route-minima-clear';details.append(clear);
  const profiles=modern.profiles||[],known={
-  researchAction:[],
+  researchAction:Object.keys(modern.researchRules||{}),
   recruitResearch:profiles.flatMap(p=>p.requires||[]),
   recruitItem:profiles.flatMap(p=>Object.keys(p.acquisitionRequiredItems||{}).filter(id=>Number(p.acquisitionRequiredItems[id])>0))
  };
- const labels={researchAction:'기록 연구 행동',recruitResearch:'모집 요구 연구',recruitItem:'모집 요구 재료'};
+ const labels={researchAction:'시간순 연구 행동',recruitResearch:'모집 요구 연구',recruitItem:'모집 요구 재료'};
  const controls=new Map(),selects=new Map();
  let index=null,loading=false;
  function value(){return {...Object.fromEntries([...controls].map(([k,c])=>[k,c.value()])),researchSequence:controls.get('researchAction')?.sequence()||''};}
@@ -95,14 +95,14 @@ export function mountResearchFilters(host,{modern,params,name,onChange}){
   const f=value(),count=researchFilterKeys.reduce((n,k)=>n+routeFilterIds(f[k]).length,routeSequenceIds(f.researchSequence).length);
   summary.textContent='연구·모집 조건'+(count?' ('+count+')':'');
   clear.disabled=!count;
-  status.textContent=loading?'연구 이력 연결 중…':index?('기록 연구 행동: '+index.sources+'/4 원장 · 조건부 이벤트 포함'+(index.errors.length?' · 일부 미연결: '+index.errors.join(' / '):'')):'기록 연구 행동은 등록된 시간순 이력 기준입니다.';
+  status.textContent=loading?'기존 연구 색인 연결 중… 현재 경로 재생 결과 우선':index?('현재 재생 순서 우선 · 기존 색인 '+index.sources+'종 연결 · 미재생 원장은 후보'+(index.errors.length?' · 일부 미연결: '+index.errors.join(' / '):'')):'현재 재생·생산 후보 기준으로 검색합니다. 기존 색인은 추가 연결됩니다.';
  }
  function refill(key){
   const select=selects.get(key),control=controls.get(key);
   const ids=[...new Set([...known[key],...routeFilterIds(control.value()),...routeSequenceIds(control.sequence())])].sort((a,b)=>name(a).localeCompare(name(b),'ko',{numeric:true}));
   select.replaceChildren(new Option('전체',''),...ids.map(id=>new Option(name(id),id)));
   control.refresh();
-  select.disabled=key==='researchAction'&&!index;
+  select.disabled=key==='researchAction'&&!known[key].length;
  }
  for(const key of researchFilterKeys){
   const div=document.createElement('div');div.className='route-multi-control';
@@ -114,7 +114,7 @@ export function mountResearchFilters(host,{modern,params,name,onChange}){
  async function ensure(){
   if(index||loading)return;
   loading=true;refresh();
-  try{index=await loadResearchSearch(modern);known.researchAction=index.ids;refill('researchAction');}
+  try{index=await loadResearchSearch(modern);known.researchAction=[...new Set([...known.researchAction,...index.ids])];refill('researchAction');}
   catch(e){index={sources:0,errors:[e.message],ids:[],matches:()=>false,hasWitness:()=>false};refill('researchAction');}
   finally{loading=false;refresh();onChange();}
  }
@@ -124,7 +124,7 @@ export function mountResearchFilters(host,{modern,params,name,onChange}){
  host.append(details);
  details.open=Object.values(value()).some(v=>routeSequenceIds(v).length);
  refresh();if(details.open)void ensure();
- return {value,clear:reset,refreshNames(){for(const k of researchFilterKeys)refill(k);},index:()=>index,notice(){return (value().researchAction||value().researchSequence)?(loading||!index?' · 연구 이력 연결 중':index.errors.length?' · 일부 연구 원장 미연결':' · 연구 행동 기록 기준'):'';}};
+ return {value,clear:reset,refreshNames(){for(const k of researchFilterKeys)refill(k);},index:()=>index,notice(){return (value().researchAction||value().researchSequence)?(loading||!index?' · 연구 이력 연결 중':index.errors.length?' · 일부 연구 원장 미연결':' · 현재 재생 순서 우선'):'';}};
 }
 
 

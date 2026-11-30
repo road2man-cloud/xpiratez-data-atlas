@@ -134,7 +134,7 @@ export function columnValue(r,col,metric,{profiles,branches,names}){
  case 'depth':return r.missing?null:r.order.length;
  case 'traitCount':return r.traits?.length??null;
  case 'difficulty':return r.difficulties.length?r.difficulties.join(', '):null;
- case 'blocked':return b?.blockedResearch?.length??null;
+ case 'blocked':return r.replayProjection?r.disabled?.length??null:b?.blockedResearch?.length??null;
  case 'rank':return r.rank??null;
  case 'source':return r.source;
  case 'status':return r.complete?(r.globalOptimal?'전역 최고치 인증':'완결 조합'):r.missing?'미등록':r.certified?'인증':r.fixedModelOptimum?'고정 연구 모형 상계 도달':r.jointResearch?.applied.length>=2?'공동 연구·복수 시술':r.researchTransition?.exceededAxes>0?'연구 전 상계 초과':r.conditionalScopeComplete?'조건부 종결':'조건부';
