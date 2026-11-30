@@ -541,10 +541,52 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  return output();
 }
 
+// Move an existing deterministic lab action before its first unmet gate.
+// Never cross a campaign-context boundary, move a draw or delete an action.
+// Accept only a complete replay, not a sorted dependency list.
+export function repairDeferredResearch(actions,data,{contextual=true,maxTrials=32,maxMoves=8}={}){
+ if(!Array.isArray(actions))return null;
+ const rules=data.researchRules||{},arr=x=>Array.isArray(x)?x:[];
+ const safe=a=>{const r=rules[a?.id];return a?.type==='research'&&r&&r.cost>0&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;};
+ let sequence=actions.map((action,index)=>({action,index})),changes=[],trials=0;
+ let result=replayLogicalResearchRoute(actions,data,{contextual});
+ for(let move=0;move<maxMoves&&result.kind!=='conditional-replayed';move++){
+  const at=result.failedAt-1,step=sequence[at]?.action;
+  if(!step||at<0)break;
+  let gates=[];
+  if(step.type==='research')gates=[...arr(rules[step.id]?.dependencies)];
+  else if(step.type==='transform')gates=arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
+  else if(step.type==='recruit')gates=arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
+  else if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];gates=arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
+  if(!gates.length)break;
+  const targets=new Set(),visit=id=>{if(targets.has(id)||targets.size>=128)return;targets.add(id);for(const dep of arr(rules[id]?.dependencies))visit(dep);};for(const id of gates)visit(id);
+  let best=null;
+  for(let j=at+1;j<sequence.length&&trials<maxTrials;j++){
+   const candidate=sequence[j];if(candidate.action.type==='campaignContext')break;
+   if(!safe(candidate.action)||!targets.has(candidate.action.id))continue;
+   if(sequence.slice(0,j).some(x=>x.action.type==='research'&&x.action.id===candidate.action.id))continue;
+   const next=sequence.slice();next.splice(j,1);next.splice(at,0,candidate);trials++;
+   const replay=replayLogicalResearchRoute(next.map(x=>x.action),data,{contextual});
+   if(replay.kind==='conditional-replayed')return {...replay,scope:'repaired-ledger',repairChanges:[...changes,{kind:'moved',id:candidate.action.id,from:candidate.index,before:sequence[at].index}],repairActions:next.map(x=>x.action)};
+   // A move may unlock another unmet gate at the same original action.
+   // Require the moved action itself to have succeeded.
+   if(replay.failedAt>at+1&&(!best||replay.failedAt>best.replay.failedAt))best={next,replay,candidate};
+  }
+  if(!best)break;
+  changes.push({kind:'moved',id:best.candidate.action.id,from:best.candidate.index,before:sequence[at].index});
+  sequence=best.next;result=best.replay;
+ }
+ return null;
+}
+
 export function repairLogicalResearchRoute(actions,data,{contextual=true}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(original.kind==='conditional-replayed'||!Array.isArray(actions))return original;
  let partial=original;
+ try{
+  const moved=repairDeferredResearch(actions,data,{contextual});
+  if(moved)return moved;
+ }catch(e){partial={...partial,repairReason:String(e.message||e)};}
  try{
   const candidate=repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});
   if(candidate.changes.length){

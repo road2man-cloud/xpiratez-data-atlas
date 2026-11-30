@@ -1,6 +1,6 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-single-table-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-single-table-2';
 const $=id=>document.getElementById(id);
 async function init(){
  try{
@@ -10,9 +10,8 @@ async function init(){
  loadBranchSoldierResults()
  ]);
  $('originMaxima').classList.add('route-table-active');
- const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes'});
  $('search').value=new URLSearchParams(location.search).get('q')||'';
- table.searchChanged();
+ const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes'});
  $('search').addEventListener('input',()=>table.searchChanged());
  for(const [id,dir] of [['scrollStatsLeft',-1],['scrollStatsRight',1]])$(id).onclick=()=>$('originTableScroll').scrollBy({left:260*dir,behavior:'smooth'});
  }catch(e){$('catalogStatus').textContent='비교표 연결 실패: '+e.message;console.error(e);}
