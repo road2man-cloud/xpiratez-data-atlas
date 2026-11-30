@@ -132,28 +132,30 @@ function chronologyNotice(content,status){
  const node=el('p',describeCareerReplay(status)+(status.reason?' · '+status.reason:''),'note');
  node.dataset.chronologyStatus=status.kind;content.prepend(node);
 }
-let visibleReplayRows=[],batchRunning=false,batchCancel=false;
-const batchButton=el('button','현재 페이지 시간순 경로 재생','small');batchButton.type='button';
-const batchStatus=el('span','','small');batchStatus.setAttribute('aria-live','polite');
-$('status').after(batchButton,batchStatus);
-batchButton.onclick=async()=>{
- if(batchRunning){batchCancel=true;batchButton.textContent='현재 경로 처리 후 중단…';batchButton.disabled=true;return;}
- const targets=visibleReplayRows.filter(canReplay).filter(r=>!['replayed','repaired','unresolved'].includes(tracker.state(r).kind));
- if(!targets.length){batchStatus.textContent='현재 페이지에 새로 재생할 경로 없음';return;}
- batchRunning=true;batchCancel=false;batchButton.textContent='일괄 재생 중단';
- let n=0;const totals={replayed:0,repaired:0,unresolved:0,unavailable:0};
- try{
-  for(const row of targets){
-   if(batchCancel)break;
-   batchStatus.textContent='재생 '+(n+1)+'/'+targets.length+' · '+originName(row.origin);
-   await new Promise(resolve=>setTimeout(resolve,20));
-   const {status}=await tracker.resolve(row);totals[status.kind]=(totals[status.kind]||0)+1;n++;
-  }
- }finally{
-  batchRunning=false;batchButton.disabled=false;batchButton.textContent='현재 페이지 시간순 경로 재생';
-  batchStatus.textContent=(batchCancel?'중단 · ':'')+n+'/'+targets.length+'개 · 원본 재생 '+totals.replayed+' · 보충 '+totals.repaired+' · 미해결 '+totals.unresolved+' · 미연결 '+totals.unavailable+' (현재 세션)';
+let visibleReplayRows=[],viewGeneration=0;
+async function replayVisible(list,f,generation){
+ for(const r of list){
+  if(generation!==viewGeneration)return;
+  if(!canReplay(r))continue;
+  const {status}=await tracker.resolve(r);
+  if(generation!==viewGeneration)return;
+  const node=[...$('results').children].find(n=>n.dataset.routeKey===r.key);
+  if(node)node.replaceWith(displayRow(r,f));
+  await new Promise(resolve=>setTimeout(resolve,0));
  }
-};
+}
+function displayRow(r,f){
+ const status=canReplay(r)?tracker.state(r):{kind:'unavailable'};
+ if(status.kind==='replayed')return renderRow(r,f);
+ const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.chronologyStatus=status.kind;
+ const td=el('td',originName(r.origin)+' · '+name(r.body)+' · '+describeCareerReplay(status));
+ td.colSpan=columns.length;
+ if(status.kind==='repaired'){
+  const btn=el('button','복구된 시간순 경로');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);
+ }
+ tr.append(td);return tr;
+}
+;
 function actionLabel(a){
  const id=a.research||a.id||a.transform||a.event||a.script||a.source;
  const kinds={research:'연구',repeatResearch:'반복 연구',freeResearch:'무료 연구',eventResearch:'이벤트 연구',missionResearch:'임무 연구'};
@@ -177,88 +179,16 @@ async function appendOvercapMaterials(content,r,token){
  }catch(e){if(token===dialogToken)section.append(el('p','재료 상세 미연결: '+e.message));}
 }
 async function showResearch(r){
- const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),source=sourceOf(r);
- $('researchTitle').textContent=originName(r.origin)+' · 연구 이력';
- content.replaceChildren(link(r.rootRoute?'기존 출발 경로':'전체 육성 근거',routeUrl(r)),el('p','불러오는 중…'));
- if(!dialog.open)dialog.showModal();
- if(r.production){
-   const p=r.production;
-   content.replaceChildren(el('h3','조건부 육성 기록 · '+name(p.choice)),
-    el('p','출생 TU '+fmt(p.birthTu)+' · 나머지 출생 능력치 '+p.otherStatsBand+' · 원장 '+fmt(p.actionCount)+'행동 / '+fmt(p.researchCount)+'종 연구. 기록 영구치이며 성장캡·전체 분기·게임 완결 미인증.'),
-    link('생산 원장 JSON',p.routePath),document.createTextNode(' · '),link('생산 보고서',p.reportPath));
-   if(p.ledgerPath)content.append(document.createTextNode(' · '),link('월별 연구 근거',p.ledgerPath));
-   const host=el('section');content.append(el('h3','시간순 연구·육성 경로'),host);
-   const {result,status}=await tracker.resolve(r);
-   if(token!==dialogToken)return;
-   chronologyNotice(content,status);renderLogicalResearchRoute(host,result,name,modern.researchRules);return;
-  }
-  if(r.overcapEvidence){try{const v=await loadOvercapEvidence(modern,r);if(token!==dialogToken)return;content.replaceChildren(el('h3',r.successorEvidence?'후속 육성 · 조건부 재생':'성장캡 초과 훈련 · 조건부 재생'),el('p','훈장 보너스 제외 · 원 작업자의 독립 시간순 재생 근거. 승리 분기·한정 재료·최종 종결 미인증. 성장캡은 기록 원시값에서 산출한 조건부 성장 투영입니다.'));const t=el('table'),h=el('tr');for(const x of ['능력치','기록 영구치','조건부 성장캡'])h.append(el('th',x));t.append(h);for(const [i,k] of statKeys.entries()){const tr=el('tr');for(const x of [labels[k],fmt(r.current[i]),fmt(r.cap[i])])tr.append(el('td',x));t.append(tr);}if(r.successorEvidence)content.append(el('p','기초 경로 대비 성장캡 합계 +'+fmt(r.capGain)+' · 활성 분기 후보 '+fmt(r.fullyActiveBranchCandidates.length)+'개 · 종결 미인증'),link('기초 육성 경로','soldiers/modern/?'+new URLSearchParams({group:'routes',routeStatus:'conditional',q:v.sourceId})+'#originMaxima'));content.append(t,el('p','활성 연구 '+v.activeResearch.length+'개 · 난이도 '+v.difficulty),el('p','시술: '+v.order.map(name).join(' → ')));for(const [title,data] of [['활성 연구',v.activeResearch],['시점별 이정표',v.milestones]]){const d=el('details');d.append(el('summary',title+' ('+data.length+')'));d.append(el('pre',JSON.stringify(data,null,2)));content.append(d);}const routeHost=el('section');content.append(el('h3','시간순 연구·육성 경로'),routeHost);const replayed=await tracker.resolve(r,{actions:v.actions,full:true});if(token!==dialogToken)return;chronologyNotice(content,replayed.status);renderLogicalResearchRoute(routeHost,replayed.result,name,modern.researchRules);content.append(link('원본 재생 원장 JSON','data/'+source.file));await appendOvercapMaterials(content,r,token);}catch(e){if(token===dialogToken)content.replaceChildren(el('p',e.message));}return;}
- if(!source?.index){content.replaceChildren(el('p','전체 행동 원장 미연결 · 시간순 경로 미재생'),link('원본 경로에서 연구·시술 이력 보기',routeUrl(r)));return}
- try{
-  const w=readResearchWitness(await indexLoad(source.index),r,metadata);if(token!==dialogToken)return;
-  content.replaceChildren(link(r.rootRoute?'기존 출발 경로':'전체 육성 근거',routeUrl(r)),el('h3','시술 시점별 연구 요구'));
-  if(r.fixedModelOptimum){const proof=r.fixedModelOptimum;content.append(el('h3','고정 연구 모형의 12능력치 동시 상계 도달'),el('p','이 연구 세트와 출발 상태에서 결정론적 비복제 생존 시술·성장을 허용한 조건부 모형의 상계와 기록 수치가 모두 일치합니다. 연구 순서 전체, 추가 연구, 실제 자원 및 미지원 행동의 최종 인증은 아닙니다.'),el('p',statKeys.map((k,i)=>labels[k]+' '+fmt(proof.vector[i])).join(' · ')),el('p','연구 세트 '+proof.researchSet+' · 상계 근거 '+proof.bound,'small'),link('조건부 상계 도달 원장','data/soldier-final-career-fixed-model-optima.json.gz'));}
-  if(r.researchTransition){const t=r.researchTransition;content.append(el('h3','추가 연구 전후 상계와 실제 도달치'),el('p','동일 경로의 연구 직전 상태와 직후 상태를 비교한 조건부 모형입니다. 연구 전후 상계는 달성 수치가 아니며, 다른 육성 경로 전체의 최고치를 뜻하지 않습니다.'));const tbl=el('table');const head=el('tr');for(const x of ['능력치','연구 전 상계','연구 후 상계','기록 영구치','연구 전 상계 초과'])head.append(el('th',x));tbl.append(head);for(const [i,k] of statKeys.entries()){const row=el('tr');for(const x of [labels[k],fmt(t.beforeAxes[i]),fmt(t.afterAxes[i]),fmt(r.current[i]),t.actualExceeded[i]>0?'+'+fmt(t.actualExceeded[i]):t.actualExceeded[i]===null?'—':'0'])row.append(el('td',x));tbl.append(row);}content.append(tbl,el('p','연구 세트 '+t.sourceSet+' → '+t.resultSet,'small'),link('연구 확장 이전 상계 초과 원장','data/soldier-final-career-research-breakthroughs.json.gz'));}
-  if(r.jointResearch){const j=r.jointResearch;content.append(el('h3','공동 연구 세트와 실제 수행 시술'),el('p','요청 '+j.requested.length+'개 중 '+j.achieved.length+'개 연구를 한 상태에서 동시에 활성화했습니다. '+(j.full?'요청 전체 충족':'부분 충족')+' · 실제 지원 시술 '+j.applied.length+'종. 시술 수행과 최종 특성 보유는 별개입니다.'),el('p','활성 연구: '+j.achieved.map(name).join(' · ')),el('p','남은 연구: '+(j.remaining.map(name).join(' · ')||'없음')),el('p','지원 시술: '+j.targets.map(name).join(' · ')),el('p','실제 후속 수행: '+(j.applied.map(name).join(' · ')||'아직 없음')),link('공동 연구·시술 근거 원장','data/soldier-final-career-joint-research.json.gz'));}
-  if(r.retention){const t=r.retention;content.append(el('h3','시술 후 실제 유지 특성'),el('p','해당 연구 그래프 출발 상태 '+t.before.length+'종 → 현재 '+t.after.length+'종 · 신규 '+t.gained.length+'종 · 소실 '+t.lost.length+'종. 전체 게임 최종 특성 상한은 아닙니다.'),el('p','추가된 특성: '+(t.gained.map(name).join(' · ')||'없음')),el('p','소실된 특성: '+(t.lost.map(name).join(' · ')||'없음')),el('p','현재 보유: '+t.after.map(name).join(' · ')));if(r.jointResearch)content.append(el('p','공동 연구 후 수행 시술에서 얻어 현재 남은 신규 특성: '+(r.jointResearch.retainedApplied?.map(name).join(' · ')||'없음')));if(t.lossless)content.append(link('기존 특성 무손실 증가 근거 원장','data/soldier-final-career-retained-traits.json.gz'));}
-  if(r.resetRecovery){const t=r.resetRecovery;content.append(el('h3','마지막 기록 초기화 이후 재육성'),el('p',name(t.action)+' · '+name(t.beforeBody)+' → '+name(t.afterBody)+' · 초기화 직전 '+t.beforeTraits.length+'종 → 직후 '+t.afterTraits.length+'종 → 현재 '+t.currentTraits.length+'종. 초기화 전 대비 '+(t.netVsBefore>0?'+':'')+t.netVsBefore+'종.'),el('p','초기화로 소실: '+(t.removed.map(name).join(' · ')||'없음')),el('p','다시 획득: '+(t.regained.map(name).join(' · ')||'없음')),el('p','초기화 전에는 없던 현재 특성: '+(t.newVsBefore.map(name).join(' · ')||'없음')),el('p','아직 회복하지 못한 초기화 전 특성: '+(t.lostVsBefore.map(name).join(' · ')||'없음')));const tbl=el('table');const head=el('tr');for(const x of ['능력치','초기화 전','초기화 직후','현재'])head.append(el('th',x));tbl.append(head);for(const [i,k] of statKeys.entries()){const row=el('tr');for(const x of [labels[k],fmt(t.beforeVector[i]),fmt(t.afterVector[i]),fmt(r.current[i])])row.append(el('td',x));tbl.append(row);}content.append(tbl,el('p','원장에 기록된 초기화만 추적하며, 이전 출발 경로의 초기화는 포함하지 않을 수 있습니다.','note'),link('초기화 이후 재육성 근거','data/soldier-final-career-reset-recovery.json.gz'));}
-  if(r.researchDiscovery){const t=r.researchDiscovery;content.append(el('h3','미확보 연구 분기·목표 신규 재생'),el('p',t.goal.map(name).join(' · ')),el('p','이 생산기의 기존 연구 이력에서 확보하지 못했던 분기·연구 목표를 재생한 결과입니다. 게임에 새로운 연구가 추가된 것은 아닙니다.'),link('신규 연구 목표 탐색 원장','data/soldier-final-career-research-discoveries.json.gz'));}
-  if(r.birthEvidence){const t=r.birthEvidence,mode={DIRECT_ACTIVE:'기존 연구 활성 상태에서 모집',RESEARCH_THEN_BIRTH:'선행 연구 후 모집',EARLY_BIRTH:'모집 후 분기 연구 확정'}[t.mode]||t.mode;content.append(el('h3','모집 시점 및 조건부 육성'),el('p',mode+' · 모형의 '+t.birthMonth+'개월 시점 · 모집 시 초기 능력치 최솟값을 사용합니다.'),el('p','모집 요구 연구: '+t.requiredResearch.map(name).join(' · ')),el('p','재생된 연구·모집·후속 성장 경로입니다. 실제 자원 수급, 연구 기간, 모집 가능 시점 전체 및 최종 최고치는 미인증입니다.'),link('모집·육성 근거 원장','data/soldier-population-missing-origin-career.json.gz'));}
-  const rankDefault=registry?.populationMissingOriginCareer?.routes?.[r.id]?.rankDefault;
-  if(rankDefault){
-   content.append(el('h3','기본 계급 승급 가정'),el('p','원본 병종에 별도 계급 목록이 없고 승급이 허용된 경우, OXCE의 기본 계급 0~5를 조건부 적용한 경로입니다. 설치된 8.7.1 실행 파일의 동작 일치 및 실제 승급 달성은 미인증입니다.','note'),el('p',rankDefault.promotions.map(p=>name(p.body)+' '+p.rank+' ('+(p.index+1)+'번째 행동)').join(' · ')),link('OXCE 공개 엔진 승급 규칙','https://github.com/MeridianOXC/OpenXcom/blob/oxce-plus/src/Savegame/Soldier.cpp'));
-  }
-  const lifecycle=registry?.populationMissingOriginCareer?.routes?.[r.id]?.lifecycle;
-  if(lifecycle){
-   content.append(el('h3','동일 대원 부활 및 회복 경로'),el('p','원본 OXCE 8.7.1 부활 처리에 근거한 조건부 재생입니다. 전투 사망, 필요한 시체 회수, 숙소 확보 및 이송·회복 완료는 가정하며 실제 게임 실행이나 정확한 달력 시점은 인증하지 않습니다.','note'));
-   for(const q of lifecycle.steps)content.append(el('p',name(q.transform)+' · '+(q.index+1)+'번째 행동 · '+(q.corpseRecovered?'시체 회수 필요·가정':'시체 회수 불필요')+' · 이송 '+q.transferHours+'시간 · 회복 '+q.recoveryDays+'일'));
-   content.append(el('p','복제가 아닌 동일 대원의 육성 이력입니다. 후속 종결 여부는 별도 판정합니다.','small'));
-  }
-  const flatRoll=registry?.populationMissingOriginCareer?.routes?.[r.id]?.flatRoll;
-  if(flatRoll){
-   const samples={MIN:'최소',MID:'중간',MAX:'최대'};
-   content.append(el('h3','무작위 능력치 변화 결과 가정'),el('p','원본 시술의 독립 정수 가산 범위 안에서 선택한 구체적 결과를 시간순으로 재생했습니다. 실제 게임의 확률·난수 구현 일치 및 전체 결과 탐색은 미인증입니다. 중간값은 기댓값이 아니며, 표시된 가산량과 최종 능력치 변화는 상하한 적용 때문에 다를 수 있습니다.','note'));
-   for(const q of flatRoll.rolls){
-    content.append(el('p',name(q.transform)+' · '+(samples[q.band]||q.band)+' 결과 · '+(q.index+1)+'번째 행동'));
-    content.append(el('p',statKeys.map(k=>labels[k]+' '+(q.flat[k]>=0?'+':'')+q.flat[k]).join(' · '),'small'));
-   }
-  }
-  if(r.researchTraitPair){
-   const ref=r.researchTraitPair,sets=registry.careerCompletion.researchTraitSets,path=sets.paths[ref.pathId],traits=sets.traits[ref.traitId];
-   content.append(el('h3',r.modelComplete?'원장상 최종 후보 · 특성 세트':'연구경로 · 특성 결합 후보'),el('p',r.modelComplete?'기존 원장이 최종 연구 목표에 도달했다고 분류한 후보입니다. 현재 시간순 엔진의 판정은 이 화면 상단에 별도 표시합니다. 실제 게임 승리 또는 최고치 인증은 아닙니다.':'동일 대원 시간순 재생 근거. 실제 게임 승리 또는 최고치 인증은 아닙니다.'),el('p','재생 가정: '+(ref.assumptions.join(' · ')||'없음')),
-    el('p','현재 충족 최종 연구 목표: '+(ref.goals.join(' · ')||'없음')),el('p','계통상 도달했던 목표: '+(ref.historyGoals.join(' · ')||'없음')),
-    el('p','연구 행동 '+path.actions.length+'회 · 활성 연구 '+path.active.length+'종 · 비활성 연구 '+path.disabled.length+'종'),
-    el('p','결합 후보 ID: '+ref.pairId,'small'));
-   const t=el('div');appendList(t,Object.keys(traits),'bonus',' · ',traits);content.append(el('h3','재생된 보유 특성·중첩'),t);
-   const d=el('details');d.append(el('summary','현재 활성 연구 ('+path.active.length+')'));const a=el('div');appendList(a,path.active,'research');d.append(a);content.append(d);
-   if(path.disabled.length){const q=el('details');q.append(el('summary','현재 비활성 연구 ('+path.disabled.length+')'));const a=el('div');appendList(a,path.disabled,'research');q.append(a);content.append(q);}
-   content.append(el('p','후속 탐색: '+(ref.pendingExpansion?'미확장':ref.openEdges.length+'개 후속·미해결 행동')+' · 전체 탐색 및 실제 승리 미인증'));
-  }
-  const budget=registry.careerCompletion?.materialBudget;
-  if(budget&&r.id?.startsWith('MISSCAR:')){
-   content.append(el('h3','재료 획득 가정 · 한정 공급량'),el('p','범용 재료 조달은 가정합니다. 한정품은 각 대안 육성경로에서 별도로 계산하며 여러 대안을 동시에 실현할 수 있다는 뜻은 아닙니다.'));
-   const entry=budget.records?.[r.id];
-   if(entry){
-    const tbl=el('table'),head=el('tr');for(const x of ['한정 재료','이력상 조달','소비','공급 상한','잔여 한도','근거'])head.append(el('th',x));tbl.append(head);
-    for(const [id,u] of Object.entries(entry.use)){const f=budget.finite[id],tr=el('tr');for(const x of [f?.name||name(id),fmt(u.granted),fmt(u.consumed),fmt(u.cap),fmt(u.remaining),f?.hard?'확정 한도':'확인된 이벤트 공급분'])tr.append(el('td',x));tbl.append(tr);}
-    content.append(tbl);
-    if(entry.hard.length||entry.uncertain.length)content.append(el('p','재료 한도 미해결: '+[...entry.hard,...entry.uncertain].join(' · '),'note'));
-   }else content.append(el('p','이 재생 경로에서 집계된 한정 재료 소비 없음.'));
-   content.append(el('p','획득처 자료가 불완전한 재료의 총 공급량은 미확인입니다. 잔여 한도는 다른 대원의 소비를 제외한 잠재 한도이며 실제 인벤토리 수량은 아닙니다.','note'));
-  }
-  if(r.researchSet)content.append(el('p','연구 세트: '+r.researchSet,'small'));
-  const gates=el('ol',undefined,'dialog-list');
-  for(const g of w.gates){const li=el('li');li.append(link(name(g.transform),search('training',g.transform)),document.createTextNode(' · '));appendList(li,g.requires,'research');gates.append(li)}
-  content.append(gates,el('h3','시간순 연구·육성 경로'));
-  const routeHost=el('section');content.append(routeHost);
-  const {result,status}=await tracker.resolve(r,{actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions});
-  if(token!==dialogToken)return;
-  chronologyNotice(content,status);
-  renderLogicalResearchRoute(routeHost,result,name,modern.researchRules);
-  if(status.kind==='replayed'&&r.modelComplete&&w.fullActions)content.append(mountLiveCareerGuide({route:r,actions:w.fullActions,modern,name,branch:branches.get(r.branch),terminalGoals:(registry.careerCompletion?.terminalRule?.targets||[]).filter(t=>r.researchTraitPair?.goals?.includes(t.id)).flatMap(t=>t.researchGoals||[])}));
-
- }catch(e){if(token===dialogToken)content.replaceChildren(el('p',e.message),link('원본 경로',routeUrl(r)))}
+ const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
+ $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
+ content.replaceChildren(el('p','재생 중…'));if(!dialog.open)dialog.showModal();
+ const {result,status}=await tracker.resolve(r);
+ if(token!==dialogToken)return;
+ content.replaceChildren();chronologyNotice(content,status);
+ if(['replayed','repaired'].includes(status.kind))renderLogicalResearchRoute(content,result,name,modern.researchRules);
+ else content.append(el('p','실행 가능한 경로를 확보하지 못했습니다.'));
 }
+
 function detailsList(td,items,kind,title){
  if(!items){td.textContent='—';return}
  if(!items.length){td.textContent='0';return}
@@ -285,7 +215,7 @@ function renderRow(r,f){
   if(key==='total'||statKeys.includes(key)){td.textContent=fmt(statValue(r,key,f.metric,profiles));if(r.production&&f.metric==='cap'){td.textContent='기록 '+fmt(statValue(r,key,'current',profiles));td.title='기록 영구치 · 성장캡 미확정';}filled=true}
   else switch(key){
   case 'select':{const cb=el('input');cb.type='checkbox';cb.checked=selected.has(r.key);cb.setAttribute('aria-label',originName(r.origin)+' 행 선택');cb.onchange=()=>{if(cb.checked)selected.add(r.key);else selected.delete(r.key);tr.classList.toggle('selected',cb.checked);if($('selectedOnly').checked)render();else updateSelection()};td.append(cb);filled=true;break}
-  case 'origin':td.append(link(originName(r.origin),'soldiers/modern/?'+new URLSearchParams({group:'origin',origin:r.origin})+'#originMaxima'));const detail=el('button','출생·연구 상세','small');detail.type='button';detail.dataset.openOrigin=r.origin;td.append(detail);if(p?.soldierKoName)td.append(el('span',p.soldierKoName,'small'));filled=true;break;
+  case 'origin':td.append(link(originName(r.origin),'soldiers/modern/?'+new URLSearchParams({group:'origin',origin:r.origin})+'#originMaxima'));if(p?.soldierKoName)td.append(el('span',p.soldierKoName,'small'));filled=true;break;
   case 'body':if(r.body){td.append(link(name(r.body),search('soldier',r.body)));filled=true}break;
   case 'captain':if(b){appendList(td,b.captain,'research',' → ');filled=true}break;
   case 'branch':if(r.powerChoice){td.textContent=name(r.powerChoice)+' · 전체 분기 미확정';filled=true;break;}if(r.branch){if(f.a===r.branch||f.b===r.branch)td.append(el('span',[f.a===r.branch?'A':'',f.b===r.branch?'B':''].filter(Boolean).join('/')+' ','pair-tag'));td.append(link(b?'#'+b.rank:r.branch,branchUrl(r.branch)));filled=true}break;
@@ -337,9 +267,9 @@ function render(){
  const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
  const matches=groupUnifiedRows(sorted,group());
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
- $('status').textContent=fmt(matches.length)+'개 표시 / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
+ $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+'개 필터 일치 · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · '+(materialView?'수치·한정품 동시 지배':'완결 수치 지배')+' 경로 '+fmt(completeRows.length-comparison.length)+'개 숨김':'')+(materialView?' · 한정품 소비 미확인 '+fmt(completeRows.filter(r=>materialIndex.cost(r.id)===null).length)+'개 보존':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
- if(completion)document.getElementById('catalogStatus').textContent=completionSummaryText(completion);
+ if(completion)document.getElementById('catalogStatus').textContent='기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion);
  $('status').textContent+=(f.careerClass==='chort'?' · 코르트 비교 (출생처는 획득 근거)':f.careerClass==='all'?' · 전체 병종 (코르트 포함)':' · 코르트 제외')+' · 성장캡 초과 기초 '+fmt(all.filter(r=>r.overcapEvidence&&!r.successorEvidence).length)+'개 / 후속 '+fmt(all.filter(r=>r.successorEvidence).length)+'개 / 재료 연결 '+fmt(all.filter(r=>r.overcapEvidence&&r.materialEvidence).length)+'개 (최종 미합산)'+researchFilters.notice();
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);
@@ -348,9 +278,9 @@ function render(){
  $('errors').hidden=!errors.length;$('errors').textContent=errors.join(' · ');
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
  renderHead();const frag=document.createDocumentFragment();
- visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(renderRow(r,f));
+ visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(displayRow(r,f));
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
- $('results').replaceChildren(frag);updateSelection();
+ $('results').replaceChildren(frag);updateSelection();void replayVisible(visibleReplayRows,f,++viewGeneration);
 }
 for(const id of controls){
  if(checks.has(id))$(id).checked=params.get(id)==='1';
