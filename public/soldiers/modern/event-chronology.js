@@ -189,13 +189,40 @@ export function evaluateEventResearch(id,events=[],state={},options={}){
 // NewResearchListState::fillProjectList (MeridianOXC/OpenXcom oxce-plus).
 // Keep discovered and disabled distinct: a queued topic can be discovered
 // after it was disabled. The target's disabled status still blocks entry.
-export function availableFreeResearch(rule,state,{availableOnly=true}={}){
+// SavedGame::selectGetOneFree appends one ticket per eligible vector entry.
+// Mod::getResearch(vector) preserves duplicates. Keep direct entries first,
+// then protected groups in extracted source order; never sort by ID.
+export function freeResearchTickets(rule,state,{availableOnly=true}={}){
  const completed=state.researched instanceof Set?state.researched:asSet(state.researched);
  const disabled=state.disabled instanceof Set?state.disabled:asSet(state.disabled);
- const values=[...arr(rule?.getOneFree)];
+ const tickets=arr(rule?.getOneFree).map(id=>({id,guard:null}));
  for(const [guard,ids] of Object.entries(rule?.getOneFreeProtected||{}))
-  if(!availableOnly||completed.has(guard))values.push(...arr(ids));
- return [...new Set(values)].filter(id=>!completed.has(id)&&!disabled.has(id));
+  if(!availableOnly||completed.has(guard))for(const id of arr(ids))tickets.push({id,guard});
+ return tickets.filter(t=>!completed.has(t.id)&&!disabled.has(t.id));
+}
+export function availableFreeResearch(rule,state,options={}){
+ return [...new Set(freeResearchTickets(rule,state,options).map(t=>t.id))];
+}
+// A single decision model for the replay, forward UI and target-route search.
+// Legacy tokens lack exact provenance. Preserve their choices without
+// pretending to know which protected groups generated the tickets.
+export function pendingFreeOutcomes(token,state){
+ if(!token)return [];
+ const completed=asSet(state.researched),disabled=asSet(state.disabled);
+ const recorded=Array.isArray(token.tickets);
+ const tickets=(recorded?token.tickets:arr(token.choices).map(id=>({id,guard:null})))
+  .filter(t=>!completed.has(t.id)&&!disabled.has(t.id));
+ if(!tickets.length)return [];
+ const groups=new Map();
+ for(const t of tickets){if(!groups.has(t.id))groups.set(t.id,[]);groups.get(t.id).push(t);}
+ const ids=token.sequential?[tickets[0].id]:[...groups.keys()];
+ return ids.map(id=>{
+  const entries=groups.get(id),selected=token.sequential?[tickets[0]]:entries;
+  return {id,ticketCount:entries.length,totalTickets:tickets.length,probability:token.sequential?1:entries.length/tickets.length,
+   conditional:!token.sequential&&groups.size>1,sequential:!!token.sequential,
+   provenanceKnown:recorded,direct:recorded&&selected.some(t=>t.guard===null),
+   guards:recorded?[...new Set(selected.map(t=>t.guard).filter(Boolean))]:[]};
+ });
 }
 export function remainingProtectedUnlocks(rule,rules,state){
  const completed=state.researched instanceof Set?state.researched:asSet(state.researched);

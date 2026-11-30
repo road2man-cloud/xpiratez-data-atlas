@@ -2,7 +2,7 @@
 // A "verified" result means explicit supplied steps satisfy the modeled OXCE
 // research/event/production/transformation/armor gates in that order.
 // It never proves that RNG, unknown missions or future item drops will occur.
-import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks} from "./event-chronology.js";
+import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks,freeResearchTickets,pendingFreeOutcomes} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
 const arr=x=>Array.isArray(x)?x:[];
@@ -29,7 +29,7 @@ function cloneWorld(w){
     autoZeroScenario:w.autoZeroScenario===true,
     pendingFree:w.pendingFree?{source:w.pendingFree.source,
       choices:[...w.pendingFree.choices],sequential:!!w.pendingFree.sequential,
-      phase:w.pendingFree.phase||"after-source",eligibility:w.pendingFree.eligibility||null}:null,
+      phase:w.pendingFree.phase||"after-source",eligibility:w.pendingFree.eligibility||null,...(Array.isArray(w.pendingFree.tickets)?{tickets:w.pendingFree.tickets.map(t=>({...t}))}:{})}:null,
     soldiers:arr(w.soldiers).map(cloneMember)};
 }
 function fail(kind,reason){return {kind,reason:arr(reason).length?reason:[String(reason)]};}
@@ -55,7 +55,11 @@ function haveFunctions(world,required){
 }
 function availableFreeCandidates(rule,world){return availableFreeResearch(rule,world);}
 function completionEvent(id,rule,{method,source=null,kind="complete",conditional=false,disables=arr(rule?.disables),reenables=arr(rule?.reenables)}={}){return {kind,id,method,source,conditional,disables:[...disables],reenables:[...reenables],unlocks:kind==="complete"||kind==="auto-zero"?[...arr(rule?.unlocks)]:[]};}
-function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential,...(t.eligibility?{eligibility:t.eligibility}:{})};}
+function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential,...(t.eligibility?{eligibility:t.eligibility}:{}),...(t.tickets?{tickets:t.tickets.map(x=>({...x}))}:{})};}
+function makeFreeToken(id,rule,world,phase,eligibility=null){
+ const tickets=freeResearchTickets(rule,world);
+ return tickets.length?{source:id,choices:tickets.map(t=>t.id),tickets,sequential:rule?.sequentialGetOneFree===true,phase,eligibility}:null;
+}
 function grantResearch(world,id,data,method="research",options={}){
   const rule=data.researchRules?.[id];
   let labResult=null;const sampleNotes=[];
@@ -78,10 +82,10 @@ function grantResearch(world,id,data,method="research",options={}){
     }else if(rule.needItem&&rule.returnsItem){
       sampleNotes.push("연구 완료 시 표본 반환: "+(rule.neededItem||id)+" ×1 · 순재고 유지");
     }
-    const bonusBefore=availableFreeCandidates(rule,world);
-    if(bonusBefore.length){
-      world.pendingFree={source:id,choices:bonusBefore,
-        sequential:rule?.sequentialGetOneFree===true,phase:"before-source",eligibility:labResult.eligibility};
+    const beforeToken=makeFreeToken(id,rule,world,"before-source",labResult.eligibility);
+    if(beforeToken){
+      world.pendingFree=beforeToken;
+      const bonusBefore=[...new Set(beforeToken.choices)];
       return {kind:"applied",assumed:false,chronology:[pendingEvent(id,world.pendingFree)],notes:[...sampleNotes,
         "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 "+bonusBefore.join(", ")]};
     }
@@ -162,11 +166,8 @@ function grantResearch(world,id,data,method="research",options={}){
   }
   // Base lab selects getOneFree BEFORE the source/lookup, while event/mission
   // selects AFTER both source and lookup have finished.
-  const freeCandidates=method==="event"?availableFreeCandidates(rule,world):[];
-  world.pendingFree=freeCandidates.length?{
-    source:id,choices:freeCandidates,
-    sequential:rule?.sequentialGetOneFree===true,phase:"after-source"
-  }:null;
+  world.pendingFree=method==="event"?makeFreeToken(id,rule,world,"after-source"):null;
+  const freeCandidates=[...new Set(world.pendingFree?.choices||[])];
   if(world.pendingFree)chronology.push(pendingEvent(id,world.pendingFree));
   return {kind:"applied",assumed:autoAssumed,chronology,notes:[...autoNotes,...(freeCandidates.length?
     ["이벤트·임무 원천·lookup 완료 후 무료 연구 후보 "+freeCandidates.join(", ")]:[])]};
@@ -266,22 +267,19 @@ function freeResearch(world,step,data){
   const token=world.pendingFree;
   if(token?.source!==step.source)
     return fail("blocked","원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: "+step.source);
-  const choices=token.choices.filter(id=>!world.researched.has(id)&&!world.disabled.has(id));
-  if(!choices.includes(step.research))
-    return fail("blocked","원천 연구 완료 시점의 무료 연구 보상 목록에 없음: "+step.research);
-  if(token.sequential&&choices[0]!==step.research)
-    return fail("blocked","순차 지급 무료 연구는 첫 번째 미완료 후보만 선택 가능");
-  if(!token.sequential&&choices.length>1&&!step.assumeOutcome)
-    return fail("conditional",["무료 연구 "+choices.length+"개 후보 중 RNG 추첨 결과 미증명"]);
+  const outcomes=pendingFreeOutcomes(token,world),award=outcomes.find(x=>x.id===step.research);
+  if(!award)return fail("blocked",token.sequential?"순차 지급 무료 연구는 첫 번째 미완료 후보만 선택 가능":"원천 연구 완료 시점의 무료 연구 보상 목록에 없음: "+step.research);
+  if(award.conditional&&!step.assumeOutcome)
+    return fail("conditional",["무료 연구 "+outcomes.length+"종 후보 중 RNG 추첨 결과 미증명"]);
   // A payout consumes the single token and cannot itself count as a repeated
   // completion of the source that would unlock another payout.
   world.pendingFree=null;
-  const result=grantResearch(world,step.research,data,"free",{chronologyMethod:"free",chronologySource:token.source});
+  const result=grantResearch(world,step.research,data,"free",{chronologyMethod:"free",chronologySource:token.source,eligibility:{kind:"free",...award,phase:token.phase}});
   if(result.kind!=="applied")return result;
   const notes=[...arr(result.notes)],chronology=[...arr(result.chronology)];
   let assumed=result.assumed===true;
-  if(!token.sequential&&choices.length>1){
-    assumed=true;notes.push("무료 연구 무작위 선택 "+step.research+"을 가정");
+  if(award.conditional){
+    assumed=true;notes.push("무료 연구 무작위 선택 "+step.research+"을 가정 · 추첨권 "+award.ticketCount+"/"+award.totalTickets);
   }
   if(token.phase==="before-source"){
     if(world.disabled.has(token.source)){
@@ -299,7 +297,7 @@ function freeResearch(world,step,data){
     }else{
       // Laboratory entry, sample and facility checks were settled before
       // the reward. Finish the source directly, including discovered reruns.
-      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,directFinish:true,chronologyMethod:"lab-after-free",chronologySource:step.research});
+      const core=grantResearch(world,token.source,data,"free",{resolveBaseFree:true,directFinish:true,chronologyMethod:"lab-after-free",chronologySource:step.research,eligibility:token.eligibility});
       if(core.kind!=="applied")return core;
       assumed ||= core.assumed===true;
       notes.push(...arr(core.notes));chronology.push(...arr(core.chronology));

@@ -1,7 +1,7 @@
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261130-supply-2';
-import {eventScriptVerdict,researchAvailability} from '../../soldiers/modern/event-chronology.js';
+import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261130-item-event-1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
@@ -31,10 +31,9 @@ export function forwardCandidates(index,w){
   const {rules,unlockers,data}=index;
   if(w.pendingFree){
     const token=w.pendingFree;
-    const choices=token.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-    return choices.filter((id,i)=>!token.sequential||i===0).map(id=>({id,kind:'free',source:token.source,
-      conditional:!token.sequential&&choices.length>1,
-      step:{type:'freeResearch',source:token.source,research:id,assumeOutcome:!token.sequential&&choices.length>1}}));
+    return pendingFreeOutcomes(token,w).map(award=>({id:award.id,kind:'free',source:token.source,
+      conditional:award.conditional,eligibility:{kind:'free',...award,phase:token.phase},
+      step:{type:'freeResearch',source:token.source,research:award.id,assumeOutcome:award.conditional}}));
   }
   const result=[];
   for(const [id,r] of Object.entries(rules)){

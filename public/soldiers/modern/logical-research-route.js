@@ -1,13 +1,14 @@
+import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
-import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-engine-gates-1';
-import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-engine-gates-1';
+import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
+import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261201-engine-gates-1';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261201-free-tickets-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -394,8 +395,8 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   const w=session.current(),t=w.pendingFree;
   if(!t)return true;
   if(round>=16){record("무료 지급 연쇄 제한");return false;}
-  const choices=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-  const possible=t.sequential?choices.slice(0,1):choices;
+  const outcomes=pendingFreeOutcomes(t,w);
+  const possible=outcomes.map(a=>a.id);
   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
   const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)));
   if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
@@ -405,7 +406,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   for(const id of rankResearchChoices(safe,key,choiceBias)){
    if(budget)break;
    rollback(start);
-   if(append({type:"freeResearch",source:t.source,research:id,assumeOutcome:!t.sequential&&choices.length>1})&&drain(preferred,round+1))return noteChoice(key,id,safe,start);
+   if(append({type:"freeResearch",source:t.source,research:id,assumeOutcome:outcomes.find(a=>a.id===id).conditional})&&drain(preferred,round+1))return noteChoice(key,id,safe,start);
   }
   rollback(start);return false;
  }
@@ -1052,14 +1053,14 @@ export function repairPendingResearchAwards(session,rules,{remaining=[],preferre
   // Do not manufacture a second draw where the original ledger already
   // records a payout for the same source. Leave such ambiguity unresolved.
   if(depth>=maxDepth||explicit.has(t.source)||attempts>=maxTrials)return false;
-  const legal=t.choices.filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
-  const options=[...new Set(t.sequential?legal.slice(0,1):legal)].filter(id=>id!=='STR_UNAVAILABLE'&&rules[id]);
+  const outcomes=pendingFreeOutcomes(t,w);
+  const options=outcomes.map(a=>a.id).filter(id=>id!=='STR_UNAVAILABLE'&&rules[id]);
   options.sort((a,b)=>Number(wanted.has(b))-Number(wanted.has(a))||risk(a,wanted)-risk(b,wanted));
   const n=session.history().length;
   for(const id of options){
    if(attempts>=maxTrials)break;
    rollback(n);attempts++;
-   if(session.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:!t.sequential&&legal.length>1}).ok&&visit(depth+1))return true;
+   if(session.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:outcomes.find(a=>a.id===id).conditional}).ok&&visit(depth+1))return true;
   }
   rollback(n);return false;
  }

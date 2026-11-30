@@ -430,4 +430,28 @@ test("automatic research retains its queue-time prerequisite after a preceding q
   assert.equal(e.eligibility.dependenciesMet,true);
 });
 
+
+// Engine draws from a vector of tickets, not a set of research IDs.
+test("duplicate direct and protected free entries preserve draw weights",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,getOneFree:["GIFT","OTHER"],getOneFreeProtected:{GUARD:["GIFT"]}},GUARD:{cost:5},GIFT:{cost:5},OTHER:{cost:5}}};
+  const result=verifyCampaignSequence(world({researched:new Set(["GUARD"])}),[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"GIFT",assumeOutcome:true}],data,{includeChronology:true});
+  assert.deepEqual(result.chronology[0][0].choices,["GIFT","OTHER","GIFT"]);
+  const award=result.chronology[1].find(e=>e.id==="GIFT").eligibility;
+  assert.equal(award.ticketCount,2);assert.equal(award.totalTickets,3);assert.equal(award.probability,2/3);assert.equal(award.direct,true);assert.deepEqual(award.guards,["GUARD"]);
+});
+test("multiple tickets for the same research are a deterministic outcome",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,getOneFree:["GIFT","GIFT"]},GIFT:{cost:5}}};
+  const result=verifyCampaignSequence(world(),[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"GIFT"}],data,{includeChronology:true});
+  assert.equal(result.kind,"ruleset-consistent");assert(result.world.researched.has("SOURCE"));assert(result.world.researched.has("GIFT"));
+  assert.equal(result.chronology[1][0].eligibility.probability,1);
+});
+test("sequential draw retains first valid protected ticket provenance",()=>{
+  const data={...synthetic,researchRules:{SOURCE:{cost:5,sequentialGetOneFree:true,getOneFree:["OLD"],getOneFreeProtected:{G1:["GIFT"],G2:["GIFT","OTHER"]}},G1:{cost:5},G2:{cost:5},OLD:{cost:5},GIFT:{cost:5},OTHER:{cost:5}}};
+  const w=world({researched:new Set(["G1","G2","OLD"])});
+  const wrong=verifyCampaignSequence(w,[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"OTHER"}],data);
+  assert.equal(wrong.kind,"blocked");
+  const result=verifyCampaignSequence(w,[{type:"research",id:"SOURCE"},{type:"freeResearch",source:"SOURCE",research:"GIFT"}],data,{includeChronology:true});
+  assert.deepEqual(result.chronology[1][0].eligibility.guards,["G1"]);assert.equal(result.chronology[1][0].eligibility.probability,1);
+});
+
 console.log(JSON.stringify({result:"PASS",tests}));

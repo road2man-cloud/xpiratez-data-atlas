@@ -64,6 +64,8 @@ export function renderCompletionEvidence(li,row,evidence,name=x=>x){
    if(e.reason)make(item,'p',e.reason);
    const gate=e.eligibility;
    if(gate){
+    if(gate.kind==='free')make(item,'p',gate.sequential?'순차 지급 · 첫 유효 보상':'지급 추첨권 '+gate.ticketCount+'/'+gate.totalTickets+' · '+(100*gate.probability).toFixed(1)+'%');
+    if(gate.kind==='free'&&gate.provenanceKnown){const routes=[...(gate.direct?['일반 지급']:[]),...arr(gate.guards).map(id=>'보호 조건: '+name(id))];if(routes.length)make(item,'p','지급 경로 (OR): '+routes.join(' / '));}
     if(e.method==='auto-zero')make(item,'p','큐 등록 원천: '+name(gate.trigger||e.source)+' · 등록 시점 조건 (처리 시점 재판정 아님)');
     if(gate.dependenciesMet&&arr(gate.dependencies).length)make(item,'p','충족된 선행 연구: '+gate.dependencies.map(name).join(' + '));
     if(arr(gate.unlockSources).length)make(item,'p','직접 해금 원천: '+gate.unlockSources.map(name).join(' / '));

@@ -48,10 +48,21 @@ export function buildResearchRootTree(history,rules={}){
    if(method==='free'){
     trigger=pending.get(e.source)||latest.get(e.source)||null;
     if(!trigger)gateKnown=false;
-    if(!arr(rules[e.source]?.getOneFree).includes(e.id)){
+    const award=e.eligibility?.kind==='free'&&e.eligibility.provenanceKnown?e.eligibility:null;
+    if(award){
+     // Direct and protected tickets are alternatives, never cumulative
+     // requirements. For sequential draws the selected first ticket is known.
+     const guards=arr(award.guards);
+     if(!award.direct&&guards.length===1)add(resolve(guards[0],discovered));
+     else if(guards.length){
+      if(award.direct)methods.push({kind:'direct-free',ids:[],nodes:[]});
+      for(const g of guards)methods.push({kind:'protected',ids:[g],nodes:[resolve(g,discovered)].filter(Boolean)});
+     }
+    }else if(!arr(rules[e.source]?.getOneFree).includes(e.id)){
      const guards=Object.entries(rules[e.source]?.getOneFreeProtected||{}).filter(([g,ids])=>arr(ids).includes(e.id)&&discovered.has(g));
      if(guards.length===1)add(discovered.get(guards[0][0]));
-     else for(const [g] of guards)methods.push({kind:'protected',ids:[g],nodes:[discovered.get(g)]});
+     else if(guards.length>1)for(const [g] of guards)methods.push({kind:'protected',ids:[g],nodes:[discovered.get(g)]});
+     else gateKnown=false;
     }
    }else if(method==='auto-zero'){
     trigger=latest.get(e.source)||null;
@@ -143,12 +154,13 @@ export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidat
    const li=make(ul,'li');li.dataset.researchId=n.id;li.dataset.completionKey=n.key;nodeHosts.set(n.key,li);
    make(li,'strong',label(n));make(li,'small',' · '+n.id+' · 행동 #'+n.action+(n.conditional?' · 조건부':''));
    if(n.parents.length)make(li,'p',(n.method==='lab-after-free'||n.method==='source-blocked'?'이전 연구 실행: ':'필수 연구 조건 (AND): ')+n.parents.map(k=>label(byKey.get(k))).join(' + '));
-   if(n.methods.length)make(li,'p',(n.visualAlternative?'표시 위치는 가능한 연결 중 하나 · ':'')+'해금 경로 대안 (OR): '+n.methods.map(m=>(m.kind==='dependencies'?(m.ids.length?'선행 모두 충족: ':'선행 연구 없음'):m.kind==='protected'?'보호 조건: ':m.kind==='external-unlock'?'외부 해금 가정':'직접 해금: ')+m.ids.map(id=>name(id)).join(' + ')).join(' / '));
+   if(n.methods.length)make(li,'p',(n.visualAlternative?'표시 위치는 가능한 연결 중 하나 · ':'')+'해금 경로 대안 (OR): '+n.methods.map(m=>(m.kind==='dependencies'?(m.ids.length?'선행 모두 충족: ':'선행 연구 없음'):m.kind==='protected'?'보호 조건: ':m.kind==='direct-free'?'일반 무료 지급 (보호 조건 없음)':m.kind==='external-unlock'?'외부 해금 가정':'직접 해금: ')+m.ids.map(id=>name(id)).join(' + ')).join(' / '));
    if(n.triggerKey)make(li,'p',(n.method==='auto-zero'?'자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): ':'직접 처리 원천: ')+label(byKey.get(n.triggerKey)));
    if(!n.gateKnown||n.missingIds.length)make(li,'p','일부 연결 근거 미확정'+(n.missingIds.length?' · '+n.missingIds.map(name).join(' / '):''));
    if(n.disabledWhenPopped)make(li,'p','큐 등록 후 폐쇄되었으나 처리됨. 사용 가능한 연구와 구별됩니다.');
    if(arr(n.eligibility?.negative).length)make(li,'p','발생 시 미완료·폐쇄 조건: '+n.eligibility.negative.map(name).join(' / '));
    if(n.kind==='pending')make(li,'p','연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.');
+   if(n.eligibility?.kind==='free')make(li,'p',n.eligibility.sequential?'순차 지급 · 첫 번째 유효 보상':'지급 추첨권 '+n.eligibility.ticketCount+'/'+n.eligibility.totalTickets+' · '+(100*n.eligibility.probability).toFixed(1)+'% (해당 추첨 시점)');
    if(n.source&&!n.triggerKey)make(li,'p','기록 원천: '+name(n.source));
    if(n.needsItem&&(n.method==='research'||n.method==='lab-after-free'))make(li,'p','필요 실물 표본: '+name(n.needsItem));
    for(const s of n.support)make(li,'p','앞선 외부 확보 가정 · 행동 #'+s.action+': '+[...Object.entries(s.items).map(([id,count])=>name(id)+' ×'+count),...s.functions].join(' / ')+' (실제 입수 근거 아님)');
@@ -165,7 +177,9 @@ export function renderResearchRootTree(host,history,name=x=>x,rules={},{candidat
   function place(c){
    if(c.kind==='free'){
     const n=model.pending.get(c.source)||model.latest.get(c.source);
-    return {anchor:n||null,explain:'지급 원천: '+name(c.source),missing:!n};
+    const a=c.eligibility;
+    const conditions=a?.provenanceKnown?[...(a.direct?['일반 지급']:[]),...arr(a.guards).map(id=>'보호 조건: '+name(id))]:[];
+    return {anchor:n||null,explain:['지급 원천: '+name(c.source),a?(a.sequential?'순차 지급 · 첫 유효 보상':'추첨권 '+a.ticketCount+'/'+a.totalTickets+' · '+(100*a.probability).toFixed(1)+'%'):'',conditions.join(' / ')].filter(Boolean).join(' · '),missing:!n,alternative:conditions.length>1};
    }
    if(c.kind==='lab'||c.kind==='repeat'){
     const deps=arr(c.dependencies),unlocks=arr(c.sources),depOK=c.eligibility?.dependenciesMet??deps.every(id=>discoveredIds.has(id));
