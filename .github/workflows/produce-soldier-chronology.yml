@@ -44,7 +44,15 @@ jobs:
       - name: Refresh canonical research prefix index
         run: |
           node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js"
+      - name: Preserve produced research prefix data
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-research-prefix-index
+          path: ${{ runner.temp }}/precomputed-research-seeds-v10.js
+          if-no-files-found: error
       - name: Persist refreshed research prefix index
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           file=public/soldiers/modern/precomputed-research-seeds-v10.js
@@ -68,9 +76,12 @@ jobs:
             git update-index --add --cacheinfo 100644 "$blob" "$file"
             tree=$(git write-tree)
             commit=$(git commit-tree "$tree" -p "$parent" -m "Refresh canonical research prefixes by forward replay")
-            if git push origin "$commit":refs/heads/main; then exit 0; fi
+            if git push origin "$commit":refs/heads/main; then
+              gh workflow run pages.yml --ref main || echo "Pages dispatch failed; canonical pack persisted."
+              exit 0
+            fi
           done
-          echo "Concurrent main update prevented prefix persistence."
+          echo "Concurrent main update prevented prefix persistence; produced artifact retained."
       - name: Produce canonical normalized action sequences
         env:
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
