@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import {legacyFacilityResearchGate} from '../public/tech-research-chronology.js';
 
 // Execute the shipped frontend with its actual JSON and lightweight DOM controls.
 const elements=new Map();
@@ -63,6 +64,8 @@ for(const [name,key,value] of [['궁극의 금고','storagePerTile','333.3'],['�
   await run('openDetail('+JSON.stringify(row.id)+')');
   assert(element('#detailDialog').open);
   assert(element('#detailBody').innerHTML.includes(value+'/칸'));
+  assert(element('#detailBody').innerHTML.includes('data-facility-research-chronology'));
+  assert(element('#detailBody').innerHTML.includes('원본 명목 선행 연구망 (실행 순서 아님)'));
   element('#closeDialog').listeners.click();assert.equal(element('#detailDialog').open,false);
 }
 location.hash='#facility=STR_WAR_BARRACKS';
@@ -84,3 +87,19 @@ run('sort.dir=1');assert.deepEqual(Array.from(run('filtered()'),x=>x.koName),['B
 const html=fs.readFileSync('public/facilities/index.html','utf8');
 assert.match(html,/<input id="efficiencyView" type="checkbox" aria-describedby="efficiencyHelp">/);
 console.log('OK facilities frontend: 115 rows, four precision sorts both directions, 17 columns, sort mapping, examples/details, filter retention, zero/null handling');
+
+
+// Verify the exact legacy direct gates against the same indexed facility
+// source, not the unordered ancestor list shown in reference details.
+{
+ const meta=JSON.parse(fs.readFileSync('public/data/facilities-index.json','utf8')).meta;
+ const research=JSON.parse(fs.readFileSync('public/research/acquisition-index.json','utf8'));
+ const source={facilities:research.facilities};
+ const barracks=legacyFacilityResearchGate(source,'STR_WAR_BARRACKS',['STR_WAR_BARRACKS'],meta);
+ assert.equal(barracks.available,true);
+ assert.throws(()=>legacyFacilityResearchGate(source,'STR_WAR_BARRACKS',[],meta),/직접 요구 연구/);
+ assert.throws(()=>legacyFacilityResearchGate(source,'STR_WAR_BARRACKS',['STR_WAR_BARRACKS'],{...meta,source:{metadataSha256:'wrong'}}),/해시 불일치/);
+ const state=Object.values(source.facilities.facilities).find(f=>f.stateOnly||!f.available);
+ assert(state);
+ assert.equal(legacyFacilityResearchGate(source,state.id,state.requires,meta).available,false);
+}
