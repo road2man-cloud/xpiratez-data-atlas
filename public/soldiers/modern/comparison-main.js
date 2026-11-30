@@ -1,10 +1,10 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-artifact-resume-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261130-wide-career-production-1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {projectCandidateStats} from './score-12.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
-import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=20261130-frontier-original-full-1';
+import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
 const $=id=>document.getElementById(id);
 const vector=s=>statKeys.every(k=>Number.isFinite(s?.[k]))?statKeys.map(k=>s[k]):null;
 const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');

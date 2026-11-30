@@ -150,15 +150,40 @@ for(const r of eligible){
  const retryFailed=process.env.ATLAS_NORMALIZE_RETRY_FAILED==='1';
  const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||attempts[r.key].kind==='unavailable'&&(attempts[r.key].tries||0)<2));
  summary.sameEngineDeferred=eligible.length-Object.keys(rows).length-Object.keys(carryover).length-pending.length;
-const band=r=>priority(r)===0&&!attempts[r.key]?0:!attempts[r.key]?1:2;
-for(const n of [0,1,2]){
+// Prioritize representatives that players actually compare, across every
+// origin/final-body pair, rather than exhausting hundreds of Ogre variants.
+// Recorded scores are scheduling hints only; published scores require replay.
+const score=r=>Array.isArray(r.cap)?r.cap.reduce((n,x)=>n+(Number.isFinite(x)?x:0),0):0;
+const pair=r=>JSON.stringify([r.origin,r.body]);
+const covered=new Set(eligible.filter(r=>rows[r.key]).map(pair));
+const fresh=pending.filter(r=>!attempts[r.key]),retry=pending.filter(r=>attempts[r.key]);
+function grouped(list){
  const groups=new Map();
- for(const r of pending.filter(r=>band(r)===n).sort((a,b)=>(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||priority(a)-priority(b)||a.key.localeCompare(b.key))){
-  if(!groups.has(r.origin))groups.set(r.origin,[]);groups.get(r.origin).push(r);
+ for(const r of list){
+  const k=pair(r);
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(r);
  }
- const bins=[...groups.values()];
- for(let i=0;bins.some(bin=>i<bin.length);i++)for(const bin of bins)if(bin[i])queue.push(bin[i]);
+ for(const bin of groups.values())bin.sort((a,b)=>Number(!!b.complete)-Number(!!a.complete)||score(b)-score(a)||a.key.localeCompare(b.key));
+ const bins=[...groups.values()].sort((a,b)=>Number(covered.has(pair(a[0])))-Number(covered.has(pair(b[0])))||score(b[0])-score(a[0])||a[0].key.localeCompare(b[0].key));
+ // Interleave small batches of related routes for exact prefix reuse while
+ // preventing one very large origin from starving other final bodies.
+ const out=[];
+ for(let i=0;bins.some(bin=>i<bin.length);i+=2)for(const bin of bins)out.push(...bin.slice(i,i+2));
+ return out;
 }
+const ogre=grouped(fresh.filter(r=>priority(r)===0)),other=grouped(fresh.filter(r=>priority(r)!==0));
+const retryQueue=grouped(retry);
+// In each cycle, one Ogre and two other routes, plus a bounded old failure
+// retry when available. Once a lane is empty its budget goes to the others.
+let oi=0,ni=0,ri=0,cycle=0;
+while(oi<ogre.length||ni<other.length||ri<retryQueue.length){
+ if(oi<ogre.length)queue.push(ogre[oi++]);
+ for(let n=0;n<2&&ni<other.length;n++)queue.push(other[ni++]);
+ if(ri<retryQueue.length&&(++cycle%8===0||oi>=ogre.length&&ni>=other.length))queue.push(retryQueue[ri++]);
+}
+summary.initialCoveredPairs=covered.size;
+summary.totalPairs=new Set(eligible.map(pair)).size;
 const maxRows=Number(process.env.ATLAS_NORMALIZE_MAX_ROWS||600),maxMs=Number(process.env.ATLAS_NORMALIZE_MAX_MS||180000);
 const start=Date.now();
 async function input(r){
@@ -199,6 +224,9 @@ for(const r of queue){
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }
 summary.accepted=Object.keys(rows).length;
+summary.coveredPairs=new Set(eligible.filter(r=>rows[r.key]).map(pair)).size;
+summary.repairedTotal=Object.values(rows).filter(r=>r.kind==='repaired').length;
+summary.replayedTotal=summary.accepted-summary.repairedTotal;
 summary.failed=Object.keys(attempts).length;
 summary.remaining=summary.eligible-summary.accepted-summary.failed;
 summary.notNormalized=summary.eligible-summary.accepted;
