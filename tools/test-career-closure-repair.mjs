@@ -43,3 +43,25 @@ test('keeps actual event script positive gates, not other alternatives',()=>{
  const input={eventResearchSources:{X:[{event:'E',scripts:[{script:'S1',researchPositive:['A']},{script:'S2',researchPositive:['B']}]}]}};
  assert.deepEqual(careerStepResearchGates({type:'eventResearch',research:'X',event:'E',script:'S2'},input),['B']);
 });
+
+test('retains partial closure repair for a later independent gate',()=>{
+ const actions=[lab('A'),lab('CLOSE'),lab('B'),lab('D')];
+ const fixture={...data,researchRules:{...data.researchRules,C:{cost:1},D:{cost:1,dependencies:['C']}}};
+ const check=steps=>{
+  const active=new Set(),disabled=new Set(),history=[];
+  for(const [i,step] of steps.entries()){
+   const r=fixture.researchRules[step.id]||{};
+   if(disabled.has(step.id)||(r.dependencies||[]).some(x=>!active.has(x)||disabled.has(x)))return {kind:'unresolved',failedAt:i+1,history,reason:'gate'};
+   active.add(step.id);for(const x of r.disables||[])disabled.add(x);
+   history.push({step,trace:{added:[step.id],closed:r.disables||[],removed:[],reopened:[]}});
+  }
+  return {kind:'conditional-replayed',history,failedAt:null};
+ };
+ assert.equal(repairClosedResearchWindow(actions,fixture,{replay:check}),null);
+ const partial=repairClosedResearchWindow(actions,fixture,{replay:check,returnProgress:true});
+ assert.equal(partial.kind,'unresolved');
+ assert.equal(partial.failedAt,4);
+ assert.deepEqual(partial.originalPositions,[0,2,1,3]);
+ assert.deepEqual(partial.repairActions.map(x=>x.id),['A','B','CLOSE','D']);
+ assert.deepEqual(actions.map(x=>x.id),['A','CLOSE','B','D']);
+});
