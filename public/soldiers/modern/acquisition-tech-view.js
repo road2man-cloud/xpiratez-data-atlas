@@ -15,6 +15,68 @@ const amount=x=>Number(x).toLocaleString('ko-KR');
 const makeNode=(kind,id,note='')=>({kind,id,note,children:[]});
 const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
+
+// For a known origin ledger, replay only through its actual recruitment.
+// Otherwise request all direct research gates in ONE state; do not union
+// alternative event scripts or claim that research alone acquires a soldier.
+export function acquisitionResearchRequest(profile,{script=null,steps=null}={}){
+  const recruitment=script||!Array.isArray(steps)?-1:steps.findIndex(a=>a?.type==='recruit'&&a.profile===profile.id);
+  if(recruitment>=0)return {mode:'ledger',actions:steps.slice(0,recruitment+1)};
+  const ids=[...new Set([...list(profile.requires),...list(script?.researchPositive)])];
+  return {mode:'gates',ids,blocked:[...new Set(list(script?.researchNegative))],
+    script:script?.script||null,chooseEvent:profile.sourceType==='event'&&!script};
+}
+export function acquisitionBlockedResearch(history,blocked){
+  const completed=new Set(),disabled=new Set();
+  for(const {trace={}} of history||[]){
+    for(const id of list(trace.added))completed.add(id);
+    for(const id of list(trace.removed))completed.delete(id);
+    for(const id of list(trace.closed))disabled.add(id);
+    for(const id of list(trace.reopened))disabled.delete(id);
+  }
+  return blocked.filter(id=>completed.has(id)&&!disabled.has(id));
+}
+function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,name,cache}){
+  const request=acquisitionResearchRequest(profile,{script,steps});
+  const key=JSON.stringify([profile.id,request.mode,request.script||null]);
+  const section=document.createElement('section');section.dataset.birthResearchChronology=request.mode;
+  const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(profile.sourceId)||profile.sourceId)+' · 시간순 연구경로';section.append(h);
+  const note=document.createElement('p');note.className='tech-adapter-notice';
+  note.textContent=request.mode==='ledger'?'선택된 병종 원장을 모집 시점까지 같은 캠페인에서 재생합니다. 표본·이벤트·시설 가정은 원장에 보존됩니다.':
+    request.chooseEvent?'공통 직접 연구 요구만 같은 상태에서 재생합니다. 아래 원본 조건에서 개별 이벤트 스크립트를 선택하면 그 분기의 추가 연구를 함께 계산합니다.':
+    '선택한 출생 방법의 직접 연구 요구를 같은 상태에서 재생합니다. 실제 모집·시설·실물·월·확률 조건은 아래 원본 조건을 확인하세요.';
+  section.append(note);
+  const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
+  if(request.mode==='gates'&&!request.ids.length){
+    output.dataset.logicalResearchStatus='no-direct-gates';
+    output.textContent='이 선택에 기록된 직접 연구 요구 없음 · 실제 획득 또는 이벤트 발생을 입증하지 않습니다.';
+    if(request.blocked.length){const p=document.createElement('p');p.textContent='이 이벤트의 금지 연구: '+request.blocked.map(name).join(' · ');output.append(p);}
+    return;
+  }
+  output.dataset.logicalResearchStatus='loading';output.textContent='공통 순방향 연구경로 생성 중…';
+  const run=()=>{
+    if(!output.isConnected)return;
+    if(!cache.has(key)){
+      const promise=import('./logical-research-route.js?v=20261201-four-root-3').then(engine=>{
+        if(request.mode==='ledger'){
+          const input=engine.prepareForwardData(data,catalog);
+          const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
+          return {engine,result,rules:input.researchRules};
+        }
+        const {result,rules}=engine.getLogicalResearchGroups(data,[{label:(name(profile.sourceId)||profile.sourceId)+' · 동시 연구 요구',ids:request.ids}],catalog);
+        const conflicts=acquisitionBlockedResearch(result.history,request.blocked);
+        const checked=conflicts.length?{...result,kind:'unresolved',reason:'현재 재생 경로가 선택한 출생 이벤트의 금지 연구를 활성화함: '+conflicts.map(name).join(' · ')+' · 다른 분기는 미탐색',remaining:request.ids}:result;
+        return {engine,result:checked,rules};
+      }).catch(error=>{cache.delete(key);throw error;});
+      cache.set(key,promise);
+    }
+    cache.get(key).then(({engine,result,rules})=>{
+      if(!output.isConnected)return;
+      engine.renderLogicalResearchRoute(output,result,name,rules);
+    }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+  };
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(run,0));else run();
+}
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
   const engine=await import('./logical-research-route.js?v=20261201-shared-specimen-policy-1');
@@ -45,7 +107,7 @@ function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigat
 
 
 export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=null,
-  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,catalog=null,onNavigate=()=>{}}={}){
+  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,catalog=null,originSteps=null,onNavigate=()=>{}}={}){
   if(!host||(!adapter&&!data?.researchRules))throw Error('테크뷰어 출생·연구 데이터가 없습니다');
   const tree=adapter?null:profile?buildAcquisitionTree(profile,data):buildAcquisitionSubtree(kind,id,data,offset);
   const root=adapter?.root||(profile?tree.root:tree.root.children.find(n=>n.kind!=='start'));
@@ -58,7 +120,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
   };
   const bodyName=profile?(rootLabel||
     getName(profile.sourceId,getName(profile.soldierType,'선택한 출생 방법'))):null;
-  const limitCache=new Map();
+  const limitCache=new Map(),birthChronologyCache=new Map();
   function reRoot(node){
     if(!node)return node;
     if(node.kind==='limit'&&node.traceKind){
@@ -264,7 +326,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
   host.innerHTML='<section class="tech-viewer" data-tech-viewer="'+safe(traceId)+'">'+
     '<div class="tech-toolbar">'+
       '<div class="tech-toolbar-title"><strong>획득 테크뷰어</strong>'+
-        '<small>◀ 선행 조건 · 오른쪽으로 갈수록 목표에 가까워집니다</small></div>'+
+        '<small>원본 획득 조건 (시간순 아님) · 선택한 목표의 시간순 연구는 위 결과에서 확인</small></div>'+
       '<div class="tech-tools">'+
         '<button type="button" data-tech-action="left" aria-label="선행 방향 이동">←</button>'+
         '<button type="button" data-tech-action="right" aria-label="목표 방향 이동">→</button>'+
@@ -375,6 +437,13 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
     if(focused.kind==='research'){
       const routeHost=document.createElement('div');selectedEl.replaceChildren(routeHost);
       mountChronologicalResearch(routeHost,{id:focused.id,data,catalog,adapter,name:chronologyName});
+    }else if(!adapter){
+      const sourceNode=path.slice(0,focusedStage+1).reverse().find(n=>n.id?.startsWith('BIRTH_SOURCE:'));
+      const source=sourceNode?list(data.profiles).find(p=>p.id===sourceNode.id.slice('BIRTH_SOURCE:'.length)):profile;
+      const script=source&&path[focusedStage-1]?.id==='BIRTH_EVENT:'+source.sourceId?focused.sourceScript:null;
+      if(source&&!source.traceTarget&&(focused===root&&profile||focused===sourceNode||script)){
+        mountBirthResearch(selectedEl,{profile:source,script,steps:focused===root&&source===profile?originSteps:null,data,catalog,name:chronologyName,cache:birthChronologyCache});
+      }
     }
     const proof=shell.querySelector('[data-tech-original]');
     if(adapter?.renderEvidence&&proof?.open)
