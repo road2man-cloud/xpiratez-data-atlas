@@ -218,7 +218,9 @@ function applyRepairProjection(r,result){
  const order=result.history.filter(x=>x.step?.type==='transform'&&x.step.soldier==='origin').map(x=>x.step.transform);
  if(JSON.stringify(order)!==JSON.stringify(r.order))return null;
  const evidence=completionEvidence(result.history),ids=evidence.rows.flatMap(row=>row.events.filter(e=>e.ordinal!==null).map(e=>e.id));
- return {...r,...p,order,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
+ // Search text must describe the replayed route, not the old required set.
+ // Keep the original branch ID for provenance, never as chronological evidence.
+ return {...r,...p,order,requiredResearch:[...new Set(ids)],difficulties:Number.isInteger(p.difficulty)?[p.difficulty]:r.difficulties,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
 }
 async function replayVisible(list,f,generation){
  let refresh=false;
@@ -226,7 +228,6 @@ async function replayVisible(list,f,generation){
   if(generation!==viewGeneration)return;
   if(!canReplay(r)||projectedRows.has(tracker.key(r)))continue;
   if(['unresolved','unavailable'].includes(statusFor(r).kind))continue;
-  const oldValue=columnValue(r,sort,f.metric,context());
   const {status,result}=await tracker.resolve(r);
   let p=null;
   if(status.kind==='repaired'||status.kind==='replayed'){
@@ -242,7 +243,9 @@ async function replayVisible(list,f,generation){
    refresh=true;
   }else{
    if(node)node.replaceWith(displayRow(r,f));
-   if(p&&(hasResearchQuery(f)||columnValue(p,sort,f.metric,context())!==oldValue))refresh=true;
+   // Any successful projection can alter another stat axis, traits, scope,
+   // branch evidence or dominance even when the current sort key is equal.
+   if(p)refresh=true;
   }
   await new Promise(resolve=>setTimeout(resolve,0));
  }
@@ -250,7 +253,7 @@ async function replayVisible(list,f,generation){
  // Already resolved rows are not replayed again on the refreshed page.
  // Avoid automatically scanning every ledger in one filter interaction.
  // Recompute counts and expose the next page of pending candidates for replay.
- if(refresh&&generation===viewGeneration)render(!hasResearchQuery(f));
+ if(refresh&&generation===viewGeneration)render(false);
 }
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
@@ -333,7 +336,14 @@ function renderRow(r,f){
   case 'select':{const cb=el('input');cb.type='checkbox';cb.checked=selected.has(r.key);cb.setAttribute('aria-label',originName(r.origin)+' 행 선택');cb.onchange=()=>{if(cb.checked)selected.add(r.key);else selected.delete(r.key);tr.classList.toggle('selected',cb.checked);if($('selectedOnly').checked)render();else updateSelection()};td.append(cb);filled=true;break}
   case 'origin':td.append(link(originName(r.origin),'soldiers/modern/?'+new URLSearchParams({group:'routes',origin:r.origin})+'#originMaxima'));if(canReplay(r)){const detail=el('button','이 경로 상세');detail.type='button';detail.onclick=()=>showResearch(r);td.append(detail);}if(p?.soldierKoName)td.append(el('span',p.soldierKoName,'small'));filled=true;break;
   case 'body':if(r.body){td.append(link(name(r.body),search('soldier',r.body)));filled=true}break;
-  case 'captain':if(b){appendList(td,b.captain,'research',' → ');filled=true}break;
+  case 'captain':if(r.replayProjection){
+   const expected=new Set([...branchCaptains.values()].flat());
+   const completed=r.replayResearchIds.filter(id=>expected.has(id));
+   appendList(td,completed,'research',' → ');
+   if(r.replayResearchUncertain)td.append(el('div','완료 순서 일부 미확정','small'));
+   td.title='실제 재생에서 기록된 선장 관련 연구 완료 순서. 기존 분기 원장의 순서가 아닙니다.';
+   filled=true;
+  }else if(b){appendList(td,b.captain,'research',' → ');filled=true}break;
   case 'branch':if(r.replayProjection){td.textContent=(r.branch||'—')+' · 기존 분기, 재인증 전';filled=true;break;}if(r.powerChoice){td.textContent=name(r.powerChoice)+' · 전체 분기 미확정';filled=true;break;}if(r.branch){if(f.a===r.branch||f.b===r.branch)td.append(el('span',[f.a===r.branch?'A':'',f.b===r.branch?'B':''].filter(Boolean).join('/')+' ','pair-tag'));td.append(link(b?'#'+b.rank:r.branch,branchUrl(r.branch)));filled=true}break;
   case 'path':case 'cause':case 'queen':case 'codex':if(b?.choices[key]&&(!r.replayProjection||r.active.includes(b.choices[key]))){td.append(link(name(b.choices[key]),search('research',b.choices[key])));filled=true}break;
   case 'material':{if(r.replayProjection){td.textContent='재료 재집계 필요';filled=true;break;}if(r.overcapEvidence&&r.materialEvidence){const m=r.materialEvidence;for(const x of m.finiteInputs){const d=el('div',undefined,'small');d.append(link(x.name+' ×'+fmt(Math.max(x.external,x.gross))+' / '+fmt(x.cap),search('item',x.id)));td.append(d);}if(!m.finiteInputs.length)td.append(el('div','색인상 한정품 없음','small'));td.append(el('div',(overcapMaterialLabel[m.status]||m.status)+(m.unresolvedCount?' · 미확인 '+fmt(m.unresolvedCount)+'종':''),'small'));td.title='경로별 재료 소비 원장 · 실제 획득 및 예산 미인증. 상세 이력에서 재료별 수량 확인.';filled=true;break;}const costs=materialIndex.cost(r.id);if(costs){const used=materialIndex.ids.flatMap((id,i)=>costs[i]>0?[[id,costs[i]]]:[]);if(used.length){for(const [id,n] of used){const d=el('div',undefined,'small');d.append(link((materialIndex.finite[id]?.name||name(id))+' ×'+n,search('item',id)));td.append(d);}}else td.textContent='0';td.title='확인된 한정 재료만 합산하지 않고 각각 표시합니다.';filled=true;}break;}
@@ -383,7 +393,7 @@ function render(autoReplay=true){
  const materialView=useFrontier&&f.maxView==='material';
  const comparison=useFrontier?(materialView?materialComparisonRows(completeRows,materialIndex):maxComparisonRows(completeRows)):completeRows;
  const sorted=sortTable([...comparison,...others],sort,dir,f.metric,context());
- if(researchQuery)sorted.sort((a,b)=>researchCandidateRank(a,f)-researchCandidateRank(b,f));
+ if(researchQuery){const ranks=new Map(sorted.map(r=>[tracker.key(r),researchCandidateRank(r,f)]));sorted.sort((a,b)=>ranks.get(tracker.key(a))-ranks.get(tracker.key(b)));}
  const matches=groupUnifiedRows(sorted,group());
  const size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages-1);
  // The next batch comes from all ranked, unprocessed paths, not the
@@ -413,6 +423,7 @@ function render(autoReplay=true){
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
  renderHead();const frag=document.createDocumentFragment();
  visibleReplayRows=matches.slice(page*size,(page+1)*size);for(const r of visibleReplayRows)frag.append(displayRow(r,f));
+ if(!researchQuery&&!autoReplay){const pending=visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button','현재 페이지 미재생 경로 '+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
  $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(researchQuery?searchBatch:visibleReplayRows,f,generation);
 }
