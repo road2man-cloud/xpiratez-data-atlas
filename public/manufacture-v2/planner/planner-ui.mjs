@@ -183,7 +183,7 @@ function renderResearch(plan){
   const r=plan.research;
   const routeHost=make(parent,'div');
   routeHost.textContent='공통 시간순 연구경로 연결 중…';
-  import('../../tech-research-chronology.js?v=20261201-production-gates-2').then(({mountTechResearchChronology})=>{
+  import('../../tech-research-chronology.js?v=20261201-four-root-4').then(({mountTechResearchChronology})=>{
     if(!routeHost.isConnected)return;
     routeHost.replaceChildren();
     if(!Array.isArray(r.productionStages)){routeHost.textContent='미해결: 제조 단계 연구 요구가 누락되었습니다. 페이지를 새로고침하세요.';return;}

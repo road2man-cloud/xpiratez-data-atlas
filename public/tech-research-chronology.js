@@ -31,14 +31,14 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
  if(staged&&(sourceVersion!=='v.o2'||kind!=='manufacture'||!Array.isArray(groups)||groups.some(g=>!g||!Array.isArray(g.ids)||g.ids.some(id=>typeof id!=='string'||!id))))throw Error('2.1 제조 연구 단계 형식 불일치');
  const milestones=staged?groups.map(g=>({label:g.label||g.recipeId||'제조식 요구 연구',ids:unique(g.ids)})).filter(g=>g.ids.length):null;
  const goals=staged?unique(milestones.flatMap(g=>g.ids)):unique(ids),panel=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p'),output=document.createElement('div');
- summary.textContent=kind==='research'?'게임 시작부터 시간순 연구경로':kind==='item-general'?'아이템 일반 연구 요구까지 시간순 경로':kind==='item-buy'?'아이템 구매 연구 요구까지 시간순 경로':staged?'선택한 제조 순서의 시간순 연구경로':'제조 해금까지 시간순 연구경로';
+ summary.textContent=kind==='research'?'초기 연구부터 시간순 연구 트리':kind==='item-general'?'아이템 일반 연구 요구까지 시간순 경로':kind==='item-buy'?'아이템 구매 연구 요구까지 시간순 경로':staged?'선택한 제조 순서의 시간순 연구경로':'제조 해금까지 시간순 연구경로';
  note.textContent=sourceVersion+' · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도'+(kind==='manufacture'?' · 제조 실행 미포함':'')+(staged?' · 하위 제조식부터 순서대로 요구 연구의 동시 활성 상태를 검사합니다. 실제 생산 및 세이브 상태와 별도입니다.':'');
  if(itemGate)note.textContent+=' · 아이템 색인에 명시된 연구 요구만 검사합니다. 실제 구매·사용·제조·입수, 기지 기능, 자금, 상점 재고 및 미색인 조건은 별도입니다.';
  output.textContent='상세를 열면 공통 순방향 엔진으로 재생합니다.';panel.append(summary,note,output);host.append(panel);
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-shared-specimen-policy-1');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-four-root-4');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();const recipe=source.recipes?.[recipeId];
    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');

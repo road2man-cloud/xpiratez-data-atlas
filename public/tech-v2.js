@@ -103,7 +103,7 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    import(new URL('tech-research-chronology.js?v=20261201-production-gates-2',root).href).then(({mountTechResearchChronology})=>{
+    import(new URL('tech-research-chronology.js?v=20261201-four-root-4',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected)return;
       chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
