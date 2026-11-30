@@ -302,3 +302,32 @@ const cachedWithout=getLogicalResearchGroups(cacheRules,cacheGoals,cacheWithout)
 assert.equal(cachedWithout.result.kind,'unresolved');
 assert.notStrictEqual(cachedWithout.result,cachedWith.result);
 assert.equal(getLogicalResearchGroups(cacheRules,cacheGoals,cacheWith).result.kind,'conditional-replayed');
+
+// Both acquisition orders fail with the cheap mutually destructive sources.
+// A same-milestone retry must choose an alternative source, not combine
+// incompatible worlds or treat the two flags as independently attainable.
+const sameStageData={...data,researchRules:{
+ TEST_JOINT_A_BAD:{cost:1,getOneFree:['TEST_JOINT_A'],disables:['TEST_JOINT_B']},
+ TEST_JOINT_A_GOOD:{cost:1,getOneFree:['TEST_JOINT_A']},
+ TEST_JOINT_B_BAD:{cost:1,getOneFree:['TEST_JOINT_B'],disables:['TEST_JOINT_A']},
+ TEST_JOINT_B_GOOD:{cost:1,getOneFree:['TEST_JOINT_B']},
+ TEST_JOINT_A:{cost:1,requires:['TEST_NO_LAB']},
+ TEST_JOINT_B:{cost:1,requires:['TEST_NO_LAB']}
+},itemSupply:{},eventResearchSources:{},researchEventSources:{},missionResearchSources:{}};
+const jointGoals=[{label:'same time',ids:['TEST_JOINT_A','TEST_JOINT_B']}];
+const jointRoute=produceLogicalResearchGroups(jointGoals,sameStageData);
+assert.equal(jointRoute.kind,'conditional-replayed',jointRoute.reason);
+assert.equal(jointRoute.crossStageRetry?.selected,true);
+assert(jointRoute.stages.every(g=>g.status==='ready'));
+assert(!jointRoute.history.some(x=>['TEST_JOINT_A_BAD','TEST_JOINT_B_BAD'].includes(x.step.id)));
+assert.deepEqual(replayLogicalResearchRoute(jointRoute.history.map(x=>x.step),sameStageData).history,jointRoute.history);
+const noJoint={...sameStageData,researchRules:Object.fromEntries(Object.entries(sameStageData.researchRules).filter(([id])=>!id.endsWith('_GOOD')))};
+assert.equal(produceLogicalResearchGroups(jointGoals,noJoint).kind,'unresolved');
+
+// A seed that injects a purchasable specimen must go through the current
+// supply planner, whereas an unchanged external facility assumption is OK.
+import {initialGroupSeedAllowed} from '../public/soldiers/modern/logical-research-route.js';
+const groupSeedData={researchRules:{},itemSupply:{TEST_BUY:{exists:true,buyCost:100}}};
+assert.equal(initialGroupSeedAllowed({steps:[{type:'externalInputs',items:{TEST_BUY:1},functions:[],funds:0}]},groupSeedData),false);
+assert.equal(initialGroupSeedAllowed({steps:[{type:'externalInputs',items:{},functions:['TEST_LAB'],funds:0}]},groupSeedData),true);
+assert.equal(initialGroupSeedAllowed(null,groupSeedData),false);

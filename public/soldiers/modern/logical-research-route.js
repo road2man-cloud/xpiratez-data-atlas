@@ -360,6 +360,12 @@ export function produceLogicalResearchRoute(target,data,{newSession=newForwardSe
 
 // Each milestone must be satisfied in one continuous research session.
 // Alternative orders are explored in independent trials from the SAME accepted prefix.
+// Initial multi-goal seeds must obey the same specimen policy as a
+// single-goal route. Prefer fresh acquisition over retaining an avoidable
+// external item assumption; finite-only stock must never be injected.
+export function initialGroupSeedAllowed(seed,data){
+ return Array.isArray(seed?.steps)&&reviewSeedSupply(seed.steps.map(step=>({step})),data,indexedFiniteSupply).upgradeableUnits===0;
+}
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(g=>({label:g.label||'목표',ids:[...new Set(arr(g.ids))]}));
@@ -369,7 +375,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
   // This bounded hint never grants research or prohibits a valid branch.
   const future=new Set(options.preferOpen||[]);
   if(lookahead){
-   const pending=goals.slice(stageIndex+1).flatMap(x=>x.ids);
+   const pending=goals.slice(stageIndex).flatMap(x=>x.ids);
    for(let i=0;i<pending.length&&future.size<256;i++){
     const id=pending[i];if(future.has(id))continue;future.add(id);
     pending.push(...arr(data.researchRules[id]?.dependencies),...arr(data.researchRules[id]?.requires));
@@ -389,7 +395,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    if(!error&&!accepted.length&&!lookahead&&!options.newSession&&
       RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256){
     const seed=RESEARCH_SEED_PACK.rows[ids[0]];
-    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts){
+    if(seed&&ids.length&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data)){
      let ok=true;for(const step of seed.steps){attempts++;if(!trial.append(step).ok){ok=false;break;}}
      if(!ok||trial.current().pendingFree||!ids.every(id=>active(trial,id))){
       while(trial.history().length)trial.undo();
@@ -444,7 +450,8 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
 // stage histories. The second pass shares the same total search budget.
 export function produceLogicalResearchGroups(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,...options}={}){
  const first=produceLogicalResearchGroupsPass(groups,data,{...options,maxTotalAttempts,maxTotalVisits});
- if(first.kind==="conditional-replayed"||groups.length<2||first.attempts>=maxTotalAttempts||first.visits>=maxTotalVisits)return first;
+ const multipleGoals=groups.length>1||groups.some(g=>new Set(Array.isArray(g.ids)?g.ids:[]).size>1);
+ if(first.kind==="conditional-replayed"||!multipleGoals||first.attempts>=maxTotalAttempts||first.visits>=maxTotalVisits)return first;
  const retry=produceLogicalResearchGroupsPass(groups,data,{...options,lookahead:true,
   maxTotalAttempts:maxTotalAttempts-first.attempts,maxTotalVisits:maxTotalVisits-first.visits});
  const ready=x=>x.stages.filter(s=>s.status==="ready").length;
@@ -755,7 +762,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
  if(result.repairChanges?.length)el(host,'p','원장 표시 경로 수정 '+result.repairChanges.length+'건 · 원본 행동 해시 및 능력치 결과는 변경하지 않았으며 육성 재인증이 아닙니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
- if(result.crossStageRetry?.selected)el(host,'p','후속 연구 요구를 고려해 앞 단계부터 다시 재생한 경로입니다.');
+ if(result.crossStageRetry?.selected)el(host,'p','동일 단계 및 후속 연구 요구의 폐쇄 위험을 고려해 처음부터 다시 재생한 경로입니다.');
  else if(result.crossStageRetry?.attempted&&result.kind==='unresolved')el(host,'p','후속 폐쇄를 줄이는 대체 경로도 탐색했으나 미해결 구간이 남아 있습니다.');
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
