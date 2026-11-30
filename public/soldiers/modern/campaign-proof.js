@@ -29,7 +29,7 @@ function cloneWorld(w){
     autoZeroScenario:w.autoZeroScenario===true,
     pendingFree:w.pendingFree?{source:w.pendingFree.source,
       choices:[...w.pendingFree.choices],sequential:!!w.pendingFree.sequential,
-      phase:w.pendingFree.phase||"after-source"}:null,
+      phase:w.pendingFree.phase||"after-source",eligibility:w.pendingFree.eligibility||null}:null,
     soldiers:arr(w.soldiers).map(cloneMember)};
 }
 function fail(kind,reason){return {kind,reason:arr(reason).length?reason:[String(reason)]};}
@@ -55,7 +55,7 @@ function haveFunctions(world,required){
 }
 function availableFreeCandidates(rule,world){return availableFreeResearch(rule,world);}
 function completionEvent(id,rule,{method,source=null,kind="complete",conditional=false,disables=arr(rule?.disables),reenables=arr(rule?.reenables)}={}){return {kind,id,method,source,conditional,disables:[...disables],reenables:[...reenables],unlocks:kind==="complete"||kind==="auto-zero"?[...arr(rule?.unlocks)]:[]};}
-function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential};}
+function pendingEvent(id,t){return {kind:"free-pending",id,phase:t.phase,choices:[...t.choices],sequential:t.sequential,...(t.eligibility?{eligibility:t.eligibility}:{})};}
 function grantResearch(world,id,data,method="research",options={}){
   const rule=data.researchRules?.[id];
   let labResult=null;const sampleNotes=[];
@@ -81,7 +81,7 @@ function grantResearch(world,id,data,method="research",options={}){
     const bonusBefore=availableFreeCandidates(rule,world);
     if(bonusBefore.length){
       world.pendingFree={source:id,choices:bonusBefore,
-        sequential:rule?.sequentialGetOneFree===true,phase:"before-source"};
+        sequential:rule?.sequentialGetOneFree===true,phase:"before-source",eligibility:labResult.eligibility};
       return {kind:"applied",assumed:false,chronology:[pendingEvent(id,world.pendingFree)],notes:[...sampleNotes,
         "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 "+bonusBefore.join(", ")]};
     }
@@ -100,7 +100,7 @@ function grantResearch(world,id,data,method="research",options={}){
   // caller attests a complete same-base snapshot, and refuse truncated queues,
   // unknown active projects and random free-result chains.
   const autoNotes=[...sampleNotes];
-  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.nonDiscoveringRun===true?"repeat":result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)})];
+  const chronology=[{...completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.nonDiscoveringRun===true?"repeat":result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)}),...((options.eligibility||result.eligibility)?{eligibility:options.eligibility||result.eligibility}:{})}];
   let autoAssumed=false;
   const speculativeAuto=world.autoZeroScenario===true;
   if((world.autoZeroEvidence===true||speculativeAuto) && world.items!=null &&
@@ -143,7 +143,7 @@ function grantResearch(world,id,data,method="research",options={}){
       }else for(const zero of chain.steps.slice(1)){
         autoAssumed=true;
         chronology.push({...completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"||zero.kind==="non-discovering-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}),
-          disabledWhenPopped:zero.disabledWhenPopped===true});
+          disabledWhenPopped:zero.disabledWhenPopped===true,eligibility:zero.eligibility});
         autoNotes.push("조건부 자동 연구 큐(엔진 실행 미검증): "+zero.id+
           " ← "+zero.queuedBy+(zero.disabledWhenPopped?" (큐 처리 시 폐쇄)":""));
         if(zero.freeRewardPending)
@@ -226,7 +226,7 @@ function eventResearch(world,step,data){
   assumptions.push("이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음");
   if(assumptions.length&&!step.assumeOutcome)
     return fail("conditional",assumptions);
-  const research=grantResearch(world,step.research,data,"event",{chronologyMethod:"event",chronologySource:step.event});
+  const research=grantResearch(world,step.research,data,"event",{chronologyMethod:"event",chronologySource:step.event,eligibility:{kind:"event",positive:arr(script.researchPositive),negative:arr(script.researchNegative)}});
   if(research.kind!=="applied")return research;
   if(world.generatedEvents!=null)
     world.generatedEvents[step.event]=own(world.generatedEvents,step.event)+1;
@@ -248,7 +248,7 @@ function missionResearch(world,step,data){
   const judgment=eventScriptVerdict({...script,mode:"fixed",
     eventId:"MISSION:"+step.deployment},world,{mode:"current"});
   if(judgment.kind==="blocked")return fail("blocked",judgment.blocked);
-  const granted=grantResearch(world,step.research,data,"event",{chronologyMethod:"mission",chronologySource:step.deployment});
+  const granted=grantResearch(world,step.research,data,"event",{chronologyMethod:"mission",chronologySource:step.deployment,eligibility:{kind:"mission",positive:arr(script.researchPositive),negative:arr(script.researchNegative)}});
   if(granted.kind!=="applied")return granted;
   if(!world.completedMissions)world.completedMissions=new Set();
   world.completedMissions.add(step.deployment);

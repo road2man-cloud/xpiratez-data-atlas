@@ -43,7 +43,7 @@ export function forwardCandidates(index,w){
     if(gate.reasons.length)continue;
     const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
     result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
-      missing,conditional:!!(Object.keys(items).length||functions.length||repeated),
+      missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
       ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
       step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
   }
@@ -61,7 +61,7 @@ export function forwardCandidates(index,w){
         const step=kind==='mission'?{type:'missionResearch',deployment:source.deployment,script:script.script,research:id,assumeOutcome:true}:
           {type:'eventResearch',event:source.event,script:script.script,research:id,assumeOutcome:true};
         result.push({id,kind,source:event,script:script.script,conditional:true,
-          conditions:[...arr(verdict.pending),...arr(verdict.unknown)],step});
+          conditions:[...arr(verdict.pending),...arr(verdict.unknown)],eligibility:{kind,positive:arr(script.researchPositive),negative:arr(script.researchNegative)},step});
       }
     }
   }

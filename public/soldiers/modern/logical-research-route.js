@@ -3,11 +3,11 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
 import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
-import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-four-root-5';
-import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=6';
+import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-engine-gates-1';
+import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-engine-gates-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261130-item-event-1';
+import {newForwardSession,prepareForwardData} from '../../research-v2/forward/forward-core.js?v=20261201-engine-gates-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';

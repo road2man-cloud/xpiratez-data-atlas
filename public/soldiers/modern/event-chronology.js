@@ -222,7 +222,11 @@ export function researchAvailability(state,id,rules={},options={}){
  if(options.checkOngoing!==false&&present(state.activeResearch,id)===true)reasons.push("현재 기지에서 진행 중인 연구");
  if(rule.needItem&&present(state.items,rule.neededItem||id)!==true)items[rule.neededItem||id]=1;
  for(const f of arr(rule.requiresBaseFunc))if(present(state.baseFunctions,f)!==true)functions.push(f);
- return {reasons,items,functions,sources,free,protectedUnlocks,repeated,bypass};
+ const eligibility={kind:options.mode==='auto'?'auto':'lab',dependencies:arr(rule.dependencies),
+  dependenciesMet:arr(rule.dependencies).every(d=>completed.has(d)),unlockSources:sources,
+  requires:arr(rule.requires),...(options.mode==='auto'?{trigger:options.from}:{}),
+  ...(options.unlocked===true?{externalUnlock:true}:{})};
+ return {reasons,items,functions,sources,free,protectedUnlocks,repeated,bypass,eligibility};
 }
 
 export function researchStep(state,id,rules={},options={}){
@@ -232,7 +236,7 @@ export function researchStep(state,id,rules={},options={}){
   const reason=[];
   if(!rule)return {kind:"unknown",reason:["연구 규칙 누락: "+id],state};
   if(disabled.has(id))return {kind:"blocked",reason:["비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: "+id],state};
-  const method=options.method||"research";
+  const method=options.method||"research";let eligibility=null;
   const candidates=()=>availableFreeResearch(rule,{researched:completed,disabled});
   if(method==="research"){
     // Cost-zero rules often represent auto-processed or event-only flags.
@@ -241,6 +245,7 @@ export function researchStep(state,id,rules={},options={}){
     if(rule.cost===0&&!options.labAvailabilityObserved)
       return {kind:"conditional",reason:["비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: "+id],state};
     const gate=researchAvailability(state,id,rules,{mode:"lab",checkOngoing:false,unlocked:options.unlocked,allowRuleRepeatable:true});
+    eligibility=gate.eligibility;
     reason.push(...gate.reasons);
     for(const item of Object.keys(gate.items))reason.push("필수 실물 미확인: "+item);
     for(const f of gate.functions)reason.push("필수 기지 기능 미확인: "+f);
@@ -254,7 +259,7 @@ export function researchStep(state,id,rules={},options={}){
     for(const enable of arr(rule.reenables))disabled.delete(enable);
     return {kind:"applied",reason:[],repeatRun:true,
       state:{...state,researched:completed,disabled},
-      randomFreeCandidates:candidates(),unlocked:arr(rule.unlocks)};
+      eligibility,randomFreeCandidates:candidates(),unlocked:arr(rule.unlocks)};
   }
   // OXCE addFinishedResearch does not mark a repeatable source discovered.
   if(!rule.repeatable)completed.add(id);
@@ -264,7 +269,7 @@ export function researchStep(state,id,rules={},options={}){
   }
   for(const enable of arr(rule.reenables))disabled.delete(enable);
   return {kind:"applied",reason:[],nonDiscoveringRun:rule.repeatable===true,state:{...state,researched:completed,disabled},
-    randomFreeCandidates:candidates(),
+    eligibility,randomFreeCandidates:candidates(),
     unlocked:arr(rule.unlocks)};
 }
 export function replayResearchSequence(steps,start,rules={}){

@@ -62,6 +62,15 @@ export function renderCompletionEvidence(li,row,evidence,name=x=>x){
    item.dataset.completionEvent=e.key;
    if(completed(e))item.dataset.completedResearch=e.id;
    if(e.reason)make(item,'p',e.reason);
+   const gate=e.eligibility;
+   if(gate){
+    if(e.method==='auto-zero')make(item,'p','큐 등록 원천: '+name(gate.trigger||e.source)+' · 등록 시점 조건 (처리 시점 재판정 아님)');
+    if(gate.dependenciesMet&&arr(gate.dependencies).length)make(item,'p','충족된 선행 연구: '+gate.dependencies.map(name).join(' + '));
+    if(arr(gate.unlockSources).length)make(item,'p','직접 해금 원천: '+gate.unlockSources.map(name).join(' / '));
+    if(arr(gate.requires).length)make(item,'p','보호 조건: '+gate.requires.map(name).join(' + '));
+    if(arr(gate.positive).length)make(item,'p','발생 필수 연구: '+gate.positive.map(name).join(' + '));
+    if(arr(gate.negative).length)make(item,'p','발생 금지 연구: '+gate.negative.map(name).join(' / '));
+   }
    for(const [key,label] of [['disables','폐쇄 규칙'],['reenables','재활성화 규칙'],['unlocks','직접 해금 (완료 아님)']])
     if(arr(e[key]).length)make(item,'p',label+': '+e[key].map(name).join(' · '));
   }

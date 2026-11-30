@@ -62,7 +62,7 @@ function canRunZero(id,rule,rules,state,from,{inventoryKnown,functionsKnown,acti
   const reasons=[...gate.reasons];
   if(Object.keys(gate.items).length)reasons.push(inventoryKnown?"같은 기지 표본 부족":"같은 기지 표본 보유 근거 없음");
   if(gate.functions.length)reasons.push((functionsKnown?"기지 기능 부족: ":"기지 기능 확인 불가: ")+gate.functions.join(", "));
-  return {ok:!reasons.length,reasons,unlocked:gate.bypass,assumedNoActiveResearch:activeResearchKnown!==true};
+  return {ok:!reasons.length,reasons,unlocked:gate.bypass,eligibility:gate.eligibility,assumedNoActiveResearch:activeResearchKnown!==true};
 }
 export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
   const rules=data?.researchRules||{};
@@ -115,7 +115,8 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
     for(const reenabled of arr(rule.reenables))st.disabled.delete(reenabled);
     steps.push({id,kind:id===sourceId?"assumed-source":
       alreadyDiscovered?"revisited-zero":source.repeatable?"non-discovering-zero":"auto-zero",
-      queuedBy:i===1?null:held.has(id)?held.get(id):null,
+      queuedBy:i===1?null:held.get(id)?.source||null,
+      ...(held.has(id)?{eligibility:held.get(id).eligibility}:{}),
       disabledWhenPopped,disables:alreadyDiscovered?[]:arr(rule.disables),
       reenables:arr(rule.reenables),
       freeRewardPending:hasPendingFree(rule,st,false)});
@@ -134,7 +135,7 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
       const gate=canRunZero(next,project,rules,st,id,{
         inventoryKnown:verifiedInventory,functionsKnown:verifiedFunctions,
         activeResearchKnown:verifiedActive},unlockSources);
-      if(gate.ok){queue.push(next);queued.add(next);held.set(next,id);}
+      if(gate.ok){queue.push(next);queued.add(next);held.set(next,{source:id,eligibility:gate.eligibility});}
     }
   }
   if(i<queue.length)notices.push("자동 연구 큐 탐색 제한 초과: "+queue.length+"개 후보");
@@ -195,7 +196,7 @@ export function inspectInvariantAutoZeroCascade(data,sourceId,initial={},opts={}
     // Equality of the terminal flags is weaker than equality of the
     // completion ledger. A branch may discover and then close a topic.
     const sequenceSignature=JSON.stringify(result.steps.map(s=>[
-      s.id,s.kind,s.queuedBy,s.disabledWhenPopped,s.disables,s.reenables,s.freeRewardPending]));
+      s.id,s.kind,s.queuedBy,s.disabledWhenPopped,s.disables,s.reenables,s.freeRewardPending,s.eligibility]));
     if(orderSignature!==null&&sequenceSignature!==orderSignature)chronologyInvariant=false;
     if(orderSignature===null)orderSignature=sequenceSignature;
     if(!representative)representative=result;

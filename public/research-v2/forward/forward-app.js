@@ -1,7 +1,7 @@
 import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-5';
-import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-5';
+import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-engine-gates-1';
 import {loadRuntime} from '../../db-runtime.js';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-engine-gates-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
 import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-5';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
@@ -124,7 +124,7 @@ function render(){
   if(!rows.length)node($('results'),'p','현재 검색 조건의 후보 없음. 최종 완료나 도달 불가능을 뜻하지 않습니다.');
   renderResearchRootTree($('canonical-research-root-tree'),history,name,index.rules,{
     candidates:guide?[]:frontier,visibleCandidates:guide?[]:rows.slice(0,limit),onAdvance:guide?null:advance,
-    activeResearch:new Set([...w.researched].filter(id=>!w.disabled.has(id))),newlyOpened:newly,researchHref:id=>'../?id='+encodeURIComponent(id),
+    activeResearch:new Set([...w.researched].filter(id=>!w.disabled.has(id))),discoveredResearch:w.researched,newlyOpened:newly,researchHref:id=>'../?id='+encodeURIComponent(id),
     startCandidates:guide?[]:forwardCandidates(makeForwardIndex(data),newForwardSession(data).current()),
     onStartRoot:guide?null:startRoot
   });

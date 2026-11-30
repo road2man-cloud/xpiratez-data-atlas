@@ -417,4 +417,17 @@ test("failed laboratory start preserves all sample stock",()=>{
   assert.equal(result.kind,"blocked");assert.equal(result.world.items.I,1);
 });
 
+
+// Queue eligibility is captured at insertion, not inferred after later closures.
+test("automatic research retains its queue-time prerequisite after a preceding queued closure",()=>{
+  const data={...synthetic,researchRules:{A:{cost:5},B:{cost:5},X_CLOSE:{cost:0,dependencies:["A"],disables:["B"]},Z_AFTER:{cost:0,dependencies:["B"],needItem:true,neededItem:"I"}}};
+  const result=verifyCampaignSequence(world({researched:new Set(["B"]),items:{I:1},activeResearch:new Set(),autoZeroEvidence:true}),[{type:"research",id:"A"}],data,{includeChronology:true});
+  const e=result.chronology[0].find(x=>x.id==="Z_AFTER");
+  assert(result.world.researched.has("Z_AFTER"));
+  assert(!result.world.researched.has("B"));
+  assert.equal(e.source,"A");
+  assert.deepEqual(e.eligibility.dependencies,["B"]);
+  assert.equal(e.eligibility.dependenciesMet,true);
+});
+
 console.log(JSON.stringify({result:"PASS",tests}));
