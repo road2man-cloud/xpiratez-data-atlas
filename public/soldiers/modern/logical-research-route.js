@@ -779,11 +779,28 @@ export function getLogicalResearchRoute(data,id,catalog=null){
       try{
        const resumed=newForwardSession(input);
        const ok=prefix.every(step=>resumed.append(step).ok);
-       if(ok&&!resumed.current().pendingFree){
-        const continued=produceLogicalResearchRoute(id,input,{newSession:()=>resumed,trustedForwardSession:true,maxAttempts:140,maxVisits:500,maxChoiceRetries:1});
-        if(continued.kind==='conditional-replayed'){
-         const verified=replayLogicalResearchRoute(continued.history.map(row=>row.step),input,{contextual:false});
-         accept({...continued,...verified,seedContinuation:prefix.length});
+       if(ok){
+        // Resolve mandatory payouts before resuming; each candidate starts
+        // from the identical accepted prefix, never a merged research state.
+        const checkpoint=resumed.history().length,pending=!!resumed.current().pendingFree;
+        const count=pending?3:1;
+        let attempts=140,visits=500;
+        for(let choice=0;choice<count&&!result&&attempts>0&&visits>0;choice++){
+         while(resumed.history().length>checkpoint)resumed.undo();
+         let awards=0;
+         if(pending){
+          const draw=repairPendingResearchAwards(resumed,input.researchRules,{preferred:[id],offset:choice,maxTrials:Math.min(12,attempts),risk:(topic,wanted)=>researchClosureRisk(input.researchRules,topic,wanted)});
+          attempts-=draw.attempts;
+          if(!draw.ok)break;
+          awards=draw.actions.length;
+         }
+         if(resumed.current().pendingFree||attempts<=0)break;
+         const continued=produceLogicalResearchRoute(id,input,{newSession:()=>resumed,trustedForwardSession:true,maxAttempts:Math.ceil(attempts/(count-choice)),maxVisits:Math.ceil(visits/(count-choice)),maxChoiceRetries:1});
+         attempts-=continued.attempts||0;visits-=continued.visits||0;
+         if(continued.kind==='conditional-replayed'){
+          const verified=replayLogicalResearchRoute(continued.history.map(row=>row.step),input,{contextual:false});
+          accept({...continued,...verified,seedContinuation:prefix.length,seedPendingAwards:awards});
+         }
         }
        }
       }catch(e){/* optional continuation: retain fresh search fallback */}
@@ -1372,6 +1389,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   if(result.specimenSearch?.attempted&&!result.specimenSearch.selected)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
  }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');
  if(result.seedContinuation)el(host,'p','기존 경로의 승인된 '+result.seedContinuation+'단계에서 이어서 목표를 탐색하고 전체 순서를 다시 재생했습니다.');
+ if(result.seedPendingAwards)el(host,'p','기존 경로 끝에서 대기 중이던 무료 연구 지급 '+result.seedPendingAwards+'건을 원본 지급 규칙에 따라 처리했습니다. 무작위 지급은 조건부 가정입니다.');
  if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
  if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
