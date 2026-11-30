@@ -2,7 +2,7 @@
 // A "verified" result means explicit supplied steps satisfy the modeled OXCE
 // research/event/production/transformation/armor gates in that order.
 // It never proves that RNG, unknown missions or future item drops will occur.
-import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks,freeResearchTickets,pendingFreeOutcomes} from "./event-chronology.js";
+import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks,freeResearchTickets,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
 const arr=x=>Array.isArray(x)?x:[];
@@ -203,20 +203,13 @@ function repeatResearch(world,step,data){
     '원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증',...(protectedUnlocks.length?['보호 해금 재검색: '+protectedUnlocks.join(', ')]:[])]};
 }
 function eventResearch(world,step,data){
-  if(world.disabled.has(step.research))
-    return fail("blocked","비활성 연구는 이벤트 직접 지급으로도 획득할 수 없음: "+step.research);
+  const gate=eventResearchEligibility(world,step.research,data.researchRules);
+  if(!gate.eligible)return fail("blocked",gate.reason);
   const route=arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(e=>e.event===step.event);
   if(!route)return fail("unknown","이 연구를 지급하는 이벤트 규칙을 찾지 못함");
   const script=arr(route.scripts).find(s=>s.script===step.script);
   if(!script)return fail("unknown","이 이벤트 발생 스크립트를 찾지 못함");
-  // Engine isItemObtained scans every base storage AND craft loadout.
-  // Manufacture consumes ONLY the currently selected base's stores.
-  // Recompute the global trigger stock after every local production change.
-  const triggerItems=world.otherItems==null?null:{...world.otherItems};
-  if(triggerItems)for(const [id,count] of Object.entries(world.items||{}))
-    triggerItems[id]=(Number(triggerItems[id])||0)+Number(count||0);
-  const judgment=eventScriptVerdict({...script,eventId:route.event},{...world,
-    triggerItems,triggerFacilities:world.globalFacilities??null},{mode:"current"});
+  const judgment=eventScriptVerdict({...script,eventId:route.event},eventTriggerState(world),{mode:"current"});
   if(judgment.kind==="blocked")return fail("blocked",judgment.blocked);
   const random=Number(script.executionOdds)<100||route.choiceCount>1||
     script.mode==="oneTimeRandom"||
@@ -227,7 +220,7 @@ function eventResearch(world,step,data){
   assumptions.push("이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음");
   if(assumptions.length&&!step.assumeOutcome)
     return fail("conditional",assumptions);
-  const research=grantResearch(world,step.research,data,"event",{chronologyMethod:"event",chronologySource:step.event,eligibility:{kind:"event",positive:arr(script.researchPositive),negative:arr(script.researchNegative)}});
+  const research=grantResearch(world,step.research,data,"event",{directFinish:gate.repeated,chronologyMethod:"event",chronologySource:step.event,eligibility:{kind:"event",positive:arr(script.researchPositive),negative:arr(script.researchNegative),repeated:gate.repeated}});
   if(research.kind!=="applied")return research;
   if(world.generatedEvents!=null)
     world.generatedEvents[step.event]=own(world.generatedEvents,step.event)+1;

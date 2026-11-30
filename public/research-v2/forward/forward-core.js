@@ -1,9 +1,9 @@
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-shared-trigger-1';
-import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes} from '../../soldiers/modern/event-chronology.js';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-event-primary-1';
+import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
-import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261201-primary-rewards-1';
+import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261201-event-primary-1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
@@ -35,27 +35,32 @@ export function forwardCandidates(index,w){
       conditional:award.conditional,eligibility:{kind:'free',...award,phase:token.phase},
       step:{type:'freeResearch',source:token.source,research:award.id,assumeOutcome:award.conditional}}));
   }
-  const result=forwardLabCandidates(index,w);
-  // Do not insert cost-zero flags as laboratory research. Automatic queues are
-  // evaluated only by the existing verifier after a completion.
+  return [...forwardLabCandidates(index,w),...forwardGrantCandidates(index,w)];
+}
+// Shared direct grants for both the live frontier and a repeat payout search.
+export function forwardGrantCandidates(index,w,{researchId=null,includeMissions=true}={}){
+  if(w.pendingFree)return [];
+  const {rules,data}=index,result=[];
   function awards(map,kind){
     for(const [id,sources] of Object.entries(map||{})){
-      if(!rules[id]||id==='STR_UNAVAILABLE'||w.researched.has(id)||w.disabled.has(id))continue;
+      if(researchId&&id!==researchId||!rules[id]||id==='STR_UNAVAILABLE')continue;
+      const gate=kind==='event'?eventResearchEligibility(w,id,rules):{eligible:!w.researched.has(id)&&!w.disabled.has(id),repeated:false};
+      if(!gate.eligible)continue;
       for(const source of arr(sources))for(const script of arr(source.scripts)){
         if(!script.script||script.executionOdds===0||kind==='mission'&&source.reward!=='mission-success')continue;
         const event=kind==='mission'?'MISSION:'+source.deployment:source.event;
         if(!event||event==='MISSION:undefined'||kind==='mission'&&w.completedMissions?.has(source.deployment))continue;
-        const verdict=eventScriptVerdict({...script,...(kind==='mission'?{mode:'fixed'}:{}),eventId:event},w,{mode:'current'});
+        const verdict=eventScriptVerdict({...script,...(kind==='mission'?{mode:'fixed'}:{}),eventId:event},kind==='event'?eventTriggerState(w):w,{mode:'current'});
         if(verdict.kind==='blocked')continue;
         const step=kind==='mission'?{type:'missionResearch',deployment:source.deployment,script:script.script,research:id,assumeOutcome:true}:
           {type:'eventResearch',event:source.event,script:script.script,research:id,assumeOutcome:true};
         result.push({id,kind,source:event,script:script.script,conditional:true,
-          conditions:[...arr(verdict.pending),...arr(verdict.unknown)],eligibility:{kind,positive:arr(script.researchPositive),negative:arr(script.researchNegative)},step});
+          conditions:[...(gate.repeated?['이미 발견된 연구 · 남은 무료 지급을 위한 이벤트 재실행']:[]),...arr(verdict.pending),...arr(verdict.unknown)],eligibility:{kind,positive:arr(script.researchPositive),negative:arr(script.researchNegative),repeated:gate.repeated},step});
       }
     }
   }
   awards(data.eventResearchSources||data.researchEventSources,'event');
-  awards(data.missionResearchSources,'mission');
+  if(includeMissions)awards(data.missionResearchSources,'mission');
   return result;
 }
 // Shared with target-route acquisition; no second lab eligibility model.

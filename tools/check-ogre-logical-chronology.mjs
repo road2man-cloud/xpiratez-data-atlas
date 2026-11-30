@@ -512,3 +512,37 @@ assert(!r.history.some(h=>h.trace.added.includes('SRC')));
 const legacy=availableItemRewards(d2,[{step:{type:'research',id:'SRC'},trace:{added:['SRC']}}],{});
 assert.equal(legacy[0].receiptKey,'research:SRC');
 }
+
+import {forwardCandidates} from '../public/research-v2/forward/forward-core.js';
+
+import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
+
+// Event primary reward, event rerun and global trigger regressions.
+{
+
+ const script={script:'SCRIPT',mode:'weighted',executionOdds:100,firstMonth:0,lastMonth:12,monthWeights:[{month:0,weight:1,totalWeight:1}]};
+ const event={event:'EV',choiceCount:1,scripts:[script]};
+ const rules={SRC:{cost:0,requires:['LOCK'],getOneFree:['A','B'],sequentialGetOneFree:true,lookup:'LOOK'},A:{cost:5,dependencies:['LOCK']},B:{cost:5,dependencies:['LOCK']},LOOK:{cost:5,dependencies:['LOCK']},LOCK:{cost:5,dependencies:['LOCK']}};
+ const grant=research=>({exists:true,researchGrants:[{research,count:1}]});
+ const data={researchRules:rules,itemSupply:{I:grant('SRC'),J:grant('A'),K:grant('B'),L:grant('LOOK')},eventResearchSources:{SRC:[event]},profiles:[],transformations:[],meta:{source:{metadataSha256:'fixture'}}};
+ const s=newForwardSession(data),step={type:'eventResearch',event:'EV',script:'SCRIPT',research:'SRC',assumeOutcome:true};
+ assert(s.append(step).ok);assert.equal(s.itemRewards().length,0);
+ assert(s.append({type:'freeResearch',source:'SRC',research:'A'}).ok);
+ assert.deepEqual(s.itemRewards().map(x=>x.source),['SRC','A']);
+ assert(!s.itemRewards().some(x=>x.source==='LOOK'));
+ const first=s.itemRewards().find(x=>x.source==='SRC').step;assert(s.append(first).ok);assert.equal(s.current().items.I,1);assert(!s.append(first).ok);
+ const current=forwardCandidates(makeForwardIndex(data),s.current()).find(x=>x.kind==='event'&&x.id==='SRC');
+ assert(current&&current.eligibility.repeated);
+ const route=produceLogicalResearchRoute('B',data,{newSession:()=>s,maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(route.kind,'conditional-replayed');assert(s.current().researched.has('B'));assert(route.history.some((h,i)=>i>1&&h.step.type==='eventResearch'&&h.step.research==='SRC'));
+ const second=s.itemRewards().find(x=>x.source==='SRC').step;assert.notEqual(first.receiptKey,second.receiptKey);assert(s.append(second).ok);assert.equal(s.current().items.I,2);
+ assert(!forwardCandidates(makeForwardIndex(data),s.current()).some(x=>x.kind==='event'&&x.id==='SRC'));assert(!s.append(step).ok);
+ const once={...data,eventResearchSources:{SRC:[{...event,scripts:[{...script,mode:'oneTimeSequential'}]}]}};
+ const t=newForwardSession(once);assert(t.append(step).ok);assert(t.append({type:'freeResearch',source:'SRC',research:'A'}).ok);assert(!t.append(step).ok);assert(!forwardCandidates(makeForwardIndex(once),t.current()).some(x=>x.kind==='event'&&x.id==='SRC'));
+ const global={...data,eventResearchSources:{SRC:[{...event,scripts:[{...script,itemPositive:['REMOTE'],facilityPositive:['REMOTE_F']}]}]}};
+ const w={...newForwardSession(global).current(),otherItems:{REMOTE:1},globalFacilities:new Set(['REMOTE_F'])};
+ assert(forwardCandidates(makeForwardIndex(global),w).some(x=>x.kind==='event'&&x.id==='SRC'));
+ const denied={...w,otherItems:{},globalFacilities:new Set()};assert(!forwardCandidates(makeForwardIndex(global),denied).some(x=>x.kind==='event'&&x.id==='SRC'));
+ const noBonus={...data,researchRules:{...rules,SRC:{cost:5}},itemSupply:{I:grant('SRC')},eventResearchSources:{SRC:[event]}};
+ const n=newForwardSession(noBonus);assert(n.append(step).ok);assert.equal(n.itemRewards().length,1);assert.equal(n.itemRewards()[0].source,'SRC');
+}

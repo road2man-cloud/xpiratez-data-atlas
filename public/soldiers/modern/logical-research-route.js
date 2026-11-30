@@ -8,7 +8,7 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-primary-rewards-1';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-event-primary-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
 import {researchMethodIndex} from '../../research-methods-v173.js';
@@ -447,7 +447,20 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   while(!budget&&active(source)&&!active(preferred)){
    const before=session.current();
    const known=new Set(before.researched),closed=new Set(before.disabled);
-   if(!manual(source,preferred,true))return false;
+   const mark=session.history().length;
+   let ran=manual(source,preferred,true);
+   if(!ran){
+    rollback(mark);
+    // Some already discovered event-only topics can award more free research.
+    // Only retry a currently eligible indexed event; the same replay checks
+    // one-time limits, campaign geography, difficulty and payout order.
+    for(const c of forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})){
+     if(budget)break;
+     if(append(c.step)&&drain(preferred)){ran=true;break;}
+     rollback(mark);
+    }
+   }
+   if(!ran)return false;
    if(active(preferred))return true;
    const after=session.current();
    const changed=known.size!==after.researched.size||closed.size!==after.disabled.size||

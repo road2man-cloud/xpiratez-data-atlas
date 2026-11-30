@@ -38,7 +38,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-primary-rewards-1');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-event-primary-1');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();const recipe=source.recipes?.[recipeId];
    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');

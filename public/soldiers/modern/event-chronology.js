@@ -12,6 +12,24 @@ const present=(collection,id)=>{
 };
 const number=x=>x===null||x===undefined||x===""?null:Number.isFinite(Number(x))?Number(x):null;
 const asSet=x=>new Set(x instanceof Set?x:x instanceof Map?[...x.keys()]:Array.isArray(x)?x:Object.entries(x||{}).filter(([,v])=>v).map(([k])=>k));
+// An event may choose a previously discovered topic if its current
+// getOneFree pool is nonempty (GeoscapeEventState.cpp). Disabled direct
+// topics remain conservatively non-executable in this witness model.
+export function eventResearchEligibility(state,id,rules={}){
+ const rule=rules[id],repeated=present(state.researched,id)===true;
+ if(!rule)return {eligible:false,repeated,reason:'연구 원본 규칙 없음: '+id};
+ if(present(state.disabled,id)===true)return {eligible:false,repeated,reason:'현재 폐쇄된 연구: '+id};
+ if(repeated&&!availableFreeResearch(rule,state).length)return {eligible:false,repeated,reason:'이미 발견됨 · 현재 유효한 무료 지급 없음: '+id};
+ return {eligible:true,repeated,reason:null};
+}
+// Event item and facility checks are global, not the selected base stores.
+// Unknown other-base/craft stock must not become a false negative.
+export function eventTriggerState(state){
+ const triggerItems=state.otherItems==null?null:{...state.otherItems};
+ if(triggerItems)for(const [id,count] of Object.entries(state.items||{}))
+  triggerItems[id]=(Number(triggerItems[id])||0)+Number(count||0);
+ return {...state,triggerItems,triggerFacilities:state.globalFacilities??null};
+}
 export function eventScriptVerdict(script,state={},options={}){
   const mode=options.mode||"future";
   const blocked=[],pending=[],unknown=[];

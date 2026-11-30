@@ -44,6 +44,7 @@ function legacyLabSource(history,i){
    prev?.step?.type==='research'&&prev.step.id===s.source&&!arr(prev.trace?.added).includes(s.source))return s.source;
  return null;
 }
+function donePreviousEvent(row,id){return arr(row.chronology).some(e=>e.id===id&&e.method==='event'&&['complete','repeat'].includes(e.kind));}
 function primaryResearchSources(history,i){
  const row=history[i],s=row?.step,events=row?.chronology;
  if(!s)return [];
@@ -51,11 +52,19 @@ function primaryResearchSources(history,i){
  if(!Array.isArray(events)){const old=legacyLabSource(history,i);return old?[old]:[];}
  const done=(id,method)=>events.some(e=>e.id===id&&e.method===method&&['complete','repeat'].includes(e.kind));
  if(labStep(s))return done(s.id,'research')?[s.id]:[];
+ // GeoscapeEventState calls handlePrimaryResearchSideEffects for its
+ // selected research and direct free award, after the draw. Mission rewards
+ // follow another engine path and do not imply these side effects.
+ if(s.type==='eventResearch')return done(s.research,'event')&&!events.some(e=>e.kind==='free-pending'&&e.id===s.research&&e.phase==='after-source')?[s.research]:[];
  if(s.type!=='freeResearch')return [];
  const previous=history[i-1];
  const before=labStep(previous?.step)&&previous.step.id===s.source&&
    arr(previous.chronology).some(e=>e.kind==='free-pending'&&e.id===s.source&&e.phase==='before-source');
- if(!before||!done(s.research,'free'))return [];
+ const after=previous?.step?.type==='eventResearch'&&previous.step.research===s.source&&
+   arr(previous.chronology).some(e=>e.kind==='free-pending'&&e.id===s.source&&e.phase==='after-source'&&donePreviousEvent(previous,s.source));
+ if(!done(s.research,'free'))return [];
+ if(after)return [...new Set([s.source,s.research])];
+ if(!before)return [];
  const sourceProcessed=done(s.source,'lab-after-free')||events.some(e=>e.id===s.source&&e.kind==='source-blocked');
  if(!sourceProcessed)return [];
  // OXCE deduplicates the primary side-effect topics for the completion batch.
