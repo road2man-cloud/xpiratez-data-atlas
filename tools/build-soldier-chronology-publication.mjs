@@ -151,7 +151,7 @@ function replayArchived(r,original,expired=()=>false){
 }
 for(const r of eligible){
  const old=currentPacks.map(p=>p.rows?.[r.key]).find(v=>validCandidate(r,v)&&hasCompletionFields(v));
- const failure=currentPacks.map(p=>p.attempts?.[r.key]).find(v=>match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind));
+ const failure=currentPacks.map(p=>p.attempts?.[r.key]).filter(v=>match(r,v)&&['unresolved','unavailable','projectionMismatch'].includes(v.kind)).sort((a,b)=>(b.tries||0)-(a.tries||0))[0];
  if(old){
   rows[r.key]=old;summary.reused++;if(priority(r)===0)summary.ogreAccepted++;
  }else if(failure){
@@ -226,6 +226,7 @@ const ogre=grouped(fresh.filter(r=>priority(r)===0)),other=grouped(fresh.filter(
 const retryQueue=grouped(retry),repairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)&&priority(r)!==0));
 const ogreRepairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)&&priority(r)===0));
 summary.ogreRepairCandidates=ogreRepairQueue.length;summary.ogreRepairAttempted=0;summary.ogreRepairAccepted=0;
+summary.extendedRepairAttempted=0;summary.extendedRepairAccepted=0;
 // A previously broken Ogre must receive actual repair time, not just
 // compete in the broad historical-failure lane. Retain cross-body coverage.
 let oi=0,ni=0,ri=0,pi=0,gi=0,cycle=0;
@@ -311,10 +312,17 @@ for(const r of queue){
     else summary.directAdmissionRejected++;
    }
   }
-  if(!result)result=repairLogicalResearchRoute(actions,prepared,{contextual:true,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
+  // Previously broken Ogre routes get a deeper bounded search, not an
+  // identical retry. Do not start extended work near the batch deadline.
+  const extended=!result&&priority(r)===0&&priorRepairKeys.has(r.key)&&maxMs-(Date.now()-start)>=45000;
+  if(!result){
+   if(extended)summary.extendedRepairAttempted++;
+   result=repairLogicalResearchRoute(actions,prepared,{contextual:true,extended,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
+  }
   result=visibleCareerResult(result,r,{original:actions,rules:prepared.researchRules});
-  if(result.kind!=='conditional-replayed'){fail('unresolved',result.reason);continue;}
+  if(result.kind!=='conditional-replayed'){fail('unresolved',[result.reason,result.repairReason].filter(Boolean).join(' · '));continue;}
   if(!accept(r,result,actions)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
+  if(extended)summary.extendedRepairAccepted++;
  }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }
@@ -334,6 +342,7 @@ summary.knownCandidates=summary.accepted+summary.carryover;
 summary.ogreCarryover=eligible.filter(r=>priority(r)===0&&carryover[r.key]).length;
 summary.ogreFailed=eligible.filter(r=>priority(r)===0&&attempts[r.key]).length;
 summary.ogreRemaining=summary.ogreTotal-summary.ogreAccepted-summary.ogreFailed;
+summary.retryableRemaining=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&boundedRetry(r)).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
 const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
