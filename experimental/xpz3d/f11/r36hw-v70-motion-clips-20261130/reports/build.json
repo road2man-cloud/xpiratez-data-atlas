@@ -1,0 +1,100 @@
+{
+  "version": "V70",
+  "sourceV69GitBlob": "f7006628c443c52fab68ade6b3cf446d93c152f7",
+  "sourceBytes": 393992,
+  "bytes": 434152,
+  "triangles": 2098,
+  "triangleLimit": 2100,
+  "vertices": 1104,
+  "joints": 63,
+  "clips": [
+    {
+      "name": "V70_Idle",
+      "durationSeconds": 3,
+      "frames": 91,
+      "channels": 5,
+      "joints": [
+        "Spine",
+        "Chest",
+        "Head",
+        "R_Clavicle",
+        "L_Clavicle"
+      ],
+      "maxOffsetDegrees": 1.9987816540381915,
+      "maxFrameStepDegrees": 0.1395129412303732,
+      "maxQuaternionNormError": 2.9671776813344763e-8
+    },
+    {
+      "name": "V70_Arm_Bend",
+      "durationSeconds": 2.4000000953674316,
+      "frames": 73,
+      "channels": 6,
+      "joints": [
+        "R_UArm",
+        "L_UArm",
+        "R_LArm",
+        "L_LArm",
+        "R_Hand",
+        "L_Hand"
+      ],
+      "maxOffsetDegrees": 45,
+      "maxFrameStepDegrees": 1.9610054322768804,
+      "maxQuaternionNormError": 3.223657607520636e-8
+    },
+    {
+      "name": "V70_Leg_Bend",
+      "durationSeconds": 2.799999952316284,
+      "frames": 85,
+      "channels": 6,
+      "joints": [
+        "R_Thigh",
+        "L_Thigh",
+        "R_Leg",
+        "L_Leg",
+        "R_Foot",
+        "L_Foot"
+      ],
+      "maxOffsetDegrees": 45,
+      "maxFrameStepDegrees": 1.6814277958480153,
+      "maxQuaternionNormError": 3.052616093235372e-8
+    },
+    {
+      "name": "V70_Alternating_Limbs",
+      "durationSeconds": 1.600000023841858,
+      "frames": 49,
+      "channels": 11,
+      "joints": [
+        "R_Thigh",
+        "L_Thigh",
+        "R_Leg",
+        "L_Leg",
+        "R_Foot",
+        "L_Foot",
+        "R_UArm",
+        "L_UArm",
+        "R_LArm",
+        "L_LArm",
+        "Chest"
+      ],
+      "maxOffsetDegrees": 32,
+      "maxFrameStepDegrees": 4.1768379546820915,
+      "maxQuaternionNormError": 2.9512580268509225e-8
+    }
+  ],
+  "totalChannels": 28,
+  "originalBinaryBytesUnchanged": 365812,
+  "addedAnimationBytes": 32264,
+  "originalAccessorCount": 43,
+  "addedAccessors": 32,
+  "addedBufferViews": 32,
+  "restGeometryUnchanged": true,
+  "rigUnchanged": true,
+  "nativeS2Validated": false,
+  "limitations": [
+    "Synthetic motion clips, not imported S2 animations.",
+    "Alternating limb cycle is in place without foot locking or locomotion.",
+    "Quaternion and structure checks do not establish collision-free deformation or native game compatibility."
+  ],
+  "finalGitBlobSHA": "51ddb32c583b0d42fe5b55f3d554f2cd3e673412",
+  "productionEnvironment": "ChatGPT internal JavaScript execution; binary uploaded via GitHub Git Data API"
+}
