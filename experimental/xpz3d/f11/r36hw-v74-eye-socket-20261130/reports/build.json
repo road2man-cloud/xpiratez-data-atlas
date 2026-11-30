@@ -1,0 +1,412 @@
+{
+  "version": "V74",
+  "sourceV73GitBlob": "ee724e0159ea0583a7fc65a32c5136a86558caab",
+  "triangles": 2100,
+  "vertices": 1116,
+  "joints": 63,
+  "animationCount": 0,
+  "bytes": 405092,
+  "faceVerticesMoved": 0,
+  "eyeVerticesMoved": 0,
+  "faceNormalsAdjusted": 6,
+  "changes": [
+    {
+      "triangle": 41,
+      "old": [
+        12,
+        9,
+        10
+      ],
+      "next": [
+        16,
+        10,
+        12
+      ]
+    },
+    {
+      "triangle": 15,
+      "old": [
+        9,
+        12,
+        16
+      ],
+      "next": [
+        10,
+        16,
+        9
+      ]
+    },
+    {
+      "triangle": 56,
+      "old": [
+        37,
+        9,
+        16
+      ],
+      "next": [
+        32,
+        16,
+        37
+      ]
+    },
+    {
+      "triangle": 84,
+      "old": [
+        9,
+        37,
+        32
+      ],
+      "next": [
+        16,
+        32,
+        9
+      ]
+    }
+  ],
+  "beforeEdges": {
+    "boundary": 25,
+    "nonmanifold": 0,
+    "degenerate": 0
+  },
+  "afterEdges": {
+    "boundary": 25,
+    "nonmanifold": 0,
+    "degenerate": 0
+  },
+  "before": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 9.393178625101909,
+          "maxSamplePenetrationMm": 5.620812661380199
+        },
+        "negative": {
+          "sampledOcclusionPct": 13.125376702415286,
+          "maxSamplePenetrationMm": 10.603624825574002
+        }
+      }
+    },
+    {
+      "yaw": -20,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 10.049688903434104,
+          "maxSamplePenetrationMm": 10.900226677555906
+        },
+        "negative": {
+          "sampledOcclusionPct": 12.257638948472145,
+          "maxSamplePenetrationMm": 8.033982781768472
+        }
+      }
+    },
+    {
+      "yaw": 20,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 8.790878229570898,
+          "maxSamplePenetrationMm": 4.121661138467871
+        },
+        "negative": {
+          "sampledOcclusionPct": 17.43019208618552,
+          "maxSamplePenetrationMm": 11.954161905361168
+        }
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": -12,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 9.350512544743914,
+          "maxSamplePenetrationMm": 3.306129489006082
+        },
+        "negative": {
+          "sampledOcclusionPct": 13.028359075807513,
+          "maxSamplePenetrationMm": 7.522036624479654
+        }
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": 12,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 9.445856954874268,
+          "maxSamplePenetrationMm": 16.628174964043296
+        },
+        "negative": {
+          "sampledOcclusionPct": 17.1100744111008,
+          "maxSamplePenetrationMm": 10.629852908462908
+        }
+      }
+    },
+    {
+      "yaw": -15,
+      "pitch": 8,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 9.945123704463363,
+          "maxSamplePenetrationMm": 17.542655796971076
+        },
+        "negative": {
+          "sampledOcclusionPct": 12.493339660264855,
+          "maxSamplePenetrationMm": 10.652216759639487
+        }
+      }
+    },
+    {
+      "yaw": 15,
+      "pitch": 8,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 8.944942589549383,
+          "maxSamplePenetrationMm": 7.105900867376306
+        },
+        "negative": {
+          "sampledOcclusionPct": 22.816116778579207,
+          "maxSamplePenetrationMm": 11.295100029307605
+        }
+      }
+    },
+    {
+      "yaw": -30,
+      "pitch": 5,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 14.132372744033809,
+          "maxSamplePenetrationMm": 19.99828160315917
+        },
+        "negative": {
+          "sampledOcclusionPct": 11.751599280649067,
+          "maxSamplePenetrationMm": 8.419210733263782
+        }
+      }
+    },
+    {
+      "yaw": 30,
+      "pitch": 5,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 8.436641201016386,
+          "maxSamplePenetrationMm": 4.773037124540224
+        },
+        "negative": {
+          "sampledOcclusionPct": 30.0171098085701,
+          "maxSamplePenetrationMm": 13.025587796233594
+        }
+      }
+    },
+    {
+      "yaw": -10,
+      "pitch": -18,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 9.595581246234412,
+          "maxSamplePenetrationMm": 3.1141685323250385
+        },
+        "negative": {
+          "sampledOcclusionPct": 11.993764081385542,
+          "maxSamplePenetrationMm": 4.88475873520963
+        }
+      }
+    },
+    {
+      "yaw": 10,
+      "pitch": -18,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 8.440330037099436,
+          "maxSamplePenetrationMm": 2.538282089568554
+        },
+        "negative": {
+          "sampledOcclusionPct": 13.352322250302626,
+          "maxSamplePenetrationMm": 7.1104396089152715
+        }
+      }
+    }
+  ],
+  "after": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": -20,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 20,
+      "pitch": 0,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": -12,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 0,
+      "pitch": 12,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": -15,
+      "pitch": 8,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 15,
+      "pitch": 8,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": -30,
+      "pitch": 5,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 30,
+      "pitch": 5,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": -10,
+      "pitch": -18,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    },
+    {
+      "yaw": 10,
+      "pitch": -18,
+      "sides": {
+        "positive": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        },
+        "negative": {
+          "sampledOcclusionPct": 0,
+          "maxSamplePenetrationMm": 0
+        }
+      }
+    }
+  ],
+  "holdoutViews": [
+    [
+      -30,
+      5
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      -10,
+      -18
+    ],
+    [
+      10,
+      -18
+    ]
+  ],
+  "limitations": [
+    "Face-only geometric visibility, not S2 rendering. First seven views were used in previous candidate selection; four additional views are not independent of model development but were not used for selection.",
+    "Unused original accessors retained."
+  ],
+  "finalGitBlobSHA": "ffb501128e002f1d8a9709d673d058877f517d75",
+  "productionEnvironment": "ChatGPT internal JavaScript"
+}
