@@ -1,5 +1,5 @@
 import {getLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-four-root-4';
-import {renderResearchRootTree} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-4';
+import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-independent-roots-1';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261130-item-event-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
@@ -10,6 +10,7 @@ const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
 const names={lab:'연구실 후보',repeat:'반복 연구 후보',event:'이벤트 지급 가정',mission:'임무 승리 지급 가정',free:'즉시 무료 연구 지급'};
 let data,index,session,catalog,canonicalBusy=false,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null,coverage=new Map();
+const branches=new Map();let branchSerial=0;
 const targetParam=new URL(location.href).searchParams.get('target');
 const name=id=>catalog.names?.[id]||id;
 const label=id=>name(id)+' · '+id;
@@ -22,6 +23,74 @@ function advance(step){
   if(!result.ok){setMessage('단계 미승인: '+result.reason);return false;}
   previous=before;newly=new Set(forwardCandidates(index,session.current()).map(key).filter(k=>!previous.has(k)));
   setMessage('시간순 재생 승인 (실제 플레이 인증 아님).');limit=80;render();return true;
+}
+// Branch snapshots are full action ledgers, never merged research sets.
+function saveBranch(){
+  const record=session.exportRoute();
+  if(!record.steps.length)return null;
+  const id=++branchSerial;
+  const first=record.steps.find(s=>s.type==='research'&&START_ROOTS.includes(s.id));
+  branches.set(id,{record,input:index.data,title:(first?name(first.id):'독립 출발')+' · '+record.steps.length+'단계'});
+  return id;
+}
+function activateBranch(next,input,message){
+  session=next;guide=null;index=makeForwardIndex(input);previous=new Set();newly=new Set();limit=80;
+  render();setMessage(message);
+}
+function startRoot(id){
+  if(canonicalBusy||guide||!START_ROOTS.includes(id))return;
+  try{
+    const next=newForwardSession(data),idx=makeForwardIndex(data);
+    const candidate=()=>forwardCandidates(idx,next.current()).find(c=>c.id===id&&c.kind==='lab');
+    let c=candidate();if(!c)throw Error('초기 연구 후보 없음');
+    const missing=c.missing||{},items=missing.items||{},functions=missing.functions||[];
+    if(Object.keys(items).length||functions.length){
+      const a=next.append({type:'externalInputs',items,functions,assumption:true,reason:'초기 연구 필요 조건 확보 가정: '+id});
+      if(!a.ok)throw Error(a.reason);
+      c=candidate();if(!c||Object.keys(c.missing?.items||{}).length||c.missing?.functions?.length)throw Error('초기 연구 조건 미충족');
+    }
+    const a=next.append(c.step);if(!a.ok)throw Error(a.reason);
+    saveBranch();
+    activateBranch(next,data,'독립 시작: '+label(id)+' · 이전 경로 보존 · 무료 지급은 다음 단계에서 처리');
+  }catch(e){setMessage('독립 분기 시작 거부: '+e.message);}
+}
+function switchBranch(id){
+  if(canonicalBusy||guide)return;
+  const saved=branches.get(id);if(!saved)return;
+  try{
+    const next=restoreForwardSession(saved.input,saved.record);
+    saveBranch();branches.delete(id);
+    activateBranch(next,saved.input,'보존 경로 전체 재생 완료: '+saved.title);
+  }catch(e){setMessage('보존 분기 재생 거부: '+e.message);}
+}
+function forkAt(count){
+  if(canonicalBusy||guide)return;
+  const record=session.exportRoute(),input=index.data;
+  if(!Number.isInteger(count)||count<0||count>=record.steps.length)return;
+  try{
+    const next=restoreForwardSession(input,{...record,steps:record.steps.slice(0,count)});
+    saveBranch();
+    activateBranch(next,input,'행동 #'+count+'까지 독립 재생 · 기존 경로 보존 · 대체 후보를 선택하세요.');
+  }catch(e){setMessage('분기 재생 거부: '+e.message);}
+}
+function renderBranches(history){
+  const host=$('live-branch-controls');if(!host)return;
+  host.replaceChildren();
+  node(host,'h3','현재 경로에서 대체 분기 탐색');
+  node(host,'p','분기 전환 전 현재 경로를 보존하며, 선택한 원장의 모든 행동을 처음부터 재생합니다. 보존은 이 페이지가 열려 있는 동안 유지됩니다.');
+  const select=node(host,'select','');select.setAttribute('aria-label','분기 시작 행동');
+  for(let i=history.length-1;i>=0;i--){
+    const o=node(select,'option',i?'#'+i+' '+stepLabel(history[i-1].step):'게임 시작');o.value=String(i);
+  }
+  const fork=button(host,'선택 시점에서 새 분기',()=>forkAt(Number(select.value)));fork.disabled=!!guide||canonicalBusy||!history.length;
+  if(branches.size){
+    const d=node(host,'details','');d.open=true;node(d,'summary','보존된 독립 경로 '+branches.size+'개');
+    for(const [id,b] of branches){
+      const row=node(d,'p','');
+      const action=button(row,b.title+' 다시 재생',()=>switchBranch(id));action.disabled=!!guide||canonicalBusy;
+      button(row,'보존 삭제',()=>{branches.delete(id);renderBranches(history);});
+    }
+  }
 }
 function stepLabel(step){return step.type+' · '+(step.id||step.research||step.transform||step.profile||step.item||step.event||step.source||(step.month??''));}
 function render(){
@@ -69,7 +138,12 @@ function render(){
   }
   $('more').hidden=rows.length<=limit;
   if(!rows.length)node($('results'),'p','현재 검색 조건의 후보 없음. 최종 완료나 도달 불가능을 뜻하지 않습니다.');
-  renderResearchRootTree($('canonical-research-root-tree'),history,name,index.rules,{candidates:guide?[]:frontier,onAdvance:advance});
+  renderResearchRootTree($('canonical-research-root-tree'),history,name,index.rules,{
+    candidates:guide?[]:frontier,onAdvance:advance,
+    startCandidates:guide?[]:forwardCandidates(makeForwardIndex(data),newForwardSession(data).current()),
+    onStartRoot:guide?null:startRoot
+  });
+  renderBranches(history);
   renderLogicalResearchTimeline($('history'),history,name,data.researchRules);
   $('completed').textContent=[...w.researched].sort().map(label).join('\n');
   $('disabled').textContent=[...w.disabled].sort().map(label).join('\n');
@@ -160,6 +234,8 @@ function showTargets(){
 async function init(){
   const [raw,cat]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),loadRuntime('../../data/soldier-source-catalog.json')]);
   catalog=cat;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
+  const liveBranchHost=document.createElement('section');liveBranchHost.id='live-branch-controls';
+  $('canonical-research-root-tree').after(liveBranchHost);
   $('controls').hidden=false;render();setMessage('2.1 연구 재생 원본 출처 해시 일치. 시작 상태는 연구 0개의 조건부 모형입니다.');
   const rootHost=document.createElement('section');
   const evidence=document.createElement('details');
