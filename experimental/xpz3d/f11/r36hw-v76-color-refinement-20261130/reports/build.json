@@ -1,0 +1,222 @@
+{
+  "version": "V76",
+  "sourceV75GitBlob": "6df1df939b3013582a18827c4affe6306071358f",
+  "triangles": 2100,
+  "vertices": 1116,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 466396,
+  "faceAndSkin": {
+    "neckBodySampleCount": 8,
+    "oldFaceFactor": [
+      0.56,
+      0.37,
+      0.19,
+      1
+    ],
+    "oldSkinFactor": [
+      0.56,
+      0.37,
+      0.19,
+      1
+    ],
+    "newSharedFactor": [
+      0.5888291448354721,
+      0.4102761447429657,
+      0.2745111510157585,
+      1
+    ],
+    "linearRgbDistanceBefore": 0.09795622529124573,
+    "linearRgbDistanceAfter": 0,
+    "originalFaceVertexTintsPreserved": true,
+    "wristColorMatches": [
+      {
+        "index": 9,
+        "nearestMm": 0,
+        "target": [
+          0.58126,
+          0.402868,
+          0.267911
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.58126,
+          0.402868,
+          0.267911
+        ]
+      },
+      {
+        "index": 10,
+        "nearestMm": 0,
+        "target": [
+          0.581275,
+          0.402883,
+          0.26792
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.581275,
+          0.402883,
+          0.26792
+        ]
+      },
+      {
+        "index": 11,
+        "nearestMm": 0,
+        "target": [
+          0.581668,
+          0.40324,
+          0.268098
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.581668,
+          0.40324,
+          0.268098
+        ]
+      },
+      {
+        "index": 12,
+        "nearestMm": 0,
+        "target": [
+          0.581692,
+          0.403261,
+          0.268108
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.581692,
+          0.403261,
+          0.268108
+        ]
+      },
+      {
+        "index": 13,
+        "nearestMm": 0.958001,
+        "target": [
+          0.581273,
+          0.40288,
+          0.267918
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.581273,
+          0.40288,
+          0.267918
+        ]
+      },
+      {
+        "index": 14,
+        "nearestMm": 0.103057,
+        "target": [
+          0.58126,
+          0.402869,
+          0.267911
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.58126,
+          0.402869,
+          0.267911
+        ]
+      },
+      {
+        "index": 17,
+        "nearestMm": 2.22915,
+        "target": [
+          0.58169,
+          0.403259,
+          0.268109
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.58169,
+          0.403259,
+          0.268109
+        ]
+      },
+      {
+        "index": 18,
+        "nearestMm": 0.51009,
+        "target": [
+          0.581669,
+          0.40324,
+          0.268098
+        ],
+        "before": [
+          0.56,
+          0.37,
+          0.19
+        ],
+        "after": [
+          0.581669,
+          0.40324,
+          0.268098
+        ]
+      }
+    ]
+  },
+  "hair": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "textureBytesBefore": 39664,
+    "textureBytesAfter": 54733,
+    "edgeBlendWidthPixels": 8,
+    "meanAbsWrapEdgeDifferenceBefore": 4.134114583333333,
+    "meanAbsWrapEdgeDifferenceAfter": 0,
+    "changedPixels": 3397,
+    "meanAbsPixelChannelChange": 0.2616322835286458,
+    "vertexTintsChanged": 43,
+    "tintRange": [
+      0.88,
+      1
+    ],
+    "minFilterBefore": 9729,
+    "minFilterAfter": 9987,
+    "duplicatePositionTintContinuity": true,
+    "pngDecodeRoundTrip": true
+  },
+  "unchanged": [
+    "all positions, indices, normals, UVs, skin weights and joint hierarchy",
+    "body and eye primitive colors",
+    "eye and other atlases",
+    "original BIN bytes"
+  ],
+  "limitations": [
+    "Original sprite GIF was unavailable; skin matched to existing body palette, not a verified sprite color reference.",
+    "Hair tint and seam blend are inferred visual refinements. Mipmap behavior depends on the target importer.",
+    "No S2 rendering or visual equivalence established."
+  ],
+  "finalGitBlobSHA": "35722127b277160c081da52c1b6b7ca123d888e3",
+  "productionEnvironment": "ChatGPT internal JavaScript"
+}
