@@ -22,7 +22,7 @@ import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transforma
 import {SHARED_TERMINALS,originRankingCandidates,sharedTerminalCandidates,sharedTerminalSourceAudit} from './shared-terminal-targets.js?v=20261106-chort-separated-1';
 import {renderAcquisitionPaths} from './acquisition-paths.js?v=20261105-compact-supply-1';
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree} from './acquisition-condition-tree.js?v=20261105-compact-supply-1';
-import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261201-item-research-gates-1';
+import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=20261201-origin-chronology-1';
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';
@@ -1028,7 +1028,8 @@ function showBirthTech(profile){
   activeBirthViewer?.dispose();
   const origin=REPORT?.records?.find(r=>r.profileId===profile.id);
   activeBirthViewer=mountAcquisitionTechViewer(box,{
-    data:DATA,catalog:CATALOG,profile,name,rootLabel:origin?.name||name(profile.sourceId)
+    data:DATA,catalog:CATALOG,profile,name,rootLabel:origin?.name||name(profile.sourceId),
+    originSteps:origin?.candidates?.find(c=>c.id===activeCandidateId)?.steps||null
   });
   const button=$('#originDetails [data-expand-origin-tree]');
   if(button){button.textContent='테크뷰어 접기';button.setAttribute('aria-expanded','true');}
