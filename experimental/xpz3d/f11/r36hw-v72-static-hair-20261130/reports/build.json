@@ -1,0 +1,144 @@
+{
+  "version": "V72",
+  "sourceV69GitBlob": "f7006628c443c52fab68ade6b3cf446d93c152f7",
+  "bytes": 398664,
+  "triangles": 2092,
+  "triangleLimit": 2100,
+  "remainingTriangles": 8,
+  "vertices": 1108,
+  "joints": 63,
+  "animationCount": 0,
+  "hair": {
+    "verticesBefore": 40,
+    "verticesAfter": 44,
+    "removedBackfaces": 6,
+    "correctedRibbonNormals": 12,
+    "seamDuplicatedVertices": 4,
+    "correctedUVFaces": 6,
+    "beforeTopology": {
+      "triangles": 57,
+      "duplicateFaces": 6,
+      "nonManifoldEdges": 3,
+      "boundaryEdges": 9,
+      "windingConflicts": 0,
+      "degenerateFaces": 0
+    },
+    "afterTopology": {
+      "triangles": 51,
+      "duplicateFaces": 0,
+      "nonManifoldEdges": 0,
+      "boundaryEdges": 21,
+      "windingConflicts": 0,
+      "degenerateFaces": 0
+    },
+    "seams": [
+      {
+        "oldFace": 0,
+        "oldIndices": [
+          0,
+          1,
+          2
+        ],
+        "newIndices": [
+          40,
+          41,
+          2
+        ],
+        "uSpanBefore": 0.9166666455566883,
+        "uSpanAfter": 0.1666666865348816
+      },
+      {
+        "oldFace": 1,
+        "oldIndices": [
+          1,
+          3,
+          2
+        ],
+        "newIndices": [
+          41,
+          42,
+          2
+        ],
+        "uSpanBefore": 0.8333333134651184,
+        "uSpanAfter": 0.1666666865348816
+      },
+      {
+        "oldFace": 17,
+        "oldIndices": [
+          17,
+          0,
+          2
+        ],
+        "newIndices": [
+          17,
+          40,
+          2
+        ],
+        "uSpanBefore": 0.9166666455566883,
+        "uSpanAfter": 0.08333335444331169
+      },
+      {
+        "oldFace": 18,
+        "oldIndices": [
+          2,
+          3,
+          18
+        ],
+        "newIndices": [
+          2,
+          42,
+          43
+        ],
+        "uSpanBefore": 0.9583333134651184,
+        "uSpanAfter": 0.1666666865348816
+      },
+      {
+        "oldFace": 32,
+        "oldIndices": [
+          2,
+          18,
+          24
+        ],
+        "newIndices": [
+          2,
+          43,
+          24
+        ],
+        "uSpanBefore": 0.9583333134651184,
+        "uSpanAfter": 0.08333331346511841
+      },
+      {
+        "oldFace": 43,
+        "oldIndices": [
+          24,
+          18,
+          27
+        ],
+        "newIndices": [
+          24,
+          43,
+          27
+        ],
+        "uSpanBefore": 0.9166666865348816,
+        "uSpanAfter": 0.5
+      }
+    ],
+    "geometryTriangleSetUnchanged": true
+  },
+  "unchanged": [
+    "all five other primitives",
+    "joint hierarchy",
+    "inverse bind matrices",
+    "materials and textures",
+    "original BIN payload",
+    "hair geometric surface"
+  ],
+  "limitations": [
+    "No animation is embedded; S2 owns movement.",
+    "UV wrapping is repaired for hair texture's existing REPEAT sampler; appearance in native S2 is not yet checked.",
+    "Hair remains an open surface with legitimate boundary edges; no attempt to make it watertight.",
+    "GLB retains superseded hair accessor bytes for provenance; not a size-optimization pass."
+  ],
+  "finalGitBlobSHA": "5330746da0b4cd3fa1d2749afbe93141712cc5b9",
+  "productionEnvironment": "Internal JS execution, direct Git Data upload"
+}

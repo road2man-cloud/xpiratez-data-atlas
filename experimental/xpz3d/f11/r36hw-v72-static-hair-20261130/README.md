@@ -1,0 +1,3 @@
+# F11 V72 static hair repair (S2 owns animation)
+
+Production source: V69 static skinned GLB. No embedded animations. V70/V71 remain unchanged. Remove six redundant reverse-winding hair-ribbon faces (hair is already double-sided), repair ribbon normal orientation, and split the scalp's periodic U seams while preserving coordinates, colors, and bone weights. Correct stale hair triangle range metadata. All other primitives, rig and materials remain unchanged. Total: 2,092 triangles, 63 joints. Native S2 appearance and import are not tested. Reproduce: `node source/build.cjs V69.glb output/R36HW_F11_V72_STATIC_HAIR_2092.glb`.
