@@ -1,5 +1,6 @@
+import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope} from './soldiers/modern/normalized-career-replay-v11.js?v=11';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
-import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=8';
+import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
 import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261130-replayed-stats-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,completionSummaryText} from './branch-soldier-atlas-career-core.js?v=111-overcap-successors';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=49-economy';
@@ -109,9 +110,8 @@ const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sou
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
 const recordFor=r=>{const v=normalized?.rows?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
-const statusFor=r=>{const p=recordFor(r);return p?{kind:p.kind,repairs:p.repairChanges.length,reason:null}:tracker.state(r);};
-const tracker=createCareerReplayTracker({
- load:async r=>{
+const statusFor=r=>tracker.state(r);
+const loadOriginal=async r=>{
   if(r.originWitness){
    const w=r.originWitness;
    const bytes=new TextEncoder().encode(JSON.stringify({steps:w.steps,raw:w.raw,stats:w.stats,total:w.total,branches:w.branchChoices}));
@@ -124,8 +124,19 @@ const tracker=createCareerReplayTracker({
   const source=sourceOf(r);if(!source?.index)return null;
   const w=readResearchWitness(await indexLoad(source.index),r,metadata);
   return {actions:w.fullActions||w.actions,full:!!w.fullActions,contextual:!!w.fullActions};
+ };
+const tracker=createCareerReplayTracker({
+ load:async r=>{
+  const input=await loadOriginal(r);
+  if(!input)return input;
+  return {...input,row:r,saved:recordFor(r)};
  },
- replay:(actions,options)=>repairLogicalResearchRoute(actions,prepared(),options),
+ replay:(actions,options)=>{
+  const row=options.row;
+  const result=options.full!==false&&row?tryNormalizedCareer(options.saved,row,actions,prepared(),{replay:replayLogicalResearchRoute,contextual:options.contextual}):null;
+  const actual=result||repairLogicalResearchRoute(actions,prepared(),options);
+  return row&&options.full!==false?visibleCareerResult(actual,row):actual;
+ },
  onChange:(r,status)=>{
   for(const node of $('results').querySelectorAll('[data-chronology-key]'))if(node.dataset.chronologyKey===tracker.key(r)){
    node.textContent=describeCareerReplay(status);node.dataset.chronologyStatus=status.kind;node.title=status.reason||'';
@@ -147,11 +158,7 @@ const projectedRows=new Map();
 const projected=r=>{
  const k=tracker.key(r);
  if(projectedRows.has(k))return projectedRows.get(k);
- const saved=recordFor(r);
- if(saved&&(saved.kind==='repaired'||r.originWitness)){
-  const p=applyRepairProjection(r,{careerProjection:saved.projection,history:saved.actions.map(step=>({step}))});
-  if(p){projectedRows.set(k,p);return p;}
- }
+
  return r;
 };
 function applyRepairProjection(r,result){
@@ -165,9 +172,9 @@ async function replayVisible(list,f,generation){
  for(const r of list){
   if(generation!==viewGeneration)return;
   if(!canReplay(r))continue;
-  if(recordFor(r)||projectedRows.has(tracker.key(r)))continue;
+  if(projectedRows.has(tracker.key(r)))continue;
   const {status,result}=await tracker.resolve(r);
-  if(status.kind==='repaired'||r.originWitness&&status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
+  if(status.kind==='repaired'||status.kind==='replayed'){const p=applyRepairProjection(r,result);if(p)projectedRows.set(tracker.key(r),p);}
   if(generation!==viewGeneration)return;
   const node=[...$('results').children].find(n=>n.dataset.routeKey===r.key);
   if(node)node.replaceWith(displayRow(r,f));
@@ -177,8 +184,7 @@ async function replayVisible(list,f,generation){
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
  const status=canReplay(r)?statusFor(r):{kind:'unavailable'};
- if(status.kind==='replayed'&&!r.originWitness)return renderRow(r,f);
- if(status.kind==='replayed'&&r.originWitness&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
+ if(status.kind==='replayed'&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
  if(status.kind==='repaired'&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
  const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.chronologyStatus=status.kind;
  const td=el('td',originName(r.origin)+' · '+name(r.body)+' · '+describeCareerReplay(status));
@@ -215,12 +221,7 @@ async function showResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
  content.replaceChildren(el('p','재생 중…'));if(!dialog.open)dialog.showModal();
- let result,status;
- const saved=recordFor(r);
- if(saved){result=replayLogicalResearchRoute(saved.actions,prepared(),{contextual:true});
-  if(result.kind==='conditional-replayed'){result={...result,repairChanges:saved.repairChanges,scope:saved.kind==='repaired'?'repaired-ledger':result.scope};status=statusFor(r);}
- }
- if(!status)({result,status}=await tracker.resolve(r));
+ const {result,status}=await tracker.resolve(r);
  if(token!==dialogToken)return;
  content.replaceChildren();chronologyNotice(content,status);
  const host=el('section');content.append(host);
@@ -296,7 +297,7 @@ function updateSelection(){$('clearSelection').textContent='선택 해제 ('+sel
 function render(){
  if(!isActive())return;
  const f=filter(),all=rows.map(projected);
- const scoped=(f.routeStatus==='combined'?all.filter(r=>!r.birthOnly&&!r.missing):unifiedStatusRows(f.routeStatus==='all'?all.filter(r=>!r.complete):all,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
+ const scoped=all.filter((r,i)=>keepOriginalCompleteScope(rows[i],r,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
  const filtered=filterTable(scoped,f,context()),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
  const completeRows=f.maxView!=='all'&&!f.selectedOnly?repeatComparison.filter(rawCompleteRows):rawCompleteRows;
  const useFrontier=f.maxView!=='all'&&!f.selectedOnly&&!['birthMin','birthMax'].includes(f.metric)&&dir==='desc'&&(sort==='total'||statKeys.includes(sort));
