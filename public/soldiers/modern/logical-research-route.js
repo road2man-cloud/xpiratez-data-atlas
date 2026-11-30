@@ -73,22 +73,24 @@ export function researchClosureRisk(rules,id,future,{maxDepth=5,maxNodes=128}={}
  return [...hits.values()].reduce((sum,n)=>sum+n,0);
 }
 // Bounded combinations retain useful partial rewards in a single replay state.
-export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16}){
+export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16,rankChoices=(choices)=>choices,onAccepted=()=>{}}){
  let extraTrials=0;
  function search(depth){
-  if(stock()>=needed)return true;
+  const before=stock();
+  if(before>=needed)return true;
   if(exhausted())return false;
-  if(depth<maxDepth)for(const source of sources){
-   if(exhausted()||(depth>0&&extraTrials>=maxExtraTrials))break;
-   if(depth>0)extraTrials++;
-   const mark=checkpoint(),before=stock();
-   if(source()&&stock()>before&&search(depth+1))return true;
+  const choices=[...(depth<maxDepth?sources.map((run,index)=>({kind:'source',index,run})):[]),{kind:'finish',index:-1,run:finish}];
+  for(const choice of rankChoices(choices,depth,before)){
+   if(exhausted())break;
+   if(choice.kind==='source'&&depth>0&&extraTrials>=maxExtraTrials)continue;
+   if(choice.kind==='source'&&depth>0)extraTrials++;
+   const mark=checkpoint();
+   if(choice.run()&&(choice.kind==='finish'?stock()>=needed:stock()>before&&search(depth+1))){
+    onAccepted(choice,choices,depth,before,mark);return true;
+   }
    rollback(mark);
   }
-  if(exhausted())return false;
-  const mark=checkpoint();
-  if(finish()&&stock()>=needed)return true;
-  rollback(mark);return false;
+  return false;
  }
  return search(0);
 }
@@ -254,14 +256,22 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      if(stock()>=count)break;
     }
    };
+   const grants=arr(supply.researchGrants).slice(0,4);
+   const itemRoutes=itemOnlyEventIndex(data).filter(route=>route.items[item]>0).slice(0,8);
+   const fixedRoutes=fixedSpecimenEventRoutes(data,item).slice(0,8);
+   const sourceKeys=[
+    ...grants.map(x=>JSON.stringify(['research',x.research])),
+    ...itemRoutes.map(x=>JSON.stringify(['eventItem',x.event,x.script.script])),
+    ...fixedRoutes.map(x=>JSON.stringify(['eventResearch',x.research,x.event,x.script.script]))
+   ];
    const sources=[
-    ...arr(supply.researchGrants).slice(0,4).map(grant=>()=>{
+    ...grants.map(grant=>()=>{
      if(budget||visiting.has(grant.research)||active(grant.research))return false;
      if(!ensure(grant.research,depth+1))return false;
      collect(()=>true);
      return true;
     }),
-    ...itemOnlyEventIndex(data).filter(route=>route.items[item]>0).slice(0,8).map(route=>()=>{
+    ...itemRoutes.map(route=>()=>{
      if(budget||session.current().generatedEvents?.[route.event])return false;
      const script=route.script;
      if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
@@ -271,7 +281,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      collect(x=>x.sourceType==='event'&&x.source===route.event);
      return true;
     }),
-    ...fixedSpecimenEventRoutes(data,item).slice(0,8).map(route=>()=>{
+    ...fixedRoutes.map(route=>()=>{
      if(budget||visiting.has(route.research)||active(route.research)||session.current().disabled.has(route.research))return false;
      if(session.history().some(h=>h.step.type==='collectItemReward'&&h.step.receiptKey==='event:'+route.event))return false;
      const script=route.script;
@@ -284,7 +294,25 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     })
    ];
    const finish=()=>{
-   for(const recipe of arr(supply.manufacture).slice(0,6)){
+   if(stock()>=count)return true;
+   const recipes=arr(supply.manufacture).slice(0,6);
+   const purchase=specimenPurchase(data,item,count-stock());
+   const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
+   const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
+   for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
+    if(budget)break;
+    if(option.kind==='purchase'){
+     const n=session.history().length;
+     let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
+     const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
+     const funds=Math.max(0,purchase.cost-Number(w.funds||0));
+     if(ok&&purchase.research.every(active)){
+      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
+      if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     }
+     rollback(n);continue;
+    }
+    const recipe=option.recipe;
     if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
     const n=session.history().length,units=Math.ceil((count-stock())/recipe.quantity);
@@ -297,26 +325,17 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
     if(ok&&arr(recipe.requires).every(active)&&funds<=1000000000){
      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
-     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return true;
+     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     }
     rollback(n);
    }
-   if(stock()>=count)return true;
-   const purchase=specimenPurchase(data,item,count-stock());
-   if(purchase&&!budget){
-    const n=session.history().length;
-    let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
-    const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
-    const funds=Math.max(0,purchase.cost-Number(w.funds||0));
-    if(ok&&purchase.research.every(active)){
-     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
-     if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return true;
-    }
-    rollback(n);
-   }
-    return stock()>=count;
+   return stock()>=count;
    };
-   return combineSpecimenSources({stock,needed:count,checkpoint:()=>session.history().length,rollback,sources,finish,exhausted:()=>budget});
+   const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
+   const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
+   return combineSpecimenSources({stock,needed:count,checkpoint:()=>session.history().length,rollback,sources,finish,exhausted:()=>budget,
+    rankChoices:(choices,level,before)=>rankResearchChoices(choices,sourceChoiceKey(level,before),choiceBias,keyOf),
+    onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
   }finally{acquiring.delete(item);}
  }
  function supplies(rule,id){
