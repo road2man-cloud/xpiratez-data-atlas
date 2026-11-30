@@ -43,7 +43,7 @@ function eventLabel(e){
   return '무료 지급 대기 ('+topics+'종'+(e.sequential?' · 순차 지급':tickets!==topics?' · 추첨권 '+tickets+'개':' · 추첨')+' · '+(e.phase==='before-source'?'원천 완료 전':'원천 완료 후')+')';
  }
  if(e.kind==='auto-zero')return '자동 연구 완료';
- if(e.kind==='repeat')return '반복 연구 처리';
+ if(e.kind==='repeat')return '재연구 또는 발견 플래그 없는 연구 처리';
  return ({event:'이벤트 지급 연구 완료',mission:'임무 보상 연구 완료',free:'무료 지급 연구 완료',
   lookup:'연결 연구 완료','lab-after-free':'무료 지급 후 원천 연구 완료',research:'연구 완료'})[e.method]||'연구 완료';
 }

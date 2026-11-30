@@ -100,7 +100,7 @@ function grantResearch(world,id,data,method="research",options={}){
   // caller attests a complete same-base snapshot, and refuse truncated queues,
   // unknown active projects and random free-result chains.
   const autoNotes=[...sampleNotes];
-  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)})];
+  const chronology=[completionEvent(id,rule,{method:options.chronologyMethod||method,source:options.chronologySource||null,kind:result.nonDiscoveringRun===true?"repeat":result.repeatRun===true?"repeat":"complete",disables:result.repeatRun===true?[]:arr(rule?.disables),reenables:arr(rule?.reenables)})];
   let autoAssumed=false;
   const speculativeAuto=world.autoZeroScenario===true;
   if((world.autoZeroEvidence===true||speculativeAuto) && world.items!=null &&
@@ -142,7 +142,7 @@ function grantResearch(world,id,data,method="research",options={}){
         autoAssumed=true;
       }else for(const zero of chain.steps.slice(1)){
         autoAssumed=true;
-        chronology.push({...completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}),
+        chronology.push({...completionEvent(zero.id,data.researchRules[zero.id],{method:"auto-zero",source:zero.queuedBy||id,kind:zero.kind==="revisited-zero"||zero.kind==="non-discovering-zero"?"repeat":"auto-zero",conditional:true,disables:arr(zero.disables),reenables:arr(zero.reenables)}),
           disabledWhenPopped:zero.disabledWhenPopped===true});
         autoNotes.push("조건부 자동 연구 큐(엔진 실행 미검증): "+zero.id+
           " ← "+zero.queuedBy+(zero.disabledWhenPopped?" (큐 처리 시 폐쇄)":""));

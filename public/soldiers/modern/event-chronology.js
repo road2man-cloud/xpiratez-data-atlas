@@ -256,13 +256,14 @@ export function researchStep(state,id,rules={},options={}){
       state:{...state,researched:completed,disabled},
       randomFreeCandidates:candidates(),unlocked:arr(rule.unlocks)};
   }
-  completed.add(id);
+  // OXCE addFinishedResearch does not mark a repeatable source discovered.
+  if(!rule.repeatable)completed.add(id);
   for(const drop of arr(rule.disables)){
     completed.delete(drop);
     disabled.add(drop);
   }
   for(const enable of arr(rule.reenables))disabled.delete(enable);
-  return {kind:"applied",reason:[],state:{...state,researched:completed,disabled},
+  return {kind:"applied",reason:[],nonDiscoveringRun:rule.repeatable===true,state:{...state,researched:completed,disabled},
     randomFreeCandidates:candidates(),
     unlocked:arr(rule.unlocks)};
 }

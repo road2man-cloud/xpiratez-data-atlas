@@ -73,8 +73,8 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
     reason:"원천 연구가 현재 폐쇄됨",steps:[]};
   if(st.researched.has(sourceId)&&opts.allowDiscoveredSource!==true)return {kind:"already-researched",source:sourceId,
     reason:"원천 연구가 이미 완료됐으므로 새로운 자동 연구를 소급 지급하지 않습니다. 재실행/보호 해금은 별도 검증 필요",steps:[]};
-  if(source.repeatable)return {kind:"unverified",source:sourceId,
-    reason:"반복 연구는 OXCE의 기존 발견·보호 해금 처리와 다르므로 자동 완료 경로를 추정하지 않습니다",steps:[]};
+  // SavedGame::addFinishedResearch tests the original source repeatable flag
+  // for every queued entry, not the individual queued rule.
   // The source completion is assumed, not proven by this diagnostic.
   const verifiedInventory=opts.inventoryKnown===true;
   const verifiedFunctions=opts.functionsKnown===true;
@@ -106,8 +106,7 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
     const alreadyDiscovered=st.researched.has(id);
     const hasProtected=hasPendingProtectedUnlock(id,rules,st);
     if(!alreadyDiscovered){
-      st.researched.add(id);
-      includeSource(id);
+      if(!source.repeatable){st.researched.add(id);includeSource(id);}
       for(const disabled of arr(rule.disables)){
         st.researched.delete(disabled);st.disabled.add(disabled);
       }
@@ -115,7 +114,7 @@ export function inspectAutoZeroCascade(data,sourceId,initial={},opts={}){
     // Re-enables are processed even when a discovered topic is revisited.
     for(const reenabled of arr(rule.reenables))st.disabled.delete(reenabled);
     steps.push({id,kind:id===sourceId?"assumed-source":
-      alreadyDiscovered?"revisited-zero":"auto-zero",
+      alreadyDiscovered?"revisited-zero":source.repeatable?"non-discovering-zero":"auto-zero",
       queuedBy:i===1?null:held.has(id)?held.get(id):null,
       disabledWhenPopped,disables:alreadyDiscovered?[]:arr(rule.disables),
       reenables:arr(rule.reenables),
