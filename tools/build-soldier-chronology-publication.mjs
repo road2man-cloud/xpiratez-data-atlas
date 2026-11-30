@@ -184,7 +184,15 @@ for(const r of eligible){
 // A deterministic research failure is not a fresh route on the same engine.
  // Retry it after a changed fingerprint; allow explicit retry for investigation.
  const retryFailed=process.env.ATLAS_NORMALIZE_RETRY_FAILED==='1';
- const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||attempts[r.key].kind==='unavailable'&&(attempts[r.key].tries||0)<2));
+ // Revisit existing Ogre failures once under the corrected admission path.
+ // A finite retry limit avoids consuming every subsequent batch on the
+ // same unresolved witness; a new engine fingerprint still resets failures.
+ const boundedRetry=r=>{
+  const a=attempts[r.key];
+  if(!a||(a.tries||0)>=2)return false;
+  return a.kind==='unavailable'||priority(r)===0&&['unresolved','projectionMismatch'].includes(a.kind);
+ };
+ const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||boundedRetry(r)));
  summary.sameEngineDeferred=eligible.length-Object.keys(rows).length-Object.keys(carryover).length-pending.length;
 // Prioritize representatives that players actually compare, across every
 // origin/final-body pair, rather than exhausting hundreds of Ogre variants.
