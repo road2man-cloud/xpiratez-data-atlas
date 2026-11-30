@@ -2,15 +2,15 @@ import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
-import {specimenPurchase,indexedFiniteSupply} from './specimen-supply.js?v=20261130-supply-2';
+import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-map-condition-1';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-event-receipt-2';
+import {newForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-map-condition-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
-import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js';
+import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js?v=20261201-map-condition-1';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 // Retain established input/reverse priorities, then diversify large sets.
 // At most 120 unique permutations; all orders are available for <=5 gates.
@@ -284,7 +284,7 @@ export function produceLogicalResearchRoute(target,data,options={}){
  return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[]}={}){
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -465,10 +465,31 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
   }finally{acquiring.delete(item);}
  }
+ // A map-supported route remains an external item assumption and spends
+ // the same external-unit budget. Only add it after the indexed mission
+ // gates have been established in this continuous campaign.
+ function assumeMapSample(item,count){
+  if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+count>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
+  const start=session.history().length;
+  acquiring.add(item);
+  try{
+   for(const route of mapSpecimenRoutes(data,item,count,session.current().month||0).slice(0,8)){
+    rollback(start);if(budget)break;
+    if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
+    if(Number(session.current().items[item]||0)>=count)return true;
+    const w=session.current(),next=mapSpecimenRoutes(data,item,count,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence));
+    if(!next)continue;
+    if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
+    if(append({type:'externalInputs',items:{[item]:count},functions:[],funds:0,assumption:true,
+     reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return true;
+   }
+   rollback(start);return false;
+  }finally{acquiring.delete(item);}
+ }
  function supplies(rule,id){
   const sample=rule.needItem?(rule.neededItem||id):null;
   if(sample&&!(Number(session.current().items[sample])>=1)){
-   acquireSample(sample,1);
+   if(!acquireSample(sample,1)&&Number(session.current().items[sample]||0)<1)assumeMapSample(sample,1);
   }
   const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
   if(sample&&!(Number(w.items[sample])>=1)){if(requireAcquiredSpecimens){record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);return false;}if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
@@ -732,7 +753,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
    }
    // Reuse a source-backed sequence only in the same continuous campaign.
    const seed=!preferred&&RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[id]:null;
-   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit});
+   const usable=!!seed&&initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence});
    const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
    let heldSeed=false;
    const trySeed=(allowConflict=false)=>{
@@ -760,11 +781,11 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
 // Initial multi-goal seeds must obey the same specimen policy as a
 // single-goal route. Prefer fresh acquisition over retaining an avoidable
 // external item assumption; finite-only stock must never be injected.
-export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=false,maxExternalUnits=Infinity}={}){
+export function initialGroupSeedAllowed(seed,data,{requireAcquiredSpecimens=false,maxExternalUnits=Infinity,preferMapLootEvidence=false}={}){
  if(!Array.isArray(seed?.steps))return false;
  const history=seed.steps.map(step=>({step})),review=reviewSeedSupply(history,data,indexedFiniteSupply);
  const limit=requireAcquiredSpecimens?0:Math.max(0,maxExternalUnits);
- return review.externalUnits<=limit&&review.upgradeableUnits===0;
+ return review.externalUnits<=limit&&review.upgradeableUnits===0&&(!preferMapLootEvidence||!hasUnconditionedMapSpecimen(history,data));
 }
 export function researchLookaheadTopics(data,targets,initial=[],{includeInbound=true,maxNodes=256,methodIndex=researchMethodIndex,reverse=null}={}){
  const rules=data.researchRules||{},future=new Set(initial),seen=new Set(),queue=[];
@@ -965,6 +986,12 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCand
  return result;
 }
 
+function hasUnconditionedMapSpecimen(history,data){
+ return history.some(({step})=>step?.type==='externalInputs'&&!step.mapLootEvidence&&Object.entries(step.items||{}).some(([id,n])=>mapSpecimenRoutes(data,id,n).length));
+}
+function mapConditionedUnits(history){
+ return history.reduce((n,{step})=>n+(step?.type==='externalInputs'&&step.mapLootEvidence?Number(step.items?.[step.mapLootEvidence.item]||0):0),0);
+}
 export function preferAcquiredResearchRoute(baseline,data,run){
  if(data.meta?.mod?.version!=='v.o2'||baseline.kind!=='conditional-replayed')return baseline;
  const initial=reviewSeedSupply(baseline.history,data,indexedFiniteSupply);
@@ -984,8 +1011,20 @@ export function preferAcquiredResearchRoute(baseline,data,run){
    selected=partial;remaining=pr.externalUnits;
   }
  }
- return {...selected,specimenSearch:{attempted:true,selected:selected!==baseline,initialUnits:initial.externalUnits,remainingUnits:remaining,
-  reason:remaining?strict.reason||'외부 표본 없이 승인된 경로 미발견':null,partialAttempted:!!partial}};
+ // When direct acquisition is unresolved, prefer a source-conditioned
+ // recovery assumption over an unlocated specimen, without reducing its
+ // external unit count. Retry only if a concrete fixed placement is indexed.
+ let mapEvidenceSearch=null;
+ if(remaining&&hasUnconditionedMapSpecimen(selected.history,data)){
+  const candidate=run({requireAcquiredSpecimens:false,maxExternalUnits:remaining,partial:true,preferMapLootEvidence:true});
+  const review=reviewSeedSupply(candidate.history,data,indexedFiniteSupply);
+  const before=mapConditionedUnits(selected.history),after=mapConditionedUnits(candidate.history);
+  const improved=candidate.kind==='conditional-replayed'&&review.firstFiniteAt===null&&review.externalUnits<=remaining&&after>before;
+  if(improved){selected=candidate;remaining=review.externalUnits;}
+  mapEvidenceSearch={attempted:true,selected:improved,conditionedUnits:improved?after:before};
+ }
+ return {...selected,specimenSearch:{attempted:true,selected:remaining<initial.externalUnits,initialUnits:initial.externalUnits,remainingUnits:remaining,
+  reason:remaining?strict.reason||'외부 표본 없이 승인된 경로 미발견':null,partialAttempted:!!partial},...(mapEvidenceSearch?{mapEvidenceSearch}:{})};
 }
 export function getLogicalResearchRoute(data,id,catalog=null){
  const cache=routeCache(data,catalog);
@@ -1684,6 +1723,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(external.length){
   const warning=el(host,'p','실물 표본·재료 확보 미해결: '+external.map(x=>'#'+x.index+' '+name(x.id)+' ('+x.id+') ×'+x.count).join(' / ')+'. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.');
   warning.className='warning';
+  if(result.mapEvidenceSearch?.selected)el(host,'p','지도·임무 조건을 시간순으로 연결한 표본 '+result.mapEvidenceSearch.conditionedUnits+'개 · 회수는 여전히 외부 가정입니다. 각 확보 단계의 처리 근거를 확인하세요.');
   if(result.specimenSearch?.selected)el(host,'p','공급 경로 개선: 외부 실물 확보 가정 '+result.specimenSearch.initialUnits+'개 → '+result.specimenSearch.remainingUnits+'개. 아직 남은 가정은 위에 표시했습니다.');
   if(result.specimenSearch?.attempted)el(host,'p','외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.');
  }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');

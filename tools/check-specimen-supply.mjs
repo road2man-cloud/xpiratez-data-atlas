@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {specimenPurchase,applySpecimenPurchase,indexedFiniteSupply} from '../public/soldiers/modern/specimen-supply.js';
+import {specimenPurchase,applySpecimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,checkMapSpecimenAssumption} from '../public/soldiers/modern/specimen-supply.js';
 const data={itemSupply:{S:{exists:true,buyCost:20,generalRequires:['A'],buyRequires:['B'],buyRequiresBaseFunc:['F'],buyRequirements:[]},
  T:{exists:true,buyCost:0,eventGrants:[{event:'E',grants:[{mode:'everyMulti',count:3}],scriptIds:['SCRIPT'],scriptRoutes:[{script:'SCRIPT',mode:'oneTimeSequential'}]}]}},researchRules:{}};
 const world={researched:new Set(['A','B']),disabled:new Set(),baseFunctions:new Set(['F']),items:{S:1},funds:100};
@@ -13,3 +13,18 @@ assert.equal(specimenPurchase(data,'T',1),null);
 assert.equal(indexedFiniteSupply(data,'T').cap,3);
 assert.equal(indexedFiniteSupply(data,'S'),null);
 console.log('PASS specimen store gates, stock, cost and finite event evidence');
+
+const mapData={itemSupply:{I:{exists:true,mapLoot:{sources:[{terrain:'T',block:'B',placement:'fixedOnBlock',count:2,missionPaths:[{deployment:'D',mission:'M',script:'S',executionOdds:75,firstMonth:1,lastMonth:5,monthWeights:[{month:2,weight:100},{month:4,weight:20}],researchPositive:['A'],researchNegative:['C'],itemPositive:[],itemNegative:[]}]}]}}}};
+const route=mapSpecimenRoutes(mapData,'I',2,0)[0];assert.equal(route.evidence.month,2);
+assert.equal(mapSpecimenRoutes(mapData,'I',2,3)[0].evidence.month,4);
+assert.equal(mapSpecimenRoutes(mapData,'I',3,0).length,0);
+assert.equal(mapSpecimenRoutes(mapData,'I',1,5).length,0);
+const mapWorld={...world,month:2,otherItems:{}};
+const action={type:'externalInputs',items:{I:2},assumption:true,reason:'fixture',mapLootEvidence:route.evidence};
+assert(checkMapSpecimenAssumption(mapWorld,action,mapData).ok);
+assert(!checkMapSpecimenAssumption({...mapWorld,month:3},action,mapData).ok);
+assert(!checkMapSpecimenAssumption({...mapWorld,researched:new Set(['A','C'])},action,mapData).ok);
+assert(!checkMapSpecimenAssumption({...mapWorld,disabled:new Set(['A'])},action,mapData).ok);
+assert(!checkMapSpecimenAssumption(mapWorld,{...action,items:{I:3}},mapData).ok);
+assert(!checkMapSpecimenAssumption(mapWorld,{...action,mapLootEvidence:{...route.evidence,block:'OTHER'}},mapData).ok);
+console.log('PASS map specimen assumptions remain bounded by exact indexed mission conditions');

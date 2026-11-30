@@ -59,3 +59,45 @@ export function indexedFiniteSupply(data,item){
  }
  memo.set(item,result);return result;
 }
+
+// A fixed map placement is evidence for a CONDITIONAL recovery assumption,
+// not an executed mission or a reward. Old indexes omit zero-weight buckets,
+// so only explicitly recorded positive months are used, never extrapolated.
+const mapKeys=['item','terrain','block','deployment','mission','script'];
+export function mapSpecimenRoutes(data,item,count,currentMonth=0){
+ if(!valid(count)||!Number.isSafeInteger(currentMonth)||currentMonth<0)return [];
+ const out=[],seen=new Set(),s=data.itemSupply?.[item];
+ if(!s?.exists)return out;
+ for(const source of list(s.mapLoot?.sources)){
+  if(source.placement!=='fixedOnBlock'||!valid(source.count)||source.count<count)continue;
+  for(const path of list(source.missionPaths)){
+   const evidence={item,terrain:source.terrain,block:source.block,deployment:path.deployment,mission:path.mission,script:path.script};
+   if(mapKeys.some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
+   if(!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)continue;
+   const first=path.firstMonth??0,last=path.lastMonth??-1;
+   if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))continue;
+   const month=list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b)[0];
+   if(month===undefined)continue;
+   const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
+   if(fields.some(k=>path[k]!=null&&(!Array.isArray(path[k])||path[k].some(id=>typeof id!=='string'||!id))))continue;
+   const row={evidence:{...evidence,month},...Object.fromEntries(fields.map(k=>[k,list(path[k])]))};
+   const key=JSON.stringify(row);if(!seen.has(key)){seen.add(key);out.push(row);}
+  }
+ }
+ return out.sort((a,b)=>a.evidence.month-b.evidence.month);
+}
+export function sameMapSpecimenSource(a,b){
+ return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k]);
+}
+export function checkMapSpecimenAssumption(world,step,data){
+ const e=step.mapLootEvidence,entries=Object.entries(step.items||{});
+ if(!e||step.assumption!==true||entries.length!==1||entries[0][0]!==e.item||e.month!==world.month||world.pendingFree)
+  return {ok:false,reason:'지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치'};
+ const count=entries[0][1];
+ const active=id=>world.researched.has(id)&&!world.disabled.has(id);
+ const has=id=>own(world.items,id)>0||own(world.otherItems,id)>0;
+ const routes=mapSpecimenRoutes(data,e.item,count,world.month).filter(x=>sameMapSpecimenSource(x.evidence,e)&&x.evidence.month===e.month);
+ const route=routes.find(x=>x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||world.otherItems!=null&&!x.itemNegative.some(has)));
+ if(!route)return {ok:false,reason:'지도 표본 출처·수량·임무 연구/아이템 조건 미충족'};
+ return {ok:true,notes:['색인 임무 조건: '+e.deployment+' / '+e.script+' · '+e.month+'개월 · '+e.terrain+' / '+e.block,'지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증']};
+}
