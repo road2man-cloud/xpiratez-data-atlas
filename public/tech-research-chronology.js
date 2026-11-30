@@ -32,7 +32,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
  let started=false;
  panel.addEventListener('toggle',async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261130-tech-chronology-1');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();const recipe=source.recipes?.[recipeId];
    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');
@@ -41,10 +41,10 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,id
   if(!panel.isConnected)return;
   if(!goals.length){output.dataset.logicalResearchStatus='no-research-required';output.textContent='직접 요구 연구 없음 · 재료·시설 조건은 별도입니다.';return;}
   if(goals.some(id=>!source.data.researchRules?.[id]))throw Error('미색인 연구 ID: '+goals.filter(id=>!source.data.researchRules?.[id]).join(', '));
-  const data=source.catalog?engine.prepareForwardData(source.data,source.catalog):source.data;
-  let result=kind==='research'?engine.produceLogicalResearchRoute(goals[0],data):engine.produceLogicalResearchGroups([{label:'제조식 동시 활성 연구 요구',ids:goals}],data);
-  if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,data,goals);
-  engine.renderLogicalResearchRoute(output,{...result,scope:kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,data.researchRules);
+  const {result:sharedResult,rules}=kind==='research'?engine.getLogicalResearchRoute(source.data,goals[0],source.catalog||null):engine.getLogicalResearchGroups(source.data,[{label:'제조식 동시 활성 연구 요구',ids:goals}],source.catalog||null);
+  let result=sharedResult;
+  if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,source.data,goals);
+  engine.renderLogicalResearchRoute(output,{...result,scope:kind==='manufacture'?'manufacture-research-gates':result.scope},source.name,rules);
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
  });
  return panel;
