@@ -63,8 +63,11 @@ for(const [id,p] of Object.entries(db.profiles)){
 }
 const html=fs.readFileSync("public/soldiers/modern/index.html","utf8");
 const js=fs.readFileSync("public/branch-soldier-results.js","utf8");
-assert(html.includes('id="registryCoverage"'));
-assert(html.includes('minDepth=5#integratedCaps'));
+// The retired coverage panel and integratedCaps anchor are not the primary UI.
+assert(html.includes('id="originMaxima"'));
+assert(html.includes('id="originTable"'));
+assert(html.includes('id="minDepth"'));
+assert(html.includes('id="routeResearchDialog"'));
 assert(js.includes('id="bsMinDepth"'));
 assert(js.includes('bsBudgetCheckpoints'));
 assert(js.includes('bsParetoMode'));
