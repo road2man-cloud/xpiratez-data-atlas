@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
 const names={lab:'연구실 후보',repeat:'반복 연구 후보',event:'이벤트 지급 가정',mission:'임무 승리 지급 가정',free:'즉시 무료 연구 지급'};
-let data,index,session,catalog,canonicalBusy=false,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null,coverage=new Map();
+let data,rawResearchData,index,session,catalog,canonicalBusy=false,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null,coverage=new Map();
 const branches=new Map();let branchSerial=0;
 const targetParam=new URL(location.href).searchParams.get('target');
 const name=id=>catalog.names?.[id]||id;
@@ -151,7 +151,8 @@ async function runCanonicalTarget(value,{initial=false}={}){
  setMessage('공통 순방향 연구경로 계산 중: '+label(id));
  await new Promise(resolve=>setTimeout(resolve,0));
  try{
-  const {result}=getLogicalResearchRoute(data,id);
+  // Match research detail input and catalog, rather than a separately prepared cache entry.
+  const {result}=getLogicalResearchRoute(rawResearchData,id,catalog);
   const next=newForwardSession(data);
   let failure=null;
   for(const {step} of result.history||[]){
@@ -218,7 +219,7 @@ function showTargets(){
 }
 async function init(){
   const [raw,cat]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),loadRuntime('../../data/soldier-source-catalog.json')]);
-  catalog=cat;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
+  catalog=cat;rawResearchData=raw;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
   const liveBranchHost=document.createElement('section');liveBranchHost.id='live-branch-controls';
   $('canonical-research-root-tree').after(liveBranchHost);
   $('controls').hidden=false;render();setMessage('2.1 연구 재생 원본 출처 해시 일치. 시작 상태는 연구 0개의 조건부 모형입니다.');
