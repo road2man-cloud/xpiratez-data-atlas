@@ -1,4 +1,4 @@
-import {kinds,sources,toRecords,target,find,related} from './branch-soldier-atlas-search-core.js';
+import {kinds,sources,toRecords,target,find,related} from './branch-soldier-atlas-search-core.js?v=20261202-training-stock-2';
 const root=new URL('./',import.meta.url);
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
