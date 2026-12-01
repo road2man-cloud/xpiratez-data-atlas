@@ -46,7 +46,7 @@ export function target(record){
  switch(record.kind){
   case 'soldier':return 'soldiers/modern/?q='+id+'#originMaxima';
   case 'origin':return 'soldiers/modern/?profile='+id+'&group=origin#originMaxima';
-  case 'training':return 'soldiers/modern/?training='+id;
+  case 'training':return 'soldiers/modern/?training='+id+'&trainingDetail='+id;
   case 'research':return 'research-v2/?id='+id;
   case 'item':return 'items-v2/?id='+id;
   case 'manufacture':return 'manufacture-v2/?id='+id;
