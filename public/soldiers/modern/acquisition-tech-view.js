@@ -23,8 +23,12 @@ export function acquisitionResearchRequest(profile,{script=null,steps=null}={}){
   const recruitment=script||!Array.isArray(steps)?-1:steps.findIndex(a=>a?.type==='recruit'&&a.profile===profile.id);
   if(recruitment>=0)return {mode:'ledger',actions:steps.slice(0,recruitment+1)};
   const ids=[...new Set([...list(profile.requires),...list(script?.researchPositive)])];
+  // For an event, possession in the modeled base is sufficient but not
+  // necessary for the engine's all-base/craft item trigger. Do not claim
+  // event occurrence or interpret trigger possession as consumed material.
+  const items=profile.sourceType==='event'?Object.fromEntries(list(script?.itemPositive).map(id=>[id,1])):(profile.acquisitionRequiredItems||{});
   return {mode:'gates',ids,blocked:[...new Set(list(script?.researchNegative))],
-    items:profile.sourceType==='event'?{}:(profile.acquisitionRequiredItems||{}),
+    items,
     eventWindow:script?{firstMonth:script.firstMonth??null,lastMonth:script.lastMonth??null,executionOdds:script.executionOdds??null,mode:script.mode??null,monthWeights:script.monthWeights,
       ...(['oneTimeSequential','oneTimeRandom'].includes(script.mode)?{eventId:script.eventId||profile.sourceId,oneTimeEarlier:list(script.oneTimeEarlier)}:{})}:null,
     script:script?.script||null,chooseEvent:profile.sourceType==='event'&&!script};
@@ -41,15 +45,17 @@ export function acquisitionBlockedResearch(history,blocked){
 }
 function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,name,cache}){
   const request=acquisitionResearchRequest(profile,{script,steps});
-  const key=JSON.stringify([profile.id,request.mode,request.script||null]);
+  // Cache the exact request, including the chosen ledger and all script gates.
+  const key=JSON.stringify([profile.id,request]);
   const section=document.createElement('section');section.dataset.birthResearchChronology=request.mode;
   const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(profile.sourceId)||profile.sourceId)+' · 시간순 연구경로';section.append(h);
   const note=document.createElement('p');note.className='tech-adapter-notice';
   note.textContent=request.mode==='ledger'?'선택된 병종 원장을 모집 시점까지 같은 캠페인에서 재생합니다. 표본·이벤트·시설 가정은 원장에 보존됩니다.':
     request.chooseEvent?'공통 직접 연구 요구만 같은 상태에서 재생합니다. 아래 원본 조건에서 개별 이벤트 스크립트를 선택하면 그 분기의 추가 연구를 함께 계산합니다.':
-    '선택한 출생 방법의 직접 연구 요구를 같은 상태에서 재생합니다. 실제 모집·시설·실물·월·확률 조건은 아래 원본 조건을 확인하세요.';
+    '선택한 출생 방법의 연구·명시 실물 및 월 조건을 같은 상태에서 재생합니다. 이벤트 실물은 모형 기지 보유 조건으로 확인하며, 실제 모집·다른 트리거·시설·확률·소비는 별도입니다.';
   section.append(note);
   const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
+  if(request.chooseEvent){output.dataset.logicalResearchStatus='unresolved';output.textContent='출생 이벤트 스크립트를 선택하거나 색인된 원장을 연결해야 합니다. 공통 연구만으로 이 출생 경로를 충족했다고 판정하지 않습니다.';return;}
   if(request.mode==='gates'&&!request.ids.length&&!request.eventWindow&&!request.blocked.length&&!Object.keys(request.items||{}).length){
     output.dataset.logicalResearchStatus='no-direct-gates';
     output.textContent='이 선택에 기록된 직접 연구 요구 없음 · 실제 획득 또는 이벤트 발생을 입증하지 않습니다.';
@@ -60,7 +66,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=20261201-shared-chronology-r154').then(engine=>{
+      const promise=import('./logical-research-route.js?v=20261201-birth-gates-1').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
@@ -80,9 +86,31 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   };
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(run,0));else run();
 }
+// Direct entry point for the existing comparison table and birth viewer.
+export function mountProfileResearchChronology(host,{profile,steps=null,script=null,data,catalog,name=x=>x,cache=new Map()}){
+ if(!profile||!data?.researchRules||!catalog)throw Error('병종 출생 원본 또는 2.1 연구 색인 누락');
+ const request=acquisitionResearchRequest(profile,{script,steps});
+ if(request.mode==='ledger'||script||profile.sourceType!=='event'){
+  mountBirthResearch(host,{profile,script,steps,data,catalog,name,cache});return;
+ }
+ const scripts=list(profile.acquisitionEventScripts).filter(s=>s&&typeof s.script==='string'&&s.script);
+ if(!scripts.length){mountBirthResearch(host,{profile,data,catalog,name,cache});return;}
+ const label=document.createElement('label');label.textContent='출생 이벤트 대안 (OR · 한 번에 한 경로) ';
+ const select=document.createElement('select');select.setAttribute('aria-label','출생 이벤트 대안');
+ if(scripts.length>1){const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='이벤트 대안을 선택하세요';select.append(placeholder);}
+ scripts.forEach((s,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=(i+1)+'. '+(name(s.script)||s.script)+' ['+s.script+']';select.append(option);});
+ const body=document.createElement('div');label.append(select);host.append(label,body);
+ const render=()=>{body.replaceChildren();if(select.value===''){body.dataset.logicalResearchStatus='awaiting-event-choice';body.textContent='서로 다른 이벤트 조건을 합치지 않습니다. 대안을 선택하면 공통 시간순 경로를 표시합니다.';return;}
+  delete body.dataset.logicalResearchStatus;
+  const chosen=scripts[Number(select.value)];
+  if(!chosen){body.dataset.logicalResearchStatus='unresolved';body.textContent='미해결: 선택 이벤트 색인 없음';return;}
+  mountBirthResearch(body,{profile,script:chosen,data,catalog,name,cache});
+ };
+ select.addEventListener('change',render);select.value=scripts.length===1?'0':'';render();
+}
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-shared-chronology-r154');
+  const engine=await import('./logical-research-route.js?v=20261201-birth-gates-1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
@@ -109,7 +137,7 @@ function mountMethodResearch(host,request,adapter,name){
   const n=++generation,choice=alternatives[Number(select?.value||0)],window=choice?.eventWindow||request.eventWindow;
   output.dataset.logicalResearchStatus='loading';output.textContent='공통 연구경로 생성 중…';
   Promise.resolve().then(async()=>{
-   const engine=await import('./logical-research-route.js?v=20261201-shared-chronology-r154');
+   const engine=await import('./logical-research-route.js?v=20261201-birth-gates-1');
    const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
    if(!output.isConnected||generation!==n)return;
    const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window,items:request.items}],null);
@@ -481,7 +509,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
       const source=sourceNode?list(data.profiles).find(p=>p.id===sourceNode.id.slice('BIRTH_SOURCE:'.length)):profile;
       const script=source&&path[focusedStage-1]?.id==='BIRTH_EVENT:'+source.sourceId?focused.sourceScript:null;
       if(source&&!source.traceTarget&&(focused===root&&profile||focused===sourceNode||script)){
-        mountBirthResearch(selectedEl,{profile:source,script,steps:focused===root&&source===profile?originSteps:null,data,catalog,name:chronologyName,cache:birthChronologyCache});
+        mountProfileResearchChronology(selectedEl,{profile:source,script,steps:focused===root&&source===profile?originSteps:null,data,catalog,name:chronologyName,cache:birthChronologyCache});
       }
     }
     const proof=shell.querySelector('[data-tech-original]');
