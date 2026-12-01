@@ -1699,11 +1699,26 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      const result=produce(id,order.filter(x=>x!==id&&!active(x)));
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
-    if(ok&&!session.current().pendingFree&&needsLabSupplies(step)){
-     const result=produceLogicalResearchRoute(step.id,data,{labSupplyGoal:step.id,preferOpen:[...new Set([...future,...order])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-lab-supply',i]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
-     attempts+=result.attempts||0;visits+=result.visits||0;
-     points.push(...(result.choicePoints||[]));
-     ok=result.kind==='conditional-replayed';if(!ok)last=result.reason;
+    // A supply route can consume a specimen or close an already established
+    // lab dependency. Reconcile both in the same forward session, bounded
+    // by the existing shared search budget. Never execute the original lab
+    // action in this preparation loop.
+    for(let pass=0;ok&&!session.current().pendingFree&&pass<3;pass++){
+     if(needsLabSupplies(step)){
+      if(exhausted()){ok=false;last='연구 표본 확보 탐색 한도';break;}
+      const result=produceLogicalResearchRoute(step.id,data,{labSupplyGoal:step.id,preferOpen:[...new Set([...future,...order])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-lab-supply',i,pass]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+      attempts+=result.attempts||0;visits+=result.visits||0;
+      points.push(...(result.choicePoints||[]));
+      ok=result.kind==='conditional-replayed';if(!ok){last=result.reason;break;}
+     }
+     // Only simultaneous ordinary lab alternatives can be re-established
+     // as a set. Repeat and reenable triggers retain their original rules.
+     if(labJoint&&order.some(id=>!active(id))){
+      const result=repairJointResearchGates(order,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
+      ok=result.ok;if(!ok){last=result.reason;break;}
+     }
+     if(!needsLabSupplies(step)&&(!labJoint||order.every(active)))break;
+     if(pass===2){ok=false;last='연구 표본과 선행 연구 동시 확보 미해결';}
     }
     // Biases are preferences, not asserted state changes. The actual
     // producer, original action retry and full ledger replay still decide.
@@ -1741,7 +1756,11 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   if(!repaired){rollback(n);return output("선행 연구 보충 후에도 원본 행동 미해결: "+last,direct.reason);}
   processed++;
  }
- if(session.current().pendingFree&&!fillMissingAwards(actions.length))return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
+ for(let chain=0;session.current().pendingFree&&chain<16;chain++){
+  const before=session.history().length;
+  if(!fillMissingAwards(actions.length)||session.history().length<=before)break;
+ }
+ if(session.current().pendingFree)return output("마지막 무료 연구 지급 미해결: "+session.current().pendingFree.source);
  const result=output();
  const replay=replayLogicalResearchRoute(result.repairActions,data,{contextual});
  return replay.kind==="conditional-replayed"?{...result,history:replay.history,activeResearch:replay.activeResearch,careerProjection:replay.careerProjection}:{...result,kind:"unresolved",history:replay.history,activeResearch:replay.activeResearch,careerProjection:null,failedAt:replay.failedAt,reason:replay.reason};
