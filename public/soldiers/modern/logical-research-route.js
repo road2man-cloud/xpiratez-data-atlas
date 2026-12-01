@@ -2179,11 +2179,13 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.legacyEventReplayWarning)el(host,'p','구버전 이벤트 상세 연결 미해결: '+result.legacyEventReplayWarning);
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
- if(result.scope==='manufacture-research-gates')el(host,'p','제조식이 요구하는 연구를 동일한 연구 상태에서 순차 활성화했습니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');
+ if(result.scope==='manufacture-research-gates')el(host,'p','제조식의 연구 요구를 동일한 상태에서 순차 검사합니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');
+ const manufactureStock=result.scope==='manufacture-stock-gates';
+ if(manufactureStock)el(host,'p','제조 연구와 명시 재료를 동일 원장에서 검사합니다. 목표 제조식의 실행·재료 소비·시설·자금은 별도이며, 실물 확보 가정은 실제 입수 인증이 아닙니다.');
  if(result.stages?.length){const stages=el(host,'ul');stages.dataset.researchMilestones='true';for(const g of result.stages){
   const assumed=g.status==='ready'&&external.some(x=>x.index<=g.to);
-  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?(assumed?'조건부 연구 충족 · 앞선 실물 확보 가정 포함':'요구 연구 충족 (논리 재생)'):g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
-  if(Object.keys(g.items||{}).length)el(li,'p','목표 시점 필요 실물: '+Object.entries(g.items).map(([id,n])=>name(id)+' ×'+n).join(' / ')+(g.status==='ready'?' · 동시 보유 확인 (모집·소비 미실행)':Object.keys(g.missingItems||{}).length?' · 부족: '+Object.entries(g.missingItems).map(([id,n])=>name(id)+' ×'+n).join(' / '):' · 미확정'));
+  const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?(assumed?'조건부 충족 · 앞선 실물 확보 가정 포함':manufactureStock?'연구·명시 재료 충족 (조건부 재생)':'요구 연구 충족 (논리 재생)'):g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
+  if(Object.keys(g.items||{}).length)el(li,'p','목표 시점 필요 실물: '+Object.entries(g.items).map(([id,n])=>name(id)+' ×'+n).join(' / ')+(g.status==='ready'?(manufactureStock?' · 동시 보유 조건 충족 (목표 제조·소비 미실행)':' · 동시 보유 확인 (모집·소비 미실행)'):Object.keys(g.missingItems||{}).length?' · 부족: '+Object.entries(g.missingItems).map(([id,n])=>name(id)+' ×'+n).join(' / '):' · 미확정'));
   if(g.eventWindow)el(li,'p','원본 이벤트 발생 가능 월 조건: '+(g.eventWindow.firstMonth??0)+'개월부터 '+(g.eventWindow.lastMonth==null||g.eventWindow.lastMonth<0?'종료 제한 없음':g.eventWindow.lastMonth+'개월까지')+(g.windowCheck?.ok?' · 동일 원장 '+g.windowCheck.month+'개월 도달 (발생 미인증)':g.windowCheck?.reason?' · '+g.windowCheck.reason:' · 시점 미해결'));
   if(g.eventWindow?.oneTimeEarlier?.length)el(li,'p','먼저 발생해야 하는 이벤트 (원본 순서): '+g.eventWindow.oneTimeEarlier.map(name).join(' → '));
   if(g.blocked?.length)el(li,'p','이 시점에 비활성이어야 하는 연구: '+g.blocked.map(name).join(' / '));
