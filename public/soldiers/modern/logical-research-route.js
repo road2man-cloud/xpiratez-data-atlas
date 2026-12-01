@@ -1597,13 +1597,23 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
   const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason,localChoices=0;
   const future=[...new Set(actions.slice(i+1,i+25).flatMap(a=>careerStepResearchGates(a,data)))].filter(id=>rules[id]).slice(0,96);
+  // Gate-order retries alone cannot replace a locally valid acquisition
+  // method or free-award choice that closes a later original action.
+  const localWitnesses=new Set();
   for(const group of groups){
    for(const order of researchOrderVariants(group,maxGateOrders)){
     if(attempts>=maxAttempts||visits>=maxVisits)break;
+    const methodQueue=[new Map()],methodSeen=new Set(['[]']);
+    // Try the established order first, then up to two distinct acquisition
+    // variants from exactly the same prefix and the same shared budget.
+    for(let trial=0;trial<3&&methodQueue.length;trial++){
+    if(attempts>=maxAttempts||visits>=maxVisits)break;
+    const bias=methodQueue.shift(),points=[];let call=0;
     rollback(n);let ok=true;
     const produce=(id,priorityGoals)=>{
-     const result=produceLogicalResearchRoute(id,data,{preferOpen:[...new Set([...future,...order.filter(x=>x!==id)])],priorityGoals,newSession:()=>session,maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     const result=produceLogicalResearchRoute(id,data,{preferOpen:[...new Set([...future,...order.filter(x=>x!==id)])],priorityGoals,newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-gate',i,id,call++]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
      attempts+=result.attempts||0;visits+=result.visits||0;
+     points.push(...(result.choicePoints||[]));
      return result;
     };
     const exhausted=()=>attempts>=maxAttempts||visits>=maxVisits;
@@ -1621,6 +1631,12 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      const result=produce(id,order.filter(x=>x!==id&&!active(x)));
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
+    // Biases are preferences, not asserted state changes. The actual
+    // producer, original action retry and full ledger replay still decide.
+    for(const alternative of stageChoiceVariants(points,2)){
+     const next=new Map([...bias,...alternative]),key=JSON.stringify([...next].sort(([a],[b])=>a.localeCompare(b,'en')));
+     if(!methodSeen.has(key)&&methodQueue.length<2){methodSeen.add(key);methodQueue.push(next);}
+    }
     if(!ok||session.current().pendingFree)continue;
     // The original action, not a stale list of prerequisite flags, is the
     // authority. A reenabler may have fired and subsequently become inactive.
@@ -1630,6 +1646,9 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     if(!retry.ok){last=retry.reason;continue;}
     // The complete forward replay and original-action admission still
     // decide whether a repaired repeat and its recorded payout can ship.
+    const signature=JSON.stringify(inserted);
+    if(localWitnesses.has(signature))continue;
+    localWitnesses.add(signature);
     const choice=localChoices++;
     if(choice<(choiceOffsets[i]||0))continue;
     gateDecisions.push({index:i,choice});
@@ -1640,6 +1659,8 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     }
     originalToCurrent.set(i,session.history().length-1);
     repaired=true;break;
+    }
+    if(repaired)break;
    }
    if(repaired)break;
   }
