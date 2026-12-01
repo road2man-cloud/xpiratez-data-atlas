@@ -393,22 +393,35 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
 // Recover already-produced paths from earlier runs into the existing pack.
 // Never trust an archived index, completion flag, or failed-attempt counter.
 export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
- replay=replayLogicalResearchRoute,finite=indexedFiniteSupply,maxActions=512,
+ replay=replayLogicalResearchRoute,finite=indexedFiniteSupply,newSession=newForwardSession,maxActions=512,
  maxRows=160,maxPackChars=1800000
 }={}){
  const rows={...pack.rows},valid=new Set((index.sources||[]).filter(s=>s.targetActive).map(s=>s.source));
- const seen=new Set(),stats={archives:0,added:0,replaced:0,rejected:0};
+ const seen=new Set(),written=new Set(),stats={archives:0,added:0,replaced:0,upgraded:0,rejected:0,retainedPrefixes:0};
  let chars=JSON.stringify(pack).length;
- for(const archived of archives){
-  if(archived?.schema!==pack.schema||archived.sourceVersion!==pack.sourceVersion||
-     archived.sourceMetadataSha256!==pack.sourceMetadataSha256||!archived.rows)continue;
-  stats.archives++;
+ const units=steps=>steps.reduce((n,a)=>n+(a?.type==='externalInputs'?Object.values(a.items||{}).reduce((m,v)=>m+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0);
+ const refsBySource=new Map();
+ for(const [topic,refs] of Object.entries(index.rows||{}))for(const ref of refs){
+  const list=refsBySource.get(ref.source)||[];list.push({topic,externalUnits:ref.externalUnits});refsBySource.set(ref.source,list);
+ }
+ const acceptedArchives=archives.filter(archived=>archived?.schema===pack.schema&&archived.sourceVersion===pack.sourceVersion&&
+  archived.sourceMetadataSha256===pack.sourceMetadataSha256&&archived.rows&&typeof archived.rows==='object');
+ stats.archives=acceptedArchives.length;
+ // Recover new and invalid targets before optional quality upgrades.
+ // A different but replayable ledger is not a reason to overwrite a good one.
+ for(const upgrades of [false,true])for(const archived of acceptedArchives){
   for(const [id,row] of Object.entries(archived.rows)){
    if(stats.added+stats.replaced>=maxRows)break;
-   if(valid.has(id)||id==='STR_UNAVAILABLE'||!Object.hasOwn(data.researchRules,id)||
+   if(written.has(id)||valid.has(id)!==upgrades||id==='STR_UNAVAILABLE'||!Object.hasOwn(data.researchRules,id)||
       !Array.isArray(row?.steps)||!row.steps.length||row.steps.length>maxActions)continue;
-   const steps=row.steps;
+   const steps=row.steps,previous=rows[id];
+   if(upgrades){
+    if(!Array.isArray(previous?.steps))continue;
+    const before=units(previous.steps),after=units(steps);
+    if(after>before||after===before&&steps.length>=previous.steps.length)continue;
+   }
    const key=JSON.stringify([id,steps]);if(seen.has(key))continue;seen.add(key);
+   if(previous&&JSON.stringify(previous.steps)===JSON.stringify(steps))continue;
    if(steps.some(step=>step?.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){stats.rejected++;continue;}
    const candidate={steps,actions:steps.length};
    const delta=JSON.stringify([id,candidate]).length-(Object.hasOwn(rows,id)?JSON.stringify([id,rows[id]]).length:0);
@@ -416,13 +429,25 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
    try{
     const checked=replay(steps,data,{contextual:false});
     if(checked.kind!=='conditional-replayed'||!checked.activeResearch?.includes(id)){stats.rejected++;continue;}
+    // Reconciliation uses current rules, including mandatory award windows.
+    // Never drop another topic's accepted prefix in order to replace this
+    // source, even if its previous final target was not active.
+    const oldRefs=refsBySource.get(id)||[];
+    if(oldRefs.length){
+     const replacement=produceResearchPrefixIndex({...pack,rows:{[id]:candidate}},data,{newSession,finite,maxActions});
+     if(!replacement.sources[0]?.targetActive||oldRefs.some(ref=>!(replacement.rows[ref.topic]||[]).some(next=>next.source===id&&next.externalUnits<=ref.externalUnits))){
+      stats.retainedPrefixes++;continue;
+     }
+    }
     if(Object.hasOwn(rows,id))stats.replaced++;else stats.added++;
-    rows[id]=candidate;valid.add(id);chars+=delta;
+    if(upgrades)stats.upgraded++;
+    rows[id]=candidate;valid.add(id);written.add(id);chars+=delta;
    }catch(e){stats.rejected++;}
   }
  }
  return {pack:{...pack,rows},stats};
 }
+
 
 function readArchivedSeedPack(path){
  const raw=readFileSync(path,'utf8').trim();
