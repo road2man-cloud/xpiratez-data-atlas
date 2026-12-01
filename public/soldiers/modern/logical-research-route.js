@@ -1361,6 +1361,19 @@ export function getLogicalResearchRoute(data,id,catalog=null){
     result={...candidate,target:id,remaining:[],precomputed:true};return true;
    };
    accept(replay);
+   // Before expensive repair/continuation of a stale direct row, try the
+   // already-produced canonical prefix alternatives in the same world.
+   // Every action is replayed; no completion flag is imported from the index.
+   if(!result){
+    for(const candidate of indexedResearchPrefixes(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256)){
+     if(!initialGroupSeedAllowed(candidate,input))continue;
+     const checked=replayLogicalResearchRoute(candidate.steps,input,{contextual:false});
+     if(targetReady(checked)&&reviewSeedSupply(checked.history,input,indexedFiniteSupply).firstFiniteAt===null){
+      result={...checked,target:id,remaining:[],precomputed:true,prefixSource:candidate.source};
+      break;
+     }
+    }
+   }
    if(!result&&Array.isArray(seed.steps)&&seed.steps.length<=128){
     const repairedPrefixes=[];
     // Receipt pointers follow their exact original source occurrences.
