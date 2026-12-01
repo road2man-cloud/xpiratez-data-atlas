@@ -1572,8 +1572,10 @@ function careerEventPreparation(script,world){
  const missing=earlier.filter(id=>Number(world.generatedEvents?.[id]||0)<=0);
  const month=earliestSpecimenEventMonth(script,world.month);
  const used=['oneTimeSequential','oneTimeRandom'].includes(script.mode)&&Number(world.generatedEvents?.[script.eventId]||0)>0;
- return {missing,month,possible:month!==null&&!used&&!earlier.includes(script.eventId),
-  needed:missing.length>0||month!==null&&month>world.month};
+ const items=world.otherItems==null?[]:(Array.isArray(script.itemPositive)?script.itemPositive:[]).filter(id=>Number(world.items?.[id]||0)+Number(world.otherItems[id]||0)<=0);
+ const blocked=(Array.isArray(script.researchNegative)?script.researchNegative:[]).filter(id=>world.researched.has(id)&&!world.disabled.has(id));
+ return {missing,items,blocked,month,possible:month!==null&&!used&&!earlier.includes(script.eventId),
+  needed:missing.length>0||items.length>0||blocked.length>0||month!==null&&month>world.month};
 }
 export function careerStepResearchGates(step,data){
  if(!step)return [];
@@ -1893,6 +1895,15 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
       attempts+=result.attempts||0;visits+=result.visits||0;points.push(...(result.choicePoints||[]));
       if(result.kind!=='conditional-replayed'){ok=false;last=result.reason;break;}
      }
+     // Resolve actual event inventory triggers through the shared stock producer.
+     for(const item of event?.items||[]){
+      if(Number(session.current().items?.[item]||0)+Number(session.current().otherItems?.[item]||0)>0)continue;
+      if(exhausted()){ok=false;last='이벤트 필수 아이템 탐색 한도';break;}
+      const result=produceLogicalStockRoute(item,1,data,{preferMapLootEvidence:true,preferOpen:[...new Set([...future,...(simultaneousGates||[])])],avoidActive:arr(eventScript.researchNegative),newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-event-stock',i,pass,item]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+      attempts+=result.attempts||0;visits+=result.visits||0;points.push(...(result.choicePoints||[]));
+      if(result.kind!=='conditional-replayed'){ok=false;last=result.reason;break;}
+     }
+     if(!ok||session.current().pendingFree)break;
      const missing=missingCareerActionSupplies(careerSupply,session.current());
      if(missing?.needed){
       for(const [item,count] of Object.entries(missing.items)){
@@ -1926,6 +1937,16 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
       ok=result.ok;if(!ok){last=result.reason;break;}
      }
      if(eventScript){
+      // Close forbidden research only by replaying a legal closing discovery.
+      const blocked=arr(eventScript.researchNegative);
+      if(blocked.some(active)){
+       const closed=repairForbiddenMilestone(session,rules,{required:simultaneousGates||[],blocked,exhausted,produce:id=>{
+        const result=produceLogicalResearchRoute(id,data,{preferOpen:[...new Set([...future,...(simultaneousGates||[])])],avoidActive:blocked,newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-event-close',i,pass,id]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+        attempts+=result.attempts||0;visits+=result.visits||0;return result;
+       }});
+       for(const x of closed.accepted)points.push(...x.choicePoints);
+       if(!closed.ok){ok=false;last='이벤트 금지 연구 폐쇄 미해결: '+closed.conflicts.join(' / ');break;}
+      }
       const event=careerEventPreparation(eventScript,session.current());
       if(!event.possible){ok=false;last='원본 이벤트 발생 기간 종료 또는 일회성 이벤트 중복: '+eventScript.eventId;break;}
       if(!event.missing.length&&event.month>session.current().month){
