@@ -14,7 +14,8 @@ import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
 import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
-import {mountProfileResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=20261201-birth-gates-1';
+import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=20261201-training-stock-1';
+import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js';
 const root=new URL('./',import.meta.url);
 export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
@@ -312,6 +313,15 @@ async function appendOvercapMaterials(content,r,token){
   section.append(table,el('p','총소모는 기록된 직접 소비량이며 중간재·자동 연구·환급은 포함하지 않습니다. 재사용 표본은 사용 횟수입니다.','small'),link('전체 재료 원장 JSON','data/'+sourceOf(r).material));
  }catch(e){if(token===dialogToken)section.append(el('p','재료 상세 미연결: '+e.message));}
 }
+function showTrainingResearch(id){
+ ++dialogToken;const dialog=$('researchDialog'),content=$('researchContent'),rule=modern.transformations.find(t=>t.id===id);
+ $('researchTitle').textContent=name(id)+' · 훈련 연구경로';
+ content.replaceChildren();if(!dialog.open)dialog.showModal();
+ if(!rule){content.append(el('p','미해결: 훈련 원본 미연결'));return;}
+ const host=el('section');content.append(host);
+ mountTrainingResearchChronology(host,{rule,data:modern,catalog,name});
+ const details=el('details');details.append(el('summary','원본 훈련 조건 및 효과'));const body=el('div');body.innerHTML=trainingDetailHtml(rule,modern,names);details.append(body);content.append(details);
+}
 function showBirthResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
  $('researchTitle').textContent=originName(r.origin)+' · 출생 조건의 시간순 연구경로';
@@ -377,7 +387,8 @@ function renderRow(r,f){
   case 'material':{if(r.replayProjection){td.textContent='재료 재집계 필요';filled=true;break;}if(r.overcapEvidence&&r.materialEvidence){const m=r.materialEvidence;for(const x of m.finiteInputs){const d=el('div',undefined,'small');d.append(link(x.name+' ×'+fmt(Math.max(x.external,x.gross))+' / '+fmt(x.cap),search('item',x.id)));td.append(d);}if(!m.finiteInputs.length)td.append(el('div','색인상 한정품 없음','small'));td.append(el('div',(overcapMaterialLabel[m.status]||m.status)+(m.unresolvedCount?' · 미확인 '+fmt(m.unresolvedCount)+'종':''),'small'));td.title='경로별 재료 소비 원장 · 실제 획득 및 예산 미인증. 상세 이력에서 재료별 수량 확인.';filled=true;break;}const costs=materialIndex.cost(r.id);if(costs){const used=materialIndex.ids.flatMap((id,i)=>costs[i]>0?[[id,costs[i]]]:[]);if(used.length){for(const [id,n] of used){const d=el('div',undefined,'small');d.append(link((materialIndex.finite[id]?.name||name(id))+' ×'+n,search('item',id)));td.append(d);}}else td.textContent='0';td.title='확인된 한정 재료만 합산하지 않고 각각 표시합니다.';filled=true;}break;}
   case 'depth':if(!r.missing){td.textContent=fmt(r.order.length);filled=true}break;
   case 'order':if(!r.missing){
-    appendList(td,r.order,'training',' → ');
+    if(!r.order.length)td.textContent='—';
+    r.order.forEach((id,i)=>{if(i)td.append(document.createTextNode(' → '));const btn=el('button',name(id),'small');btn.type='button';btn.title=id;btn.onclick=()=>showTrainingResearch(id);td.append(btn);});
     const compact=compactRecords[r.id],betterId=compact?.status==="COMPACT_REPLAY"?"MISSCAR:"+compact.graph+":"+compact.to:null,better=registry?.populationMissingOriginCareer?.routes?.[betterId];
     if(better&&r.source==="missingbirth"&&better.canonicalStateHash===compact.targetStateHash&&registry.populationMissingOriginCareer.routes[r.id]?.canonicalStateHash===compact.sourceStateHash&&better.order.length<r.order.length){
      const note=el('div',undefined,'small');note.append(link('동일 효과 단축 경로 ('+fmt(r.order.length-better.order.length)+'회 절약)',routeUrl({id:betterId,...better,key:'missingbirth:'+betterId})));td.append(note);
@@ -541,6 +552,7 @@ async function load(){
  }else errors.push('공통 분기 원장 미연결');
  branchCaptains=new Map([...branches].map(([id,b])=>[id,b.captain]));
  const legacy=legacyRows();rows=legacy;populate();initial=false;render();
+ const directTraining=params.get('trainingDetail');if(directTraining)showTrainingResearch(directTraining);
  const production=await loadHeroCareerRows(modern);errors.push(...production.errors);rows=unifyCareerRows([],production.rows,legacy);populate();render();
  let final={rows:[],errors:[]};
  try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);}catch(e){errors.push('완결 원장 미연결: '+e.message);}
