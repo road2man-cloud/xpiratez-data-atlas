@@ -276,6 +276,26 @@ int main(){
     else if(cmd=="I"){int n;s>>n;if(!s||n<0)throw runtime_error("bad stock");world.base.stock.quantities[id]=n;}
     else if(cmd=="B")world.base.functions.set(mod.function(id));
     else world.base.ongoing.push_back({mod.rule(id)});
+   }else if(cmd=="TRACE"){
+    sealed=true;size_t n;s>>n;
+    if(!s||n<1||n>512)throw runtime_error("invalid trace length");
+    Node node{world,{}};
+    for(size_t i=0;i<n;i++){
+     if(!getline(cin,line))throw runtime_error("missing trace action");
+     istringstream row(line);string tag,id,bonus,extra;row>>tag>>quoted(id)>>quoted(bonus);
+     if(!row||tag!="L"||row>>extra)throw runtime_error("invalid trace action");
+     const auto* rule=mod.rule(id);
+     auto labs=available(node.world,mod);
+     if(find(labs.begin(),labs.end(),rule)==labs.end()){result("trace-rejected",node,i+1,1);return 0;}
+     auto tickets=draws(node.world,rule);
+     auto ticket=find_if(tickets.begin(),tickets.end(),[&](auto* t){return t?t->name==bonus:bonus.empty();});
+     Action action;
+     if(ticket==tickets.end()||!complete(node.world,mod,rule,tickets,distance(tickets.begin(),ticket),action)){
+      result("trace-rejected",node,i+1,1);return 0;
+     }
+     node.steps.push_back(std::move(action));
+    }
+    result("trace-replayed",node,n,1);return 0;
    }else if(cmd=="PLAN"){
     sealed=true;size_t limit,depth;s>>quoted(id)>>limit>>depth;
     if(!s||limit>20000||depth>128)throw runtime_error("invalid planning budget");

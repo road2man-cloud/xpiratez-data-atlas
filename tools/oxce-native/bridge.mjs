@@ -30,7 +30,7 @@ function declaredRewards(rule){
  for(const item of arr(rule.spawnedItemList,'spawned item list'))items[item]=(items[item]||0)+1;
  return items;
 }
-export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply,timeoutMs=120000}){
+export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply,timeoutMs=120000,trace=null}){
  const lines=[],known=new Set(Object.keys(rules)),assertId=id=>{if(!known.has(id))throw Error('Unindexed research '+id);return q(id);};
  const rewards=indexedResearchRewards(rules,itemSupply),acceptedRewards=new Map();
  const flag=(r,k)=>{if(r[k]!=null&&typeof r[k]!=='boolean')throw Error('Invalid boolean '+k);return Number(r[k]===true);};
@@ -53,7 +53,11 @@ export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply
  for(const [id,n] of Object.entries(initial.items||{}))lines.push('I '+q(id)+' '+count(n,'stock'));
  for(const f of arr(initial.baseFunctions,'initial functions'))lines.push('B '+q(f));
  for(const id of arr(initial.activeResearch,'initial ongoing'))lines.push('O '+assertId(id));
- lines.push('PLAN '+assertId(target)+' '+count(limit,'limit')+' '+count(depth,'depth')+' '+Math.max(1,Math.min(120000,Math.floor(timeoutMs*0.75))));
+ if(trace!==null){
+  if(!Array.isArray(trace)||!trace.length||trace.length>512)throw Error('Invalid native trace');
+  lines.push('TRACE '+trace.length);
+  for(const a of trace)lines.push('L '+assertId(a.id)+' '+(a.bonus?assertId(a.bonus):'""'));
+ }else lines.push('PLAN '+assertId(target)+' '+count(limit,'limit')+' '+count(depth,'depth')+' '+Math.max(1,Math.min(120000,Math.floor(timeoutMs*0.75))));
  return lines.join('\n')+'\n';
 }
 export function runNative(binary,rules,initial,options){
@@ -75,16 +79,17 @@ export function nativeSnapshot(world){
 // A native route is a suffix of one continuous accepted ledger. The JS
 // replay remains a compatibility gate during migration. Check both final
 // research state and inventory; disagreement is not an accepted witness.
-export function appendNativeResearch(binary,target,data,session,{limit=1200,depth=12,timeoutMs=3500}={}){
+export function appendNativeResearch(binary,target,data,session,{limit=1200,depth=12,timeoutMs=3500,trace=null,expectedSteps=null}={}){
  const initial=nativeSnapshot(session.current());
  if(!initial)return {ok:false,reason:'unsupported-native-snapshot'};
  const start=session.history().length;
  const rewards=indexedResearchRewards(data.researchRules,data.itemSupply);
  let accepted=false,deliveryAssumptions=0;
  try{
-  const native=runNative(binary,data.researchRules,initial,{target,limit,depth,timeoutMs,itemSupply:data.itemSupply});
-  const complete=native.status==='replayed';
-  if(!['replayed','bounded-unresolved','subset-exhausted'].includes(native.status)||!Array.isArray(native.steps)||!native.steps.length)return {ok:false,reason:native.status||'native-empty'};
+  const native=runNative(binary,data.researchRules,initial,{target,limit,depth,timeoutMs,itemSupply:data.itemSupply,trace});
+  const complete=native.status==='replayed'||native.status==='trace-replayed';
+  if(trace&&native.status!=='trace-replayed')return {ok:false,reason:native.status};
+  if(!['replayed','trace-replayed','bounded-unresolved','subset-exhausted'].includes(native.status)||!Array.isArray(native.steps)||!native.steps.length)return {ok:false,reason:native.status||'native-empty'};
   for(const a of native.steps){
    const actionStart=session.history().length;
    if(typeof a.id!=='string'||!data.researchRules[a.id])return {ok:false,reason:'native-action'};
@@ -108,14 +113,16 @@ export function appendNativeResearch(binary,target,data,session,{limit=1200,dept
    }
   }
   const end=nativeSnapshot(session.current());
-  if(!end||(complete&&(!end.researched.includes(target)||end.disabled.includes(target)))||
+  if(!end||(complete&&!trace&&(!end.researched.includes(target)||end.disabled.includes(target)))||
     !equal(end.researched,sorted(native.researched))||!equal(end.disabled,sorted(native.disabled))||
     !equal(end.items,stock(native.items))||!equal(end.baseFunctions,initial.baseFunctions)||
     !equal(end.activeResearch,initial.activeResearch))return {ok:false,reason:'native-state-mismatch'};
   const route={ok:true,kind:'conditional-replayed',history:session.chronologicalHistory?.()||session.history(),
    newlyActive:end.researched.filter(id=>!end.disabled.includes(id)&&(!initial.researched.includes(id)||initial.disabled.includes(id))),
    nativeEvidence:{engineCommit:pin,scope:'native-lab-suffix',prefixActions:start,nativeActions:native.steps.length,
-    attempts:native.attempted,deliveryAssumptions,actualGameCertified:false}};
+    attempts:native.attempted,deliveryAssumptions,mode:trace?'exact-trace':'search',actualGameCertified:false}};
+  if(expectedSteps&&!equal(route.history.slice(start).map(x=>x.step),expectedSteps))
+   return {ok:false,reason:'native-trace-ledger-mismatch'};
   // Partial routes are returned only after the same final state comparison.
   // Undo them in the caller's session; the ledger is independently reusable.
   if(!complete)return {ok:false,reason:native.status,progress:route};
@@ -138,7 +145,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(delivered.status!=='replayed'||delivered.steps[0]?.rewardSources?.[0]!=='GIVER'||delivered.items.SAMPLE)throw Error('Native transfer regression failed: '+JSON.stringify(delivered));
   const partial=runNative(binary,{A:{cost:1},GOAL:{cost:1,dependencies:['A'],needItem:true,neededItem:'ABSENT'}},{},{target:'GOAL',limit:20,depth:3});
   if(partial.status==='replayed'||!partial.researched.includes('A')||partial.researched.includes('GOAL'))throw Error('Native partial regression failed: '+JSON.stringify(partial));
-  console.log(JSON.stringify({out,delivered,partial}));
+  const traced=runNative(binary,rules,{items:{SPECIMEN:1}},{trace:[{id:'SOURCE',bonus:'AWARD'},{id:'GOAL'}]});
+  const rejected=runNative(binary,rules,{items:{SPECIMEN:1}},{trace:[{id:'GOAL'}]});
+  if(traced.status!=='trace-replayed'||!traced.researched.includes('GOAL')||rejected.status!=='trace-rejected')
+   throw Error('Native exact trace regression failed: '+JSON.stringify({traced,rejected}));
+  console.log(JSON.stringify({out,delivered,partial,traced,rejected}));
  }else{
   if(!binary||!mode||!arg)throw Error('usage: node bridge.mjs BINARY --smoke | BINARY TARGET INITIAL.json');
   const data=JSON.parse(gunzipSync(readFileSync(new URL('public/data/soldiers-modern-index.json.gz',root))));
