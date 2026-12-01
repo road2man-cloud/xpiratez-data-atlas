@@ -1517,7 +1517,7 @@ export function repairJointResearchGates(order,{active,produce,exhausted=()=>fal
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
- const movedLater=new Map(),originalResearch=new Map(),originalToCurrent=new Map();
+ const movedLater=new Map(),originalResearch=new Map(),originalToCurrent=new Map(),movedAwards=new Set();
  // Record only committed original actions. Inserted steps cannot become
  // the source of an original receipt unless they relocate its exact source.
  function appendOriginal(i,step){
@@ -1541,9 +1541,42 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  let attempts=0,visits=0,processed=0;
  const rollback=n=>{while(session.history().length>n)session.undo();};
+ // A gate insertion can expose a payout window which did not exist in
+ // the first replay. Move the exact recorded award here, rather than
+ // treating it as missing or generating a replacement draw.
+ function moveRecordedAward(i){
+  const pending=session.current().pendingFree;
+  if(!pending||attempts>=maxAttempts||i>=actions.length)return false;
+  const last=session.history().length-1;
+  const originalSource=[...originalToCurrent].find(([,at])=>at===last)?.[0];
+  if(originalSource===undefined)return false;
+  const source=actions[originalSource];
+  const topic=['research','repeatResearch'].includes(source?.type)?source.id:
+   ['eventResearch','missionResearch','freeResearch'].includes(source?.type)?source.research:null;
+  if(topic!==pending.source)return false;
+  const candidates=[];
+  for(let j=i;j<actions.length;j++){
+   if(movedAwards.has(j))continue;
+   const a=actions[j];
+   if(a.type==='campaignContext'||(['research','repeatResearch'].includes(a.type)&&a.id===pending.source)||
+      (['eventResearch','missionResearch','freeResearch'].includes(a.type)&&a.research===pending.source&&a.source!==pending.source))break;
+   if(a.type==='freeResearch'&&a.source===pending.source)candidates.push(j);
+  }
+  // The current action has already failed. Never substitute a different
+  // recorded outcome, cross a second source run, or guess among duplicates.
+  if(candidates.length!==1||candidates[0]===i)return false;
+  const from=candidates[0],award=actions[from];
+  if(!pendingFreeOutcomes(pending,session.current()).some(x=>x.id===award.research))return false;
+  attempts++;
+  if(!appendOriginal(from,award).ok)return false;
+  movedAwards.add(from);originalToCurrent.set(from,session.history().length-1);
+  changes.push({kind:'moved',id:award.research,from,before:i,reason:'recorded-free-award-window'});
+  return true;
+ }
  function fillMissingAwards(i){
   if(!session.current().pendingFree)return true;
-  const key='free:'+i,remaining=actions.slice(i);
+  if(moveRecordedAward(i))return true;
+  const key='free:'+i,remaining=actions.slice(i).filter((_,j)=>!movedAwards.has(i+j));
   const preferred=[...new Set(remaining.slice(0,25).flatMap(a=>careerStepResearchGates(a,data)))];
   // Indirect prerequisites are ranking hints, never mandatory additions.
   const protectedTopics=researchLookaheadTopics(data,preferred,[],{maxNodes:96,reverse});
@@ -1613,17 +1646,22 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
+  if(movedAwards.has(i)){processed++;continue;}
   if(movedLater.has(i)){
    if(session.current().pendingFree||!active(step.id))return output("앞으로 이동한 연구가 원래 시점에서 비활성 또는 지급 대기: "+step.id);
    processed++;continue;
   }
   let direct=appendOriginal(i,step);
   if(direct.ok){originalToCurrent.set(i,session.history().length-1);processed++;continue;}
-  if(session.current().pendingFree){
-   if(!fillMissingAwards(i))return output(direct.reason,direct.reason);
+  // A recorded payout may itself expose another mandatory award. Retry
+  // the unchanged current action after each committed payout.
+  for(let chain=0;session.current().pendingFree&&chain<16;chain++){
+   const before=session.history().length;
+   if(!fillMissingAwards(i)||session.history().length<=before)return output(direct.reason,direct.reason);
    direct=appendOriginal(i,step);
-   if(direct.ok){originalToCurrent.set(i,session.history().length-1);processed++;continue;}
+   if(direct.ok)break;
   }
+  if(direct.ok){originalToCurrent.set(i,session.history().length-1);processed++;continue;}
   if(session.current().pendingFree||attempts>=maxAttempts||visits>=maxVisits)return output(direct.reason,direct.reason);
   const groups=alternatives(step),n=session.history().length;let repaired=false,last=direct.reason,localChoices=0;
   const future=[...new Set(actions.slice(i+1,i+25).flatMap(a=>careerStepResearchGates(a,data)))].filter(id=>rules[id]).slice(0,96);
