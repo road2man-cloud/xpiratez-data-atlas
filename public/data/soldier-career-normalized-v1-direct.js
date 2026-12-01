@@ -1060,6 +1060,17 @@ export const directCareerRows = {
         "assumeOutcome": true
       },
       {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_CHOCOLATE",
+        "assumeOutcome": true
+      },
+      {
         "type": "manufacture",
         "item": "STR_DATA_DISK_B",
         "recipe": "STR_GNOME_RECRUITMENT",
@@ -1288,6 +1299,100 @@ export const directCareerRows = {
         "type": "freeResearch",
         "source": "STR_SMUGGLER_ENGINEER",
         "research": "STR_LAPUTA",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 9
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_MELON",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 10
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_EGGPLANT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 11
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_BANANAS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 12
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_PUMPKIN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 13
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_RED_PEPPER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 14
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_GRAPES",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 15
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_ORANGE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 16
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ALIEN_ALLOYS",
         "assumeOutcome": true
       }
     ],
@@ -1814,6 +1919,105 @@ export const directCareerRows = {
         "id": "STR_LAPUTA",
         "reason": "common-forward-replay-extension",
         "source": "STR_SMUGGLER_ENGINEER"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME",
+        "reason": "common-forward-replay-extension",
+        "beforeOriginalIndex": 189
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CHOCOLATE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_GNOME",
+        "beforeOriginalIndex": 189
+      },
+      {
+        "kind": "inserted",
+        "month": 9,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MELON",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 10,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_EGGPLANT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 11,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BANANAS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 12,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PUMPKIN",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 13,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RED_PEPPER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 14,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GRAPES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 15,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_MALE_3",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ORANGE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_MALE_3"
+      },
+      {
+        "kind": "inserted",
+        "month": 16,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ALIEN_ALLOYS",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -1840,12 +2044,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "378072dbed9a46754280f9a1744e46e044695ea8",
-      "baseActions": 215,
+      "sourceCommit": "dd088759f843c8fbd282e864be41cdc77c17cd3e",
+      "baseActions": 234,
       "addedActions": 19,
-      "replayedActions": 234,
+      "replayedActions": 253,
       "conditionalReplay": true,
-      "discoveredResearchCount": 322,
+      "discoveredResearchCount": 332,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -1893,19 +2097,6 @@ export const directCareerRows = {
           ]
         },
         {
-          "id": "STR_TROPHY_GAMBLER_PREQ",
-          "missing": [
-            "STR_MELON",
-            "STR_EGGPLANT",
-            "STR_BANANAS",
-            "STR_PUMPKIN",
-            "STR_RED_PEPPER",
-            "STR_GRAPES",
-            "STR_ORANGE",
-            "STR_CHOCOLATE"
-          ]
-        },
-        {
           "id": "STR_PERSUASION",
           "missing": [
             "STR_CEREMONY_DEP",
@@ -1916,12 +2107,15 @@ export const directCareerRows = {
         },
         {
           "id": "STR_TINKERING",
-          "missing": [
-            "STR_ALIEN_ALLOYS"
-          ],
+          "missing": [],
           "missingBaseFunctions": [
             "WORKS"
           ]
+        },
+        {
+          "id": "STR_TROPHY_GAMBLER",
+          "missingItem": "STR_TROPHY_GAMBLER",
+          "deliverySourceUnindexed": true
         }
       ],
       "originalLedgerAdmissionVerified": false,
@@ -1962,7 +2156,17 @@ export const directCareerRows = {
         "STR_BEASTMEN",
         "STR_HUMANS",
         "STR_PIRATEZ_HIERARCHY",
-        "STR_LAPUTA"
+        "STR_LAPUTA",
+        "STR_MELON",
+        "STR_EGGPLANT",
+        "STR_BANANAS",
+        "STR_PUMPKIN",
+        "STR_RED_PEPPER",
+        "STR_GRAPES",
+        "STR_ORANGE",
+        "STR_CHOCOLATE",
+        "STR_TROPHY_GAMBLER_PREQ",
+        "STR_ALIEN_ALLOYS"
       ],
       "facilityObligation": {
         "id": "STR_PERSONAL_LABS",
@@ -2051,6 +2255,44 @@ export const directCareerRows = {
         "lookupGate": "STR_LINGERIE_DEP",
         "remainingDisk": 1,
         "freeAwardTickets": 512
+      },
+      "foodExtension": {
+        "gnomeAward": "STR_CHOCOLATE",
+        "beforeOriginalIndex": 189,
+        "retainedSpecimen": 1,
+        "freeAwardTickets": 90,
+        "cookingEvent": "STR_COOKING_EVENT_RECIPES",
+        "resultMode": "oneRandomResearch",
+        "awards": [
+          "STR_MELON",
+          "STR_EGGPLANT",
+          "STR_BANANAS",
+          "STR_PUMPKIN",
+          "STR_RED_PEPPER",
+          "STR_GRAPES"
+        ],
+        "assumedMonths": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "eventExecutionOddsPercent": 15,
+        "orangeMonth": 15,
+        "orangeAwardTickets": 48,
+        "calendarVerified": false,
+        "randomOutcomesVerified": false,
+        "prerequisiteCompleted": true,
+        "trophyItemReceived": false
+      },
+      "gnomeTechExtension": {
+        "event": "STR_GNOME_TECH_EVENT",
+        "award": "STR_ALIEN_ALLOYS",
+        "assumedMonth": 16,
+        "eventExecutionOddsPercent": 75,
+        "randomOutcomesVerified": false
       }
     }
   }
