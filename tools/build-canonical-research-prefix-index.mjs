@@ -584,7 +584,7 @@ function readArchivedSeedPack(path){
 
 // Stream one JSON value at a time. The normalized career file is large even
 // when compressed; do not materialize the complete decompressed pack.
-async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024}={}){
+async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024,startRow=0,onSkip=()=>{}}={}){
  const it=chunks[Symbol.asyncIterator]();
  let buffer='',at=0,ended=false;
  async function fill(){
@@ -598,7 +598,7 @@ async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024}={}){
   return '';
  }
  async function expect(char){if(await space()!==char)throw Error('Career JSON: expected '+char);at++;}
- async function value(){
+ async function value(parse=true){
   const first=await space();if(!first)throw Error('Truncated career JSON');
   const composite=first==='{'||first==='[',quoted=first==='"';
   let depth=0,inString=false,escaped=false,parts=[],length=0,started=false;
@@ -617,11 +617,11 @@ async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024}={}){
     else if(ch==='{'||ch==='[')depth++;
     else if(ch==='}'||ch===']'){depth--;if(composite&&depth===0){done=true;break;}}
    }
-   parts.push(buffer.slice(start,at));length+=at-start;
+   if(parse)parts.push(buffer.slice(start,at));length+=at-start;
    if(length>maxValueChars)throw Error('Oversized career JSON value');
-   if(done)return JSON.parse(parts.join(''));
+   if(done)return parse?JSON.parse(parts.join('')):undefined;
   }
-  if(!composite&&!quoted&&length)return JSON.parse(parts.join(''));
+  if(!composite&&!quoted&&length)return parse?JSON.parse(parts.join('')):undefined;
   throw Error('Truncated career JSON value');
  }
  try{
@@ -633,9 +633,11 @@ async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024}={}){
     if(meta.schema!=='ATLAS_CAREER_NORMALIZED_V2'||meta.sourceMetadataSha256!==data.meta?.source?.metadataSha256||
        JSON.stringify(meta.sourceHashes)!==JSON.stringify(data.meta?.source?.rules))return;
     await expect('{');
+    let ordinal=0;
     while(await space()!=='}'){
-     const id=await value();await expect(':');const row=await value();
-     yield {id,row};
+     const id=await value();await expect(':');
+     if(ordinal<startRow){await value(false);onSkip(++ordinal);}
+     else{const row=await value();yield {id,row,ordinal:ordinal++};}
      const sep=await space();if(sep==='}')return;await expect(',');
     }
     return;
@@ -670,16 +672,22 @@ export function projectCareerResearchActions(actions,{maxActions=512}={}){
 export async function importCareerResearchPaths(pack,data,index,file,{
  maxScanRows=4000,maxNodes=16000,maxScanMs=35000,maxMs=45000,now=Date.now
 }={}){
- const stats={scanned:0,candidates:0,nodes:0,added:0,newCoverage:0};
+ const stats={scanned:0,candidates:0,nodes:0,added:0,newCoverage:0,skippedRows:0,nextRow:0};
  if(!existsSync(file))return {pack,stats};
+ // The ordinal is a rotating scheduling hint, never replay evidence.
+ const priorRow=pack.careerResearchScan?.nextRow;
+ const startRow=Number.isSafeInteger(priorRow)&&priorRow>=0?priorRow:0;
+ let nextRow=startRow,limited=false,readFailed=false;
  const covered=new Set([...Object.keys(index.rows||{}),...(index.sources||[]).filter(x=>x.targetActive).map(x=>x.source)]);
- const nodes=[],children=new Map(),start=now();
+ const nodes=[],children=new Map();
+ let start=null;
  const source=createReadStream(file),stream=source.pipe(createGunzip()).setEncoding('utf8');
  // Propagate file failures to the consumer and always close both streams.
  source.on('error',e=>stream.destroy(e));
  try{
-  for await(const {row} of streamCareerRows(stream,data)){
-   stats.scanned++;
+  for await(const {row,ordinal} of streamCareerRows(stream,data,{startRow,onSkip:n=>{stats.skippedRows=n;}})){
+   if(start===null)start=now();
+   stats.scanned++;nextRow=ordinal+1;
    if(Array.isArray(row?.actions)&&['repaired','replayed'].includes(row.kind)){
     const steps=projectCareerResearchActions(row.actions);
     // A candidate must contain an actual unrepresented research action.
@@ -698,15 +706,18 @@ export async function importCareerResearchPaths(pack,data,index,file,{
      stats.candidates++;
     }
    }
-   if(stats.scanned>=maxScanRows||nodes.length>=maxNodes||now()-start>=maxScanMs)break;
+   if(stats.scanned>=maxScanRows||nodes.length>=maxNodes||now()-start>=maxScanMs){limited=true;break;}
   }
- }catch(e){console.warn('Career research import stopped:',String(e?.message||e));}
+ }catch(e){readFailed=true;console.warn('Career research import stopped:',String(e?.message||e));}
  finally{stream.destroy();source.destroy();}
  stats.nodes=nodes.length;
- if(!nodes.length)return {pack,stats};
+ // Wrap on EOF; retain the prior offset on a read failure.
+ stats.nextRow=readFailed?startRow:limited?nextRow:0;
+ const scannedPack={...pack,careerResearchScan:{schema:'ATLAS_CAREER_RESEARCH_SCAN_V1',nextRow:stats.nextRow}};
+ if(!nodes.length)return {pack:scannedPack,stats};
  // The adapter is an in-memory action trie, not a second published DB.
  const generated={schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:'v.o2',sourceHashes:data.meta.source.rules,roots:[{nodes,prelude:[]}]};
- const imported=ingestGeneratedResearchRoutes(pack,data,[generated],index,{maxRows:64,maxMs,maxBytes:1500000,scanKey:'careerRoots'});
+ const imported=ingestGeneratedResearchRoutes(scannedPack,data,[generated],index,{maxRows:64,maxMs,maxBytes:1500000,scanKey:'careerRoots'});
  return {pack:imported.pack,stats:{...stats,...imported.stats}};
 }
 
