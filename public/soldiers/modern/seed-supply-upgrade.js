@@ -253,11 +253,29 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
 export function compactSeedResources(result,data,newSession,{maxActions=128,maxTrials=8}={}){
  if(result?.kind!=='conditional-replayed'||!Array.isArray(result.history)||result.history.length>maxActions||!result.history.length)return result;
  const original=result.history.map(x=>x.step);
+ const valid=n=>Number.isSafeInteger(n)&&n>0;
  const eligible=s=>s?.type==='externalInputs'&&s.assumption===true&&
   Object.keys(s).every(k=>['type','items','functions','funds','assumption','reason'].includes(k))&&
-  (s.items==null||typeof s.items==='object'&&!Array.isArray(s.items)&&Object.values(s.items).every(n=>Number.isSafeInteger(n)&&n>0))&&
+  (s.items==null||typeof s.items==='object'&&!Array.isArray(s.items)&&Object.values(s.items).every(valid))&&
   (s.functions==null||Array.isArray(s.functions))&&(s.funds==null||Number.isSafeInteger(s.funds)&&s.funds>=0);
- if(!original.some(s=>eligible(s)&&(Object.keys(s.items||{}).length||s.funds>0)))return result;
+ // Never resize stochastic outcomes, event receipts or source-conditioned
+ // recovery. A fixed recipe is already checked by the authoritative replay.
+ function acquisition(s){
+  if(!s||!valid(s.count)||s.count<2||typeof s.item!=='string')return null;
+  const supply=data.itemSupply?.[s.item];
+  if(s.type==='manufacture'&&Object.keys(s).every(k=>['type','item','recipe','count'].includes(k))){
+   const recipes=Array.isArray(supply?.manufacture)?supply.manufacture.filter(r=>r.id===s.recipe):[];
+   if(recipes.length!==1||recipes[0].weight!==undefined)return null;
+   const cost=recipes[0].cost??0;
+   return Number.isSafeInteger(cost)&&cost>=0?{kind:'manufacture',cost}:null;
+  }
+  if(s.type==='purchaseSpecimen'&&s.assumeAvailability===true&&Object.keys(s).every(k=>['type','item','count','assumeAvailability'].includes(k))&&valid(supply?.buyCost))
+   return {kind:'purchase',cost:supply.buyCost};
+  return null;
+ }
+ const hasInputs=original.some(s=>eligible(s)&&(Object.keys(s.items||{}).length||s.funds>0));
+ const cap=Math.min(16,Math.max(0,Number.isSafeInteger(maxTrials)?maxTrials:8));
+ if(!cap||!hasInputs&&!original.some(acquisition))return result;
  const canonical=x=>{
   if(x instanceof Set)return JSON.stringify([...x].map(canonical).sort());
   if(x instanceof Map)return JSON.stringify([...x].map(([k,v])=>[canonical(k),canonical(v)]).sort((a,b)=>a[0].localeCompare(b[0])));
@@ -274,18 +292,14 @@ export function compactSeedResources(result,data,newSession,{maxActions=128,maxT
  };
  const value=(w,id)=>Number(w.items?.[id]||0);
  const worldSignature=w=>{const {items,funds,...rest}=w;return canonical(rest);};
+ const traceEffects=t=>{if(!t)return t;const {notes,...rest}=t;return rest;};
  let current;
  try{current=replay(original);}catch{return result;}
  if(!current)return result;
- let trials=0,removedUnits=0,fundsReduced=0,removedSteps=0;
- const cap=Math.min(16,Math.max(0,Number.isSafeInteger(maxTrials)?maxTrials:8));
- function tryReduction(i,items,funds){
+ let trials=0,removedUnits=0,fundsReduced=0,removedSteps=0,manufactureBatchesReduced=0,purchaseUnitsReduced=0,indexedCostAvoided=0;
+ function tryCandidate(i,next,drop,items,funds,resize=false){
   if(trials>=cap)return false;
-  const before=current,old=before.steps[i],nextItems={...old.items};
-  for(const [id,n] of Object.entries(items)){nextItems[id]-=n;if(!nextItems[id])delete nextItems[id];}
-  const next={...old,items:nextItems,funds:Number(old.funds||0)-funds};
-  const drop=!Object.keys(nextItems).length&&!(next.functions||[]).length&&!next.funds;
-  const positions=new Map(),steps=[],sourceRows=[];
+  const before=current,positions=new Map(),steps=[],sourceRows=[];
   for(const [j,s] of before.steps.entries()){
    if(j===i&&drop)continue;
    let a=j===i?next:s;
@@ -300,16 +314,63 @@ export function compactSeedResources(result,data,newSession,{maxActions=128,maxT
   let candidate;
   try{candidate=replay(steps);}catch{return false;}
   if(!candidate||worldSignature(candidate.world)!==worldSignature(before.world))return false;
-  // Do not silently change completion effects, free awards, automatic
-  // cascades or reward identity at any retained action.
+  // All retained research effects and exact reward occurrences must match.
+  // Only the resized deterministic action's quantity-dependent notes may
+  // differ (for example the reported coproduct amounts or purchase price).
   if(candidate.rows.some((row,j)=>{
-   const prior=before.rows[sourceRows[j]];
-   return canonical(row.trace)!==canonical(prior.trace)||canonical(row.chronology)!==canonical(prior.chronology);
+   const prior=before.rows[sourceRows[j]],changed=resize&&sourceRows[j]===i;
+   return canonical(changed?traceEffects(row.trace):row.trace)!==canonical(changed?traceEffects(prior.trace):prior.trace)||
+    canonical(row.chronology)!==canonical(prior.chronology);
   }))return false;
   const keys=new Set([...Object.keys(before.world.items||{}),...Object.keys(candidate.world.items||{}),...Object.keys(items)]);
   if([...keys].some(id=>value(before.world,id)-value(candidate.world,id)!==Number(items[id]||0))||
     Number(before.world.funds||0)-Number(candidate.world.funds||0)!==funds)return false;
-  current=candidate;removedUnits+=Object.values(items).reduce((a,b)=>a+b,0);fundsReduced+=funds;if(drop)removedSteps++;
+  current=candidate;return true;
+ }
+ // Share the existing replay budget with resource trimming. Retain at least
+ // one original batch/purchase; do not erase acquisition evidence entirely.
+ const resizeCap=hasInputs?Math.max(0,Math.floor(cap/2)):cap;
+ for(let i=current.steps.length-1;i>=0&&trials<resizeCap;i--){
+  const s=current.steps[i],info=acquisition(s);
+  if(!info)continue;
+  const prior=current.states[i],after=current.states[i+1],tail=current.states.slice(i+1);
+  const keys=new Set([...Object.keys(prior.items||{}),...Object.keys(after.items||{})]),net={};
+  if(Number(prior.funds||0)-Number(after.funds||0)!==info.cost*s.count)continue;
+  let limit=s.count-1,positive=false,ok=true;
+  for(const id of keys){
+   const delta=(value(after,id)-value(prior,id))/s.count;
+   if(!Number.isSafeInteger(delta)){ok=false;break;}
+   if(!delta)continue;
+   net[id]=delta;
+   if(delta>0){
+    positive=true;
+    limit=Math.min(limit,Math.floor(Math.min(...tail.map(w=>value(w,id)))/delta));
+   }
+  }
+  if(!ok||!positive||!valid(limit))continue;
+  // A returned specimen can require positive stock even when never consumed.
+  // Full replay rejects such a cut; try one smaller cut within the same cap.
+  const cuts=[...new Set([limit,Math.max(1,Math.floor(limit/2))])];
+  for(const cut of cuts){
+   if(trials>=resizeCap)break;
+   const items=Object.fromEntries(Object.entries(net).map(([id,n])=>[id,n*cut]));
+   const cost=info.cost*cut;
+   if(!Number.isSafeInteger(cost)||Object.values(items).some(n=>!Number.isSafeInteger(n)))continue;
+   if(tryCandidate(i,{...s,count:s.count-cut},false,items,-cost,true)){
+    if(info.kind==='manufacture')manufactureBatchesReduced+=cut;
+    else purchaseUnitsReduced+=cut;
+    indexedCostAvoided+=cost;
+    break;
+   }
+  }
+ }
+ function tryReduction(i,items,funds){
+  const old=current.steps[i],nextItems={...old.items};
+  for(const [id,n] of Object.entries(items)){nextItems[id]-=n;if(!nextItems[id])delete nextItems[id];}
+  const next={...old,items:nextItems,funds:Number(old.funds||0)-funds};
+  const drop=!Object.keys(nextItems).length&&!(next.functions||[]).length&&!next.funds;
+  if(!tryCandidate(i,next,drop,items,funds))return false;
+  removedUnits+=Object.values(items).reduce((a,b)=>a+b,0);fundsReduced+=funds;if(drop)removedSteps++;
   return true;
  }
  for(let i=current.steps.length-1;i>=0&&trials<cap;i--){
@@ -317,23 +378,21 @@ export function compactSeedResources(result,data,newSession,{maxActions=128,maxT
   const tail=current.states.slice(i+1),items={};
   for(const [id,n] of Object.entries(s.items||{})){
    const slack=Math.min(n,...tail.map(w=>value(w,id)));
-   if(Number.isSafeInteger(slack)&&slack>0)items[id]=slack;
+   if(valid(slack))items[id]=slack;
   }
   const funds=Math.min(Number(s.funds||0),...tail.map(w=>Number(w.funds||0)));
-  const money=Number.isSafeInteger(funds)&&funds>0?funds:0;
+  const money=valid(funds)?funds:0;
   if(!money&&!Object.keys(items).length)continue;
   if(tryReduction(i,items,money))continue;
-  // A returned lab sample may be required despite a positive closing
-  // stock. Keep that sample, but salvage independent safe reductions.
   if(money&&Object.keys(items).length&&tryReduction(i,{},money))continue;
   if(Object.keys(items).length>1||money){
    const [id,n]=Object.entries(items).sort((a,b)=>b[1]-a[1])[0]||[];
    if(id)tryReduction(i,{[id]:n},0);
   }
  }
- if(!removedUnits&&!fundsReduced&&!removedSteps)return result;
+ if(!removedUnits&&!fundsReduced&&!removedSteps&&!manufactureBatchesReduced&&!purchaseUnitsReduced)return result;
  const remaining=current.steps.reduce((sum,s)=>sum+(s.type==='externalInputs'?Object.values(s.items||{}).reduce((n,q)=>n+q,0):0),0);
  return {...result,history:current.rows,activeResearch:[...current.world.researched].filter(id=>!current.world.disabled.has(id)),
   ...(result.specimenSearch?{specimenSearch:{...result.specimenSearch,remainingUnits:remaining}}:{}),
-  resourceCompaction:{removedUnits,fundsReduced,removedSteps,trials,beforeActions:original.length,afterActions:current.rows.length}};
+  resourceCompaction:{removedUnits,fundsReduced,removedSteps,manufactureBatchesReduced,purchaseUnitsReduced,indexedCostAvoided,trials,beforeActions:original.length,afterActions:current.rows.length}};
 }

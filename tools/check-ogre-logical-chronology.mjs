@@ -875,3 +875,36 @@ import {compactSeedResources as compactResourceFixture} from '../public/soldiers
  assert.strictEqual(compactResourceFixture(sample,keep,newForwardSession),sample);
  assert.strictEqual(compactResourceFixture(base,d,newForwardSession,{maxTrials:0}),base);
 }
+
+
+// Reduce fixed batch and purchase quantities in the existing shared route;
+// all indexed coproducts and the original research effects remain required.
+{
+ const ext=(items,funds)=>({type:'externalInputs',items,functions:[],funds,assumption:true,reason:'fixture'});
+ const lab=id=>({type:'research',id});
+ const recipe={id:'MAKE_AB',quantity:2,cost:10,requires:[],requiresBaseFunc:[],requiredItems:{M:1}};
+ const d={researchRules:{GOAL:{cost:5,needItem:true,neededItem:'A',destroyItem:true},USE_B:{cost:5,needItem:true,neededItem:'B',destroyItem:true}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-batch-compaction'}}},
+  itemSupply:{M:{exists:true},A:{exists:true,manufacture:[recipe]},B:{exists:true,manufacture:[{...recipe,quantity:1}]}}};
+ const make=(steps,input=d)=>replayLogicalResearchRoute(steps,input,{contextual:false});
+ const steps=[ext({M:4},40),{type:'manufacture',item:'A',recipe:'MAKE_AB',count:4},lab('GOAL'),lab('USE_B')];
+ const baseline=make(steps);assert.equal(baseline.kind,'conditional-replayed',baseline.reason);
+ const result=compactResourceFixture(baseline,d,newForwardSession);
+ assert.equal(result.resourceCompaction.manufactureBatchesReduced,3);
+ assert.equal(result.resourceCompaction.indexedCostAvoided,30);
+ assert.equal(result.resourceCompaction.removedUnits,3);assert.equal(result.resourceCompaction.fundsReduced,30);
+ assert.equal(result.history[1].step.count,1);assert.deepEqual(result.history[0].step.items,{M:1});
+ assert.deepEqual(make(result.history.map(x=>x.step)).history,result.history);
+ // Additional consuming labs require more than one coproduct batch.
+ const more={...d,researchRules:{...d.researchRules,USE_B2:{...d.researchRules.USE_B},USE_B3:{...d.researchRules.USE_B}}};
+ const retained=compactResourceFixture(make([...steps,lab('USE_B2'),lab('USE_B3')],more),more,newForwardSession);
+ assert.equal(retained.history[1].step.count,3);assert.equal(retained.resourceCompaction.manufactureBatchesReduced,1);
+ const shop={...d,researchRules:{GOAL:{cost:5,needItem:true,neededItem:'A',returnsItem:true}},
+  itemSupply:{A:{exists:true,buyCost:10}}};
+ const purchased=make([ext({},50),{type:'purchaseSpecimen',item:'A',count:5,assumeAvailability:true},lab('GOAL')],shop);
+ assert.equal(purchased.kind,'conditional-replayed',purchased.reason);
+ const trim=compactResourceFixture(purchased,shop,newForwardSession);
+ assert.equal(trim.history[1].step.count,1);assert.equal(trim.resourceCompaction.purchaseUnitsReduced,4);
+ assert.equal(trim.resourceCompaction.fundsReduced,40);assert.deepEqual(make(trim.history.map(x=>x.step),shop).history,trim.history);
+ assert.strictEqual(compactResourceFixture(baseline,d,newForwardSession,{maxTrials:0}),baseline);
+}
