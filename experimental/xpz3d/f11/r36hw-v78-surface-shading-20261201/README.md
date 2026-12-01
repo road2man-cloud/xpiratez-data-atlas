@@ -5,3 +5,15 @@ Derived from V77 (`41e5041247be4cc0523926986ffa0b566bf07ebe`). Removed two oppos
 Reproduce: `node source/build.cjs V77.glb output/R36HW_F11_V78_SURFACE_SHADING_2098.glb`.
 
 Six negative face-corner normal dot products remain in the body (two below -0.25). The face mean normal dot decreased slightly despite eliminating negative corners. The orphan body vertex and previous unused data are retained for later compaction. No native S2 render or import tested. See reports/build.json for full metrics.
+
+## Shared F11 head component
+
+`output/F11_SHARED_HEAD_V78.glb` is the canonical reusable face, hair, and eye component for compatible clothed F11 character variants. It retains the original 63-joint rig, skin weights, inverse bind matrices, UVs and textures. It contains no body geometry and no animations. Reuse the original skeleton when assembling variants rather than importing duplicate armatures.
+
+Reproduce from this directory:
+
+```sh
+node source/extract-shared-head.cjs output/R36HW_F11_V78_SURFACE_SHADING_2098.glb output/F11_SHARED_HEAD_V78.glb reports/shared-head.json
+```
+
+190 triangles, 146 stored vertices, 96,508 bytes. See `reports/shared-head.json`. The extracted buffer view bytes were compared to the source; native S2 import, visual render and sprite matching remain untested.

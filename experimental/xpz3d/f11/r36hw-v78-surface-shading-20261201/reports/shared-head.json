@@ -1,0 +1,17 @@
+{
+  "sourceGitBlob": "b74e9a6ad0ff436337333b07595967eefab26e94",
+  "triangles": 190,
+  "vertices": 146,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 96508,
+  "materials": [
+    "face",
+    "hair",
+    "eye_white",
+    "eye"
+  ],
+  "bodyPrimitives": 0,
+  "engineImportTested": false,
+  "spriteComparisonTested": false
+}
