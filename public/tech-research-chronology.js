@@ -15,7 +15,7 @@ function legacy(){if(!legacyPromise)legacyPromise=Promise.all([
  loadRuntime(new URL('research/acquisition-index.json',root).href),
  loadRuntime(new URL('items/acquisition-index.json',root).href),
  loadRuntime(new URL('items/data/manifest.json',root).href),
- import('./items/acquisition-tech-adapter.js')
+ import('./items/acquisition-tech-adapter.js?v=20261201-legacy-specimen-supply-1')
 ]).then(([research,items,manifest,adapter])=>{
  const hash=manifest?.source?.metadataSha256;
  if(manifest?.mod?.version!=='v.o1.1.1'||!hash||[research,items].some(x=>x?.meta?.schemaVersion!==1||x.meta.sourceVersion!=='v.o1.1.1'||x.meta.sourceMetadataSha256!==hash))throw Error('구버전 연구·아이템 원본 해시 불일치');

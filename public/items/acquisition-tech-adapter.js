@@ -109,6 +109,52 @@ export function legacyAcquisitionResearchGroup(node,index,research){
  return {label,ids,scope};
 }
 
+// Project the existing, provenance-checked item index into the common
+// specimen replay format. Cache per index: thousands of item detail views
+// share the same supply data, and event hydration creates a separate copy.
+const legacySupplyCache=new WeakMap();
+export function legacyItemSupply(index){
+ if(legacySupplyCache.has(index))return legacySupplyCache.get(index);
+ const items=index.items||{},recipes=index.recipes||{},out={};
+ const ids=x=>Array.isArray(x)&&x.every(id=>typeof id==='string'&&id.length>0);
+ const qty=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+ for(const [id,item] of Object.entries(items)){
+  const supply={exists:true,legacyPartialEventSupply:true,manufacture:[],randomManufacture:[]};
+  // Do not silently drop explicit purchase restrictions. The existing
+  // purchase replay does not track country pacts or monthly purchase logs.
+  if(Number.isSafeInteger(item.costBuy)&&item.costBuy>0&&item.costBuy<=1000000000&&
+     ids(item.requires)&&ids(item.requiresBuy)&&ids(item.requiresBuyBaseFunc)&&
+     Object.hasOwn(item,'requiresBuyCountry')&&Object.hasOwn(item,'monthlyBuyLimit')){
+   Object.assign(supply,{buyCost:item.costBuy,generalRequires:item.requires.slice(),buyRequires:item.requiresBuy.slice(),
+    buyRequiresBaseFunc:item.requiresBuyBaseFunc.slice(),buyRequiresCountry:item.requiresBuyCountry,
+    buyRequirements:item.monthlyBuyLimit==null?null:{monthlyBuyLimit:item.monthlyBuyLimit}});
+  }
+  // Only fixed output edges are executable. Random candidates are not
+  // promoted into deterministic recipes; co-products are not credited.
+  const edges=list(item.producers),seen=new Set();
+  for(const edge of edges){
+   if(edge.kind!=='fixed'||!qty(edge.qty)||typeof edge.id!=='string'||seen.has(edge.id))continue;
+   const related=edges.filter(e=>e.id===edge.id);
+   if(related.filter(e=>e.kind==='fixed').length!==1)continue;
+   const r=recipes[edge.id];
+   if(!r||!Number.isSafeInteger(r.cost)||r.cost<0||r.cost>1000000000||
+      !ids(r.directRequires)||!ids(r.requiresBaseFunc)||!Array.isArray(r.requiredItems))continue;
+   const materials={};let ok=true;
+   for(const x of r.requiredItems){
+    if(!x||typeof x.id!=='string'||!Object.hasOwn(items,x.id)||!qty(x.qty)){ok=false;break;}
+    const n=(materials[x.id]||0)+x.qty;
+    if(!qty(n)){ok=false;break;}materials[x.id]=n;
+   }
+   if(!ok)continue;
+   seen.add(edge.id);
+   supply.manufacture.push({id:edge.id,quantity:edge.qty,cost:r.cost,
+    requires:r.directRequires.slice(),requiresBaseFunc:r.requiresBaseFunc.slice(),requiredItems:materials});
+  }
+  out[id]=supply;
+ }
+ legacySupplyCache.set(index,out);return out;
+}
+
 export function createLegacyItemTechAdapter(index,research,goalId){
   if(index?.meta?.schemaVersion!==1||!index?.items?.[goalId])
     throw Error('아이템 획득 인덱스의 버전 또는 ID가 잘못되었습니다: '+goalId);
@@ -434,7 +480,7 @@ export function createLegacyItemTechAdapter(index,research,goalId){
     {href:'../research/#research='+encodeURIComponent(n.id),label:'연구 DB에서 전체 선행조건 확인'}:
     n?.kind==='item'&&n.id!==goalId&&items[n.id]?
       {href:'../items/#item='+encodeURIComponent(n.id),label:'이 재료의 아이템 DB 상세 열기'}:null);
-  const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256,chunkSha256:research.meta.chunkSha256,eventDetailSha256:index.meta.eventDetailSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:{}};
+  const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256,chunkSha256:research.meta.chunkSha256,eventDetailSha256:index.meta.eventDetailSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:legacyItemSupply(index)};
   return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,researchGroup:node=>legacyAcquisitionResearchGroup(node,index,research),
     notice:'X-Piratez '+index.meta.sourceVersion+' / OXCE '+
     index.meta.requiredEngine+' · 실물 획득 근거: 상점 구매 후보(일반 requires + 구매 전용 requiresBuy · 상점 재고/현재 세이브 구매 실행 미검증), 제조 산출, 이벤트 지급. '+
