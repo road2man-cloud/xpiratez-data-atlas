@@ -1,0 +1,70 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_COLOR_ATLAS_CLOTHED.glb",
+  "outputGitBlob": "ebeaf614dc06d24c232768164bb0c79c2923e1dd",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_CLOTHED.glb",
+  "sourceGitBlob": "318c7aa34916d5bcb3fe760e612cfcd7fc281cba",
+  "bytes": 339028,
+  "sourceBytes": 361452,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "primitivesBefore": 5,
+  "primitivesAfter": 3,
+  "materialsBefore": 5,
+  "materialsAfter": 3,
+  "texturesBefore": 4,
+  "texturesAfter": 2,
+  "samplersBefore": 4,
+  "samplersAfter": 1,
+  "originalColorTextureBytes": 34573,
+  "atlasBytes": 15577,
+  "atlasSize": [
+    256,
+    256
+  ],
+  "originalColorPixels": 43008,
+  "originalPixelChannelMismatch": 0,
+  "bilinearLinearRGBSamplePositions": 2338,
+  "maxLinearColorChannelError": 8.480050919801307e-8,
+  "linearColorRMSE": 6.9460230981441985e-9,
+  "unchangedClothRigBufferViews": 10,
+  "roughness": [
+    0.9,
+    0.93,
+    0.93
+  ],
+  "animations": 0,
+  "atlasRegions": {
+    "skin": [
+      0,
+      0,
+      256,
+      128
+    ],
+    "hair": [
+      2,
+      132,
+      128,
+      64
+    ],
+    "eyes": [
+      134,
+      132,
+      64,
+      32
+    ]
+  },
+  "geometryAttributesPreserved": true,
+  "triangleTopologyPreserved": true,
+  "originalColorPixelsPreserved": true,
+  "garmentNormalMapPreserved": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Separate eye material retained to preserve roughness 0.93 rather than approximate it with skin/hair roughness 0.90.",
+    "Separate opaque clothing material retained because it uses its own normal map and material settings.",
+    "The source sampler is bilinear without mipmaps; the atlas has two-pixel replicated chart borders where space permits. Different engine sampler overrides or mipmap generation remain untested.",
+    "CPU texture sampling comparison is not a rendered scene.",
+    "No animation was added or edited; static LOD2100 source used."
+  ]
+}
