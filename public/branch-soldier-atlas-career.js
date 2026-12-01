@@ -16,7 +16,7 @@ import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccesso
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
 import {mountProfileResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=20261201-birth-gates-1';
 const root=new URL('./',import.meta.url);
-export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null}){
+export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
 const $=id=>id==='head'?document.querySelector('#originTable thead'):id==='results'?document.querySelector('#originTable tbody'):document.getElementById(aliases[id]||id);
 const params=new URLSearchParams(location.search);
@@ -116,6 +116,16 @@ const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r
 // Original action indexes only prioritize unresolved candidates: repairs and
 // automatic awards can add completions absent from those indexes.
 const researchSequenceCache=new Map();
+// Large produced ledgers are useful only when replaying a real row. Do not
+// make the initial catalog depend on downloading and parsing the entire pack.
+let normalizedPromise=null;
+function ensureNormalized(){
+ if(normalized||typeof loadNormalized!=='function')return Promise.resolve(normalized);
+ if(!normalizedPromise)normalizedPromise=Promise.resolve().then(loadNormalized).then(pack=>{
+  normalized=pack||null;researchSequenceCache.clear();return normalized;
+ }).catch(error=>{console.warn('사전 정상화 원장 미연결:',error);return null;});
+ return normalizedPromise;
+}
 const hasResearchQuery=f=>!!(f.researchAction||f.researchSequence||f.captain);
 function recordedResearch(r){
  const live=projectedRows.get(tracker.key(r));
@@ -178,7 +188,10 @@ const tracker=createCareerReplayTracker({
   // projection must never replace that input on a detail-cache miss.
   const original=r.replayProjection?rows.find(x=>x.key===r.key&&x.hash===r.hash):r;
   if(!original)return null;
-  const input=await loadOriginal(original);
+  // Start the canonical pack request only when a real row needs replay.
+  // Fetch its original evidence concurrently; the chosen saved actions are
+  // still checked against that exact row before they can replace the order.
+  const [input]=await Promise.all([loadOriginal(original),ensureNormalized()]);
   if(!input)return input;
   return {...input,row:original,saved:recordFor(original)};
  },
