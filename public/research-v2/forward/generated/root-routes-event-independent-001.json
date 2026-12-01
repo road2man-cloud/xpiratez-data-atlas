@@ -1949,7 +1949,21 @@
           "pendingFree": false,
           "frontierCounts": {},
           "newlyOpened": [],
-          "choices": []
+          "choices": [
+            {
+              "key": "training:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_CIVILIAN_TRIBAL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_CIVILIAN_TRIBAL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 37
+            }
+          ]
         },
         {
           "id": 34,
@@ -2115,6 +2129,171 @@
           "frontierCounts": {},
           "newlyOpened": [],
           "choices": []
+        },
+        {
+          "id": 37,
+          "parent": 33,
+          "depth": 6,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_CIVILIAN_TRIBAL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "CIV_ARMOR_TRIBAL",
+              "STR_CIVILIAN_TRIBAL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_TRIBAL ← STR_CIVILIAN_TRIBAL",
+              "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_SURVIVAL, STR_APPLE, STR_ORANGE, STR_EVIL_GRASS, STR_PINK_DESERTS, STR_MUTANT_EGG, STR_SHROOM_BROWN, STR_SHROOM_RED, STR_SHROOM_WHITE, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_LUXURY_FUR, STR_MONSTER_EYE, STR_MONSTER_TEETH, STR_LOBSTERMAN_HIDE, STR_BLOOD_DOG_TERRORIST, STR_GIANTSPIDER_TERRORIST, STR_CHUPACABRA_TERRORIST, STR_GIANT_BEETLE_TERRORIST, STR_GIANT_RAT_TERRORIST, STR_SHAMBLER_TERRORIST, STR_REAPER_TERRORIST, STR_BULLFROG_TERRORIST, STR_RYBA_CORPSE, STR_KRAB_CORPSE, STR_DEEP_ONE, STR_PINUP_075, STR_PINUP_114, STR_PINUP_115, STR_PINUP_144, STR_PINUP_147, STR_POETRY_003"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 22,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "training:{\"type\":\"freeResearch\",\"source\":\"STR_CIVILIAN_TRIBAL\",\"research\":\"STR_SURVIVAL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_CIVILIAN_TRIBAL",
+                "research": "STR_SURVIVAL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 38
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "parent": 37,
+          "depth": 7,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SURVIVAL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_FIRST_AID_KIT",
+              "STR_SURVIVAL",
+              "STR_SURVIVAL_ZZZ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL",
+              "무료 연구 무작위 선택 STR_SURVIVAL을 가정 · 추첨권 1/32"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 25,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "training:{\"type\":\"research\",\"id\":\"STR_BREAD_AND_FISHES_TRAINING\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BREAD_AND_FISHES_TRAINING"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 39
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "parent": 38,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_BREAD_AND_FISHES_TRAINING"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TRAININGS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 25,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "training:{\"type\":\"freeResearch\",\"source\":\"STR_BREAD_AND_FISHES_TRAINING\",\"research\":\"STR_TRAININGS\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_BREAD_AND_FISHES_TRAINING",
+                "research": "STR_TRAININGS",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 40
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "parent": 39,
+          "depth": 9,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_BREAD_AND_FISHES_TRAINING",
+            "research": "STR_TRAININGS",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_BREAD_AND_FISHES_TRAINING",
+              "STR_TRAININGS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 27,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
         }
       ],
       "rootStatus": "produced",
@@ -2124,10 +2303,11 @@
   "summary": {
     "rootCandidates": 1,
     "producedRoots": 1,
-    "nodes": 37,
-    "distinctDiscovered": 71,
+    "nodes": 41,
+    "distinctDiscovered": 76,
     "independentTargets": 7,
-    "captainReplayNodes": 26
+    "captainReplayNodes": 26,
+    "priestTrainingReplayNodes": 4
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -2237,7 +2417,7 @@
       "reason": null
     }
   ],
-  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification.",
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification.",
   "captainReplay": {
     "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
     "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
@@ -2470,6 +2650,318 @@
         "node": 36,
         "discoveryCount": 8,
         "targetActive": true
+      }
+    ],
+    "actualGameCertified": false
+  },
+  "priestTrainingReplay": {
+    "sourceCommit": "d1a3c145275bbe901bcb0f4dac14e578c4bc27a9",
+    "basePackBlob": "665b5aec21dfa48b246e05c2e5bbbc88d8cdacfa",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "target": "STR_BREAD_AND_FISHES_TRAINING",
+    "terminalNode": 40,
+    "results": [
+      {
+        "id": 37,
+        "parent": 33,
+        "step": {
+          "type": "eventResearch",
+          "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+          "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+          "research": "STR_CIVILIAN_TRIBAL",
+          "assumeOutcome": true
+        },
+        "added": [
+          "CIV_ARMOR_TRIBAL",
+          "STR_CIVILIAN_TRIBAL"
+        ],
+        "closed": [],
+        "pendingFree": true,
+        "active": [
+          "STR_CAPTAIN_PRIEST"
+        ],
+        "pending": [
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SURVIVAL",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_APPLE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_ORANGE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_EVIL_GRASS",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINK_DESERTS",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_MUTANT_EGG",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SHROOM_BROWN",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SHROOM_RED",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SHROOM_WHITE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_MEGASCORPION_POISON",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SPIDER_SILK",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_LUXURY_FUR",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_MONSTER_EYE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_MONSTER_TEETH",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_LOBSTERMAN_HIDE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_BLOOD_DOG_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_GIANTSPIDER_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_CHUPACABRA_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_GIANT_BEETLE_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_GIANT_RAT_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_SHAMBLER_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_REAPER_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_BULLFROG_TERRORIST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_RYBA_CORPSE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_KRAB_CORPSE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_DEEP_ONE",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINUP_075",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINUP_114",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINUP_115",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINUP_144",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_PINUP_147",
+            "assumeOutcome": true
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_POETRY_003",
+            "assumeOutcome": true
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "parent": 37,
+        "step": {
+          "type": "freeResearch",
+          "source": "STR_CIVILIAN_TRIBAL",
+          "research": "STR_SURVIVAL",
+          "assumeOutcome": true
+        },
+        "added": [
+          "STR_FIRST_AID_KIT",
+          "STR_SURVIVAL",
+          "STR_SURVIVAL_ZZZ"
+        ],
+        "closed": [],
+        "pendingFree": false,
+        "active": [
+          "STR_CAPTAIN_PRIEST",
+          "STR_SURVIVAL"
+        ],
+        "pending": []
+      },
+      {
+        "id": 39,
+        "parent": 38,
+        "step": {
+          "type": "research",
+          "id": "STR_BREAD_AND_FISHES_TRAINING"
+        },
+        "added": [],
+        "closed": [],
+        "pendingFree": true,
+        "active": [
+          "STR_CAPTAIN_PRIEST",
+          "STR_SURVIVAL"
+        ],
+        "pending": [
+          {
+            "type": "freeResearch",
+            "source": "STR_BREAD_AND_FISHES_TRAINING",
+            "research": "STR_TRAININGS",
+            "assumeOutcome": false
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "parent": 39,
+        "step": {
+          "type": "freeResearch",
+          "source": "STR_BREAD_AND_FISHES_TRAINING",
+          "research": "STR_TRAININGS",
+          "assumeOutcome": false
+        },
+        "added": [
+          "STR_BREAD_AND_FISHES_TRAINING",
+          "STR_TRAININGS"
+        ],
+        "closed": [],
+        "pendingFree": false,
+        "active": [
+          "STR_CAPTAIN_PRIEST",
+          "STR_SURVIVAL",
+          "STR_TRAININGS",
+          "STR_BREAD_AND_FISHES_TRAINING"
+        ],
+        "pending": []
       }
     ],
     "actualGameCertified": false
