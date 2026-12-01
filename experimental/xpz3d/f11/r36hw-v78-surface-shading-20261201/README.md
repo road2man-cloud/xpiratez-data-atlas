@@ -25,3 +25,15 @@ node source/extract-shared-head.cjs output/R36HW_F11_V78_SURFACE_SHADING_2098.gl
 ```sh
 node source/apply-head-palette.cjs output/F11_SHARED_HEAD_V78.glb reports/head-palette-profile.json output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb reports/head-palette-build.json
 ```
+
+## Shared-head clothed full character assembly
+
+`output/F11_V25_V78_CLOTHED.glb` assembles the canonical sprite-palette head with the existing V25 opaque athletic-wear body. The original V25 skeleton is retained as the single rig. The head uses only the Head joint; its joint index, ancestor transforms, inverse bind matrix and mesh transform are identical between the sources. No limb pose or geometry is altered. The garment is opaque slate blue to distinguish it from skin; existing normal texture is retained. Exposed skin material uses the canonical head palette. Only referenced source buffer views are copied, byte-for-byte. No animations are embedded.
+
+Reproduce from this directory:
+
+```sh
+node source/assemble-clothed-f11.cjs ../r36hw-athletic-v25-smooth-center-20261129/output/R36HW_F11_ATHLETIC_SUIT_V25_SMOOTH_CENTER.glb output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb output/F11_V25_V78_CLOTHED.glb reports/clothed-assembly.json
+```
+
+2,448 triangles, 1,719 stored vertices, 63 joints, one skin, 410,696 bytes. This is a clothed full-character variant, not a nude model. V35/V38 files exceed the connector's accessible binary size. The 2,100-triangle budget is not yet met, neck seam has not been welded, and native rendering/S2 import remain untested. See `reports/clothed-assembly.json`.

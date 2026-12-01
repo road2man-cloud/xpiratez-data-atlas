@@ -1,0 +1,66 @@
+{
+  "bodyGitBlob": "f492c6ecd35c882081f37361620d344ec1d15266",
+  "headGitBlob": "1eae92fa12dced89ca1b2d7f9fa625b25f01818a",
+  "triangles": 2448,
+  "vertices": 1719,
+  "joints": 63,
+  "skins": 1,
+  "animations": 0,
+  "bytes": 410696,
+  "counts": [
+    {
+      "material": "face",
+      "triangles": 127,
+      "vertices": 82
+    },
+    {
+      "material": "hair",
+      "triangles": 51,
+      "vertices": 44
+    },
+    {
+      "material": "eye_white",
+      "triangles": 6,
+      "vertices": 10
+    },
+    {
+      "material": "eye",
+      "triangles": 6,
+      "vertices": 10
+    },
+    {
+      "material": "skin",
+      "triangles": 112,
+      "vertices": 230
+    },
+    {
+      "material": "F11_OPAQUE_SLATE_BLUE_TRAINING_WEAR",
+      "triangles": 2146,
+      "vertices": 1343
+    }
+  ],
+  "headWeightedJoints": [
+    "Head"
+  ],
+  "headBindAndAncestorTransformsIdentical": true,
+  "meshNodeTransformsIdentical": true,
+  "retainedBufferViewsByteIdentical": true,
+  "garmentMaterial": "F11_OPAQUE_SLATE_BLUE_TRAINING_WEAR",
+  "garmentColorLinear": [
+    0.055,
+    0.14,
+    0.24,
+    1
+  ],
+  "skinColorLinear": [
+    0.656211,
+    0.31351,
+    0.123771,
+    1
+  ],
+  "geometryEdited": false,
+  "triangleBudget2100Met": false,
+  "renderTested": false,
+  "s2ImportTested": false,
+  "neckSeamWelded": false
+}
