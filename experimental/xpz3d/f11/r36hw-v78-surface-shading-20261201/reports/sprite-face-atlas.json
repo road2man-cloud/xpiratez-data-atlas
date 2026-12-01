@@ -1,0 +1,37 @@
+{
+  "sourceGitBlob": "9156d7c89b8eabcea35857f469ed83010a7c69c2",
+  "reference": "body500_F11_pir.gif",
+  "spriteHeadCrop": [
+    68,
+    41,
+    91,
+    61
+  ],
+  "sourceNonGreenSamples": 85,
+  "textureSize": [
+    128,
+    128
+  ],
+  "faceTriangles": 127,
+  "frontTriangles": 94,
+  "neutralSideRearTriangles": 33,
+  "faceVerticesBefore": 82,
+  "faceVerticesAfter": 101,
+  "uniqueSourceFaceVertices": 82,
+  "triangles": 190,
+  "vertices": 165,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 156444,
+  "faceGeometryAndWeightsPreserved": true,
+  "hairEyesRigOriginalBufferBytesPreserved": true,
+  "previewChangedPixels": 1244,
+  "previewMethod": "CPU front atlas color projection; flat hair and eye colors, no native lighting or texture sampling for other materials",
+  "nativeS2Tested": false,
+  "limitations": [
+    "front sprite only; side and rear neutral base color",
+    "UV chart boundaries not tested under native lighting",
+    "source purple eye pixels excluded from diffuse face texture",
+    "original buffer data retained including unused face accessors"
+  ]
+}
