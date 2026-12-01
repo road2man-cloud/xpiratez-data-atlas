@@ -130,7 +130,7 @@ export function legacyItemSupply(index){
     buyRequirements:item.monthlyBuyLimit==null?null:{monthlyBuyLimit:item.monthlyBuyLimit}});
   }
   // Only fixed output edges are executable. Random candidates are not
-  // promoted into deterministic recipes; co-products are not credited.
+  // promoted into deterministic recipes. Shared replay groups the fixed edges.
   const edges=list(item.producers),seen=new Set();
   for(const edge of edges){
    if(edge.kind!=='fixed'||!qty(edge.qty)||typeof edge.id!=='string'||seen.has(edge.id))continue;

@@ -298,29 +298,78 @@ function freeResearch(world,step,data){
   }
   return {kind:"applied",assumed,notes,chronology};
 }
+// Existing item indexes store one fixed output edge per item. Reassemble
+// those edges into one production action without inventing missing outputs.
+// Conflicting inputs or quantities must not be combined as one recipe.
+const fixedProductionCache=new WeakMap();
+const validProductionCount=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+function productionSignature(recipe){
+ const ids=x=>x==null?[]:Array.isArray(x)&&x.every(id=>typeof id==='string'&&id)?[...new Set(x)].sort():null;
+ const research=ids(recipe.requires),functions=ids(recipe.requiresBaseFunc);
+ const required=recipe.requiredItems??{},cost=recipe.cost??0;
+ if(!research||!functions||typeof required!=='object'||Array.isArray(required)||
+    !Number.isSafeInteger(cost)||cost<0||
+    Object.entries(required).some(([id,n])=>!id||!validProductionCount(n)))return null;
+ return JSON.stringify([research,functions,cost,Object.entries(required).sort(([a],[b])=>a.localeCompare(b,'en'))]);
+}
+export function indexedFixedProduction(data,recipeId){
+ let ix=fixedProductionCache.get(data);
+ if(!ix){
+  ix=new Map();
+  for(const [item,supply] of Object.entries(data.itemSupply||{})){
+   for(const recipe of arr(supply?.manufacture)){
+    if(typeof recipe?.id!=='string'||!recipe.id)continue;
+    const row=ix.get(recipe.id)||{signature:productionSignature(recipe),outputs:new Map(),conflict:false};
+    const n=recipe.quantity??recipe.count??1;
+    if(row.signature===null||row.signature!==productionSignature(recipe)||recipe.weight!==undefined||
+       !validProductionCount(n)||row.outputs.has(item)&&row.outputs.get(item)!==n)row.conflict=true;
+    else row.outputs.set(item,n);
+    ix.set(recipe.id,row);
+   }
+  }
+  fixedProductionCache.set(data,ix);
+ }
+ const row=ix.get(recipeId);
+ return row&&!row.conflict?Object.fromEntries(row.outputs):null;
+}
+
 function manufacture(world,step,data){
   const supply=data.itemSupply?.[step.item];
   if(!supply)return fail("unknown","재료 공급 규칙 미색인: "+step.item);
-  const qty=Math.max(1,Math.floor(Number(step.count)||1));
-  const list=[...arr(supply.manufacture),...arr(supply.randomManufacture)];
-  const recipe=list.find(r=>r.id===step.recipe);
+  const qty=step.count??1;
+  if(!validProductionCount(qty))return fail("blocked","제조 횟수 범위 오류");
+  const fixed=arr(supply.manufacture).find(r=>r.id===step.recipe);
+  const recipe=fixed||arr(supply.randomManufacture).find(r=>r.id===step.recipe);
   if(!recipe)return fail("blocked","선택한 제조법이 해당 아이템을 생산하지 않음");
+  const outputs=fixed?indexedFixedProduction(data,recipe.id):{[step.item]:recipe.quantity??recipe.count??1};
+  if(!outputs||!Object.hasOwn(outputs,step.item)||outputs[step.item]!== (recipe.quantity??recipe.count??1))
+    return fail("unknown","제조식 고정 산출 원본 충돌: "+step.recipe);
+  const cost=Number(recipe.cost??0)*qty;
+  if(!Number.isSafeInteger(cost)||cost<0)return fail("blocked","제조 비용 범위 오류");
   const research=haveResearch(world,recipe.requires);
   if(research)return fail("blocked",research);
   const base=haveFunctions(world,recipe.requiresBaseFunc);
   if(base)return fail("conditional",base);
-  const money=pendingFunds(world,Number(recipe.cost||0)*qty);
+  const money=pendingFunds(world,cost);
   if(money)return fail("conditional",money);
   if(recipe.weight!==undefined&&!step.assumeOutcome)
     return fail("conditional",["확률 제조 결과를 보장할 수 없음: "+recipe.weight+"/"+recipe.weightTotal]);
-  const materialMissing=Object.entries(recipe.requiredItems||{})
-    .find(([id,n])=>own(world.items,id)<Number(n)*qty);
+  const materials=recipe.requiredItems||{};
+  if(typeof materials!=='object'||Array.isArray(materials)||Object.entries(materials).some(([id,n])=>!id||!validProductionCount(n)||!Number.isSafeInteger(n*qty)))
+    return fail("unknown","제조 재료 수량 원본 오류");
+  const materialMissing=Object.entries(materials).find(([id,n])=>own(world.items,id)<n*qty);
   if(materialMissing)return fail("blocked","필수 제조 재료 부족: "+materialMissing[0]);
-  useItems(world,recipe.requiredItems,qty);
-  if(world.funds!==undefined)world.funds-=Number(recipe.cost||0)*qty;
-  world.items[step.item]=own(world.items,step.item)+Number(recipe.quantity??recipe.count??1)*qty;
-  return {kind:"applied",assumed:recipe.weight!==undefined,notes:recipe.weight!==undefined?
-    ["확률 제조 결과를 가정: "+step.item]:[]};
+  const credits=Object.entries(outputs).map(([id,n])=>[id,own(world.items,id)-Number(materials[id]||0)*qty+n*qty,n]);
+  if(credits.some(([id,total,n])=>!id||!validProductionCount(n)||!Number.isSafeInteger(n*qty)||!Number.isSafeInteger(total)||total<0))
+    return fail("blocked","제조 산출 재고 범위 오류");
+  // One batch consumes inputs and funds once, including when an output
+  // also appears as an input. Only indexed fixed output rows are credited.
+  useItems(world,materials,qty);
+  if(world.funds!==undefined)world.funds-=cost;
+  for(const [id,total] of credits)world.items[id]=total;
+  const notes=recipe.weight!==undefined?["확률 제조 결과를 가정: "+step.item]:[];
+  if(fixed&&credits.length>1)notes.push("동일 제조 "+qty+"회 고정 산출 (색인된 항목): "+Object.entries(outputs).map(([id,n])=>id+" ×"+n*qty).join(" / ")+" · 비용 및 재료는 제조 횟수만큼 한 번 차감");
+  return {kind:"applied",assumed:recipe.weight!==undefined,notes};
 }
 function transform(world,step,data){
   const member=world.soldiers.find(x=>x.id===step.soldier);

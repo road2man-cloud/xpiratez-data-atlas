@@ -8,9 +8,9 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-map-condition-1';
+import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-coproduct-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
-import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js?v=20261201-map-condition-1';
+import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js?v=20261201-coproduct-1';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 // Retain established input/reverse priorities, then diversify large sets.
 // At most 120 unique permutations; all orders are available for <=5 gates.
