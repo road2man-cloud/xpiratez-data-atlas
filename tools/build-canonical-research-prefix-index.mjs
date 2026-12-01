@@ -1,7 +1,8 @@
 // Produce the existing canonical research seed pack from the shared forward
 // replay. No independent availability model or inferred completion flags.
-import {readFileSync,writeFileSync,renameSync,readdirSync,createReadStream,existsSync} from 'node:fs';
-import {gunzipSync,createGunzip} from 'node:zlib';
+import {readFileSync,writeFileSync,renameSync,readdirSync,existsSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {iterateCareerArchiveFile} from './normalized-career-archive-io.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -954,71 +955,23 @@ function readArchivedSeedPack(path){
  return JSON.parse(raw.slice(start+marker.length,-1));
 }
 
-// Stream one JSON value at a time. The normalized career file is large even
-// when compressed; do not materialize the complete decompressed pack.
-async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024,startRow=0,onSkip=()=>{}}={}){
- const it=chunks[Symbol.asyncIterator]();
- let buffer='',at=0,ended=false;
- async function fill(){
-  while(at>=buffer.length&&!ended){
-   const n=await it.next();ended=!!n.done;buffer=ended?'':n.value;at=0;
+// Read the same normalized archive codec used by the browser and publisher.
+// Carryover rows are only candidates; every projected action is replayed.
+async function* streamCareerRows(file,data,{section='rows',startRow=0,onSkip=()=>{}}={}){
+ const meta=Object.create(null);
+ for await(const entry of iterateCareerArchiveFile(file,{includeRow:(s,_id,ordinal)=>s===section&&ordinal>=startRow})){
+  if(entry.kind==='field'){meta[entry.key]=entry.value;continue;}
+  if(entry.kind==='section'&&entry.section===section){
+   if(meta.schema!=='ATLAS_CAREER_NORMALIZED_V2'||meta.sourceMetadataSha256!==data.meta?.source?.metadataSha256||
+      JSON.stringify(meta.sourceHashes)!==JSON.stringify(data.meta?.source?.rules))throw Error('Career archive source mismatch');
   }
-  return !ended;
- }
- async function space(){
-  while(await fill()){while(at<buffer.length&&/\s/.test(buffer[at]))at++;if(at<buffer.length)return buffer[at];}
-  return '';
- }
- async function expect(char){if(await space()!==char)throw Error('Career JSON: expected '+char);at++;}
- async function value(parse=true){
-  const first=await space();if(!first)throw Error('Truncated career JSON');
-  const composite=first==='{'||first==='[',quoted=first==='"';
-  let depth=0,inString=false,escaped=false,parts=[],length=0,started=false;
-  while(await fill()){
-   const start=at;
-   let done=false;
-   while(at<buffer.length){
-    const ch=buffer[at];
-    if(started&&!composite&&!quoted&&/[\s,}\]]/.test(ch)){done=true;break;}
-    at++;started=true;
-    if(inString){
-     if(escaped)escaped=false;
-     else if(ch==='\\')escaped=true;
-     else if(ch==='"'){inString=false;if(quoted){done=true;break;}}
-    }else if(ch==='"')inString=true;
-    else if(ch==='{'||ch==='[')depth++;
-    else if(ch==='}'||ch===']'){depth--;if(composite&&depth===0){done=true;break;}}
-   }
-   if(parse)parts.push(buffer.slice(start,at));length+=at-start;
-   if(length>maxValueChars)throw Error('Oversized career JSON value');
-   if(done)return parse?JSON.parse(parts.join('')):undefined;
+  if(entry.section!==section)continue;
+  if(entry.kind==='sectionEnd')return;
+  if(entry.kind==='row'){
+   if(!entry.selected){onSkip(entry.ordinal+1);continue;}
+   yield {id:entry.id,row:entry.value,ordinal:entry.ordinal};
   }
-  if(!composite&&!quoted&&length)return parse?JSON.parse(parts.join('')):undefined;
-  throw Error('Truncated career JSON value');
  }
- try{
-  await expect('{');
-  const meta={};
-  while(await space()!=='}'){
-   const key=await value();await expect(':');
-   if(key==='rows'){
-    if(meta.schema!=='ATLAS_CAREER_NORMALIZED_V2'||meta.sourceMetadataSha256!==data.meta?.source?.metadataSha256||
-       JSON.stringify(meta.sourceHashes)!==JSON.stringify(data.meta?.source?.rules))return;
-    await expect('{');
-    let ordinal=0;
-    while(await space()!=='}'){
-     const id=await value();await expect(':');
-     if(ordinal<startRow){await value(false);onSkip(++ordinal);}
-     else{const row=await value();yield {id,row,ordinal:ordinal++};}
-     const sep=await space();if(sep==='}')return;await expect(',');
-    }
-    return;
-   }
-   const v=await value();
-   if(['schema','sourceMetadataSha256','sourceHashes'].includes(key))meta[key]=v;
-   const sep=await space();if(sep==='}')return;await expect(',');
-  }
- }finally{await it.return?.();}
 }
 
 // Project an existing complete career ledger into a research-only candidate.
@@ -1044,20 +997,19 @@ export function projectCareerResearchActions(actions,{maxActions=512}={}){
 export async function importCareerResearchPaths(pack,data,index,file,{
  maxScanRows=4000,maxNodes=16000,maxScanMs=35000,maxMs=45000,now=Date.now
 }={}){
- const stats={scanned:0,candidates:0,nodes:0,added:0,newCoverage:0,skippedRows:0,nextRow:0};
+ const stats={scanned:0,candidates:0,nodes:0,added:0,newCoverage:0,skippedRows:0,nextRow:0,section:'rows',nextSection:'rows'};
  if(!existsSync(file))return {pack,stats};
  // The ordinal is a rotating scheduling hint, never replay evidence.
+ const section=pack.careerResearchScan?.section==='carryover'?'carryover':'rows';
+ stats.section=section;
  const priorRow=pack.careerResearchScan?.nextRow;
  const startRow=Number.isSafeInteger(priorRow)&&priorRow>=0?priorRow:0;
  let nextRow=startRow,limited=false,readFailed=false;
  const covered=new Set([...Object.keys(index.rows||{}),...(index.sources||[]).filter(x=>x.targetActive).map(x=>x.source)]);
  const nodes=[],children=new Map();
  let start=null;
- const source=createReadStream(file),stream=source.pipe(createGunzip()).setEncoding('utf8');
- // Propagate file failures to the consumer and always close both streams.
- source.on('error',e=>stream.destroy(e));
  try{
-  for await(const {row,ordinal} of streamCareerRows(stream,data,{startRow,onSkip:n=>{stats.skippedRows=n;}})){
+  for await(const {row,ordinal} of streamCareerRows(file,data,{section,startRow,onSkip:n=>{stats.skippedRows=n;}})){
    if(start===null)start=now();
    stats.scanned++;nextRow=ordinal+1;
    if(Array.isArray(row?.actions)&&['repaired','replayed'].includes(row.kind)){
@@ -1066,11 +1018,13 @@ export async function importCareerResearchPaths(pack,data,index,file,{
     // Completion flags in the career file are never used as proof.
     if(steps.some(step=>['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type)&&
       Object.hasOwn(data.researchRules,step.research||step.id)&&!covered.has(step.research||step.id))){
+     // Keep the cursor on this row if the trie fills partway through it.
+     // The already collected prefix is useful; retry its remaining actions next batch.
      let parent=null;
      for(const step of steps){
       const key=JSON.stringify([parent,step]);let id=children.get(key);
       if(id===undefined){
-       if(nodes.length>=maxNodes)break;
+       if(nodes.length>=maxNodes){nextRow=ordinal;break;}
        id=nodes.length+1;children.set(key,id);nodes.push({id,parent,step});
       }
       parent=id;
@@ -1081,11 +1035,11 @@ export async function importCareerResearchPaths(pack,data,index,file,{
    if(stats.scanned>=maxScanRows||nodes.length>=maxNodes||now()-start>=maxScanMs){limited=true;break;}
   }
  }catch(e){readFailed=true;console.warn('Career research import stopped:',String(e?.message||e));}
- finally{stream.destroy();source.destroy();}
  stats.nodes=nodes.length;
  // Wrap on EOF; retain the prior offset on a read failure.
  stats.nextRow=readFailed?startRow:limited?nextRow:0;
- const scannedPack={...pack,careerResearchScan:{schema:'ATLAS_CAREER_RESEARCH_SCAN_V1',nextRow:stats.nextRow}};
+ stats.nextSection=readFailed||limited?section:section==='rows'?'carryover':'rows';
+ const scannedPack={...pack,careerResearchScan:{schema:'ATLAS_CAREER_RESEARCH_SCAN_V1',section:stats.nextSection,nextRow:stats.nextRow}};
  if(!nodes.length)return {pack:scannedPack,stats};
  // The adapter is an in-memory action trie, not a second published DB.
  const generated={schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:'v.o2',sourceHashes:data.meta.source.rules,roots:[{nodes,prelude:[]}]};

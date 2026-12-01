@@ -1,7 +1,9 @@
 // Stream the existing V2 career archive without allocating one giant JSON string.
 // The row identities, ordered actions and published schema are unchanged.
-export async function readCareerArchive(chunks,{sections:keep=["rows","attempts","carryover"],project=(_section,_key,value)=>value,counts=null,maxValueChars=16*1024*1024}={}){
- const maps=new Set(["rows","attempts","carryover"]), selected=new Set(keep);
+// A streaming consumer may skip already processed row values or stop at a section boundary.
+// The full reader below still parses and validates every record by default.
+export async function* iterateCareerArchive(chunks,{maxValueChars=16*1024*1024,includeRow=()=>true}={}){
+ const maps=new Set(["rows","attempts","carryover"]);
  const it=chunks[Symbol.asyncIterator]?.()||chunks[Symbol.iterator]();
  let buffer="",at=0,ended=false;
  async function fill(){
@@ -19,7 +21,7 @@ export async function readCareerArchive(chunks,{sections:keep=["rows","attempts"
   return "";
  }
  async function expect(c){if(await space()!==c)throw Error("Career archive: expected "+c);at++;}
- async function value(){
+ async function value(parse=true){
   const first=await space();if(!first)throw Error("Truncated career archive");
   const composite=first==="{"||first==="[",quoted=first==='"';
   let depth=0,inString=false,escaped=false,started=false,length=0,parts=[];
@@ -37,41 +39,54 @@ export async function readCareerArchive(chunks,{sections:keep=["rows","attempts"
     else if(c==="{"||c==="[")depth++;
     else if(c==="}"||c==="]"){depth--;if(composite&&depth===0){done=true;break;}}
    }
-   parts.push(buffer.slice(from,at));length+=at-from;
+   if(parse)parts.push(buffer.slice(from,at));length+=at-from;
    if(length>maxValueChars)throw Error("Career archive value too large");
-   if(done)return JSON.parse(parts.join(""));
+   if(done)return parse?JSON.parse(parts.join("")):undefined;
   }
-  if(!composite&&!quoted&&length)return JSON.parse(parts.join(""));
+  if(!composite&&!quoted&&length)return parse?JSON.parse(parts.join("")):undefined;
   throw Error("Truncated career archive value");
  }
- async function object(visit){
-  await expect("{");if(await space()==="}"){at++;return;}
+ async function key(seen){
+  if(await space()!=='"')throw Error("Career archive key must be a string");
+  const id=await value();
+  if(seen.has(id))throw Error("Duplicate career archive key: "+id);
+  seen.add(id);await expect(":");return id;
+ }
+ async function* keys(){
+  await expect("{");
+  if(await space()==="}"){at++;return;}
   const seen=new Set();
   while(true){
-   if(await space()!=='"')throw Error("Career archive key must be a string");
-   const key=await value();
-   if(seen.has(key))throw Error("Duplicate career archive key: "+key);
-   seen.add(key);await expect(":");await visit(key);
-   const sep=await space();
-   if(sep==="}"){at++;return;}
+   yield await key(seen);
+   if(await space()==="}"){at++;return;}
    await expect(",");
   }
  }
- const pack=Object.create(null);
  try{
-  await object(async key=>{
-   if(!maps.has(key)){pack[key]=await value();return;}
-   const map=Object.create(null);let n=0;
-   await object(async id=>{
-    const v=await value();n++;
-    if(selected.has(key))map[id]=project(key,id,v);
-   });
-   if(counts)counts[key]=n;
-   if(selected.has(key))pack[key]=map;
-  });
+  for await(const section of keys()){
+   if(!maps.has(section)){yield {kind:"field",key:section,value:await value()};continue;}
+   yield {kind:"section",section};
+   let ordinal=0;
+   for await(const id of keys()){
+    const selected=includeRow(section,id,ordinal)!==false;
+    const record=await value(selected);
+    yield {kind:"row",section,id,ordinal:ordinal++,selected,value:record};
+   }
+   yield {kind:"sectionEnd",section,count:ordinal};
+  }
   if(await space())throw Error("Trailing career archive content");
-  return pack;
  }finally{await it.return?.();}
+}
+
+export async function readCareerArchive(chunks,{sections:keep=["rows","attempts","carryover"],project=(_section,_key,value)=>value,counts=null,maxValueChars=16*1024*1024}={}){
+ const selected=new Set(keep),pack=Object.create(null);
+ for await(const entry of iterateCareerArchive(chunks,{maxValueChars})){
+  if(entry.kind==="field")pack[entry.key]=entry.value;
+  else if(entry.kind==="section"&&selected.has(entry.section))pack[entry.section]=Object.create(null);
+  else if(entry.kind==="row"&&selected.has(entry.section))pack[entry.section][entry.id]=project(entry.section,entry.id,entry.value);
+  else if(entry.kind==="sectionEnd"&&counts)counts[entry.section]=entry.count;
+ }
+ return pack;
 }
 
 export function* encodeCareerArchive(pack){
