@@ -1512,6 +1512,70 @@ function medicalBranchPrefixes(pack,id,metadata){
   source:'manual-v58-survival-gear',
   steps:[...survivalSteps(),{type:'research',id:'STR_PROTECTIVE_GEAR'}]
  }];
+ // V59: hand-composed, mutually exclusive early career branches.
+ // Source: research-v2-index.json v.o2 declarations. The farmer revolution
+ // must branch BEFORE WE_NEED_MALE_TOUCH_PREQ; never append it to the
+ // nurse/Slave Soldiers path, which disables the revolution.
+ const cloneSteps=steps=>steps.map(step=>({...step}));
+ const farmerOpening=[
+  {type:'research',id:'STR_RECRUIT_PEASANTS'},
+  ...MEDICAL_BRANCH_ACTIONS.slice(0,3),
+  ...MEDICAL_BRANCH_ACTIONS.slice(15,18),
+  {type:'research',id:'STR_PEASANT_REVOLUTION_PREQ'}
+ ];
+ const farmerRite=[
+  ...farmerOpening,
+  {type:'research',id:'STR_REVOLUTIONARY_TRAINING'},
+  {type:'freeResearch',source:'STR_REVOLUTIONARY_TRAINING',research:'STR_TRAININGS',assumeOutcome:false}
+ ];
+ const kinship=[
+  MEDICAL_BRANCH_ACTIONS[2],MEDICAL_BRANCH_ACTIONS[15],
+  {type:'research',id:'STR_NEPOTISM'},
+  {type:'freeResearch',source:'STR_NEPOTISM',research:'STR_TRAININGS',assumeOutcome:false}
+ ];
+ const bonding=[
+  ...MEDICAL_BRANCH_ACTIONS.slice(0,20),
+  {type:'research',id:'STR_BONDING_CEREMONY'},
+  {type:'freeResearch',source:'STR_BONDING_CEREMONY',research:'STR_TRAININGS',assumeOutcome:false}
+ ];
+ if(['STR_PEASANT_REVOLUTION_PREQ','STR_PEASANT_REVOLUTION','STR_LAMIA_RECRUITMENT_PREQ'].includes(id))
+  return [{source:'manual-v59-farmer-revolution',steps:cloneSteps(farmerOpening)}];
+ if(['STR_REVOLUTIONARY_TRAINING','STR_REVOLUTIONARY'].includes(id))
+  return [{source:'manual-v59-farmer-rite',steps:cloneSteps(farmerRite)}];
+ if(id==='STR_NEPOTISM')return [{source:'manual-v59-kinship',steps:cloneSteps(kinship)}];
+ if(id==='STR_TRAININGS')return [
+  {source:'manual-v59-kinship',steps:cloneSteps(kinship)},
+  {source:'manual-v59-farmer-rite',steps:cloneSteps(farmerRite)},
+  {source:'manual-v59-bonding',steps:cloneSteps(bonding)}
+ ];
+ if(['STR_BONDING_CEREMONY','STR_PARTY_DEP','STR_RECRUITMENT_DEP'].includes(id))
+  return [{source:'manual-v59-bonding',steps:cloneSteps(bonding)}];
+ if(id==='STR_CEREMONY_DEP')return [
+  {source:'manual-v59-farmer-rite',steps:cloneSteps(farmerRite)},
+  {source:'manual-v59-bonding',steps:cloneSteps(bonding)}
+ ];
+ if(id==='STR_FIRST_AID_KIT_SMALL')return [{
+  source:'manual-v59-bandage',steps:[...survivalSteps(),{type:'research',id:'STR_FIRST_AID_KIT_SMALL'}]
+ }];
+ if(['STR_CAMOUFLAGE','STR_CAMO_PAINT'].includes(id))return [{
+  source:'manual-v59-camouflage',steps:[...survivalSteps(),
+   {type:'research',id:'STR_CAMOUFLAGE'},
+   {type:'freeResearch',source:'STR_CAMOUFLAGE',research:'STR_CAMO_PAINT',assumeOutcome:false}]
+ }];
+ if(id==='STR_MUTANT_ABILITIES')return [{
+  source:'manual-v59-mutant-abilities',steps:cloneSteps([...MEDICAL_BRANCH_ACTIONS.slice(0,7),MEDICAL_BRANCH_ACTIONS[14],
+   {type:'research',id:'STR_MUTANT_ABILITIES'}])
+ }];
+ if(id==='STR_UBER_WHEAT')return [{
+  source:'manual-v59-farmer-wheat',steps:[{type:'research',id:'STR_RECRUIT_PEASANTS'},{type:'research',id:'STR_UBER_WHEAT'}]
+ }];
+ if(id==='STR_VIOLENCE')return [{
+  source:'manual-v59-violence',steps:cloneSteps([...MEDICAL_BRANCH_ACTIONS.slice(0,5),{type:'research',id:'STR_VIOLENCE'}])
+ }];
+ if(id==='STR_SMITHING')return [{
+  source:'manual-v59-smithing',steps:[...survivalSteps(),{...MEDICAL_BRANCH_ACTIONS[7]},
+   {type:'research',id:'STR_VIOLENCE'},{type:'research',id:'STR_SMITHING'}]
+ }];
  // V57: expose all explicit milestones of the same recovered action ledger.
  // Stop after the recorded free award when research opens a pending award.
  const ends={
