@@ -127,16 +127,16 @@ export function renderCompletionPath(host,history,name=x=>x,{unresolved=false,on
 }
 
 // Search in-place: the original path and action numbers stay in order.
-export function mountCompletionSearch(host,ol,history,name=x=>x,{unresolved=false}={}){
+export function mountCompletionSearch(host,ol,history,name=x=>x,{unresolved=false,primaryList=null,query='',sequence=''}={}){
  const panel=host.ownerDocument.createElement('section');panel.className='research-completion-search';
- host.insertBefore(panel,ol);
+ host.insertBefore(panel,primaryList||ol);
  const inputLabel=make(panel,'label','이 경로 검색 ');
- const q=make(inputLabel,'input');q.type='search';q.placeholder='연구 이름 또는 내부 ID';
+ const q=make(inputLabel,'input');q.type='search';q.placeholder='연구 이름 또는 내부 ID';q.dataset.completionQuery='true';q.value=query;
  const sequenceLabel=make(panel,'label',' 완료 순서 확인 ');
- const seq=make(sequenceLabel,'input');seq.type='search';seq.placeholder='연구 A → 연구 B';
+ const seq=make(sequenceLabel,'input');seq.type='search';seq.placeholder='연구 A → 연구 B';seq.dataset.completionSequence='true';seq.value=sequence;
  make(panel,'small','완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.');
  const out=make(panel,'p');out.setAttribute('aria-live','polite');
- const rows=[...ol.children],evidence=completionEvidence(history);
+ const rows=[...ol.children],primaryRows=primaryList?[...primaryList.children]:[],evidence=completionEvidence(history);
  function refresh(){
   const term=norm(q.value),terms=seq.value.split(/→|>/).map(x=>x.trim()).filter(Boolean);
   const result=matchCompletionSequence(history,terms,name);
@@ -150,8 +150,16 @@ export function mountCompletionSearch(host,ol,history,name=x=>x,{unresolved=fals
     if(hit)e.dataset.sequenceMatch='true';else delete e.dataset.sequenceMatch;
    }
   }
+  let primaryShown=0;
+  for(const row of primaryRows){
+   const hit=terms.length>0&&marked.has(row.dataset.completionEvent);
+   row.hidden=!!term&&!norm(row.textContent).includes(term)&&!hit;
+   row.style.fontWeight=hit?'bold':'';
+   if(hit)row.dataset.sequenceMatch='true';else delete row.dataset.sequenceMatch;
+   if(!row.hidden)primaryShown++;
+  }
   const status=result.kind==='matched'?'일치 (기록된 완료 순서)':result.kind==='unresolved'||unresolved?'미확정 (불완전한 경로)':'불일치';
-  out.textContent=shown+'/'+rows.length+'개 행동 · 기록된 완료 '+evidence.recordedCompletions+'회'+(evidence.uncertain?' · 미확정 구간 포함':'')+
+  out.textContent=(primaryList?primaryShown+'/'+primaryRows.length+'개 완료·상태 항목 · ':'')+shown+'/'+rows.length+'개 행동 · 기록된 완료 '+evidence.recordedCompletions+'회'+(evidence.uncertain?' · 미확정 구간 포함':'')+
     (terms.length?' · 완료 순서 '+status+' ('+result.matched+'/'+result.requested+')':'');
  }
  q.addEventListener('input',refresh);seq.addEventListener('input',refresh);refresh();
