@@ -1049,6 +1049,17 @@ export const directCareerRows = {
         "assumption": true
       },
       {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SCHOOL_BOOKS_ITEM",
+        "assumeOutcome": true
+      },
+      {
         "type": "manufacture",
         "item": "STR_DATA_DISK_B",
         "recipe": "STR_GNOME_RECRUITMENT",
@@ -1157,6 +1168,26 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_OPTRONICS_BASICS"
+      },
+      {
+        "type": "research",
+        "id": "STR_TACTICS"
+      },
+      {
+        "type": "research",
+        "id": "STR_NIGHT_OPS_ARMOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_LIBRARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_SCHOOLING_2"
+      },
+      {
+        "type": "research",
+        "id": "STR_OPTRONICS"
       }
     ],
     "repairChanges": [
@@ -1543,6 +1574,44 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_OPTRONICS_BASICS",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME",
+        "reason": "common-forward-replay-extension",
+        "beforeOriginalIndex": 187
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SCHOOL_BOOKS_ITEM",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_GNOME",
+        "beforeOriginalIndex": 187
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_TACTICS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_NIGHT_OPS_ARMOR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LIBRARY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SCHOOLING_2",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_OPTRONICS",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -1569,12 +1638,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "4bbe22d2c9086c92feef189ad311169d7aeb801b",
-      "baseActions": 194,
-      "addedActions": 14,
-      "replayedActions": 208,
+      "sourceCommit": "dc4415ec3441cf43846b04c5e2521bbc3247696c",
+      "baseActions": 208,
+      "addedActions": 7,
+      "replayedActions": 215,
       "conditionalReplay": true,
-      "discoveredResearchCount": 301,
+      "discoveredResearchCount": 309,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -1623,16 +1692,22 @@ export const directCareerRows = {
           ]
         },
         {
-          "id": "STR_LIBRARY",
+          "id": "STR_SC_WIRE_USE",
           "missing": [
-            "STR_TACTICS",
-            "STR_SCHOOL_BOOKS"
+            "STR_LASER_KNOWLEDGE",
+            "STR_TINKERING"
           ]
         },
         {
-          "id": "STR_OPTRONICS",
+          "id": "STR_LOGISTICS",
           "missing": [
-            "STR_SCHOOLING_2"
+            "STR_SEA_TRANSPORT"
+          ]
+        },
+        {
+          "id": "STR_STUDY_ROOM",
+          "missing": [
+            "STR_ALCHEMY"
           ]
         }
       ],
@@ -1656,7 +1731,14 @@ export const directCareerRows = {
         "STR_TROPHY_TARGET_50_JACK",
         "STR_GNOME_TECH",
         "STR_LARGE_RADAR_SYSTEM",
-        "STR_OPTRONICS_BASICS"
+        "STR_OPTRONICS_BASICS",
+        "STR_SCHOOL_BOOKS_ITEM",
+        "STR_SCHOOL_BOOKS",
+        "STR_TACTICS",
+        "STR_NIGHT_OPS_ARMOR",
+        "STR_LIBRARY",
+        "STR_SCHOOLING_2",
+        "STR_OPTRONICS"
       ],
       "facilityObligation": {
         "id": "STR_PERSONAL_LABS",
@@ -1710,7 +1792,23 @@ export const directCareerRows = {
           "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
         ]
       },
-      "remainingDisk": 2
+      "remainingDisk": 2,
+      "forwardCoreBlob": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "schoolBookRepair": {
+        "source": "STR_GNOME",
+        "award": "STR_SCHOOL_BOOKS_ITEM",
+        "lookup": "STR_SCHOOL_BOOKS",
+        "insertBeforeOriginalIndex": 187,
+        "retainedSpecimen": 1,
+        "addedSpecimen": 0,
+        "protectedBy": "STR_OLD_BOOKS",
+        "freeAwardTickets": 91,
+        "newlyClosedResearch": [
+          "STR_GDX_190_PREQ"
+        ],
+        "preservedOriginalActions": 208,
+        "actualGameCertified": false
+      }
     }
   }
 };

@@ -1,5 +1,5 @@
 import {yieldToBrowser} from './db-runtime.js';
-import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-forward-6';
+import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-forward-7';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
