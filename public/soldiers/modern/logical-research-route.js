@@ -2417,17 +2417,23 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptR
 export function researchTimelineRows(history,rules={}){
  return history.map(({step,trace,chronology=[]},i)=>{
   const research=['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type),id=step.research||step.id||step.transform||step.profile||step.type;
-  const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))],previous=history[i-1]?.step;
-  const preSource=step.type==='freeResearch'&&['research','repeatResearch'].includes(previous?.type)&&previous.id===step.source;
-  const label={research:added.includes(id)?'연구실 완료':'연구실 처리 (완료 플래그 대기 또는 미확인)',repeatResearch:'반복 연구 처리',freeResearch:'무료 연구 지급',eventResearch:'이벤트 지급 가정',eventItem:'아이템 전용 이벤트 발생 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',purchaseSpecimen:'조건부 상점 구매',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
-  return {index:i+1,step,id,label,research,added,unlocks,preSource,chronology,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
+  const added=trace.added||[],unlocks=[...new Set(added.flatMap(x=>rules[x]?.unlocks||[]))];
+  const completed=chronology.filter(e=>e.kind==='complete'||e.kind==='auto-zero');
+  const ownCompletion=completed.some(e=>e.id===id);
+  const pendingBefore=chronology.some(e=>e.kind==='free-pending'&&e.id===id&&e.phase==='before-source');
+  const previousEvents=history[i-1]?.chronology||[];
+  const preSource=step.type==='freeResearch'&&(chronology.some(e=>e.id===id&&e.method==='free'&&e.eligibility?.phase==='before-source')||
+    chronology.some(e=>e.id===step.source&&e.method==='lab-after-free')||
+    previousEvents.some(e=>e.kind==='free-pending'&&e.id===step.source&&e.phase==='before-source'));
+  const label={research:pendingBefore?'연구실 처리 · 무료 지급 대기 (원 연구 미완료)':ownCompletion?'연구실 처리 · 완료 기록 있음':'연구실 처리 · 완료 미확인',repeatResearch:pendingBefore?'반복 연구 처리 · 무료 지급 대기':'반복 연구 처리',freeResearch:preSource?'무료 연구 지급 · 원 연구 완료 전 처리':'무료 연구 지급 처리',eventResearch:'이벤트 지급 가정',eventItem:'아이템 전용 이벤트 발생 가정',missionResearch:'임무 승리 지급 가정',externalInputs:'필요 실물·기지 기능 외부 확보 가정',advanceMonth:'이벤트 발생 가능 월 조건',recruit:'모집',transform:'훈련·변신',manufacture:'제조',purchaseSpecimen:'조건부 상점 구매',campaignContext:'시작 조건',collectItemReward:'아이템 보상',conditionalCapGrowth:'전투캡 성장 가정',conditionalPromotion:'승급 가정',conditionalMedal:'훈장 수여 가정'}[step.type]||step.type;
+  return {index:i+1,step,id,label,research,added,unlocks,preSource,chronology,ownCompletion,pendingBefore,removed:trace.removed||[],closed:trace.closed||[],reopened:trace.reopened||[],notes:trace.notes||[],conditional:trace.conditional===true};
  });
 }
 export function renderLogicalResearchTimeline(ol,history,name=x=>x,rules={}){
  const el=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};ol.replaceChildren();const evidence=completionEvidence(history);
  for(const r of researchTimelineRows(history,rules)){
   const a=r.step;const label=r.research||a.type==='recruit'||a.type==='transform'?name(r.id):a.type==='externalInputs'?[...Object.entries(a.items||{}).map(([id,n])=>name(id)+' ×'+n),...(a.functions||[])].join(' · '):a.type==='purchaseSpecimen'||a.type==='manufacture'?name(a.item)+' ×'+(a.count||1)+(a.recipe?' · '+name(a.recipe):''):a.type==='eventItem'?name(a.event):a.type==='collectItemReward'?name(a.source):a.type==='advanceMonth'?'최소 '+a.month+'개월 조건':a.type==='conditionalCapGrowth'?'현재 병종 성장캡':a.type==='conditionalPromotion'?'계급 '+a.rank:a.type==='conditionalMedal'?name(a.medal)+' · 단계 '+a.level:r.id;
-  const li=el(ol,'li',r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
+  const li=el(ol,'li','행동 #'+r.index+' · '+r.label+' · '+label+(r.research?' · '+r.id:'')+(r.conditional?' · 조건부':''));
   renderCompletionEvidence(li,r,evidence,name);
   if(r.notes.length){const details=el(li,'details');el(details,'summary','처리 근거 및 조건 ('+r.notes.length+')');for(const note of r.notes)el(details,'p',note);}
  }
@@ -2487,7 +2493,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   li.dataset.milestoneStatus=g.status;li.dataset.milestoneAcquisition=assumed?'specimen-unresolved':g.status==='ready'?'no-external-item-injection':'unresolved';
  }}
  const modern=result.sourceVersion!=='v.o1.1.1';
- const ledger=el(host,'details');ledger.open=true;ledger.dataset.canonicalChronology='true';el(ledger,'summary','시간순 행동 원장 및 완료 순서 검색');
+ const ledger=el(host,'details');ledger.open=true;ledger.dataset.canonicalChronology='true';el(ledger,'summary','시간순 연구 완료·행동 원장');
+ el(ledger,'p','행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.');
  const ol=el(ledger,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
  mountCompletionSearch(ledger,ol,result.history,name,{unresolved:result.kind==='unresolved'});
  if(modern){const branch=el(host,'details');el(branch,'summary','초기 연구별 분기 보기 (시간순 아님)');const body=el(branch,'section');renderResearchRootTree(body,result.history,name,rules);}
