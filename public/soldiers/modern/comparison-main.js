@@ -1,6 +1,6 @@
-import {loadRuntime} from '../../db-runtime.js';
+import {loadRuntime,yieldToBrowser} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-primary-completion-2';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-first-paint-1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {projectCandidateStats} from './score-12.js';
@@ -38,12 +38,14 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   // The same origin evidence is mandatory for recruit steps in every ledger.
   modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);
   if(evidenceOnly)return {rows,errors};
-  const seen=new Set();let rejected=0;
+  const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
-   const profile=profiles.get(record.profileId);
+   const profile=profiles.get(record.profileId),growthByOrder=new Map();
    for(const candidate of record.candidates||[]){
+    // Do not monopolize the UI thread while reconstructing archive hints.
+    if(typeof document!=='undefined'&&performance.now()-sliceStarted>=12){await yieldToBrowser();sliceStarted=performance.now();}
     const id=candidate.id,key='origin-archive:'+profile.id+':'+id;
-    if(typeof id!=='string'||seen.has(key)||candidate.profileId!==profile.id||candidate.certifiedMaximum||!candidate.startsWithNoResearch||!candidate.researchSequenceComplete||!Array.isArray(candidate.steps)||typeof candidate.resultHash!=='string'||!modern.soldiers.some(s=>s.id===candidate.finalSoldierType)){rejected++;continue;}
+    if(typeof id!=='string'||seen.has(key)||candidate.profileId!==profile.id||candidate.certifiedMaximum||!candidate.startsWithNoResearch||!candidate.researchSequenceComplete||!Array.isArray(candidate.steps)||typeof candidate.resultHash!=='string'||!bodyIds.has(candidate.finalSoldierType)){rejected++;continue;}
     seen.add(key);
     const order=candidate.steps.filter(s=>s.type==='transform'&&s.soldier==='origin').map(s=>s.transform);
     if(!same(order,candidate.transforms)){rejected++;continue;}
@@ -51,7 +53,18 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
     // Archived vectors are only sorting hints; the visible row is reprojected
     // from the current full forward replay, never from these old values.
     try{current=vector(projectCandidateStats(record,candidate,modern).stats);}catch{}
-    try{const g=projectCandidateGrowthLimit(record,candidate,modern);if(g.kind==='conditional-upper-envelope')cap=vector(g.stats);}catch{}
+    // The growth envelope is a function of this profile and the exact
+    // transformation sequence, not of the alternative research history.
+    // Keep the per-candidate signed current-stat check above unchanged.
+    const allTransforms=candidate.steps.filter(s=>s.type==='transform').map(s=>s.transform);
+    if(same(allTransforms,candidate.transforms)){
+     const key=JSON.stringify(allTransforms);
+     if(!growthByOrder.has(key)){
+      let hint=null;try{const g=projectCandidateGrowthLimit(record,candidate,modern);if(g.kind==='conditional-upper-envelope')hint=vector(g.stats);}catch{}
+      growthByOrder.set(key,hint);
+     }
+     cap=growthByOrder.get(key)?.slice()||null;
+    }
     rows.push({...baseRow(profile),id,key,body:candidate.finalSoldierType,source:'originArchive',order,current,cap,hash:candidate.resultHash,
      difficulties:candidate.campaignContext?.allowedDifficulties||[],
      originWitness:candidate});
@@ -63,16 +76,21 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
 }
 async function init(){
  try{
- const [modern,catalog,registry]=await Promise.all([
- loadRuntime('../../data/soldiers-modern-index.json'),
- fetch('../../data/soldier-source-catalog.json').then(r=>{if(!r.ok)throw Error('출생 원본 HTTP '+r.status);return r.json()}),
- loadBranchSoldierResults()
+ $('originMaxima').dataset.validation='loading';
+ const source=Promise.all([
+  loadRuntime('../../data/soldiers-modern-index.json'),
+  fetch('../../data/soldier-source-catalog.json').then(r=>{if(!r.ok)throw Error('출생 원본 HTTP '+r.status);return r.json()})
+ ]);
+ // Archive validation/projection and the registry download are independent.
+ const [registry,{modern,catalog,archive}]=await Promise.all([
+  loadBranchSoldierResults(),
+  source.then(async([modern,catalog])=>({modern,catalog,archive:await loadOriginRows(modern,catalog)}))
  ]);
  $('originMaxima').classList.add('route-table-active');
  const params=new URLSearchParams(location.search);
   $('search').value=params.get('q')||params.get('populationRoute')||'';
  $('catalogStatus').textContent='기존 출생·육성 원장 연결 중…';
- const archive=await loadOriginRows(modern,catalog);
+ $('originMaxima').dataset.validation=modern.meta?.mod?.version==='v.o2'&&registry.sourceMetadataSha256===modern.meta.source.metadataSha256&&!archive.errors.length?'validated':'partial';
  // Preserve origin-source validation before mounting. The larger normalized
  // career archive is optional evidence, loaded by the first actual replay.
  const loadNormalized=async()=>{
@@ -94,6 +112,6 @@ async function init(){
  const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
  $('search').addEventListener('input',()=>table.searchChanged());
  for(const [id,dir] of [['scrollStatsLeft',-1],['scrollStatsRight',1]])$(id).onclick=()=>$('originTableScroll').scrollBy({left:260*dir,behavior:'smooth'});
- }catch(e){$('catalogStatus').textContent='비교표 연결 실패: '+e.message;console.error(e);}
+ }catch(e){$('originMaxima').dataset.validation='error';$('catalogStatus').textContent='비교표 연결 실패: '+e.message;console.error(e);}
 }
 if(typeof document!=='undefined')void init();

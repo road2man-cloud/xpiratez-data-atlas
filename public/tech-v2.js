@@ -4,7 +4,7 @@
   const kind=document.body.dataset.techKind;
   if(!['research','manufacture'].includes(kind)) return;
   const $=id=>document.getElementById(id);
-  const state={entries:[],limit:100,reverse:false,meta:null,coverage:null,coverageError:''};
+  const state={entries:[],searchText:new Map(),limit:100,reverse:false,meta:null,coverage:null,coverageError:''};
   const elt=(parent,tag,text,className)=>{
     const e=document.createElement(tag);
     if(className)e.className=className;
@@ -19,13 +19,14 @@
   const label=value=>value===null||value===undefined?'—':
     typeof value==='object'?JSON.stringify(value,null,2):String(value);
   const normalize=s=>String(s||'').toLocaleLowerCase('ko-KR').trim();
+  const koCompare=new Intl.Collator('ko').compare,idCompare=new Intl.Collator('en').compare;
   const filter=kind==='research'?document.createElement('select'):null;
   if(filter){
     const label=elt(document.querySelector('.filter-section'),'label','저장 시간순 경로 ');
     for(const [value,title] of [['all','전체'],['stored','확보'],['missing','미확보'],['outside','생산 대상 외']]){
       const o=elt(filter,'option',title);o.value=value;
     }
-    filter.disabled=true;label.append(filter);
+    filter.disabled=true;filter.id='stored-route-filter';label.append(filter);
     elt(document.querySelector('.items-table thead tr'),'th','시간순 경로 (저장)');
   }
   const routeStatus=id=>!state.coverage?'unknown':!state.coverage.targets.has(id)?'outside':state.coverage.hits.has(id)?'stored':'missing';
@@ -52,25 +53,25 @@
   }
   const rows=()=>{
     const q=normalize($('search').value),sorted=state.entries.filter(row=>
-      (!q||normalize([row.id,row.koName,row.enName].join(' ')).includes(q))&&
+      (!q||state.searchText.get(row.id).includes(q))&&
       (!$('has-ko').checked||!!row.koName)&&(!filter||filter.disabled||filter.value==='all'||routeStatus(row.id)===filter.value));
     const sort=$('sort').value;
     sorted.sort((a,b)=>{
       let n=0;
       if(sort==='name'||sort==='id')
-        n=(sort==='name'?nameOf(a):a.id).localeCompare(sort==='name'?nameOf(b):b.id,'ko');
+        n=koCompare(sort==='name'?nameOf(a):a.id,sort==='name'?nameOf(b):b.id);
       else {
         const x=a.fields[sort], y=b.fields[sort];
         const nx=typeof x==='number',ny=typeof y==='number';
         if(nx&&ny)n=x-y;
         else if(nx!==ny)return nx?-1:1;
       }
-      return (state.reverse?-n:n)||a.id.localeCompare(b.id,'en');
+      return (state.reverse?-n:n)||idCompare(a.id,b.id);
     });
     $('rows').replaceChildren();
     const frag=document.createDocumentFragment();
     for(const row of sorted.slice(0,state.limit)){
-      const tr=document.createElement('tr');
+      const tr=document.createElement('tr');tr.dataset.id=row.id;
       const name=elt(tr,'td','');
       const btn=elt(name,'button',nameOf(row),'item-name');
       btn.type='button';btn.addEventListener('click',()=>detail(row));
@@ -148,7 +149,7 @@
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
     import(new URL('tech-research-chronology.js?v=20261202-primary-completion-2',root).href).then(({mountTechResearchChronology})=>{
-      if(!chronologyHost.isConnected)return;
+      if(!chronologyHost.isConnected||$('detail').hidden)return;
       chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
         ids:kind==='research'?[row.id]:row.fields.requires,
@@ -167,22 +168,25 @@
     $('reverse').textContent=state.reverse?'내림차순':'오름차순';change();
   });
   $('more').addEventListener('click',()=>{state.limit+=100;rows();});
-  $('close').addEventListener('click',()=>{$('detail').hidden=true;});
+  $('close').addEventListener('click',()=>{$('detail').hidden=true;$('detail-links').replaceChildren();});
   fetch('../data/'+kind+'-v2-index.json',{cache:'no-cache'})
     .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(data=>{
       if(data.meta?.schema!=='xpiratez-v2-mod-'+kind+'/v1'||data.meta?.sourceVersion!=='v.o2'||
         !Array.isArray(data.entries))throw new Error('X-Piratez 2.1 '+kind+' 데이터가 아닙니다');
       state.meta=data.meta;state.entries=data.entries;
+      state.searchText=new Map(state.entries.map(row=>[row.id,normalize([row.id,row.koName,row.enName].join(' '))]));
       const params=new URL(location.href).searchParams;
       $('search').value=params.get('q')||'';
-      rows();
-      if(filter)void loadCoverage();
+      rows();$('status').dataset.state='validated';
+      // The list is ready independently of the large canonical seed pack.
+      // Defer stored-coverage aggregation until after the first paint.
+      if(filter){if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(()=>void loadCoverage(),0));else setTimeout(()=>void loadCoverage(),0);}
       const deep=params.get('id');
       if(deep) {
         const found=state.entries.find(row=>row.id===deep);
         if(found)detail(found);
         else $('status').textContent+=' · 요청 ID '+deep+'은 현재 2.1 '+(kind==='research'?'연구':'제조')+' DB에 없습니다. 다른 버전으로 자동 대체하지 않습니다.';
       }
-    }).catch(e=>{$('status').textContent='2.1 데이터를 불러오지 못했습니다: '+e.message;});
+    }).catch(e=>{$('status').dataset.state='error';$('status').textContent='2.1 데이터를 불러오지 못했습니다: '+e.message;});
 })();

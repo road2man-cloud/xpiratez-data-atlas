@@ -18,7 +18,7 @@ const ready={
   starting:"#cards .card", captains:"#matrixTable tbody tr", soldiers:"#originTable tbody tr", trainings:"#trainingTable tbody tr[data-id]",
   crafts:"#craftTable tbody tr", "craft-weapons":"#weaponTable tbody tr",
   facilities:"#facilityTable tbody tr", armors:"#armorTable tbody tr",
-  items:"#tbody tr", research:"#tbody tr", manufacture:"#manufactureTable tbody tr",
+  items:"#tbody tr", research:"#rows tr[data-id]", "research-legacy":"#tbody tr", manufacture:"#manufactureTable tbody tr",
   events:"#eventTable tbody tr", forces:"#forceTable tbody tr", weapons:"#weaponTable tbody tr[data-id]"
 };
 const htmlError=/데이터를 불러오지 못했습니다|로딩 실패|데이터 불러오기 실패|Error loading|TypeError:|ReferenceError:/i;
@@ -74,64 +74,80 @@ try {
     });
     let count=0,search="skip",detail="skip",display="",trainingStage="opening";
     try{
-      await page.goto(new URL(slug+"/",base).href,{waitUntil:"domcontentloaded",timeout:45000});
+      await page.goto(new URL(slug==="research-legacy"?"research/?version=legacy":slug+"/",base).href,{waitUntil:"domcontentloaded",timeout:45000});
+      if(slug==="research"){
+        // Unversioned research is the current 2.1 DB, not the archived UI.
+        await page.waitForURL(u=>u.pathname.endsWith("/research-v2/"),{timeout:30000});
+        await page.waitForSelector('#status[data-state="validated"]',{timeout:25000});
+        count=await page.locator(ready[slug]).count();
+        const index=await page.evaluate(async()=>{const r=await fetch('../data/research-v2-index.json');if(!r.ok)throw Error('2.1 source HTTP '+r.status);const d=await r.json();return {version:d.meta.sourceVersion,count:d.entries.length,ogre:d.entries.some(x=>x.id==='STR_OGRE_RECRUITMENT')};});
+        if(index.version!=='v.o2'||!index.ogre||count!==Math.min(100,index.count))errors.push('2.1 research list/source mismatch');
+        if(!(await page.locator('#status').innerText()).includes(index.count.toLocaleString('ko-KR')))errors.push('2.1 research total missing');
+        await page.locator('#search').fill('STR_OGRE_RECRUITMENT');
+        const target=page.locator('#rows tr[data-id="STR_OGRE_RECRUITMENT"]');
+        await target.waitFor({state:'attached',timeout:12000});
+        search=count+'->'+await page.locator(ready[slug]).count();
+        await target.locator('button.item-name').click();
+        if(!(await page.locator('#detail-meta').innerText()).includes('STR_OGRE_RECRUITMENT'))errors.push('Ogre original research detail missing');
+        // The actual selected detail must run the same canonical engine.
+        await page.locator('#detail [data-logical-research-status="conditional-replayed"]').waitFor({state:'attached',timeout:45000});
+        if(!(await page.locator('#detail [data-canonical-chronology]').count()))errors.push('Ogre action ledger missing');
+        const timeline=page.locator('#detail [data-canonical-chronology] ol');
+        if(!(await timeline.locator(':scope > li').count()))errors.push('Ogre chronology empty');
+        detail=String((await page.locator('#detail').textContent()).length);
+        const link=await page.locator('#detail a[href*="forward/?target="]').first().getAttribute('href');
+        if(!link?.includes('STR_OGRE_RECRUITMENT'))errors.push('Canonical forward continuation missing');
+        await page.locator('#close').click();
+        // Historical hash links must route to the same current source.
+        await page.goto(new URL('research/#research=STR_FUNGUS_OUTBREAK',base).href,{waitUntil:'domcontentloaded',timeout:45000});
+        await page.waitForFunction(()=>document.querySelector('#detail-meta')?.textContent.includes('STR_FUNGUS_OUTBREAK'),null,{timeout:25000});
+        const requests=await page.evaluate(()=>performance.getEntriesByType('resource').map(x=>new URL(x.name).pathname));
+        if(requests.some(x=>/\/items\/data\/(research-index|research-insight-index|entities)\.json(?:\.gz)?$/.test(x)))errors.push('Retired 1.1.1 research runtime loaded');
+        const ok=count>0&&!errors.length&&!httpErrors.length;
+        results.push(ok);console.log((ok?'PASS':'FAIL')+' research rows='+count+' search='+search+' detail='+detail+' errors='+JSON.stringify(errors)+' http='+JSON.stringify(httpErrors.slice(0,6)));
+        await page.close();continue;
+      }
       if(slug==="soldiers"){
-        // The old 1.1.1 catalog no longer exists. Verify only 2.1 source evidence.
         await page.waitForURL(u=>u.pathname.endsWith("/soldiers/modern/"),{timeout:30000});
-        await page.waitForFunction(()=>document.querySelector("#originMaxima")
-          ?.dataset.validation==="validated",{timeout:30000});
+        await page.waitForFunction(()=>document.querySelector("#originMaxima")?.dataset.validation==="validated",{timeout:30000});
         await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
-        // Compare the current admitted rows, not a historical zero count or
-        // the retired reference table. The source registry is independent of
-        // the table projection and the browser must load it without errors.
         const expected=await page.evaluate(async()=>{
           const catalog=await import(new URL('../../branch-soldier-catalog.js?v=20261128-economy-codec-108',location.href).href);
           const runtime=await import(new URL('../../db-runtime.js',location.href).href);
           const [db,modern]=await Promise.all([catalog.loadBranchSoldierResults(),runtime.loadRuntime('../../data/soldiers-modern-index.json')]);
-          return {admissions:db.careerCompletion.rows.length,profiles:modern.profiles.map(p=>({id:p.id,body:p.soldierType})),bodies:modern.soldiers.map(s=>s.id)};
+          return {admissions:db.careerCompletion.rows.length,profiles:modern.profiles.map(p=>({id:p.id,body:p.soldierType}))};
         });
-        if(await page.locator('#routeStatus').inputValue()!=='complete')errors.push('Default is not final admission');
-        const finalCount=Number(await page.locator('#rowCount').getAttribute('data-complete-count'));
-        if(finalCount!==expected.admissions)errors.push('Complete table admission mismatch: '+finalCount+'/'+expected.admissions);
-        if(await page.locator('#originTable tbody tr[data-route-key]:not([data-career-status="complete"])').count())errors.push('Exploration rows leaked into final view');
-        // The unified table now groups the same rows by body or origin.
+        if(await page.locator('#routeStatus').inputValue()!=='combined')errors.push('Default is not current integrated comparison');
+        if(Number(await page.locator('#rowCount').getAttribute('data-original-admission-count'))!==expected.admissions)errors.push('Original final admission count mismatch');
+        await page.locator('#routeStatus').selectOption('complete');
+        if(await page.locator('#originTable tbody tr[data-route-key]:not([data-original-career-status="complete"])').count())errors.push('Non-admitted rows leaked into complete archive view');
+        // Current table retains all distinct origins without the retired
+        // grouping selector or older separate maxima screens.
+        await page.locator('#careerClass').selectOption('all');
+        await page.locator('#pageSize').selectOption('200');
         await page.locator('#routeStatus').selectOption('birth');
-        await page.locator('#catalogGrouping').selectOption('body');
-        const expectedBodies=new Set(expected.profiles.map(p=>p.body));
-        const bodyIds=await page.locator('#originTable tbody tr[data-career-status="birth"]').evaluateAll(rs=>rs.map(r=>r.dataset.bodyId));
-        if(bodyIds.length!==expectedBodies.size||new Set(bodyIds).size!==bodyIds.length||bodyIds.some(id=>!expectedBodies.has(id)))errors.push('Unified body grouping mismatch: '+bodyIds.length+'/'+expectedBodies.size);
-        await page.locator('#catalogGrouping').selectOption('origin');
-        const originIds=await page.locator('#originTable tbody tr[data-career-status="birth"]').evaluateAll(rs=>rs.map(r=>r.dataset.originId));
-        count=originIds.length;
-        if(count!==expected.profiles.length||new Set(originIds).size!==count||expected.profiles.some(p=>!originIds.includes(p.id)))errors.push('2.1 original birth profiles: '+count+'/'+expected.profiles.length);
-        if(await page.locator('#legacyMaximaArchive').count()||await page.locator('.soldier-db-views').count())errors.push('Duplicate or 1.1.1 Soldier navigation remains');
-        if(await page.locator('#catalogMetric').inputValue()!=='growth')errors.push('Endgame growth ceilings must be the detail default');
-        if(await page.locator('input[type="file"]').count())errors.push('Local save interface was not removed');
-        const peasant=expected.profiles.find(p=>p.id==='direct:STR_SOLDIER_PEASANT');
-        if(!peasant)errors.push('Original peasant profile missing');
+        const origins=await page.locator('#originTable tbody tr[data-career-status="birth"]').evaluateAll(rs=>rs.map(r=>r.dataset.originId));
+        count=origins.length;
+        if(count!==expected.profiles.length||new Set(origins).size!==count||expected.profiles.some(p=>!origins.includes(p.id)))errors.push('2.1 birth profile mismatch: '+count+'/'+expected.profiles.length);
+        if(await page.locator('#legacyMaximaArchive,.soldier-db-views,#catalogGrouping,input[type="file"]').count())errors.push('Retired duplicate Soldier UI remains');
         await page.locator('#origin').selectOption('direct:STR_SOLDIER_PEASANT');
+        const birth=page.locator('#originTable tbody tr[data-career-status="birth"][data-origin-id="direct:STR_SOLDIER_PEASANT"]');
         const narrowed=await page.locator('#originTable tbody tr[data-career-status="birth"]').count();
         search=count+'->'+narrowed;
-        if(narrowed!==1)errors.push('Acquisition source filter mismatch '+narrowed);
-        await page.locator('#originTable button[data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
-        await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:45000});
-        detail=String((await page.locator('#originDetails').innerText()).length);
-        if(Number(detail)<150)errors.push('2.1 acquisition proof detail incomplete');
-        await page.locator('#catalogMetric').selectOption('certified');
-        if(await page.locator('#originTable tbody tr[data-career-status="complete"]').count())errors.push('Birth row silently upgraded to certified');
-        await page.locator('#catalogMetric').selectOption('growth');
-        if(!(await page.locator('#catalogStatus').innerText()).includes('조건부'))errors.push('Growth-ceiling assumptions hidden');
-        const networkPaths=await page.evaluate(()=>performance.getEntriesByType("resource")
-          .map(r=>new URL(r.name).pathname));
-        if(networkPaths.some(x=>x.endsWith("/soldiers-runtime.json.gz")))
-          errors.push("Retired 1.1.1 Soldier runtime loaded");
+        if(narrowed!==1)errors.push('Acquisition source filter mismatch');
+        await birth.getByRole('button',{name:'출생 조건 시간순 경로',exact:true}).click();
+        await page.locator('#routeResearchDialog[open] [data-birth-research-chronology]').waitFor({state:'attached',timeout:25000});
+        await page.locator('#routeResearchDialog [data-logical-research-status]:not([data-logical-research-status="loading"])').waitFor({state:'attached',timeout:45000});
+        detail=String((await page.locator('#routeResearchContent').innerText()).length);
+        if(Number(detail)<45)errors.push('Current acquisition chronology missing');
+        await page.locator('#routeResearchClose').click();
+        await page.locator('#certified').check();
+        if(await page.locator('#originTable tbody tr[data-career-status="birth"]').count())errors.push('Birth row silently certified');
+        const requests=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname));
+        if(requests.some(x=>x.endsWith('/soldiers-runtime.json.gz')))errors.push('Retired 1.1.1 Soldier runtime loaded');
         const ok=count===expected.profiles.length&&!errors.length&&!httpErrors.length;
-        results.push(ok);
-        console.log((ok?"PASS":"FAIL")+" soldiers rows="+count+
-          " search="+search+" detail="+detail+" errors="+JSON.stringify(errors)+
-          " http="+JSON.stringify(httpErrors.slice(0,6)));
-        await page.close();
-        continue;
+        results.push(ok);console.log((ok?'PASS':'FAIL')+' soldiers rows='+count+' search='+search+' detail='+detail+' errors='+JSON.stringify(errors)+' http='+JSON.stringify(httpErrors.slice(0,6)));
+        await page.close();continue;
       }
       if(slug==="trainings"){
         // Current 2.1 source-first training DB. Legacy branch/captain scenarios
@@ -308,7 +324,7 @@ try {
         .map(entry=>new URL(entry.name).pathname));
       const forbidden={
         items:["research-index.json","research-insight-index.json","entities.json"],
-        research:["items-index.json","item-usage-index.json","entities.json"],
+        "research-legacy":["items-index.json","item-usage-index.json","entities.json"],
         soldiers:["progression.json","progression-research.json"],
         crafts:["progression-research.json"],
         trainings:["progression-research.json","choice-research-gates.json"]
@@ -318,7 +334,7 @@ try {
           errors.push("Eager large catalog request on "+slug+": "+path);
       const compressedRequired={
         items:["items-index.json.gz","item-usage-index.json.gz","catalog-ids.json.gz"],
-        research:["research-index.json.gz","research-insight-index.json.gz","catalog-ids.json.gz"],
+        "research-legacy":["research-index.json.gz","research-insight-index.json.gz","catalog-ids.json.gz"],
         trainings:["trainings-runtime.json.gz"],
         crafts:["crafts-runtime.json.gz"],
         weapons:["weapons-index.json.gz"],
@@ -379,7 +395,7 @@ try {
         }
         const row=page.locator(ready[slug]).first();
         // Item/research first table cell is a comparison checkbox; click the name instead.
-        if(slug==="items"||slug==="research")await row.locator("td").nth(1).click();
+        if(slug==="items"||slug==="research-legacy")await row.locator("td").nth(1).click();
         else await row.click();
         const selector=await page.locator("#detailDialog").count()?"#detailDialog[open]":"#drawer.open";
         await page.locator(selector).waitFor({state:"visible",timeout:14000});
@@ -393,7 +409,7 @@ try {
         const content=await page.locator(contentSelector).innerText();
         detail=String(content.length);
         if(content.length<45||htmlError.test(content))errors.push("detail appears empty or errored: "+content.slice(0,120).replace(/\\s+/g," "));
-        if(slug==="research"){
+        if(slug==="research-legacy"){
           await page.locator("#closeDrawer").click();
           // Male Touch must block Shakeup via Gals -> Party, not confuse
           // Bonding's Party_DEP with the research STR_PARTY.
@@ -653,9 +669,9 @@ try {
           if(!(await page.locator("#detail").innerText()).includes("×69"))errors.push("Item deep-link missing blessing consumption detail");
           detail+=" + four item usages / direct link";
         }
-        if(slug==="research"){
+        if(slug==="research-legacy"){
           // Guard against single-item summaries for strategically significant topics.
-          await page.goto(new URL("research/#research=STR_CUNNING",base).href,{waitUntil:"domcontentloaded",timeout:45000});
+          await page.goto(new URL("research/?version=legacy#research=STR_CUNNING",base).href,{waitUntil:"domcontentloaded",timeout:45000});
           await page.waitForFunction(()=>(document.querySelector("#detail .game-dossier-foot")||document.querySelector("#detail > .id"))?.textContent.includes("STR_CUNNING"),{timeout:25000});
           // v5 hides the long source-backed context until requested. Verify
           // that opening it restores every deep evidence / reverse link.
@@ -680,7 +696,7 @@ try {
             {id:"STR_WINE",expected:["파티(연관)","중 한 경로","와인 실물"]},
             {id:"STR_CASH_BAG",expected:["$200,000","$202,200","91개","92개"]}
           ]){
-            await page.goto(new URL("research/#research="+sample.id,base).href,{waitUntil:"domcontentloaded",timeout:45000});
+            await page.goto(new URL("research/?version=legacy#research="+sample.id,base).href,{waitUntil:"domcontentloaded",timeout:45000});
 
             await page.waitForFunction(id=>(document.querySelector("#detail .game-dossier-foot")||document.querySelector("#detail > .id"))?.textContent.includes(id),sample.id,{timeout:25000});
             const compact=await page.locator("#detail .editorial-panel").innerText();

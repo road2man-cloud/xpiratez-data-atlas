@@ -1,3 +1,4 @@
+import {yieldToBrowser} from './db-runtime.js';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
@@ -242,7 +243,7 @@ function applyRepairProjection(r,result){
  const captainSet=new Set([...branchCaptains.values()].flat());
  const replayCaptainIds=ids.filter(id=>captainSet.has(id));
  const active=new Set(p.active||[]),replayChoices=Object.fromEntries(['path','cause','queen','codex'].map(key=>[key,[...new Set([...branches.values()].map(b=>b.choices?.[key]).filter(id=>id&&active.has(id)))]]));
- return {...r,...p,order,replayCaptainIds,replayChoices,requiredResearch:[...new Set(ids)],difficulties:Number.isInteger(p.difficulty)?[p.difficulty]:r.difficulties,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
+ return {...r,...p,originalCareerStatus:r.originalCareerStatus||rowStatus(r),order,replayCaptainIds,replayChoices,requiredResearch:[...new Set(ids)],difficulties:Number.isInteger(p.difficulty)?[p.difficulty]:r.difficulties,replayProjection:true,replayActionCount:result.history.length,replayResearchIds:ids,replayResearchCount:ids.length,replayResearchUncertain:evidence.uncertain,replayRepairCount:result.repairChanges?.length||0,complete:false,modelComplete:false,globalOptimal:false,certified:false,completionId:null,materialEvidence:null};
 }
 async function replayVisible(list,f,generation){
  let refresh=false;
@@ -282,7 +283,7 @@ function displayRow(r,f){
  const status=canReplay(r)?statusFor(r):{kind:'unavailable'};
  if(status.kind==='replayed'&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
  if(status.kind==='repaired'&&projectedRows.has(tracker.key(r)))return renderRow(projected(r),f);
- const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.chronologyStatus=status.kind;
+ const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.originalCareerStatus=r.originalCareerStatus||rowStatus(r);tr.dataset.chronologyStatus=status.kind;
  const td=el('td',originName(r.origin)+' · '+name(r.body)+' · '+describeCareerReplay(status));
  td.colSpan=columns.length;
  if(canReplay(r)){
@@ -367,7 +368,7 @@ function renderHead(){
  $('head').replaceChildren(row);
 }
 function renderRow(r,f){
- const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.dataset.originId=r.origin||'';tr.dataset.bodyId=r.body||'';if(r.complete&&r.completionId)tr.dataset.completionId=r.completionId;tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
+ const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.careerStatus=rowStatus(r);tr.dataset.originalCareerStatus=r.originalCareerStatus||rowStatus(r);tr.dataset.originId=r.origin||'';tr.dataset.bodyId=r.body||'';if(r.complete&&r.completionId)tr.dataset.completionId=r.completionId;tr.classList.toggle('selected',selected.has(r.key));const b=branches.get(r.branch),p=profiles.get(r.origin),source=sourceOf(r);
  for(const [key,title,cls] of columns){
   const td=el('td',undefined,cls);let filled=false;
   if(key==='total'||statKeys.includes(key)){td.textContent=fmt(statValue(r,key,f.metric,profiles));if(r.production&&!r.replayProjection&&f.metric==='cap'){td.textContent='기록 '+fmt(statValue(r,key,'current',profiles));td.title='기록 영구치 · 성장캡 미확정';}filled=true}
@@ -447,6 +448,10 @@ function replayFrontier(rows){
 }
 function render(autoReplay=true){
  if(!isActive())return;
+ const loading=loaded<ledgers.length;
+ // Let staged source lists paint before starting costly row replays. The
+ // same replay remains available once all ledgers have been connected.
+ autoReplay=autoReplay&&!loading;
  const f=filter(),all=rows.map(projected),researchQuery=hasResearchQuery(f);
  const scoped=all.filter((r,i)=>keepOriginalCompleteScope(rows[i],r,f.routeStatus)).filter(r=>f.careerClass==='all'||careerClass(r)===(f.careerClass||'ordinary'));
  const filtered=filterReplayCandidates(scoped,f),rawCompleteRows=filtered.filter(r=>r.complete===true),others=filtered.filter(r=>r.complete!==true);
@@ -490,13 +495,14 @@ function render(autoReplay=true){
   $('status').append(document.createTextNode(' · 기록된 완료 조건 일치 '+fmt(confirmed)+'개 · 재생 대기 후보 '+fmt(pending)+'개 (일치 미확정) · 연구 검색 중 능력치 지배·동일효과 경로 숨김 해제'));
   $('status').dataset.researchConfirmed=String(confirmed);
   $('status').dataset.researchPending=String(pending);
-  if(searchBatch.length&&!autoReplay){const btn=el('button','다음 미재생 연구경로 '+fmt(searchBatch.length)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}
+  if(searchBatch.length&&!autoReplay&&!loading){const btn=el('button','다음 미재생 연구경로 '+fmt(searchBatch.length)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}
  }else{
   delete $('status').dataset.researchConfirmed;delete $('status').dataset.researchPending;
  }
  $('status').dataset.matchedCount=String(matches.length);
  $('status').dataset.filteredCount=String(filtered.length);
  $('status').dataset.completeCount=String(rawCompleteRows.length);
+ $('status').dataset.originalAdmissionCount=String(rows.filter(r=>r.complete===true).length);
  $('status').dataset.routeStatus=loaded===ledgers.length?(errors.length?'partial':'loaded'):'loading';
  $('errors').hidden=!errors.length;$('errors').textContent=errors.join(' · ');
  $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
@@ -506,10 +512,13 @@ function render(autoReplay=true){
   const confirmed=filtered.filter(r=>r.replayProjection).length;
   const archived=filtered.filter(r=>pendingResearch(r)&&recordFor(r)).length;
   $('status').append(document.createTextNode(' · 현재 재생 완료 '+fmt(confirmed)+'개 · 생산 경로 재생 대기 '+fmt(archived)+'개 · 기존 원장 지배 판정 미적용 · 미재생 후보의 검색 조건 일치 미확정'));
-  if(!autoReplay){const pending=preparedBatch.length||visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button',(preparedBatch.length?'다음 생산 경로 ':'현재 페이지 미재생 경로 ')+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
+  if(!autoReplay&&!loading){const pending=preparedBatch.length||visibleReplayRows.filter(pendingResearch).length;if(pending){const btn=el('button',(preparedBatch.length?'다음 생산 경로 ':'현재 페이지 미재생 경로 ')+fmt(pending)+'개 처리');btn.type='button';btn.onclick=()=>render(true);$('status').append(btn);}}
  }
  if(!matches.length){const tr=el('tr'),td=el('td',(f.researchAction||f.researchSequence)&&!researchFilters.index()?'연구 이력 연결 중…':loaded<ledgers.length?'통합 원장을 읽는 중…':errors.length?'일부 원장 연결 오류. 미연결 자료를 0개로 확정하지 않습니다.':f.routeStatus==='complete'?'원장상 최종 후보 없음 · 탐색 자료는 경로 상태에서 열람':'필터에 맞는 탐색 경로 없음');td.colSpan=columns.length;tr.append(td);frag.append(tr)}
- $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;if(autoReplay)void replayVisible(researchQuery?searchBatch:preparedBatch.length?preparedBatch:visibleReplayRows,f,generation);
+ $('results').replaceChildren(frag);updateSelection();const generation=++viewGeneration;
+ if(autoReplay){const batch=researchQuery?searchBatch:preparedBatch.length?preparedBatch:visibleReplayRows;
+  void (async()=>{await yieldToBrowser();if(generation===viewGeneration)await replayVisible(batch,f,generation);})();
+ }
 }
 for(const id of controls){
  if(checks.has(id))$(id).checked=params.get(id)==='1';
@@ -551,12 +560,12 @@ async function load(){
   branches=new Map(registry.branches.map(x=>[x.id,x]));
  }else errors.push('공통 분기 원장 미연결');
  branchCaptains=new Map([...branches].map(([id,b])=>[id,b.captain]));
- const legacy=legacyRows();rows=legacy;populate();initial=false;render();
+ const legacy=legacyRows();rows=legacy;populate();initial=false;render(false);await yieldToBrowser();
  const directTraining=params.get('trainingDetail');if(directTraining)showTrainingResearch(directTraining);
- const production=await loadHeroCareerRows(modern);errors.push(...production.errors);rows=unifyCareerRows([],production.rows,legacy);populate();render();
+ const production=await loadHeroCareerRows(modern);errors.push(...production.errors);rows=unifyCareerRows([],production.rows,legacy);populate();render(false);await yieldToBrowser();
  let final={rows:[],errors:[]};
  try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);}catch(e){errors.push('완결 원장 미연결: '+e.message);}
- rows=unifyCareerRows(final.rows,production.rows,legacy);render();
+ rows=unifyCareerRows(final.rows,production.rows,legacy);render(false);await yieldToBrowser();
  const exploration=await loadExplorationRows(modern,registry);
  // Match the canonical producer's input population, including the two
  // existing overcap archives. A missing archive does not discard the others.
