@@ -1,4 +1,4 @@
-import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from './research/legacy-free-order.js?v=20261201-legacy-event-source-2';
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from './research/legacy-free-order.js?v=20261201-legacy-prefix-state-1';
 // Version-isolated research chronology for manufacture and tech detail pages.
 import {loadRuntime} from './db-runtime.js';
 const root=new URL('./',import.meta.url),arr=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];

@@ -51,7 +51,13 @@ export function truncateUnknownLegacyFreeOrder(result,data,goals){
   return ids.some(id=>hasFree(rules[id])&&!own(rules[id],'sequentialGetOneFree'));
  });
  if(cut<0)return result;
- return {...result,kind:'unresolved',history:result.history.slice(0,cut),
-  stages:result.stages?.map(g=>g.to>cut||g.from>=cut&&g.ids.length?{...g,status:'unprocessed',remaining:g.ids,from:Math.min(g.from,cut),to:cut}:g),
+ // Only the verified prefix may contribute completion or milestone evidence.
+ // Even a zero-action stock/window milestone after the cutoff is unverified.
+ const {activeResearch,careerProjection,specimenSearch,mapEvidenceSearch,
+  seedContinuation,seedPendingAwards,supplySubstitutions,repairChanges,repairReason,...prefix}=result;
+ return {...prefix,kind:'unresolved',history:result.history.slice(0,cut),failedAt:cut+1,
+  stages:result.stages?.map(g=>g.to>cut||g.from>=cut?{...g,status:'unprocessed',
+   remaining:g.ids,conflicts:[],closureRepair:[],windowCheck:null,missingItems:{},
+   ...(g.production?{productionReplayed:false}:{}),from:Math.min(g.from,cut),to:cut}:g),
   remaining:goals,reason:'구버전 무료 지급 순서 미확인 · 이후 행동 및 이정표는 미재생'+(data.legacyFreeOrderWarning?' ('+data.legacyFreeOrderWarning+')':'')};
 }

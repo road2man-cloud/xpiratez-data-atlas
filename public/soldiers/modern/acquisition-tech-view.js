@@ -1,4 +1,4 @@
-import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261201-legacy-event-source-2';
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261201-legacy-prefix-state-1';
 // Horizontal, source-first X-Piratez acquisition tech viewer.
 // Edges point from prerequisite (left) to goal (right). The source model
 // keeps AND/OR distinctions; this module only controls presentation.
