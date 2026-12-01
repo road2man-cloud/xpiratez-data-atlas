@@ -222,7 +222,9 @@ for(const r of eligible){
  const boundedRetry=r=>{
   const a=attempts[r.key];
   if(!a||(a.tries||0)>=2)return false;
-  return a.kind==='unavailable'||priority(r)===0&&['unresolved','projectionMismatch'].includes(a.kind);
+  // Retry a transient input failure, or escalate an Ogre failure once.
+  // Never spend another batch on the same already-exhausted extended search.
+  return a.kind==='unavailable'||priority(r)===0&&a.searchProfile!=='extended'&&['unresolved','projectionMismatch'].includes(a.kind);
  };
  const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||boundedRetry(r)));
  summary.sameEngineDeferred=eligible.length-Object.keys(rows).length-Object.keys(carryover).length-pending.length;
@@ -325,8 +327,19 @@ for(const r of queue){
 // A failed direct scan has already identified a concrete broken chronology.
 // Give these rows real repair time before untouched, likely-valid candidates.
 // Prior Ogre failures retain the lead; do not count a scan miss as a repair.
-const repairFirst=queue.filter(r=>priorRepairKeys.has(r.key)||directMisses.has(r.key));
-const repairOrder=[...repairFirst,...queue.filter(r=>!priorRepairKeys.has(r.key)&&!directMisses.has(r.key))];
+// Interleave the real repair lanes with untouched rows. The former global
+// repair-first partition could consume the entire batch on old failures,
+// even though fresh Ogre rows or another final body had never been tried.
+const brokenOgre=queue.filter(r=>priority(r)===0&&(priorRepairKeys.has(r.key)||directMisses.has(r.key)));
+const brokenOther=queue.filter(r=>priority(r)!==0&&(priorRepairKeys.has(r.key)||directMisses.has(r.key)));
+const untouchedOgre=queue.filter(r=>priority(r)===0&&!priorRepairKeys.has(r.key)&&!directMisses.has(r.key));
+const untouchedOther=queue.filter(r=>priority(r)!==0&&!priorRepairKeys.has(r.key)&&!directMisses.has(r.key));
+const repairOrder=[],lanes=[brokenOgre,brokenOther,untouchedOgre,untouchedOther],offsets=[0,0,0,0];
+const schedule=[0,0,2,1,3];
+while(lanes.some((lane,i)=>offsets[i]<lane.length)){
+ for(const i of schedule)if(offsets[i]<lanes[i].length)repairOrder.push(lanes[i][offsets[i]++]);
+}
+summary.repairLaneSizes={brokenOgre:brokenOgre.length,brokenOther:brokenOther.length,untouchedOgre:untouchedOgre.length,untouchedOther:untouchedOther.length};
 summary.directRepairCandidates=directMisses.size;summary.directRepairAttempted=0;summary.directRepairAccepted=0;
 for(const r of repairOrder){
  if(Date.now()-start>=maxMs)break;
@@ -334,7 +347,13 @@ for(const r of repairOrder){
  if(!begin(r))continue;
  counted(r);if(directMisses.has(r.key))summary.directRepairAttempted++;
  if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted++;if(priority(r)===0)summary.ogreRepairAttempted++;}
- const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
+ let searchProfile='input';
+ const fail=(kind,reason)=>{
+  summary[kind]++;
+  const previous=attempts[r.key];
+  attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(previous?.tries||0)+1,
+   searchProfile:kind==='unavailable'&&previous?.searchProfile==='extended'?'extended':searchProfile,reason:String(reason||kind).slice(0,500)};
+ };
  try{
   const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
   if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
@@ -353,8 +372,19 @@ for(const r of repairOrder){
   }
   // Previously broken Ogre routes get a deeper bounded search, not an
   // identical retry. Do not start extended work near the batch deadline.
-  const extended=!result&&priority(r)===0&&priorRepairKeys.has(r.key)&&maxMs-(Date.now()-start)>=45000;
+  const previous=attempts[r.key];
+  const wantsExtended=!result&&priority(r)===0&&priorRepairKeys.has(r.key)&&previous?.searchProfile!=='extended';
+  const extended=wantsExtended&&maxMs-(Date.now()-start)>=45000;
+  // A retry that needs escalation must not consume its last attempt on
+  // the same standard search just because the batch is nearly over.
+  if(wantsExtended&&previous&&['unresolved','projectionMismatch'].includes(previous.kind)&&!extended){
+   summary.extendedRepairDeferred=(summary.extendedRepairDeferred||0)+1;
+   summary.attempted--;summary.ogreAttempted--;
+   if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted--;summary.ogreRepairAttempted--;}
+   continue;
+  }
   if(!result){
+   searchProfile=extended?'extended':'standard';
    if(extended)summary.extendedRepairAttempted++;
    result=repairLogicalResearchRoute(actions,prepared,{contextual:true,extended,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
   }
