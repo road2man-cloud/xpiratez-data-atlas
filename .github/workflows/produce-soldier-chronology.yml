@@ -84,12 +84,15 @@ jobs:
           echo "Concurrent main update prevented prefix persistence; produced artifact retained."
       - name: Produce canonical normalized action sequences
         env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
           ATLAS_NORMALIZE_MAX_ROWS: ${{ inputs.limit || '800' }}
           ATLAS_NORMALIZE_MAX_MS: '300000'
           ATLAS_NORMALIZE_REVALIDATE_MS: '120000'
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Consume the freshly replayed prefix pack in this checkout, even if a concurrent main update blocked persistence.
+          cp "$RUNNER_TEMP/precomputed-research-seeds-v10.js" public/soldiers/modern/precomputed-research-seeds-v10.js
           file=data/soldier-career-normalized-v1.json.gz
           prior="$RUNNER_TEMP/soldier-career-prior.gz"
           git fetch origin gh-pages
