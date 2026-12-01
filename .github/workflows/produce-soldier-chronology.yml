@@ -54,12 +54,15 @@ jobs:
           set -euo pipefail
           recovered="$RUNNER_TEMP/research-prefix-recovered"
           mkdir -p "$recovered"
-          # Recover the known unpersisted V18 result and recent completed runs.
-          # The canonical producer replays every candidate against current rules.
+          # Select actual non-expired artifacts. Pending/cancelled runs can
+          # otherwise exhaust the recent-run list without producing a pack.
           while IFS= read -r run; do
             [ -n "$run" ] || continue
+            [ "$run" != "$GITHUB_RUN_ID" ] || continue
+            workflow=$(gh run view "$run" --json workflowName --jq .workflowName || true)
+            [ "$workflow" = 'Produce Soldier career chronology' ] || continue
             gh run download "$run" --name canonical-research-prefix-index --dir "$recovered/$run" || true
-          done < <({ printf '%s\n' 46533009317; gh run list --workflow produce-soldier-chronology.yml --branch main --status completed --limit 4 --json databaseId --jq '.[].databaseId' || true; } | awk '!seen[$0]++')
+          done < <({ printf '%s\n' 46533009317; gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=canonical-research-prefix-index -F per_page=100 --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id) | .workflow_run.id' || true; } | awk '!seen[$0]++ && ++count<=7')
           shopt -s nullglob
           archives=("$recovered"/*/precomputed-research-seeds-v10.js)
           node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js" "${archives[@]}"
@@ -81,19 +84,48 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           index=$(mktemp)
           rm -f "$index"
-          trap 'rm -f "$index"' EXIT
-          export GIT_INDEX_FILE="$index"
-          blob=$(git hash-object -w "$out")
+          work=""
+          cleanup() {
+            rm -f "$index"
+            if [ -n "$work" ]; then git worktree remove --force "$work" || true; fi
+          }
+          trap cleanup EXIT
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/data/soldiers-modern-index.json.gz public/data/soldier-source-catalog.json public/research-v2/forward public/soldiers/modern; then
-              echo "Concurrent research inputs changed; retaining current canonical pack."
+            selected="$out"
+            # A concurrent source change is not permission to overwrite its
+            # pack. Re-run recovery using that exact tree's current rules.
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public tools/build-canonical-research-prefix-index.mjs; then
+              if ! git show "$parent:tools/build-canonical-research-prefix-index.mjs" | grep -F 'ATLAS_RESEARCH_RECOVERY_ONLY' >/dev/null; then
+                echo "Latest producer lacks recovery mode; retaining artifact."
+                exit 0
+              fi
+              work=$(mktemp -d "$RUNNER_TEMP/research-reconcile.XXXXXX")
+              rmdir "$work"
+              if ! git worktree add --detach "$work" "$parent"; then
+                echo "Concurrent source checkout failed; retaining artifact."
+                exit 0
+              fi
+              selected="$RUNNER_TEMP/research-reconciled-$n.js"
+              if ! (cd "$work" && timeout 120s env ATLAS_RESEARCH_RECOVERY_ONLY=1 node tools/build-canonical-research-prefix-index.mjs "$selected" "$out"); then
+                echo "Current-rule recovery stopped; retaining original artifact."
+                exit 0
+              fi
+              if ! git worktree remove --force "$work"; then
+                echo "Temporary checkout cleanup failed; retaining artifact."
+                exit 0
+              fi
+              work=""
+            fi
+            blob=$(git hash-object -w "$selected")
+            if [ "$(git rev-parse "$parent:$file" 2>/dev/null || true)" = "$blob" ]; then
+              echo "Current canonical pack already preserves recovered progress."
               exit 0
             fi
-            git read-tree "$parent"
-            git update-index --add --cacheinfo 100644 "$blob" "$file"
-            tree=$(git write-tree)
+            GIT_INDEX_FILE="$index" git read-tree "$parent"
+            GIT_INDEX_FILE="$index" git update-index --add --cacheinfo 100644 "$blob" "$file"
+            tree=$(GIT_INDEX_FILE="$index" git write-tree)
             commit=$(git commit-tree "$tree" -p "$parent" -m "Refresh canonical research prefixes by forward replay")
             if git push origin "$commit":refs/heads/main; then
               gh workflow run pages.yml --ref main || echo "Pages dispatch failed; canonical pack persisted."

@@ -346,6 +346,19 @@ function main(){
  const recovered=recoverCanonicalResearchSeeds(original,data,archives,originalIndex);
  const seed=recovered.pack;
  const initialIndex=recovered.stats.added||recovered.stats.replaced?produceResearchPrefixIndex(seed,data):originalIndex;
+ // Reconciliation runs on a fresh checkout of the actual latest main.
+ // Recover complete action ledgers only; never run another expensive search.
+ if(process.env.ATLAS_RESEARCH_RECOVERY_ONLY==='1'){
+  const out=process.argv[2]?resolve(process.argv[2]):null;
+  if(!out)throw Error('Recovery-only mode requires an explicit output path');
+  const changed=recovered.stats.added+recovered.stats.replaced>0;
+  if(changed&&!Object.keys(initialIndex.rows).length)throw Error('No replayable chronological prefixes');
+  const text=changed?'// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...seed,prefixIndex:initialIndex})+';\n':
+   readFileSync(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base),'utf8');
+  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
+  console.log(JSON.stringify({recoveryOnly:true,changed,recovered:recovered.stats,sourceRows:initialIndex.sourceRows,targets:Object.keys(initialIndex.rows).length}));
+  return;
+ }
  const dir=new URL('research-v2/forward/generated/',base);
  const generated=readdirSync(dir).filter(name=>/^root-routes-.*\.json$/.test(name)).sort()
   .map(name=>JSON.parse(readFileSync(new URL(name,dir),'utf8')));
