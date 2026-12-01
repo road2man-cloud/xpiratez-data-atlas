@@ -258,13 +258,21 @@ async function init(){
   const primary=$('history-heading').closest('section');
   if(primary){$('controls').prepend(primary);const filters=$('live-research-controls');if(filters)primary.insertBefore(filters,$('canonical-research-root-tree'));}
   $('controls').append(evidence);
-  mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
-    if(canonicalBusy)return false;
-    if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
-    session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
-    render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
-    return true;
-  }});
+  // Historical production bundles are supplementary evidence. Do not fetch or
+  // replay them on the canonical research screen until the user opens them.
+  let evidenceMounted=false;
+  const mountEvidence=()=>{
+    if(!evidence.open||evidenceMounted)return;
+    evidenceMounted=true;
+    mountRootRouteBrowser({host:rootHost,data,newSession:newForwardSession,name,onReplay(next,tree,id){
+      if(canonicalBusy)return false;
+      if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
+      session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
+      render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
+      return true;
+    }});
+  };
+  evidence.addEventListener('toggle',mountEvidence);
   for(const id of ['query','kind'])$(id).addEventListener('input',()=>{limit=80;render();});
   $('more').onclick=()=>{limit+=80;render();};
   $('undo').onclick=()=>{if(canonicalBusy)return;if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
