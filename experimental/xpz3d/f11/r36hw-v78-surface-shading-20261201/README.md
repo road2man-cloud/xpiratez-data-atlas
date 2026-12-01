@@ -37,3 +37,13 @@ node source/assemble-clothed-f11.cjs ../r36hw-athletic-v25-smooth-center-2026112
 ```
 
 2,448 triangles, 1,719 stored vertices, 63 joints, one skin, 410,696 bytes. This is a clothed full-character variant, not a nude model. V35/V38 files exceed the connector's accessible binary size. The 2,100-triangle budget is not yet met, neck seam has not been welded, and native rendering/S2 import remain untested. See `reports/clothed-assembly.json`.
+
+## Sprite-aligned clothed pose (preferred visual refinement)
+
+`output/F11_V25_V78_SPRITE_POSE_CLOTHED.glb` refines the existing assembled character against the supplied `body500_F11_pir.gif` foreground silhouette. It retains opaque training wear, uses a muted olive textile instead of blue, and fits bilateral limb rotations by actual CPU skinning and orthographic triangle rasterization. All geometry, skin weights, inverse bind matrices and embedded texture bytes are unchanged. No animation is embedded. This is a posed clothed variant, not a re-bound rest mesh or a native S2-validated asset.
+
+The reference has 2,650 foreground pixels and is 60 by 107 pixels. At equal normalized height, silhouette IoU improves from 34.16% to 63.39%, and model width from 94 to 68 pixels. The score is an outline comparison, not visual identity or full texture agreement. A 2,100-triangle target remains unmet; visual fidelity takes priority. `reports/sprite-pose-comparison.svg` shows CPU-skinned material-ID masks, not a game render. The original assembly is preserved.
+
+```sh
+node source/fit-sprite-pose.cjs output/F11_V25_V78_CLOTHED.glb reports/sprite-silhouette-profile.json output/F11_V25_V78_SPRITE_POSE_CLOTHED.glb reports/sprite-pose-fit.json reports/sprite-pose-comparison.svg
+```

@@ -1,0 +1,65 @@
+{
+  "sourceGitBlob": "95735c8fdbbde6fceaee168d5cff513794e94160",
+  "target": {
+    "bbox": [
+      49,
+      41,
+      108,
+      147
+    ],
+    "width": 60,
+    "height": 107,
+    "pixels": 2650
+  },
+  "before": {
+    "iou": 0.3415783274440518,
+    "area": 1906,
+    "intersection": 1160,
+    "union": 3396,
+    "width": 94,
+    "worldWidth": 1.7280001038970947,
+    "worldHeight": 1.9314657572728886
+  },
+  "after": {
+    "iou": 0.6339127350124157,
+    "area": 1956,
+    "intersection": 1787,
+    "union": 2819,
+    "width": 68,
+    "worldWidth": 1.226744647435888,
+    "worldHeight": 1.9012795946573728
+  },
+  "anglesDegrees": {
+    "upperArm": 45,
+    "forearm": 12,
+    "wrist": -4,
+    "thigh": 17,
+    "knee": 0,
+    "foot": 1
+  },
+  "evaluations": 88,
+  "triangles": 2448,
+  "vertices": 1719,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 411532,
+  "geometryAndInverseBindBinaryIdentical": true,
+  "garment": {
+    "before": [
+      0.055,
+      0.14,
+      0.24,
+      1
+    ],
+    "after": [
+      0.075,
+      0.095,
+      0.035,
+      1
+    ],
+    "alphaMode": "OPAQUE"
+  },
+  "poseOnly": true,
+  "render": "CPU orthographic mask, not native S2",
+  "s2ImportTested": false
+}
