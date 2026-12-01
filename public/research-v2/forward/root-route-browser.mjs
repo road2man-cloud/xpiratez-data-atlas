@@ -100,7 +100,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   opt(sources,'four-roots','초기 4개 통합 · 일반 + SHOP 조건부');
   opt(sources,'root-routes-captain-classless-manual-001.json','선장 인성 검사 · 수동 연구경로 후보 (재생 필요)');
   opt(sources,'root-routes-fixed-specimen-001.json','고정 보상 표본 대체 경로 · 12노드');
-  opt(sources,'root-routes-event-independent-001.json','독립 이벤트 복구 경로 · 11노드');
+  opt(sources,'root-routes-event-independent-001.json','독립 이벤트 및 선장 연구 재생 경로');
   opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
   opt(sources,'root-routes-reward-chain-disk-001.json','교육 보상 → 디스크 제조 · 31노드');
   opt(sources,'root-routes-manufacture-002.json','제조 기반 표본 경로 · 신규 7노드');

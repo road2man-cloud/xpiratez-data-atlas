@@ -1,1 +1,2477 @@
-{"schema":"XPZ_VO2_ROOT_FORWARD_V2","sourceVersion":"v.o2","sourceHashes":[{"file":"HitFX-basic.rul","sha256":"bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"},{"file":"Piratez_Armors.rul","sha256":"4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"},{"file":"Piratez_BaseNames.rul","sha256":"d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"},{"file":"Piratez_Bonuses.rul","sha256":"8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"},{"file":"Piratez_Events.rul","sha256":"00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"},{"file":"Piratez_Factions.rul","sha256":"c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"},{"file":"Piratez_Globals.rul","sha256":"edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"},{"file":"Piratez_Mapscripts.rul","sha256":"3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"},{"file":"Piratez_Planet.rul","sha256":"8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"},{"file":"Piratez_Resources.rul","sha256":"c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"},{"file":"Piratez_Transformations.rul","sha256":"de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"},{"file":"Piratez_Wardrobe.rul","sha256":"2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"},{"file":"Piratez.rul","sha256":"ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"},{"file":"Recolr.rul","sha256":"d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"},{"file":"Shotguns_Rebalance.rul","sha256":"2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"},{"file":"Yankes_Scripts.rul","sha256":"3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"}],"engineRevision":"independent-event-replay-v1","actualGameCertified":false,"exhaustive":false,"policy":{"campaignDifficulty":2,"externalAcquisition":"No external item grant","independentEventOutcomes":true,"geography":"Each event is replayed independently from the same starting research; conditions are not gameplay certification"},"roots":[{"root":{"id":"STR_WAT_DO","kind":"lab","conditional":false,"missing":{"items":{},"functions":[]}},"prelude":[{"type":"campaignContext","difficulty":2,"assumption":true}],"nodes":[{"id":0,"parent":null,"depth":1,"step":{"type":"research","id":"STR_WAT_DO"},"trace":{"added":["STR_PIRATE_LIFE","STR_WAT_DO"],"removed":[],"closed":[],"reopened":[],"conditional":false,"notes":["OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE"]},"conditional":true,"activeCount":2,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_BULLFROG_TERRORIST\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_BULLFROG_TERRORIST","assumeOutcome":true},"conditional":true,"status":"produced","child":1},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"script\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"research\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_CAPTAIN_PERSONALITY_TEST","script":"STR_CAPTAIN_PERSONALITY_TEST","research":"STR_CAPTAIN_PERSONALITY_TEST","assumeOutcome":true},"conditional":true,"status":"produced","child":2},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_CHUPACABRA_TERRORIST\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_CHUPACABRA_TERRORIST","assumeOutcome":true},"conditional":true,"status":"produced","child":3},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_CIVILIAN_TRIBAL\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_CIVILIAN_TRIBAL","assumeOutcome":true},"conditional":true,"status":"produced","child":5},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_COCONUT\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_COCONUT","assumeOutcome":true},"conditional":true,"status":"produced","child":7},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_GIANTSPIDER_TERRORIST\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_GIANTSPIDER_TERRORIST","assumeOutcome":true},"conditional":true,"status":"produced","child":8},{"key":"independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_GIANT_BEETLE_TERRORIST\",\"assumeOutcome\":true}","step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_GIANT_BEETLE_TERRORIST","assumeOutcome":true},"conditional":true,"status":"produced","child":10}]},{"id":1,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_BULLFROG_TERRORIST","assumeOutcome":true},"trace":{"added":["STR_BULLFROG_TERRORIST"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"]},"conditional":true,"activeCount":3,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":2,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_CAPTAIN_PERSONALITY_TEST","script":"STR_CAPTAIN_PERSONALITY_TEST","research":"STR_CAPTAIN_PERSONALITY_TEST","assumeOutcome":true},"trace":{"added":["STR_CAPTAIN_PERSONALITY_TEST"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"]},"conditional":true,"activeCount":3,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":3,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_CHUPACABRA_TERRORIST","assumeOutcome":true},"trace":{"added":["STR_CHUPACABRA_TERRORIST"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음","이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_CHUPACABRA_CORPSE"]},"conditional":true,"activeCount":3,"pendingFree":true,"frontierCounts":{},"newlyOpened":[],"choices":[{"key":"independent:{\"type\":\"freeResearch\",\"source\":\"STR_CHUPACABRA_TERRORIST\",\"research\":\"STR_CHUPACABRA_CORPSE\",\"assumeOutcome\":false}","step":{"type":"freeResearch","source":"STR_CHUPACABRA_TERRORIST","research":"STR_CHUPACABRA_CORPSE","assumeOutcome":false},"conditional":false,"status":"produced","child":4}]},{"id":4,"parent":3,"depth":3,"step":{"type":"freeResearch","source":"STR_CHUPACABRA_TERRORIST","research":"STR_CHUPACABRA_CORPSE","assumeOutcome":false},"trace":{"added":["CHUPACABRA_ARMOR","STR_CHUPACABRA_CORPSE"],"removed":[],"closed":[],"reopened":[],"conditional":false,"notes":["OXCE lookup 후속 연구: STR_CHUPACABRA_CORPSE → CHUPACABRA_ARMOR"]},"conditional":true,"activeCount":5,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":5,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_CIVILIAN_TRIBAL","assumeOutcome":true},"trace":{"added":["CIV_ARMOR_TRIBAL","STR_CIVILIAN_TRIBAL"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음","가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료","조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_TRIBAL ← STR_CIVILIAN_TRIBAL","이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_SURVIVAL, STR_APPLE, STR_ORANGE, STR_EVIL_GRASS, STR_PINK_DESERTS, STR_MUTANT_EGG, STR_SHROOM_BROWN, STR_SHROOM_RED, STR_SHROOM_WHITE, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_LUXURY_FUR, STR_MONSTER_EYE, STR_MONSTER_TEETH, STR_LOBSTERMAN_HIDE, STR_BLOOD_DOG_TERRORIST, STR_GIANTSPIDER_TERRORIST, STR_CHUPACABRA_TERRORIST, STR_GIANT_BEETLE_TERRORIST, STR_GIANT_RAT_TERRORIST, STR_SHAMBLER_TERRORIST, STR_REAPER_TERRORIST, STR_BULLFROG_TERRORIST, STR_RYBA_CORPSE, STR_KRAB_CORPSE, STR_DEEP_ONE, STR_PINUP_075, STR_PINUP_114, STR_PINUP_115, STR_PINUP_144, STR_PINUP_147, STR_POETRY_003"]},"conditional":true,"activeCount":4,"pendingFree":true,"frontierCounts":{},"newlyOpened":[],"choices":[{"key":"independent:{\"type\":\"freeResearch\",\"source\":\"STR_CIVILIAN_TRIBAL\",\"research\":\"STR_APPLE\",\"assumeOutcome\":true}","step":{"type":"freeResearch","source":"STR_CIVILIAN_TRIBAL","research":"STR_APPLE","assumeOutcome":true},"conditional":true,"status":"produced","child":6}]},{"id":6,"parent":5,"depth":3,"step":{"type":"freeResearch","source":"STR_CIVILIAN_TRIBAL","research":"STR_APPLE","assumeOutcome":true},"trace":{"added":["STR_APPLE"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["무료 연구 무작위 선택 STR_APPLE을 가정"]},"conditional":true,"activeCount":5,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":7,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_COCONUT","assumeOutcome":true},"trace":{"added":["STR_COCONUT"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"]},"conditional":true,"activeCount":3,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":8,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_GIANTSPIDER_TERRORIST","assumeOutcome":true},"trace":{"added":["STR_GIANTSPIDER_TERRORIST"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음","이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GIANTSPIDER_CORPSE"]},"conditional":true,"activeCount":3,"pendingFree":true,"frontierCounts":{},"newlyOpened":[],"choices":[{"key":"independent:{\"type\":\"freeResearch\",\"source\":\"STR_GIANTSPIDER_TERRORIST\",\"research\":\"STR_GIANTSPIDER_CORPSE\",\"assumeOutcome\":false}","step":{"type":"freeResearch","source":"STR_GIANTSPIDER_TERRORIST","research":"STR_GIANTSPIDER_CORPSE","assumeOutcome":false},"conditional":false,"status":"produced","child":9}]},{"id":9,"parent":8,"depth":3,"step":{"type":"freeResearch","source":"STR_GIANTSPIDER_TERRORIST","research":"STR_GIANTSPIDER_CORPSE","assumeOutcome":false},"trace":{"added":["GIANTSPIDER_ARMOR","STR_GIANTSPIDER_CORPSE"],"removed":[],"closed":[],"reopened":[],"conditional":false,"notes":["OXCE lookup 후속 연구: STR_GIANTSPIDER_CORPSE → GIANTSPIDER_ARMOR"]},"conditional":true,"activeCount":5,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]},{"id":10,"parent":0,"depth":2,"step":{"type":"eventResearch","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","script":"STR_SOUTH_AMERICA_MEDITATION_EVENT","research":"STR_GIANT_BEETLE_TERRORIST","assumeOutcome":true},"trace":{"added":["STR_GIANT_BEETLE_TERRORIST"],"removed":[],"closed":[],"reopened":[],"conditional":true,"notes":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE","이벤트 실행 및 연구 지급 추첨 결과를 가정","이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"]},"conditional":true,"activeCount":3,"pendingFree":false,"frontierCounts":{},"newlyOpened":[],"choices":[]}],"rootStatus":"produced","rejected":[]}],"summary":{"rootCandidates":1,"producedRoots":1,"nodes":11,"distinctDiscovered":15,"independentTargets":7},"sourceResearchCount":4654,"productionResults":[{"id":"STR_BULLFROG_TERRORIST","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":1,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null},{"id":"STR_CAPTAIN_PERSONALITY_TEST","event":"STR_CAPTAIN_PERSONALITY_TEST","status":"replayed","node":2,"conditions":[],"pendingFree":false,"reason":null},{"id":"STR_CHUPACABRA_TERRORIST","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":4,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null},{"id":"STR_CIVILIAN_TRIBAL","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":6,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null},{"id":"STR_COCONUT","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":7,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null},{"id":"STR_GIANTSPIDER_TERRORIST","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":9,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null},{"id":"STR_GIANT_BEETLE_TERRORIST","event":"STR_SOUTH_AMERICA_MEDITATION_EVENT","status":"replayed","node":10,"conditions":["실행 확률 50%의 무작위 통과 필요","기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA","기지 국가 부재 상태 미확인: STR_BRAZIL","기지 국가 부재 상태 미확인: STR_CHILE","기지 국가 부재 상태 미확인: STR_VENEZUELA","기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"],"pendingFree":false,"reason":null}],"presentationNote":"Independent event reward witnesses. Actual event region, availability and RNG remain conditional."}
+{
+  "schema": "XPZ_VO2_ROOT_FORWARD_V2",
+  "sourceVersion": "v.o2",
+  "sourceHashes": [
+    {
+      "file": "HitFX-basic.rul",
+      "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+    },
+    {
+      "file": "Piratez_Armors.rul",
+      "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+    },
+    {
+      "file": "Piratez_BaseNames.rul",
+      "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+    },
+    {
+      "file": "Piratez_Bonuses.rul",
+      "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+    },
+    {
+      "file": "Piratez_Events.rul",
+      "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+    },
+    {
+      "file": "Piratez_Factions.rul",
+      "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+    },
+    {
+      "file": "Piratez_Globals.rul",
+      "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+    },
+    {
+      "file": "Piratez_Mapscripts.rul",
+      "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+    },
+    {
+      "file": "Piratez_Planet.rul",
+      "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+    },
+    {
+      "file": "Piratez_Resources.rul",
+      "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+    },
+    {
+      "file": "Piratez_Transformations.rul",
+      "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+    },
+    {
+      "file": "Piratez_Wardrobe.rul",
+      "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+    },
+    {
+      "file": "Piratez.rul",
+      "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+    },
+    {
+      "file": "Recolr.rul",
+      "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+    },
+    {
+      "file": "Shotguns_Rebalance.rul",
+      "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+    },
+    {
+      "file": "Yankes_Scripts.rul",
+      "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+    }
+  ],
+  "engineRevision": "event-independent-captain-replay-v2",
+  "actualGameCertified": false,
+  "exhaustive": false,
+  "policy": {
+    "campaignDifficulty": 2,
+    "externalAcquisition": "No external item grant",
+    "independentEventOutcomes": true,
+    "geography": "Each event is replayed independently from the same starting research; conditions are not gameplay certification"
+  },
+  "roots": [
+    {
+      "root": {
+        "id": "STR_WAT_DO",
+        "kind": "lab",
+        "conditional": false,
+        "missing": {
+          "items": {},
+          "functions": []
+        }
+      },
+      "prelude": [
+        {
+          "type": "campaignContext",
+          "difficulty": 2,
+          "assumption": true
+        }
+      ],
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "depth": 1,
+          "step": {
+            "type": "research",
+            "id": "STR_WAT_DO"
+          },
+          "trace": {
+            "added": [
+              "STR_PIRATE_LIFE",
+              "STR_WAT_DO"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": [
+              "OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 2,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_BULLFROG_TERRORIST\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_BULLFROG_TERRORIST",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 1
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"script\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"research\":\"STR_CAPTAIN_PERSONALITY_TEST\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_CAPTAIN_PERSONALITY_TEST",
+                "script": "STR_CAPTAIN_PERSONALITY_TEST",
+                "research": "STR_CAPTAIN_PERSONALITY_TEST",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 2
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_CHUPACABRA_TERRORIST\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_CHUPACABRA_TERRORIST",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 3
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_CIVILIAN_TRIBAL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_CIVILIAN_TRIBAL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 5
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_COCONUT\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_COCONUT",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 7
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_GIANTSPIDER_TERRORIST\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_GIANTSPIDER_TERRORIST",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 8
+            },
+            {
+              "key": "independent:{\"type\":\"eventResearch\",\"event\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"script\":\"STR_SOUTH_AMERICA_MEDITATION_EVENT\",\"research\":\"STR_GIANT_BEETLE_TERRORIST\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+                "research": "STR_GIANT_BEETLE_TERRORIST",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 10
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_BULLFROG_TERRORIST",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_BULLFROG_TERRORIST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST",
+            "research": "STR_CAPTAIN_PERSONALITY_TEST",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PERSONALITY_TEST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_PUSSY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_PUSSY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 11
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_SOREASS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_SOREASS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 17
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_JACKASS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_JACKASS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 29
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_DUMBASS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_DUMBASS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 30
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_LAZYASS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_LAZYASS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 31
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_CHUPACABRA_TERRORIST",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_CHUPACABRA_TERRORIST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+              "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_CHUPACABRA_CORPSE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "independent:{\"type\":\"freeResearch\",\"source\":\"STR_CHUPACABRA_TERRORIST\",\"research\":\"STR_CHUPACABRA_CORPSE\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_CHUPACABRA_TERRORIST",
+                "research": "STR_CHUPACABRA_CORPSE",
+                "assumeOutcome": false
+              },
+              "conditional": false,
+              "status": "produced",
+              "child": 4
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "parent": 3,
+          "depth": 3,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CHUPACABRA_TERRORIST",
+            "research": "STR_CHUPACABRA_CORPSE",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "CHUPACABRA_ARMOR",
+              "STR_CHUPACABRA_CORPSE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": [
+              "OXCE lookup 후속 연구: STR_CHUPACABRA_CORPSE → CHUPACABRA_ARMOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 5,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 5,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_CIVILIAN_TRIBAL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "CIV_ARMOR_TRIBAL",
+              "STR_CIVILIAN_TRIBAL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_TRIBAL ← STR_CIVILIAN_TRIBAL",
+              "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_SURVIVAL, STR_APPLE, STR_ORANGE, STR_EVIL_GRASS, STR_PINK_DESERTS, STR_MUTANT_EGG, STR_SHROOM_BROWN, STR_SHROOM_RED, STR_SHROOM_WHITE, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_LUXURY_FUR, STR_MONSTER_EYE, STR_MONSTER_TEETH, STR_LOBSTERMAN_HIDE, STR_BLOOD_DOG_TERRORIST, STR_GIANTSPIDER_TERRORIST, STR_CHUPACABRA_TERRORIST, STR_GIANT_BEETLE_TERRORIST, STR_GIANT_RAT_TERRORIST, STR_SHAMBLER_TERRORIST, STR_REAPER_TERRORIST, STR_BULLFROG_TERRORIST, STR_RYBA_CORPSE, STR_KRAB_CORPSE, STR_DEEP_ONE, STR_PINUP_075, STR_PINUP_114, STR_PINUP_115, STR_PINUP_144, STR_PINUP_147, STR_POETRY_003"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 4,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "independent:{\"type\":\"freeResearch\",\"source\":\"STR_CIVILIAN_TRIBAL\",\"research\":\"STR_APPLE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_CIVILIAN_TRIBAL",
+                "research": "STR_APPLE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 6
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "parent": 5,
+          "depth": 3,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CIVILIAN_TRIBAL",
+            "research": "STR_APPLE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_APPLE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_APPLE을 가정"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 5,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 7,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_COCONUT",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_COCONUT"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 8,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_GIANTSPIDER_TERRORIST",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_GIANTSPIDER_TERRORIST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+              "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GIANTSPIDER_CORPSE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "independent:{\"type\":\"freeResearch\",\"source\":\"STR_GIANTSPIDER_TERRORIST\",\"research\":\"STR_GIANTSPIDER_CORPSE\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_GIANTSPIDER_TERRORIST",
+                "research": "STR_GIANTSPIDER_CORPSE",
+                "assumeOutcome": false
+              },
+              "conditional": false,
+              "status": "produced",
+              "child": 9
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "parent": 8,
+          "depth": 3,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_GIANTSPIDER_TERRORIST",
+            "research": "STR_GIANTSPIDER_CORPSE",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "GIANTSPIDER_ARMOR",
+              "STR_GIANTSPIDER_CORPSE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": [
+              "OXCE lookup 후속 연구: STR_GIANTSPIDER_CORPSE → GIANTSPIDER_ARMOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 5,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 10,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+            "research": "STR_GIANT_BEETLE_TERRORIST",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_GIANT_BEETLE_TERRORIST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 50%의 무작위 통과 필요",
+              "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+              "기지 국가 부재 상태 미확인: STR_BRAZIL",
+              "기지 국가 부재 상태 미확인: STR_CHILE",
+              "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+              "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 3,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 11,
+          "parent": 2,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PUSSY"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+              "STR_CAPTAIN_PUSSY",
+              "STR_NONPROFIT_LAB_PREQ"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_BULK_EXCAVATION",
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_JACKASS",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_SOREASS",
+              "STR_DUNGEON_MASTER",
+              "STR_HOTEL",
+              "STR_TACTICAL_CENTER"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_PUSSY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_NONPROFIT_LAB_PREQ ← STR_CAPTAIN_PUSSY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 6,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_CAPTAIN_PERSONALITY_TEST2\",\"script\":\"STR_CAPTAIN_PERSONALITY_TEST2\",\"research\":\"STR_CAPTAIN_PUSSY_UP\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+                "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+                "research": "STR_CAPTAIN_PUSSY_UP",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 12
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "parent": 11,
+          "depth": 4,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "research": "STR_CAPTAIN_PUSSY_UP",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PUSSY_UP"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일회성 이벤트 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 7,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_UNCLASSED_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_UNCLASSED_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 13
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_THIEF\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_THIEF"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 32
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_PRIEST\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_PRIEST"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 33
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_MAGE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_MAGE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 34
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_RULER\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_RULER"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 35
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "parent": 12,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_UNCLASSED_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_UNCLASSED_UP"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_MAGE",
+              "STR_CAPTAIN_PRIEST",
+              "STR_CAPTAIN_RULER",
+              "STR_CAPTAIN_THIEF"
+            ],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 8,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_CAPTAIN_PERSONALITY_TEST3\",\"script\":\"STR_CAPTAIN_PERSONALITY_TEST3\",\"research\":\"STR_CAPTAIN_UNCLASSED\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_CAPTAIN_PERSONALITY_TEST3",
+                "script": "STR_CAPTAIN_PERSONALITY_TEST3",
+                "research": "STR_CAPTAIN_UNCLASSED",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 14
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "parent": 13,
+          "depth": 6,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST3",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST3",
+            "research": "STR_CAPTAIN_UNCLASSED",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_UNCLASSED"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일회성 이벤트 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 9,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_DUMBLAZY_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_DUMBLAZY_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 15
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_JACKLAZY_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_JACKLAZY_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 16
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_LAZYSORE_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_LAZYSORE_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 19
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_SOREDUMB_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_SOREDUMB_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 20
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_JACKDUMB_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_JACKDUMB_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 21
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_PURE_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_PURE_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 22
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_JACKSORE_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_JACKSORE_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 36
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBLAZY_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGOLD",
+              "STR_CAPTAIN_DOUBLEGREEN",
+              "STR_CAPTAIN_DUMBLAZY",
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_YESGOLD_NOGRAY",
+              "STR_CAPTAIN_YESGREEN_NORED",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGOLD ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGREEN ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGRAY ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NORED ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_DUMBLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_DUMBLAZY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_DUMBLAZY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_SAVVYNESS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 19,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 16,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKLAZY_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_JACKLAZY",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_YESGOLD_NOGREEN",
+              "STR_CAPTAIN_YESGRAY_NORED",
+              "STR_CREATIVITY"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DOUBLEGOLD",
+              "STR_CAPTAIN_DOUBLEGRAY",
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKLAZY ← STR_CAPTAIN_JACKLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGREEN ← STR_CAPTAIN_JACKLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NORED ← STR_CAPTAIN_JACKLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_JACKLAZY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_JACKLAZY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_JACKLAZY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 17,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 17,
+          "parent": 2,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREASS"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLERED",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_JACKSORE",
+              "STR_CAPTAIN_LAZYSORE",
+              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_SOREDUMB",
+              "STR_CAPTAIN_YESGRAY_NOGOLD",
+              "STR_CAPTAIN_YESGREEN_NOGOLD",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_JUSTICE",
+              "STR_REPROBATE",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPSULE_QUARTERS",
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_JACKASS",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_PUSSY",
+              "STR_DUNGEON_MASTER",
+              "STR_GENERAL_STORES_XLARGE",
+              "STR_HOTEL",
+              "STR_JAIL_DOUBLE",
+              "STR_NONPROFIT_LAB",
+              "STR_SCAMMING"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLERED ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKSORE ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_LAZYSORE ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NOGOLD ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NOGOLD ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_REPROBATE ← STR_CAPTAIN_SOREASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CHROMATIC_PSYCHOLOGY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CHROMATIC_PSYCHOLOGY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 18
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "parent": 17,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CHROMATIC_PSYCHOLOGY"
+          },
+          "trace": {
+            "added": [
+              "STR_CHROMATIC_PSYCHOLOGY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 21,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 19,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYSORE_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_LAZYSORE",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_YESGOLD_NOGRAY",
+              "STR_CAPTAIN_YESGRAY_NORED",
+              "STR_CAPTAIN_YESGREEN_NOGOLD",
+              "STR_CAPTAIN_YESRED_NOGREEN",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_LAZYSORE ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGRAY ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NORED ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NOGOLD ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGREEN ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_LAZYSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_LAZYSORE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_LAZYSORE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_SAVVYNESS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 19,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 20,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREDUMB_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_SOREDUMB",
+              "STR_CAPTAIN_SOREDUMB_UP",
+              "STR_CAPTAIN_YESGREEN_NOGOLD",
+              "STR_CAPTAIN_YESRED_NOGRAY",
+              "STR_JUSTICE"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DOUBLEGREEN",
+              "STR_CAPTAIN_DOUBLERED",
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_SOREDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NOGOLD ← STR_CAPTAIN_SOREDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGRAY ← STR_CAPTAIN_SOREDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_SOREDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_SOREDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_SOREDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_JUSTICE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 17,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 21,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKDUMB_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_JACKDUMB",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_YESGOLD_NOGREEN",
+              "STR_CAPTAIN_YESGRAY_NOGOLD",
+              "STR_CAPTAIN_YESGREEN_NORED",
+              "STR_CAPTAIN_YESRED_NOGRAY",
+              "STR_SAVVYNESS",
+              "STR_WARRIOR_CULTURE_PREQ"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKDUMB ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGREEN ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NOGOLD ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NORED ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGRAY ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_JACKDUMB_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_JACKDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_JACKDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_WARRIOR_CULTURE_PREQ ← STR_CAPTAIN_JACKDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_SAVVYNESS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 22,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PURE_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PURE_UP"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP"
+            ],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 10,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_CAPTAIN_PERSONALITY_TEST4\",\"script\":\"STR_CAPTAIN_PERSONALITY_TEST4\",\"research\":\"STR_CAPTAIN_PURE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_CAPTAIN_PERSONALITY_TEST4",
+                "script": "STR_CAPTAIN_PERSONALITY_TEST4",
+                "research": "STR_CAPTAIN_PURE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 23
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "parent": 22,
+          "depth": 8,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "research": "STR_CAPTAIN_PURE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PURE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일회성 이벤트 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 11,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_RED_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_RED_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 24
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_GREEN_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_GREEN_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 25
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_GOLD_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_GOLD_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 26
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_GRAY_UP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_GRAY_UP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 27
+            },
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CAPTAIN_ULTIMATE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CAPTAIN_ULTIMATE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 28
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "parent": 23,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RED_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLERED",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_RED_UP",
+              "STR_HONOR",
+              "STR_WARRIOR_CULTURE_PREQ"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_GOLD_UP",
+              "STR_CAPTAIN_GRAY_UP",
+              "STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_ULTIMATE",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLERED ← STR_CAPTAIN_RED_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_RED_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_RED_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_WARRIOR_CULTURE_PREQ ← STR_CAPTAIN_RED_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_HONOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 17,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 25,
+          "parent": 23,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GREEN_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGREEN",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CREATIVITY"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_GOLD_UP",
+              "STR_CAPTAIN_GRAY_UP",
+              "STR_CAPTAIN_RED_UP",
+              "STR_CAPTAIN_ULTIMATE"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGREEN ← STR_CAPTAIN_GREEN_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_GREEN_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_GREEN_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 16,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 26,
+          "parent": 23,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GOLD_UP"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_GOLD_UP",
+              "STR_CAPTAIN_GRAY_UP",
+              "STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_RED_UP",
+              "STR_CAPTAIN_ULTIMATE"
+            ],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 11,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 27,
+          "parent": 23,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GRAY_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGRAY",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GRAY_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_JUSTICE"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_GOLD_UP",
+              "STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_RED_UP",
+              "STR_CAPTAIN_ULTIMATE"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGRAY ← STR_CAPTAIN_GRAY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_GRAY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_GRAY_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_JUSTICE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 16,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 28,
+          "parent": 23,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_ULTIMATE"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_ULTIMATE"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_GOLD_UP",
+              "STR_CAPTAIN_GRAY_UP",
+              "STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_RED_UP"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CAPTAIN_ULTIMATE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 13,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 29,
+          "parent": 2,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKASS"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGRAY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_JACKASS",
+              "STR_CAPTAIN_JACKDUMB",
+              "STR_CAPTAIN_JACKLAZY",
+              "STR_CAPTAIN_JACKSORE",
+              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_YESGOLD_NOGREEN",
+              "STR_CAPTAIN_YESRED_NOGREEN",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_JUSTICE",
+              "STR_REPROBATE",
+              "STR_SAVVYNESS",
+              "STR_WARRIOR_CULTURE_PREQ"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_BULK_EXCAVATION",
+              "STR_CAPSULE_QUARTERS",
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_PUSSY",
+              "STR_CAPTAIN_SOREASS",
+              "STR_GENERAL_STORES_XLARGE",
+              "STR_HOTEL",
+              "STR_JAIL_DOUBLE",
+              "STR_NONPROFIT_LAB",
+              "STR_SCAMMING",
+              "STR_TACTICAL_CENTER"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGRAY ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKDUMB ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKLAZY ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKSORE ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGREEN ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGREEN ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_REPROBATE ← STR_CAPTAIN_JACKASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_WARRIOR_CULTURE_PREQ ← STR_CAPTAIN_JACKDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 21,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 30,
+          "parent": 2,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBASS"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGREEN",
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_DUMBLAZY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_JACKDUMB",
+              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_SOREDUMB",
+              "STR_CAPTAIN_YESGOLD_NOGRAY",
+              "STR_CAPTAIN_YESRED_NOGRAY",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_JUSTICE",
+              "STR_REPROBATE",
+              "STR_SAVVYNESS",
+              "STR_WARRIOR_CULTURE_PREQ"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_BULK_EXCAVATION",
+              "STR_CAPSULE_QUARTERS",
+              "STR_CAPTAIN_JACKASS",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_PUSSY",
+              "STR_CAPTAIN_SOREASS",
+              "STR_DUNGEON_MASTER",
+              "STR_GENERAL_STORES_XLARGE",
+              "STR_HOTEL",
+              "STR_JAIL_DOUBLE",
+              "STR_NONPROFIT_LAB",
+              "STR_STUDY_ROOM",
+              "STR_TACTICAL_CENTER"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGREEN ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKDUMB ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGRAY ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGRAY ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_REPROBATE ← STR_CAPTAIN_DUMBASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_WARRIOR_CULTURE_PREQ ← STR_CAPTAIN_JACKDUMB",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 21,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 31,
+          "parent": 2,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYASS"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGOLD",
+              "STR_CAPTAIN_DUMBLAZY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_JACKLAZY",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_LAZYSORE",
+              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_YESGRAY_NORED",
+              "STR_CAPTAIN_YESGREEN_NORED",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_JUSTICE",
+              "STR_REPROBATE",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_BULK_EXCAVATION",
+              "STR_CAPSULE_QUARTERS",
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_JACKASS",
+              "STR_CAPTAIN_PUSSY",
+              "STR_CAPTAIN_SOREASS",
+              "STR_DUNGEON_MASTER",
+              "STR_GENERAL_STORES_XLARGE",
+              "STR_JAIL_DOUBLE",
+              "STR_SCAMMING",
+              "STR_TACTICAL_CENTER"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGOLD ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKLAZY ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_LAZYSORE ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_DONE ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NORED ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NORED ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_REPROBATE ← STR_CAPTAIN_LAZYASS",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_REPROBATE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 32,
+          "parent": 12,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_THIEF"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGOLD",
+              "STR_CAPTAIN_DUMBLAZY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_JACKLAZY",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_THIEF",
+              "STR_CAPTAIN_YESGOLD_NOGRAY",
+              "STR_CAPTAIN_YESGOLD_NOGREEN",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_MAGE",
+              "STR_CAPTAIN_PRIEST",
+              "STR_CAPTAIN_RULER",
+              "STR_CAPTAIN_UNCLASSED_UP"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGOLD ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKLAZY ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGRAY ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGOLD_NOGREEN ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_THIEF",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 33,
+          "parent": 12,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PRIEST"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGREEN",
+              "STR_CAPTAIN_DUMBLAZY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_PRIEST",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_SOREDUMB",
+              "STR_CAPTAIN_YESGREEN_NOGOLD",
+              "STR_CAPTAIN_YESGREEN_NORED",
+              "STR_CREATIVITY",
+              "STR_HONOR",
+              "STR_JUSTICE"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_MAGE",
+              "STR_CAPTAIN_RULER",
+              "STR_CAPTAIN_THIEF",
+              "STR_CAPTAIN_UNCLASSED_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGREEN ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DUMBLAZY ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NOGOLD ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGREEN_NORED ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_PRIEST",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 34,
+          "parent": 12,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_MAGE"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLEGRAY",
+              "STR_CAPTAIN_GOLD",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_JACKLAZY",
+              "STR_CAPTAIN_JACKSORE",
+              "STR_CAPTAIN_MAGE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_YESGRAY_NOGOLD",
+              "STR_CAPTAIN_YESGRAY_NORED",
+              "STR_CREATIVITY",
+              "STR_JUSTICE",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_PRIEST",
+              "STR_CAPTAIN_RULER",
+              "STR_CAPTAIN_THIEF",
+              "STR_CAPTAIN_UNCLASSED_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLEGRAY ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GOLD ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKLAZY ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKSORE ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NOGOLD ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NORED ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CREATIVITY ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_MAGE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_CREATIVITY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 35,
+          "parent": 12,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RULER"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_DOUBLERED",
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_GREEN",
+              "STR_CAPTAIN_JACKSORE",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_RULER",
+              "STR_CAPTAIN_SOREDUMB",
+              "STR_CAPTAIN_YESRED_NOGRAY",
+              "STR_CAPTAIN_YESRED_NOGREEN",
+              "STR_HONOR",
+              "STR_JUSTICE",
+              "STR_SAVVYNESS"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_MAGE",
+              "STR_CAPTAIN_PRIEST",
+              "STR_CAPTAIN_THIEF",
+              "STR_CAPTAIN_UNCLASSED_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_DOUBLERED ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GREEN ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKSORE ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_SOREDUMB ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGRAY ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGREEN ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUSTICE ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SAVVYNESS ← STR_CAPTAIN_RULER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_HONOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 20,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 36,
+          "parent": 14,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKSORE_UP"
+          },
+          "trace": {
+            "added": [
+              "STR_CAPTAIN_GRAY",
+              "STR_CAPTAIN_JACKSORE",
+              "STR_CAPTAIN_JACKSORE_UP",
+              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+              "STR_CAPTAIN_RED",
+              "STR_CAPTAIN_YESGRAY_NOGOLD",
+              "STR_CAPTAIN_YESRED_NOGREEN",
+              "STR_HONOR"
+            ],
+            "removed": [],
+            "closed": [
+              "STR_CAPTAIN_DOUBLEGRAY",
+              "STR_CAPTAIN_DOUBLERED",
+              "STR_CAPTAIN_DUMBLAZY_UP",
+              "STR_CAPTAIN_JACKDUMB_UP",
+              "STR_CAPTAIN_JACKLAZY_UP",
+              "STR_CAPTAIN_LAZYSORE_UP",
+              "STR_CAPTAIN_PURE_UP",
+              "STR_CAPTAIN_SOREDUMB_UP",
+              "STR_NONPROFIT_LAB"
+            ],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_JACKSORE ← STR_CAPTAIN_JACKSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESGRAY_NOGOLD ← STR_CAPTAIN_JACKSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_YESRED_NOGREEN ← STR_CAPTAIN_JACKSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HONOR ← STR_CAPTAIN_JACKSORE_UP",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_GRAY ← STR_CAPTAIN_JACKSORE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_RED ← STR_CAPTAIN_JACKSORE",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CAPTAIN_PERSONALITY_TEST_FINISHED ← STR_HONOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 17,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        }
+      ],
+      "rootStatus": "produced",
+      "rejected": []
+    }
+  ],
+  "summary": {
+    "rootCandidates": 1,
+    "producedRoots": 1,
+    "nodes": 37,
+    "distinctDiscovered": 71,
+    "independentTargets": 7,
+    "captainReplayNodes": 26
+  },
+  "sourceResearchCount": 4654,
+  "productionResults": [
+    {
+      "id": "STR_BULLFROG_TERRORIST",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 1,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_CAPTAIN_PERSONALITY_TEST",
+      "event": "STR_CAPTAIN_PERSONALITY_TEST",
+      "status": "replayed",
+      "node": 2,
+      "conditions": [],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_CHUPACABRA_TERRORIST",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 4,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_CIVILIAN_TRIBAL",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 6,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_COCONUT",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 7,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_GIANTSPIDER_TERRORIST",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 9,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    },
+    {
+      "id": "STR_GIANT_BEETLE_TERRORIST",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "status": "replayed",
+      "node": 10,
+      "conditions": [
+        "실행 확률 50%의 무작위 통과 필요",
+        "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+        "기지 국가 부재 상태 미확인: STR_BRAZIL",
+        "기지 국가 부재 상태 미확인: STR_CHILE",
+        "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+        "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+      ],
+      "pendingFree": false,
+      "reason": null
+    }
+  ],
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification.",
+  "captainReplay": {
+    "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
+    "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "results": [
+      {
+        "candidate": 1,
+        "id": "STR_CAPTAIN_PUSSY",
+        "status": "added",
+        "node": 11,
+        "discoveryCount": 3,
+        "targetActive": true
+      },
+      {
+        "candidate": 2,
+        "id": "STR_CAPTAIN_PUSSY_UP",
+        "status": "added",
+        "node": 12,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 3,
+        "id": "STR_CAPTAIN_UNCLASSED_UP",
+        "status": "added",
+        "node": 13,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 4,
+        "id": "STR_CAPTAIN_UNCLASSED",
+        "status": "added",
+        "node": 14,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 5,
+        "id": "STR_CAPTAIN_DUMBLAZY_UP",
+        "status": "added",
+        "node": 15,
+        "discoveryCount": 10,
+        "targetActive": true
+      },
+      {
+        "candidate": 6,
+        "id": "STR_CAPTAIN_JACKLAZY_UP",
+        "status": "added",
+        "node": 16,
+        "discoveryCount": 8,
+        "targetActive": true
+      },
+      {
+        "candidate": 7,
+        "id": "STR_CAPTAIN_SOREASS",
+        "status": "added",
+        "node": 17,
+        "discoveryCount": 17,
+        "targetActive": true
+      },
+      {
+        "candidate": 8,
+        "id": "STR_CHROMATIC_PSYCHOLOGY",
+        "status": "added",
+        "node": 18,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 9,
+        "id": "STR_CAPTAIN_LAZYSORE_UP",
+        "status": "added",
+        "node": 19,
+        "discoveryCount": 10,
+        "targetActive": true
+      },
+      {
+        "candidate": 10,
+        "id": "STR_CAPTAIN_SOREDUMB_UP",
+        "status": "added",
+        "node": 20,
+        "discoveryCount": 8,
+        "targetActive": true
+      },
+      {
+        "candidate": 11,
+        "id": "STR_CAPTAIN_JACKDUMB_UP",
+        "status": "added",
+        "node": 21,
+        "discoveryCount": 11,
+        "targetActive": true
+      },
+      {
+        "candidate": 12,
+        "id": "STR_CAPTAIN_PURE_UP",
+        "status": "added",
+        "node": 22,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 13,
+        "id": "STR_CAPTAIN_PURE",
+        "status": "added",
+        "node": 23,
+        "discoveryCount": 1,
+        "targetActive": true
+      },
+      {
+        "candidate": 14,
+        "id": "STR_CAPTAIN_RED_UP",
+        "status": "added",
+        "node": 24,
+        "discoveryCount": 6,
+        "targetActive": true
+      },
+      {
+        "candidate": 15,
+        "id": "STR_CAPTAIN_GREEN_UP",
+        "status": "added",
+        "node": 25,
+        "discoveryCount": 5,
+        "targetActive": true
+      },
+      {
+        "candidate": 16,
+        "id": "STR_CAPTAIN_GOLD_UP",
+        "status": "added",
+        "node": 26,
+        "discoveryCount": 0,
+        "targetActive": false
+      },
+      {
+        "candidate": 17,
+        "id": "STR_CAPTAIN_GRAY_UP",
+        "status": "added",
+        "node": 27,
+        "discoveryCount": 5,
+        "targetActive": true
+      },
+      {
+        "candidate": 18,
+        "id": "STR_CAPTAIN_ULTIMATE",
+        "status": "added",
+        "node": 28,
+        "discoveryCount": 2,
+        "targetActive": true
+      },
+      {
+        "candidate": 19,
+        "id": "STR_CAPTAIN_JACKASS",
+        "status": "added",
+        "node": 29,
+        "discoveryCount": 18,
+        "targetActive": true
+      },
+      {
+        "candidate": 20,
+        "id": "STR_CAPTAIN_DUMBASS",
+        "status": "added",
+        "node": 30,
+        "discoveryCount": 18,
+        "targetActive": true
+      },
+      {
+        "candidate": 21,
+        "id": "STR_CAPTAIN_LAZYASS",
+        "status": "added",
+        "node": 31,
+        "discoveryCount": 17,
+        "targetActive": true
+      },
+      {
+        "candidate": 22,
+        "id": "STR_CAPTAIN_THIEF",
+        "status": "added",
+        "node": 32,
+        "discoveryCount": 13,
+        "targetActive": true
+      },
+      {
+        "candidate": 23,
+        "id": "STR_CAPTAIN_PRIEST",
+        "status": "added",
+        "node": 33,
+        "discoveryCount": 13,
+        "targetActive": true
+      },
+      {
+        "candidate": 24,
+        "id": "STR_CAPTAIN_MAGE",
+        "status": "added",
+        "node": 34,
+        "discoveryCount": 13,
+        "targetActive": true
+      },
+      {
+        "candidate": 25,
+        "id": "STR_CAPTAIN_RULER",
+        "status": "added",
+        "node": 35,
+        "discoveryCount": 13,
+        "targetActive": true
+      },
+      {
+        "candidate": 26,
+        "id": "STR_CAPTAIN_JACKSORE_UP",
+        "status": "added",
+        "node": 36,
+        "discoveryCount": 8,
+        "targetActive": true
+      }
+    ],
+    "actualGameCertified": false
+  }
+}
