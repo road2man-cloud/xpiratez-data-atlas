@@ -1501,7 +1501,19 @@ const MEDICAL_BRANCH_ACTIONS=Object.freeze([
 // until the current engine confirms the requested target and specimen supply.
 function medicalBranchPrefixes(pack,id,metadata){
  if(pack!==RESEARCH_SEED_PACK||metadata!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||pack.sourceMetadataSha256!==metadata)return [];
- const ends={STR_CONTACT_GENERAL_SUPPLIES:14,STR_DIVERGING_PATHS:18,STR_SLAVE_SOLDIERS:20,STR_SS_OPERATIONS:22,STR_LOOTBOX_PREPPER:22,STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27};
+ // V57: expose all explicit milestones of the same recovered action ledger.
+ // Stop after the recorded free award when research opens a pending award.
+ const ends={
+  STR_JACKSTOWN_SCOUTING:2,CIV_ARMOR_LOKNAR_1:2,STR_WAT_DO:3,
+  STR_PIRATE_STYLE:4,STR_KULTUR:5,STR_WEIRDNESS:7,STR_LABORATORY:7,
+  STR_HARDWARE_SHOPPING:8,STR_SCHOOLING_1:9,STR_CUNNING:11,
+  STR_GROG_BARREL:11,STR_THE_PHARMACIST:12,STR_GUN_SHOPPING:13,
+  STR_CONTACT_GENERAL_SUPPLIES:14,STR_SURVIVAL:15,STR_LOOT_DISTRIBUTION:16,
+  STR_RECRUITMENT:18,STR_DIVERGING_PATHS:18,STR_WE_NEED_MALE_TOUCH_PREQ:20,
+  STR_SLAVE_SOLDIERS:20,STR_SS_OPERATIONS:22,STR_LOOTBOX_PREPPER:22,
+  STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,
+  STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27
+ };
  const end=ends[id];
  if(!Number.isSafeInteger(end))return [];
  const variants=[
@@ -1509,12 +1521,26 @@ function medicalBranchPrefixes(pack,id,metadata){
   {source:'manual-v54-laboratory-medical',omit:[8,14]},
   {source:'manual-v50-medical-branch',omit:[]}
  ];
- return variants.map(({source,omit})=>({source,steps:MEDICAL_BRANCH_ACTIONS.slice(0,end).flatMap((step,i)=>{
-  if(omit.includes(i))return [];
-  const copy={...step};
-  if(copy.type==='collectItemReward')copy.sourceIndex-=omit.filter(j=>j<copy.sourceIndex).length;
-  return [copy];
- })}));
+ // Do not offer a truncated alternative that explicitly omits its target.
+ // Identical early prefixes share one candidate slot instead of crowding out
+ // the persisted witnesses. Implicit awards (e.g. IV stand) still use replay.
+ const targetIndex=MEDICAL_BRANCH_ACTIONS.findIndex(step=>
+  (step.type==='research'&&step.id===id)||(step.type==='freeResearch'&&step.research===id));
+ const seen=new Set(),result=[];
+ for(const {source,omit} of variants){
+  if(targetIndex>=0&&omit.includes(targetIndex))continue;
+  const key=omit.filter(i=>i<end).join(',');
+  if(seen.has(key))continue;
+  seen.add(key);
+  const steps=MEDICAL_BRANCH_ACTIONS.slice(0,end).flatMap((step,i)=>{
+   if(omit.includes(i))return [];
+   const copy={...step};
+   if(copy.type==='collectItemReward')copy.sourceIndex-=omit.filter(j=>j<copy.sourceIndex).length;
+   return [copy];
+  });
+  result.push({source,steps});
+ }
+ return result;
 }
 // Reuse immutable prefixes from the canonical seed pack only after current
 // forward replay. The index is a hint, not proof of a completed research.
