@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createLegacyItemTechAdapter,legacyAcquisitionResearchGroup,legacyEventResearchGroup} from '../public/items/acquisition-tech-adapter.js';
+import {createLegacyItemTechAdapter,legacyAcquisitionResearchGroup,legacyEventResearchGroup,legacyItemSupply} from '../public/items/acquisition-tech-adapter.js';
 
 const items=JSON.parse(fs.readFileSync('public/items/acquisition-index.json','utf8'));
 const research=JSON.parse(fs.readFileSync('public/research/acquisition-index.json','utf8'));
@@ -324,4 +324,20 @@ assert.deepEqual(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
  assert.equal(group.eventWindow.mode,'weighted');
  assert.deepEqual(group.eventAlternatives[2].eventWindow.oneTimeEarlier,['PRE1','PRE2']);
  assert.equal(group.eventAlternatives[2].eventWindow.eventId,'E');
+}
+
+
+// The existing item index supplies the canonical research engine, not a
+// second source of truth. Preserve exact AND gates and material counts.
+{
+ const supply=legacyItemSupply(items);
+ assert.equal(g.chronologyData.itemSupply,supply);
+ assert.deepEqual(supply.STR_RETICULAN_ELECTROGUN.generalRequires,items.items.STR_RETICULAN_ELECTROGUN.requires);
+ assert.deepEqual(supply.STR_RETICULAN_ELECTROGUN.buyRequires,items.items.STR_RETICULAN_ELECTROGUN.requiresBuy);
+ assert.equal(supply.STR_LOOTBOX_MEDICAL.buyRequirements.monthlyBuyLimit,1);
+ assert(Object.values(supply).some(x=>x.manufacture.length));
+ for(const [id,row] of Object.entries(supply))for(const r of row.manufacture){
+  assert(items.items[id].producers.some(e=>e.id===r.id&&e.kind==='fixed'&&e.qty===r.quantity));
+  assert.deepEqual(r.requires,items.recipes[r.id].directRequires);
+ }
 }
