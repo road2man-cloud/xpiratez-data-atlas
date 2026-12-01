@@ -111,11 +111,43 @@ function replayWithPrefix(actions,data,{contextual=true}={}){
 const match=(r,v)=>v&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order);
 // Recover completed output artifacts even when a concurrent source change
 // prevented their commit. A different engine fingerprint is only a proposal.
-const packs=[];
+const packs=[],archiveDigests=new Set(),archiveActions=new Map(),archiveRecords=new Map();
+summary.duplicateArchiveFiles=0;summary.sharedArchiveActions=0;summary.sharedArchiveRecords=0;
+// Keep every distinct action sequence and its original row identity. Prior
+// cumulative artifacts often contain thousands of byte-equal rows. Sharing
+// their immutable JSON objects avoids retaining a full heap copy per pack.
+function shareArchiveRecords(p){
+ for(const section of ['rows','carryover']){
+  for(const [key,record] of Object.entries(p[section]||{})){
+   if(!record||!Array.isArray(record.actions)||!Array.isArray(record.repairChanges))continue;
+   const signature=JSON.stringify([record.actions,record.repairChanges]);
+   const digest=createHash('sha256').update(signature).digest('hex');
+   const candidates=archiveActions.get(key)||new Map();
+   const shared=candidates.get(digest);
+   if(shared&&JSON.stringify([shared.actions,shared.repairChanges])===signature){
+    record.actions=shared.actions;record.repairChanges=shared.repairChanges;summary.sharedArchiveActions++;
+   }else if(!shared){
+    candidates.set(digest,record);archiveActions.set(key,candidates);
+   }
+   // Projections and completion indexes can differ across engine versions;
+   // share entire records only when all fields are exactly equal.
+   const recordJson=JSON.stringify(record),recordDigest=createHash('sha256').update(recordJson).digest('hex');
+   const known=archiveRecords.get(key)||new Map(),old=known.get(recordDigest);
+   if(old&&JSON.stringify(old)===recordJson){p[section][key]=old;summary.sharedArchiveRecords++;}
+   else if(!old){known.set(recordDigest,record);archiveRecords.set(key,known);}
+  }
+ }
+}
 for(const file of process.argv.slice(3))try{
- const p=JSON.parse(gunzipSync(await readFile(resolve(file))));
- if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules))packs.push(p);
+ const bytes=await readFile(resolve(file)),digest=createHash('sha256').update(bytes).digest('hex');
+ if(archiveDigests.has(digest)){summary.duplicateArchiveFiles++;continue;}
+ const p=JSON.parse(gunzipSync(bytes));
+ if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules)){
+  shareArchiveRecords(p);packs.push(p);archiveDigests.add(digest);
+ }
 }catch(e){console.log('No reusable prior pack:',file,e.message);}
+// Interning is complete; the packs retain the shared references, not the index.
+archiveActions.clear();archiveRecords.clear();
 const prior=packs[0]||null,currentPacks=packs.filter(p=>p.fingerprint===fingerprint);
 summary.importedPacks=packs.length;
 const validCandidate=(r,v)=>match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&v.projection&&['replayed','repaired'].includes(v.kind);
@@ -128,7 +160,7 @@ const candidateCache=new Map();
 function candidatesFor(r){
  if(candidateCache.has(r.key))return candidateCache.get(r.key);
  const seen=new Set(),out=[];
- for(const p of [...currentPacks,...packs]){
+ for(const p of [...currentPacks,...packs.filter(x=>x.fingerprint!==fingerprint)]){
   for(const v of [p.rows?.[r.key],p.carryover?.[r.key]]){
    if(!validCandidate(r,v))continue;
    const key=JSON.stringify([v.kind,v.actions,v.repairChanges]);
@@ -290,17 +322,24 @@ for(const r of queue){
   if(directInputs.size<32)directInputs.set(r.key,actions);
  }catch(e){if(errors.length<80)errors.push(r.key+': direct scan: '+e.message);}
 }
-for(const r of queue){
+// A failed direct scan has already identified a concrete broken chronology.
+// Give these rows real repair time before untouched, likely-valid candidates.
+// Prior Ogre failures retain the lead; do not count a scan miss as a repair.
+const repairFirst=queue.filter(r=>priorRepairKeys.has(r.key)||directMisses.has(r.key));
+const repairOrder=[...repairFirst,...queue.filter(r=>!priorRepairKeys.has(r.key)&&!directMisses.has(r.key))];
+summary.directRepairCandidates=directMisses.size;summary.directRepairAttempted=0;summary.directRepairAccepted=0;
+for(const r of repairOrder){
  if(Date.now()-start>=maxMs)break;
  if(rows[r.key])continue;
  if(!begin(r))continue;
- counted(r);if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted++;if(priority(r)===0)summary.ogreRepairAttempted++;}
+ counted(r);if(directMisses.has(r.key))summary.directRepairAttempted++;
+ if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted++;if(priority(r)===0)summary.ogreRepairAttempted++;}
  const fail=(kind,reason)=>{summary[kind]++;attempts[r.key]={hash:r.hash,origin:r.origin,body:r.body,order:r.order,kind,tries:(attempts[r.key]?.tries||0)+1,reason:String(reason||kind).slice(0,500)};};
  try{
   const actions=directInputs.get(r.key)??await input(r);directInputs.delete(r.key);
   if(!Array.isArray(actions)){fail('unavailable','전체 행동 이력 없음');continue;}
   let result=null;
-  if(candidateFor(r)){
+  if(!rejectedArchiveKeys.has(r.key)&&candidateFor(r)){
    const archived=replayArchived(r,actions,()=>Date.now()-start>=maxMs);
    if(archived.deferred){carryover[r.key]=archived.deferred;delete attempts[r.key];break;}
    result=archived.result||null;
@@ -323,6 +362,7 @@ for(const r of queue){
   if(result.kind!=='conditional-replayed'){fail('unresolved',[result.reason,result.repairReason].filter(Boolean).join(' · '));continue;}
   if(!accept(r,result,actions)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
   if(extended)summary.extendedRepairAccepted++;
+  if(directMisses.has(r.key)&&rows[r.key]?.kind==='repaired')summary.directRepairAccepted++;
  }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
 }
