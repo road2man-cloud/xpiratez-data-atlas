@@ -383,7 +383,10 @@ summary.ogreCarryover=eligible.filter(r=>priority(r)===0&&carryover[r.key]).leng
 summary.ogreFailed=eligible.filter(r=>priority(r)===0&&attempts[r.key]).length;
 summary.ogreRemaining=summary.ogreTotal-summary.ogreAccepted-summary.ogreFailed;
 summary.retryableRemaining=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&boundedRetry(r)).length;
+summary.ogreRetryableRemaining=eligible.filter(r=>priority(r)===0&&!rows[r.key]&&!carryover[r.key]&&boundedRetry(r)).length;
+summary.unattempted=eligible.filter(r=>!rows[r.key]&&!attempts[r.key]&&!carryover[r.key]).length;
+summary.ogreUnattempted=eligible.filter(r=>priority(r)===0&&!rows[r.key]&&!attempts[r.key]&&!carryover[r.key]).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
-const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
+const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
 await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
 console.log(JSON.stringify({output,summary,errors:errors.slice(0,10)}));
