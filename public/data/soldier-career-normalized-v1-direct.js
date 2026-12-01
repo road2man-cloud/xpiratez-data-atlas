@@ -825,6 +825,74 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_QUESTION_OF_DRILL"
+      },
+      {
+        "type": "research",
+        "id": "STR_PARTY"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_PARTY",
+        "research": "CIVILIAN_YOUNG_UBER",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_CAMOUFLAGE"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CAMOUFLAGE",
+        "research": "STR_CAMO_PAINT",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_SKINNING"
+      },
+      {
+        "type": "research",
+        "id": "STR_MONSTER_HUNT"
+      },
+      {
+        "type": "research",
+        "id": "STR_CRAFT_WEAPONS_SUMMARY"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CRAFT_WEAPONS_SUMMARY",
+        "research": "STR_CRAFT_PIR_CANNON_UC",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+        "research": "STR_CRAFT_BATTERY_PACK",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_HUMVEE"
+      },
+      {
+        "type": "research",
+        "id": "STR_ARMORED_CORSET"
+      },
+      {
+        "type": "research",
+        "id": "STR_FIRST_AID_KIT_SMALL"
+      },
+      {
+        "type": "research",
+        "id": "STR_ANIMAL_RIDING"
+      },
+      {
+        "type": "research",
+        "id": "STR_BOW_QUIVER_STUN"
       }
     ],
     "repairChanges": [
@@ -871,6 +939,85 @@ export const directCareerRows = {
         "id": "STR_QUESTION_OF_DRILL",
         "reason": "source-bound-forward-extension",
         "sourceNode": 21
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PARTY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "CIVILIAN_YOUNG_UBER",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_PARTY"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CAMOUFLAGE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CAMO_PAINT",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_CAMOUFLAGE"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SKINNING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MONSTER_HUNT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CRAFT_WEAPONS_SUMMARY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CRAFT_PIR_CANNON_UC",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_CRAFT_WEAPONS_SUMMARY"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CRAFT_AUXILARY_SYSTEMS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CRAFT_BATTERY_PACK",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_CRAFT_AUXILARY_SYSTEMS"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMVEE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ARMORED_CORSET",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_FIRST_AID_KIT_SMALL",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ANIMAL_RIDING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BOW_QUIVER_STUN",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -894,6 +1041,20 @@ export const directCareerRows = {
       "sourceRuleBlob": "b100b757c1dfd7430e153b50ac133016b2f55514",
       "fullCareerReplayVerified": false,
       "actualGameCertified": false
+    },
+    "extensionReplay": {
+      "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "sourceCommit": "b55238b7d6eba9a00fd992a8073d0e86741d0bcf",
+      "baseActions": 144,
+      "addedActions": 15,
+      "replayedActions": 159,
+      "conditionalReplay": true,
+      "originalActiveResearchLost": 0,
+      "pendingFree": false,
+      "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
+      "originalLedgerAdmissionVerified": false,
+      "actualGameCertified": false,
+      "finalAdmission": false
     }
   }
 };
