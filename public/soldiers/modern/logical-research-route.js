@@ -521,10 +521,20 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     // the target as a fixed coproduct. Size every remaining batch from
     // live inventory rather than the stale pre-prerequisite deficit.
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
-    if(ok)for(const [id,q] of materials){
-     if(stock()>=count)break;
+    // Intermediate recipes may consume previously acquired ingredients.
+    // Re-evaluate the whole bill of materials against the live ledger.
+    const materialStates=new Set();
+    for(let pass=0;ok&&stock()<count;pass++){
      const needed=Math.ceil((count-stock())/recipe.quantity);
-     if(needed>100||q*needed>1000000||!acquireSample(id,q*needed,depth+1)){ok=false;break;}
+     if(budget||needed>100||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
+     const inventory=session.current().items;
+     const missing=materials.filter(([id,q])=>Number(inventory[id]||0)<q*needed);
+     if(!missing.length)break;
+     const state=JSON.stringify([needed,materials.map(([id])=>Number(inventory[id]||0))]);
+     if(pass>=Math.min(64,Math.max(8,materials.length*4))||materialStates.has(state)){ok=false;break;}
+     materialStates.add(state);
+     const [id,q]=missing[0];
+     if(!acquireSample(id,q*needed,depth+1)){ok=false;break;}
     }
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     const units=Math.ceil((count-stock())/recipe.quantity);
@@ -532,7 +542,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
-    if(ok&&arr(recipe.requires).every(active)&&funds<=1000000000){
+    if(ok&&materials.every(([id,q])=>Number(w.items[id]||0)>=q*units)&&arr(recipe.requires).every(active)&&funds<=1000000000){
      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
      if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     }
