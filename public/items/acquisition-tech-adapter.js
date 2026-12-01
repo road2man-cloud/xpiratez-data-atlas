@@ -30,8 +30,57 @@ export function createLegacyResearchAndItemTechAdapter(items,research,goalId){
 
 // The chosen acquisition method is a single research milestone, not a
 // union of independently reachable research topics or alternative producers.
+// Adapt the indexed legacy script to the existing milestone engine. The
+// event selector is an alternative, not a guarantee of occurrence or reward.
+export function legacyEventResearchGroup(node,index,research){
+ const scope='item-event-research-gates',fail=error=>({scope,error});
+ const script=index.events?.[node.event]?.scripts?.[node.scriptIndex];
+ if(!script||!Number.isSafeInteger(node.scriptIndex)||node.scriptIndex<0)return fail('이벤트 발생 스크립트 원본 미색인');
+ const triggers=script.triggerMaps?.researchTriggers??[];
+ if(!Array.isArray(triggers)||triggers.some(t=>!t||typeof t.id!=='string'||!t.id||typeof t.value!=='boolean'))
+  return fail('이벤트 연구 트리거 형식 미확인');
+ const ids=[...new Set(triggers.filter(t=>t.value).map(t=>t.id))];
+ const blocked=[...new Set(triggers.filter(t=>!t.value).map(t=>t.id))];
+ const missing=[...new Set([...ids,...blocked])].filter(id=>!Object.hasOwn(research.topics||{},id)||id==='STR_UNAVAILABLE');
+ if(missing.length)return fail('미색인 또는 사용 불가 연구: '+missing.join(', '));
+ if(ids.some(id=>blocked.includes(id)))return fail('동일 연구가 필수·금지 조건에 함께 지정됨');
+ const c=script.conditions||{};
+ const firstMonth=c.firstMonth??null,lastMonth=c.lastMonth??null,executionOdds=c.executionOdds??null;
+ if((firstMonth!==null&&(!Number.isSafeInteger(firstMonth)||firstMonth<0))||
+    (lastMonth!==null&&(!Number.isSafeInteger(lastMonth)||lastMonth< -1))||
+    (executionOdds!==null&&(!Number.isFinite(executionOdds)||executionOdds<0||executionOdds>100)))
+  return fail('이벤트 월 또는 실행 확률 원본 형식 미확인');
+ const buckets=script.eventWeights??[],random=script.oneTimeRandomEvents?.entries??[],sequence=script.oneTimeSequentialEvents??[];
+ if(!Array.isArray(buckets)||!Array.isArray(random)||!Array.isArray(sequence))return fail('이벤트 선택표 형식 미확인');
+ const seen=new Set(),monthWeights=[];
+ for(const row of buckets){
+  if(!row||!/^\d+$/.test(String(row.bucket))||!Number.isSafeInteger(Number(row.bucket))||seen.has(Number(row.bucket))||!Array.isArray(row.entries)||
+     row.entries.some(e=>!e||typeof e.eventId!=='string'||!Number.isFinite(e.weight)||e.weight<0))return fail('월별 이벤트 가중치 형식 미확인');
+  const month=Number(row.bucket);seen.add(month);
+  const target=row.entries.filter(e=>e.eventId===node.event);
+  if(target.length>1)return fail('동일 월의 이벤트 가중치 중복');
+  // Retain ALL buckets, even those that omit the target. Otherwise a
+  // previous positive weight leaks into months where the event is absent.
+  monthWeights.push({month,weight:target[0]?.weight??0});
+ }
+ const weighted=monthWeights.some(w=>w.weight>0);
+ const randomTarget=random.filter(e=>e?.eventId===node.event);
+ if(randomTarget.some(e=>!Number.isFinite(e.weight)||e.weight<0))return fail('일회성 이벤트 가중치 형식 미확인');
+ const onceRandom=randomTarget.some(e=>e.weight>0);
+ const onceSequential=sequence.some(e=>(typeof e==='string'?e:e?.eventId)===node.event);
+ const modes=[...(weighted?['weighted']:[]),...(onceRandom?['oneTimeRandom']:[]),...(onceSequential?['oneTimeSequential']:[])];
+ if(!modes.length)return fail('선택표에 양수 가중치 또는 순차 이벤트 근거 없음');
+ // When a script lists several selection modes, the chronology only
+ // represents the common month bounds; selection order is not simulated.
+ const mode=modes.length===1?modes[0]:'month-only';
+ return {scope,label:'선택 이벤트의 필수·금지 연구 및 발생 가능 월',ids,blocked,
+  eventWindow:{firstMonth,lastMonth,executionOdds,mode,monthWeights:mode==='weighted'?monthWeights.sort((a,b)=>a.month-b.month):[]},
+  eventSelectionModes:modes};
+}
+
 export function legacyAcquisitionResearchGroup(node,index,research){
  const n=node||{};
+ if(n.sourceKind==='event-script')return legacyEventResearchGroup(n,index,research);
  let fields,label,scope;
  if(n.sourceKind==='buy'){
   const item=index.items?.[n.owner];
