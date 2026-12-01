@@ -123,15 +123,41 @@ jobs:
           fi
           recovered="$RUNNER_TEMP/soldier-chronology-recovered"
           mkdir -p "$recovered"
-          # Only main-branch runs of this repository's producer are candidates.
-          # A failed persistence step can still leave a valid produced artifact.
-          while IFS= read -r run; do
-            [ -n "$run" ] || continue
-            gh run download "$run" --name soldier-career-normalized --dir "$recovered/$run" || true
-          done < <(gh run list --workflow produce-soldier-chronology.yml --branch main --status completed --limit 8 --json databaseId --jq '.[].databaseId' || true)
+          # Select real artifacts, not the newest run IDs: cancelled pending
+          # runs often fill the run list without having produced any data.
+          # Main-branch, same-repository artifacts only; the producer checks
+          # source hashes and replays candidates from older engine versions.
+          for artifact in soldier-career-normalized soldier-career-normalized-checkpoint; do
+            limit=4
+            [ "$artifact" != soldier-career-normalized-checkpoint ] || limit=2
+            while IFS= read -r run; do
+              [ -n "$run" ] || continue
+              [ "$run" != "$GITHUB_RUN_ID" ] || continue
+              [ ! -s "$recovered/$run/soldier-career-normalized-v1.json.gz" ] || continue
+              workflow=$(gh run view "$run" --json workflowName --jq .workflowName || true)
+              [ "$workflow" = 'Produce Soldier career chronology' ] || continue
+              gh run download "$run" --name "$artifact" --dir "$recovered/$run" || true
+            done < <(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$artifact" -F per_page=100 --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id) | .workflow_run.id' | awk -v n="$limit" '!seen[$0]++ && ++count<=n' || true)
+          done
           shopt -s nullglob
           archives=("$recovered"/*/soldier-career-normalized-v1.json.gz)
           node tools/build-soldier-chronology-publication.mjs "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$prior" "${archives[@]}"
+      - name: Preserve the first completed canonical production batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: soldier-career-normalized-checkpoint
+          path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
+          if-no-files-found: error
+          compression-level: 0
+      - name: Continue canonical production from the preserved checkpoint
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          set -euo pipefail
+          prior="$RUNNER_TEMP/soldier-career-prior.gz"
+          recovered="$RUNNER_TEMP/soldier-chronology-recovered"
+          shopt -s nullglob
+          archives=("$recovered"/*/soldier-career-normalized-v1.json.gz)
           # Spend a bounded second batch on the same canonical pack, rather
           # than waiting for an unrelated source commit to resume production.
           out="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
@@ -152,9 +178,12 @@ jobs:
           const [a,b]=process.argv.slice(2).map(read);
           const compatible=a.schema===b.schema&&a.fingerprint===b.fingerprint&&a.sourceMetadataSha256===b.sourceMetadataSha256&&JSON.stringify(a.sourceHashes)===JSON.stringify(b.sourceHashes);
           const same=(x,y)=>!!y&&x.hash===y.hash&&x.origin===y.origin&&x.body===y.body&&JSON.stringify(x.order)===JSON.stringify(y.order);
-          const preserved=Object.entries(a.rows||{}).every(([k,v])=>same(v,b.rows?.[k]));
+          const preserved=Object.entries(a.rows||{}).every(([k,v])=>same(v,b.rows?.[k]))&&Object.entries(a.carryover||{}).every(([k,v])=>same(v,b.rows?.[k]||b.carryover?.[k])||same(v,b.attempts?.[k]));
           const retryProgress=Object.entries(b.attempts||{}).some(([k,v])=>same(v,a.attempts?.[k])&&(v.tries||0)>(a.attempts[k].tries||0));
-          const improved=Object.keys(b.rows||{}).length>Object.keys(a.rows||{}).length||Object.keys(b.attempts||{}).length>Object.keys(a.attempts||{}).length||retryProgress;
+          const improved=Object.keys(b.rows||{}).length>Object.keys(a.rows||{}).length||Object.keys(b.attempts||{}).length>Object.keys(a.attempts||{}).length||retryProgress||(b.summary?.repairedTotal||0)>(a.summary?.repairedTotal||0);
+          // Never replace a successful reordered row by an ordinary replay
+          // merely to increase the aggregate processed count.
+          if(Object.entries(a.rows||{}).some(([k,v])=>v.kind==='repaired'&&b.rows?.[k]?.kind!=='repaired'))process.exit(1);
           console.log(JSON.stringify({first:a.summary,continued:b.summary,compatible,preserved,improved}));
           process.exit(compatible&&preserved&&improved?0:1);
           JS
@@ -173,6 +202,7 @@ jobs:
           name: soldier-career-normalized
           path: ${{ runner.temp }}/soldier-career-normalized-v1.json.gz
           if-no-files-found: error
+          compression-level: 0
       - name: Persist canonical pack on main
         env:
           GH_TOKEN: ${{ github.token }}
