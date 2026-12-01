@@ -5,7 +5,7 @@ import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResource
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
-import {completionEvidence,renderCompletionEvidence,mountCompletionSearch,renderCompletionPath} from './research-completion-view-v6.js?v=20261202-primary-completion-1';
+import {completionEvidence,renderCompletionEvidence,mountCompletionSearch,renderCompletionPath} from './research-completion-view-v6.js?v=20261202-primary-completion-2';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
 import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-coproduct-1';
@@ -2501,8 +2501,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  const ledger=el(host,'details');ledger.open=false;ledger.dataset.canonicalChronology='true';el(ledger,'summary','시간순 연구 완료·행동 원장');
  el(ledger,'p','행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.');
  const ol=el(ledger,'ol');ol.className='dialog-list';renderLogicalResearchTimeline(ol,result.history,name,rules);
- mountCompletionSearch(ledger,ol,result.history,name,{unresolved:result.kind==='unresolved'});
  renderCompletionPath(primary,result.history,name,{unresolved:result.kind==='unresolved',onAction:index=>{ledger.open=true;const row=ol.children[index-1];if(row){row.hidden=false;row.scrollIntoView?.({block:'nearest'});}}});
+ mountCompletionSearch(primary,ol,result.history,name,{unresolved:result.kind==='unresolved',primaryList:primary.querySelector('.research-completion-primary')});
  if(modern){const branch=el(host,'details');el(branch,'summary','초기 연구별 분기 보기 (시간순 아님)');const body=el(branch,'section');renderResearchRootTree(body,result.history,name,rules);}
  if(!result.history.length)el(host,'p','아직 재생된 연구 단계 없음.');
 }
