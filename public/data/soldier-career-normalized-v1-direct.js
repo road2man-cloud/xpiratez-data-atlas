@@ -893,6 +893,58 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_BOW_QUIVER_STUN"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 1
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_01",
+        "script": "STR_CAPTAINS_RANK_01",
+        "research": "STR_CAPTAINS_RANK_01",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_LOKNAR_RECRUITMENT"
+      },
+      {
+        "type": "research",
+        "id": "STR_LOKNAR_ORIGINS"
+      },
+      {
+        "type": "research",
+        "id": "STR_UNDERGROUND_HUNTING"
+      },
+      {
+        "type": "research",
+        "id": "STR_UNDERGROUND_MISSIONS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_UNDERGROUND_MISSIONS",
+        "research": "STR_UNDERGROUND_ANOMALY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "advanceMonth",
+        "month": 2
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_02",
+        "script": "STR_CAPTAINS_RANK_02",
+        "research": "STR_CAPTAINS_RANK_02",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SMALL_RADAR_SYSTEM"
+      },
+      {
+        "type": "research",
+        "id": "STR_COMMUNICATIONS"
       }
     ],
     "repairChanges": [
@@ -1018,6 +1070,62 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_BOW_QUIVER_STUN",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 1,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CAPTAINS_RANK_01",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LOKNAR_RECRUITMENT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LOKNAR_ORIGINS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_UNDERGROUND_HUNTING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_UNDERGROUND_MISSIONS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_UNDERGROUND_ANOMALY",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_UNDERGROUND_MISSIONS"
+      },
+      {
+        "kind": "inserted",
+        "month": 2,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CAPTAINS_RANK_02",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMALL_RADAR_SYSTEM",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_COMMUNICATIONS",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -1044,14 +1152,55 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "b55238b7d6eba9a00fd992a8073d0e86741d0bcf",
-      "baseActions": 144,
-      "addedActions": 15,
-      "replayedActions": 159,
+      "sourceCommit": "5a46d0c39e4e9bb7f762f053ae185eb8a18cde65",
+      "baseActions": 159,
+      "addedActions": 11,
+      "replayedActions": 170,
       "conditionalReplay": true,
+      "discoveredResearchCount": 247,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
+      "calendarVerified": false,
+      "scoreVerified": false,
+      "rankObligations": [
+        {
+          "id": "STR_CAPTAINS_RANK_01",
+          "firstMonth": 1,
+          "minScore": 2000,
+          "scoreProven": false
+        },
+        {
+          "id": "STR_CAPTAINS_RANK_02",
+          "firstMonth": 2,
+          "minScore": 3000,
+          "scoreProven": false
+        }
+      ],
+      "unresolvedGates": [
+        {
+          "id": "STR_BASIC_ELECTRONICS",
+          "missing": [
+            "STR_ACADEMY_CORPSE",
+            "STR_STUN_BATON",
+            "STR_GOVT_CORPSE",
+            "STR_PADD"
+          ]
+        },
+        {
+          "id": "STR_CAPTAINS_RANK_03",
+          "missing": [
+            "STR_ANY_BASIC_TROPHY_UNLOCKED"
+          ]
+        },
+        {
+          "id": "STR_CAPTAINS_RANK_04",
+          "missing": [
+            "STR_NEWSPAPER",
+            "STR_CAPTAINS_RANK_03"
+          ]
+        }
+      ],
       "originalLedgerAdmissionVerified": false,
       "actualGameCertified": false,
       "finalAdmission": false
