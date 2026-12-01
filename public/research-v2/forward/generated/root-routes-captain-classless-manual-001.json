@@ -265,6 +265,78 @@
             "type": "research",
             "id": "STR_CAPTAIN_ULTIMATE"
           }
+        },
+        {
+          "id": 19,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKASS"
+          }
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBASS"
+          }
+        },
+        {
+          "id": 21,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYASS"
+          }
+        },
+        {
+          "id": 22,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_THIEF"
+          }
+        },
+        {
+          "id": 23,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PRIEST"
+          }
+        },
+        {
+          "id": 24,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_MAGE"
+          }
+        },
+        {
+          "id": 25,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RULER"
+          }
+        },
+        {
+          "id": 26,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKSORE_UP"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -284,8 +356,16 @@
     "STR_CAPTAIN_GREEN_UP",
     "STR_CAPTAIN_GOLD_UP",
     "STR_CAPTAIN_GRAY_UP",
-    "STR_CAPTAIN_ULTIMATE"
+    "STR_CAPTAIN_ULTIMATE",
+    "STR_CAPTAIN_JACKASS",
+    "STR_CAPTAIN_DUMBASS",
+    "STR_CAPTAIN_LAZYASS",
+    "STR_CAPTAIN_THIEF",
+    "STR_CAPTAIN_PRIEST",
+    "STR_CAPTAIN_MAGE",
+    "STR_CAPTAIN_RULER",
+    "STR_CAPTAIN_JACKSORE_UP"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged."
 }
