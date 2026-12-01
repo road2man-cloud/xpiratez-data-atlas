@@ -287,6 +287,10 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  const initial=covered.size,started=now(),candidates=[];
  const stats={packs:0,accepted:0,rejected:0,added:0,replaced:0,upgraded:0,newCoverage:0};
  const rules=data.researchRules,expired=()=>now()-started>=maxMs;
+ // Reserve time to select and persist the paths already replayed. A large
+ // tree scan must not consume the entire batch and discard every candidate.
+ const scanMs=Math.max(0,maxMs-Math.min(15000,Math.floor(maxMs/5)));
+ const scanExpired=()=>now()-started>=scanMs;
  // Keep the existing pack's usable prefixes when replacing a stale source.
  // A cheaper route to one topic must not erase another topic's only witness.
  const sourceRefs=new Map(),bestUnits=new Map(),written=new Set();
@@ -301,13 +305,13 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  const useful=(id,units)=>!covered.has(id)||Object.hasOwn(rows,id)&&units<(bestUnits.get(id)??Infinity);
  const preserves=(id,costs)=>!Object.hasOwn(rows,id)||(sourceRefs.get(id)||[]).every(ref=>costs.has(ref.topic)&&costs.get(ref.topic)<=ref.units);
  for(const g of generated){
-  if(expired())break;
+  if(scanExpired())break;
   if(!['XPZ_VO2_ROOT_FORWARD_V1','XPZ_VO2_ROOT_FORWARD_V2'].includes(g?.schema)||
    g.sourceVersion!=='v.o2'||JSON.stringify(g.sourceHashes)!==JSON.stringify(data.meta?.source?.rules)||
    !Array.isArray(g.roots))continue;
   stats.packs++;
   for(const tree of g.roots){
-   if(expired())break;
+   if(scanExpired())break;
    if(!Array.isArray(tree.nodes)||!tree.nodes.length)continue;
    const session=newSession(data),path=[],children=new Map(),seen=new Set();
    let units=0;
@@ -331,7 +335,9 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
     const w=session.current();if(w.pendingFree||!observed.size||!path.length)return;
     const live=[...observed.keys()].filter(id=>w.researched.has(id)&&!w.disabled.has(id)&&useful(id,units)&&preserves(id,observed));
     if(!live.length)return;
-    const steps=path.slice();candidates.push({steps,live,costs:new Map(observed),units});
+    const steps=path.slice(),candidate={steps,actions:steps.length};
+    const size=JSON.stringify(candidate).length;
+    candidates.push({steps,live,costs:new Map(observed),units,candidate,size});
    }
    const start=new Map(),waiting=new Set();let valid=true;
    for(const p of tree.prelude||[]){const a=append(p?.step||p);if(!a){valid=false;break;}observe(a,start,waiting);}
@@ -341,7 +347,7 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
     const list=children.get(node.parent)||[];list.push(node);children.set(node.parent,list);
    }
    function visit(node,prior,pending){
-    if(expired()||seen.has(node.id))return;seen.add(node.id);
+    if(scanExpired()||seen.has(node.id))return;seen.add(node.id);
     const a=append(node.step);if(!a)return;
     try{
      const observed=new Map(prior),wait=new Set(pending);observe(a,observed,wait);
@@ -354,14 +360,15 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
   }
  }
  let bytes=JSON.stringify({...pack,rows}).length;
- while(stats.added+stats.replaced<maxRows&&!expired()){
+ const oldSizes=new Map(Object.entries(rows).map(([id,row])=>[id,JSON.stringify(row).length]));
+ while(stats.added+stats.replaced<maxRows&&(!expired()||stats.added+stats.replaced===0)){
   let best=null;
   for(const c of candidates){
    const gain=[...c.costs.keys()].reduce((n,id)=>n+Number(!covered.has(id)),0);
    for(const id of c.live){
     if(written.has(id)||!useful(id,c.units))continue;
-    const candidate={steps:c.steps,actions:c.steps.length};
-    const delta=JSON.stringify([id,candidate]).length-(Object.hasOwn(rows,id)?JSON.stringify([id,rows[id]]).length:0);
+    const candidate=c.candidate;
+    const delta=oldSizes.has(id)?c.size-oldSizes.get(id):c.size+JSON.stringify(id).length+3;
     if(bytes+delta>maxBytes)continue;
     const upgrade=covered.has(id),saving=upgrade?(bestUnits.get(id)??0)-c.units:0;
     // New coverage takes priority; when no new topic is available, reuse
