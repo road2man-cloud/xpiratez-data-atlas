@@ -72,6 +72,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
  // Repair an invalid existing direct seed only if no alternate prefix already
  // establishes that target. Retain the old row unless replacement replay succeeds.
  const sourceStates=new Map((index.sources||[]).map(x=>[x.source,x.targetActive]));
+ const covered=new Set([...Object.keys(index.rows||{}),...[...sourceStates].filter(([,active])=>active).map(([id])=>id)]);
  const missing=[...new Set(pack.targets||[])].filter(id=>typeof id==='string'&&
   id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&(!rows[id]||sourceStates.get(id)===false)&&!index.rows[id]?.length);
  const searchTiers=[
@@ -79,11 +80,18 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   {maxAttempts:1400,maxVisits:4800,maxChoiceRetries:3,maxDepth:48,maxMethods:30,maxDependencyOrders:20},
   {maxAttempts:2600,maxVisits:8500,maxChoiceRetries:4,maxDepth:60,maxMethods:40,maxDependencyOrders:32}
  ];
- missing.sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||
-  Number((pack.priorityTargets||[]).includes(b))-Number((pack.priorityTargets||[]).includes(a))||Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en'));
- let tried=0,added=0,chars=JSON.stringify(pack).length;
- for(const id of missing){
+ // Reserve a lane for gameplay-critical goals, without starving the full DB.
+ const priorityIds=new Set(pack.priorityTargets||[]),rank=(a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en');
+ const urgent=missing.filter(id=>priorityIds.has(id)).sort((a,b)=>Number(/OGRE/.test(b))-Number(/OGRE/.test(a))||rank(a,b));
+ const general=missing.filter(id=>!priorityIds.has(id)).sort(rank),queue=[];
+ for(let i=0,j=0;i<urgent.length||j<general.length;){
+  if(i<urgent.length)queue.push(urgent[i++]);
+  for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
+ }
+ let tried=0,added=0,skippedCovered=0,chars=JSON.stringify(pack).length;
+ for(const id of queue){
   if(tried>=maxTargets||now()-started>=maxMs||chars>=maxPackChars)break;
+  if(covered.has(id)){skippedCovered++;continue;}
   if((attempts[id]?.tries||0)>=3)continue;
   tried++;
   const tries=(attempts[id]?.tries||0)+1;
@@ -108,10 +116,15 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    const bytes=JSON.stringify([id,candidate]).length-(rows[id]?JSON.stringify([id,rows[id]]).length:0);
    if(chars+bytes>maxPackChars)break;
    chars+=bytes;rows[id]=candidate;added++;
+   // A successful replay may complete many goals. Only count actual additions
+   // or reopenings still active after the final mandatory award was resolved.
+   covered.add(id);
+   const observed=new Set((result.history||[]).flatMap(r=>[...(r.trace?.added||[]),...(r.trace?.reopened||[])]));
+   for(const topic of result.activeResearch||[])if(observed.has(topic))covered.add(topic);
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]={tries,kind:'unresolved',reason:String(e?.message||e).slice(0,240)};}
  }
- return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -196,13 +209,62 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  return {pack:{...pack,rows},stats};
 }
 
+
+// Recover already-produced paths from earlier runs into the existing pack.
+// Never trust an archived index, completion flag, or failed-attempt counter.
+export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
+ replay=replayLogicalResearchRoute,finite=indexedFiniteSupply,maxActions=512,
+ maxRows=160,maxPackChars=1800000
+}={}){
+ const rows={...pack.rows},valid=new Set((index.sources||[]).filter(s=>s.targetActive).map(s=>s.source));
+ const seen=new Set(),stats={archives:0,added:0,replaced:0,rejected:0};
+ let chars=JSON.stringify(pack).length;
+ for(const archived of archives){
+  if(archived?.schema!==pack.schema||archived.sourceVersion!==pack.sourceVersion||
+     archived.sourceMetadataSha256!==pack.sourceMetadataSha256||!archived.rows)continue;
+  stats.archives++;
+  for(const [id,row] of Object.entries(archived.rows)){
+   if(stats.added+stats.replaced>=maxRows)break;
+   if(valid.has(id)||id==='STR_UNAVAILABLE'||!Object.hasOwn(data.researchRules,id)||
+      !Array.isArray(row?.steps)||!row.steps.length||row.steps.length>maxActions)continue;
+   const steps=row.steps;
+   const key=JSON.stringify([id,steps]);if(seen.has(key))continue;seen.add(key);
+   if(steps.some(step=>step?.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){stats.rejected++;continue;}
+   const candidate={steps,actions:steps.length};
+   const delta=JSON.stringify([id,candidate]).length-(Object.hasOwn(rows,id)?JSON.stringify([id,rows[id]]).length:0);
+   if(chars+delta>maxPackChars)continue;
+   try{
+    const checked=replay(steps,data,{contextual:false});
+    if(checked.kind!=='conditional-replayed'||!checked.activeResearch?.includes(id)){stats.rejected++;continue;}
+    if(Object.hasOwn(rows,id))stats.replaced++;else stats.added++;
+    rows[id]=candidate;valid.add(id);chars+=delta;
+   }catch(e){stats.rejected++;}
+  }
+ }
+ return {pack:{...pack,rows},stats};
+}
+
+function readArchivedSeedPack(path){
+ const raw=readFileSync(path,'utf8').trim();
+ const marker='export const RESEARCH_SEED_PACK=';
+ const start=raw.indexOf(marker);
+ if(start<0||!raw.endsWith(';'))throw Error('Invalid canonical seed artifact');
+ // Parse JSON only. Never execute code from an artifact.
+ return JSON.parse(raw.slice(start+marker.length,-1));
+}
+
 function main(){
  const base=new URL('../public/',import.meta.url);
  const modern=JSON.parse(gunzipSync(readFileSync(new URL('data/soldiers-modern-index.json.gz',base))));
  const catalog=JSON.parse(readFileSync(new URL('data/soldier-source-catalog.json',base),'utf8'));
  const data=prepareForwardData(modern,catalog);
- const seed=RESEARCH_SEED_PACK;
- const initialIndex=produceResearchPrefixIndex(seed,data);
+ const original=RESEARCH_SEED_PACK;
+ const originalIndex=produceResearchPrefixIndex(original,data);
+ const archives=[];
+ for(const path of process.argv.slice(3))try{archives.push(readArchivedSeedPack(path));}catch(e){console.warn('Archived research pack skipped:',path,e.message);}
+ const recovered=recoverCanonicalResearchSeeds(original,data,archives,originalIndex);
+ const seed=recovered.pack;
+ const initialIndex=recovered.stats.added||recovered.stats.replaced?produceResearchPrefixIndex(seed,data):originalIndex;
  const dir=new URL('research-v2/forward/generated/',base);
  const generated=readdirSync(dir).filter(name=>/^root-routes-.*\.json$/.test(name)).sort()
   .map(name=>JSON.parse(readFileSync(new URL(name,dir),'utf8')));
@@ -211,7 +273,7 @@ function main(){
  const priorityTargets=seed.priorityTargets||seed.targets||[];
  const targets=[...new Set([...priorityTargets,...Object.keys(data.researchRules).filter(id=>id!=='STR_UNAVAILABLE')])];
  const expanded=expandCanonicalResearchSeeds({...imported.pack,priorityTargets,targets},data,importedIndex,{
-  maxTargets:24,maxMs:90000,maxPackChars:1800000
+  maxTargets:64,maxMs:120000,maxPackChars:1800000
  });
  const pack=expanded.pack;
  const prefixIndex=expanded.added?produceResearchPrefixIndex(pack,data):importedIndex;
@@ -219,7 +281,7 @@ function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();

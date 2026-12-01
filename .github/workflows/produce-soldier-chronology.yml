@@ -48,8 +48,21 @@ jobs:
       - name: Test all original ledger reconstructions
         run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
       - name: Refresh canonical research prefix index
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js"
+          set -euo pipefail
+          recovered="$RUNNER_TEMP/research-prefix-recovered"
+          mkdir -p "$recovered"
+          # Recover the known unpersisted V18 result and recent completed runs.
+          # The canonical producer replays every candidate against current rules.
+          while IFS= read -r run; do
+            [ -n "$run" ] || continue
+            gh run download "$run" --name canonical-research-prefix-index --dir "$recovered/$run" || true
+          done < <({ printf '%s\n' 46533009317; gh run list --workflow produce-soldier-chronology.yml --branch main --status completed --limit 4 --json databaseId --jq '.[].databaseId' || true; } | awk '!seen[$0]++')
+          shopt -s nullglob
+          archives=("$recovered"/*/precomputed-research-seeds-v10.js)
+          node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js" "${archives[@]}"
       - name: Preserve produced research prefix data
         uses: actions/upload-artifact@v4
         with:
