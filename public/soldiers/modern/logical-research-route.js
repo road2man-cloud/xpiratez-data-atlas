@@ -1462,6 +1462,44 @@ function routeCache(data,catalog){
  }
  return cache;
 }
+// V50 hand-recovered, source-bound medical branch. No externalInputs.
+// The prior handoff reported replay of the first 24 actions; the recovered
+// objects and medical receipt extension must pass the CURRENT replay before
+// they can be selected. No completion flags or prefix coverage are assumed.
+const MEDICAL_BRANCH_ACTIONS=Object.freeze([
+ {type:'research',id:'STR_JACKSTOWN_SCOUTING'},
+ {type:'freeResearch',source:'STR_JACKSTOWN_SCOUTING',research:'CIV_ARMOR_LOKNAR_1',assumeOutcome:false},
+ {type:'research',id:'STR_WAT_DO'},
+ {type:'research',id:'STR_PIRATE_STYLE'},
+ {type:'research',id:'STR_KULTUR'},
+ {type:'research',id:'STR_WEIRDNESS'},
+ {type:'freeResearch',source:'STR_WEIRDNESS',research:'STR_LABORATORY',assumeOutcome:false},
+ {type:'research',id:'STR_HARDWARE_SHOPPING'},
+ {type:'research',id:'STR_SCHOOLING_1'},
+ {type:'research',id:'STR_CUNNING'},
+ {type:'freeResearch',source:'STR_CUNNING',research:'STR_GROG_BARREL',assumeOutcome:false},
+ {type:'research',id:'STR_THE_PHARMACIST'},
+ {type:'research',id:'STR_GUN_SHOPPING'},
+ {type:'research',id:'STR_CONTACT_GENERAL_SUPPLIES'},
+ {type:'research',id:'STR_SURVIVAL'},
+ {type:'research',id:'STR_LOOT_DISTRIBUTION'},
+ {type:'research',id:'STR_RECRUITMENT'},
+ {type:'freeResearch',source:'STR_RECRUITMENT',research:'STR_DIVERGING_PATHS',assumeOutcome:false},
+ {type:'research',id:'STR_WE_NEED_MALE_TOUCH_PREQ'},
+ {type:'freeResearch',source:'STR_WE_NEED_MALE_TOUCH_PREQ',research:'STR_SLAVE_SOLDIERS',assumeOutcome:false},
+ {type:'research',id:'STR_SS_OPERATIONS'},
+ {type:'freeResearch',source:'STR_SS_OPERATIONS',research:'STR_LOOTBOX_PREPPER',assumeOutcome:false},
+ {type:'research',id:'STR_MASH'},
+ {type:'freeResearch',source:'STR_MASH',research:'STR_PATIENT_OUTFIT',assumeOutcome:false},
+ {type:'collectItemReward',sourceType:'research',source:'STR_MASH',sourceIndex:23,receiptKey:'research:STR_MASH',assumeDelivery:true},
+ {type:'research',id:'STR_LOOTBOX_MEDICAL'},
+ {type:'freeResearch',source:'STR_LOOTBOX_MEDICAL',research:'STR_NURSE_OUTFIT',assumeOutcome:false}
+]);
+function medicalBranchPrefix(pack,id,metadata){
+ if(pack!==RESEARCH_SEED_PACK||metadata!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||pack.sourceMetadataSha256!==metadata)return null;
+ const end={STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27}[id];
+ return Number.isSafeInteger(end)?{source:'manual-v50-medical-branch',steps:MEDICAL_BRANCH_ACTIONS.slice(0,end).map(step=>({...step}))}:null;
+}
 // Reuse immutable prefixes from the canonical seed pack only after current
 // forward replay. The index is a hint, not proof of a completed research.
 export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCandidates=3,maxTotalActions=1024}={}){
@@ -1469,10 +1507,13 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCand
  if(!metadata||pack?.sourceMetadataSha256!==metadata||index?.sourceMetadataSha256!==metadata||
     index.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||index.sourceVersion!==pack.sourceVersion)return [];
  const rows=index.rows?.[id];
- if(!Array.isArray(rows))return [];
  const result=[];
  let total=0;
- for(const entry of rows){
+ const medical=medicalBranchPrefix(pack,id,metadata);
+ if(medical&&maxCandidates>0&&medical.steps.length<=maxActions&&medical.steps.length<=maxTotalActions){
+  result.push(medical);total=medical.steps.length;
+ }
+ for(const entry of Array.isArray(rows)?rows:[]){
   if(result.length>=maxCandidates)break;
   if(!entry||typeof entry.source!=='string')continue;
   const steps=pack.rows?.[entry.source]?.steps;
@@ -1613,6 +1654,20 @@ export function getLogicalResearchRoute(data,id,catalog=null){
        }
       }catch(e){/* optional continuation: retain fresh search fallback */}
      }
+    }
+   }
+  }
+  // Prefer the recovered medical prefix only when it genuinely replays,
+  // reaches the requested active topic, and improves the existing route.
+  {
+   const input=cache.prepared,medical=medicalBranchPrefix(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256);
+   if(medical){
+    const checked=replayLogicalResearchRoute(medical.steps,input,{contextual:false});
+    if(checked.kind==='conditional-replayed'&&checked.activeResearch?.includes(id)){
+     const supply=reviewSeedSupply(checked.history,input,indexedFiniteSupply);
+     const previous=result?reviewSeedSupply(result.history,input,indexedFiniteSupply):null;
+     if(supply.firstFiniteAt===null&&supply.externalUnits===0&&(!result||previous.firstFiniteAt!==null||previous.externalUnits>0||checked.history.length<result.history.length))
+      result={...checked,target:id,remaining:[],precomputed:true,prefixSource:medical.source};
     }
    }
   }
