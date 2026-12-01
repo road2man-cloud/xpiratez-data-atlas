@@ -346,7 +346,7 @@ export function settleStockResearch({required,active,stockReady,restore,acquireS
  return false;
 }
 
-function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[]}={}){
+function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -880,27 +880,41 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const metadata=data.meta?.source?.metadataSha256;
    const seed=!preferred&&metadata&&seedPack?.sourceMetadataSha256===metadata?seedPack.rows?.[id]:null;
    const seedCandidates=preferred?[]:[seed,...indexedResearchPrefixes(seedPack,id,metadata,{maxActions:512,maxCandidates:3,maxTotalActions:768})].filter(Boolean);
-   const usableSeeds=seedCandidates.filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
+   const uniqueSeeds=new Set();
+   const usableSeeds=seedCandidates.filter(candidate=>{
+    if(!initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}))return false;
+    const key=JSON.stringify(candidate.steps);
+    if(uniqueSeeds.has(key))return false;
+    uniqueSeeds.add(key);return true;
+   });
    const usable=usableSeeds.length>0;
    const seedKey=choiceKey('research-seed',id,preferred),seedOptions=['seed','search'];
-   let heldSeed=false;
+   let heldSeed=null;
    const trySeed=(allowConflict=false)=>{
     if(!usable||budget)return false;
-    const previous=[...avoid].filter(active);
-    let r={ok:false};
-    for(const candidate of usableSeeds){
+    const previous=new Set([...avoid].filter(active));
+    // A successful target alone is insufficient: another indexed prefix
+    // may establish it without opening a forbidden branch. Reject only
+    // the offending candidate and continue from the identical checkpoint.
+    for(const candidate of allowConflict&&heldSeed?[heldSeed]:usableSeeds){
      if(budget||attempts>=maxAttempts)break;
-     r=replayCompatibleResearchSeed(candidate,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals]});
-     if(r.ok)break;
+     const r=replayCompatibleResearchSeed(candidate,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
+     if(!r.ok)continue;
+     if(!allowConflict&&[...avoid].some(x=>active(x)&&!previous.has(x))){
+      heldSeed??=candidate;rollback(start);continue;
+     }
+     return noteChoice(seedKey,'seed',seedOptions,start);
     }
-    if(r.ok&&!allowConflict&&[...avoid].some(x=>active(x)&&!previous.includes(x))){heldSeed=true;rollback(start);return false;}
-    return r.ok&&noteChoice(seedKey,'seed',seedOptions,start);
+    return false;
    };
    const searchFirst=choiceBias.get(seedKey)==='search';
    if(!searchFirst&&trySeed())return true;
    if(acquireOpenResearch(id,depth,preferred))return usable?noteChoice(seedKey,'search',seedOptions,start):true;
    rollback(start);
-   if((searchFirst||heldSeed)&&trySeed(true))return true;
+   // Even a search-first retry should exhaust compatible nonconflicting
+   // prefixes before falling back to a route requiring closure repair.
+   if(searchFirst&&trySeed())return true;
+   if(heldSeed&&trySeed(true))return true;
    return false;
   }finally{visiting.delete(id);}
  }
@@ -1197,7 +1211,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
     const n=sessionActionCount(trial);
-    const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,choiceScope:JSON.stringify([stageIndex,id]),preferOpen:future,avoidActive:[...new Set([...arr(options.avoidActive),...g.blocked])],priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],newSession:()=>trial,trustedForwardSession:true,
+    const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,choiceScope:JSON.stringify([stageIndex,id]),preferOpen:future,avoidActive:[...new Set([...arr(options.avoidActive),...g.blocked])],priorityGoals:[...new Set([...arr(options.priorityGoals),...ids.filter(x=>x!==id&&!active(trial,x))])],seedProtectedResearch:[...new Set([...arr(options.seedProtectedResearch),...g.ids])],newSession:()=>trial,trustedForwardSession:true,
      maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),
      maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
     attempts+=result.attempts||0;visits+=result.visits||0;
