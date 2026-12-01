@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {milestoneEventSequence,prepareForwardData,produceLogicalResearchRoute,continueLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
+import {indexedOccurrenceRoutes,milestoneEventSequence,prepareForwardData,produceLogicalResearchRoute,continueLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -606,4 +606,25 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  assert(milestoneEventSequence({generatedEvents:{PRE1:1,PRE2:1}},window).ok);
  assert(!milestoneEventSequence({generatedEvents:{PRE1:1,PRE2:1,E:1}},window).ok);
  assert(milestoneEventSequence({generatedEvents:{E:1}},{mode:'weighted',eventId:'E'}).ok);
+}
+
+
+// A later event-only research requires real accepted preceding actions.
+// Prior occurrence may include both a research event and a fixed-item event.
+{
+ const script=(id,extra={})=>({script:id,mode:'oneTimeSequential',executionOdds:100,firstMonth:0,lastMonth:12,...extra});
+ const a=script('SA'),b=script('SB',{oneTimeEarlier:['EA']}),c=script('SC',{oneTimeEarlier:['EA','EB']});
+ const d={researchRules:{R:{cost:5,requires:['R']},GOAL:{cost:5,requires:['GOAL']}},
+  eventResearchSources:{R:[{event:'EA',choiceCount:1,scripts:[a]}],GOAL:[{event:'EC',choiceCount:1,scripts:[c]}]},
+  itemSupply:{I:{exists:true,eventGrants:[{event:'EB',scriptIds:['SB'],scriptRoutes:[b],directResearchAwards:[],grants:[{mode:'every',count:1}]}]}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'prior-events'}}}};
+ assert.equal(indexedOccurrenceRoutes(d,'EB')[0].step.type,'eventItem');
+ const result=produceLogicalResearchRoute('GOAL',d,{maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(result.kind,'conditional-replayed',result.reason);
+ assert.deepEqual(result.history.filter(x=>['eventResearch','eventItem'].includes(x.step.type)).map(x=>x.step.event),['EA','EB','EC']);
+ const group=produceLogicalResearchGroups([{ids:[],eventWindow:{...c,eventId:'EC'}}],d,{maxTotalAttempts:100,maxStageChoiceRetries:0});
+ assert.equal(group.kind,'conditional-replayed',group.reason);
+ assert.deepEqual(group.history.filter(x=>['eventResearch','eventItem'].includes(x.step.type)).map(x=>x.step.event),['EA','EB']);
+ const missing=produceLogicalResearchRoute('GOAL',{...d,itemSupply:{}},{maxAttempts:100,maxChoiceRetries:0});
+ assert.equal(missing.kind,'unresolved');
 }
