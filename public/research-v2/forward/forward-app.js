@@ -1,9 +1,10 @@
-import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261201-shared-chronology-r154';
+import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2';
+import {renderCompletionPath,mountCompletionSearch} from '../../soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-map-condition-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261201-four-root-5';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261202-primary-completion-2';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
@@ -131,7 +132,24 @@ function render(){
     onStartRoot:guide?null:startRoot
   });
   renderBranches(history);
-  renderLogicalResearchTimeline($('history'),history,name,data.researchRules);
+  const actionList=$('history'),ledger=actionList.closest('details');
+  // Reuse the existing live history and its authoritative completion events.
+  // Create the primary host here as well for cached older entry HTML.
+  let completionHost=$('primary-research-completion');
+  if(!completionHost){
+    completionHost=document.createElement('section');
+    completionHost.id='primary-research-completion';
+    ledger.before(completionHost);
+    ledger.open=false;
+  }
+  const query=completionHost.querySelector('[data-completion-query]')?.value||'';
+  const sequence=completionHost.querySelector('[data-completion-sequence]')?.value||'';
+  renderLogicalResearchTimeline(actionList,history,name,data.researchRules);
+  renderCompletionPath(completionHost,history,name,{unresolved:!!w.pendingFree,onAction:index=>{
+    ledger.open=true;const row=actionList.children[index-1];
+    if(row){row.hidden=false;row.scrollIntoView?.({block:'nearest'});}
+  }});
+  mountCompletionSearch(completionHost,actionList,history,name,{unresolved:!!w.pendingFree,primaryList:completionHost.querySelector('.research-completion-primary'),query,sequence});
   $('completed').textContent=[...w.researched].sort().map(label).join('\n');
   $('disabled').textContent=[...w.disabled].sort().map(label).join('\n');
   $('export').value=JSON.stringify(session.exportRoute(),null,2);
