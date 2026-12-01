@@ -1070,15 +1070,28 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     if(!error){
      const itemOrder=Object.entries(g.items);
      if(lookahead)itemOrder.reverse();
+     const deferredStock=new Map();
      for(const [item,count] of itemOrder){
       if(!missingMilestoneStock(trial.current(),{[item]:count})[item])continue;
       if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 실물 경로 탐색 한도';break;}
+      const mark=trial.history().length;
       const result=produceLogicalStockRoute(item,count,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,
        choiceScope:JSON.stringify([stageIndex,'stock',item]),preferOpen:[...new Set([...future,...g.ids])],avoidActive:[...new Set([...arr(options.avoidActive),...g.blocked])],
        priorityGoals:g.ids,newSession:()=>trial,trustedForwardSession:true,
        maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
       attempts+=result.attempts||0;visits+=result.visits||0;trialPoints.push(...(result.choicePoints||[]));
-      if(result.kind!=='conditional-replayed'){error=result.reason||'필요 실물 확보 미해결: '+item;break;}
+      if(result.kind!=='conditional-replayed'){
+       // Another requested item can supply this one as a fixed coproduct.
+       // Drop only the failed branch and keep searching in the same world.
+       while(trial.history().length>mark)trial.undo();
+       deferredStock.set(item,result.reason||'필요 실물 확보 미해결: '+item);
+      }
+     }
+     // Recheck actual simultaneous stock. A later successful route can
+     // satisfy an earlier deferred item, or consume a previously held one.
+     const stillMissing=Object.keys(missingMilestoneStock(trial.current(),g.items));
+     if(!error&&stillMissing.length&&(pass===passes||trial.history().length===before)){
+      error=stillMissing.map(id=>deferredStock.get(id)||'필요 실물 확보 미해결: '+id).join(' / ');
      }
     }
     if(error||ids.every(id=>active(trial,id))&&!Object.keys(missingMilestoneStock(trial.current(),g.items)).length||sessionActionCount(trial)===before)break;
