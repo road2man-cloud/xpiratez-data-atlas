@@ -1,0 +1,825 @@
+// Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.
+export const directCareerMetadata = 'a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e';
+export const directCareerRows = {
+  "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0": {
+    "hash": "3932186a8055f5ea5cb55e53a3f9f7eabd363ffcbdb79148d59ecfeb08fc2fbc",
+    "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "body": "STR_SOLDIER_SLAVE",
+    "order": [
+      "STR_BASIC_FIREARMS_TRAINING",
+      "STR_PROUD_WARRIOR",
+      "STR_GLADIATOR_TRAINING",
+      "STR_ASSIGN_STASIS_POD"
+    ],
+    "kind": "repaired",
+    "actions": [
+      {
+        "type": "recruit",
+        "soldier": "origin",
+        "profile": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "band": "min",
+        "script": "STR_START_COUNTRY_NIGERIA_EVENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_RECRUIT_PEASANTS"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST",
+        "research": "STR_CAPTAIN_PERSONALITY_TEST",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_JACKASS"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_CODEX_GOLD": 1
+        },
+        "functions": [
+          "CPU"
+        ],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_CODEX_GOLD",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CODEX_GOLD"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CODEX_GOLD",
+        "research": "STR_SHADOW_PLOT",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_JACKSTOWN_SCOUTING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_JACKSTOWN_SCOUTING",
+        "research": "CIV_ARMOR_LOKNAR_1",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_WAT_DO"
+      },
+      {
+        "type": "research",
+        "id": "STR_LOOT_DISTRIBUTION"
+      },
+      {
+        "type": "research",
+        "id": "STR_RECRUITMENT"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_RECRUITMENT",
+        "research": "STR_DIVERGING_PATHS",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_GALS_ARE_SUPERIOR_PREQ"
+      },
+      {
+        "type": "conditionalCapGrowth",
+        "soldier": "origin",
+        "assumption": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_COLT45": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_COLT45",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_COLT45"
+      },
+      {
+        "type": "research",
+        "id": "STR_PISTOLS_SUMMARY"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ASMG": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ASMG",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ASMG"
+      },
+      {
+        "type": "research",
+        "id": "STR_SMGS_SUMMARY"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_AUTO_RIFLE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_AUTO_RIFLE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_AUTO_RIFLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_RIFLES_SUMMARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_PIRATE_STYLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_KULTUR"
+      },
+      {
+        "type": "research",
+        "id": "STR_SURVIVAL"
+      },
+      {
+        "type": "research",
+        "id": "STR_BASIC_FIREARMS_TRAINING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_BASIC_FIREARMS_TRAINING",
+        "research": "STR_TRAININGS",
+        "assumeOutcome": false
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 5000,
+        "reason": "Conditional growth continuation STR_BASIC_FIREARMS_TRAINING",
+        "assumption": true
+      },
+      {
+        "type": "transform",
+        "soldier": "origin",
+        "transform": "STR_BASIC_FIREARMS_TRAINING"
+      },
+      {
+        "type": "research",
+        "id": "STR_BOW_H"
+      },
+      {
+        "type": "research",
+        "id": "STR_BOWS_SUMMARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_VIOLENCE"
+      },
+      {
+        "type": "research",
+        "id": "STR_MELEE_SUMMARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_PRIMITIVE_WEAPONS"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SKULL": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SKULL",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SKULL"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_BIG_BONE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_BIG_BONE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BIG_BONE"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SHAMBLER_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SHAMBLER_CORPSE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SHAMBLER_CORPSE"
+      },
+      {
+        "type": "research",
+        "id": "STR_WARRIOR_CULTURE"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_WARRIOR_CULTURE",
+        "research": "STR_PROUD_WARRIOR",
+        "assumeOutcome": false
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_GLAMOUR": 25
+        },
+        "functions": [],
+        "funds": 5000,
+        "reason": "Conditional growth continuation STR_PROUD_WARRIOR",
+        "assumption": true
+      },
+      {
+        "type": "transform",
+        "soldier": "origin",
+        "transform": "STR_PROUD_WARRIOR"
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "LIB"
+        ],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_GLADIATOR_TRAINING",
+        "assumption": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "CULT"
+        ],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SALVAGE",
+        "assumption": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_COUNSELLOR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_COUNSELLOR",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ACADEMY_COUNSELLOR"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_COUNSELLOR",
+        "research": "STR_PORN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ALIEN_ORIGINS"
+      },
+      {
+        "type": "research",
+        "id": "STR_UBER_WHEAT"
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "SHOP"
+        ],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_INSPECT_MACHINERY",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_INSPECT_MACHINERY"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_INSPECT_MACHINERY",
+        "research": "STR_WELL",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_FARMING"
+      },
+      {
+        "type": "research",
+        "id": "STR_CUNNING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CUNNING",
+        "research": "STR_GROG_BARREL",
+        "assumeOutcome": false
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_GLAMOUR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_GLAMOUR",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_GLAMOUR"
+      },
+      {
+        "type": "research",
+        "id": "STR_SALVAGE"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SLAVE_GLADIATRIX": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SLAVE_GLADIATRIX",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SLAVE_GLADIATRIX"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS"
+      },
+      {
+        "type": "research",
+        "id": "STR_WEIRDNESS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_WEIRDNESS",
+        "research": "STR_LABORATORY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_MUTANT_ABILITIES"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SECTOID_MEDIC": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SECTOID_MEDIC",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SECTOID_MEDIC"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_MEDIC",
+        "research": "STR_OLD_BOOKS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_MUTANT_ORIGINS"
+      },
+      {
+        "type": "research",
+        "id": "STR_SOLDIER_TYPE_BASIC"
+      },
+      {
+        "type": "research",
+        "id": "STR_GYMNASTICS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GYMNASTICS",
+        "research": "STR_GYM_OUTFIT",
+        "assumeOutcome": false
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_DAMSEL_VICTIM": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_DAMSEL_VICTIM",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_DAMSEL_VICTIM"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_DAMSEL_VICTIM",
+        "research": "STR_CUISINE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HARDWARE_SHOPPING"
+      },
+      {
+        "type": "research",
+        "id": "STR_SCHOOLING_1"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_COUNSELLOR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_COUNSELLOR",
+        "assumption": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_COUNSELLOR",
+        "research": "STR_MEDICAL_SUPPLIES",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_COUNSELLOR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_COUNSELLOR",
+        "assumption": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_COUNSELLOR",
+        "research": "STR_SECTOWEED",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SECTOID_MEDIC": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SECTOID_MEDIC",
+        "assumption": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_SECTOID_MEDIC",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_MEDIC",
+        "research": "STR_CRACK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_THE_PHARMACIST"
+      },
+      {
+        "type": "research",
+        "id": "STR_MEDICINE"
+      },
+      {
+        "type": "research",
+        "id": "STR_GYM_ADVANCE"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SLAVE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SLAVE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SLAVE"
+      },
+      {
+        "type": "research",
+        "id": "STR_SLAVE_SOLDIERS"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_GUILD_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_GUILD_CORPSE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_GUILD_CORPSE"
+      },
+      {
+        "type": "research",
+        "id": "STR_SMITHING"
+      },
+      {
+        "type": "research",
+        "id": "STR_GUN_SHOPPING"
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_GENERAL_SUPPLIES"
+      },
+      {
+        "type": "research",
+        "id": "STR_PRIMITIVE_WEAPONS_2"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_SUPER_STAPLER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SUPER_STAPLER",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SUPER_STAPLER"
+      },
+      {
+        "type": "research",
+        "id": "STR_DURATHREAD_WORKING"
+      },
+      {
+        "type": "research",
+        "id": "STR_PIROMAN_ARMOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_EXPLORE_TUNNELS"
+      },
+      {
+        "type": "research",
+        "id": "STR_EXCAVATION"
+      },
+      {
+        "type": "research",
+        "id": "STR_DOGE_PROCUREMENT"
+      },
+      {
+        "type": "research",
+        "id": "STR_ANIMAL_TAMING"
+      },
+      {
+        "type": "research",
+        "id": "STR_BEAST_DEN"
+      },
+      {
+        "type": "research",
+        "id": "STR_GLADIATOR_TRAINING"
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "DEN"
+        ],
+        "funds": 25000,
+        "reason": "Conditional growth continuation STR_GLADIATOR_TRAINING",
+        "assumption": true
+      },
+      {
+        "type": "transform",
+        "soldier": "origin",
+        "transform": "STR_GLADIATOR_TRAINING"
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "MED"
+        ],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_SLEEPING_BEAUTY_PROJECT",
+        "assumption": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_COUNSELLOR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_COUNSELLOR",
+        "assumption": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_COUNSELLOR",
+        "research": "STR_ALIEN_HABITAT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_MED_BAY"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_SCIENTIST": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_SCIENTIST",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ACADEMY_SCIENTIST"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_SCIENTIST",
+        "research": "STR_VESSEL_LABSHIP_BLUEPRINT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_BUILDERS"
+      },
+      {
+        "type": "research",
+        "id": "STR_BASIC_INCENDIARIES"
+      },
+      {
+        "type": "research",
+        "id": "STR_FLINTLOCKS_PRODUCTION"
+      },
+      {
+        "type": "research",
+        "id": "STR_SCI_REP"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_SCIENTIST": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본·기지 기능: STR_ACADEMY_SCIENTIST",
+        "assumption": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_ACADEMY_SCIENTIST",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_SCIENTIST",
+        "research": "STR_WRENCH",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_STEAM_POWER"
+      },
+      {
+        "type": "research",
+        "id": "STR_WORKSHOP"
+      },
+      {
+        "type": "research",
+        "id": "STR_ENGINEER_PLUS"
+      },
+      {
+        "type": "research",
+        "id": "STR_PROTECTIVE_GEAR"
+      },
+      {
+        "type": "research",
+        "id": "STR_PATIENT_OUTFIT"
+      },
+      {
+        "type": "research",
+        "id": "STR_SLEEPING_BEAUTY_PROJECT"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_ALIEN_HABITAT": 1
+        },
+        "functions": [],
+        "funds": 1000,
+        "reason": "Conditional growth continuation STR_ASSIGN_STASIS_POD",
+        "assumption": true
+      },
+      {
+        "type": "transform",
+        "soldier": "origin",
+        "transform": "STR_ASSIGN_STASIS_POD"
+      },
+      {
+        "type": "research",
+        "id": "STR_NEPOTISM"
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 100000,
+        "reason": "Conditional growth continuation STR_NEPOTISM",
+        "assumption": true
+      }
+    ],
+    "repairChanges": [
+      {
+        "kind": "moved",
+        "id": "STR_RECRUIT_PEASANTS",
+        "from": 51,
+        "before": 1,
+        "reason": "initial-primary-research"
+      }
+    ],
+    "actualGameCertified": false,
+    "finalAdmission": false,
+    "completionUncertain": true,
+    "sourceIndexBlob": "0520f8e511e2496b7ad1358b99ac07f039981d14",
+    "scope": "DIRECT_PRIMARY_ROOT_REPAIR_CANDIDATE"
+  }
+};

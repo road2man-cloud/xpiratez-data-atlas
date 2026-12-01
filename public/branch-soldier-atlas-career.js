@@ -1,4 +1,5 @@
 import {yieldToBrowser} from './db-runtime.js';
+import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-root-1';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
@@ -113,7 +114,7 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
-const recordsFor=r=>[normalized?.rows?.[r.key],normalized?.carryover?.[r.key]].filter(v=>
+const recordsFor=r=>[normalized?.rows?.[r.key],directCareerMetadata===metadata?directCareerRows[r.key]:null,normalized?.carryover?.[r.key]].filter(v=>
  v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&
  JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind));
 const recordFor=r=>recordsFor(r)[0]||null;
