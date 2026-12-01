@@ -1,0 +1,85 @@
+{
+  "sourceGitBlob": "7310ac433080d7d29ea04d0da0d9a6be82703bdf",
+  "reference": "body500_F11_pir.gif",
+  "sourceSamplesArchive": "reports/sprite-face-atlas-uv.json",
+  "sourceEyeSamples": [
+    [
+      8,
+      12,
+      72,
+      4,
+      60
+    ],
+    [
+      13,
+      12,
+      72,
+      4,
+      60
+    ]
+  ],
+  "projection": {
+    "width": 23,
+    "height": 20,
+    "subpixels": 12,
+    "pixelsPerModelUnit": 52.5
+  },
+  "parameters": {
+    "x": -0.0085,
+    "z": 0.009000000000000001,
+    "depth": -0.006500000000000001,
+    "verticalScale": 1.8499999999999999,
+    "irisDepthOffset": -0.0015
+  },
+  "before": {
+    "eyeArea": 149,
+    "irisArea": 73,
+    "targetArea": 288,
+    "intersection": 42,
+    "irisIntersection": 7,
+    "offTarget": 107,
+    "eyeMaskIoU": 0.10632911392405063,
+    "irisMaskIoU": 0.01977401129943503,
+    "visibleSides": [
+      76,
+      73
+    ]
+  },
+  "after": {
+    "eyeArea": 266,
+    "irisArea": 130,
+    "targetArea": 288,
+    "intersection": 216,
+    "irisIntersection": 111,
+    "offTarget": 50,
+    "eyeMaskIoU": 0.6390532544378699,
+    "irisMaskIoU": 0.36156351791530944,
+    "visibleSides": [
+      138,
+      128
+    ]
+  },
+  "maximumVertexMovementModelUnits": 0.016702709368396365,
+  "evaluations": 84,
+  "modifiedEyeVertices": 20,
+  "eyeTriangles": 12,
+  "triangles": 190,
+  "vertices": 165,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 163340,
+  "atlasSize": [
+    64,
+    32
+  ],
+  "originalNonEyeBinaryPreserved": true,
+  "topologyAndSkinWeightsPreserved": true,
+  "previewMethod": "orthographic depth-tested material IDs, not native S2 or texture render",
+  "nativeS2Tested": false,
+  "limitations": [
+    "two source iris pixels only",
+    "sclera and interpolation are artistic estimates",
+    "side-view eyelid intersection not tested",
+    "old atlas retained as unused data"
+  ]
+}
