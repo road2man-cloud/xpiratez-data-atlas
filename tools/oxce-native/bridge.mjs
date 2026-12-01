@@ -127,9 +127,11 @@ export function appendNativeResearch(binary,target,data,session,{limit=1200,dept
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const [binary,mode,arg]=process.argv.slice(2);
  if(mode==='--smoke'){
-  const rules={SOURCE:{cost:1,needItem:true,neededItem:'SPECIMEN',getOneFree:['AWARD'],sequentialGetOneFree:true,unlocks:['GOAL']},AWARD:{cost:0,requires:['NEVER']},NEVER:{cost:1},GOAL:{cost:1,dependencies:['NEVER']},CLOSE:{cost:1,disables:['SOURCE']}};
+  const rules={SOURCE:{cost:1,needItem:true,neededItem:'SPECIMEN',getOneFree:['AWARD'],sequentialGetOneFree:true,unlocks:['GOAL']},AWARD:{cost:0,requires:['NEVER']},NEVER:{cost:1,needItem:true,neededItem:'MISSING_SPECIMEN'},GOAL:{cost:1,dependencies:['NEVER']},CLOSE:{cost:1,disables:['SOURCE']}};
+  // The dependency must really be unavailable; otherwise NEVER -> GOAL
+  // is a second valid route and does not exercise the unlock/free path.
   const out=runNative(binary,rules,{items:{SPECIMEN:1}},{target:'GOAL',limit:100,depth:2});
-  if(out.status!=='replayed'||out.steps.length!==2||out.steps[0].id!=='SOURCE'||out.steps[0].bonus!=='AWARD'||!out.researched.includes('GOAL'))throw Error('Native source regression failed: '+JSON.stringify(out));
+  if(out.status!=='replayed'||out.steps.length!==2||out.steps[0].id!=='SOURCE'||out.steps[0].bonus!=='AWARD'||!out.researched.includes('GOAL')||out.researched.includes('NEVER')||!out.researched.includes('AWARD'))throw Error('Native source regression failed: '+JSON.stringify(out));
   const itemRules={GIVER:{cost:1,spawnedItem:'SAMPLE'},GOAL:{cost:1,dependencies:['GIVER'],needItem:true,neededItem:'SAMPLE',destroyItem:true}};
   const itemSupply={SAMPLE:{exists:true,researchGrants:[{research:'GIVER',count:1}]}};
   const delivered=runNative(binary,itemRules,{}, {target:'GOAL',limit:100,depth:2,itemSupply});

@@ -414,6 +414,19 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
  maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET,now=Date.now,nativeBinary=null
 }={}){
  const rows={...pack.rows},attempts={...pack.seedExpansion?.attempts},started=now();
+ // Native search has its own retry history. An exhausted historical JS
+ // search does not exhaust a new engine or a new replayed campaign prefix.
+ // This is scheduling metadata only, never completion evidence.
+ const nativeRevision=nativeBinary?createHash('sha256').update('native-retry-v1:'+pack.sourceMetadataSha256)
+  .update(readFileSync(new URL('./oxce-native/research.cpp',import.meta.url)))
+  .update(readFileSync(new URL('./oxce-native/bridge.mjs',import.meta.url)))
+  .update(readFileSync(new URL('./oxce-native/savedgame-research.inc',import.meta.url)))
+  .update(readFileSync(new URL('./oxce-native/geoscape-research.inc',import.meta.url))).digest('hex'):null;
+ const priorNativeSearch=pack.seedExpansion?.nativeSearch;
+ const nativeAttempts=nativeRevision&&priorNativeSearch?.revision===nativeRevision?{...priorNativeSearch.attempts}:{};
+ const attemptKeys=id=>Array.isArray(nativeAttempts[id])?nativeAttempts[id]:[];
+ const nativeKey=steps=>nativeLedgerHash(steps).slice(0,24);
+ const untried=(id,steps)=>!attemptKeys(id).includes(nativeKey(steps));
  const priority=new Set((pack.attempts||[]).filter(x=>x.kind==='unresolved').map(x=>x.id));
  // Stored rows are not proof that the current engine still accepts them.
  // Repair an invalid existing direct seed only if no alternate prefix already
@@ -459,16 +472,24 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
  const priorityIds=new Set(pack.priorityTargets||[]),rank=(a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en');
  const urgent=missing.filter(id=>priorityIds.has(id)).sort((a,b)=>Number(/OGRE/.test(b))-Number(/OGRE/.test(a))||rank(a,b));
  const general=missing.filter(id=>!priorityIds.has(id)).sort(rank),queue=[];
- for(let i=0,j=0;i<urgent.length||j<general.length;){
-  if(i<urgent.length)queue.push(urgent[i++]);
-  for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
+ const nativeRetry=nativeBinary?missing.filter(id=>(attempts[id]?.tries||0)>=3).sort((a,b)=>
+  Number(b==='STR_OGRE_RECRUITMENT')-Number(a==='STR_OGRE_RECRUITMENT')||
+  attemptKeys(a).length-attemptKeys(b).length||Number(priorityIds.has(b))-Number(priorityIds.has(a))||rank(a,b)):[];
+ const queued=new Set(),enqueue=id=>{if(!queued.has(id)){queued.add(id);queue.push(id);}};
+ for(let i=0,j=0,k=0;i<urgent.length||j<general.length||k<nativeRetry.length;){
+  if(i<urgent.length)enqueue(urgent[i++]);
+  if(k<nativeRetry.length)enqueue(nativeRetry[k++]);
+  for(let n=0;n<3&&j<general.length;n++)enqueue(general[j++]);
  }
- let nativeTried=0,nativeAccepted=0,nativeGrantAccepted=0,nativeSalvaged=0;
+ let nativeTried=0,nativeAccepted=0,nativeGrantAccepted=0,nativeSalvaged=0,nativeRetried=0,nativeDuplicateSkipped=0;
  let nativeProgress=[];
  const nativeFailures={};
  const nativeBudget=24;
  function tryNative(id,session){
   if(!nativeBinary||nativeTried>=nativeBudget||now()-started>=maxMs)return null;
+  const prefix=session.history().map(row=>row.step);
+  if(!untried(id,prefix)){nativeDuplicateSkipped++;return null;}
+  nativeAttempts[id]=[...attemptKeys(id),nativeKey(prefix)].slice(-12);
   nativeTried++;
   const result=appendNativeResearch(nativeBinary,id,data,session,{limit:2400,depth:24,timeoutMs:Math.max(1,Math.min(3500,maxMs-(now()-started)))});
   const progress=result.ok?result:result.progress;
@@ -477,7 +498,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   return result;
  }
  function nativeFromPrefix(id,hints){
-  for(const {steps} of blockerPrefixCandidates(id,hints,livePack,data,maxActions).slice(0,3)){
+  for(const {steps} of blockerPrefixCandidates(id,hints,livePack,data,maxActions).filter(x=>untried(id,x.steps)).slice(0,3)){
    if(nativeTried>=nativeBudget||now()-started>=maxMs)return null;
    if(steps.some(step=>step?.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item))))continue;
    const session=newSession(data);
@@ -531,12 +552,16 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   const triedPrefixes=new Set(Array.isArray(prior.triedPrefixes)?prior.triedPrefixes:[]);
   const reasons=[...new Set([prior.reason,...(Array.isArray(prior.blockerReasons)?prior.blockerReasons:[])].filter(x=>typeof x==='string'&&x))].slice(0,4);
   const hints=reasons.join(' / ');
-  const novel=priorTries>=3&&blockerPrefixCandidates(id,hints,livePack,data).some(x=>!triedPrefixes.has(x.key));
-  // Three cold searches remain the limit. New complete prefixes can still
-  // unlock the target without restarting that exhausted cold search.
-  if(priorTries>=3&&!novel)continue;
+  const prefixes=priorTries>=3?blockerPrefixCandidates(id,hints,livePack,data,maxActions):[];
+  const novel=prefixes.some(x=>!triedPrefixes.has(x.key));
+  const nativeNovel=!!(nativeBinary&&nativeTried<nativeBudget&&(untried(id,[])||prefixes.some(x=>untried(id,x.steps))));
+  // A changed engine or a new prefix can retry a previously exhausted
+  // target without repeatedly running the same cold JS search.
+  if(priorTries>=3&&!novel&&!nativeNovel)continue;
   tried++;
-  const tries=priorTries+1;
+  const nativeOnly=priorTries>=3&&!novel;
+  const tries=priorTries+(nativeOnly?0:1);
+  if(nativeOnly)nativeRetried++;
   const remember=(reason)=>({tries,kind:'unresolved',reason:String(reason||'bounded-search').slice(0,240),
    blockerReasons:[...new Set([String(reason||'bounded-search').slice(0,240),...reasons])].slice(0,4),
    triedPrefixes:[...triedPrefixes].slice(-48)});
@@ -560,6 +585,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    }
    // Publish native progress before JS fallback so the same batch can reuse it.
    saveNativeIntermediate(id);
+   if(!route&&nativeOnly){attempts[id]=remember(prior.reason);continue;}
    if(!route&&prior.kind==='unresolved')route=continueBlocker(hints);
    // Fresh targets can also reuse an existing source-declared gate; reserve
    // the main cold search budget by trying only one continuation first.
@@ -602,7 +628,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]=remember(e?.message||e);}
  }
- return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,nativeGrantAccepted,nativeSalvaged,nativeFailures,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts,...(nativeRevision?{nativeSearch:{revision:nativeRevision,attempts:nativeAttempts}}:{})}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,nativeGrantAccepted,nativeSalvaged,nativeRetried,nativeDuplicateSkipped,nativeFailures,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -1097,7 +1123,7 @@ async function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeSalvaged:expanded.nativeSalvaged,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeSalvaged:expanded.nativeSalvaged,nativeRetried:expanded.nativeRetried,nativeDuplicateSkipped:expanded.nativeDuplicateSkipped,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
