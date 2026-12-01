@@ -83,3 +83,7 @@ node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb
 ## Shared head: volumetric hair lock candidate
 
 `output/F11_SHARED_HEAD_V78_SPRITE_LOCK_VOLUME.glb` extends the sprite hair atlas model by adding tapered back and edge geometry to the three previously planar disconnected hair locks. Original front vertex positions, skin weights, all texture bytes and non-hair buffers are retained. Each added lock shell has 12 triangles and is closed after positional welding; the full head is not claimed watertight. Total 220 triangles, 237 stored vertices, 63 joints, 71,276 bytes. The thickness is an artistic estimate; cap overlap, actual rendering and native S2 import remain untested. This is a head-only geometry candidate; the prior HAIR_ATLAS asset remains the lower-poly fallback. See `reports/sprite-hair-lock-volume.json`. No new production script.
+
+## Shared head: rigged neck adapter candidate
+
+`output/F11_SHARED_HEAD_V78_SPRITE_NECK_ADAPTER.glb` adds 40 triangles and 33 stored vertices using the V25 neck end rings, tapered middle ring and upper cap. 260 triangles, 270 vertices, 63 joints, 74,324 bytes. Existing head binary preserved. Eight intentional lower boundary edges; zero nonmanifold or inconsistent winding edges in adapter. Neck/Head weights: lower 100/0, middle 65/35, upper 0/100. Separate adapter, not welded to face. Remove old neck before assembly. Rendering and S2 untested. See `reports/shared-head-neck-adapter.json`. No new production script.

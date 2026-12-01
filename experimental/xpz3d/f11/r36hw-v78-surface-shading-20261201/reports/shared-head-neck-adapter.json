@@ -1,0 +1,39 @@
+{
+  "output": "F11_SHARED_HEAD_V78_SPRITE_NECK_ADAPTER.glb",
+  "outputGitBlob": "adf515e95640307d433d97a8c30b2f72bc7ae0e5",
+  "sourceHeadBlob": "8991b6e1854473aef1f0ae5c9c735af81f6b7865",
+  "referenceClothedBlob": "95735c8fdbbde6fceaee168d5cff513794e94160",
+  "referenceNeck": "skin primitive vertices 32..47",
+  "bytes": 74324,
+  "triangles": 260,
+  "storedVertices": 270,
+  "joints": 63,
+  "addedTriangles": 40,
+  "addedVertices": 33,
+  "neckBoundaryEdges": 8,
+  "nonManifoldEdges": 0,
+  "inconsistentWindingEdges": 0,
+  "originalBinPreserved": true,
+  "weights": {
+    "lower": [
+      1,
+      0
+    ],
+    "middle": [
+      0.65,
+      0.35
+    ],
+    "upper": [
+      0,
+      1
+    ],
+    "order": [
+      "Neck",
+      "Head"
+    ]
+  },
+  "headWelded": false,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": "Separate capped upper adapter, open lower interface. Remove previous neck before assembly; overlap, animation and color match untested."
+}
