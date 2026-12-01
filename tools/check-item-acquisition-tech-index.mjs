@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createLegacyItemTechAdapter,legacyAcquisitionResearchGroup} from '../public/items/acquisition-tech-adapter.js';
+import {createLegacyItemTechAdapter,legacyAcquisitionResearchGroup,legacyEventResearchGroup} from '../public/items/acquisition-tech-adapter.js';
 
 const items=JSON.parse(fs.readFileSync('public/items/acquisition-index.json','utf8'));
 const research=JSON.parse(fs.readFileSync('public/research/acquisition-index.json','utf8'));
@@ -296,3 +296,18 @@ assert(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
  {items:{X:{costBuy:1,requires:['A'],requiresBuy:['MISSING']}}},{topics:{A:{}}}).error);
 assert.deepEqual(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
  {items:{X:{costBuy:1,requires:['A'],requiresBuy:['A','B']}}},{topics:{A:{},B:{}}}).ids,['A','B']);
+
+// Selected event script: retain negative gates and every weight bucket.
+{
+ const script={conditions:{firstMonth:1,lastMonth:8},triggerMaps:{researchTriggers:[{id:'A',value:true},{id:'B',value:false}]},
+ eventWeights:[{bucket:'0',entries:[{eventId:'E',weight:1}]},{bucket:'2',entries:[{eventId:'OTHER',weight:1}]},{bucket:'5',entries:[{eventId:'E',weight:3}]}]};
+ const index={events:{E:{scripts:[script]}}},research={topics:{A:{},B:{}}};
+ const node={sourceKind:'event-script',event:'E',scriptIndex:0};
+ const group=legacyEventResearchGroup(node,index,research);
+ assert.deepEqual(group.ids,['A']);assert.deepEqual(group.blocked,['B']);
+ assert.deepEqual(group.eventWindow.monthWeights,[{month:0,weight:1},{month:2,weight:0},{month:5,weight:3}]);
+ assert.equal(group.eventWindow.executionOdds,null);
+ assert(legacyEventResearchGroup(node,index,{topics:{A:{}}}).error);
+ assert(legacyEventResearchGroup({...node,scriptIndex:1},index,research).error);
+ assert.deepEqual(legacyAcquisitionResearchGroup(node,index,research),group);
+}

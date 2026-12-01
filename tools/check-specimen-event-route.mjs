@@ -11,3 +11,9 @@ assert.equal(earliestSpecimenEventMonth({mode:'weighted',monthWeights:[{month:5,
 assert.equal(earliestSpecimenEventMonth({mode:'weighted',lastMonth:4,monthWeights:[{month:5,weight:10}]},0),null);
 assert.equal(earliestSpecimenEventMonth({executionOdds:0},0),null);
 console.log('PASS exact fixed reward event and month candidates');
+
+// Absent executionOdds is not an explicit zero. normalizeMilestoneWindow
+// retains unknown values as null.
+assert.equal(earliestSpecimenEventMonth({firstMonth:2,lastMonth:3,executionOdds:null},0),2);
+assert.equal(earliestSpecimenEventMonth({firstMonth:2,lastMonth:3,executionOdds:0},0),null);
+assert.equal(earliestSpecimenEventMonth({mode:'weighted',executionOdds:null,monthWeights:[{month:0,weight:1},{month:2,weight:0},{month:5,weight:3}]},3),5);

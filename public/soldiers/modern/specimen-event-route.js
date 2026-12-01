@@ -38,7 +38,7 @@ export function fixedSpecimenEventRoutes(data,item){
 }
 
 export function earliestSpecimenEventMonth(script,current){
- if(!Number.isSafeInteger(current)||current<0||Number(script.executionOdds)===0)return null;
+ if(!Number.isSafeInteger(current)||current<0||script.executionOdds!=null&&Number(script.executionOdds)===0)return null;
  const first=script.firstMonth==null?0:Number(script.firstMonth),last=script.lastMonth==null?-1:Number(script.lastMonth);
  if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))return null;
  let month=Math.max(current,first,0);
