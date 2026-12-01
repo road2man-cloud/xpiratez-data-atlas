@@ -311,3 +311,17 @@ assert.deepEqual(legacyAcquisitionResearchGroup({sourceKind:'buy',owner:'X'},
  assert(legacyEventResearchGroup({...node,scriptIndex:1},index,research).error);
  assert.deepEqual(legacyAcquisitionResearchGroup(node,index,research),group);
 }
+
+
+// Weighted and one-time selection alternatives stay separate; their
+// prerequisite lists are never merged into a fabricated month-only route.
+{
+ const node={sourceKind:'event-script',event:'E',scriptIndex:0};
+ const script={eventWeights:[{bucket:'3',entries:[{eventId:'E',weight:2}]}],
+ oneTimeRandomEvents:{entries:[{eventId:'E',weight:1}]},oneTimeSequentialEvents:['PRE1','PRE2','E']};
+ const group=legacyEventResearchGroup(node,{events:{E:{scripts:[script]}}},{topics:{}});
+ assert.deepEqual(group.eventAlternatives.map(x=>x.eventWindow.mode),['weighted','oneTimeRandom','oneTimeSequential']);
+ assert.equal(group.eventWindow.mode,'weighted');
+ assert.deepEqual(group.eventAlternatives[2].eventWindow.oneTimeEarlier,['PRE1','PRE2']);
+ assert.equal(group.eventAlternatives[2].eventWindow.eventId,'E');
+}

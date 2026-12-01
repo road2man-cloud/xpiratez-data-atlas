@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {prepareForwardData,produceLogicalResearchRoute,continueLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
+import {milestoneEventSequence,prepareForwardData,produceLogicalResearchRoute,continueLogicalResearchRoute,produceLogicalResearchGroups,replayLogicalResearchRoute,repairLogicalResearchRoute,researchTimelineRows,researchOrderVariants} from '../public/soldiers/modern/logical-research-route.js';
 const modern=JSON.parse(gunzipSync(readFileSync(new URL('../public/data/soldiers-modern-index.json.gz',import.meta.url))));
 const catalog=JSON.parse(readFileSync(new URL('../public/data/soldier-source-catalog.json',import.meta.url),'utf8'));
 const data=prepareForwardData(modern,catalog);
@@ -595,4 +595,15 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  assert(!failed.ok);assert.deepEqual(current.exportRoute(),original);
  const already=continueLogicalResearchRoute(r.session,d,'GOAL',{maxAttempts:100,maxChoiceRetries:0});
  assert(already.ok);assert.equal(already.appended,0);
+}
+
+
+// An event eligibility checkpoint cannot invent earlier occurrences.
+{
+ const window={eventId:'E',mode:'oneTimeSequential',oneTimeEarlier:['PRE1','PRE2']};
+ assert(!milestoneEventSequence({},window).ok);
+ assert.deepEqual(milestoneEventSequence({generatedEvents:{PRE1:1}},window).missing,['PRE2']);
+ assert(milestoneEventSequence({generatedEvents:{PRE1:1,PRE2:1}},window).ok);
+ assert(!milestoneEventSequence({generatedEvents:{PRE1:1,PRE2:1,E:1}},window).ok);
+ assert(milestoneEventSequence({generatedEvents:{E:1}},{mode:'weighted',eventId:'E'}).ok);
 }
