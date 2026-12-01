@@ -26,6 +26,10 @@ export const directCareerRows = {
         "id": "STR_RECRUIT_PEASANTS"
       },
       {
+        "type": "research",
+        "id": "STR_UBER_WHEAT"
+      },
+      {
         "type": "eventResearch",
         "event": "STR_CAPTAIN_PERSONALITY_TEST",
         "script": "STR_CAPTAIN_PERSONALITY_TEST",
@@ -314,10 +318,6 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_ALIEN_ORIGINS"
-      },
-      {
-        "type": "research",
-        "id": "STR_UBER_WHEAT"
       },
       {
         "type": "externalInputs",
@@ -805,6 +805,26 @@ export const directCareerRows = {
         "funds": 100000,
         "reason": "Conditional growth continuation STR_NEPOTISM",
         "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_TIGER_TRANSPORT"
+      },
+      {
+        "type": "research",
+        "id": "STR_CADILLAC"
+      },
+      {
+        "type": "research",
+        "id": "STR_BIG_BIRD"
+      },
+      {
+        "type": "research",
+        "id": "STR_EXPEDITIONS"
+      },
+      {
+        "type": "research",
+        "id": "STR_QUESTION_OF_DRILL"
       }
     ],
     "repairChanges": [
@@ -814,12 +834,66 @@ export const directCareerRows = {
         "from": 51,
         "before": 1,
         "reason": "initial-primary-research"
+      },
+      {
+        "kind": "moved",
+        "id": "STR_UBER_WHEAT",
+        "from": 52,
+        "before": 1,
+        "reason": "root-replayed-after-peasant-research"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CONTACT_TIGER_TRANSPORT",
+        "reason": "source-bound-forward-extension",
+        "sourceNode": 5
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CADILLAC",
+        "reason": "source-bound-forward-extension",
+        "sourceNode": 6
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BIG_BIRD",
+        "reason": "source-bound-forward-extension",
+        "sourceNode": 7
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_EXPEDITIONS",
+        "reason": "source-bound-forward-extension",
+        "sourceNode": 18
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_QUESTION_OF_DRILL",
+        "reason": "source-bound-forward-extension",
+        "sourceNode": 21
       }
     ],
     "actualGameCertified": false,
     "finalAdmission": false,
     "completionUncertain": true,
     "sourceIndexBlob": "0520f8e511e2496b7ad1358b99ac07f039981d14",
-    "scope": "DIRECT_PRIMARY_ROOT_REPAIR_CANDIDATE"
+    "scope": "DIRECT_PRIMARY_ROOT_REPAIR_AND_FORWARD_EXTENSION_CANDIDATE",
+    "extensionEvidence": {
+      "sourcePath": "public/research-v2/forward/generated/root-routes-batch-004.json",
+      "sourceBlob": "cb6849d17a77d6c4d9e7e4f59413f1857e3c82d9",
+      "root": "STR_RECRUIT_PEASANTS",
+      "nodes": [
+        1,
+        5,
+        6,
+        7,
+        18,
+        21
+      ],
+      "sourceRulePath": "public/data/choice-research-gates.json",
+      "sourceRuleBlob": "b100b757c1dfd7430e153b50ac133016b2f55514",
+      "fullCareerReplayVerified": false,
+      "actualGameCertified": false
+    }
   }
 };

@@ -1,5 +1,5 @@
 import {yieldToBrowser} from './db-runtime.js';
-import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-root-1';
+import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-forward-2';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
@@ -114,7 +114,7 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
-const recordsFor=r=>[normalized?.rows?.[r.key],directCareerMetadata===metadata?directCareerRows[r.key]:null,normalized?.carryover?.[r.key]].filter(v=>
+const recordsFor=r=>[directCareerMetadata===metadata?directCareerRows[r.key]:null,normalized?.rows?.[r.key],normalized?.carryover?.[r.key]].filter(v=>
  v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&
  JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind));
 const recordFor=r=>recordsFor(r)[0]||null;
@@ -364,6 +364,14 @@ async function showResearch(r){
  const {result,status}=await tracker.resolve(r);
  if(token!==dialogToken)return;
  content.replaceChildren();chronologyNotice(content,status);
+ // Starting-country recruits are event rewards, not the ordinary recruitment research.
+ const profile=profiles.get(r.origin),startScript=profile?.acquisitionEventScripts?.find(s=>s.firstMonth===0&&s.lastMonth===0&&!(s.researchPositive||[]).length);
+ if(profile?.sourceId?.startsWith('STR_START_COUNTRY_')&&startScript&&!(profile.requires||[]).length){
+  const note=el('p','출생처: 게임 시작 0개월 국가 이벤트의 대원 직접 지급 (선행 연구 없음). 일반 대원 모집 연구 STR_RECRUITMENT와 별개입니다. 해당 국가에 기지가 있어야 하며 실제 지급 시각은 미확인입니다.','small');
+  note.dataset.startCountryRecruit='true';content.append(note);
+ }
+ const firstLab=result?.history?.find(h=>h.step?.type==='research');
+ if(firstLab)content.append(el('p','기록된 첫 수동 연구: '+name(firstLab.step.id)+' ('+firstLab.step.id+'). 출생·이벤트 지급·자동 연구의 행동 번호와 별개입니다.','small'));
  const host=el('section');content.append(host);
  renderLogicalResearchRoute(host,result,name,modern.researchRules);
  if(status.kind==='replayed'||status.kind==='repaired'){
