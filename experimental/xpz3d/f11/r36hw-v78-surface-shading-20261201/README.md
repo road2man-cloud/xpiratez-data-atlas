@@ -17,3 +17,11 @@ node source/extract-shared-head.cjs output/R36HW_F11_V78_SURFACE_SHADING_2098.gl
 ```
 
 190 triangles, 146 stored vertices, 96,508 bytes. See `reports/shared-head.json`. The extracted buffer view bytes were compared to the source; native S2 import, visual render and sprite matching remain untested.
+
+## Sprite-reference shared head palette
+
+`output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb` is a material-only, standalone head variant for clothed F11 characters. It uses measured face and eye colors from the supplied sprite head; green hair and all binary mesh/rig/texture data are unchanged. See `reports/head-palette-profile.json` for sampling masks and `reports/head-palette-build.json` for results. The two-pixel eye sample is tentative. Visual match and S2 import are untested.
+
+```sh
+node source/apply-head-palette.cjs output/F11_SHARED_HEAD_V78.glb reports/head-palette-profile.json output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb reports/head-palette-build.json
+```

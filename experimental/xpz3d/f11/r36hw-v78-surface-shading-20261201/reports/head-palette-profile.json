@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "sourceSprite": "body500_F11_pir.gif",
+  "sampleCoordinates": "zero-based, half-open pixel rectangles in original 320x200 image",
+  "face": {
+    "box": [
+      74,
+      49,
+      86,
+      59
+    ],
+    "filter": "80<=R<=168, R>G>B, B>=12, alpha>0",
+    "count": 62,
+    "medianSRGB": [
+      124,
+      80,
+      36
+    ],
+    "chromaBlend": 0.65,
+    "luminanceMultiplier": 0.85
+  },
+  "hair": {
+    "box": [
+      72,
+      41,
+      89,
+      49
+    ],
+    "filter": "G>R>B, G<150, alpha>0",
+    "count": 87,
+    "medianSRGB": [
+      16,
+      68,
+      4
+    ],
+    "action": "retain existing green strand atlas without tint"
+  },
+  "eye": {
+    "box": [
+      74,
+      49,
+      86,
+      59
+    ],
+    "filter": "R>G, B>G, B>=50, G<=12, alpha>0",
+    "count": 2,
+    "medianSRGB": [
+      72,
+      4,
+      60
+    ],
+    "tintBlend": 0.35,
+    "note": "tentative accent; low pixel count"
+  },
+  "scope": "standalone head component for clothed character variants; no body"
+}

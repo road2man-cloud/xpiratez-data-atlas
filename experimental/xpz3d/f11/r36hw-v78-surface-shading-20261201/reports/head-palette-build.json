@@ -1,0 +1,42 @@
+{
+  "sourceHeadBlob": "8c7c62f1424fef1821badd0ec6fb4892b60600be",
+  "triangles": 190,
+  "vertices": 146,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 96696,
+  "face": {
+    "before": [
+      0.5888291448354721,
+      0.4102761447429657,
+      0.2745111510157585,
+      1
+    ],
+    "after": [
+      0.656211,
+      0.31351,
+      0.123771,
+      1
+    ]
+  },
+  "eye": {
+    "before": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "after": [
+      1,
+      0.656557,
+      0.894049,
+      1
+    ]
+  },
+  "hair": "unchanged",
+  "binaryBufferByteIdentical": true,
+  "geometryModified": false,
+  "bodyPrimitives": 0,
+  "renderTested": false,
+  "s2ImportTested": false
+}
