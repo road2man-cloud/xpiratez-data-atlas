@@ -1,5 +1,5 @@
 import {renderLogicalResearchRoute} from '../../soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2';
-import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-four-root-5';
+import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/research-root-tree.mjs?v=20261202-candidate-browser-1';
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
@@ -29,6 +29,35 @@ export function validateRootPack(pack,data){
   }
   return pack;
 }
+// Candidate packs are action plans, not observed discoveries.
+const candidateTrees=new WeakSet();
+export function validateManualCandidatePack(pack,data){
+  if(pack?.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||
+    !equal(pack.sourceHashes,data.meta.source.rules)||pack.engineRevision!=='manual-classless-captain-candidate-v1'||
+    pack.actualGameCertified!==false||pack.exhaustive!==false||!Array.isArray(pack.roots)||!pack.roots.length)
+    throw Error('수동 후보 출처 또는 형식 불일치');
+  const rules=data.researchRules,roots=new Set();
+  const trees=pack.roots.map(tree=>{
+    if(tree.rootStatus!=='candidate'||typeof tree.root?.id!=='string'||roots.has(tree.root.id)||
+      !Array.isArray(tree.prelude)||tree.prelude.length||!Array.isArray(tree.nodes)||!tree.nodes.length)
+      throw Error('수동 후보 시작 조건 오류');
+    roots.add(tree.root.id);
+    const nodes=tree.nodes.map((n,i)=>{
+      const step=n.step,id=step?.type==='research'?step.id:step?.research;
+      if(n.id!==i||typeof id!=='string'||!Object.hasOwn(rules,id)||n.trace!==undefined||n.choices!==undefined||
+        (step?.type==='research'?Object.keys(step).some(k=>!['type','id'].includes(k)):
+          step?.type!=='eventResearch'||typeof step.event!=='string'||!step.event||typeof step.script!=='string'||!step.script||
+          step.assumeOutcome!==true||Object.keys(step).some(k=>!['type','event','script','research','assumeOutcome'].includes(k)))||
+        (i===0?n.parent!==null||n.depth!==1||id!==tree.root.id:
+          !Number.isInteger(n.parent)||n.parent<0||n.parent>=i||n.depth!==tree.nodes[n.parent].depth+1))
+        throw Error('수동 후보 노드 구조 오류: '+tree.root.id+' #'+i);
+      return {...n,conditional:true,choices:[]};
+    });
+    for(const n of nodes)if(n.parent!==null)nodes[n.parent].choices.push({step:n.step,status:'candidate',child:n.id});
+    const result={...tree,nodes};candidateTrees.add(result);return result;
+  });
+  return {...pack,roots:trees};
+}
 export function rootNodePath(tree,id){
   if(!Number.isInteger(id)||!tree.nodes[id])throw Error('연구 노드 없음');
   const result=[];
@@ -51,7 +80,7 @@ export function replayRootNode(data,newSession,tree,id){
   }
   for(const n of path){
     const r=session.append(n.step);
-    if(!r.ok||!equal(r.trace,n.trace))throw Error('노드 #'+n.id+' 재생/저장 기록 불일치: '+(r.reason||'trace mismatch'));
+    if(!r.ok||(!candidateTrees.has(tree)&&!equal(r.trace,n.trace)))throw Error('노드 #'+n.id+(candidateTrees.has(tree)?' 후보 재생 실패: ':' 재생/저장 기록 불일치: ')+(r.reason||'trace mismatch'));
   }
   return session;
 }
@@ -69,6 +98,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   const unifiedHost=el(host,'section');
   const sources=field(host,'생산 묶음','select');
   opt(sources,'four-roots','초기 4개 통합 · 일반 + SHOP 조건부');
+  opt(sources,'root-routes-captain-classless-manual-001.json','선장 인성 검사 · 수동 연구경로 후보 (재생 필요)');
   opt(sources,'root-routes-fixed-specimen-001.json','고정 보상 표본 대체 경로 · 12노드');
   opt(sources,'root-routes-event-independent-001.json','독립 이벤트 복구 경로 · 11노드');
   opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
@@ -100,13 +130,13 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
       if(!tree||nodeSelect.value==='')throw Error('노드를 선택하세요.');
       const next=replayRootNode(data,newSession,tree,id);
       const accepted=onReplay(next,tree,id);
-      if(accepted!==false)status.textContent='출처 및 전 단계 재생 일치 · '+label(tree.root.id)+' #'+id+' (게임 인증 아님)';
+      if(accepted!==false)status.textContent=(candidateTrees.has(tree)?'현재 모형의 후보 단계 재생 성공 · 저장 인증 없음':'출처 및 전 단계 재생 일치')+' · '+label(tree.root.id)+' #'+id+' (게임 인증 아님)';
     }catch(e){status.textContent='경로 재생 거부: '+e.message;}
   });
   let pack=null,ticket=0;
   const currentTree=()=>pack?.roots.find(r=>r.root.id===rootSelect.value);
   const isHeld=(tree,id)=>geographyForTree(tree)[id]?.kind==='unresolved';
-  const stateText={produced:'생산됨',pending:'미탐색',equivalent:'동등 상태',rejected:'재생 거부'};
+  const stateText={candidate:'수동 후보 · 저장 재생 기록 없음',produced:'생산됨',pending:'미탐색',equivalent:'동등 상태',rejected:'재생 거부'};
   const specimenRows=()=>Array.isArray(pack?.specimenRoutes)?pack.specimenRoutes:[];
   const specimenKind=k=>({manufacture:'제조 기반','manufacture-with-external-ingredients':'외부 재료 + 제조','external-assumption':'표본 외부 입수 가정'}[k]||k);
   function fillSpecimens(){
@@ -130,14 +160,14 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     renderProducedRootChoices(treeView,pack,rootSelect.value,id,jump,name,{isHeld:node=>isHeld(tree,node),showHeld:showHeld.checked,onPending:(parent,choice)=>runPending(tree,parent,choice)});
     if(!tree)return;
     const counts={};for(const x of tree.nodes)for(const c of x.choices)counts[c.status]=(counts[c.status]||0)+1;
-    stats.textContent=label(tree.root.id)+' · '+(tree.rootStatus==='blocked-root'?'시작 조건 미충족':tree.rootStatus==='produced'?'생산됨':'미생산')+
+    stats.textContent=label(tree.root.id)+' · '+(tree.rootStatus==='blocked-root'?'시작 조건 미충족':tree.rootStatus==='produced'?'생산됨':candidateTrees.has(tree)?'수동 후보 (미인증)':'미생산')+
       ' · '+tree.nodes.length+'노드 · 미탐색 '+(counts.pending||0)+' · 동등 '+(counts.equivalent||0)+' · 거부 '+(counts.rejected||0);
     const withheld=geographyForTree(tree).filter(g=>g.kind==='unresolved').length;
     if(withheld)el(detail,'p','시작 지리 양립 미입증 '+withheld+'노드 · 기본 목록 제외 · 실제 불가능 판정 아님');
     if(tree.root.missing?.functions?.length)el(detail,'p','시작 필요 기지 기능: '+tree.root.missing.functions.join(', '));
     if(tree.prelude.length)el(detail,'p','시작 가정: '+tree.prelude.map(stepText).join(' / '));
     if(!n){el(detail,'p',tree.nodes.length?'검색에 해당하는 노드가 없습니다.':'아직 생산된 경로가 없습니다.');return;}
-    el(detail,'h3','선택 경로 · '+n.depth+'단계 · 활성 연구 '+n.activeCount+'개'+(n.conditional?' · 조건부':'')+(n.pendingFree?' · 무료 지급 처리 대기':''));
+    el(detail,'h3','선택 경로 · '+n.depth+'단계'+(candidateTrees.has(tree)?' · 수동 후보 · 저장 활성 연구 수 없음':' · 활성 연구 '+n.activeCount+'개')+(n.conditional?' · 조건부':'')+(n.pendingFree?' · 무료 지급 처리 대기':''));
     if(held)el(detail,'p','재생 보류: '+geographyForTree(tree)[id].events.join(' / ')+' — 독립 시작 경로가 필요합니다.');
     const specimen=specimenRows().find(t=>t.root===tree.root.id&&t.end===id);
     if(specimen){
@@ -163,6 +193,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     const history=el(detail,'section');
     try{
       const verified=replayRootNode(data,newSession,tree,id);
+      if(candidateTrees.has(tree))el(history,'p','현재 조건부 모형에서 재생한 이력입니다. 저장된 성공 경로나 실제 게임 인증이 아닙니다.');
       renderLogicalResearchRoute(history,{kind:verified.current().pendingFree?'unresolved':'conditional-replayed',history:verified.chronologicalHistory?.()||verified.history(),reason:verified.current().pendingFree?'무료 연구 지급 처리 대기: '+verified.current().pendingFree.source:null},name,data.researchRules);
     }catch(error){
       replay.disabled=true;
@@ -173,7 +204,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     const list=el(detail,'div');list.className='root-choices';
     for(const c of n.choices){
       const row=el(list,'div',stepText(c.step)+' · '+stateText[c.status]);
-      if(c.status==='produced')btn(row,'후속 노드 보기',()=>jump(c.child));
+      if(c.status==='produced'||c.status==='candidate')btn(row,c.status==='candidate'?'후속 후보 보기':'후속 노드 보기',()=>jump(c.child));
       if(c.status==='equivalent')btn(row,'동등 상태의 별도 경로 보기',()=>jump(c.equivalentTo));
       if(c.status==='pending'&&!held)btn(row,'이 분기 순방향 재생',()=>runPending(tree,id,c));
     }
@@ -189,7 +220,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   function jump(id){search.value='';if(isHeld(currentTree(),id))showHeld.checked=true;fillNodes(id);}
   function fillNodes(preferred){
     const tree=currentTree(),q=search.value.trim().toLocaleLowerCase('ko');nodeSelect.replaceChildren();
-    const hits=(tree?.nodes||[]).filter(n=>(showHeld.checked||!isHeld(tree,n.id))&&(!q||[n.step.id,n.step.research,...n.trace.added].filter(Boolean).some(id=>(id+' '+name(id)).toLocaleLowerCase('ko').includes(q))));
+    const hits=(tree?.nodes||[]).filter(n=>(showHeld.checked||!isHeld(tree,n.id))&&(!q||[n.step.id,n.step.research,...(n.trace?.added||[])].filter(Boolean).some(id=>(id+' '+name(id)).toLocaleLowerCase('ko').includes(q))));
     if(!hits.length)opt(nodeSelect,'','일치 노드 없음');
     for(const n of hits)opt(nodeSelect,n.id,'#'+n.id+' · '+n.depth+'단계 · '+stepText(n.step)+(isHeld(tree,n.id)?' · 지리 미해결':n.conditional?' · 조건부':''));
     if(hits.some(n=>n.id===preferred))nodeSelect.value=String(preferred);
@@ -198,18 +229,26 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   async function load(promise,source,selection=null){
     const mine=++ticket;status.textContent='생산 묶음 불러오는 중: '+source;
     try{
-      const candidate=validateRootPack(await promise,data);
+      const raw=await promise;
+      const manual=raw?.engineRevision==='manual-classless-captain-candidate-v1';
+      const candidate=manual?validateManualCandidatePack(raw,data):validateRootPack(raw,data);
       if(mine!==ticket)return;
-      if(selection){
+      if(selection?.candidateResearch){
+        if(!manual)throw Error('수동 후보 묶음 필요');
+        const t=candidate.roots.find(r=>r.nodes.some(n=>(n.step.id||n.step.research)===selection.candidateResearch));
+        const n=t?.nodes.find(n=>(n.step.id||n.step.research)===selection.candidateResearch);
+        if(!n||isHeld(t,n.id))throw Error('수동 후보 목표 없음 또는 보류됨');
+        selection={root:t.root.id,node:n.id};
+      }else if(selection){
         const t=candidate.roots.find(r=>r.root.id===selection.root),n=t?.nodes[selection.node];
-        if(!n||!n.trace.added.includes(selection.research)||isHeld(t,selection.node))throw Error('통합 인덱스 대상이 원본과 불일치하거나 보류됨');
+        if(manual||!n||!n.trace.added.includes(selection.research)||isHeld(t,selection.node))throw Error('통합 인덱스 대상이 원본과 불일치하거나 보류됨');
       }
       pack=candidate;rootSelect.replaceChildren();search.value='';showHeld.checked=false;
       for(const id of [...new Set([...START_ROOTS,...pack.roots.map(r=>r.root.id)])]){const r=pack.roots.find(x=>x.root.id===id);opt(rootSelect,id,label(id)+' ('+(r?r.nodes.length+'노드':'이 묶음 미생산')+')');}
       const first=pack.roots.find(r=>r.nodes.length);
       if(selection)rootSelect.value=selection.root;else if(first)rootSelect.value=first.root.id;
       controls.hidden=false;fillSpecimens();fillNodes(selection?.node);
-      status.textContent=source+' · '+pack.roots.reduce((a,r)=>a+r.nodes.length,0)+'노드 · 생산기 '+(pack.engineRevision||'미표기')+' · 미완결 데이터';
+      status.textContent=source+' · '+pack.roots.reduce((a,r)=>a+r.nodes.length,0)+'노드'+(manual?' · 수동 후보 · 저장 재생 기록 없음':' · 생산기 '+(pack.engineRevision||'미표기'))+' · 미완결 데이터';
     }catch(e){if(mine===ticket)status.textContent='불러오기 실패: '+e.message+(pack?' · 이전 묶음 유지':'');}
   }
   const getPack=file=>fetch('./generated/'+file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' · '+file);return r.json();});
@@ -232,5 +271,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     if(![...sources.options].some(o=>o.value===hit.pack)){status.textContent='선택 묶음은 지원하지 않습니다.';return;}
     sources.value=hit.pack;loadSelected({...hit,research});
   }});
-  loadSelected();
+  const candidateResearch=new URL(location.href).searchParams.get('candidate');
+  if(candidateResearch){sources.value='root-routes-captain-classless-manual-001.json';loadSelected({candidateResearch});}
+  else loadSelected();
 }

@@ -234,9 +234,10 @@ export function renderProducedRootChoices(host,pack,rootId,selected,onSelect,nam
   const n=tree.nodes[id];if(!n||(!showHeld&&isHeld(id)))return;
   const li=make(p,'li');li.dataset.rootNode=String(id);
   const b=make(li,'button','#'+id+' '+nodeLabel(n)+(isHeld(id)?' · 지리 미해결':n.conditional?' · 조건부':''));b.type='button';b.onclick=()=>onSelect(id);if(id===selected)b.setAttribute('aria-current','true');
-  const children=arr(n.choices).filter(c=>c.status==='produced'&&tree.nodes[c.child]?.parent===id);
-  const remaining=arr(n.choices).filter(c=>c.status!=='produced');
-  if(children.length){const d=make(li,'details');d.open=id===0||id===selected||containsSelected(id);make(d,'summary','재생 생산 분기 '+children.length+'개');const ul=make(d,'ul');for(const c of children)draw(ul,c.child);}
+  const linked=c=>(c.status==='produced'||tree.rootStatus==='candidate'&&c.status==='candidate')&&tree.nodes[c.child]?.parent===id;
+  const children=arr(n.choices).filter(linked);
+  const remaining=arr(n.choices).filter(c=>!linked(c));
+  if(children.length){const d=make(li,'details');d.open=id===0||id===selected||containsSelected(id);make(d,'summary',(tree.rootStatus==='candidate'?'수동 후보 분기 ':'재생 생산 분기 ')+children.length+'개');const ul=make(d,'ul');for(const c of children)draw(ul,c.child);}
   if(remaining.length){const d=make(li,'details');make(d,'summary','미탐색·동등·거부 후보 '+remaining.length+'개');const ul=make(d,'ul');for(const c of remaining){const item=make(ul,'li',name(c.step?.research||c.step?.id||c.step?.type||'?')+' · '+({pending:'미탐색',equivalent:'동등 상태',rejected:'거부'}[c.status]||c.status));if(c.status==='pending'&&onPending&&!isHeld(id)){const b=make(item,'button','이 분기 순방향 재생');b.type='button';b.onclick=()=>onPending(id,c);}}}
  }
  function containsSelected(id){for(let n=tree.nodes[selected];n&&n.parent!==null;n=tree.nodes[n.parent])if(n.parent===id)return true;return false;}

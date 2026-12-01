@@ -4,7 +4,7 @@ import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research
 import {loadRuntime} from '../../db-runtime.js';
 import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-map-condition-1';
 import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261202-primary-completion-2';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261202-candidate-browser-1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
@@ -270,7 +270,7 @@ async function init(){
   const rootHost=document.createElement('section');
   const evidence=document.createElement('details');
   evidence.className='forward-panel';
-  evidence.open=false;node(evidence,'summary','저장된 시작 연구별 분기 탐색 (보조 자료)');
+  evidence.open=!!new URL(location.href).searchParams.get('candidate');node(evidence,'summary','저장된 시작 연구별 분기 탐색 (보조 자료)');
   rootHost.id='root-route-browser';
   evidence.append(rootHost);
   const primary=$('history-heading').closest('section');
@@ -286,11 +286,12 @@ async function init(){
       if(canonicalBusy)return false;
       if(session.history().length&&!confirm('현재 진행 이력을 생산된 연구경로로 대체할까요?'))return false;
       session=next;guide=null;index=makeForwardIndex(data);previous=new Set();newly=new Set();limit=80;
-      render();setMessage('생산 연구경로 재생 완료: '+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
+      render();setMessage((tree.rootStatus==='candidate'?'수동 후보의 현재 모형 재생 완료: ':'생산 연구경로 재생 완료: ')+label(tree.root.id)+' #'+id+' · 현재 상태에서 자유 탐색 가능');
       return true;
     }});
   };
   evidence.addEventListener('toggle',mountEvidence);
+  mountEvidence();
   for(const id of ['query','kind'])$(id).addEventListener('input',()=>{limit=80;render();});
   $('more').onclick=()=>{limit+=80;render();};
   $('undo').onclick=()=>{if(canonicalBusy)return;if(guide)guide.undo();else session.undo();newly=new Set();setMessage('직전 단계 되돌림');render();};
