@@ -183,12 +183,13 @@ function renderResearch(plan){
   const r=plan.research;
   const routeHost=make(parent,'div');
   routeHost.textContent='공통 시간순 연구경로 연결 중…';
-  import('../../tech-research-chronology.js?v=20261201-unified-gates-v42').then(({mountTechResearchChronology})=>{
+  import('../../tech-research-chronology.js?v=20261201-shared-production-replay-1').then(({mountTechResearchChronology})=>{
     if(!routeHost.isConnected)return;
     routeHost.replaceChildren();
     if(!Array.isArray(r.productionStages)){routeHost.textContent='미해결: 제조 단계 연구 요구가 누락되었습니다. 페이지를 새로고침하세요.';return;}
     mountTechResearchChronology(routeHost,{sourceVersion:'v.o2',kind:'manufacture',
-      groups:r.productionStages.map((g,i)=>({label:(i+1)+'단계 · '+g.label+' ×'+g.batches+' ['+g.recipeId+']',ids:g.ids})),
+      groups:r.productionStages.map((g,i)=>({label:(i+1)+'단계 · '+g.label+' ×'+g.batches+' ['+g.recipeId+']',ids:g.ids,
+        production:g.production??{recipeId:g.recipeId,batches:g.batches,issue:'선택 제조의 원본 생산 조건 미연결'}})),
       meta:state.manufactureIndex.meta,initiallyOpen:true});
   }).catch(error=>{if(routeHost.isConnected)routeHost.textContent='미해결 연구경로: '+error.message;});
   make(parent,'p','정적 연결 참고 (획득 순서나 필수 집합 아님) · 연결된 연구 ID '+nf(r.ids.length)+'개 · 미확인 ID '+nf(r.unresolved.length)+'개','note');
