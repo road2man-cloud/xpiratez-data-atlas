@@ -110,7 +110,7 @@ export function newForwardSession(data,{contextual=false}={}){
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),
     ...(contextual?{contextual:true}:{}),actualGameCertified:false};}
-  return {current,append,undo,itemRewards,exportRoute,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace})),chronologicalHistory:()=>snapshots.slice(1).map(({step,trace,chronology})=>({step,trace,chronology}))};
+  return {current,append,undo,itemRewards,exportRoute,actionCount:()=>snapshots.length-1,history:()=>snapshots.slice(1).map(({step,trace})=>({step,trace})),chronologicalHistory:()=>snapshots.slice(1).map(({step,trace,chronology})=>({step,trace,chronology}))};
 }
 export function restoreForwardSession(data,record){
   if(record?.schema!==FORWARD_SCHEMA||record.sourceVersion!=='v.o2'||
