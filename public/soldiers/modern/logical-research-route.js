@@ -1501,6 +1501,17 @@ const MEDICAL_BRANCH_ACTIONS=Object.freeze([
 // until the current engine confirms the requested target and specimen supply.
 function medicalBranchPrefixes(pack,id,metadata){
  if(pack!==RESEARCH_SEED_PACK||metadata!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||pack.sourceMetadataSha256!==metadata)return [];
+ // V58: source-backed branches from the same v.o2 research declarations
+ // (public/data/research-v2-index.json). Farmer recruitment is a root;
+ // zero-cost research flags are established only by chronological replay.
+ const peasantStart=['STR_RECRUIT_PEASANTS','STR_PEASANTS_ZZZ','STR_TAC_VEST_PEASANT_UC','STR_PEASANT_NURSE_OUTFIT_UC'].includes(id);
+ // Protective gear requires Survival alone. Survival needs Kultur,
+ // which the first five actions establish; no school or supplies gate.
+ const survivalSteps=()=>[...MEDICAL_BRANCH_ACTIONS.slice(0,5),MEDICAL_BRANCH_ACTIONS[14]].map(step=>({...step}));
+ if(id==='STR_PROTECTIVE_GEAR')return [{
+  source:'manual-v58-survival-gear',
+  steps:[...survivalSteps(),{type:'research',id:'STR_PROTECTIVE_GEAR'}]
+ }];
  // V57: expose all explicit milestones of the same recovered action ledger.
  // Stop after the recorded free award when research opens a pending award.
  const ends={
@@ -1512,7 +1523,9 @@ function medicalBranchPrefixes(pack,id,metadata){
   STR_RECRUITMENT:18,STR_DIVERGING_PATHS:18,STR_WE_NEED_MALE_TOUCH_PREQ:20,
   STR_SLAVE_SOLDIERS:20,STR_SS_OPERATIONS:22,STR_LOOTBOX_PREPPER:22,
   STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,
-  STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27
+  STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27,AUX_MEDIPACK:27,
+  STR_RECRUIT_PEASANTS:0,STR_PEASANTS_ZZZ:0,
+  STR_TAC_VEST_PEASANT_UC:2,STR_PEASANT_NURSE_OUTFIT_UC:27
  };
  const end=ends[id];
  if(!Number.isSafeInteger(end))return [];
@@ -1526,7 +1539,8 @@ function medicalBranchPrefixes(pack,id,metadata){
  // the persisted witnesses. Implicit awards (e.g. IV stand) still use replay.
  const targetIndex=MEDICAL_BRANCH_ACTIONS.findIndex(step=>
   (step.type==='research'&&step.id===id)||(step.type==='freeResearch'&&step.research===id));
- const seen=new Set(),result=[];
+ const seen=new Set(),result=id==='STR_SURVIVAL'
+  ?[{source:'manual-v58-survival-gear',steps:survivalSteps()}]:[];
  for(const {source,omit} of variants){
   if(targetIndex>=0&&omit.includes(targetIndex))continue;
   const key=omit.filter(i=>i<end).join(',');
@@ -1535,10 +1549,14 @@ function medicalBranchPrefixes(pack,id,metadata){
   const steps=MEDICAL_BRANCH_ACTIONS.slice(0,end).flatMap((step,i)=>{
    if(omit.includes(i))return [];
    const copy={...step};
-   if(copy.type==='collectItemReward')copy.sourceIndex-=omit.filter(j=>j<copy.sourceIndex).length;
+   if(copy.type==='collectItemReward'){
+    copy.sourceIndex-=omit.filter(j=>j<copy.sourceIndex).length;
+    if(peasantStart)copy.sourceIndex++;
+   }
    return [copy];
   });
-  result.push({source,steps});
+  if(peasantStart)steps.unshift({type:'research',id:'STR_RECRUIT_PEASANTS'});
+  result.push({source:peasantStart?'manual-v58-peasant-'+source:source,steps});
  }
  return result;
 }
