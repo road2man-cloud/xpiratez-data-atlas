@@ -1602,7 +1602,7 @@ export function repairJointResearchGates(order,{active,produce,exhausted=()=>fal
 }
 
 // Source-backed inputs for original recruitment and treatment actions.
-function careerActionSupplyRequirements(step,data){
+function careerActionSupplyRequirements(step,data,world){
  let rule,items={},funds=0;
  if(step.type==='recruit'){
   rule=data.profiles?.find(x=>x.id===step.profile);
@@ -1612,6 +1612,30 @@ function careerActionSupplyRequirements(step,data){
   rule=data.transformations?.find(x=>x.id===step.transform);
   if(!rule||rule.createsClone)return null;
   items=rule.requiredItems??{};funds=Number(rule.cost??0);
+ }else if(step.type==='manufacture'){
+  const supply=data.itemSupply?.[step.item],qty=step.count??1;
+  if(!Number.isSafeInteger(qty)||qty<1||qty>1000000)return null;
+  const arr=x=>Array.isArray(x)?x:[];
+  const fixed=arr(supply?.manufacture).find(r=>r.id===step.recipe);
+  rule=fixed||arr(supply?.randomManufacture).find(r=>r.id===step.recipe);
+  if(!rule||rule.weight!==undefined&&!step.assumeOutcome)return null;
+  // Match the shared executor: an ambiguous fixed coproduct recipe is
+  // not a valid basis for spending material acquisition search time.
+  const outputs=fixed?indexedFixedProduction(data,rule.id):{[step.item]:rule.quantity??rule.count??1};
+  if(!outputs||!Object.hasOwn(outputs,step.item)||outputs[step.item]!== (rule.quantity??rule.count??1)||
+     Object.values(outputs).some(n=>!Number.isSafeInteger(n)||n<1||n>1000000||!Number.isSafeInteger(n*qty)))return null;
+  const materials=rule.requiredItems??{};
+  if(!materials||typeof materials!=='object'||Array.isArray(materials)||Object.entries(materials).some(([id,n])=>!id||!Number.isSafeInteger(n)||n<1||n>1000000||!Number.isSafeInteger(n*qty)))return null;
+  items=Object.fromEntries(Object.entries(materials).map(([id,n])=>[id,n*qty]));
+  funds=Number(rule.cost??0)*qty;
+ }else if(step.type==='equip'){
+  const member=world?.soldiers?.find(x=>x.id===step.soldier);
+  const armor=data.armorCatalog?.find(x=>x.id===step.armor);
+  if(!member?.state||!armor||!Array.isArray(armor.soldierTypes)||!armor.soldierTypes.includes(member.state.soldierType))return null;
+  if(member.state.armorId===armor.id||!armor.storeItem||armor.storeItem==='STR_NONE')return null;
+  // Only the actual stored armor item is acquired. Do not add inferred
+  // research or change the soldier's body/equipment before the original step.
+  items={[armor.storeItem]:1};rule={};
  }else return null;
  const functions=rule.requiresBaseFunc??[];
  if(!Array.isArray(functions)||functions.some(id=>typeof id!=='string'||!id)||!Number.isSafeInteger(funds)||funds<0||
@@ -1754,7 +1778,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   // A lab action with no missing research gates may still lack its specimen
   // or base function. An empty alternative means prepare supplies and retry,
   // not fabricate research completion. The original executor remains final.
-  if(needsLabSupplies(step)||missingCareerActionSupplies(careerActionSupplyRequirements(step,data),session.current())?.needed)uniq.set('[]',[]);
+  if(needsLabSupplies(step)||missingCareerActionSupplies(careerActionSupplyRequirements(step,data,session.current()),session.current())?.needed)uniq.set('[]',[]);
   return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
@@ -1813,7 +1837,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     }
     // Stock and research gates must hold together in the original campaign.
     // Use the existing milestone acquisition engine, not a new material model.
-    const careerSupply=careerActionSupplyRequirements(step,data);
+    const careerSupply=careerActionSupplyRequirements(step,data,session.current());
     const simultaneousGates=labJoint?order:careerSupply?careerStepResearchGates(step,data):null;
     for(let pass=0;ok&&!session.current().pendingFree&&pass<3;pass++){
      const missing=missingCareerActionSupplies(careerSupply,session.current());
@@ -1831,7 +1855,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
        if(exhausted()){ok=false;last='육성 기지 기능·자금 확보 한도';break;}
        attempts++;
        // Explicit conditional inputs, not acquired items or completed research.
-       const result=session.append({type:'externalInputs',items:{},functions:remaining.functions,funds:remaining.funds,assumption:true,reason:'원본 모집·시술 필요 기지 기능 및 자금 확보 가정: '+(step.profile||step.transform)});
+       const result=session.append({type:'externalInputs',items:{},functions:remaining.functions,funds:remaining.funds,assumption:true,reason:'원본 행동의 필요 기지 기능 및 자금 확보 가정: '+(step.profile||step.transform||step.recipe||step.armor)});
        if(!result.ok){ok=false;last=result.reason;break;}
       }
      }
