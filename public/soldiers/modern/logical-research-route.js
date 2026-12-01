@@ -2,7 +2,7 @@ import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
-import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-map-condition-1';
+import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from './research-completion-view-v6.js?v=20261201-free-tickets-1';
@@ -2004,6 +2004,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  if(result.choiceRetry?.selectedAlternative)el(host,'p','이전 해금 방식 또는 무료 지급 후보를 변경하여 동일 시작 상태부터 다시 재생했습니다.');
  if(result.crossStageRetry?.selected)el(host,'p','동일 단계 및 후속 연구 요구의 폐쇄 위험을 고려해 처음부터 다시 재생한 경로입니다.');
  else if(result.crossStageRetry?.attempted&&result.kind==='unresolved')el(host,'p','후속 폐쇄를 줄이는 대체 경로도 탐색했으나 미해결 구간이 남아 있습니다.');
+ if(result.legacyEventReplayCount)el(host,'p','구버전 동일 출처 이벤트 연결: 연구 지급 '+result.legacyEventReplayCount.researchRoutes+'건 · 고정 물품 지급 '+result.legacyEventReplayCount.itemRoutes+'건 (조건부 재생)');
+ if(result.legacyEventReplayWarning)el(host,'p','구버전 이벤트 상세 연결 미해결: '+result.legacyEventReplayWarning);
  if(result.reason)el(host,'p','미해결: '+result.reason+(result.failedAt?' · 원장 #'+result.failedAt:''));
  if(result.scope==='research-gates-only')el(host,'p','출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.');
  if(result.scope==='manufacture-research-gates')el(host,'p','제조식이 요구하는 연구를 동일한 연구 상태에서 순차 활성화했습니다. 제조 재료·시설·생산·자금 및 실제 게임 날짜는 이 경로에 포함되지 않습니다.');

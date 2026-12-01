@@ -37,7 +37,7 @@ export function indexedFiniteSupply(data,item){
  if(memo.has(item))return memo.get(item);
  const s=data.itemSupply?.[item],rules=data.researchRules||{};
  let result=null;
- if(s?.exists&&!(s.buyCost>0)&&!list(s.manufacture).length&&!list(s.randomManufacture).length&&!list(s.researchGrants).length&&
+ if(s?.exists&&!s.legacyPartialEventSupply&&!(s.buyCost>0)&&!list(s.manufacture).length&&!list(s.randomManufacture).length&&!list(s.researchGrants).length&&
     !s.mapLoot?.sourceCount&&!list(s.mapLoot?.sources).length&&!s.mapLoot?.possiblyTruncated&&list(s.eventGrants).length){
   const grants=[];let complete=true;
   for(const g of s.eventGrants){

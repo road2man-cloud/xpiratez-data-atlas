@@ -1,6 +1,7 @@
 // Restore omitted legacy free-award ordering only from matching raw chunk evidence.
 // OXCE RuleResearch initializes sequentialGetOneFree=false when absent.
 // Unknown source fields and stale sidecars remain unresolved.
+import {hydrateLegacyEventReplay} from './legacy-event-replay.js?v=20261201-legacy-event-source-2';
 const root=new URL('../',import.meta.url);
 const pending=new WeakMap(),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const list=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];
@@ -39,10 +40,11 @@ export function hydrateLegacyResearchOrder(data){
    }
    return {...data,researchRules:updated,legacyFreeOrderCount:patch.size};
   }catch(e){return {...data,legacyFreeOrderWarning:String(e.message||e)};}
- })());
+ })().then(hydrateLegacyEventReplay));
  return pending.get(data);
 }
 export function truncateUnknownLegacyFreeOrder(result,data,goals){
+ result={...result,legacyEventReplayCount:data.legacyEventReplayCount,legacyEventReplayWarning:data.legacyEventReplayWarning};
  const rules=data.researchRules;
  const cut=result.history.findIndex(({step,trace,chronology})=>{
   const ids=[step.source,step.research,step.id,...(trace?.added||[]),...(chronology||[]).flatMap(x=>[x.id,x.source])].filter(Boolean);

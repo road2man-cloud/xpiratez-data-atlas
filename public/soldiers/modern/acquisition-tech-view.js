@@ -1,4 +1,4 @@
-import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261130-free-order-1';
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261201-legacy-event-source-2';
 // Horizontal, source-first X-Piratez acquisition tech viewer.
 // Edges point from prerequisite (left) to goal (right). The source model
 // keeps AND/OR distinctions; this module only controls presentation.
@@ -60,7 +60,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=20261201-prior-events-1').then(engine=>{
+      const promise=import('./logical-research-route.js?v=20261201-legacy-event-source-2').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
@@ -82,7 +82,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
 }
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261201-prior-events-1');
+  const engine=await import('./logical-research-route.js?v=20261201-legacy-event-source-2');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
@@ -109,7 +109,7 @@ function mountMethodResearch(host,request,adapter,name){
   const n=++generation,choice=alternatives[Number(select?.value||0)],window=choice?.eventWindow||request.eventWindow;
   output.dataset.logicalResearchStatus='loading';output.textContent='공통 연구경로 생성 중…';
   Promise.resolve().then(async()=>{
-   const engine=await import('./logical-research-route.js?v=20261201-prior-events-1');
+   const engine=await import('./logical-research-route.js?v=20261201-legacy-event-source-2');
    const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
    if(!output.isConnected||generation!==n)return;
    const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window}],null);
