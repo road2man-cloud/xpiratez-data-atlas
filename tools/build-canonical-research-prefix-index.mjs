@@ -175,6 +175,38 @@ export function continueFromKnownBlocker(target,reason,pack,data,{
 // Previously replayed prefixes already answer their target; spend fresh
 // search on the missing targets. Preserve old source rows and never splice
 // paths or promote a result from completion flags without replaying actions.
+// A failed final goal can still contain newly acquired research. Retain an
+// exact, settled prefix as a normal canonical seed for a DIFFERENT topic.
+// Replay from the initial state, and stop at the first unsupported action.
+export function salvageResearchProgress(history,data,{covered=new Set(),existing={},excluded=null,priority=new Set(),newSession=newForwardSession,finite=indexedFiniteSupply,maxActions=512,expired=()=>false}={}){
+ if(!Array.isArray(history)||!history.length||expired())return null;
+ const session=newSession(data),steps=[],observed=new Set(),pending=new Set();
+ let best=null,units=0;
+ for(const record of history.slice(0,maxActions)){
+  if(expired())break;
+  const step=record?.step;
+  if(!step)break;
+  const inputs=step.type==='externalInputs'?Object.entries(step.items||{}):[];
+  if(inputs.some(([id,n])=>Number(n)>0&&finite(data,id)))break;
+  const accepted=session.append(step);if(!accepted.ok)break;
+  steps.push(step);
+  units+=inputs.reduce((n,[,v])=>n+(Number.isSafeInteger(v)&&v>0?v:0),0);
+  for(const id of [...(accepted.trace?.added||[]),...(accepted.trace?.reopened||[])])pending.add(id);
+  const world=session.current();
+  if(world.pendingFree)continue;
+  const previous=observed.size;
+  for(const id of pending)if(id!==excluded&&id!=='STR_UNAVAILABLE'&&Object.hasOwn(data.researchRules,id)&&!covered.has(id)&&world.researched.has(id)&&!world.disabled.has(id))observed.add(id);
+  pending.clear();
+  if(observed.size===previous)continue;
+  const eligible=[...observed].filter(id=>!Object.hasOwn(existing,id)&&world.researched.has(id)&&!world.disabled.has(id));
+  if(!eligible.length)continue;
+  eligible.sort((a,b)=>Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en'));
+  const gain=observed.size,id=eligible[0];
+  if(!best||gain>best.gain||gain===best.gain&&units<best.units)best={id,steps:steps.slice(),actions:steps.length,gain,units};
+ }
+ return best;
+}
+
 export function expandCanonicalResearchSeeds(pack,data,index,{
  produce=produceLogicalResearchRoute,replay=replayLogicalResearchRoute,
  finite=indexedFiniteSupply,newSession=newForwardSession,maxTargets=6,maxMs=45000,maxActions=512,
@@ -231,7 +263,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
  }
  let nativeTried=0,nativeAccepted=0;
- let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,retainedPrefixes=0,chars=JSON.stringify(pack).length;
+ let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,retainedPrefixes=0,salvaged=0,chars=JSON.stringify(pack).length;
  for(const id of queue){
   if(tried>=maxTargets||now()-started>=maxMs)break;
   if(chars>=maxPackChars&&!Object.hasOwn(rows,id))continue;
@@ -279,6 +311,22 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    const steps=route.history?.map(row=>row.step);
    if(route.kind!=='conditional-replayed'||!Array.isArray(steps)||!steps.length||steps.length>maxActions){
     attempts[id]=remember(route.reason);
+    // Preserve productive intermediate work without claiming the failed
+    // target was reached. Never overwrite an existing source witness.
+    if(!expired()&&chars<maxPackChars){
+     const saved=salvageResearchProgress(route.history,data,{covered,existing:rows,excluded:id,priority:priorityIds,newSession,finite,maxActions,expired});
+     if(saved){
+      const candidate={steps:saved.steps,actions:saved.actions};
+      const delta=JSON.stringify([saved.id,candidate]).length+2;
+      if(chars+delta<=maxPackChars){
+       const replacement=produceResearchPrefixIndex({...pack,rows:{[saved.id]:candidate}},data,{newSession,finite,maxActions});
+       if(replacement.sources[0]?.targetActive){
+        rows[saved.id]=candidate;chars+=delta;added++;salvaged++;
+        refreshLiveReferences(saved.id,replacement);
+       }
+      }
+     }
+    }
     continue;
    }
    if(steps.some(step=>step.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){
@@ -306,7 +354,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]=remember(e?.message||e);}
  }
- return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,nativeTried,nativeAccepted,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -777,7 +825,7 @@ async function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
