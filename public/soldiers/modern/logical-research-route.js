@@ -1,7 +1,7 @@
 import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
-import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261130-supply-3';
+import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261201-canonical-stock-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
@@ -964,6 +964,16 @@ export function produceLogicalStockRoute(item,count,data,options={}){
  const stock=normalizeMilestoneStock({[item]:count});
  return produceLogicalResearchRoute(null,data,{...options,stockGoal:{item,count:stock[item]}});
 }
+// Existing seed upgrades delegate gated supply to this same stock planner.
+// A live prefix may already contain conditional external items; strict mode
+// forbids NEW item injections rather than discarding that accepted history.
+export function extendSeedStock(session,data,item,count,hints={}){
+ return produceLogicalStockRoute(item,count,data,{
+  newSession:()=>session,trustedForwardSession:true,requireAcquiredSpecimens:true,
+  maxAttempts:120,maxVisits:420,maxChoiceRetries:1,
+  preferOpen:hints.preferOpen||[],avoidActive:hints.avoidActive||[],
+ });
+}
 // XPZ_FIXED_PRODUCTION_MILESTONE_V1
 // The planner selects batches; the existing campaign executor is authoritative.
 // Never substitute a different output recipe or silently discard a missing stage.
@@ -1417,7 +1427,7 @@ export function getLogicalResearchRoute(data,id,catalog=null){
    const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
    const initial=review(result);
    if(initial.upgradeableUnits){
-    const upgraded=upgradeSeedSupply(result.history.map(row=>row.step),input,id,newForwardSession,specimenPurchase,indexedFiniteSupply);
+    const upgraded=upgradeSeedSupply(result.history.map(row=>row.step),input,id,newForwardSession,specimenPurchase,indexedFiniteSupply,{acquireStock:(session,item,count,hints)=>extendSeedStock(session,input,item,count,hints)});
     if(upgraded&&review(upgraded).externalUnits<initial.externalUnits)result=upgraded;
     const remaining=review(result);
     if(remaining.firstFiniteAt!==null||remaining.upgradeableUnits){

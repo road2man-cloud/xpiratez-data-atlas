@@ -17,7 +17,25 @@ export function reviewSeedSupply(history,data,finite){
  return {externalUnits,upgradeableUnits,firstFiniteAt};
 }
 
-export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite){
+// Use the canonical stock planner transactionally; the old prefix remains untouched.
+export function tryCanonicalSeedStock(session,id,goal,acquireStock,hints={}){
+ const mark=()=>session.actionCount?.()??session.history().length;
+ const start=mark(),w=session.current(),active=x=>session.current().researched.has(x)&&!session.current().disabled.has(x);
+ if(typeof acquireStock!=='function'||!Number.isSafeInteger(goal)||goal<1||goal>1000000||w.pendingFree)return false;
+ const preserved=[...w.researched].filter(active);
+ let accepted=false;
+ try{
+  const result=acquireStock(session,id,goal,{...hints,preferOpen:[...new Set([...preserved,...(hints.preferOpen||[])])]});
+  const tail=session.history().slice(start);
+  accepted=result?.kind==='conditional-replayed'&&mark()>=start&&Number(session.current().items?.[id]||0)>=goal&&
+   !session.current().pendingFree&&preserved.every(active)&&
+   !tail.some(({step})=>step?.type==='externalInputs'&&Object.keys(step.items||{}).length);
+  return accepted;
+ }catch{return false;}
+ finally{if(!accepted)while(mark()>start)session.undo();}
+}
+
+export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{acquireStock=null,maxCanonicalCalls=4}={}){
  // Original receipt indices are positional; do not rewrite such a ledger.
  if(!Array.isArray(steps)||steps.some(s=>s.type==='collectItemReward'))return null;
  const session=newSession(data),baseline=newSession(data),history=()=>session.chronologicalHistory?.()||session.history();
@@ -27,8 +45,9 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite){
  const stock=(id,w=session.current())=>Number(w.items?.[id]||0);
  const list=x=>Array.isArray(x)?x:[];
  const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
- let substitutions=0;
- for(const step of steps){
+ let substitutions=0,canonicalCalls=0,canonicalExpansions=0;
+ const callLimit=Math.min(8,Math.max(0,Number.isSafeInteger(maxCanonicalCalls)?maxCanonicalCalls:4));
+ for(const [stepIndex,step] of steps.entries()){
   const originalBefore=baseline.current();
   if(!baseline.append(step).ok)return null;
   // Source-conditioned map recovery is indivisible evidence.
@@ -46,7 +65,7 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite){
    if(!session.append({...step,items:{}}).ok)return null;
   }
   let visits=0;
-  const visiting=new Set();
+  const visiting=new Set(),canonicalTried=new Set();
   // Bounded, transactional acquisition on the SAME forward session. Nested
   // attempts never inject unproven items. Failed recipes roll back receipts,
   // money, functions, intermediate batches and their consumed ingredients.
@@ -102,6 +121,14 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite){
          !session.append({type:'purchaseSpecimen',item:id,count:p.count,assumeAvailability:true}).ok||stock(id)<=before)rollback(n);
      }
     }
+    // The cheap stock path is exhausted. Let the SAME canonical planner
+    // used by research/manufacture details unlock prerequisites and settle
+    // their free awards, events and intermediate material consumption.
+    if(stock(id)<goal&&depth===0&&valid(goal)&&acquireStock&&canonicalCalls<callLimit&&!canonicalTried.has(id)){
+     canonicalTried.add(id);canonicalCalls++;
+     const later=steps.slice(stepIndex+1).filter(a=>a.type==='research'||a.type==='repeatResearch').map(a=>a.id).filter(Boolean);
+     if(tryCanonicalSeedStock(session,id,goal,acquireStock,{preferOpen:[...new Set([target,...later])].slice(0,64),avoidActive:[...new Set(later.filter(x=>!active(x)))].slice(0,64)}))canonicalExpansions++;
+    }
     if(stock(id)>=goal||allowPartial&&stock(id)>initial)return true;
     rollback(start);return false;
    }finally{visiting.delete(id);}
@@ -133,5 +160,5 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite){
     [...original.researched].some(id=>!original.disabled.has(id)&&!active(id)))return null;
  return {kind:'conditional-replayed',target,history:history(),remaining:[],reason:null,
   activeResearch:[...world.researched].filter(id=>!world.disabled.has(id)),
-  actualGameCertified:false,finalAdmission:false,precomputed:true,supplySubstitutions:substitutions};
+  actualGameCertified:false,finalAdmission:false,precomputed:true,supplySubstitutions:substitutions,supplyResearchExpansions:canonicalExpansions};
 }

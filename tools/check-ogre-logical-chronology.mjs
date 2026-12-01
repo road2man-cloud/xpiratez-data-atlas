@@ -690,3 +690,32 @@ import {upgradeSeedSupply as upgradeManufactureSeed} from '../public/soldiers/mo
  const fallback=upgrade([ext({M:1}),ext({A:1}),goal],alternative);
  assert(fallback);assert.deepEqual(fallback.history.filter(x=>x.step.type==='manufacture').map(x=>x.step.recipe),['GOOD']);
 }
+
+
+// A seed with an assumed specimen now delegates missing manufacturing
+// research to the same stock planner as the existing research detail.
+// No new external specimen is permitted during the inserted research.
+import {extendSeedStock as canonicalSeedStock} from '../public/soldiers/modern/logical-research-route.js';
+{
+ const recipe=(id,requires,requiredItems)=>({id,quantity:1,cost:10,requires,requiresBaseFunc:[],requiredItems});
+ const ext=items=>({type:'externalInputs',items,functions:[],funds:0,assumption:true,reason:'fixture'});
+ const goal={type:'research',id:'GOAL'};
+ const d={researchRules:{PRE:{cost:5},GATE:{cost:5,dependencies:['PRE']},GOAL:{cost:5,needItem:true,neededItem:'A'}},profiles:[],transformations:[],meta:{source:{rules:{fixture:'canonical-gated-seed'}}},
+  itemSupply:{M:{exists:true},I:{exists:true,manufacture:[recipe('MAKE_I',['GATE'],{M:1})]},A:{exists:true,manufacture:[recipe('MAKE_A',[],{I:1})]}}};
+ const run=(steps,input)=>upgradeManufactureSeed(steps,input,'GOAL',newForwardSession,()=>null,()=>null,{acquireStock:(s,id,n,h)=>canonicalSeedStock(s,input,id,n,h)});
+ const steps=[ext({M:1}),ext({A:1}),goal];
+ const result=run(steps,d);
+ assert(result);assert.equal(result.supplySubstitutions,1);assert.equal(result.supplyResearchExpansions,1);
+ assert.deepEqual(result.history.filter(x=>x.step.type==='research').map(x=>x.step.id),['PRE','GATE','GOAL']);
+ assert.deepEqual(result.history.filter(x=>x.step.type==='manufacture').map(x=>x.step.recipe),['MAKE_I','MAKE_A']);
+ assert.deepEqual(result.history.filter(x=>x.step.type==='externalInputs'&&Object.keys(x.step.items).length).map(x=>x.step.items),[{M:1}]);
+ assert.deepEqual(replayLogicalResearchRoute(result.history.map(x=>x.step),d,{contextual:false}).history,result.history);
+ const unavailable={...d,researchRules:{...d.researchRules,GATE:{cost:5,needItem:true,neededItem:'NO_SOURCE'}},itemSupply:{...d.itemSupply,NO_SOURCE:{exists:true}}};
+ assert.equal(run(steps,unavailable),null);
+ const closed={...d,researchRules:{...d.researchRules,OLD:{cost:5},GATE:{cost:5,dependencies:['PRE'],disables:['OLD']}}};
+ assert.equal(run([{type:'research',id:'OLD'},...steps],closed),null);
+ const withFree={...d,researchRules:{...d.researchRules,PRE:{cost:5,getOneFree:['GIFT']},GIFT:{cost:5},GATE:{cost:5,dependencies:['PRE','GIFT']}}};
+ const free=run(steps,withFree);assert(free);
+ const at=free.history.findIndex(x=>x.step.type==='freeResearch'&&x.step.research==='GIFT');
+ assert(at>=0&&at<free.history.findIndex(x=>x.step.id==='GATE'));
+}
