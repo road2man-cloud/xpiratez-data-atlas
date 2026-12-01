@@ -636,6 +636,12 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
       !Array.isArray(row?.steps)||!row.steps.length||row.steps.length>maxActions)continue;
    const steps=row.steps,previous=rows[id];
    const native=boundNativeEvidence(row,pack),priorNative=boundNativeEvidence(previous,pack);
+   // A compacted non-priority row is already present as an exact prefix.
+   // Do not restore an identical old ledger merely because its key vanished.
+   if(!previous&&!native&&!(pack.priorityTargets||pack.targets||[]).includes(id)&&
+      !(pack.attempts||[]).some(x=>x.id===id)&&!(pack.importedForwardCandidates?.targets||[]).includes(id)&&
+      (index.rows?.[id]||[]).some(ref=>ref.end===steps.length&&
+       JSON.stringify(rows[ref.source]?.steps?.slice(0,ref.end))===JSON.stringify(steps)))continue;
    const sameLedger=Array.isArray(previous?.steps)&&nativeLedgerHash(previous.steps)===nativeLedgerHash(steps);
    if(priorNative&&!native)continue;
    if(upgrades&&!(native&&!priorNative&&sameLedger)){
@@ -760,6 +766,62 @@ export function upgradeCanonicalResearchSupply(pack,data,index,{
   }catch(e){/* preserve the accepted old route */}
  }
  return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',supplyAttempts:attempts}},stats};
+}
+
+
+
+ // Exact action prefixes only: retain priority/native witnesses, then
+ // require the same or better best route score for every old covered topic.
+export function compactCanonicalResearchPack(pack,data,index,{
+ newSession=newForwardSession,finite=indexedFiniteSupply,maxActions=512
+}={}){
+ const rows={...pack.rows},stats={removed:0,savedChars:0,retained:0};
+ const protectedIds=new Set([...(pack.priorityTargets||pack.targets||[]),
+  ...(pack.attempts||[]).map(x=>x.id),...(pack.importedForwardCandidates?.targets||[])]);
+ const valid=new Map((index.sources||[]).filter(x=>x.targetActive).map(x=>[x.source,x.actions]));
+ const entries=Object.entries(rows).filter(([id,row])=>Array.isArray(row?.steps)&&row.steps.length>0&&
+  row.steps.length<=maxActions&&valid.get(id)===row.steps.length).map(([id,row])=>({id,row,keys:row.steps.map(s=>JSON.stringify(s))}));
+ entries.sort((a,b)=>{
+  for(let i=0;i<Math.min(a.keys.length,b.keys.length);i++){
+   if(a.keys[i]!==b.keys[i])return a.keys[i]<b.keys[i]?-1:1;
+  }
+  return a.keys.length-b.keys.length||a.id.localeCompare(b.id,'en');
+ });
+ // Lexicographic prefix groups always retain a maximal ledger. Removing
+ // intermediate members does not alter action order or reward indices.
+ for(let i=0;i+1<entries.length;i++){
+  const a=entries[i],b=entries[i+1];
+  if(protectedIds.has(a.id)||a.row.nativeEvidence||a.keys.length>b.keys.length||!a.keys.every((key,j)=>key===b.keys[j]))continue;
+  delete rows[a.id];stats.removed++;
+ }
+ if(!stats.removed)return {pack,index,stats};
+ const fresh=produceResearchPrefixIndex({...pack,rows},data,{newSession,finite,maxActions});
+ function bestScores(input,idx){
+  const best=new Map(),offer=(id,units,end)=>{
+   const old=best.get(id);
+   if(!old||units<old[0]||units===old[0]&&end<old[1])best.set(id,[units,end]);
+  };
+  for(const [id,refs] of Object.entries(idx.rows||{}))for(const ref of refs)offer(id,ref.externalUnits,ref.end);
+  for(const item of idx.sources||[]){
+   if(!item.targetActive)continue;
+   const steps=input[item.source]?.steps;
+   if(!Array.isArray(steps)||steps.length!==item.actions)continue;
+   const units=steps.reduce((n,step)=>n+(step?.type==='externalInputs'?
+    Object.values(step.items||{}).reduce((m,v)=>m+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0);
+   offer(item.source,units,item.actions);
+  }
+  return best;
+ }
+ const before=bestScores(pack.rows,index),after=bestScores(rows,fresh);
+ for(const [id,[units,end]] of before){
+  const next=after.get(id);
+  if(!next||next[0]>units||next[0]===units&&next[1]>end)
+   return {pack,index,stats:{removed:0,savedChars:0,retained:stats.removed,reason:'coverage-or-best-score-regression',target:id}};
+ }
+ const result={...pack,rows,prefixIndex:fresh};
+ stats.savedChars=JSON.stringify({...pack,prefixIndex:index}).length-JSON.stringify(result).length;
+ if(stats.savedChars<=0)return {pack,index,stats:{removed:0,savedChars:0,retained:stats.removed}};
+ return {pack:result,index:fresh,stats};
 }
 
 
@@ -920,20 +982,22 @@ async function main(){
  const originalIndex=produceResearchPrefixIndex(original,data);
  const archives=[];
  for(const path of process.argv.slice(3))try{archives.push(readArchivedSeedPack(path));}catch(e){console.warn('Archived research pack skipped:',path,e.message);}
- const recovered=recoverCanonicalResearchSeeds(original,data,archives,originalIndex);
- const seed=recovered.pack;
- const initialIndex=recovered.stats.added||recovered.stats.replaced?produceResearchPrefixIndex(seed,data):originalIndex;
+ const initialCompaction=compactCanonicalResearchPack(original,data,originalIndex);
+ const recovered=recoverCanonicalResearchSeeds(initialCompaction.pack,data,archives,initialCompaction.index);
+ const recoveredIndex=recovered.stats.added||recovered.stats.replaced?produceResearchPrefixIndex(recovered.pack,data):initialCompaction.index;
+ const recoveredCompaction=compactCanonicalResearchPack(recovered.pack,data,recoveredIndex);
+ const seed=recoveredCompaction.pack,initialIndex=recoveredCompaction.index;
  // Reconciliation runs on a fresh checkout of the actual latest main.
  // Recover complete action ledgers only; never run another expensive search.
  if(process.env.ATLAS_RESEARCH_RECOVERY_ONLY==='1'){
   const out=process.argv[2]?resolve(process.argv[2]):null;
   if(!out)throw Error('Recovery-only mode requires an explicit output path');
-  const changed=recovered.stats.added+recovered.stats.replaced>0;
+  const changed=recovered.stats.added+recovered.stats.replaced+initialCompaction.stats.removed+recoveredCompaction.stats.removed>0;
   if(changed&&!Object.keys(initialIndex.rows).length)throw Error('No replayable chronological prefixes');
   const text=changed?'// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...seed,prefixIndex:initialIndex})+';\n':
    readFileSync(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base),'utf8');
   writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
-  console.log(JSON.stringify({recoveryOnly:true,changed,recovered:recovered.stats,sourceRows:initialIndex.sourceRows,targets:Object.keys(initialIndex.rows).length}));
+  console.log(JSON.stringify({recoveryOnly:true,changed,recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,sourceRows:initialIndex.sourceRows,targets:Object.keys(initialIndex.rows).length}));
   return;
  }
  const dir=new URL('research-v2/forward/generated/',base);
@@ -952,13 +1016,14 @@ async function main(){
  const quality=upgradeCanonicalResearchSupply(expanded.pack,data,expandedIndex);
  const qualityIndex=quality.stats.replaced?produceResearchPrefixIndex(quality.pack,data):expandedIndex;
  const migration=migrateNativeResearchSeeds(quality.pack,data,qualityIndex,{binary:process.env.ATLAS_OXCE_NATIVE_BINARY||null});
- const pack=migration.pack;
- const prefixIndex=migration.stats.replaced?produceResearchPrefixIndex(pack,data):qualityIndex;
+ const migrationIndex=migration.stats.replaced?produceResearchPrefixIndex(migration.pack,data):qualityIndex;
+ const finalCompaction=compactCanonicalResearchPack(migration.pack,data,migrationIndex);
+ const pack=finalCompaction.pack,prefixIndex=finalCompaction.index;
  if(!Object.keys(prefixIndex.rows).length)throw Error('No replayable chronological prefixes; preserve existing pack');
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
