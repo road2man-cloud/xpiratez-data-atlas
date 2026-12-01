@@ -1,0 +1,60 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_COMPACT_HEAD_CLOTHED.glb",
+  "outputGitBlob": "db10ea0cd396d8859ce8a4565b18620637607a2e",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_COLOR_ATLAS_CLOTHED.glb",
+  "sourceGitBlob": "ebeaf614dc06d24c232768164bb0c79c2923e1dd",
+  "bytes": 332804,
+  "sourceBytes": 339028,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "primitivesBefore": 3,
+  "primitivesAfter": 2,
+  "materialsBefore": 3,
+  "materialsAfter": 2,
+  "texturesBefore": 2,
+  "texturesAfter": 3,
+  "roughnessMapBytes": 938,
+  "roughnessMapSize": [
+    128,
+    128
+  ],
+  "roughnessMapRoundTrip": true,
+  "roughnessFactor": 0.95625,
+  "roughnessGreenValues": [
+    240,
+    248
+  ],
+  "roughnessActual": [
+    0.9,
+    0.93
+  ],
+  "roughnessRegionEyeInclusive": [
+    66,
+    66,
+    99,
+    83
+  ],
+  "roughnessSupportTriangles": 334,
+  "roughnessSamples": 2338,
+  "roughnessMaxError": 1.1102230246251565e-16,
+  "jointComponentTypeBefore": 5123,
+  "jointComponentTypeAfter": 5121,
+  "jointValues": 5872,
+  "maxStoredJointIndex": 26,
+  "jointBytesSaved": 5872,
+  "jointValueMismatch": 0,
+  "unchangedCopiedBufferViews": 10,
+  "originalColorNormalMapPreserved": true,
+  "headNonJointAttributesByteIdentical": true,
+  "animationCount": 0,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "The extra roughness texture reduces primitive/material count but adds a texture lookup; runtime performance improvement is not measured.",
+    "Roughness equality is established for the existing non-mipmapped bilinear sampler, not engine-specific sampler overrides.",
+    "The original opaque garment remains a separate primitive to preserve culling, color, and normal-map behavior.",
+    "S2 support for unsigned-byte joint attributes and metallic-roughness texture import has not been confirmed. Previous static variant retained as fallback.",
+    "No animation added, modified, or removed from the static source."
+  ]
+}
