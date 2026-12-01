@@ -719,7 +719,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const outcomes=pendingFreeOutcomes(t,w);
   const possible=outcomes.map(a=>a.id);
   if(!possible.length){record("무료 지급 후보 없음: "+t.source);return false;}
-  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)));
+  // Laboratory free awards run before source completion; allow temporary closures
+  // that the still-active source explicitly reopens. Forward replay remains authoritative.
+  const restoredBySource=(award,closed)=>t.phase==="before-source"&&!arr(rules[award]?.disables).includes(t.source)&&arr(rules[t.source]?.reenables).includes(closed);
+  const safe=[...new Set(possible)].filter(id=>id!=="STR_UNAVAILABLE"&&!arr(rules[id]?.disables).some(x=>visiting.has(x)&&!(id===preferred&&x===t.source)&&!restoredBySource(id,x)));
   if(!safe.length){record("현재 목표와 충돌하는 무료 지급만 남음: "+t.source);return false;}
   const rank=id=>id===preferred?0:visiting.has(id)?1:demand.has(id)?2:laterGoals.has(id)?3:4;
   safe.sort((a,b)=>rank(a)-rank(b)||closurePenalty(a)-closurePenalty(b));
