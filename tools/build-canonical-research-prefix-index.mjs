@@ -301,7 +301,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
 // Rebuild each tree from its prelude; never join sibling campaign states.
 export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  newSession=newForwardSession,finite=indexedFiniteSupply,maxActions=512,maxRows=160,maxBytes=1200000,
- maxMs=120000,now=Date.now
+ maxMs=120000,now=Date.now,scanKey='generatedRoots'
 }={}){
  const rows={...pack.rows},covered=new Set([...Object.keys(index.rows||{}),
   ...(index.sources||[]).filter(r=>r.targetActive).map(r=>r.source)]);
@@ -325,15 +325,23 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
   improveCost(state.source,rows[state.source].steps.reduce((n,a)=>n+countInputs(a),0));
  const useful=(id,units)=>!covered.has(id)||Object.hasOwn(rows,id)&&units<(bestUnits.get(id)??Infinity);
  const preserves=(id,costs)=>!Object.hasOwn(rows,id)||(sourceRefs.get(id)||[]).every(ref=>costs.has(ref.topic)&&costs.get(ref.topic)<=ref.units);
- for(const g of generated){
-  if(scanExpired())break;
+ // Rotate bounded scans across batches, independently for generated and
+ // career sources. The cursor is a scheduling hint, never replay evidence.
+ const jobs=[];
+ for(const [packIndex,g] of generated.entries()){
   if(!['XPZ_VO2_ROOT_FORWARD_V1','XPZ_VO2_ROOT_FORWARD_V2'].includes(g?.schema)||
    g.sourceVersion!=='v.o2'||JSON.stringify(g.sourceHashes)!==JSON.stringify(data.meta?.source?.rules)||
    !Array.isArray(g.roots))continue;
-  stats.packs++;
-  for(const tree of g.roots){
+  for(const tree of g.roots)if(Array.isArray(tree?.nodes)&&tree.nodes.length)jobs.push({packIndex,tree});
+ }
+ const cursors={...pack.importedForwardScan?.cursors};
+ const cursor=Number.isSafeInteger(cursors[scanKey])&&cursors[scanKey]>=0?cursors[scanKey]:0;
+ const offset=jobs.length?cursor%jobs.length:0,scannedPacks=new Set();
+ let scannedRoots=0;
+ for(let n=0;n<jobs.length;n++){
    if(scanExpired())break;
-   if(!Array.isArray(tree.nodes)||!tree.nodes.length)continue;
+   const {packIndex,tree}=jobs[(offset+n)%jobs.length];
+   scannedRoots++;scannedPacks.add(packIndex);
    const session=newSession(data),path=[],children=new Map(),seen=new Set();
    let units=0;
    const itemUnits=step=>step?.type==='externalInputs'?Object.entries(step.items||{}):[];
@@ -378,9 +386,13 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
    }
    capture(start);
    for(const node of children.get(null)||[])visit(node,start,waiting);
-  }
  }
- let bytes=JSON.stringify({...pack,rows}).length;
+ stats.packs=scannedPacks.size;
+ stats.scannedRoots=scannedRoots;stats.availableRoots=jobs.length;
+ stats.nextRoot=jobs.length?(offset+scannedRoots)%jobs.length:0;
+ cursors[scanKey]=stats.nextRoot;
+ const importedForwardScan={schema:'ATLAS_FORWARD_IMPORT_SCAN_V1',cursors};
+ let bytes=JSON.stringify({...pack,rows,importedForwardScan}).length;
  const oldSizes=new Map(Object.entries(rows).map(([id,row])=>[id,JSON.stringify(row).length]));
  while(stats.added+stats.replaced<maxRows&&(!expired()||stats.added+stats.replaced===0)){
   let best=null;
@@ -407,7 +419,7 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
   improveCost(best.id,best.c.units);
  }
  stats.newCoverage=covered.size-initial;
- return {pack:{...pack,rows},stats};
+ return {pack:{...pack,rows,importedForwardScan},stats};
 }
 
 
@@ -603,7 +615,7 @@ export async function importCareerResearchPaths(pack,data,index,file,{
  if(!nodes.length)return {pack,stats};
  // The adapter is an in-memory action trie, not a second published DB.
  const generated={schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:'v.o2',sourceHashes:data.meta.source.rules,roots:[{nodes,prelude:[]}]};
- const imported=ingestGeneratedResearchRoutes(pack,data,[generated],index,{maxRows:64,maxMs,maxBytes:1500000});
+ const imported=ingestGeneratedResearchRoutes(pack,data,[generated],index,{maxRows:64,maxMs,maxBytes:1500000,scanKey:'careerRoots'});
  return {pack:imported.pack,stats:{...stats,...imported.stats}};
 }
 
