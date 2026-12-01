@@ -67,15 +67,20 @@ export function legacyEventResearchGroup(node,index,research){
  const randomTarget=random.filter(e=>e?.eventId===node.event);
  if(randomTarget.some(e=>!Number.isFinite(e.weight)||e.weight<0))return fail('일회성 이벤트 가중치 형식 미확인');
  const onceRandom=randomTarget.some(e=>e.weight>0);
- const onceSequential=sequence.some(e=>(typeof e==='string'?e:e?.eventId)===node.event);
+ const sequenceIds=sequence.map(e=>typeof e==='string'?e:e?.eventId);
+ if(sequenceIds.some(id=>typeof id!=='string'||!id)||new Set(sequenceIds).size!==sequenceIds.length)return fail('순차 이벤트 원본 순서 형식 미확인');
+ const sequenceIndex=sequenceIds.indexOf(node.event),onceSequential=sequenceIndex>=0;
  const modes=[...(weighted?['weighted']:[]),...(onceRandom?['oneTimeRandom']:[]),...(onceSequential?['oneTimeSequential']:[])];
  if(!modes.length)return fail('선택표에 양수 가중치 또는 순차 이벤트 근거 없음');
- // When a script lists several selection modes, the chronology only
- // represents the common month bounds; selection order is not simulated.
- const mode=modes.length===1?modes[0]:'month-only';
+ // Preserve each selection route independently. A one-time route cannot
+ // silently bypass a weighted route's zero months.
+ const labels={weighted:'월별 가중치',oneTimeRandom:'일회성 무작위',oneTimeSequential:'일회성 순차'};
+ const alternatives=modes.map(mode=>({label:labels[mode],eventWindow:{
+  firstMonth,lastMonth,executionOdds,mode,monthWeights:mode==='weighted'?monthWeights.slice().sort((a,b)=>a.month-b.month):[],
+  ...(mode==='weighted'?{}:{eventId:node.event,oneTimeEarlier:mode==='oneTimeSequential'?sequenceIds.slice(0,sequenceIndex):[]})
+ }}));
  return {scope,label:'선택 이벤트의 필수·금지 연구 및 발생 가능 월',ids,blocked,
-  eventWindow:{firstMonth,lastMonth,executionOdds,mode,monthWeights:mode==='weighted'?monthWeights.sort((a,b)=>a.month-b.month):[]},
-  eventSelectionModes:modes};
+  eventWindow:alternatives[0].eventWindow,eventAlternatives:alternatives,eventSelectionModes:modes};
 }
 
 export function legacyAcquisitionResearchGroup(node,index,research){

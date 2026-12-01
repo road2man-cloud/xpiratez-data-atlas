@@ -875,9 +875,25 @@ function normalizeMilestoneWindow(window){
  if(window==null)return null;
  if(typeof window!=='object'||Array.isArray(window))throw Error('이벤트 시점 조건 형식 불일치');
  if(window.mode==='weighted'&&!Array.isArray(window.monthWeights))throw Error('월별 이벤트 가중치 원본 누락');
+ const sequence=window.oneTimeEarlier;
+ if(sequence!=null&&(!Array.isArray(sequence)||sequence.some(id=>typeof id!=='string'||!id)))throw Error('선행 이벤트 순서 형식 불일치');
+ if(window.eventId!=null&&(typeof window.eventId!=='string'||!window.eventId))throw Error('이벤트 목표 ID 형식 불일치');
  return {firstMonth:window.firstMonth??null,lastMonth:window.lastMonth??null,
   executionOdds:window.executionOdds??null,mode:window.mode??null,
-  monthWeights:Array.isArray(window.monthWeights)?window.monthWeights.map(w=>({month:w.month,weight:w.weight})):[]};
+  monthWeights:Array.isArray(window.monthWeights)?window.monthWeights.map(w=>({month:w.month,weight:w.weight})):[],
+  ...(window.eventId==null?{}:{eventId:window.eventId,oneTimeEarlier:[...new Set(sequence||[])]})};
+}
+// This is only an eligibility checkpoint. Never manufacture an occurrence
+// in order to make a later one-time script eligible.
+export function milestoneEventSequence(world,window){
+ if(!window?.eventId||!['oneTimeSequential','oneTimeRandom'].includes(window.mode))return {ok:true};
+ const generated=world.generatedEvents;
+ if(generated==null)return {ok:false,reason:'일회성 이벤트 발생 이력 미확인: '+window.eventId};
+ const has=id=>Number(generated[id]||0)>0;
+ if(has(window.eventId))return {ok:false,reason:'이미 발생한 일회성 이벤트: '+window.eventId};
+ const missing=(window.oneTimeEarlier||[]).filter(id=>!has(id));
+ if(missing.length)return {ok:false,missing,reason:'선행 일회성 이벤트 발생 원장 미확인: '+missing.join(' / ')};
+ return {ok:true};
 }
 export function replayMilestoneWindow(session,window,{append=step=>session.append(step)}={}){
  if(!window)return {ok:true,month:null};
@@ -889,6 +905,8 @@ export function replayMilestoneWindow(session,window,{append=step=>session.appen
  }
  const reached=session.current().month;
  if(reached!==month||session.current().pendingFree)return {ok:false,month:reached,reason:'이벤트 발생 가능 월 또는 무료 연구 지급 상태 미충족'};
+ const sequence=milestoneEventSequence(session.current(),window);
+ if(!sequence.ok)return {...sequence,month:reached};
  return {ok:true,month:reached};
 }
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,stageChoiceBias=new Map(),reserveStageChoices=false,...options}={}){
@@ -1868,6 +1886,7 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
   const li=el(stages,'li',g.label+' · '+(g.ids.map(name).join(' / ')||'연구 요구 없음')+' · '+(g.status==='ready'?(assumed?'조건부 연구 충족 · 앞선 실물 확보 가정 포함':'요구 연구 충족 (논리 재생)'):g.status==='unprocessed'?'앞 단계 미해결로 미재생':'미해결: '+(g.remaining.map(name).join(' / ')||result.reason||'같은 시점 충족 실패'))+(g.to>g.from?' · 행동 #'+(g.from+1)+'–'+g.to:'')+(g.orderSearchTruncated?' · 미탐색 순서 있음 '+g.orderCandidatesTried+'/'+g.orderCandidatesAvailableAtLeast+'개 이상 (불가능 판정 아님)':''));
   if(Object.keys(g.items||{}).length)el(li,'p','목표 시점 필요 실물: '+Object.entries(g.items).map(([id,n])=>name(id)+' ×'+n).join(' / ')+(g.status==='ready'?' · 동시 보유 확인 (모집·소비 미실행)':Object.keys(g.missingItems||{}).length?' · 부족: '+Object.entries(g.missingItems).map(([id,n])=>name(id)+' ×'+n).join(' / '):' · 미확정'));
   if(g.eventWindow)el(li,'p','원본 이벤트 발생 가능 월 조건: '+(g.eventWindow.firstMonth??0)+'개월부터 '+(g.eventWindow.lastMonth==null||g.eventWindow.lastMonth<0?'종료 제한 없음':g.eventWindow.lastMonth+'개월까지')+(g.windowCheck?.ok?' · 동일 원장 '+g.windowCheck.month+'개월 도달 (발생 미인증)':g.windowCheck?.reason?' · '+g.windowCheck.reason:' · 시점 미해결'));
+  if(g.eventWindow?.oneTimeEarlier?.length)el(li,'p','먼저 발생해야 하는 이벤트 (원본 순서): '+g.eventWindow.oneTimeEarlier.map(name).join(' → '));
   if(g.blocked?.length)el(li,'p','이 시점에 비활성이어야 하는 연구: '+g.blocked.map(name).join(' / '));
   if(g.conflicts?.length)el(li,'p','금지 연구 활성 충돌: '+g.conflicts.map(name).join(' / '));
   if(g.closureRepair?.length)el(li,'p','금지 연구 폐쇄를 위해 실제 재생한 연구: '+g.closureRepair.map(name).join(' / '));
