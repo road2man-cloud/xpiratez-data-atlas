@@ -661,3 +661,32 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  assert.equal(result.kind,'conditional-replayed',result.reason);
  assert.equal(result.history.filter(x=>x.step.type==='manufacture').length,1);
 }
+
+ 
+// Shared seed upgrade: resolve intermediate production on the live ledger,
+// and credit only inventory still present after subsequent material use.
+import {upgradeSeedSupply as upgradeManufactureSeed} from '../public/soldiers/modern/seed-supply-upgrade.js';
+{
+ const recipe=(id,requiredItems={},quantity=1)=>({id,quantity,cost:10,requires:[],requiresBaseFunc:[],requiredItems});
+ const supply=manufacture=>({exists:true,manufacture});
+ const ext=items=>({type:'externalInputs',items,functions:[],funds:0,assumption:true,reason:'fixture'});
+ const goal={type:'research',id:'GOAL'};
+ const d={researchRules:{GOAL:{cost:5,needItem:true,neededItem:'A'}},profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-multi-stage'}}},
+  itemSupply:{M:{exists:true},I:supply([recipe('MAKE_I',{M:1})]),J:supply([recipe('MAKE_J',{I:1})]),A:supply([recipe('MAKE_A',{J:1})]),B:supply([recipe('MAKE_J',{I:1})])}};
+ const upgrade=(steps,input,finite=()=>null)=>upgradeManufactureSeed(steps,input,'GOAL',newForwardSession,()=>null,finite);
+ const result=upgrade([ext({M:1}),ext({A:1,B:1}),goal],d);
+ assert(result);assert.equal(result.supplySubstitutions,2);
+ assert.deepEqual(result.history.filter(x=>x.step.type==='manufacture').map(x=>x.step.recipe),['MAKE_I','MAKE_J','MAKE_A']);
+ assert.deepEqual(replayLogicalResearchRoute(result.history.map(x=>x.step),d,{contextual:false}).history,result.history);
+ const mixed={...d,itemSupply:{M:{exists:true},X:supply([recipe('MAKE_X',{M:1})]),A:supply([recipe('MAKE_A',{X:1})])}};
+ const settled=upgrade([ext({M:1}),ext({X:1,A:1}),goal],mixed);
+ assert(settled);assert.equal(settled.supplySubstitutions,1);
+ assert(settled.history.some(x=>x.step.type==='externalInputs'&&x.step.items.X===1));
+ const cyclic={...d,itemSupply:{X:supply([recipe('MAKE_X',{A:1})]),A:supply([recipe('MAKE_A',{X:1})])}};
+ assert.equal(upgrade([ext({A:1}),goal],cyclic),null);
+ assert.equal(upgrade([ext({A:1}),goal],cyclic,(_d,id)=>id==='A'),null);
+ const alternative={...d,itemSupply:{M:{exists:true},I:supply([recipe('MAKE_I',{M:1})]),Z:{exists:true},
+  A:supply([recipe('FAIL',{I:1,Z:1}),recipe('GOOD',{M:1})])}};
+ const fallback=upgrade([ext({M:1}),ext({A:1}),goal],alternative);
+ assert(fallback);assert.deepEqual(fallback.history.filter(x=>x.step.type==='manufacture').map(x=>x.step.recipe),['GOOD']);
+}
