@@ -113,19 +113,27 @@ function appendList(td,ids,kind,sep=' · ',counts=null){
 const canReplay=r=>!!r.originWitness||!!r.production||!!r.overcapEvidence||!!sourceOf(r)&&!r.birthOnly&&!r.legacy&&!r.missing;
 let preparedChronology;
 const prepared=()=>preparedChronology??={...prepareForwardData(modern,catalog),careerReplayPolicies:registry?.sourceMetadataSha256===modern.meta.source.metadataSha256?registry.populationMissingOriginCareer?.summary:null};
-const recordFor=r=>{const v=normalized?.rows?.[r.key]||normalized?.carryover?.[r.key];return v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind)?v:null;};
+const recordsFor=r=>[normalized?.rows?.[r.key],normalized?.carryover?.[r.key]].filter(v=>
+ v&&typeof r.hash==='string'&&r.hash===v.hash&&r.origin===v.origin&&r.body===v.body&&
+ JSON.stringify(r.order)===JSON.stringify(v.order)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&['repaired','replayed'].includes(v.kind));
+const recordFor=r=>recordsFor(r)[0]||null;
 // The detail timeline and comparison filter use the same completion events.
 // Original action indexes only prioritize unresolved candidates: repairs and
 // automatic awards can add completions absent from those indexes.
 const researchSequenceCache=new Map();
 // Large produced ledgers are useful only when replaying a real row. Do not
 // make the initial catalog depend on downloading and parsing the entire pack.
-let normalizedPromise=null;
+let normalizedPromise=null,normalizedRetryAfter=0;
 function ensureNormalized(){
- if(normalized||typeof loadNormalized!=='function')return Promise.resolve(normalized);
+ if(normalized||typeof loadNormalized!=='function'||Date.now()<normalizedRetryAfter)return Promise.resolve(normalized);
  if(!normalizedPromise)normalizedPromise=Promise.resolve().then(loadNormalized).then(pack=>{
-  normalized=pack||null;researchSequenceCache.clear();return normalized;
- }).catch(error=>{console.warn('사전 정상화 원장 미연결:',error);return null;});
+  normalized=pack||null;researchSequenceCache.clear();
+  if(!normalized){normalizedRetryAfter=Date.now()+30000;normalizedPromise=null;}
+  return normalized;
+ }).catch(error=>{
+  console.warn('사전 정상화 원장 미연결:',error);
+  normalizedRetryAfter=Date.now()+30000;normalizedPromise=null;return null;
+ });
  return normalizedPromise;
 }
 const hasResearchQuery=f=>!!(f.researchAction||f.researchSequence||f.captain);
@@ -190,23 +198,40 @@ const tracker=createCareerReplayTracker({
   // projection must never replace that input on a detail-cache miss.
   const original=r.replayProjection?rows.find(x=>x.key===r.key&&x.hash===r.hash):r;
   if(!original)return null;
-  // Start the canonical pack request only when a real row needs replay.
-  // Fetch its original evidence concurrently; the chosen saved actions are
-  // still checked against that exact row before they can replace the order.
-  const [input]=await Promise.all([loadOriginal(original),ensureNormalized()]);
+  // An original ledger that already replays must not wait for the much
+  // larger normalized archive. The archive is a repair shortcut, not proof.
+  const input=await loadOriginal(original);
   if(!input)return input;
   return {...input,row:original,saved:recordFor(original)};
  },
- replay:(actions,options)=>{
-  const row=options.row;
-  const result=options.full!==false&&row?tryNormalizedCareer(options.saved,row,actions,prepared(),{replay:replayLogicalResearchRoute,contextual:options.contextual}):null;
-  // A successful replay is not a replacement for this row unless its
-  // origin, final body and treatment sequence still match. Try the other
-  // existing repair strategies before declaring the displayed route unresolved.
-  const actual=result||repairLogicalResearchRoute(actions,prepared(),{
-   ...options,acceptRepair:row&&options.full!==false?candidate=>acceptsCareerRepair(candidate,row,actions,prepared().researchRules):()=>true
-  });
-  return row&&options.full!==false?visibleCareerResult(actual,row,{original:actions,rules:prepared().researchRules}):actual;
+ replay:async(actions,options)=>{
+  const row=options.row,data=prepared(),full=options.full!==false;
+  const admit=candidate=>row&&full?acceptsCareerRepair(candidate,row,actions,data.researchRules):true;
+  const finish=result=>row&&full?visibleCareerResult(result,row,{original:actions,rules:data.researchRules}):result;
+  const checked=new Set();
+  const reuseSaved=()=>{
+   if(!row||!full)return null;
+   for(const saved of [options.saved,...recordsFor(row)]){
+    if(!saved||checked.has(saved))continue;checked.add(saved);
+    const result=tryNormalizedCareer(saved,row,actions,data,{replay:replayLogicalResearchRoute,contextual:options.contextual});
+    if(result)return result;
+   }
+   return null;
+  };
+  // Reuse already available production results. Otherwise try the exact
+  // original actions before downloading any additional career evidence.
+  let result=reuseSaved();
+  if(result)return finish(result);
+  if(row&&full){
+   const direct=replayLogicalResearchRoute(actions,data,{contextual:options.contextual!==false});
+   if(direct.kind==='conditional-replayed'&&admit(direct))return finish(direct);
+   await ensureNormalized();
+   result=reuseSaved();
+   if(result)return finish(result);
+  }
+  // Still use the same admission rule for live repair and stored repair.
+  // No archived stats, completion flags or incompatible rows are accepted.
+  return finish(repairLogicalResearchRoute(actions,data,{...options,acceptRepair:admit}));
  },
  onChange:(r,status)=>{
   for(const node of $('results').querySelectorAll('[data-chronology-key]'))if(node.dataset.chronologyKey===tracker.key(r)){
