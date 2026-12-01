@@ -56,7 +56,8 @@ struct Base {
 enum class DiscoverySourceType {FREE_AFTER,FREE_FROM};
 struct ResearchDiaryEntry {
  struct {DiscoverySourceType type;const RuleResearch* research=nullptr;string name;} source;
- explicit ResearchDiaryEntry(const RuleResearch*){} void setDate(int){}
+ const RuleResearch* topic;
+ explicit ResearchDiaryEntry(const RuleResearch* r):topic(r){} void setDate(int){}
 };
 struct RNG {
  inline static size_t pick=0,count=1;
@@ -68,7 +69,8 @@ struct SavedGame {
  bool _debug=false; int _time=0;
  vector<const RuleResearch*> _discovered; map<string,int> _researchRuleStatus;
  // Diary/score/popped are bookkeeping outside the adapter.
- void addResearchDiaryEntry(ResearchDiaryEntry* e){delete e;}
+ vector<const RuleResearch*> autoCompletions;
+ void addResearchDiaryEntry(ResearchDiaryEntry* e){autoCompletions.push_back(e->topic);delete e;}
  void addResearchScore(int){} void removePoppedResearch(const RuleResearch*){}
  void setResearchRuleStatus(const string&,int);
  const RuleResearch* selectGetOneFree(const RuleResearch*);
@@ -114,12 +116,15 @@ bool complete(World& w,const Mod& mod,const RuleResearch* r,const vector<const R
  if(r->need&&r->destroy&&!r->returns){if(w.base.stock.getItem(r->item)<1)return false;--w.base.stock.quantities[r->item];}
  const auto before=w.save._discovered;
  bool repeated=w.save.isResearched(r,false);
+ w.save.autoCompletions.clear();
  RNG::reset(i);auto* actual=finishLab(&w.save,&mod,&w.base,r);
  if(actual!=chosen)throw runtime_error("free ticket changed during completion");
  // Reject newly discovered opaque automatic topics as well as explicit
  // sources; their omitted effects cannot support a published witness.
  for(auto* discovered:w.save._discovered)
   if(discovered->opaque&&find(before.begin(),before.end(),discovered)==before.end())return false;
+ for(auto* discovered:w.save.autoCompletions)if(discovered->opaque)return false;
+ w.save.autoCompletions.clear();
  action={r->name,actual?actual->name:"",i,repeated,choices.size()>1};return true;
 }
 vector<string> known(const World& w){vector<string> out;for(auto* r:w.save._discovered)out.push_back(r->name);sort(out.begin(),out.end());return out;}
@@ -133,7 +138,10 @@ void strings(const vector<string>& xs){cout<<'[';bool first=true;for(auto& x:xs)
 void result(const string& status,const Node& n,size_t tried,size_t states){
  cout<<"{\"status\":"<<quoted(status)<<",\"attempted\":"<<tried<<",\"states\":"<<states<<",\"steps\":[";
  bool first=true;for(auto& a:n.steps){if(!first)cout<<',';first=false;cout<<"{\"id\":"<<quoted(a.id)<<",\"bonus\":"<<quoted(a.bonus)<<",\"ticket\":"<<a.ticket<<",\"repeated\":"<<(a.repeated?"true":"false")<<",\"conditional\":"<<(a.conditional?"true":"false")<<'}';}
- cout<<"],\"researched\":";strings(known(n.world));cout<<",\"disabled\":";strings(closed(n.world));cout<<"}\n";
+ cout<<"],\"researched\":";strings(known(n.world));cout<<",\"disabled\":";strings(closed(n.world));
+ cout<<",\"items\":{";bool itemFirst=true;
+ for(auto& [id,n]:n.world.base.stock.quantities){if(!n)continue;if(!itemFirst)cout<<',';itemFirst=false;cout<<quoted(id)<<':'<<n;}
+ cout<<"}}\n";
 }
 // Native forward BFS. No dependency recursion. Immediate goal effects rank
 // actions only AFTER the original availability function has admitted them.
