@@ -1,0 +1,45 @@
+{
+  "source": "body500_F11_pir.gif",
+  "crop": [
+    68,
+    41,
+    91,
+    61
+  ],
+  "legend": {
+    ".": "background",
+    "H": "green hair",
+    "F": "non-green head pixel"
+  },
+  "classification": "exact RGB (0,255,0) background; foreground G>R hair; other foreground face/eye",
+  "rows": [
+    "............H..........",
+    "...........HH.HHHH.....",
+    ".......HHHHHHHHH.......",
+    ".......HHHHHHHHHHHHH...",
+    "......HHHHHHHHHHHHHH...",
+    ".....HHHHHHHHHHHHH.....",
+    "....HHHHHHHHHHHHHHH....",
+    "....HHHHHHHHHHHHHHHH...",
+    "....HHHHFFHHHHHHH.HH...",
+    "....HHHFFFFHHHHFHH.....",
+    "...HHHHFFFFFFHFHHH.....",
+    "...HHFHFFFFFFFFHHHH....",
+    "...HHFHFFFFFFFFHHHH....",
+    "...HHFHFFFFFFFFHHHH....",
+    "...HHHHFFFFFFFFHHHHH...",
+    "...HHHHFFFFFFFFHHHHH...",
+    "...HHHHFFFFFFFFHHHHH...",
+    "...HHHHFFFFFFFFHHHHH...",
+    "...HHHHHFFFFFFHHHHHH...",
+    "...HHHHHFFFFFFHHHHHH..."
+  ],
+  "projection": {
+    "width": 23,
+    "height": 20,
+    "pixelsPerModelUnit": 52.5,
+    "xCenter": 11,
+    "zTop": 1.9762877225875854
+  },
+  "note": "Front head crop only; classification is approximate, not a texture target."
+}

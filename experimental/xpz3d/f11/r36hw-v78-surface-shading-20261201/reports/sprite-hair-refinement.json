@@ -1,0 +1,39 @@
+{
+  "sourceGitBlob": "1eae92fa12dced89ca1b2d7f9fa625b25f01818a",
+  "reference": "body500_F11_pir.gif",
+  "before": {
+    "silhouetteIoU": 0.6909722222222222,
+    "hairIoU": 0.4788732394366197,
+    "faceIoU": 0.7373737373737373
+  },
+  "after": {
+    "silhouetteIoU": 0.8805460750853242,
+    "hairIoU": 0.7318181818181818,
+    "faceIoU": 0.7346938775510204
+  },
+  "parameters": {
+    "width": 1.15,
+    "lowerLockExtension": 0.075625,
+    "lowerSideWidth": 0.23,
+    "lowerSideForward": 0,
+    "crownShift": -0.05500000000000001,
+    "crownNarrowing": 0,
+    "fringeDrop": 0.02875
+  },
+  "evaluations": 118,
+  "quality": {
+    "minDot": 0.9439261823670972,
+    "minRatio": 0.7812655995482672,
+    "maxMove": 0.08736210909338875
+  },
+  "modifiedHairVertices": 44,
+  "triangles": 190,
+  "vertices": 146,
+  "joints": 63,
+  "animations": 0,
+  "bytes": 97100,
+  "nonHairBufferBytesPreserved": true,
+  "topologyPreserved": true,
+  "s2ImportTested": false,
+  "visualMethod": "front orthographic triangle material-ID mask; not a textured game render"
+}

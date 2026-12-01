@@ -47,3 +47,11 @@ The reference has 2,650 foreground pixels and is 60 by 107 pixels. At equal norm
 ```sh
 node source/fit-sprite-pose.cjs output/F11_V25_V78_CLOTHED.glb reports/sprite-silhouette-profile.json output/F11_V25_V78_SPRITE_POSE_CLOTHED.glb reports/sprite-pose-fit.json reports/sprite-pose-comparison.svg
 ```
+
+## Shared head sprite hair refinement
+
+`output/F11_SHARED_HEAD_V78_SPRITE_HAIR.glb` refines all 44 existing hair vertices and associated normals against the supplied GIF head crop. Face and eye geometry, original rig, UVs, textures, indices and other binary data remain unchanged. Head outline IoU increases from 69.10% to 88.05%; hair material mask IoU from 47.89% to 73.18%. Face mask IoU decreases slightly from 73.74% to 73.47%. These are front orthographic material-ID comparisons, not textured renders or native S2 acceptance. The prior clothed full-character assembly is a separate asset, not a completed NUDIST model.
+
+```sh
+node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb reports/sprite-head-profile.json output/F11_SHARED_HEAD_V78_SPRITE_HAIR.glb reports/sprite-hair-refinement.json reports/sprite-hair-comparison.svg
+```
