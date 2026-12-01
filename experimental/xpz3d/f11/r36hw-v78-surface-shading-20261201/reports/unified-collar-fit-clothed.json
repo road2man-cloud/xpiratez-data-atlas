@@ -1,0 +1,44 @@
+{
+  "output": "F11_V25_V78_UNIFIED_COLLAR_FIT_CLOTHED.glb",
+  "outputGitBlob": "1f18539fea691d45507d3805e2b70695fec4a42c",
+  "source": "F11_V25_V78_UNIFIED_SPRITE_CLOTHED.glb",
+  "sourceGitBlob": "69c420aba3e4bd97b0fab23d722a8575d19d10ce",
+  "bytes": 383636,
+  "triangles": 2494,
+  "storedVertices": 1667,
+  "joints": 63,
+  "neckTriangles": 48,
+  "neckStoredVertices": 41,
+  "collarMatchedEdges": 16,
+  "collarMaxDuplicateDistance": 0,
+  "collarAndNeckSameWeights": true,
+  "collarWeight": {
+    "Neck": 1,
+    "Head": 0
+  },
+  "midWeight": {
+    "Neck": 0.65,
+    "Head": 0.35
+  },
+  "topWeight": {
+    "Neck": 0,
+    "Head": 1
+  },
+  "neckNonManifoldEdges": 0,
+  "neckInconsistentWindingEdges": 0,
+  "minTriangleArea": 0.00031514072850535125,
+  "nonNeckBufferViewsUnchanged": 48,
+  "topRingPreserved": true,
+  "opaqueClothingPreserved": true,
+  "neckAndClothingShareVertexIndices": false,
+  "collarCoincidentWithOppositeBoundaryWinding": true,
+  "headAndNeckWelded": false,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Garment and neck retain separate material primitives; positional and skin-weight agreement is not literal index welding.",
+    "The upper neck cap still overlaps the head; facial boundary openings were not filled because they were not established as an attachment loop.",
+    "Actual renderer, animation clipping, and S2 import remain untested.",
+    "2100-triangle target remains unmet."
+  ]
+}
