@@ -1117,6 +1117,39 @@ export function replayMilestoneWindow(session,window,{append=step=>session.appen
  if(!sequence.ok)return {...sequence,month:reached};
  return {ok:true,month:reached};
 }
+// The same canonical prefix index used by individual research details also
+// supplies joint milestones. Each alternative starts from an empty world;
+// retain only ONE independently replayed session, never combine research flags.
+export function selectInitialGroupResearchSeed(data,ids,g,options,{maxAttempts,newSession=()=>newForwardSession(data)}={}){
+ const target=ids[0],pack=options.seedPack||RESEARCH_SEED_PACK,metadata=data.meta?.source?.metadataSha256;
+ const shared=options.initialResearchRoute;
+ const direct=metadata&&pack.sourceMetadataSha256===metadata?pack.rows?.[target]:null;
+ const candidates=[shared?.id===target?shared:null,direct,...indexedResearchPrefixes(pack,target,metadata,{maxCandidates:3})];
+ const seen=new Set();
+ let chosen=null,coverage=0,attempts=0;
+ const active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
+ for(const candidate of candidates){
+  if(!Array.isArray(candidate?.steps)||!candidate.steps.length)continue;
+  const key=JSON.stringify(candidate.steps);
+  if(seen.has(key))continue;seen.add(key);
+  if(attempts+candidate.steps.length>=maxAttempts||!initialGroupSeedAllowed(candidate,data,options))continue;
+  const session=newSession();let ok=true;
+  for(const step of candidate.steps){attempts++;if(!session.append(step).ok){ok=false;break;}}
+  const world=session.current();
+  if(!ok||world.pendingFree||!active(session,target)||g.blocked.some(id=>active(session,id))||
+    g.eventWindow&&(earliestSpecimenEventMonth(g.eventWindow,world.month)===null||
+    ['oneTimeSequential','oneTimeRandom'].includes(g.eventWindow.mode)&&g.eventWindow.eventId&&world.generatedEvents?.[g.eventWindow.eventId]))continue;
+  const count=ids.filter(id=>active(session,id)).length;
+  // Preserve the single-detail preference on ties. A broader prefix can
+  // replace it only if it does not increase assumed external item units.
+  const units=reviewSeedSupply(candidate.steps.map(step=>({step})),data,indexedFiniteSupply).externalUnits;
+  if(!chosen||count>coverage&&units<=chosen.units||count===coverage&&units<chosen.units){
+   chosen={session,units};coverage=count;
+  }
+  if(coverage===ids.length&&chosen.units===0)break;
+ }
+ return {session:chosen?.session||null,attempts,coverage};
+}
 function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,maxTotalVisits=12000,maxGoalOrders=120,maxGoalRepairPasses=2,lookahead=false,stageChoiceBias=new Map(),reserveStageChoices=false,...options}={}){
  const arr=x=>Array.isArray(x)?x:[],stages=[],active=(s,id)=>s.current().researched.has(id)&&!s.current().disabled.has(id);
  const goals=groups.map(normalizeLogicalMilestone);
@@ -1133,24 +1166,12 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
   for(const ids of researchOrderVariants(g.ids,maxGoalOrders)){
    if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){reason='공통 경로 탐색 한도';break;}
    ordersTried++;
-   const trial=newForwardSession(data);let error=null;const trialPoints=[];
+   let trial=newForwardSession(data);let error=null;const trialPoints=[];
    for(const step of accepted){const a=trial.append(step);if(!a.ok){error=a.reason;break;}}
-   // Only reuse a complete single-topic route at the initial campaign state.
-   // Its other milestones must be acquired in this SAME world. Never merge
-   // independent completed/disabled flags from separate research details.
    if(!error&&!accepted.length&&!lookahead&&!stageChoiceBias.size&&!options.newSession&&ids.length){
-    const shared=options.initialResearchRoute;
-    const canonical=shared?.id===ids[0]&&Array.isArray(shared.steps)?shared:null;
-    const stored=RESEARCH_SEED_PACK.sourceMetadataSha256===data.meta?.source?.metadataSha256?RESEARCH_SEED_PACK.rows[ids[0]]:null;
-    const seed=canonical&&initialGroupSeedAllowed(canonical,data,options)?canonical:stored;
-    if(seed&&attempts+seed.steps.length<maxTotalAttempts&&initialGroupSeedAllowed(seed,data,options)){
-     let ok=true;for(const step of seed.steps){attempts++;if(!trial.append(step).ok){ok=false;break;}}
-     // A valid first goal is a starting prefix, not proof of simultaneous
-     // readiness. The existing group pass below acquires the remaining goals.
-     if(!ok||trial.current().pendingFree||!active(trial,ids[0])||g.blocked.some(id=>active(trial,id))||g.eventWindow&&earliestSpecimenEventMonth(g.eventWindow,trial.current().month)===null){
-      while(sessionActionCount(trial))trial.undo();
-     }
-    }
+    const selected=selectInitialGroupResearchSeed(data,ids,g,options,{maxAttempts:maxTotalAttempts-attempts});
+    attempts+=selected.attempts;
+    if(selected.session)trial=selected.session;
    }
    if(error){reason=error;break;}
    // Establish indexed earlier events before the target's research gates
