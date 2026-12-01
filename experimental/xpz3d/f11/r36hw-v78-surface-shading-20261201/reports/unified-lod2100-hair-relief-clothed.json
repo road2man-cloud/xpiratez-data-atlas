@@ -1,0 +1,131 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_HAIR_RELIEF_CLOTHED.glb",
+  "outputGitBlob": "89dc7b947a569b9cf39c8a78f5d8d0f937c9487d",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_LOSSLESS_PACK_CLOTHED.glb",
+  "sourceGitBlob": "4dd30b747c81ebb3f25d105c0152ec30fc3bdd0d",
+  "sourceBytes": 199584,
+  "bytes": 199532,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "headTrianglesBefore": 334,
+  "headTrianglesAfter": 340,
+  "garmentTrianglesBefore": 1766,
+  "garmentTrianglesAfter": 1760,
+  "locks": [
+    {
+      "lock": 1,
+      "oldOuterTriangles": 2,
+      "newOuterTriangles": 4,
+      "depthReliefModelUnits": 0.008,
+      "normalProjectedRelief": 0.0005415601853901682,
+      "newVertex": 315,
+      "frontPatchIoU": 1,
+      "minFaceNormalDot": 0.9994585621176788,
+      "oldOuterArea": 0.005856381243200908,
+      "newOuterArea": 0.005867387278847122,
+      "oldOuterVertices": [
+        223,
+        224,
+        225,
+        226
+      ],
+      "center": [
+        -0.006169438362121582,
+        -0.04853157699108124,
+        1.9458129405975342
+      ]
+    },
+    {
+      "lock": 2,
+      "oldOuterTriangles": 2,
+      "newOuterTriangles": 4,
+      "depthReliefModelUnits": 0.009,
+      "normalProjectedRelief": 0.006751766474393828,
+      "newVertex": 316,
+      "frontPatchIoU": 1,
+      "minFaceNormalDot": 0.980182348105654,
+      "oldOuterArea": 0.008254770752068968,
+      "newOuterArea": 0.008566535524071536,
+      "oldOuterVertices": [
+        227,
+        228,
+        229,
+        230
+      ],
+      "center": [
+        0.014627734199166298,
+        0.05151120573282242,
+        1.9510422945022583
+      ]
+    },
+    {
+      "lock": 3,
+      "oldOuterTriangles": 2,
+      "newOuterTriangles": 4,
+      "depthReliefModelUnits": 0.007,
+      "normalProjectedRelief": 0.0015682376203903566,
+      "newVertex": 317,
+      "frontPatchIoU": 1,
+      "minFaceNormalDot": 0.9914111179658431,
+      "oldOuterArea": 0.004492171385907821,
+      "newOuterArea": 0.004533965102175605,
+      "oldOuterVertices": [
+        231,
+        232,
+        233,
+        234
+      ],
+      "center": [
+        0.051442719995975494,
+        -0.10287773609161377,
+        1.896241545677185
+      ]
+    }
+  ],
+  "hairFrontIoU": 1,
+  "clothFrontIoU": 1,
+  "clothSideIoU": 1,
+  "projection": "Unskinned orthographic triangle union masks, hair front 1000 pixels/model unit, garment front and side 400 pixels/model unit; no depth occlusion or texture rendering.",
+  "garmentCollapses": [
+    {
+      "drop": 1151,
+      "keep": 1103,
+      "maxAngle": 0.10724509479954203,
+      "distance": 0.01102899791928224,
+      "skinL1": 0
+    },
+    {
+      "drop": 1010,
+      "keep": 1007,
+      "maxAngle": 1.7797650556057958,
+      "distance": 0.010908341226704048,
+      "skinL1": 0
+    },
+    {
+      "drop": 971,
+      "keep": 970,
+      "maxAngle": 2.5146648547466213,
+      "distance": 0.010965475890735975,
+      "skinL1": 0
+    }
+  ],
+  "hairBoundaryUnchanged": true,
+  "headTopologyCountsAndBoundariesUnchanged": true,
+  "garmentBoundaryUnchanged": true,
+  "existingHeadPositionsUnchanged": true,
+  "allTexturesAndRigBytesPreserved": true,
+  "untouchedBufferViews": 4,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Depth relief is an authored estimate, not measured side-view sprite geometry. The first and third locks have a small normal-direction component because the front-facing depth axis is nearly tangent to their surfaces.",
+    "The initial normal-direction displacement was rejected because it altered the projected patch silhouette; the final displacement is along the depth axis only.",
+    "No textured render, hair-cap collision test, or global self-intersection test was performed.",
+    "Three garment edge collapses maintain the 2100 budget; retained vertices preserve attributes, but interpolation over changed garment triangles may differ.",
+    "The original static lossless-pack variant remains available."
+  ]
+}
