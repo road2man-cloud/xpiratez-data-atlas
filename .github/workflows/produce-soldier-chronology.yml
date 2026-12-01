@@ -206,19 +206,17 @@ jobs:
           out="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
           next="$RUNNER_TEMP/soldier-career-normalized-next.gz"
           if node --input-type=module - "$out" <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {gunzipSync} from 'node:zlib';
-          const p=JSON.parse(gunzipSync(readFileSync(process.argv[2])));
+          import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
+          const p=await readCareerArchiveFile(process.argv[2],{sections:[]});
           const s=p.summary||{};
           process.exit(p.schema==='ATLAS_CAREER_NORMALIZED_V2'&&(s.remaining>0||s.retryableRemaining>0)&&(s.attempted>0||s.revalidated>0||s.retryableRemaining>0)?0:1);
           JS
           then
             if timeout 240s env ATLAS_NORMALIZE_MAX_MS=120000 ATLAS_NORMALIZE_REVALIDATE_MS=45000 ATLAS_NORMALIZE_MAX_ROWS=400 node tools/build-soldier-chronology-publication.mjs "$next" "$out" "$prior" "${archives[@]}"; then
               if node --input-type=module - "$out" "$next" <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {gunzipSync} from 'node:zlib';
-          const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
-          const [a,b]=process.argv.slice(2).map(read);
+          import {readCareerArchiveFile,careerIdentity} from './tools/normalized-career-archive-io.mjs';
+          const read=f=>readCareerArchiveFile(f,{project:careerIdentity});
+          const [a,b]=await Promise.all(process.argv.slice(2).map(read));
           const compatible=a.schema===b.schema&&a.fingerprint===b.fingerprint&&a.sourceMetadataSha256===b.sourceMetadataSha256&&JSON.stringify(a.sourceHashes)===JSON.stringify(b.sourceHashes);
           const same=(x,y)=>!!y&&x.hash===y.hash&&x.origin===y.origin&&x.body===y.body&&JSON.stringify(x.order)===JSON.stringify(y.order);
           const preserved=Object.entries(a.rows||{}).every(([k,v])=>same(v,b.rows?.[k]))&&Object.entries(a.carryover||{}).every(([k,v])=>same(v,b.rows?.[k]||b.carryover?.[k])||same(v,b.attempts?.[k]));
@@ -280,10 +278,9 @@ jobs:
                 exit 0
               fi
               if ! node --input-type=module - "$out" "$current" <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {gunzipSync} from 'node:zlib';
-          const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
-          const [a,b]=process.argv.slice(2).map(read);
+          import {readCareerArchiveFile,careerIdentity} from './tools/normalized-career-archive-io.mjs';
+          const read=f=>readCareerArchiveFile(f,{project:careerIdentity});
+          const [a,b]=await Promise.all(process.argv.slice(2).map(read));
           process.exit(a.schema==='ATLAS_CAREER_NORMALIZED_V2'&&a.schema===b.schema&&a.fingerprint===b.fingerprint&&a.sourceMetadataSha256===b.sourceMetadataSha256&&JSON.stringify(a.sourceHashes)===JSON.stringify(b.sourceHashes)&&a.summary?.eligible===b.summary?.eligible?0:1);
           JS
               then
@@ -295,10 +292,9 @@ jobs:
                 exit 0
               fi
               if ! node --input-type=module - "$out" "$current" "$merged" <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {gunzipSync} from 'node:zlib';
-          const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
-          const [a,b,c]=process.argv.slice(2).map(read);
+          import {readCareerArchiveFile,careerIdentity} from './tools/normalized-career-archive-io.mjs';
+          const read=f=>readCareerArchiveFile(f,{project:careerIdentity});
+          const [a,b,c]=await Promise.all(process.argv.slice(2).map(read));
           const same=(x,y)=>!!y&&x.hash===y.hash&&x.origin===y.origin&&x.body===y.body&&JSON.stringify(x.order)===JSON.stringify(y.order);
           const compatible=c.schema===a.schema&&c.fingerprint===a.fingerprint&&c.sourceMetadataSha256===a.sourceMetadataSha256&&JSON.stringify(c.sourceHashes)===JSON.stringify(a.sourceHashes)&&c.summary?.eligible===a.summary?.eligible;
           const preserved=[a,b].every(p=>Object.entries(p.rows||{}).every(([k,v])=>same(v,c.rows?.[k]))&&Object.entries(p.carryover||{}).every(([k,v])=>same(v,c.rows?.[k]||c.carryover?.[k])));
@@ -335,10 +331,9 @@ jobs:
           blob="${ATLAS_PERSISTED_PACK:-}"
           [ -n "$blob" ] || exit 0
           node --input-type=module - "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {gunzipSync} from 'node:zlib';
-          const p=JSON.parse(gunzipSync(readFileSync(process.argv[2])));
-          if(p.schema!=='ATLAS_CAREER_NORMALIZED_V2'||!Object.keys(p.rows||{}).length)throw Error('No accepted candidate actions');
+          import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
+          const counts={};const p=await readCareerArchiveFile(process.argv[2],{sections:[],counts});
+          if(p.schema!=='ATLAS_CAREER_NORMALIZED_V2'||!counts.rows)throw Error('No accepted candidate actions');
           JS
           git fetch origin main gh-pages
           file=data/soldier-career-normalized-v1.json.gz

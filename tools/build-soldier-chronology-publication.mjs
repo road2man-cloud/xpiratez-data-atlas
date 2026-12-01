@@ -4,7 +4,7 @@
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {gzipSync,gunzipSync} from 'node:zlib';
+import {readCareerArchiveBytes,writeCareerArchiveFile} from './normalized-career-archive-io.mjs';
 import {createHash} from 'node:crypto';
 const publicRoot=new URL('../public/',import.meta.url);
 const page=new URL('soldiers/modern/',publicRoot);
@@ -141,7 +141,7 @@ function shareArchiveRecords(p){
 for(const file of process.argv.slice(3))try{
  const bytes=await readFile(resolve(file)),digest=createHash('sha256').update(bytes).digest('hex');
  if(archiveDigests.has(digest)){summary.duplicateArchiveFiles++;continue;}
- const p=JSON.parse(gunzipSync(bytes));
+ const p=await readCareerArchiveBytes(bytes);
  if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules)){
   shareArchiveRecords(p);packs.push(p);archiveDigests.add(digest);
  }
@@ -418,5 +418,5 @@ summary.unattempted=eligible.filter(r=>!rows[r.key]&&!attempts[r.key]&&!carryove
 summary.ogreUnattempted=eligible.filter(r=>priority(r)===0&&!rows[r.key]&&!attempts[r.key]&&!carryover[r.key]).length;
 const output=resolve(process.argv[2]||'public/data/soldier-career-normalized-v1.json.gz');
 const pack={schema,fingerprint,sourceMetadataSha256:metadata,sourceHashes:modern.meta.source.rules,sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||process.env.GITHUB_SHA||null,summary,errors,rows,attempts,carryover};
-await writeFile(output+'.tmp',gzipSync(JSON.stringify(pack),{level:6}));await rename(output+'.tmp',output);
+await writeCareerArchiveFile(output+'.tmp',pack);await rename(output+'.tmp',output);
 console.log(JSON.stringify({output,summary,errors:errors.slice(0,10)}));
