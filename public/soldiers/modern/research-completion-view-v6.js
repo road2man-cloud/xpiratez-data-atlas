@@ -86,6 +86,46 @@ export function renderCompletionEvidence(li,row,evidence,name=x=>x){
  if(!rec.events.length&&row.unlocks?.length)make(li,'p','직접 해금 규칙 (완료 아님): '+row.unlocks.map(name).join(' · '));
 }
 
+// Primary completion view derived from the SAME chronological history.
+// Preserve unresolved intervals in place, and never convert a pending token,
+// unlock, repeat action or unordered state diff into a completed research.
+export function completionPathRows(history){
+ const evidence=completionEvidence(history),rows=[];
+ for(const row of evidence.rows){
+  for(const e of row.events){
+   if(completed(e))rows.push({...e,rowKind:'completion'});
+   else if(['unordered-cascade','source-blocked','free-pending','repeat'].includes(e.kind))rows.push({...e,rowKind:'checkpoint'});
+  }
+  if(row.missing.length)rows.push({rowKind:'gap',key:row.action+':missing',action:row.action,ids:row.missing});
+ }
+ return {rows,recordedCompletions:evidence.recordedCompletions,uncertain:evidence.uncertain};
+}
+export function renderCompletionPath(host,history,name=x=>x,{unresolved=false,onAction=null}={}){
+ host.replaceChildren();host.dataset.completionPath='true';
+ const result=completionPathRows(history);
+ make(host,'h3','연구 완료 순서');
+ make(host,'p','기록된 완료 '+result.recordedCompletions+'회 · '+(unresolved?'미해결 경로의 승인된 접두부':result.uncertain?'일부 순서 미확정':'현재 재생에서 기록된 순서')+' · 실제 게임 인증 아님');
+ const list=make(host,'ol');list.className='research-completion-primary';
+ for(const e of result.rows){
+  const li=make(list,'li');li.dataset.completionEvent=e.key;li.dataset.researchActionIndex=String(e.action);
+  // List numbers must not imply completion numbers for non-completion entries.
+  li.style.listStyle='none';
+  if(e.rowKind==='gap')make(li,'span','순서 미확정 · '+e.ids.map(id=>name(id)+' ('+id+')').join(' / '));
+  else{
+   make(li,'strong',(e.rowKind==='completion'?'완료 #'+e.ordinal:'완료 아님')+' · ');
+   make(li,'span',eventLabel(e)+' · '+name(e.id)+' ('+e.id+')'+(e.source?' ← '+name(e.source):'')+(e.conditional?' · 조건부':''));
+   if(e.rowKind==='completion')li.dataset.completedResearch=e.id;
+   if(e.reason)make(li,'small',' · '+e.reason);
+   if(e.rowKind==='completion'&&arr(e.disables).length)make(li,'small',' · 폐쇄 규칙: '+e.disables.map(name).join(' / '));
+   if(e.rowKind==='completion'&&arr(e.reenables).length)make(li,'small',' · 재활성화 규칙: '+e.reenables.map(name).join(' / '));
+  }
+  if(onAction){const b=make(li,'button','행동 #'+e.action+' 근거');b.type='button';b.onclick=()=>onAction(e.action);}
+  else make(li,'small',' · 행동 #'+e.action);
+ }
+ if(!result.rows.length)make(host,'p','기록된 연구 완료 또는 지급 대기 없음.');
+ return result;
+}
+
 // Search in-place: the original path and action numbers stay in order.
 export function mountCompletionSearch(host,ol,history,name=x=>x,{unresolved=false}={}){
  const panel=host.ownerDocument.createElement('section');panel.className='research-completion-search';
