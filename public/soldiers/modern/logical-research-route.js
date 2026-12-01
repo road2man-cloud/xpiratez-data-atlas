@@ -10,7 +10,7 @@ import {completionEvidence,renderCompletionEvidence,mountCompletionSearch} from 
 // Currency, personnel and actual research days are not simulated.
 import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=20261201-coproduct-1';
 import {repairResearchPrefix} from './research-prefix-repair.js';
-import {foundationWorld,applyOriginWitnessStep} from './origin-witness.js?v=20261201-coproduct-1';
+import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=20261201-coproduct-1';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 import {indexedFixedProduction} from './campaign-proof.js?v=20261201-coproduct-1';
 // A checkpoint is a count, not a request to allocate the entire action ledger.
@@ -1544,13 +1544,44 @@ function plainMovableResearch(action,rules){
 // non-research action and every draw; a moved completion is represented once.
 // Future gates are ranking hints, never fabricated activations. Retain
 // explicit event/mission conditions and the original irreversible choices.
+// Use the exact event/script selected by the original action. Birth events
+// share the same trigger conversion as recruit() in origin-witness.
+export function careerActionEventScript(step,data){
+ if(!step||!step.assumeOutcome)return null;
+ const arr=x=>Array.isArray(x)?x:[];
+ if(step.type==='recruit'){
+  const p=arr(data.profiles).find(x=>x.id===step.profile&&x.sourceType==='event');
+  const row=p&&arr(data.originRows).find(x=>x.id===p.id&&x.kind==='SOURCE_SPAWN');
+  const alt=arr(row?.prerequisites?.event?.alternatives).find(a=>a.script===step.script);
+  return alt&&p.sourceId?originEventScript(alt,p.sourceId):null;
+ }
+ if(step.type==='eventResearch'){
+  const route=arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(x=>x.event===step.event);
+  const script=arr(route?.scripts).find(x=>x.script===step.script);
+  return script?{...script,eventId:step.event}:null;
+ }
+ if(step.type==='eventItem'){
+  const route=itemOnlyEventIndex(data).find(x=>x.event===step.event&&x.script.script===step.script);
+  return route?{...route.script,eventId:step.event}:null;
+ }
+ return null;
+}
+function careerEventPreparation(script,world){
+ if(!script)return null;
+ const earlier=script.mode==='oneTimeSequential'&&Array.isArray(script.oneTimeEarlier)?script.oneTimeEarlier:[];
+ const missing=earlier.filter(id=>Number(world.generatedEvents?.[id]||0)<=0);
+ const month=earliestSpecimenEventMonth(script,world.month);
+ const used=['oneTimeSequential','oneTimeRandom'].includes(script.mode)&&Number(world.generatedEvents?.[script.eventId]||0)>0;
+ return {missing,month,possible:month!==null&&!used&&!earlier.includes(script.eventId),
+  needed:missing.length>0||month!==null&&month>world.month};
+}
 export function careerStepResearchGates(step,data){
  if(!step)return [];
  const arr=x=>Array.isArray(x)?x:[];
  const r=data.researchRules?.[step.id];
  if(step.type==='research'||step.type==='repeatResearch')return [step.id,...arr(r?.dependencies)];
  if(step.type==='transform')return arr(arr(data.transformations).find(x=>x.id===step.transform)?.requires);
- if(step.type==='recruit')return arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires);
+ if(step.type==='recruit')return [...new Set([...arr(arr(data.profiles).find(x=>x.id===step.profile)?.requires),...arr(careerActionEventScript(step,data)?.researchPositive)])];
  if(step.type==='manufacture'){const q=data.itemSupply?.[step.item];return arr([...arr(q?.manufacture),...arr(q?.randomManufacture)].find(x=>x.id===step.recipe)?.requires);}
  // Use the same eligibility parser and exact event/script as the executor.
  if(step.type==='purchaseSpecimen'&&step.assumeAvailability===true)
@@ -1788,7 +1819,8 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   // A lab action with no missing research gates may still lack its specimen
   // or base function. An empty alternative means prepare supplies and retry,
   // not fabricate research completion. The original executor remains final.
-  if(needsLabSupplies(step)||missingCareerActionSupplies(careerActionSupplyRequirements(step,data,session.current()),session.current())?.needed)uniq.set('[]',[]);
+  const event=careerEventPreparation(careerActionEventScript(step,data),session.current());
+  if(needsLabSupplies(step)||missingCareerActionSupplies(careerActionSupplyRequirements(step,data,session.current()),session.current())?.needed||event?.possible&&event.needed)uniq.set('[]',[]);
   return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
@@ -1848,8 +1880,19 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
     // Stock and research gates must hold together in the original campaign.
     // Use the existing milestone acquisition engine, not a new material model.
     const careerSupply=careerActionSupplyRequirements(step,data,session.current());
-    const simultaneousGates=labJoint?order:careerSupply?careerStepResearchGates(step,data):null;
+    const eventScript=careerActionEventScript(step,data);
+    const simultaneousGates=labJoint?order:careerSupply||eventScript?careerStepResearchGates(step,data):null;
     for(let pass=0;ok&&!session.current().pendingFree&&pass<3;pass++){
+     const event=careerEventPreparation(eventScript,session.current());
+     if(event&&!event.possible){ok=false;last='원본 이벤트 발생 기간 종료 또는 일회성 이벤트 중복: '+eventScript.eventId;break;}
+     if(event?.missing.length){
+      if(exhausted()){ok=false;last='선행 이벤트 탐색 한도';break;}
+      // Execute actual indexed occurrence actions, never inject flags or
+      // recruit another soldier as a substitute for the original birth.
+      const result=produceLogicalResearchRoute(null,data,{eventGoals:event.missing,preferOpen:[...new Set([...future,...(simultaneousGates||[])])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-event-earlier',i,pass]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+      attempts+=result.attempts||0;visits+=result.visits||0;points.push(...(result.choicePoints||[]));
+      if(result.kind!=='conditional-replayed'){ok=false;last=result.reason;break;}
+     }
      const missing=missingCareerActionSupplies(careerSupply,session.current());
      if(missing?.needed){
       for(const [item,count] of Object.entries(missing.items)){
@@ -1882,8 +1925,19 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
       const result=repairJointResearchGates(simultaneousGates,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
       ok=result.ok;if(!ok){last=result.reason;break;}
      }
-     if(!needsLabSupplies(step)&&!missingCareerActionSupplies(careerSupply,session.current())?.needed&&(!simultaneousGates||simultaneousGates.every(active)))break;
-     if(pass===2){ok=false;last='원본 행동의 재료·기지 기능·선행 연구 동시 확보 미해결';}
+     if(eventScript){
+      const event=careerEventPreparation(eventScript,session.current());
+      if(!event.possible){ok=false;last='원본 이벤트 발생 기간 종료 또는 일회성 이벤트 중복: '+eventScript.eventId;break;}
+      if(!event.missing.length&&event.month>session.current().month){
+       if(exhausted()){ok=false;last='원본 이벤트 월 경과 탐색 한도';break;}
+       attempts++;
+       const advanced=session.append({type:'advanceMonth',month:event.month,assumeContinuity:true});
+       if(!advanced.ok){ok=false;last=advanced.reason;break;}
+      }
+     }
+     const readyEvent=careerEventPreparation(eventScript,session.current());
+     if(!needsLabSupplies(step)&&!missingCareerActionSupplies(careerSupply,session.current())?.needed&&(!simultaneousGates||simultaneousGates.every(active))&&(!readyEvent||readyEvent.possible&&!readyEvent.needed))break;
+     if(pass===2){ok=false;last='원본 행동의 재료·기지 기능·선행 연구·이벤트 동시 확보 미해결';}
     }
     // Biases are preferences, not asserted state changes. The actual
     // producer, original action retry and full ledger replay still decide.
