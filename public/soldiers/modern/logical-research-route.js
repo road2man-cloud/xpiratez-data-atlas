@@ -234,12 +234,12 @@ export function createResearchActionFailureMemo(limit=256){
  };
 }
 
-export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null}={}){
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null,occurrenceEvent=null}={}){
  const steps=seed?.steps;
  const history=session.history();
  const start=history.length;
  const fail=reason=>({ok:false,reason,matched:0,appended:0});
- if(!Array.isArray(steps)||!steps.length||!target||session.current().pendingFree)return fail('seed-input');
+ if(!Array.isArray(steps)||!steps.length||(!target&&!occurrenceEvent)||session.current().pendingFree)return fail('seed-input');
  const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
  const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -265,6 +265,7 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
   // A requested free award must occur in the newly replayed suffix, from
   // the exact requested source. An old receipt or unrelated unlock is not proof.
   if(awardSource&&!steps.slice(matched).some(s=>s?.type==='freeResearch'&&s.source===awardSource&&s.research===target))return fail('seed-award-source');
+  if(occurrenceEvent&&(Number(session.current().generatedEvents?.[occurrenceEvent]||0)>0||!steps.slice(matched).some(s=>['eventResearch','eventItem'].includes(s?.type)&&s.event===occurrenceEvent)))return fail('seed-event-source');
   for(let i=matched;i<steps.length;i++){
    const step=rebase(steps[i],i);if(!step)return fail('seed-action');
    if(step.type==='campaignContext'&&sessionActionCount(session))return fail('seed-context');
@@ -273,7 +274,7 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
    if(!append(step)||sessionActionCount(session)!==n+1)return fail('seed-replay');
    indices.set(i,n);appended++;
   }
-  if(session.current().pendingFree||!active(target)||preserve.some(id=>!active(id)))return fail('seed-final-state');
+  if(session.current().pendingFree||target&&!active(target)||occurrenceEvent&&!(Number(session.current().generatedEvents?.[occurrenceEvent]||0)>0)||preserve.some(id=>!active(id)))return fail('seed-final-state');
   committed=true;return {ok:true,matched,appended};
  }finally{if(!committed)rollback(start);}
 }
@@ -329,6 +330,27 @@ export function indexedOccurrenceRoutes(data,event){
  for(const route of itemOnlyEventIndex(data))if(route.event===event)
   routes.push({script:route.script,step:{type:'eventItem',event,script:route.script.script,assumeOutcome:true}});
  return routes;
+}
+
+// Derive occurrence candidates from the existing research pack, not from
+// completion flags. Stop at the event and its immediate mandatory payouts.
+export function indexedEventOccurrencePrefixes(pack,event,metadata,{maxActions=512,maxCandidates=8}={}){
+ if(!event||!metadata||pack?.sourceMetadataSha256!==metadata)return [];
+ const candidates=[],seen=new Set();
+ for(const [source,row] of Object.entries(pack.rows||{})){
+  const steps=row?.steps;if(!Array.isArray(steps))continue;
+  for(let i=0;i<Math.min(steps.length,maxActions);i++){
+   const step=steps[i];
+   if(!['eventResearch','eventItem'].includes(step?.type)||step.event!==event)continue;
+   let end=i+1;
+   while(end<steps.length&&end<maxActions&&steps[end]?.type==='freeResearch')end++;
+   if(steps[end]?.type==='freeResearch')continue;
+   const prefix=steps.slice(0,end),key=JSON.stringify(prefix);
+   if(seen.has(key))continue;seen.add(key);
+   candidates.push({source,steps:prefix});
+  }
+ }
+ return candidates.sort((a,b)=>a.steps.length-b.steps.length||a.source.localeCompare(b.source,'en')).slice(0,maxCandidates);
 }
 
 // Restore joint stock and research requirements through the same replay.
@@ -401,7 +423,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
- const eventVisiting=new Set(),occurrenceCache=new Map();
+ const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();
  const generated=event=>Number(session.current().generatedEvents?.[event]||0)>0;
  function ensureEarlierEvents(script,event,depth){
   if(script.mode!=='oneTimeSequential')return true;
@@ -417,22 +439,40 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
   const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0).slice(0,24);
   const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
+  if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
+  const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
+  const seedKey=choiceKey('event-occurrence-seed',event,null),seedOptions=['seed','search'];
+  const searchFirst=choiceBias.get(seedKey)==='search';
+  const tryEventSeed=()=>{
+   const previous=new Set([...avoid].filter(active));
+   for(const candidate of seeds){
+    if(budget||attempts>=maxAttempts)break;
+    const replay=replayCompatibleResearchSeed(candidate,session,{occurrenceEvent:event,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
+    if(!replay.ok)continue;
+    if([...avoid].some(id=>active(id)&&!previous.has(id))){rollback(start);continue;}
+    return true;
+   }
+   return false;
+  };
   eventVisiting.add(event);
   let success=false;
   try{
+   if(!searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
    for(const route of rankResearchChoices(routes,key,choiceBias,idOf)){
     if(budget)break;
     rollback(start);
     const script=route.script;
     if(!ensureEarlierEvents(script,event,depth))continue;
     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
-    if(generated(event)&&!session.current().pendingFree){success=true;return noteChoice(key,idOf(route),routes.map(idOf),start);}
+    if(generated(event)&&!session.current().pendingFree){success=true;noteChoice(key,idOf(route),routes.map(idOf),start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;}
     if(!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
     if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
     if(!append(route.step)||!drain(null)||!generated(event))continue;
-    success=true;return noteChoice(key,idOf(route),routes.map(idOf),start);
+    success=true;noteChoice(key,idOf(route),routes.map(idOf),start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;
    }
+   rollback(start);
+   if(searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
    record('선행 이벤트의 실행 가능한 색인 경로 미해결: '+event);return false;
   }finally{eventVisiting.delete(event);if(!success)rollback(start);}
  }
@@ -835,9 +875,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     else if(o.kind==="event"||o.kind==="mission"){
      const script=o.script,w=session.current();
      if(arr(script.researchNegative).some(active)){record("배타 연구 조건 충돌: "+id);continue;}
-     const first=Math.max(0,Number(script.firstMonth)||0);let month=Math.max(w.month||0,first);
-     if(script.mode==="weighted"){const buckets=arr(script.monthWeights).filter(x=>x.month<=month);if(!buckets.length||!(buckets.at(-1).weight>0)){const later=arr(script.monthWeights).find(x=>x.month>month&&x.weight>0);if(!later){record("이벤트 가중치 미충족: "+id);continue;}month=later.month;}}
-     if(script.lastMonth!=null&&script.lastMonth>=0&&month>script.lastMonth){record("이벤트 발생 기간 충돌: "+id);continue;}
+     const month=earliestSpecimenEventMonth(script,w.month||0);
+     if(month===null){record("이벤트·임무 발생 기간 또는 가중치 미충족: "+id);continue;}
      if(month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))continue;
      const step=o.kind==="event"?{type:"eventResearch",research:id,event:o.source.event,script:script.script,assumeOutcome:true}:{type:"missionResearch",research:id,deployment:o.source.deployment,script:script.script,assumeOutcome:true};
      ok=append(step)&&drain(preferred);
