@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Adapter for verbatim OXCE 8.7.1 research-state functions.
 // Not the full game: supplied single-base snapshot; no clock, events,
-// missions, corpse return or spawned rewards. Forward frontier only.
+// missions, corpse conversion or random events. Fixed item transfers may
+// be conditionally collected between labs by the shared witness ledger.
 #include <algorithm>
 #include <bitset>
 #include <deque>
@@ -9,6 +10,7 @@
 #include <iomanip>
 #include <iostream>
 #include <iterator>
+#include <limits>
 #include <map>
 #include <set>
 #include <sstream>
@@ -25,6 +27,7 @@ struct RuleResearch {
  vector<const RuleResearch*> deps,requires_,unlocks,disables,reenables,free;
  vector<pair<const RuleResearch*,vector<const RuleResearch*>>> protectedFree;
  const RuleResearch* lookup=nullptr; Bits functions;
+ map<string,int> rewards;
  const string& getName()const{return name;}
  int getCost()const{return cost;} int getPoints()const{return 0;}
  bool isRepeatable()const{return repeat;} bool sequentialGetOneFree()const{return sequential;}
@@ -92,7 +95,7 @@ const RuleResearch* finishLab(SavedGame* saveGame,const Mod* mod,Base* xbase,con
  return bonus;
 }
 struct World {SavedGame save; Base base;};
-struct Action {string id,bonus;size_t ticket;bool repeated,conditional;};
+struct Action {string id,bonus;size_t ticket;bool repeated,conditional;vector<string> rewardSources;};
 struct Node {World world;vector<Action> steps;};
 vector<RuleResearch*> available(World& w,const Mod& mod){
  vector<RuleResearch*> out;w.save.getAvailableResearchProjects(out,&mod,&w.base);
@@ -125,7 +128,23 @@ bool complete(World& w,const Mod& mod,const RuleResearch* r,const vector<const R
   if(discovered->opaque&&find(before.begin(),before.end(),discovered)==before.end())return false;
  for(auto* discovered:w.save.autoCompletions)if(discovered->opaque)return false;
  w.save.autoCompletions.clear();
- action={r->name,actual?actual->name:"",i,repeated,choices.size()>1};return true;
+ action={r->name,actual?actual->name:"",i,repeated,choices.size()>1,{}};
+ // OXCE SavedGame::handlePrimaryResearchSideEffects schedules transfers
+ // only for the primary topic and direct free draw, AFTER the research
+ // completion/zero-cost cascade. Never credit a lookup or auto topic.
+ // We model delivery between lab actions, not instantaneous availability
+ // inside the completion cascade. The bridge must replay an explicit
+ // indexed collectItemReward receipt for each listed primary topic.
+ for(const auto* source:{r,actual}){
+  if(!source||source->rewards.empty()||find(action.rewardSources.begin(),action.rewardSources.end(),source->name)!=action.rewardSources.end())continue;
+  for(const auto& [item,count]:source->rewards){
+   auto& n=w.base.stock.quantities[item];
+   if(count<1||n>numeric_limits<int>::max()-count)return false;
+   n+=count;
+  }
+  action.rewardSources.push_back(source->name);
+ }
+ return true;
 }
 vector<string> known(const World& w){vector<string> out;for(auto* r:w.save._discovered)out.push_back(r->name);sort(out.begin(),out.end());return out;}
 vector<string> closed(const World& w){vector<string> out;for(auto& [id,v]:w.save._researchRuleStatus)if(v==RuleResearch::RESEARCH_STATUS_DISABLED)out.push_back(id);return out;}
@@ -137,7 +156,7 @@ bool active(const World& w,const RuleResearch* goal){return w.save.isResearched(
 void strings(const vector<string>& xs){cout<<'[';bool first=true;for(auto& x:xs){if(!first)cout<<',';first=false;cout<<quoted(x);}cout<<']';}
 void result(const string& status,const Node& n,size_t tried,size_t states){
  cout<<"{\"status\":"<<quoted(status)<<",\"attempted\":"<<tried<<",\"states\":"<<states<<",\"steps\":[";
- bool first=true;for(auto& a:n.steps){if(!first)cout<<',';first=false;cout<<"{\"id\":"<<quoted(a.id)<<",\"bonus\":"<<quoted(a.bonus)<<",\"ticket\":"<<a.ticket<<",\"repeated\":"<<(a.repeated?"true":"false")<<",\"conditional\":"<<(a.conditional?"true":"false")<<'}';}
+ bool first=true;for(auto& a:n.steps){if(!first)cout<<',';first=false;cout<<"{\"id\":"<<quoted(a.id)<<",\"bonus\":"<<quoted(a.bonus)<<",\"ticket\":"<<a.ticket<<",\"repeated\":"<<(a.repeated?"true":"false")<<",\"conditional\":"<<(a.conditional?"true":"false")<<",\"rewardSources\":";strings(a.rewardSources);cout<<'}';}
  cout<<"],\"researched\":";strings(known(n.world));cout<<",\"disabled\":";strings(closed(n.world));
  cout<<",\"items\":{";bool itemFirst=true;
  for(auto& [id,n]:n.world.base.stock.quantities){if(!n)continue;if(!itemFirst)cout<<',';itemFirst=false;cout<<quoted(id)<<':'<<n;}
@@ -227,10 +246,11 @@ int main(){
     RuleResearch r;s>>quoted(r.name)>>r.cost>>r.repeat>>r.sequential>>r.need>>r.destroy>>r.returns>>r.opaque>>quoted(r.item);
     if(!s||r.name.empty()||r.cost<0)throw runtime_error("bad rule");
     const string name=r.name;auto p=mod.storage.emplace(name,std::move(r));if(!p.second)throw runtime_error("duplicate rule");mod.index.emplace(name,&p.first->second);
-   }else if(cmd=="E"||cmd=="P"||cmd=="F"){
+   }else if(cmd=="E"||cmd=="P"||cmd=="F"||cmd=="G"){
     if(sealed)throw runtime_error("late edge");s>>quoted(id)>>quoted(a);
     auto* r=mod.rule(id);
-    if(cmd=="F")r->functions.set(mod.function(a));
+    if(cmd=="G"){int n;s>>n;if(!s||n<=0||!r->rewards.emplace(a,n).second)throw runtime_error("bad item grant");}
+    else if(cmd=="F")r->functions.set(mod.function(a));
     else if(cmd=="P"){s>>quoted(b);auto* guard=mod.rule(a);auto it=find_if(r->protectedFree.begin(),r->protectedFree.end(),[&](auto& x){return x.first==guard;});if(it==r->protectedFree.end()){r->protectedFree.push_back({guard,{}});it=prev(r->protectedFree.end());}it->second.push_back(mod.rule(b));}
     else{s>>quoted(b);auto* t=mod.rule(b);if(a=="dependencies")r->deps.push_back(t);else if(a=="requires")r->requires_.push_back(t);else if(a=="unlocks")r->unlocks.push_back(t);else if(a=="disables")r->disables.push_back(t);else if(a=="reenables")r->reenables.push_back(t);else if(a=="getOneFree")r->free.push_back(t);else if(a=="lookup"){if(r->lookup)throw runtime_error("multiple lookup");r->lookup=t;}else throw runtime_error("unknown edge");}
    }else if(cmd=="K"||cmd=="D"||cmd=="I"||cmd=="B"||cmd=="O"){
