@@ -1,7 +1,7 @@
 // Produce the existing canonical research seed pack from the shared forward
 // replay. No independent availability model or inferred completion flags.
-import {readFileSync,writeFileSync,renameSync,readdirSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
+import {readFileSync,writeFileSync,renameSync,readdirSync,createReadStream,existsSync} from 'node:fs';
+import {gunzipSync,createGunzip} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -433,7 +433,135 @@ function readArchivedSeedPack(path){
  return JSON.parse(raw.slice(start+marker.length,-1));
 }
 
-function main(){
+// Stream one JSON value at a time. The normalized career file is large even
+// when compressed; do not materialize the complete decompressed pack.
+async function* streamCareerRows(chunks,data,{maxValueChars=8*1024*1024}={}){
+ const it=chunks[Symbol.asyncIterator]();
+ let buffer='',at=0,ended=false;
+ async function fill(){
+  while(at>=buffer.length&&!ended){
+   const n=await it.next();ended=!!n.done;buffer=ended?'':n.value;at=0;
+  }
+  return !ended;
+ }
+ async function space(){
+  while(await fill()){while(at<buffer.length&&/\s/.test(buffer[at]))at++;if(at<buffer.length)return buffer[at];}
+  return '';
+ }
+ async function expect(char){if(await space()!==char)throw Error('Career JSON: expected '+char);at++;}
+ async function value(){
+  const first=await space();if(!first)throw Error('Truncated career JSON');
+  const composite=first==='{'||first==='[',quoted=first==='"';
+  let depth=0,inString=false,escaped=false,parts=[],length=0,started=false;
+  while(await fill()){
+   const start=at;
+   let done=false;
+   while(at<buffer.length){
+    const ch=buffer[at];
+    if(started&&!composite&&!quoted&&/[\s,}\]]/.test(ch)){done=true;break;}
+    at++;started=true;
+    if(inString){
+     if(escaped)escaped=false;
+     else if(ch==='\\')escaped=true;
+     else if(ch==='"'){inString=false;if(quoted){done=true;break;}}
+    }else if(ch==='"')inString=true;
+    else if(ch==='{'||ch==='[')depth++;
+    else if(ch==='}'||ch===']'){depth--;if(composite&&depth===0){done=true;break;}}
+   }
+   parts.push(buffer.slice(start,at));length+=at-start;
+   if(length>maxValueChars)throw Error('Oversized career JSON value');
+   if(done)return JSON.parse(parts.join(''));
+  }
+  if(!composite&&!quoted&&length)return JSON.parse(parts.join(''));
+  throw Error('Truncated career JSON value');
+ }
+ try{
+  await expect('{');
+  const meta={};
+  while(await space()!=='}'){
+   const key=await value();await expect(':');
+   if(key==='rows'){
+    if(meta.schema!=='ATLAS_CAREER_NORMALIZED_V2'||meta.sourceMetadataSha256!==data.meta?.source?.metadataSha256||
+       JSON.stringify(meta.sourceHashes)!==JSON.stringify(data.meta?.source?.rules))return;
+    await expect('{');
+    while(await space()!=='}'){
+     const id=await value();await expect(':');const row=await value();
+     yield {id,row};
+     const sep=await space();if(sep==='}')return;await expect(',');
+    }
+    return;
+   }
+   const v=await value();
+   if(['schema','sourceMetadataSha256','sourceHashes'].includes(key))meta[key]=v;
+   const sep=await space();if(sep==='}')return;await expect(',');
+  }
+ }finally{await it.return?.();}
+}
+
+// Project an existing complete career ledger into a research-only candidate.
+// Every projected action is subsequently replayed by the SAME forward engine.
+// Dropped career actions never contribute their effects to the research world.
+export function projectCareerResearchActions(actions,{maxActions=512}={}){
+ const keep=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+ const omit=new Set(['recruit','transform','equip','conditionalCapGrowth','conditionalPromotion','conditionalMedal']);
+ const mapped=new Map(),steps=[];
+ for(const [i,action] of (Array.isArray(actions)?actions:[]).entries()){
+  if(omit.has(action?.type))continue;
+  if(!keep.has(action?.type)||steps.length>=maxActions)break;
+  let step=action;
+  if(action.type==='collectItemReward'){
+   if(!Number.isSafeInteger(action.sourceIndex)||!mapped.has(action.sourceIndex))break;
+   step={...action,sourceIndex:mapped.get(action.sourceIndex)};
+  }
+  mapped.set(i,steps.length);steps.push(step);
+ }
+ return steps;
+}
+
+export async function importCareerResearchPaths(pack,data,index,file,{
+ maxScanRows=4000,maxNodes=16000,maxScanMs=35000,maxMs=45000,now=Date.now
+}={}){
+ const stats={scanned:0,candidates:0,nodes:0,added:0,newCoverage:0};
+ if(!existsSync(file))return {pack,stats};
+ const covered=new Set([...Object.keys(index.rows||{}),...(index.sources||[]).filter(x=>x.targetActive).map(x=>x.source)]);
+ const nodes=[],children=new Map(),start=now();
+ const source=createReadStream(file),stream=source.pipe(createGunzip()).setEncoding('utf8');
+ // Propagate file failures to the consumer and always close both streams.
+ source.on('error',e=>stream.destroy(e));
+ try{
+  for await(const {row} of streamCareerRows(stream,data)){
+   stats.scanned++;
+   if(Array.isArray(row?.actions)&&['repaired','replayed'].includes(row.kind)){
+    const steps=projectCareerResearchActions(row.actions);
+    // A candidate must contain an actual unrepresented research action.
+    // Completion flags in the career file are never used as proof.
+    if(steps.some(step=>['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step.type)&&
+      Object.hasOwn(data.researchRules,step.research||step.id)&&!covered.has(step.research||step.id))){
+     let parent=null;
+     for(const step of steps){
+      const key=JSON.stringify([parent,step]);let id=children.get(key);
+      if(id===undefined){
+       if(nodes.length>=maxNodes)break;
+       id=nodes.length+1;children.set(key,id);nodes.push({id,parent,step});
+      }
+      parent=id;
+     }
+     stats.candidates++;
+    }
+   }
+   if(stats.scanned>=maxScanRows||nodes.length>=maxNodes||now()-start>=maxScanMs)break;
+  }
+ }catch(e){console.warn('Career research import stopped:',String(e?.message||e));}
+ finally{stream.destroy();source.destroy();}
+ stats.nodes=nodes.length;
+ if(!nodes.length)return {pack,stats};
+ // The adapter is an in-memory action trie, not a second published DB.
+ const generated={schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:'v.o2',sourceHashes:data.meta.source.rules,roots:[{nodes,prelude:[]}]};
+ const imported=ingestGeneratedResearchRoutes(pack,data,[generated],index,{maxRows:64,maxMs,maxBytes:1500000});
+ return {pack:imported.pack,stats:{...stats,...imported.stats}};
+}
+
+async function main(){
  const base=new URL('../public/',import.meta.url);
  const modern=JSON.parse(gunzipSync(readFileSync(new URL('data/soldiers-modern-index.json.gz',base))));
  const catalog=JSON.parse(readFileSync(new URL('data/soldier-source-catalog.json',base),'utf8'));
@@ -463,18 +591,20 @@ function main(){
   .map(name=>JSON.parse(readFileSync(new URL(name,dir),'utf8')));
  const imported=ingestGeneratedResearchRoutes(seed,data,generated,initialIndex);
  const importedIndex=imported.stats.added||imported.stats.replaced?produceResearchPrefixIndex(imported.pack,data):initialIndex;
+ const career=await importCareerResearchPaths(imported.pack,data,importedIndex,new URL('data/soldier-career-normalized-v1.json.gz',base));
+ const careerIndex=career.stats.added||career.stats.replaced?produceResearchPrefixIndex(career.pack,data):importedIndex;
  const priorityTargets=seed.priorityTargets||seed.targets||[];
  const targets=[...new Set([...priorityTargets,...Object.keys(data.researchRules).filter(id=>id!=='STR_UNAVAILABLE')])];
- const expanded=expandCanonicalResearchSeeds({...imported.pack,priorityTargets,targets},data,importedIndex,{
+ const expanded=expandCanonicalResearchSeeds({...career.pack,priorityTargets,targets},data,careerIndex,{
   maxTargets:64,maxMs:120000,maxPackChars:1800000,nativeBinary:process.env.ATLAS_OXCE_NATIVE_BINARY||null
  });
  const pack=expanded.pack;
- const prefixIndex=expanded.added?produceResearchPrefixIndex(pack,data):importedIndex;
+ const prefixIndex=expanded.added?produceResearchPrefixIndex(pack,data):careerIndex;
  if(!Object.keys(prefixIndex.rows).length)throw Error('No replayable chronological prefixes; preserve existing pack');
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
