@@ -1,0 +1,84 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_LOSSLESS_PACK_CLOTHED.glb",
+  "outputGitBlob": "4dd30b747c81ebb3f25d105c0152ec30fc3bdd0d",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_COMPACT_HEAD_CLOTHED.glb",
+  "sourceGitBlob": "db10ea0cd396d8859ce8a4565b18620637607a2e",
+  "sourceBytes": 332804,
+  "bytes": 199584,
+  "savedBytes": 133220,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "normalMap": {
+    "width": 512,
+    "height": 512,
+    "uniqueRGB": 47,
+    "beforeBytes": 167703,
+    "afterBytes": 34482,
+    "method": "8-bit indexed PNG, filter 0, optimized DEFLATE",
+    "pixelMismatch": 0,
+    "verifiedPixels": 262144,
+    "attempts": [
+      {
+        "method": "original filters, optimized DEFLATE",
+        "bytes": 49698
+      },
+      {
+        "method": "RGB filter mode 0",
+        "bytes": 48853
+      },
+      {
+        "method": "RGB filter mode 1",
+        "bytes": 48794
+      },
+      {
+        "method": "RGB filter mode 2",
+        "bytes": 48794
+      },
+      {
+        "method": "RGB filter mode 3",
+        "bytes": 48738
+      },
+      {
+        "method": "indexed filter mode 0",
+        "bytes": 34482
+      },
+      {
+        "method": "indexed filter mode 1",
+        "bytes": 40091
+      },
+      {
+        "method": "indexed filter mode 3",
+        "bytes": 39567
+      }
+    ]
+  },
+  "vertexColors": [
+    {
+      "material": 0,
+      "values": 1260,
+      "format": "FLOAT",
+      "savedBytes": 0
+    },
+    {
+      "material": 1,
+      "values": 4612,
+      "format": "FLOAT",
+      "savedBytes": 0
+    }
+  ],
+  "changedBufferViews": [
+    17
+  ],
+  "unchangedBufferViews": 18,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Indexed PNG decodes to exactly the same RGB pixels; importer support for indexed PNG and runtime texture memory/performance have not been measured.",
+    "Vertex color floats are retained because exact UNORM8/16 round-trip conversion was not possible for every value.",
+    "No shape, texture resolution, rig, weights or animations were modified. The prior RGB PNG GLB remains a compatibility fallback."
+  ]
+}
