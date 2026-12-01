@@ -71,3 +71,7 @@ node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb
 ## Preferred shared head: compact sprite asset
 
 `output/F11_SHARED_HEAD_V78_SPRITE_COMPACT.glb` repacks the SPRITE_EYES asset with only its referenced accessors, textures and buffer views. All retained binary data is copied byte-for-byte. 190 triangles, 165 vertices, 63 joints, three active textures. Size: 163340 → 143108 bytes (20232 bytes saved). This replaces SPRITE_EYES as the preferred compact head component while preserving the previous asset. No additional production script. Native S2 import and rendered appearance have not been tested. See `reports/shared-head-compact.json`.
+
+## Preferred shared head: lossless sprite asset
+
+`output/F11_SHARED_HEAD_V78_SPRITE_LOSSLESS.glb` retains the compact head geometry, rig, UVs, material settings and hair image. Only the two formerly uncompressed face/eye PNG IDAT streams are losslessly recompressed using fixed-Huffman LZ77; decompressed scanlines were compared byte-for-byte with the original. Face PNG 49,348 → 6,321 bytes; eye PNG 6,244 → 1,266 bytes. GLB 143,108 → 95,316 bytes (33.40% smaller). 190 triangles, 165 vertices and 63 joints remain. Earlier files are preserved. This is the preferred lightweight shared head, not a full NUDIST character. Actual renderer and S2 import remain untested. See `reports/shared-head-lossless.json`. No new production script was added.

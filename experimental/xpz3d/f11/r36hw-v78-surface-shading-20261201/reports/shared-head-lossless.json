@@ -1,0 +1,39 @@
+{
+  "sourceGitBlob": "24380e76b7b9188f3426c1ae563edd9948e35faa",
+  "outputGitBlob": "796bf478a76b841f67affc87dc2b4eae340837bb",
+  "beforeBytes": 143108,
+  "afterBytes": 95316,
+  "savedBytes": 47792,
+  "savedPercent": 33.39575705061911,
+  "atlases": [
+    {
+      "name": "F11 sprite-derived face atlas",
+      "width": 128,
+      "height": 128,
+      "before": 49348,
+      "after": 6321,
+      "rawBytes": 49280,
+      "rawScanlinesIdentical": true,
+      "matches": 704,
+      "literals": 4238
+    },
+    {
+      "name": "F11 sprite dark eye atlas",
+      "width": 64,
+      "height": 32,
+      "before": 6244,
+      "after": 1266,
+      "rawBytes": 6176,
+      "rawScanlinesIdentical": true,
+      "matches": 182,
+      "literals": 785
+    }
+  ],
+  "otherViewsByteIdentical": true,
+  "geometryUnchanged": true,
+  "triangles": 190,
+  "vertices": 165,
+  "joints": 63,
+  "nativeS2Tested": false,
+  "renderTested": false
+}
