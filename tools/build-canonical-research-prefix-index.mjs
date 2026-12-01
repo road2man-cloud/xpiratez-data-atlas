@@ -263,6 +263,26 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
  }
  let nativeTried=0,nativeAccepted=0;
+ const nativeFailures={};
+ const nativeBudget=24;
+ function tryNative(id,session){
+  if(!nativeBinary||nativeTried>=nativeBudget||now()-started>=maxMs)return null;
+  nativeTried++;
+  const result=appendNativeResearch(nativeBinary,id,data,session,{limit:2400,depth:24,timeoutMs:Math.max(1,Math.min(3500,maxMs-(now()-started)))});
+  if(!result.ok){const reason=result.reason||'unknown';nativeFailures[reason]=(nativeFailures[reason]||0)+1;return null;}
+  return result;
+ }
+ function nativeFromPrefix(id,hints){
+  for(const {steps} of blockerPrefixCandidates(id,hints,livePack,data,maxActions).slice(0,3)){
+   if(nativeTried>=nativeBudget||now()-started>=maxMs)return null;
+   if(steps.some(step=>step?.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item))))continue;
+   const session=newSession(data);
+   if(!steps.every(step=>session.append(step).ok))continue;
+   const w=session.current();if(w.pendingFree||w.researched.has(id)&&!w.disabled.has(id))continue;
+   const result=tryNative(id,session);if(result)return result;
+  }
+  return null;
+ }
  let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,retainedPrefixes=0,salvaged=0,chars=JSON.stringify(pack).length;
  for(const id of queue){
   if(tried>=maxTargets||now()-started>=maxMs)break;
@@ -293,11 +313,8 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    let route=null;
    // Native production is first choice, with the old JS planner retained
    // for unsupported event/mission/specimen acquisition during migration.
-   if(nativeBinary&&!expired()&&nativeTried<8){
-    nativeTried++;
-    const session=newForwardSession(data);
-    const candidate=appendNativeResearch(nativeBinary,id,data,session,{limit:1200,depth:12,timeoutMs:Math.max(1,Math.min(3500,maxMs-(now()-started)))});
-    if(candidate.ok)route=candidate;
+   if(nativeBinary&&!expired()&&nativeTried<nativeBudget){
+    route=nativeFromPrefix(id,hints)||tryNative(id,newSession(data));
    }
    if(!route&&prior.kind==='unresolved')route=continueBlocker(hints);
    // Fresh targets can also reuse an existing source-declared gate; reserve
@@ -354,7 +371,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]=remember(e?.message||e);}
  }
- return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,nativeFailures,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -825,7 +842,7 @@ async function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
