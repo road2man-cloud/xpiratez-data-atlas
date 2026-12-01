@@ -271,6 +271,46 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     if(![...sources.options].some(o=>o.value===hit.pack)){status.textContent='선택 묶음은 지원하지 않습니다.';return;}
     sources.value=hit.pack;loadSelected({...hit,research});
   }});
+  // Search the same manual pack used by the explorer; never merge plans into observed discoveries.
+  const candidatePanel=el(unifiedHost,'section');
+  el(candidatePanel,'h3','미인증 연구경로 후보 검색');
+  el(candidatePanel,'p','저장된 발견 기록과 별도로 표시합니다. 후보 선택 시 현재 공통 재생기로 검토합니다.');
+  const candidateInput=field(candidatePanel,'후보 연구','input');
+  candidateInput.type='search';candidateInput.placeholder='연구명 또는 STR_ID';
+  candidateInput.value=new URL(location.href).searchParams.get('target')||'';
+  const candidateResults=el(candidatePanel,'div');
+  let manualSearchPack=null,manualSearchLoading=null;
+  const manualFile='root-routes-captain-classless-manual-001.json';
+  function renderManualHits(){
+    candidateResults.replaceChildren();
+    if(!manualSearchPack)return;
+    const q=candidateInput.value.trim().toLocaleLowerCase('ko');
+    if(!q){el(candidateResults,'p','연구명 또는 내부 ID를 입력하세요.');return;}
+    const targets=new Set(manualSearchPack.candidateTargets||[]);
+    const hits=manualSearchPack.roots.flatMap(t=>t.nodes.map(n=>({t,n,id:n.step.id||n.step.research})))
+      .filter(h=>targets.has(h.id)&&!isHeld(h.t,h.n.id)&&(h.id+' '+name(h.id)).toLocaleLowerCase('ko').includes(q))
+      .sort((a,b)=>Number(b.id.toLowerCase()===q)-Number(a.id.toLowerCase()===q)||a.n.depth-b.n.depth);
+    el(candidateResults,'p',hits.length+'개 미인증 후보 · 실제 발견 기록 아님');
+    for(const h of hits){
+      const row=el(candidateResults,'p',label(h.id)+' · '+h.n.depth+'단계 · 재생 필요');
+      btn(row,'공통 경로에서 보기',()=>{sources.value=manualFile;loadSelected({candidateResearch:h.id});});
+    }
+  }
+  async function searchManual(){
+    if(manualSearchPack){renderManualHits();return;}
+    if(manualSearchLoading)return manualSearchLoading;
+    candidateResults.textContent='후보 데이터 로딩 중…';
+    manualSearchLoading=(async()=>{try{
+      manualSearchPack=validateManualCandidatePack(await getPack(manualFile),data);
+      renderManualHits();
+    }catch(e){candidateResults.textContent='후보 로딩 실패: '+e.message;}
+    finally{manualSearchLoading=null;}})();
+    return manualSearchLoading;
+  }
+  btn(candidatePanel,'후보 검색',searchManual);
+  candidateInput.addEventListener('input',renderManualHits);
+  candidateInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchManual();}});
+  if(candidateInput.value)searchManual();
   const candidateResearch=new URL(location.href).searchParams.get('candidate');
   if(candidateResearch){sources.value='root-routes-captain-classless-manual-001.json';loadSelected({candidateResearch});}
   else loadSelected();
