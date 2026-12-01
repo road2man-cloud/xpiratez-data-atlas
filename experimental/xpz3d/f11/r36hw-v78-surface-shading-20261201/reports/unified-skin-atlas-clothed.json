@@ -1,0 +1,46 @@
+{
+  "output": "F11_V25_V78_UNIFIED_SKIN_ATLAS_CLOTHED.glb",
+  "outputGitBlob": "8e9674b31fb2b0eb1b2f62ea4921393157fd020c",
+  "source": "F11_V25_V78_UNIFIED_JAW_NECK_CLOTHED.glb",
+  "sourceGitBlob": "41a557df887fbd88b4e5081e56be73471fb90dc9",
+  "bytes": 380436,
+  "triangles": 2480,
+  "storedVertices": 1658,
+  "joints": 63,
+  "skinTriangles": 241,
+  "skinStoredVertices": 179,
+  "previousSkinStoredVertices": 176,
+  "neckUVVertices": 32,
+  "primitivesBefore": 7,
+  "primitivesAfter": 5,
+  "materialsBefore": 7,
+  "materialsAfter": 5,
+  "atlasBytes": 8599,
+  "oldAtlasBytes": 6321,
+  "oldFacePixelSize": [
+    128,
+    128
+  ],
+  "newAtlasSize": [
+    256,
+    128
+  ],
+  "oldFacePixelMismatch": 0,
+  "neckEdgeInteriorLinearRGBMaxError": 0.0027121079754541255,
+  "neckEdgeInteriorLinearRGBRMSE": 0.0006987095595338792,
+  "edgeSampling": "15 interior samples per edge, 5 edges, 3 linear RGB channels. Endpoints excluded.",
+  "preservedOtherBufferViews": 33,
+  "headSeamUVSplitRetained": true,
+  "geometryAndTriangleCountPreserved": true,
+  "opaqueClothingPreserved": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "The existing face image is preserved pixel-for-pixel within the new atlas; its horizontal UV coordinates are scaled by 0.5.",
+    "The neck chart is a derived color transition sampled from five jaw edges and blended into the previous neck palette. It is not a new source-sprite observation.",
+    "Jaw seam endpoints at chart transitions and the UV wrap require visual inspection. The reported color metric excludes endpoints and does not measure rendered appearance.",
+    "Three skin primitives share one material and one primitive after merging. UV-discontinuous seam vertices remain split; literal jaw index welding is not claimed.",
+    "The merged skin inherits the original face double-sided material; previous neck backface culling differs.",
+    "The 2100-triangle target and S2 import remain unresolved."
+  ]
+}
