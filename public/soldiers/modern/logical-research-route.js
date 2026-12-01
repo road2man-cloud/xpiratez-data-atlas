@@ -1113,6 +1113,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    // Reacquire only the missing flags in this same world, with a bounded
    // number of passes. Never splice together mutually exclusive histories.
    const passes=Math.max(0,Math.min(4,Number.isFinite(maxGoalRepairPasses)?Math.floor(maxGoalRepairPasses):2));
+   let closureRepair=[];
    for(let pass=0;pass<=passes&&!error;pass++){
     const before=sessionActionCount(trial),deferredResearch=new Map(),deferredStock=new Map();
     for(const id of ids){
@@ -1152,29 +1153,31 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
      // Recheck actual simultaneous stock. A later successful route can
      // satisfy an earlier deferred item, or consume a previously held one.
     }
+    // A legal later completion can close a forbidden flag before the milestone.
+    if(!error&&g.blocked.some(id=>active(trial,id))&&g.ids.every(id=>active(trial,id))&&!trial.current().pendingFree){
+     const repair=repairForbiddenMilestone(trial,data.researchRules,{required:g.ids,blocked:g.blocked,
+      exhausted:()=>attempts>=maxTotalAttempts||visits>=maxTotalVisits,
+      produce:id=>{
+       const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,
+        choiceScope:JSON.stringify([stageIndex,'close-forbidden',id]),preferOpen:[...new Set([...future,...g.ids])],avoidActive:g.blocked,
+        priorityGoals:g.ids,newSession:()=>trial,trustedForwardSession:true,
+        maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
+       attempts+=result.attempts||0;visits+=result.visits||0;return result;
+      }});
+     closureRepair.push(...repair.accepted.map(x=>x.id));
+     for(const x of repair.accepted)trialPoints.push(...x.choicePoints);
+    }
     const missingResearch=ids.filter(id=>!active(trial,id));
     const missingStock=Object.keys(missingMilestoneStock(trial.current(),g.items));
+    const stillBlocked=g.blocked.filter(id=>active(trial,id));
     const stalled=sessionActionCount(trial)===before;
     if(!error&&(missingResearch.length||missingStock.length)&&(pass===passes||stalled)){
      error=[...missingResearch.map(id=>deferredResearch.get(id)||'목표 연구 미해결: '+id),
       ...missingStock.map(id=>deferredStock.get(id)||'필요 실물 확보 미해결: '+id)].join(' / ');
     }
-    if(error||(!missingResearch.length&&!missingStock.length)||stalled)break;
-   }
-   // A legal later completion can close a forbidden flag before the milestone.
-   let closureRepair=[];
-   if(!error&&g.blocked.some(id=>active(trial,id))&&g.ids.every(id=>active(trial,id))&&!trial.current().pendingFree){
-    const repair=repairForbiddenMilestone(trial,data.researchRules,{required:g.ids,blocked:g.blocked,
-     exhausted:()=>attempts>=maxTotalAttempts||visits>=maxTotalVisits,
-     produce:id=>{
-      const result=produceLogicalResearchRoute(id,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,
-       choiceScope:JSON.stringify([stageIndex,'close-forbidden',id]),preferOpen:[...new Set([...future,...g.ids])],avoidActive:g.blocked,
-       priorityGoals:g.ids,newSession:()=>trial,trustedForwardSession:true,
-       maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
-      attempts+=result.attempts||0;visits+=result.visits||0;return result;
-     }});
-    closureRepair=repair.accepted.map(x=>x.id);
-    for(const x of repair.accepted)trialPoints.push(...x.choicePoints);
+    // Closure research can consume a specimen; acquiring it again can reopen
+    // a forbidden flag. All gates must coexist at the end of the same pass.
+    if(error||(!missingResearch.length&&!missingStock.length&&!stillBlocked.length)||stalled)break;
    }
    let windowCheck=null;
    if(!error&&g.eventWindow&&g.ids.every(id=>active(trial,id))&&!g.blocked.some(id=>active(trial,id))){
