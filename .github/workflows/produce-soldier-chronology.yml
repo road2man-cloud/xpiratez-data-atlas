@@ -6,6 +6,7 @@ on:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
       - tools/build-canonical-research-prefix-index.mjs
+      - tools/oxce-native/**
       - public/branch-soldier-atlas-career-core.js
       - public/soldiers/modern/**
       - public/research-v2/forward/**
@@ -47,6 +48,13 @@ jobs:
           node-version: '22'
       - name: Test all original ledger reconstructions
         run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
+      - name: Build original OXCE research core for canonical production
+        run: |
+          set -euo pipefail
+          binary="$RUNNER_TEMP/oxce-native-research"
+          g++ -std=c++17 -O2 -Wall -Wextra tools/oxce-native/research.cpp -o "$binary"
+          node tools/oxce-native/bridge.mjs "$binary" --smoke
+          echo "ATLAS_OXCE_NATIVE_BINARY=$binary" >> "$GITHUB_ENV"
       - name: Refresh canonical research prefix index
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,12 +73,15 @@ jobs:
           done < <({ printf '%s\n' 46533009317; gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=canonical-research-prefix-index -F per_page=100 --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id) | .workflow_run.id' || true; } | awk '!seen[$0]++ && ++count<=7')
           shopt -s nullglob
           archives=("$recovered"/*/precomputed-research-seeds-v10.js)
-          node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js" "${archives[@]}"
+          test -x "$ATLAS_OXCE_NATIVE_BINARY"
+          node tools/build-canonical-research-prefix-index.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js" "${archives[@]}" | tee "$RUNNER_TEMP/canonical-research-production.log"
       - name: Preserve produced research prefix data
         uses: actions/upload-artifact@v4
         with:
           name: canonical-research-prefix-index
-          path: ${{ runner.temp }}/precomputed-research-seeds-v10.js
+          path: |
+            ${{ runner.temp }}/precomputed-research-seeds-v10.js
+            ${{ runner.temp }}/canonical-research-production.log
           if-no-files-found: error
       - name: Persist refreshed research prefix index
         env:
@@ -96,7 +107,7 @@ jobs:
             selected="$out"
             # A concurrent source change is not permission to overwrite its
             # pack. Re-run recovery using that exact tree's current rules.
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public tools/build-canonical-research-prefix-index.mjs; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public tools/build-canonical-research-prefix-index.mjs tools/oxce-native; then
               if ! git show "$parent:tools/build-canonical-research-prefix-index.mjs" | grep -F 'ATLAS_RESEARCH_RECOVERY_ONLY' >/dev/null; then
                 echo "Latest producer lacks recovery mode; retaining artifact."
                 exit 0
