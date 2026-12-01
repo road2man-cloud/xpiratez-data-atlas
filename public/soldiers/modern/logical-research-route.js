@@ -858,24 +858,6 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   const start=sessionActionCount(session);visiting.add(id);
   try{
-   if(session.current().disabled.has(id)){
-    const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&x.source!==id&&!visiting.has(x.source));
-    // Ranking remains a hint; the forward session checks actual reopening.
-    recovery.sort((a,b)=>closurePenalty(a.source)-closurePenalty(b.source));
-    const key=choiceKey('reenable',id,preferred),alternatives=recovery.map(x=>x.source);
-    for(const x of rankResearchChoices(recovery,key,choiceBias,x=>x.source)){
-     if(budget)break;
-     rollback(start);
-     if(!runReenabler(x.source,id,depth+1,preferred))continue;
-     if(preferred&&active(preferred)&&!session.current().pendingFree)return noteChoice(key,x.source,alternatives,start);
-     if(session.current().disabled.has(id)){
-      record("재활성화 원천 이후에도 폐쇄 상태: "+id+" / "+x.source);continue;
-     }
-     if(acquireOpenResearch(id,depth,preferred))return noteChoice(key,x.source,alternatives,start);
-     record("재활성화 이후 획득 경로 미해결: "+id+" / "+x.source);
-    }
-    record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);rollback(start);return false;
-   }
    // Reuse a source-backed sequence only in the same continuous campaign.
    const metadata=data.meta?.source?.metadataSha256;
    const seed=!preferred&&metadata&&seedPack?.sourceMetadataSha256===metadata?seedPack.rows?.[id]:null;
@@ -909,6 +891,31 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    };
    const searchFirst=choiceBias.get(seedKey)==='search';
    if(!searchFirst&&trySeed())return true;
+   if(session.current().disabled.has(id)){
+    const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&x.source!==id&&!visiting.has(x.source));
+    // Ranking remains a hint; the forward session checks actual reopening.
+    recovery.sort((a,b)=>closurePenalty(a.source)-closurePenalty(b.source));
+    const key=choiceKey('reenable',id,preferred),alternatives=recovery.map(x=>x.source);
+    const accepted=x=>{noteChoice(key,x.source,alternatives,start);return usable?noteChoice(seedKey,'search',seedOptions,start):true;};
+    for(const x of rankResearchChoices(recovery,key,choiceBias,x=>x.source)){
+     if(budget)break;
+     rollback(start);
+     if(!runReenabler(x.source,id,depth+1,preferred))continue;
+     if(preferred&&active(preferred)&&!session.current().pendingFree)return accepted(x);
+     if(session.current().disabled.has(id)){
+      record("재활성화 원천 이후에도 폐쇄 상태: "+id+" / "+x.source);continue;
+     }
+     if(acquireOpenResearch(id,depth,preferred))return accepted(x);
+     record("재활성화 이후 획득 경로 미해결: "+id+" / "+x.source);
+    }
+    rollback(start);
+    // Reuse the same canonical candidates even for a disabled target. A
+    // candidate must actually reopen AND acquire it in this live campaign.
+    // A valid reenable-only history is not sufficient for acceptance.
+    if(searchFirst&&trySeed())return true;
+    if(heldSeed&&trySeed(true))return true;
+    record("폐쇄 연구 재활성화·획득 경로 미해결: "+id);return false;
+   }
    if(acquireOpenResearch(id,depth,preferred))return usable?noteChoice(seedKey,'search',seedOptions,start):true;
    rollback(start);
    // Even a search-first retry should exhaust compatible nonconflicting
