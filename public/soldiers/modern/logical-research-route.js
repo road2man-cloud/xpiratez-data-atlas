@@ -295,7 +295,26 @@ export function continueLogicalResearchRoute(current,data,target,options={}){
  return {ok:true,session:trial,result,prefixLength,appended:trial.history().length-prefixLength};
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null}={}){
+// Enumerate only event actions that the shared forward replay supports.
+export function indexedOccurrenceRoutes(data,event){
+ const routes=[],list=x=>Array.isArray(x)?x:[];
+ for(const [research,sources] of Object.entries(data.eventResearchSources||data.researchEventSources||{})){
+  if(!data.researchRules?.[research]||research==='STR_UNAVAILABLE')continue;
+  const source=list(sources).find(x=>x.event===event);
+  if(!source)continue;
+  const seen=new Set();
+  for(const script of list(source.scripts)){
+   if(!script?.script||seen.has(script.script))continue;
+   seen.add(script.script);
+   routes.push({script,step:{type:'eventResearch',event,script:script.script,research,assumeOutcome:true}});
+  }
+ }
+ for(const route of itemOnlyEventIndex(data))if(route.event===event)
+  routes.push({script:route.script,step:{type:'eventItem',event,script:route.script.script,assumeOutcome:true}});
+ return routes;
+}
+
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -345,6 +364,43 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   }
  }
  function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ // Prior occurrence goals share the same ledger, search budget and choice
+ // rollback as research. A source-less event is never injected as a flag.
+ const eventVisiting=new Set(),occurrenceCache=new Map();
+ const generated=event=>Number(session.current().generatedEvents?.[event]||0)>0;
+ function ensureEarlierEvents(script,event,depth){
+  if(script.mode!=='oneTimeSequential')return true;
+  return arr(script.oneTimeEarlier).every(previous=>previous!==event&&ensureEvent(previous,depth+1));
+ }
+ function ensureEvent(event,depth=0){
+  if(generated(event))return true;
+  if(!event||budget||depth>Math.min(12,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
+   record('선행 이벤트 순환 또는 탐색 한도: '+event);return false;
+  }
+  if(visits>=maxVisits){budget=true;return false;}visits++;
+  const start=session.history().length;
+  if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
+  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0).slice(0,24);
+  const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
+  eventVisiting.add(event);
+  let success=false;
+  try{
+   for(const route of rankResearchChoices(routes,key,choiceBias,idOf)){
+    if(budget)break;
+    rollback(start);
+    const script=route.script;
+    if(!ensureEarlierEvents(script,event,depth))continue;
+    if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
+    if(generated(event)&&!session.current().pendingFree){success=true;return noteChoice(key,idOf(route),routes.map(idOf),start);}
+    if(!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+    const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
+    if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
+    if(!append(route.step)||!drain(null)||!generated(event))continue;
+    success=true;return noteChoice(key,idOf(route),routes.map(idOf),start);
+   }
+   record('선행 이벤트의 실행 가능한 색인 경로 미해결: '+event);return false;
+  }finally{eventVisiting.delete(event);if(!success)rollback(start);}
+ }
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
  const acquiring=new Set();
@@ -402,6 +458,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     ...itemRoutes.map(route=>()=>{
      if(budget||session.current().generatedEvents?.[route.event])return false;
      const script=route.script;
+     if(!ensureEarlierEvents(script,route.event,depth))return false;
      if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
@@ -412,6 +469,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     ...fixedRoutes.map(route=>()=>{
      if(budget||visiting.has(route.research)||session.current().disabled.has(route.research))return false;
      const script=route.script;
+     if(!ensureEarlierEvents(script,route.event,depth))return false;
      if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
      // A previously discovered event topic can still be selected while
      // it has an available getOneFree award. Use the common live frontier,
@@ -703,6 +761,7 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
      if(active(id)&&finishPreferred(id,preferred))return accepted();
      continue;
     }
+    if(o.kind==='event'&&!ensureEarlierEvents(o.script,o.source.event,depth))continue;
     enterDemand(deps);
     try{
      for(const dep of deps){
@@ -802,9 +861,9 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   if(stock()>=count)return true;
   record('필요 실물 확보 미해결: '+item+' ×'+(count-stock()));return false;
  };
- const complete=(!session.current().pendingFree||drain(target))&&(stockGoal?acquireStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
+ const complete=(!session.current().pendingFree||drain(target))&&(eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?acquireStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
- return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
+ return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
 }
 
 // Each milestone must be satisfied in one continuous research session.
@@ -943,6 +1002,18 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     }
    }
    if(error){reason=error;break;}
+   // Establish indexed earlier events before the target's research gates
+   // (which may close those earlier event windows). Recheck all gates below.
+   const earlier=g.eventWindow?.mode==='oneTimeSequential'?g.eventWindow.oneTimeEarlier||[]:[];
+   if(earlier.some(id=>!trial.current().generatedEvents?.[id])){
+    const result=produceLogicalResearchRoute(null,data,{...options,eventGoals:earlier,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,
+     choiceScope:JSON.stringify([stageIndex,'prior-events']),preferOpen:[...new Set([...future,...g.ids])],avoidActive:g.blocked,
+     priorityGoals:g.ids,newSession:()=>trial,trustedForwardSession:true,
+     maxAttempts:Math.min(options.maxAttempts??700,maxTotalAttempts-attempts),
+     maxVisits:Math.min(options.maxVisits??2400,maxTotalVisits-visits)});
+    attempts+=result.attempts||0;visits+=result.visits||0;trialPoints.push(...(result.choicePoints||[]));
+    if(result.kind!=='conditional-replayed')error=result.reason||'선행 일회성 이벤트 경로 미해결';
+   }
    // Later requirements may close an earlier one and then reopen it.
    // Reacquire only the missing flags in this same world, with a bounded
    // number of passes. Never splice together mutually exclusive histories.
