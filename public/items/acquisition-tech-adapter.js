@@ -83,10 +83,23 @@ export function legacyEventResearchGroup(node,index,research){
   eventWindow:alternatives[0].eventWindow,eventAlternatives:alternatives,eventSelectionModes:modes};
 }
 
+// Both legacy manufacture detail and item acquisition use the same source bill.
+export function legacyManufactureStock(recipe,items){
+ if(!recipe||!Array.isArray(recipe.requiredItems))throw Error('제조 재료 원본 미색인');
+ const totals=new Map();
+ for(const row of recipe.requiredItems){
+  if(!row||typeof row.id!=='string'||!row.id||!Object.hasOwn(items||{},row.id)||!Number.isSafeInteger(row.qty)||row.qty<1)
+   throw Error('제조 재료 ID 또는 수량 미확인: '+(row?.id||'?'));
+  const n=(totals.get(row.id)||0)+row.qty;
+  if(!Number.isSafeInteger(n)||n>1000000)throw Error('제조 재료 수량 범위 초과: '+row.id);
+  totals.set(row.id,n);
+ }
+ return Object.fromEntries(totals);
+}
 export function legacyAcquisitionResearchGroup(node,index,research){
  const n=node||{};
  if(n.sourceKind==='event-script')return legacyEventResearchGroup(n,index,research);
- let fields,label,scope;
+ let fields,label,scope,stock;
  if(n.sourceKind==='buy'){
   const item=index.items?.[n.owner];
   if(!item)return {error:'구매 아이템 원본 미색인'};
@@ -95,7 +108,8 @@ export function legacyAcquisitionResearchGroup(node,index,research){
  }else if(n.sourceKind==='make'){
   const recipe=index.recipes?.[n.recipe];
   if(!recipe)return {error:'제조식 원본 미색인'};
-  fields=[recipe.directRequires];label='선택 제조식 동시 활성 연구 요구';scope='item-manufacture-research-gates';
+  try{stock=legacyManufactureStock(recipe,index.items);}catch(e){return {error:e.message};}
+  fields=[recipe.directRequires];label='선택 제조식 연구·재료 동시 확보';scope='manufacture-stock-gates';
  }else if(n.sourceKind==='facility-build'){
   const facility=index.facilities?.facilities?.[n.facility];
   if(!facility||!facility.available||facility.stateOnly)return {error:'일반 시설 건설 원본 경로 미확인'};
@@ -106,7 +120,7 @@ export function legacyAcquisitionResearchGroup(node,index,research){
  const ids=[...new Set(fields.flat())];
  const missing=ids.filter(id=>!Object.hasOwn(research.topics||{},id)||id==='STR_UNAVAILABLE');
  if(missing.length)return {error:'미색인 또는 사용 불가 연구: '+missing.join(', ')};
- return {label,ids,scope};
+ return {label,ids,scope,...(stock?{items:stock}:{})};
 }
 
 // Project the existing, provenance-checked item index into the common

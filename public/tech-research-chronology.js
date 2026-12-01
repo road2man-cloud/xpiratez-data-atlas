@@ -15,13 +15,13 @@ function legacy(){if(!legacyPromise)legacyPromise=Promise.all([
  loadRuntime(new URL('research/acquisition-index.json',root).href),
  loadRuntime(new URL('items/acquisition-index.json',root).href),
  loadRuntime(new URL('items/data/manifest.json',root).href),
- import('./items/acquisition-tech-adapter.js?v=20261201-legacy-specimen-supply-1')
+ import('./items/acquisition-tech-adapter.js?v=20261201-shared-manufacture-stock-1')
 ]).then(([research,items,manifest,adapter])=>{
  const hash=manifest?.source?.metadataSha256;
  if(manifest?.mod?.version!=='v.o1.1.1'||!hash||[research,items].some(x=>x?.meta?.schemaVersion!==1||x.meta.sourceVersion!=='v.o1.1.1'||x.meta.sourceMetadataSha256!==hash))throw Error('구버전 연구·아이템 원본 해시 불일치');
  const seed=Object.keys(items.items||{})[0];if(!seed)throw Error('아이템 원본 미연결');
  const a=adapter.createLegacyItemTechAdapter(items,research,seed);
- return hydrateLegacyResearchOrder(a.chronologyData).then(data=>({data,name:a.chronologyName,recipes:items.recipes,facilities:research.facilities}));
+ return hydrateLegacyResearchOrder(a.chronologyData).then(data=>({data,name:a.chronologyName,recipes:items.recipes,facilities:research.facilities,recipeStock:id=>adapter.legacyManufactureStock(items.recipes?.[id],items.items)}));
 }).catch(e=>{legacyPromise=null;throw e;});return legacyPromise;}
 function modern(){if(!modernPromise)modernPromise=Promise.all([
  loadRuntime(new URL('data/soldiers-modern-index.json',root).href),
@@ -59,9 +59,8 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
  const itemGate=kind==='item-general'||kind==='item-buy';
  if(itemGate&&sourceVersion!=='v.o2')throw Error('2.1 아이템 연구 조건만 지원합니다.');
  const staged=groups!==null;
- const stockGate=kind==='manufacture'&&sourceVersion==='v.o2'&&!staged&&requiredItems!==undefined;
- const stock=stockGate?manufactureStockGate(requiredItems):{};
- const hasStock=Object.keys(stock).length>0;
+ const stockGate=kind==='manufacture'&&!staged&&(sourceVersion==='v.o1.1.1'||sourceVersion==='v.o2'&&requiredItems!==undefined);
+ let stock=stockGate&&sourceVersion==='v.o2'?manufactureStockGate(requiredItems):{};
  if(staged&&(sourceVersion!=='v.o2'||kind!=='manufacture'||!Array.isArray(groups)||groups.some(g=>!g||!Array.isArray(g.ids)||g.ids.some(id=>typeof id!=='string'||!id))))throw Error('2.1 제조 연구 단계 형식 불일치');
  const milestones=staged?groups.map(g=>({label:g.label||g.recipeId||'제조식 요구 연구',ids:checkedResearchIds(g.ids,{label:'제조 단계 연구 요구'})})).filter(g=>g.ids.length):null;
  const goals=staged?unique(milestones.flatMap(g=>g.ids)):checkedResearchIds(ids,{allowAbsent:kind==='manufacture'&&sourceVersion==='v.o2'});
@@ -87,14 +86,15 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
      output.textContent='일반 건설 경로가 원본에서 확인되지 않음'+(gate.startingCount?' · 시작 기지 배치 '+gate.startingCount+'개는 별도 조건':'')+' · 연구 완료만으로 건설할 수 있다고 판정하지 않습니다.';
      return;
     }
-   }else{
+   }else if(kind==='manufacture'){
     const recipe=source.recipes?.[recipeId];
-    if(!recipe||JSON.stringify(unique(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');
+    if(!recipe||JSON.stringify(checkedResearchIds(recipe.directRequires).sort())!==JSON.stringify(goals.slice().sort()))throw Error('제조식 직접 요구 연구와 구버전 원본 불일치');
+    stock=source.recipeStock(recipeId);
    }
   }else if(sourceVersion==='v.o2'){source=await modern();checkModern(meta,source.catalog);}
   else throw Error('지원하지 않는 원본 버전');
   if(!panel.isConnected)return;
-  if(!goals.length&&!hasStock){
+  if(!goals.length&&!Object.keys(stock).length){
    if(itemGate)engine.prepareForwardData(source.data,source.catalog);
    output.dataset.logicalResearchStatus='no-research-required';
    output.textContent=itemGate?'2.1 아이템 색인에 명시된 직접 요구 연구 없음 · 실제 구매/사용 가능 여부는 별도입니다.':facilityGate?'시설 원본에 직접 건설 요구 연구 없음 · 실제 건설 조건은 별도입니다.':'직접 요구 연구 없음 · 재료·시설 조건은 별도입니다.';
@@ -105,7 +105,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
   let result=sharedResult;
   if(sourceVersion==='v.o1.1.1')result=truncateUnknownLegacyFreeOrder(result,source.data,goals);
   engine.renderLogicalResearchRoute(output,{...result,sourceVersion,scope:facilityGate?'facility-research-gates':itemGate?'item-research-gates':kind==='manufacture'?(stockGate?'manufacture-stock-gates':'manufacture-research-gates'):result.scope},source.name,rules);
-  if(stockGate){const stage=result.stages?.[0];const status=document.createElement('p');status.textContent='제조 1회분 · '+(stage?.status==='ready'?'연구 및 명시 재료 동시 보유 조건부 재생 성공': '연구·재료 동시 충족 미해결')+(stage?.missingItems&&Object.keys(stage.missingItems).length?' · 부족: '+Object.entries(stage.missingItems).map(([id,n])=>source.name(id)+' ×'+n).join(' / '):'')+(result.kind==='unresolved'&&result.reason?' · '+result.reason:'');output.append(status);}
+  if(stockGate){const stage=result.stages?.[0];const status=document.createElement('p');status.textContent='제조 1회분 · '+(result.kind==='conditional-replayed'&&stage?.status==='ready'?'연구 및 명시 재료 동시 보유 조건부 재생 성공': '연구·재료 동시 충족 미해결')+(stage?.missingItems&&Object.keys(stage.missingItems).length?' · 부족: '+Object.entries(stage.missingItems).map(([id,n])=>source.name(id)+' ×'+n).join(' / '):'')+(result.kind==='unresolved'&&result.reason?' · '+result.reason:'');output.append(status);}
  }catch(e){if(panel.isConnected){started=false;output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+e.message;}}
  };
  panel.addEventListener('toggle',()=>void run());

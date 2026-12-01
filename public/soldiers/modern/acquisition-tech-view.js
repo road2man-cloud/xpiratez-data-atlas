@@ -97,7 +97,7 @@ function mountMethodResearch(host,request,adapter,name){
  p.textContent=request.eventWindow?'선택한 스크립트의 연구 및 월 조건을 하나의 캠페인에서 재생합니다. 일회성 이벤트는 이전 발생 원장을 확인합니다. 실제 연구 소요일, 확률, 다른 트리거, 이벤트 발생 및 보상 수령은 별도입니다.':'현재 선택한 방법의 연구 요구 전체를 하나의 캠페인에서 재생합니다. 연구 표본은 색인된 구매·고정 제조·보상 경로를 우선 탐색하며, 실제 구매·제조·건설 및 자금·기지 조건은 별도 가정입니다.';section.append(p);
  const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
  if(request.error){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+request.error;return;}
- if(!request.ids.length&&!request.blocked?.length&&!request.eventWindow){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='직접 요구 연구 없음 · 실제 획득 가능 여부는 별도입니다.';return;}
+ if(!request.ids.length&&!request.blocked?.length&&!request.eventWindow&&!Object.keys(request.items||{}).length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='직접 요구 연구 없음 · 실제 획득 가능 여부는 별도입니다.';return;}
  const alternatives=request.eventAlternatives||[],select=alternatives.length>1?document.createElement('select'):null;
  let generation=0;
  if(select){
@@ -112,7 +112,7 @@ function mountMethodResearch(host,request,adapter,name){
    const engine=await import('./logical-research-route.js?v=20261201-shared-chronology-r154');
    const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
    if(!output.isConnected||generation!==n)return;
-   const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window}],null);
+   const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window,items:request.items}],null);
    if(!output.isConnected||generation!==n)return;
    const checked=truncateUnknownLegacyFreeOrder(result,input,request.ids);
    engine.renderLogicalResearchRoute(output,{...checked,scope:request.scope,sourceVersion:input.meta.mod.version},name,rules);
