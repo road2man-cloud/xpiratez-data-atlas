@@ -17,6 +17,20 @@ export function reviewSeedSupply(history,data,finite){
  return {externalUnits,upgradeableUnits,firstFiniteAt};
 }
 
+// Shared acceptance gate for both the canonical retry and its caller.
+export function seedStockConflict(session,id,goal,start,preserved,keepUndiscovered=[]){
+ const mark=session.actionCount?.()??session.history().length,w=session.current();
+ if(mark<start||Number(w.items?.[id]||0)<goal)return '목표 표본 재고 미충족';
+ if(w.pendingFree)return '무료 연구 지급 미처리';
+ const closed=preserved.filter(x=>!w.researched.has(x)||w.disabled.has(x));
+ if(closed.length)return '기존 활성 연구 폐쇄 충돌: '+closed.join(', ');
+ const premature=keepUndiscovered.filter(x=>w.researched.has(x));
+ if(premature.length)return '후속 원장 연구의 조기 완료 충돌: '+premature.join(', ');
+ if(session.history().slice(start).some(({step})=>step?.type==='externalInputs'&&Object.keys(step.items||{}).length))
+  return '새 외부 표본 확보 가정 금지';
+ return null;
+}
+
 // Use the canonical stock planner transactionally; the old prefix remains untouched.
 export function tryCanonicalSeedStock(session,id,goal,acquireStock,hints={}){
  const mark=()=>session.actionCount?.()??session.history().length;
@@ -26,10 +40,7 @@ export function tryCanonicalSeedStock(session,id,goal,acquireStock,hints={}){
  let accepted=false;
  try{
   const result=acquireStock(session,id,goal,{...hints,preferOpen:[...new Set([...preserved,...(hints.preferOpen||[])])]});
-  const tail=session.history().slice(start);
-  accepted=result?.kind==='conditional-replayed'&&mark()>=start&&Number(session.current().items?.[id]||0)>=goal&&
-   !session.current().pendingFree&&preserved.every(active)&&
-   !tail.some(({step})=>step?.type==='externalInputs'&&Object.keys(step.items||{}).length);
+  accepted=result?.kind==='conditional-replayed'&&!seedStockConflict(session,id,goal,start,preserved,hints.keepUndiscovered||[]);
   return accepted;
  }catch{return false;}
  finally{if(!accepted)while(mark()>start)session.undo();}
@@ -197,8 +208,12 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
     // their free awards, events and intermediate material consumption.
     if(stock(id)<goal&&depth===0&&valid(goal)&&acquireStock&&canonicalCalls<callLimit&&!canonicalTried.has(id)){
      canonicalTried.add(id);canonicalCalls++;
-     const later=steps.slice(stepIndex+1).filter(a=>a.type==='research'||a.type==='repeatResearch').map(a=>a.id).filter(Boolean);
-     if(tryCanonicalSeedStock(receipts.guarded,id,goal,acquireStock,{preferOpen:[...new Set([target,...later])].slice(0,64),avoidActive:[...new Set(later.filter(x=>!active(x)))].slice(0,64)}))canonicalExpansions++;
+     const suffix=steps.slice(stepIndex+1);
+     const later=suffix.filter(a=>a.type==='research'||a.type==='repeatResearch').map(a=>a.id).filter(Boolean);
+     // A non-movable original lab must still be executable at its authored
+     // position. Do not select an early free/lookup/other completion instead.
+     const keepUndiscovered=[...new Set(suffix.filter(a=>a.type==='research'&&a.id&&!canReuseResearch?.(a)&&!session.current().researched.has(a.id)).map(a=>a.id))].slice(0,64);
+     if(tryCanonicalSeedStock(receipts.guarded,id,goal,acquireStock,{preferOpen:[...new Set([target,...later])].slice(0,64),avoidActive:[...new Set(later.filter(x=>!active(x)))].slice(0,64),keepUndiscovered}))canonicalExpansions++;
     }
     if(stock(id)>=goal||allowPartial&&stock(id)>initial)return true;
     rollback(start);return false;

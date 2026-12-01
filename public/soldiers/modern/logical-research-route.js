@@ -1,7 +1,7 @@
 import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
-import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261201-reused-lab-1';
+import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict} from './seed-supply-upgrade.js?v=20261202-branch-acceptance-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
@@ -275,13 +275,24 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
  }finally{if(!committed)rollback(start);}
 }
 
+// Treat a locally completed but incompatible route as a rejected branch,
+// retaining its choice points for the existing bounded retry mechanism.
+export function runAcceptedPass(result,session,completionIssue){
+ if(result.kind==='conditional-replayed'&&typeof completionIssue==='function'){
+  const issue=completionIssue(session,result);
+  if(issue)return {...result,kind:'unresolved',reason:issue,completionRejected:true};
+ }
+ return result;
+}
+
 export function produceLogicalResearchRoute(target,data,options={}){
  const session=(options.newSession||newForwardSession)(data),start=sessionActionCount(session);
  const actionFailureMemo=(!options.newSession||options.trustedForwardSession===true)?createResearchActionFailureMemo():null;
  const reset=()=>{while(sessionActionCount(session)>start)session.undo();};
  const result=retryResearchChoices(limits=>{
   reset();
-  return produceLogicalResearchRoutePass(target,data,{...options,...limits,actionFailureMemo,newSession:()=>session});
+  const result=produceLogicalResearchRoutePass(target,data,{...options,...limits,actionFailureMemo,newSession:()=>session});
+  return runAcceptedPass(result,session,options.completionIssue);
  },options);
  if(result.kind!=='conditional-replayed')reset();
  return {...result,cachedActionFailures:actionFailureMemo?.hits||0};
@@ -968,10 +979,14 @@ export function produceLogicalStockRoute(item,count,data,options={}){
 // A live prefix may already contain conditional external items; strict mode
 // forbids NEW item injections rather than discarding that accepted history.
 export function extendSeedStock(session,data,item,count,hints={}){
+ const start=sessionActionCount(session),world=session.current();
+ const preserved=[...world.researched].filter(id=>!world.disabled.has(id));
+ const keepUndiscovered=(hints.keepUndiscovered||[]).filter(id=>!world.researched.has(id));
  return produceLogicalStockRoute(item,count,data,{
   newSession:()=>session,trustedForwardSession:true,requireAcquiredSpecimens:true,
-  maxAttempts:120,maxVisits:420,maxChoiceRetries:1,
-  preferOpen:hints.preferOpen||[],avoidActive:hints.avoidActive||[],
+  maxAttempts:120,maxVisits:420,maxChoiceRetries:2,
+  preferOpen:[...new Set([...preserved,...(hints.preferOpen||[])])],avoidActive:hints.avoidActive||[],
+  completionIssue:s=>seedStockConflict(s,item,count,start,preserved,keepUndiscovered),
  });
 }
 // XPZ_FIXED_PRODUCTION_MILESTONE_V1

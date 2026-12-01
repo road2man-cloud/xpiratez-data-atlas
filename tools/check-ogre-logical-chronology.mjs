@@ -784,3 +784,31 @@ import {plainMovableResearch as seedMovableResearch} from '../public/soldiers/mo
  assert.equal(seedMovableResearch(lab('GATE'),{GATE:{cost:5,repeatable:true}}),false);
  assert.equal(seedMovableResearch(lab('GATE'),{GATE:{cost:5,getOneFree:['GIFT']}}),false);
 }
+
+
+// A locally successful manufacture is not a valid seed extension if it
+// closes a previously active research. Retry the exact same prefix with
+// the alternative recipe; never commit the incompatible candidate.
+{
+ const recipe=(id,requires)=>({id,quantity:1,cost:0,requires,requiresBaseFunc:[],requiredItems:{}});
+ const d={researchRules:{OLD:{cost:5},BAD:{cost:5,disables:['OLD']},GOOD:{cost:5}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-branch-retry'}}},
+  itemSupply:{A:{exists:true,manufacture:[recipe('BAD_RECIPE',['BAD']),recipe('GOOD_RECIPE',['GOOD'])]}}};
+ const s=newForwardSession(d);assert(s.append({type:'research',id:'OLD'}).ok);
+ const result=canonicalSeedStock(s,d,'A',1);
+ assert.equal(result.kind,'conditional-replayed',result.reason);
+ assert(result.choiceRetry?.selectedAlternative);
+ assert(s.current().researched.has('OLD'));assert(!s.current().disabled.has('OLD'));
+ assert(!s.current().researched.has('BAD'));
+ assert(s.history().some(x=>x.step.recipe==='GOOD_RECIPE'));
+ assert.deepEqual(replayLogicalResearchRoute(s.history().map(x=>x.step),d,{contextual:false}).history,result.history);
+ const blocked={...d,itemSupply:{A:{exists:true,manufacture:[recipe('BAD_RECIPE',['BAD'])]}}};
+ const t=newForwardSession(blocked);assert(t.append({type:'research',id:'OLD'}).ok);
+ const before=t.exportRoute();const failure=canonicalSeedStock(t,blocked,'A',1);
+ assert.equal(failure.kind,'unresolved');assert.deepEqual(t.exportRoute(),before);
+ const premature={...d,researchRules:{NEXT:{cost:5},GOOD:{cost:5}},itemSupply:{A:{exists:true,manufacture:[recipe('EARLY',['NEXT']),recipe('SAFE',['GOOD'])]}}};
+ const u=newForwardSession(premature);
+ const alternate=canonicalSeedStock(u,premature,'A',1,{keepUndiscovered:['NEXT']});
+ assert.equal(alternate.kind,'conditional-replayed',alternate.reason);
+ assert(!u.current().researched.has('NEXT'));assert(u.history().some(x=>x.step.recipe==='SAFE'));
+}
