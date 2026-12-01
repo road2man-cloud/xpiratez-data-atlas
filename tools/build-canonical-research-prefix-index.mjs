@@ -73,6 +73,35 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
  // establishes that target. Retain the old row unless replacement replay succeeds.
  const sourceStates=new Map((index.sources||[]).map(x=>[x.source,x.targetActive]));
  const covered=new Set([...Object.keys(index.rows||{}),...[...sourceStates].filter(([,active])=>active).map(([id])=>id)]);
+ // The loaded module is frozen at process startup. Feed each search a live
+ // view of the same canonical pack, including recovered/imported rows.
+ const liveIndex={...index,rows:{...index.rows}};
+ const livePack={...pack,rows,prefixIndex:liveIndex};
+ let liveRefs=0;
+ function refreshLiveReferences(source,steps,checked){
+  // If an invalid direct route is replaced, its old prefix lengths cannot
+  // describe the replacement ledger.
+  for(const [topic,refs] of Object.entries(liveIndex.rows)){
+   if(!refs.some(ref=>ref.source===source))continue;
+   const retained=refs.filter(ref=>ref.source!==source);
+   if(retained.length)liveIndex.rows[topic]=retained;
+   else {delete liveIndex.rows[topic];if(!sourceStates.get(topic))covered.delete(topic);}
+  }
+  sourceStates.set(source,true);
+  covered.add(source);
+  // The complete replay has already resolved mandatory free awards. Its
+  // final stable action count is a safe, if non-minimal, prefix for each
+  // observed topic still active. The final index rebuild finds shorter ones.
+  const observed=new Set((checked.history||[]).flatMap(r=>[...(r.trace?.added||[]),...(r.trace?.reopened||[])]));
+  const externalUnits=steps.reduce((sum,step)=>sum+(step.type==='externalInputs'?Object.values(step.items||{}).reduce((n,v)=>n+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0);
+  for(const topic of checked.activeResearch||[]){
+   if(topic===source||topic==='STR_UNAVAILABLE'||!Object.hasOwn(data.researchRules,topic)||!observed.has(topic))continue;
+   const refs=[...(liveIndex.rows[topic]||[]),{source,end:steps.length,externalUnits}];
+   refs.sort((a,b)=>a.externalUnits-b.externalUnits||a.end-b.end||a.source.localeCompare(b.source,'en'));
+   liveIndex.rows[topic]=refs.slice(0,3);covered.add(topic);
+   if(liveIndex.rows[topic].some(ref=>ref.source===source))liveRefs++;
+  }
+ }
  const missing=[...new Set(pack.targets||[])].filter(id=>typeof id==='string'&&
   id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&(!rows[id]||sourceStates.get(id)===false)&&!index.rows[id]?.length);
  const searchTiers=[
@@ -98,7 +127,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   let result;
   try{
    const limits=searchTiers[Math.min(tries-1,searchTiers.length-1)];
-   const route=produce(id,data,limits);
+   const route=produce(id,data,{...limits,seedPack:livePack});
    const steps=route.history?.map(row=>row.step);
    if(route.kind!=='conditional-replayed'||!Array.isArray(steps)||!steps.length||steps.length>maxActions){
     attempts[id]={tries,kind:'unresolved',reason:route.reason||'bounded-search'};
@@ -116,15 +145,11 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    const bytes=JSON.stringify([id,candidate]).length-(rows[id]?JSON.stringify([id,rows[id]]).length:0);
    if(chars+bytes>maxPackChars)break;
    chars+=bytes;rows[id]=candidate;added++;
-   // A successful replay may complete many goals. Only count actual additions
-   // or reopenings still active after the final mandatory award was resolved.
-   covered.add(id);
-   const observed=new Set((result.history||[]).flatMap(r=>[...(r.trace?.added||[]),...(r.trace?.reopened||[])]));
-   for(const topic of result.activeResearch||[])if(observed.has(topic))covered.add(topic);
+   refreshLiveReferences(id,steps,result);
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]={tries,kind:'unresolved',reason:String(e?.message||e).slice(0,240)};}
  }
- return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -281,7 +306,7 @@ function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
