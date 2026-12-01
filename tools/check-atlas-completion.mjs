@@ -1,3 +1,4 @@
+import {loadOriginRows} from '../public/soldiers/modern/comparison-main.js';
 import {prepareForwardData} from '../public/research-v2/forward/forward-core.js';
 import fs from 'node:fs';
 import {applyContextualTransformStep} from '../public/soldiers/modern/career-context-step.js';
@@ -18,7 +19,11 @@ import {hydrateResearchPaths} from '../public/branch-soldier-research-path-codec
 import {hydrateEconomyDetails} from '../public/branch-soldier-economy-detail-codec.js';
 import {hydrateSharedCareerSections} from '../public/branch-soldier-registry-shared.js';
 const gz=f=>JSON.parse(gunzipSync(fs.readFileSync('public/data/'+f+'.json.gz')));
-const modern=prepareForwardData(JSON.parse(fs.readFileSync('public/data/soldiers-modern-index.json')),JSON.parse(fs.readFileSync('public/data/soldier-source-catalog.json'))),db=hydrateSharedCareerSections(hydrateEconomyDetails(hydrateResearchPaths(gz('branch-soldier-results')))),c=completionScope(modern,db);
+const catalog=JSON.parse(fs.readFileSync('public/data/soldier-source-catalog.json'));
+const modern=prepareForwardData(JSON.parse(fs.readFileSync('public/data/soldiers-modern-index.json')),catalog);
+const originEvidence=await loadOriginRows(modern,catalog,{report:JSON.parse(fs.readFileSync('public/data/soldier-origin-candidates.json')),evidenceOnly:true});
+assert.deepEqual(originEvidence.errors,[]);assert(modern.originRows?.length,'Canonical origin evidence missing');
+const db=hydrateSharedCareerSections(hydrateEconomyDetails(hydrateResearchPaths(gz('branch-soldier-results')))),c=completionScope(modern,db);
 const all=ledgers.flatMap(l=>project(l,gz(l.file),db.sourceMetadataSha256).rows);
 assert.equal(all.length,c.summary.candidateRows);
 assert.equal(new Set(all.map(r=>key([r.origin,r.branch,r.hash]))).size,c.summary.uniqueEvidence);
@@ -323,8 +328,7 @@ if(financed){
  assert.equal(list.reduce((n,r)=>n+r.financeGates.filter(g=>g.event==="STR_THE_GREAT_CAUSE"&&g.met).length,0),s.greatCauseFundsMet);
  assert.equal(list.reduce((n,r)=>n+r.counts.deadlineResolved,0),s.deadlineEventsReordered);
  assert.equal(new Set(list.map(r=>r.detailHash)).size,s.detailShards);
- modern.originRows=JSON.parse(fs.readFileSync("public/data/soldier-acquisition-progression-20261102.json")).rows;
- modern.sourceItemIds=new Set(JSON.parse(fs.readFileSync("public/data/soldier-source-catalog.json")).itemIds);
+ // Reuse the source-hash-validated origin rows initialized above.
  const replay=createSharedCareerReplay(modern,a.summary),tested=new Set();
  for(const r of list){
   const x=loadFinancedDetail(r),p=codex.prefixes[r.prefixHash];
