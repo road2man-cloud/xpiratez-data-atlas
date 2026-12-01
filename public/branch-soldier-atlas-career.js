@@ -2,7 +2,7 @@ import {completionEvidence} from './soldiers/modern/research-completion-view-v6.
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
-import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-birth-gates-1';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-event-stock-closure-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
@@ -12,7 +12,7 @@ import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-fro
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
 import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85-final-closure';
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
-import {overcapSource,overcapSuccessorSource,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
+import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
 import {mountProfileResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=20261201-birth-gates-1';
 const root=new URL('./',import.meta.url);
@@ -174,9 +174,13 @@ const loadOriginal=async r=>{
  };
 const tracker=createCareerReplayTracker({
  load:async r=>{
-  const input=await loadOriginal(r);
+  // The source archive is keyed by its original projection. A live table
+  // projection must never replace that input on a detail-cache miss.
+  const original=r.replayProjection?rows.find(x=>x.key===r.key&&x.hash===r.hash):r;
+  if(!original)return null;
+  const input=await loadOriginal(original);
   if(!input)return input;
-  return {...input,row:r,saved:recordFor(r)};
+  return {...input,row:original,saved:recordFor(original)};
  },
  replay:(actions,options)=>{
   const row=options.row;
@@ -267,7 +271,7 @@ function displayRow(r,f){
  const tr=el('tr');tr.dataset.routeKey=r.key;tr.dataset.chronologyStatus=status.kind;
  const td=el('td',originName(r.origin)+' · '+name(r.body)+' · '+describeCareerReplay(status));
  td.colSpan=columns.length;
- if(canReplay(r)&&(hasResearchQuery(f)||['repaired','replayed','unresolved','unavailable'].includes(status.kind))){
+ if(canReplay(r)){
   const btn=el('button',['pending','running'].includes(status.kind)?'시간순 재생 및 확인':status.kind==='repaired'?'복구된 시간순 경로':'중단 지점 및 재생된 경로');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);
  }
  tr.append(td);return tr;
@@ -446,7 +450,11 @@ function render(autoReplay=true){
  // currently displayed page. A page full of confirmed hits cannot
  // prevent the search from progressing to the remaining candidates.
  const searchBatch=researchQuery?sorted.filter(pendingResearch).slice(0,size):[];
- const preparedBatch=!researchQuery?sorted.filter(r=>pendingResearch(r)&&recordFor(r)).slice(0,size):[];
+ // Replays for the page the player is looking at take precedence over
+ // off-page work. Use spare capacity for already-produced witnesses.
+ const currentPage=matches.slice(page*size,(page+1)*size);
+ const pagePending=currentPage.filter(pendingResearch),pageKeys=new Set(pagePending.map(r=>tracker.key(r)));
+ const preparedBatch=!researchQuery?[...pagePending,...sorted.filter(r=>pendingResearch(r)&&recordFor(r)&&!pageKeys.has(tracker.key(r)))].slice(0,size):[];
  $('status').textContent=fmt(matches.length)+'개 원장 후보 (자동 재생 판정 전 포함) / '+fmt(filtered.length)+(researchQuery?'개 검색 후보':'개 필터 일치')+' · 원장상 완결 후보 '+fmt(completeRows.length)+(rawCompleteRows.length>completeRows.length?' · 동일효과 반복 경로 '+fmt(rawCompleteRows.length-completeRows.length)+'개 숨김':'')+' · 조건부 '+fmt(others.filter(r=>rowStatus(r)==='conditional').length)+' · 출생 '+fmt(others.filter(r=>r.birthOnly).length)+' · 미연결 '+fmt(others.filter(r=>r.missing&&!r.birthOnly).length)+(useFrontier?' · 현재 재생 수치 지배 경로 '+fmt(replayedRows.length-comparison.length)+'개 숨김 (전역 최적 미인증)':'')+(materialView?' · 현재 재생 한정품 소비 미재집계: 지배 판정 보류':'')+(loaded<ledgers.length?' · 원장 연결 중':'');
  $('maxViewWrap').hidden=f.routeStatus!=='complete';
  document.getElementById('catalogStatus').textContent=completion?'기존 원장 집계 (현재 재생 통과 건수 아님): '+completionSummaryText(completion):'통합 육성 원장 연결 상태';
@@ -525,9 +533,17 @@ async function load(){
  try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);}catch(e){errors.push('완결 원장 미연결: '+e.message);}
  rows=unifyCareerRows(final.rows,production.rows,legacy);render();
  const exploration=await loadExplorationRows(modern,registry);
- const represented=new Set([...final.rows,...exploration.rows,...legacy.filter(r=>r.originWitness)].map(r=>r.origin));
+ // Match the canonical producer's input population, including the two
+ // existing overcap archives. A missing archive does not discard the others.
+ const extra=await Promise.allSettled([loadOvercapRows(modern),loadOvercapSuccessorRows(modern)]);
+ const overcap=[];
+ for(const [i,result] of extra.entries()){
+  if(result.status==='fulfilled')overcap.push(...result.value);
+  else errors.push((i?'성장캡 초과 후속 원장':'성장캡 초과 기초 원장')+' 미연결: '+String(result.reason?.message||result.reason));
+ }
+ const represented=new Set([...final.rows,...exploration.rows,...production.rows,...overcap,...legacy.filter(r=>r.originWitness)].map(r=>r.origin));
  const missing=profiles.size?[...profiles.values()].filter(p=>!represented.has(p.id)&&!legacy.some(r=>r.origin===p.id&&r.legacy)).map(p=>({key:'missing:'+p.id,id:null,origin:p.id,body:p.soldierType,branch:null,source:null,order:[],traits:null,rank:null,medals:null,difficulties:[],current:null,cap:null,certified:false,missing:true})): [];
- rows=unifyCareerRows(final.rows,[...exploration.rows,...production.rows],[...legacy,...missing]);if(!params.has('careerClass')&&rows.some(r=>r.id===$('q').value&&r.body===CHORT_BODY))$('careerClass').value='chort';
+ rows=unifyCareerRows(final.rows,[...exploration.rows,...production.rows,...overcap],[...legacy,...missing]);if(!params.has('careerClass')&&rows.some(r=>r.id===$('q').value&&r.body===CHORT_BODY))$('careerClass').value='chort';
  errors.push(...exploration.errors);loaded=ledgers.length;populate();render();
  }catch(e){errors.push('병종 원본 미연결: '+e.message);loaded=ledgers.length;initial=false;render()}
 }
