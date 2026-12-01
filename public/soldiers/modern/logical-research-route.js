@@ -500,22 +500,35 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
     if(option.kind==='purchase'){
      const n=session.history().length;
      let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
-     const w=session.current(),functions=purchase.functions.filter(id=>!w.baseFunctions.has(id));
-     const funds=Math.max(0,purchase.cost-Number(w.funds||0));
-     if(ok&&purchase.research.every(active)){
+     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     const remainingPurchase=specimenPurchase(data,item,count-stock());
+     const w=session.current(),functions=(remainingPurchase?.functions||[]).filter(id=>!w.baseFunctions.has(id));
+     const funds=Math.max(0,(remainingPurchase?.cost||0)-Number(w.funds||0));
+     if(ok&&remainingPurchase&&remainingPurchase.research.every(active)){
       if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
-      if(ok&&append({type:"purchaseSpecimen",item,count:purchase.count,assumeAvailability:true})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+      if(ok&&append({type:"purchaseSpecimen",item,count:remainingPurchase.count,assumeAvailability:true})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
      }
      rollback(n);continue;
     }
     const recipe=option.recipe;
     if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
-    const n=session.history().length,units=Math.ceil((count-stock())/recipe.quantity);
+    const n=session.history().length;
     const materials=Object.entries(recipe.requiredItems||{});
-    if(units<1||units>100||materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1||q*units>1000000))continue;
+    if(materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1))continue;
     let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1));
-    if(ok)for(const [id,q] of materials){if(!acquireSample(id,q*units,depth+1)){ok=false;break;}}
+    // Prerequisite research and intermediate production can already supply
+    // the target as a fixed coproduct. Size every remaining batch from
+    // live inventory rather than the stale pre-prerequisite deficit.
+    if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+    if(ok)for(const [id,q] of materials){
+     if(stock()>=count)break;
+     const needed=Math.ceil((count-stock())/recipe.quantity);
+     if(needed>100||q*needed>1000000||!acquireSample(id,q*needed,depth+1)){ok=false;break;}
+    }
+    if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+    const units=Math.ceil((count-stock())/recipe.quantity);
+    if(units<1||units>100||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));

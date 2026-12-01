@@ -652,3 +652,12 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  assert(!t.append({type:'manufacture',item:'A',recipe:'R',count:1}).ok);
  assert.equal(t.current().items.MAT,6);assert.equal(t.current().funds,100);
 }
+
+// A prerequisite's manufacturing coproduct can satisfy the outer sample goal.
+{
+ const r={id:'R',quantity:1,cost:0,requires:[],requiresBaseFunc:[],requiredItems:{}};
+ const d={researchRules:{PRE:{cost:5,needItem:true,neededItem:'P'},GOAL:{cost:5,needItem:true,neededItem:'T'}},profiles:[],transformations:[],meta:{source:{rules:{fixture:'coproduct-reuse'}}},itemSupply:{P:{exists:true,manufacture:[r]},T:{exists:true,manufacture:[r,{...r,id:'OUTER',requires:['PRE']}]}}};
+ const result=produceLogicalResearchRoute('GOAL',d,{maxAttempts:100,maxChoiceRetries:0,requireAcquiredSpecimens:true});
+ assert.equal(result.kind,'conditional-replayed',result.reason);
+ assert.equal(result.history.filter(x=>x.step.type==='manufacture').length,1);
+}
