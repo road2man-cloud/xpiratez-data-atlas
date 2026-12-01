@@ -1539,6 +1539,31 @@ export function repairJointResearchGates(order,{active,produce,exhausted=()=>fal
  return {ok:false,reason:'복합 선행 연구 동시 활성화 미해결: '+(last||[]).join(' / ')};
 }
 
+// Source-backed inputs for original recruitment and treatment actions.
+function careerActionSupplyRequirements(step,data){
+ let rule,items={},funds=0;
+ if(step.type==='recruit'){
+  rule=data.profiles?.find(x=>x.id===step.profile);
+  if(!rule)return null;
+  if(rule.sourceType!=='event'){items=rule.acquisitionRequiredItems??{};funds=Number(rule.cost??0);}
+ }else if(step.type==='transform'){
+  rule=data.transformations?.find(x=>x.id===step.transform);
+  if(!rule||rule.createsClone)return null;
+  items=rule.requiredItems??{};funds=Number(rule.cost??0);
+ }else return null;
+ const functions=rule.requiresBaseFunc??[];
+ if(!Array.isArray(functions)||functions.some(id=>typeof id!=='string'||!id)||!Number.isSafeInteger(funds)||funds<0||
+    typeof items!=='object'||!items||Array.isArray(items)||Object.entries(items).some(([id,n])=>!id||!Number.isSafeInteger(n)||n<1||n>1000000))return null;
+ return {items,functions:[...new Set(functions)],funds};
+}
+function missingCareerActionSupplies(requirements,w){
+ if(!requirements)return null;
+ const items=Object.fromEntries(Object.entries(requirements.items).filter(([id,n])=>Number(w.items?.[id]||0)<n));
+ const functions=requirements.functions.filter(id=>!w.baseFunctions.has(id));
+ const funds=Math.max(0,requirements.funds-Number(w.funds||0));
+ return {items,functions,funds,needed:Object.keys(items).length>0||functions.length>0||funds>0};
+}
+
 export function repairMissingResearchGates(actions,data,{contextual=true,maxAttempts=1800,maxVisits=5000,maxGateOrders=8,choiceOffsets={}}={}){
  const session=newForwardSession(data,{contextual}),rules=data.researchRules,reverse=researchMethodIndex(rules);
  const arr=x=>Array.isArray(x)?x:[],changes=[],gateDecisions=[],history=()=>session.chronologicalHistory?.()||session.history();
@@ -1667,7 +1692,7 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   // A lab action with no missing research gates may still lack its specimen
   // or base function. An empty alternative means prepare supplies and retry,
   // not fabricate research completion. The original executor remains final.
-  if(needsLabSupplies(step))uniq.set('[]',[]);
+  if(needsLabSupplies(step)||missingCareerActionSupplies(careerActionSupplyRequirements(step,data),session.current())?.needed)uniq.set('[]',[]);
   return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
@@ -1724,11 +1749,30 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      const result=produce(id,order.filter(x=>x!==id&&!active(x)));
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
     }
-    // A supply route can consume a specimen or close an already established
-    // lab dependency. Reconcile both in the same forward session, bounded
-    // by the existing shared search budget. Never execute the original lab
-    // action in this preparation loop.
+    // Stock and research gates must hold together in the original campaign.
+    // Use the existing milestone acquisition engine, not a new material model.
+    const careerSupply=careerActionSupplyRequirements(step,data);
+    const simultaneousGates=labJoint?order:careerSupply?careerStepResearchGates(step,data):null;
     for(let pass=0;ok&&!session.current().pendingFree&&pass<3;pass++){
+     const missing=missingCareerActionSupplies(careerSupply,session.current());
+     if(missing?.needed){
+      for(const [item,count] of Object.entries(missing.items)){
+       if(Number(session.current().items[item]||0)>=count)continue;
+       if(exhausted()){ok=false;last='육성 재료 확보 탐색 한도';break;}
+       const result=produceLogicalStockRoute(item,count,data,{preferMapLootEvidence:true,preferOpen:[...new Set([...future,...(simultaneousGates||[])])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-stock',i,pass,item]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+       attempts+=result.attempts||0;visits+=result.visits||0;points.push(...(result.choicePoints||[]));
+       if(result.kind!=='conditional-replayed'){ok=false;last=result.reason;break;}
+      }
+      if(!ok||session.current().pendingFree)break;
+      const remaining=missingCareerActionSupplies(careerSupply,session.current());
+      if(remaining.functions.length||remaining.funds){
+       if(exhausted()){ok=false;last='육성 기지 기능·자금 확보 한도';break;}
+       attempts++;
+       // Explicit conditional inputs, not acquired items or completed research.
+       const result=session.append({type:'externalInputs',items:{},functions:remaining.functions,funds:remaining.funds,assumption:true,reason:'원본 모집·시술 필요 기지 기능 및 자금 확보 가정: '+(step.profile||step.transform)});
+       if(!result.ok){ok=false;last=result.reason;break;}
+      }
+     }
      if(needsLabSupplies(step)){
       if(exhausted()){ok=false;last='연구 표본 확보 탐색 한도';break;}
       const result=produceLogicalResearchRoute(step.id,data,{labSupplyGoal:step.id,preferOpen:[...new Set([...future,...order])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-lab-supply',i,pass]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
@@ -1736,14 +1780,14 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
       points.push(...(result.choicePoints||[]));
       ok=result.kind==='conditional-replayed';if(!ok){last=result.reason;break;}
      }
-     // Only simultaneous ordinary lab alternatives can be re-established
-     // as a set. Repeat and reenable triggers retain their original rules.
-     if(labJoint&&order.some(id=>!active(id))){
-      const result=repairJointResearchGates(order,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
+     // Ordinary lab alternatives and explicit lifecycle requirements must
+     // remain active together. Repeat/reenable triggers retain their rules.
+     if(simultaneousGates?.some(id=>!active(id))){
+      const result=repairJointResearchGates(simultaneousGates,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
       ok=result.ok;if(!ok){last=result.reason;break;}
      }
-     if(!needsLabSupplies(step)&&(!labJoint||order.every(active)))break;
-     if(pass===2){ok=false;last='연구 표본과 선행 연구 동시 확보 미해결';}
+     if(!needsLabSupplies(step)&&!missingCareerActionSupplies(careerSupply,session.current())?.needed&&(!simultaneousGates||simultaneousGates.every(active)))break;
+     if(pass===2){ok=false;last='원본 행동의 재료·기지 기능·선행 연구 동시 확보 미해결';}
     }
     // Biases are preferences, not asserted state changes. The actual
     // producer, original action retry and full ledger replay still decide.
