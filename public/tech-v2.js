@@ -103,11 +103,13 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    import(new URL('tech-research-chronology.js?v=20261201-unified-gates-v42',root).href).then(({mountTechResearchChronology})=>{
+    import(new URL('tech-research-chronology.js?v=20261201-manufacture-stock-1',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected)return;
       chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
-        ids:kind==='research'?[row.id]:row.fields.requires,meta:state.meta,kind,initiallyOpen:true});
+        ids:kind==='research'?[row.id]:row.fields.requires,
+        ...(kind==='manufacture'?{requiredItems:Object.hasOwn(row.fields,'requiredItems')?row.fields.requiredItems:{}}:{}),
+        meta:state.meta,kind,initiallyOpen:true});
     }).catch(e=>{if(chronologyHost.isConnected)chronologyHost.textContent='미해결 연구경로: '+e.message;});
     $('detail').scrollIntoView({behavior:'smooth',block:'start'});
   }
