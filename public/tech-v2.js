@@ -4,7 +4,7 @@
   const kind=document.body.dataset.techKind;
   if(!['research','manufacture'].includes(kind)) return;
   const $=id=>document.getElementById(id);
-  const state={entries:[],limit:100,reverse:false,meta:null};
+  const state={entries:[],limit:100,reverse:false,meta:null,coverage:null,coverageError:''};
   const elt=(parent,tag,text,className)=>{
     const e=document.createElement(tag);
     if(className)e.className=className;
@@ -19,10 +19,41 @@
   const label=value=>value===null||value===undefined?'—':
     typeof value==='object'?JSON.stringify(value,null,2):String(value);
   const normalize=s=>String(s||'').toLocaleLowerCase('ko-KR').trim();
+  const filter=kind==='research'?document.createElement('select'):null;
+  if(filter){
+    const label=elt(document.querySelector('.filter-section'),'label','저장 시간순 경로 ');
+    for(const [value,title] of [['all','전체'],['stored','확보'],['missing','미확보'],['outside','생산 대상 외']]){
+      const o=elt(filter,'option',title);o.value=value;
+    }
+    filter.disabled=true;label.append(filter);
+    elt(document.querySelector('.items-table thead tr'),'th','시간순 경로 (저장)');
+  }
+  const routeStatus=id=>!state.coverage?'unknown':!state.coverage.targets.has(id)?'outside':state.coverage.hits.has(id)?'stored':'missing';
+  async function loadCoverage(){
+    try{
+      const {RESEARCH_SEED_PACK:p}=await import(new URL('soldiers/modern/precomputed-research-seeds-v10.js?v=20',root).href);
+      const hash=state.meta.sourceFiles?.find(f=>f.path==='metadata.yml')?.sha256,i=p.prefixIndex;
+      if(!hash||p.sourceVersion!=='v.o2'||p.sourceMetadataSha256!==hash||i?.sourceMetadataSha256!==hash||i.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||i.requiresCurrentReplay!==true)throw Error('공통 원장 출처 불일치');
+      const targets=new Set(p.targets),hits=new Map();
+      function offer(id,source,n,units){
+        if(!targets.has(id)||!Number.isSafeInteger(n)||n<1||!Array.isArray(p.rows[source]?.steps)||n>p.rows[source].steps.length||!Number.isSafeInteger(units)||units<0)return;
+        const old=hits.get(id);
+        if(!old||units<old.units||units===old.units&&n<old.n)hits.set(id,{source,n,units});
+      }
+      for(const a of i.sources){
+        const steps=p.rows[a.source]?.steps;
+        if(a.targetActive!==true||!Array.isArray(steps)||steps.length!==a.actions)continue;
+        offer(a.source,a.source,a.actions,steps.reduce((n,s)=>n+(s.type==='externalInputs'?Object.values(s.items||{}).reduce((m,v)=>m+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0));
+      }
+      for(const [id,refs] of Object.entries(i.rows))for(const a of refs)offer(id,a.source,a.end,a.externalUnits);
+      state.coverage={targets,hits};filter.disabled=false;
+    }catch(e){state.coverageError=String(e.message||e);}
+    rows();
+  }
   const rows=()=>{
     const q=normalize($('search').value),sorted=state.entries.filter(row=>
       (!q||normalize([row.id,row.koName,row.enName].join(' ')).includes(q))&&
-      (!$('has-ko').checked||!!row.koName));
+      (!$('has-ko').checked||!!row.koName)&&(!filter||filter.disabled||filter.value==='all'||routeStatus(row.id)===filter.value));
     const sort=$('sort').value;
     sorted.sort((a,b)=>{
       let n=0;
@@ -50,11 +81,24 @@
         row.links.requiredItems;
       elt(tr,'td',rel.length?rel.length.toLocaleString('ko-KR')+'개':'—','num');
       elt(tr,'td',row.sourceFiles.at(-1)||'—','note');
+      if(filter){
+        const status=routeStatus(row.id),cell=elt(tr,'td','','note');
+        if(status==='stored'){
+          const hit=state.coverage.hits.get(row.id);
+          elt(cell,'div','확보 · '+hit.n+'행동 · 외부 아이템 가정 '+hit.units+'개');
+          const a=elt(cell,'a','공통 시간순 재생');a.href='./forward/?target='+encodeURIComponent(row.id);
+        }else elt(cell,'span',status==='missing'?'미확보':status==='outside'?'생산 대상 외':state.coverageError?'집계 미확인':'집계 연결 중');
+      }
       frag.appendChild(tr);
     }
     $('rows').appendChild(frag);
     $('status').textContent='2.1 '+(kind==='research'?'연구':'제조')+' '+sorted.length.toLocaleString('ko-KR')+
       '개 / 전체 '+state.entries.length.toLocaleString('ko-KR')+'개 · '+Math.min(state.limit,sorted.length)+'개 표시';
+    if(filter&&state.coverage){
+      const counts={stored:0,missing:0,outside:0};
+      for(const row of state.entries)counts[routeStatus(row.id)]++;
+      $('status').textContent+=' · 저장 경로 '+counts.stored+'/'+(counts.stored+counts.missing)+'개 · 미확보 '+counts.missing+'개 · 대상 외 '+counts.outside+'개 (현재 재생·게임 인증 아님)';
+    }else if(filter&&state.coverageError)$('status').textContent+=' · 집계 미확인: '+state.coverageError;
     $('more').hidden=sorted.length<=state.limit;
   };
   const routeFor=(ref,relation)=>{
@@ -117,6 +161,7 @@
   $('search').addEventListener('input',change);
   $('sort').addEventListener('change',change);
   $('has-ko').addEventListener('change',change);
+  if(filter)filter.addEventListener('change',change);
   $('reverse').addEventListener('click',()=>{
     state.reverse=!state.reverse;
     $('reverse').textContent=state.reverse?'내림차순':'오름차순';change();
@@ -132,6 +177,7 @@
       const params=new URL(location.href).searchParams;
       $('search').value=params.get('q')||'';
       rows();
+      if(filter)void loadCoverage();
       const deep=params.get('id');
       if(deep) {
         const found=state.entries.find(row=>row.id===deep);
