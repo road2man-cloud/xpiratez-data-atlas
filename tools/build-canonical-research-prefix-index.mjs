@@ -247,7 +247,7 @@ function blockerPrefixCandidates(target,reason,pack,data,maxPrefixActions=512){
 export function continueFromKnownBlocker(target,reason,pack,data,{
  produce=produceLogicalResearchRoute,newSession=newForwardSession,
  finite=indexedFiniteSupply,limits={},expired=()=>false,seen=new Set(),
- maxPrefixActions=512,maxTrials=2,onAttempt=()=>{}
+ maxPrefixActions=512,maxTrials=2,onAttempt=()=>{},onProgress=()=>{}
 }={}){
  let trials=0;
  for(const {ids,steps,key} of blockerPrefixCandidates(target,reason,pack,data,maxPrefixActions)){
@@ -269,6 +269,8 @@ export function continueFromKnownBlocker(target,reason,pack,data,{
     const intact=history.length>=steps.length&&steps.every((step,i)=>JSON.stringify(history[i]?.step)===JSON.stringify(step));
     if(route.kind==='conditional-replayed'&&intact&&!end.pendingFree&&end.researched.has(target)&&!end.disabled.has(target))
      return {...route,blockerContinuation:{id,prefixActions:steps.length}};
+    // Keep productive failed continuations as independent replay candidates.
+    if(intact&&history.length>steps.length)onProgress(history);
     // Keep the batch bounded, but try a genuinely different campaign next.
     if(trials>=maxTrials)return null;
    }catch(e){seen.add(key);if(trials>=maxTrials)return null;continue;}
@@ -389,6 +391,20 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   return null;
  }
  let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,retainedPrefixes=0,salvaged=0,chars=JSON.stringify(pack).length;
+ function saveIntermediate(histories,excluded){
+  for(const history of histories){
+   if(now()-started>=maxMs||chars>=maxPackChars)break;
+   const saved=salvageResearchProgress(history,data,{covered,existing:rows,excluded,priority:priorityIds,newSession,finite,maxActions,expired:()=>now()-started>=maxMs});
+   if(!saved)continue;
+   const candidate={steps:saved.steps,actions:saved.actions};
+   const delta=JSON.stringify([saved.id,candidate]).length+2;
+   if(chars+delta>maxPackChars)continue;
+   const replacement=produceResearchPrefixIndex({...pack,rows:{[saved.id]:candidate}},data,{newSession,finite,maxActions});
+   if(!replacement.sources[0]?.targetActive)continue;
+   rows[saved.id]=candidate;chars+=delta;added++;salvaged++;
+   refreshLiveReferences(saved.id,replacement);
+  }
+ }
  for(const id of queue){
   if(tried>=maxTargets||now()-started>=maxMs)break;
   if(chars>=maxPackChars&&!Object.hasOwn(rows,id))continue;
@@ -407,11 +423,13 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    blockerReasons:[...new Set([String(reason||'bounded-search').slice(0,240),...reasons])].slice(0,4),
    triedPrefixes:[...triedPrefixes].slice(-48)});
   let result;
+  const progress=[];
+  const rememberProgress=history=>{if(Array.isArray(history)&&history.length&&progress.length<6)progress.push(history);};
   try{
    const limits=searchTiers[Math.min(tries-1,searchTiers.length-1)];
    const seen=triedPrefixes,expired=()=>now()-started>=maxMs;
    const continueBlocker=(reason,maxTrials=2)=>continueFromKnownBlocker(id,reason,livePack,data,{
-    produce,newSession,finite,limits,expired,seen,maxTrials,onAttempt:()=>blockerTrials++
+    produce,newSession,finite,limits,expired,seen,maxTrials,onAttempt:()=>blockerTrials++,onProgress:rememberProgress
    });
    // A failed target whose blocking research is already in the canonical
    // index gets a bounded continuation before another expensive cold search.
@@ -425,38 +443,25 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    // Fresh targets can also reuse an existing source-declared gate; reserve
    // the main cold search budget by trying only one continuation first.
    if(!route&&!priorTries)route=continueBlocker('',1);
-   if(!route&&priorTries>=3){attempts[id]=remember(prior.reason);continue;}
+   if(!route&&priorTries>=3){attempts[id]=remember(prior.reason);saveIntermediate(progress,id);continue;}
    if(!route)route=produce(id,data,{...limits,seedPack:livePack});
-   if(route.kind!=='conditional-replayed'&&!expired())
-    route=continueBlocker(route.reason)||route;
+   if(route.kind!=='conditional-replayed'){
+    rememberProgress(route.history);
+    if(!expired())route=continueBlocker(route.reason)||route;
+   }
 
    const steps=route.history?.map(row=>row.step);
    if(route.kind!=='conditional-replayed'||!Array.isArray(steps)||!steps.length||steps.length>maxActions){
     attempts[id]=remember(route.reason);
-    // Preserve productive intermediate work without claiming the failed
-    // target was reached. Never overwrite an existing source witness.
-    if(!expired()&&chars<maxPackChars){
-     const saved=salvageResearchProgress(route.history,data,{covered,existing:rows,excluded:id,priority:priorityIds,newSession,finite,maxActions,expired});
-     if(saved){
-      const candidate={steps:saved.steps,actions:saved.actions};
-      const delta=JSON.stringify([saved.id,candidate]).length+2;
-      if(chars+delta<=maxPackChars){
-       const replacement=produceResearchPrefixIndex({...pack,rows:{[saved.id]:candidate}},data,{newSession,finite,maxActions});
-       if(replacement.sources[0]?.targetActive){
-        rows[saved.id]=candidate;chars+=delta;added++;salvaged++;
-        refreshLiveReferences(saved.id,replacement);
-       }
-      }
-     }
-    }
+    saveIntermediate([route.history,...progress],id);
     continue;
    }
    if(steps.some(step=>step.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){
-    attempts[id]=remember('finite-external-input');continue;
+    attempts[id]=remember('finite-external-input');saveIntermediate([route.history,...progress],id);continue;
    }
    result=replay(steps,data,{contextual:false});
    if(result.kind!=='conditional-replayed'||!result.activeResearch?.includes(id)){
-    attempts[id]=remember(result.reason||'target-not-active');continue;
+    attempts[id]=remember(result.reason||'target-not-active');saveIntermediate([result.history,route.history,...progress],id);continue;
    }
    // Keep action indices unchanged (receipts refer to their original prefix).
    const candidate=bindNativeCandidate(steps,route,pack);
@@ -465,10 +470,10 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    // Use the same index producer as the final publication. Replacing a
    // stale direct seed must retain every previously indexed prefix from it.
    const replacement=produceResearchPrefixIndex({...pack,rows:{[id]:candidate}},data,{newSession,finite,maxActions});
-   if(!replacement.sources[0]?.targetActive){attempts[id]=remember('target-prefix-replay-rejected');continue;}
+   if(!replacement.sources[0]?.targetActive){attempts[id]=remember('target-prefix-replay-rejected');saveIntermediate([route.history,...progress],id);continue;}
    const lost=Object.entries(liveIndex.rows).some(([topic,refs])=>refs.some(ref=>ref.source===id&&
     !(replacement.rows[topic]||[]).some(next=>next.externalUnits<=ref.externalUnits)));
-   if(lost){retainedPrefixes++;attempts[id]=remember('replacement-would-lose-existing-prefix');continue;}
+   if(lost){retainedPrefixes++;attempts[id]=remember('replacement-would-lose-existing-prefix');saveIntermediate([route.history,...progress],id);continue;}
    chars+=bytes;rows[id]=candidate;added++;
    refreshLiveReferences(id,replacement);
    if(route.blockerContinuation)blockerAccepted++;
