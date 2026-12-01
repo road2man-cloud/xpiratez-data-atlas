@@ -35,10 +35,50 @@ export function tryCanonicalSeedStock(session,id,goal,acquireStock,hints={}){
  finally{if(!accepted)while(mark()>start)session.undo();}
 }
 
+// Preserve original reward occurrences across inserted supply actions.
+export function createSeedReceiptLedger(steps,session){
+ const mapped=new Map(),reserved=new Map();
+ const identity=s=>JSON.stringify([s.sourceType,s.source,s.script??null]);
+ for(const [i,s] of steps.entries()){
+  if(s?.type!=='collectItemReward')continue;
+  const at=s.sourceIndex;
+  if(!Number.isSafeInteger(at)||at<0||at>=i||steps[at]?.type==='collectItemReward'||s.assumeDelivery!==true||
+     !['research','event'].includes(s.sourceType)||typeof s.source!=='string'||!s.source||typeof s.receiptKey!=='string'||!s.receiptKey)return null;
+  if(!reserved.has(at))reserved.set(at,new Set());
+  const key=identity(s);
+  if(reserved.get(at).has(key))return null;
+  reserved.get(at).add(key);
+ }
+ const protectedReceipt=s=>{
+  if(s?.type!=='collectItemReward')return false;
+  for(const [old,now] of mapped)if(now===s.sourceIndex&&reserved.get(old)?.has(identity(s)))return true;
+  return false;
+ };
+ const itemRewards=()=>session.itemRewards?.()||[];
+ const guarded={...session,
+  itemRewards:()=>itemRewards().filter(r=>!protectedReceipt(r.step)),
+  append:step=>protectedReceipt(step)?{ok:false,reason:'기존 원장의 예정된 보상 수령 출처 보존'}:session.append(step)
+ };
+ function appendOriginal(step,i){
+  const now=session.actionCount?.()??session.history().length;
+  if(step.type==='collectItemReward'){
+   const source=mapped.get(step.sourceIndex);
+   if(source===undefined||source>=now)return false;
+   // Bind to the exact preserved original source action, never a different
+   // earlier payout. Receipt keys can change when occurrences are inserted.
+   const options=itemRewards().filter(r=>r.step?.sourceIndex===source&&identity(r.step)===identity(step));
+   if(options.length!==1||!session.append(options[0].step).ok)return false;
+  }else if(!session.append(step).ok)return false;
+  if(reserved.has(i))mapped.set(i,now);
+  return true;
+ }
+ return {guarded,appendOriginal};
+}
+
 export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{acquireStock=null,maxCanonicalCalls=4}={}){
- // Original receipt indices are positional; do not rewrite such a ledger.
- if(!Array.isArray(steps)||steps.some(s=>s.type==='collectItemReward'))return null;
+ if(!Array.isArray(steps))return null;
  const session=newSession(data),baseline=newSession(data),history=()=>session.chronologicalHistory?.()||session.history();
+ const receipts=createSeedReceiptLedger(steps,session);if(!receipts)return null;
  const mark=()=>session.actionCount?.()??session.history().length;
  const rollback=n=>{while(mark()>n)session.undo();};
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -52,7 +92,7 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
   if(!baseline.append(step).ok)return null;
   // Source-conditioned map recovery is indivisible evidence.
   if(step.type!=='externalInputs'||!Object.keys(step.items||{}).length||Object.hasOwn(step,'mapLootEvidence')){
-   if(!session.append(step).ok)return null;
+   if(!receipts.appendOriginal(step,stepIndex))return null;
    continue;
   }
   const entries=Object.entries(step.items);
@@ -75,11 +115,11 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
    const start=mark(),initial=stock(id);
    visiting.add(id);
    try{
-    for(const reward of session.itemRewards?.()||[]){
+    for(const reward of receipts.guarded.itemRewards()){
      if(stock(id)>=goal)break;
      if(!(reward.items?.[id]>0))continue;
      const n=mark(),before=stock(id);
-     if(!session.append(reward.step).ok||stock(id)<=before)rollback(n);
+     if(!receipts.guarded.append(reward.step).ok||stock(id)<=before)rollback(n);
     }
     for(const recipe of list(data.itemSupply?.[id]?.manufacture).slice(0,6)){
      if(stock(id)>=goal)break;
@@ -127,7 +167,7 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
     if(stock(id)<goal&&depth===0&&valid(goal)&&acquireStock&&canonicalCalls<callLimit&&!canonicalTried.has(id)){
      canonicalTried.add(id);canonicalCalls++;
      const later=steps.slice(stepIndex+1).filter(a=>a.type==='research'||a.type==='repeatResearch').map(a=>a.id).filter(Boolean);
-     if(tryCanonicalSeedStock(session,id,goal,acquireStock,{preferOpen:[...new Set([target,...later])].slice(0,64),avoidActive:[...new Set(later.filter(x=>!active(x)))].slice(0,64)}))canonicalExpansions++;
+     if(tryCanonicalSeedStock(receipts.guarded,id,goal,acquireStock,{preferOpen:[...new Set([target,...later])].slice(0,64),avoidActive:[...new Set(later.filter(x=>!active(x)))].slice(0,64)}))canonicalExpansions++;
     }
     if(stock(id)>=goal||allowPartial&&stock(id)>initial)return true;
     rollback(start);return false;
