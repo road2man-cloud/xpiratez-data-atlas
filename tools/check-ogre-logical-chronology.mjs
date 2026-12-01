@@ -719,3 +719,38 @@ import {extendSeedStock as canonicalSeedStock} from '../public/soldiers/modern/l
  const at=free.history.findIndex(x=>x.step.type==='freeResearch'&&x.step.research==='GIFT');
  assert(at>=0&&at<free.history.findIndex(x=>x.step.id==='GATE'));
 }
+
+
+// A stored seed can retain exact reward occurrences while replacing a
+// separate speculative specimen with manufacturing on the same ledger.
+import {createSeedReceiptLedger as seedReceiptLedger} from '../public/soldiers/modern/seed-supply-upgrade.js';
+{
+ const ext=items=>({type:'externalInputs',items,functions:[],funds:0,assumption:true,reason:'fixture'});
+ const lab=id=>({type:'research',id});
+ const recipe={id:'MAKE_A',quantity:1,cost:10,requires:[],requiresBaseFunc:[],requiredItems:{M:1}};
+ const d={researchRules:{R:{cost:5},GOAL:{cost:5,dependencies:['R'],needItem:true,neededItem:'A'}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-receipt-preservation'}}},
+  itemSupply:{M:{exists:true},A:{exists:true,manufacture:[recipe]},X:{exists:true,researchGrants:[{research:'R',count:1}]}}};
+ const before=newForwardSession(d);
+ assert(before.append(ext({M:1})).ok);assert(before.append(ext({A:1})).ok);assert(before.append(lab('R')).ok);
+ const reward=before.itemRewards()[0].step;
+ assert(before.append(reward).ok);assert(before.append(lab('GOAL')).ok);
+ const steps=before.history().map(x=>x.step),original=JSON.stringify(steps);
+ const result=upgradeManufactureSeed(steps,d,'GOAL',newForwardSession,()=>null,()=>null);
+ assert(result);assert.equal(result.supplySubstitutions,1);
+ const at=result.history.findIndex(x=>x.step.id==='R');
+ const row=result.history.find(x=>x.step.type==='collectItemReward').step;
+ assert.notEqual(at,reward.sourceIndex);assert.equal(row.sourceIndex,at);
+ assert.equal(row.source,reward.source);assert.equal(row.receiptKey,reward.receiptKey);
+ assert.equal(JSON.stringify(steps),original);
+ const replay=replayLogicalResearchRoute(result.history.map(x=>x.step),d,{contextual:false});
+ assert.equal(replay.kind,'conditional-replayed',replay.reason);assert.deepEqual(replay.history,result.history);
+ // The earlier replacement cannot take a receipt reserved by a later
+ // original action, even if it would satisfy a currently missing item.
+ const ledgerSession=newForwardSession(d),ledger=seedReceiptLedger([lab('R'),{...reward,sourceIndex:0}],ledgerSession);
+ assert(ledger);assert(ledger.appendOriginal(lab('R'),0));assert.equal(ledger.guarded.itemRewards().length,0);
+ assert(!ledger.guarded.append({...reward,sourceIndex:0}).ok);
+ assert(ledger.appendOriginal({...reward,sourceIndex:0},1));
+ assert.equal(ledgerSession.current().items.X,1);
+ assert.equal(seedReceiptLedger([lab('R'),{...reward,sourceIndex:1}],newForwardSession(d)),null);
+}
