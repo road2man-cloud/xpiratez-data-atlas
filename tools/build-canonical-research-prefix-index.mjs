@@ -124,6 +124,12 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
 // recovered or rewritten JS ledger is never implicitly a native witness.
 const nativeLedgerHash=steps=>createHash('sha256').update(JSON.stringify(steps)).digest('hex');
 const nativePin='f0134ef8065799c7723953d64b565f7832bfd782';
+const isNativeLab=s=>['research','repeatResearch'].includes(s?.type);
+function nativeSegmentMatches(steps,segment){
+ const actions=steps.slice(segment.start,segment.end);
+ return actions.length>0&&isNativeLab(actions[0])&&actions.every(x=>['research','repeatResearch','freeResearch','collectItemReward'].includes(x?.type))&&
+  actions.filter(isNativeLab).length===segment.nativeActions;
+}
 function boundNativeEvidence(row,pack){
  const e=row?.nativeEvidence,steps=row?.steps;
 
@@ -131,15 +137,13 @@ function boundNativeEvidence(row,pack){
   e.actualGameCertified===false&&e.sourceMetadataSha256===pack.sourceMetadataSha256&&
   e.ledgerSha256===nativeLedgerHash(steps)&&Number.isSafeInteger(e.prefixActions)&&e.prefixActions>=0&&
   Number.isSafeInteger(e.nativeActions)&&e.nativeActions>0&&e.prefixActions+e.nativeActions<=steps.length))return false;
- if(e.scope==='native-lab-suffix')return true;
+ if(e.scope==='native-lab-suffix')return nativeSegmentMatches(steps,{start:e.prefixActions,end:steps.length,nativeActions:e.nativeActions});
  if(e.scope!=='native-lab-segments'||!Array.isArray(e.segments)||!e.segments.length)return false;
  let end=0,total=0;
  for(const segment of e.segments){
   if(!Number.isSafeInteger(segment.start)||!Number.isSafeInteger(segment.end)||segment.start<end||
      segment.end<=segment.start||segment.end>steps.length||!Number.isSafeInteger(segment.nativeActions)||segment.nativeActions<1)return false;
-  const lab=steps.slice(segment.start,segment.end);
-  if(lab.some(x=>!['research','repeatResearch','freeResearch','collectItemReward'].includes(x?.type))||
-     lab.filter(x=>['research','repeatResearch'].includes(x?.type)).length!==segment.nativeActions)return false;
+  if(!nativeSegmentMatches(steps,segment))return false;
   end=segment.end;total+=segment.nativeActions;
  }
  return e.prefixActions===e.segments[0].start&&e.nativeActions===total;
@@ -152,6 +156,84 @@ function bindNativeCandidate(steps,route,pack){
   if(!boundNativeEvidence(candidate,pack))delete candidate.nativeEvidence;
  }
  return candidate;
+}
+
+// Complete original-engine segments can be reused only on an identical
+// chronological prefix, including all preceding event and receipt actions.
+// The union of overlapping witnesses represents coverage, not a new run.
+function nativeSegments(row,pack){
+ if(!boundNativeEvidence(row,pack))return [];
+ const e=row.nativeEvidence;
+ return e.scope==='native-lab-segments'?e.segments.map(x=>({...x})):[{
+  start:e.prefixActions,end:row.steps.length,nativeActions:e.nativeActions,attempts:e.attempts||0,
+  deliveryAssumptions:e.deliveryAssumptions||0,...(e.mode?{mode:e.mode}:{})
+ }];
+}
+function unionNativeSegments(steps,segments){
+ const sorted=segments.filter(s=>nativeSegmentMatches(steps,s)).map(s=>({...s})).sort((a,b)=>a.start-b.start||b.end-a.end);
+ const result=[];
+ for(const s of sorted){
+  const last=result.at(-1);
+  if(!last||s.start>=last.end){result.push(s);continue;}
+  if(s.end<=last.end)continue;
+  // Both overlapping ranges have independently executed evidence. Do not
+  // sum attempts/assumptions or suggest that this was a single engine call.
+  result[result.length-1]={start:last.start,end:s.end,nativeActions:steps.slice(last.start,s.end).filter(isNativeLab).length,mode:'combined-evidence'};
+ }
+ return result;
+}
+function enrichNativeRow(row,extra,pack){
+ const old=nativeSegments(row,pack),segments=unionNativeSegments(row.steps,[...old,...extra]);
+ const count=segments.reduce((n,s)=>n+s.nativeActions,0),before=old.reduce((n,s)=>n+s.nativeActions,0);
+ if(count<=before)return null;
+ const candidate={...row,...bindNativeCandidate(row.steps,{nativeEvidence:{engineCommit:nativePin,scope:'native-lab-segments',
+  prefixActions:segments[0].start,nativeActions:count,segments,actualGameCertified:false}},pack)};
+ return boundNativeEvidence(candidate,pack)?{candidate,gain:count-before}:null;
+}
+export function mergeIdenticalNativeLedgers(row,other,pack){
+ if(!Array.isArray(row?.steps)||!Array.isArray(other?.steps)||nativeLedgerHash(row.steps)!==nativeLedgerHash(other.steps))return null;
+ return enrichNativeRow(row,nativeSegments(other,pack),pack);
+}
+// Use the existing canonical action trie concept: exact step identities
+// are the edges, complete engine sections are attached at their end node.
+// No separate route database or inferred research state is introduced.
+export function propagateNativeResearchPrefixes(pack,index,{maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET}={}){
+ const stats={sources:0,enriched:0,newNativeActions:0};
+ const valid=new Set((index.sources||[]).filter(x=>x.targetActive).map(x=>x.source));
+ const rows={...pack.rows},root={children:new Map(),segments:[]};
+ for(const id of valid){
+  const row=rows[id],segments=nativeSegments(row,pack);
+  if(!segments.length)continue;
+  stats.sources++;
+  const ends=new Map();
+  for(const segment of segments){const list=ends.get(segment.end)||[];list.push(segment);ends.set(segment.end,list);}
+  let node=root;
+  for(let i=0;i<Math.max(...ends.keys());i++){
+   const key=JSON.stringify(row.steps[i]);
+   if(!node.children.has(key))node.children.set(key,{children:new Map(),segments:[]});
+   node=node.children.get(key);
+   if(ends.has(i+1))node.segments.push(...ends.get(i+1));
+  }
+ }
+ if(!stats.sources)return {pack,stats};
+ let chars=JSON.stringify(pack).length;
+ const priority=new Set(pack.priorityTargets||[]);
+ const queue=[...valid].sort((a,b)=>Number(b==='STR_OGRE_RECRUITMENT')-Number(a==='STR_OGRE_RECRUITMENT')||Number(priority.has(b))-Number(priority.has(a))||a.localeCompare(b,'en'));
+ for(const id of queue){
+  const row=rows[id];if(!Array.isArray(row?.steps))continue;
+  let node=root;const inherited=[];
+  for(const step of row.steps){
+   node=node.children.get(JSON.stringify(step));if(!node)break;
+   inherited.push(...node.segments);
+  }
+  if(!inherited.length)continue;
+  const merged=enrichNativeRow(row,inherited,pack);
+  if(!merged)continue;
+  const delta=JSON.stringify(merged.candidate).length-JSON.stringify(row).length;
+  if(chars+delta>maxPackChars&&delta>0)continue;
+  rows[id]=merged.candidate;chars+=delta;stats.enriched++;stats.newNativeActions+=merged.gain;
+ }
+ return {pack:{...pack,rows},stats};
 }
 
 // Reproduce an already-covered canonical ledger's laboratory tail using
@@ -181,13 +263,7 @@ export function migrateExactNativeResearchSegments(pack,data,index,{
   .update(readFileSync(new URL('./oxce-native/geoscape-research.inc',import.meta.url))).digest('hex');
  const previous=pack.seedExpansion?.nativeExact;
  const attempts=previous?.revision===revision?{...previous.attempts}:{};
- const existingSegments=(row)=>{
-  if(!boundNativeEvidence(row,pack))return [];
-  const e=row.nativeEvidence;
-  return e.scope==='native-lab-segments'?e.segments.map(x=>({...x})):[{
-   start:e.prefixActions,end:row.steps.length,nativeActions:e.nativeActions,attempts:e.attempts||0,deliveryAssumptions:e.deliveryAssumptions||0
-  }];
- };
+ const existingSegments=row=>nativeSegments(row,pack);
  const queue=[...valid].filter(id=>{
   const r=rows[id],steps=r?.steps;
   return Array.isArray(steps)&&steps.length<=maxActions&&steps.filter(lab).length>existingSegments(r).reduce((n,s)=>n+s.nativeActions,0)&&
@@ -829,7 +905,8 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  const countInputs=step=>step?.type==='externalInputs'?Object.values(step.items||{}).reduce((n,v)=>n+(Number.isSafeInteger(v)&&v>0?v:0),0):0;
  for(const state of index.sources||[])if(state.targetActive&&Array.isArray(rows[state.source]?.steps))
   improveCost(state.source,rows[state.source].steps.reduce((n,a)=>n+countInputs(a),0));
- const useful=(id,units)=>!covered.has(id)||Object.hasOwn(rows,id)&&units<(bestUnits.get(id)??Infinity);
+ const nativeProtected=new Set((index.sources||[]).filter(x=>x.targetActive&&boundNativeEvidence(rows[x.source],pack)).map(x=>x.source));
+ const useful=(id,units)=>!nativeProtected.has(id)&&(!covered.has(id)||Object.hasOwn(rows,id)&&units<(bestUnits.get(id)??Infinity));
  const preserves=(id,costs)=>!Object.hasOwn(rows,id)||(sourceRefs.get(id)||[]).every(ref=>costs.has(ref.topic)&&costs.get(ref.topic)<=ref.units);
  // Rotate bounded scans across batches, independently for generated and
  // career sources. The cursor is a scheduling hint, never replay evidence.
@@ -941,7 +1018,7 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
  maxRows=160,maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET
 }={}){
  const rows={...pack.rows},valid=new Set((index.sources||[]).filter(s=>s.targetActive).map(s=>s.source));
- const seen=new Set(),written=new Set(),stats={archives:0,added:0,replaced:0,upgraded:0,rejected:0,retainedPrefixes:0,nativeRecovered:0};
+ const seen=new Set(),written=new Set(),stats={archives:0,added:0,replaced:0,upgraded:0,rejected:0,retainedPrefixes:0,nativeRecovered:0,nativeMerged:0,nativeActionsMerged:0};
  let chars=JSON.stringify(pack).length;
  const units=steps=>steps.reduce((n,a)=>n+(a?.type==='externalInputs'?Object.values(a.items||{}).reduce((m,v)=>m+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0);
  const refsBySource=new Map();
@@ -951,6 +1028,20 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
  const acceptedArchives=archives.filter(archived=>archived?.schema===pack.schema&&archived.sourceVersion===pack.sourceVersion&&
   archived.sourceMetadataSha256===pack.sourceMetadataSha256&&archived.rows&&typeof archived.rows==='object');
  stats.archives=acceptedArchives.length;
+ // Reconcile independent completed sections of the SAME current valid
+ // ledger before considering path replacement. Archive ordering must not
+ // erase native actions from another producer. Every merged row is still
+ // backed by the already current-replayed unchanged ledger.
+ const mergedIds=new Set();
+ for(const archived of acceptedArchives)for(const [id,row] of Object.entries(archived.rows)){
+  if(!valid.has(id)||!rows[id]||(!mergedIds.has(id)&&mergedIds.size>=maxRows))continue;
+  const merged=mergeIdenticalNativeLedgers(rows[id],row,pack);
+  if(!merged)continue;
+  const delta=JSON.stringify(merged.candidate).length-JSON.stringify(rows[id]).length;
+  if(chars+delta>maxPackChars&&delta>0)continue;
+  rows[id]=merged.candidate;chars+=delta;mergedIds.add(id);stats.nativeActionsMerged+=merged.gain;
+ }
+ for(const id of mergedIds){written.add(id);stats.replaced++;stats.upgraded++;stats.nativeRecovered++;stats.nativeMerged++;}
  // Recover new and invalid targets before optional quality upgrades.
  // A different but replayable ledger is not a reason to overwrite a good one.
  for(const upgrades of [false,true])for(const archived of acceptedArchives){
@@ -967,7 +1058,7 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
       (index.rows?.[id]||[]).some(ref=>ref.end===steps.length&&
        JSON.stringify(rows[ref.source]?.steps?.slice(0,ref.end))===JSON.stringify(steps)))continue;
    const sameLedger=Array.isArray(previous?.steps)&&nativeLedgerHash(previous.steps)===nativeLedgerHash(steps);
-   if(priorNative&&!native)continue;
+   if(priorNative&&(!native||row.nativeEvidence.nativeActions<previous.nativeEvidence.nativeActions))continue;
    if(upgrades&&!(native&&!priorNative&&sameLedger)){
     if(!Array.isArray(previous?.steps))continue;
     const before=units(previous.steps),after=units(steps);
@@ -1027,6 +1118,9 @@ export function upgradeCanonicalResearchSupply(pack,data,index,{
  for(const id of valid){
   const row=rows[id],steps=row?.steps;
   if(!Array.isArray(steps)||!steps.length||steps.length>maxActions){delete attempts[id];continue;}
+  // A JS-only supply rewrite would discard actual engine execution. Keep
+  // the existing route until a native-backed replacement is available.
+  if(boundNativeEvidence(row,pack))continue;
   const initial=review(steps);
   if(!initial.externalUnits){delete attempts[id];continue;}
   const key=hash(steps),previous=attempts[id];
@@ -1299,8 +1393,10 @@ async function main(){
  const expandedIndex=expanded.added?produceResearchPrefixIndex(expanded.pack,data):careerIndex;
  const quality=upgradeCanonicalResearchSupply(expanded.pack,data,expandedIndex);
  const qualityIndex=quality.stats.replaced?produceResearchPrefixIndex(quality.pack,data):expandedIndex;
- const exact=migrateExactNativeResearchSegments(quality.pack,data,qualityIndex,{binary:process.env.ATLAS_OXCE_NATIVE_BINARY||null});
- const migration=migrateNativeResearchSeeds(exact.pack,data,qualityIndex,{binary:process.env.ATLAS_OXCE_NATIVE_BINARY||null,maxTargets:16,maxTrials:24,maxMs:60000});
+ const inherited=propagateNativeResearchPrefixes(quality.pack,qualityIndex);
+ const exact=migrateExactNativeResearchSegments(inherited.pack,data,qualityIndex,{binary:process.env.ATLAS_OXCE_NATIVE_BINARY||null});
+ const inheritedAfter=propagateNativeResearchPrefixes(exact.pack,qualityIndex);
+ const migration=migrateNativeResearchSeeds(inheritedAfter.pack,data,qualityIndex,{binary:process.env.ATLAS_OXCE_NATIVE_BINARY||null,maxTargets:16,maxTrials:24,maxMs:60000});
  const migrationIndex=migration.stats.replaced?produceResearchPrefixIndex(migration.pack,data):qualityIndex;
  const finalCompaction=compactCanonicalResearchPack(migration.pack,data,migrationIndex);
  const pack=finalCompaction.pack,prefixIndex=finalCompaction.index;
@@ -1308,7 +1404,7 @@ async function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,nativeExact:exact.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeSalvaged:expanded.nativeSalvaged,nativeRetried:expanded.nativeRetried,nativeDuplicateSkipped:expanded.nativeDuplicateSkipped,nativeTierCalls:expanded.nativeTierCalls,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,nativeExact:exact.stats,nativeInheritedBefore:inherited.stats,nativeInheritedAfter:inheritedAfter.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeSalvaged:expanded.nativeSalvaged,nativeRetried:expanded.nativeRetried,nativeDuplicateSkipped:expanded.nativeDuplicateSkipped,nativeTierCalls:expanded.nativeTierCalls,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
