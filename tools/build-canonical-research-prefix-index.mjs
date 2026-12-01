@@ -612,7 +612,7 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
  maxRows=160,maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET
 }={}){
  const rows={...pack.rows},valid=new Set((index.sources||[]).filter(s=>s.targetActive).map(s=>s.source));
- const seen=new Set(),written=new Set(),stats={archives:0,added:0,replaced:0,upgraded:0,rejected:0,retainedPrefixes:0};
+ const seen=new Set(),written=new Set(),stats={archives:0,added:0,replaced:0,upgraded:0,rejected:0,retainedPrefixes:0,nativeRecovered:0};
  let chars=JSON.stringify(pack).length;
  const units=steps=>steps.reduce((n,a)=>n+(a?.type==='externalInputs'?Object.values(a.items||{}).reduce((m,v)=>m+(Number.isSafeInteger(v)&&v>0?v:0),0):0),0);
  const refsBySource=new Map();
@@ -630,15 +630,18 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
    if(written.has(id)||valid.has(id)!==upgrades||id==='STR_UNAVAILABLE'||!Object.hasOwn(data.researchRules,id)||
       !Array.isArray(row?.steps)||!row.steps.length||row.steps.length>maxActions)continue;
    const steps=row.steps,previous=rows[id];
-   if(upgrades){
+   const native=boundNativeEvidence(row,pack),priorNative=boundNativeEvidence(previous,pack);
+   const sameLedger=Array.isArray(previous?.steps)&&nativeLedgerHash(previous.steps)===nativeLedgerHash(steps);
+   if(priorNative&&!native)continue;
+   if(upgrades&&!(native&&!priorNative&&sameLedger)){
     if(!Array.isArray(previous?.steps))continue;
     const before=units(previous.steps),after=units(steps);
     if(after>before||after===before&&steps.length>=previous.steps.length)continue;
    }
    const key=JSON.stringify([id,steps]);if(seen.has(key))continue;seen.add(key);
-   if(previous&&JSON.stringify(previous.steps)===JSON.stringify(steps))continue;
+   if(sameLedger&&!(native&&!priorNative))continue;
    if(steps.some(step=>step?.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item)))){stats.rejected++;continue;}
-   const candidate={steps,actions:steps.length};
+   const candidate={steps,actions:steps.length,...(native?{nativeEvidence:{...row.nativeEvidence}}:{})};
    const delta=JSON.stringify([id,candidate]).length-(Object.hasOwn(rows,id)?JSON.stringify([id,rows[id]]).length:0);
    if(chars+delta>maxPackChars)continue;
    try{
@@ -656,6 +659,7 @@ export function recoverCanonicalResearchSeeds(pack,data,archives,index,{
     }
     if(Object.hasOwn(rows,id))stats.replaced++;else stats.added++;
     if(upgrades)stats.upgraded++;
+    if(native)stats.nativeRecovered++;
     rows[id]=candidate;valid.add(id);written.add(id);chars+=delta;
    }catch(e){stats.rejected++;}
   }
