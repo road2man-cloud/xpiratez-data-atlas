@@ -628,3 +628,27 @@ import {makeForwardIndex} from '../public/research-v2/forward/forward-core.js';
  const missing=produceLogicalResearchRoute('GOAL',{...d,itemSupply:{}},{maxAttempts:100,maxChoiceRetries:0});
  assert.equal(missing.kind,'unresolved');
 }
+
+
+// One production batch yields all indexed fixed outputs. A co-product
+// that was also an input is credited only after material consumption.
+{
+ const r={id:'R',quantity:2,cost:10,requires:[],requiresBaseFunc:[],requiredItems:{MAT:3}};
+ const data={researchRules:{},profiles:[],transformations:[],meta:{source:{rules:{fixture:'coproduct'}}},
+  itemSupply:{A:{exists:true,manufacture:[r]},B:{exists:true,manufacture:[{...r,quantity:3}]},
+   MAT:{exists:true,manufacture:[{...r,quantity:1}]},RNG:{exists:true,randomManufacture:[{...r,weight:1,weightTotal:2}]}}};
+ const session=newForwardSession(data);
+ assert(session.append({type:'externalInputs',items:{MAT:6},functions:[],funds:25,assumption:true,reason:'fixture'}).ok);
+ assert(session.append({type:'manufacture',item:'A',recipe:'R',count:2}).ok);
+ assert.equal(session.current().items.A,4);assert.equal(session.current().items.B,6);
+ assert.equal(session.current().items.MAT,2);assert.equal(session.current().items.RNG,undefined);
+ assert.equal(session.current().funds,5);
+ assert(!session.append({type:'manufacture',item:'B',recipe:'R',count:1}).ok);
+ session.undo();assert.equal(session.current().items.MAT,6);assert.equal(session.current().funds,25);
+ assert.equal(session.current().items.A,undefined);
+ const bad={...data,itemSupply:{...data.itemSupply,B:{exists:true,manufacture:[{...r,cost:99}]}}};
+ const t=newForwardSession(bad);
+ assert(t.append({type:'externalInputs',items:{MAT:6},functions:[],funds:100,assumption:true,reason:'fixture'}).ok);
+ assert(!t.append({type:'manufacture',item:'A',recipe:'R',count:1}).ok);
+ assert.equal(t.current().items.MAT,6);assert.equal(t.current().funds,100);
+}
