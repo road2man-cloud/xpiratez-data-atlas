@@ -285,8 +285,21 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  const rows={...pack.rows},covered=new Set([...Object.keys(index.rows||{}),
   ...(index.sources||[]).filter(r=>r.targetActive).map(r=>r.source)]);
  const initial=covered.size,started=now(),candidates=[];
- const stats={packs:0,accepted:0,rejected:0,added:0,newCoverage:0};
+ const stats={packs:0,accepted:0,rejected:0,added:0,replaced:0,upgraded:0,newCoverage:0};
  const rules=data.researchRules,expired=()=>now()-started>=maxMs;
+ // Keep the existing pack's usable prefixes when replacing a stale source.
+ // A cheaper route to one topic must not erase another topic's only witness.
+ const sourceRefs=new Map(),bestUnits=new Map(),written=new Set();
+ const improveCost=(id,n)=>{if(Number.isFinite(n)&&n>=0&&n<(bestUnits.get(id)??Infinity))bestUnits.set(id,n);};
+ for(const [topic,refs] of Object.entries(index.rows||{}))for(const ref of refs){
+  const list=sourceRefs.get(ref.source)||[];list.push({topic,units:ref.externalUnits});sourceRefs.set(ref.source,list);
+  improveCost(topic,ref.externalUnits);
+ }
+ const countInputs=step=>step?.type==='externalInputs'?Object.values(step.items||{}).reduce((n,v)=>n+(Number.isSafeInteger(v)&&v>0?v:0),0):0;
+ for(const state of index.sources||[])if(state.targetActive&&Array.isArray(rows[state.source]?.steps))
+  improveCost(state.source,rows[state.source].steps.reduce((n,a)=>n+countInputs(a),0));
+ const useful=(id,units)=>!covered.has(id)||Object.hasOwn(rows,id)&&units<(bestUnits.get(id)??Infinity);
+ const preserves=(id,costs)=>!Object.hasOwn(rows,id)||(sourceRefs.get(id)||[]).every(ref=>costs.has(ref.topic)&&costs.get(ref.topic)<=ref.units);
  for(const g of generated){
   if(expired())break;
   if(!['XPZ_VO2_ROOT_FORWARD_V1','XPZ_VO2_ROOT_FORWARD_V2'].includes(g?.schema)||
@@ -310,17 +323,17 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
     for(const id of [...(a.trace?.added||[]),...(a.trace?.reopened||[])])pending.add(id);
     const w=session.current();
     if(!w.pendingFree){
-     for(const id of pending)if(w.researched.has(id)&&!w.disabled.has(id)&&rules[id]&&id!=='STR_UNAVAILABLE'&&!covered.has(id))observed.add(id);
+     for(const id of pending)if(w.researched.has(id)&&!w.disabled.has(id)&&rules[id]&&id!=='STR_UNAVAILABLE'&&!observed.has(id))observed.set(id,units);
      pending.clear();
     }
    }
    function capture(observed){
     const w=session.current();if(w.pendingFree||!observed.size||!path.length)return;
-    const live=[...observed].filter(id=>!Object.hasOwn(rows,id)&&w.researched.has(id)&&!w.disabled.has(id));
+    const live=[...observed.keys()].filter(id=>w.researched.has(id)&&!w.disabled.has(id)&&useful(id,units)&&preserves(id,observed));
     if(!live.length)return;
-    const steps=path.slice();candidates.push({steps,live,targets:[...observed],units,size:JSON.stringify(steps).length+80});
+    const steps=path.slice();candidates.push({steps,live,costs:new Map(observed),units});
    }
-   const start=new Set(),waiting=new Set();let valid=true;
+   const start=new Map(),waiting=new Set();let valid=true;
    for(const p of tree.prelude||[]){const a=append(p?.step||p);if(!a){valid=false;break;}observe(a,start,waiting);}
    if(!valid)continue;
    for(const node of tree.nodes){
@@ -331,7 +344,7 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
     if(expired()||seen.has(node.id))return;seen.add(node.id);
     const a=append(node.step);if(!a)return;
     try{
-     const observed=new Set(prior),wait=new Set(pending);observe(a,observed,wait);
+     const observed=new Map(prior),wait=new Set(pending);observe(a,observed,wait);
      if(observed.size>prior.size||a.trace?.reopened?.length)capture(observed);
      for(const child of children.get(node.id)||[])visit(child,observed,wait);
     }finally{undo();}
@@ -341,18 +354,29 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
   }
  }
  let bytes=JSON.stringify({...pack,rows}).length;
- while(stats.added<maxRows){
+ while(stats.added+stats.replaced<maxRows&&!expired()){
   let best=null;
   for(const c of candidates){
-   const id=c.live.find(id=>!covered.has(id)&&!Object.hasOwn(rows,id));
-   if(!id||bytes+c.size>maxBytes)continue;
-   const gain=c.targets.reduce((n,id)=>n+Number(!covered.has(id)),0);
-   if(!gain)continue;
-   if(!best||c.units<best.c.units||c.units===best.c.units&&gain/c.size>best.gain/best.c.size)best={id,c,gain};
+   const gain=[...c.costs.keys()].reduce((n,id)=>n+Number(!covered.has(id)),0);
+   for(const id of c.live){
+    if(written.has(id)||!useful(id,c.units))continue;
+    const candidate={steps:c.steps,actions:c.steps.length};
+    const delta=JSON.stringify([id,candidate]).length-(Object.hasOwn(rows,id)?JSON.stringify([id,rows[id]]).length:0);
+    if(bytes+delta>maxBytes)continue;
+    const upgrade=covered.has(id),saving=upgrade?(bestUnits.get(id)??0)-c.units:0;
+    // New coverage takes priority; when no new topic is available, reuse
+    // a produced route to reduce external specimen assumptions in-place.
+    const rank=[Number(gain===0),c.units,-gain/Math.max(1,delta),-saving,c.steps.length];
+    const better=!best||rank.some((v,i)=>v<best.rank[i]&&rank.slice(0,i).every((x,j)=>x===best.rank[j]));
+    if(better)best={id,c,delta,candidate,upgrade,rank};
+   }
   }
   if(!best)break;
-  rows[best.id]={steps:best.c.steps,actions:best.c.steps.length};
-  bytes+=best.c.size;stats.added++;for(const id of best.c.targets)covered.add(id);
+  if(Object.hasOwn(rows,best.id))stats.replaced++;else stats.added++;
+  if(best.upgrade)stats.upgraded++;
+  rows[best.id]=best.candidate;written.add(best.id);bytes+=best.delta;
+  for(const [id,n] of best.c.costs){covered.add(id);improveCost(id,n);}
+  improveCost(best.id,best.c.units);
  }
  stats.newCoverage=covered.size-initial;
  return {pack:{...pack,rows},stats};
@@ -431,7 +455,7 @@ function main(){
  const generated=readdirSync(dir).filter(name=>/^root-routes-.*\.json$/.test(name)).sort()
   .map(name=>JSON.parse(readFileSync(new URL(name,dir),'utf8')));
  const imported=ingestGeneratedResearchRoutes(seed,data,generated,initialIndex);
- const importedIndex=imported.stats.added?produceResearchPrefixIndex(imported.pack,data):initialIndex;
+ const importedIndex=imported.stats.added||imported.stats.replaced?produceResearchPrefixIndex(imported.pack,data):initialIndex;
  const priorityTargets=seed.priorityTargets||seed.targets||[];
  const targets=[...new Set([...priorityTargets,...Object.keys(data.researchRules).filter(id=>id!=='STR_UNAVAILABLE')])];
  const expanded=expandCanonicalResearchSeeds({...imported.pack,priorityTargets,targets},data,importedIndex,{
