@@ -1,0 +1,70 @@
+{
+  "sourceGitBlob": "796bf478a76b841f67affc87dc2b4eae340837bb",
+  "outputGitBlob": "2f115e8f96c171d00f7e697464e4fe1ec8d60bb1",
+  "source": "body500_F11_pir.gif",
+  "crop": [
+    68,
+    41,
+    91,
+    61
+  ],
+  "palette": [
+    [
+      4,
+      40,
+      0
+    ],
+    [
+      8,
+      52,
+      0
+    ],
+    [
+      16,
+      68,
+      4
+    ],
+    [
+      28,
+      84,
+      8
+    ],
+    [
+      40,
+      96,
+      12
+    ],
+    [
+      56,
+      112,
+      20
+    ]
+  ],
+  "pixelCounts": [
+    13,
+    42,
+    64,
+    43,
+    29,
+    5
+  ],
+  "sourceHairPixels": 196,
+  "frontTriangles": 32,
+  "rearTriangles": 19,
+  "visibleFrontTriangles": 32,
+  "oldHairVertices": 44,
+  "newHairVertices": 56,
+  "triangles": 190,
+  "vertices": 177,
+  "joints": 63,
+  "oldHairTextureBytes": 54733,
+  "newHairTextureBytes": 24708,
+  "oldGLBBytes": 95316,
+  "newGLBBytes": 66504,
+  "geometryAndSkinWeightsPreserved": true,
+  "nonHairBufferBytesPreserved": true,
+  "sourceColorInterpolation": "front; 88% weighted source, 12% median",
+  "rear": "artistic color interpolation; no rear sprite",
+  "nativeS2Tested": false,
+  "renderTested": false
+}
