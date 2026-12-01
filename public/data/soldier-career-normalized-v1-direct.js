@@ -945,6 +945,140 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_COMMUNICATIONS"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_GOVT_CORPSE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_HUMAN_CLERK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CLERK",
+        "research": "STR_PADD",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_STUN_BATON",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BOUNTY_HUNTING"
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_BLACKMARCH_GNOME_EVENT",
+        "script": "STR_BLACKMARCH_GNOME_EVENT_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_BLACKMARCH_GNOME_EVENT",
+        "sourceIndex": 177,
+        "script": "STR_BLACKMARCH_GNOME_EVENT_1",
+        "receiptKey": "event:STR_BLACKMARCH_GNOME_EVENT",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_GNOME"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SHADOWS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SOLDIER_TYPE_GNOME"
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SC_WIRE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_PERSONAL_LABS"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 4
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "LAB",
+          "STUDY"
+        ],
+        "funds": 0,
+        "reason": "개인 연구실 STR_PERSONAL_LABS 건설 완료 가정: 원본 건설비 $950000·28일·CPU 필요. 기존 자금 외 건설비 조달/지출 및 유지비는 재생 미모델링",
+        "assumption": true
+      },
+      {
+        "type": "manufacture",
+        "item": "STR_DATA_DISK_B",
+        "recipe": "STR_GNOME_RECRUITMENT",
+        "count": 1
+      },
+      {
+        "type": "research",
+        "id": "STR_DATA_DISK_B"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_ACADEMY_CORPSE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BASIC_ELECTRONICS"
+      },
+      {
+        "type": "research",
+        "id": "STR_HIDEOUT_DETECTOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_CAR_THIEVES"
+      },
+      {
+        "type": "research",
+        "id": "STR_DATA_MINING"
       }
     ],
     "repairChanges": [
@@ -1126,6 +1260,136 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_COMMUNICATIONS",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_MALE_3",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_CORPSE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_MALE_3"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_CLERK",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PADD",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_CLERK"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_ENGINEER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_STUN_BATON",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_SMUGGLER_ENGINEER"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BOUNTY_HUNTING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BLACKMARCH_GNOME_EVENT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BLACKMARCH_GNOME_EVENT",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_BLACKMARCH_GNOME_EVENT"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SHADOWS",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_GNOME"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SOLDIER_TYPE_GNOME",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SC_WIRE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_GNOME"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PERSONAL_LABS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 4,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "functions": [
+          "LAB",
+          "STUDY"
+        ],
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME_RECRUITMENT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_DATA_DISK_B",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ACADEMY_CORPSE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_DATA_DISK_B"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BASIC_ELECTRONICS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HIDEOUT_DETECTOR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CONTACT_CAR_THIEVES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_DATA_MINING",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -1152,12 +1416,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "5a46d0c39e4e9bb7f762f053ae185eb8a18cde65",
-      "baseActions": 159,
-      "addedActions": 11,
-      "replayedActions": 170,
+      "sourceCommit": "af7f1d8301b9a0b4a076a62bb7374e1cbb0a390c",
+      "baseActions": 170,
+      "addedActions": 24,
+      "replayedActions": 194,
       "conditionalReplay": true,
-      "discoveredResearchCount": 247,
+      "discoveredResearchCount": 290,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -1179,15 +1443,6 @@ export const directCareerRows = {
       ],
       "unresolvedGates": [
         {
-          "id": "STR_BASIC_ELECTRONICS",
-          "missing": [
-            "STR_ACADEMY_CORPSE",
-            "STR_STUN_BATON",
-            "STR_GOVT_CORPSE",
-            "STR_PADD"
-          ]
-        },
-        {
           "id": "STR_CAPTAINS_RANK_03",
           "missing": [
             "STR_ANY_BASIC_TROPHY_UNLOCKED"
@@ -1203,7 +1458,55 @@ export const directCareerRows = {
       ],
       "originalLedgerAdmissionVerified": false,
       "actualGameCertified": false,
-      "finalAdmission": false
+      "finalAdmission": false,
+      "sourceBoundSpecimenResearch": [
+        "STR_GOVT_CORPSE",
+        "STR_PADD",
+        "STR_STUN_BATON",
+        "STR_ACADEMY_CORPSE"
+      ],
+      "newExternalItemGrants": 0,
+      "resolvedGates": [
+        "STR_BASIC_ELECTRONICS",
+        "STR_HIDEOUT_DETECTOR",
+        "STR_CONTACT_CAR_THIEVES",
+        "STR_DATA_MINING",
+        "STR_SHADOWS"
+      ],
+      "facilityObligation": {
+        "id": "STR_PERSONAL_LABS",
+        "requires": [
+          "CPU"
+        ],
+        "provides": [
+          "LAB",
+          "STUDY"
+        ],
+        "buildCost": 950000,
+        "buildTimeDays": 28,
+        "monthlyCost": 60000,
+        "constructionProven": false,
+        "costDebited": false
+      },
+      "eventObligation": {
+        "id": "STR_BLACKMARCH_GNOME_EVENT",
+        "script": "STR_BLACKMARCH_GNOME_EVENT_1",
+        "country": "STR_GERMANY",
+        "countryProven": false
+      },
+      "manufacture": {
+        "id": "STR_GNOME_RECRUITMENT",
+        "cost": 60000,
+        "consumed": {
+          "STR_GNOME": 1
+        },
+        "output": {
+          "STR_DATA_DISK_B": 3
+        },
+        "remainingDisk": 2,
+        "modeledFunds": 40000,
+        "facilityConstructionNotIncluded": true
+      }
     }
   }
 };
