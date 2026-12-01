@@ -29,6 +29,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Select latest main after entering the deployment queue
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          echo "ATLAS_PAGES_SOURCE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -119,9 +126,9 @@ jobs:
           PARENT=$(git rev-parse origin/gh-pages)
           # A newer scoped deployment may have completed while this job was validating.
           LIVE_SOURCE=$(git log -1 --format=%B "$PARENT" | sed -nE "s/^(Publish public atlas from |Atlas-Soldier-Source: )([0-9a-f]{40})$/\\2/p" | head -n 1)
-          if [ -n "$LIVE_SOURCE" ] && [ "$LIVE_SOURCE" != "$GITHUB_SHA" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$LIVE_SOURCE"; then
+          if [ -n "$LIVE_SOURCE" ] && [ "$LIVE_SOURCE" != "$ATLAS_PAGES_SOURCE" ] && git merge-base --is-ancestor "$ATLAS_PAGES_SOURCE" "$LIVE_SOURCE"; then
             echo "A newer public release already exists: $LIVE_SOURCE; skipping stale publication."
             exit 0
           fi
-          COMMIT=$(echo "Publish public atlas from $GITHUB_SHA" | git commit-tree "$TREE" -p "$PARENT")
+          COMMIT=$(echo "Publish public atlas from $ATLAS_PAGES_SOURCE" | git commit-tree "$TREE" -p "$PARENT")
           git push origin "$COMMIT":refs/heads/gh-pages
