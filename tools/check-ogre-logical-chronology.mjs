@@ -844,3 +844,34 @@ import {plainMovableResearch as seedMovableResearch} from '../public/soldiers/mo
   itemSupply:{...d.itemSupply,MISSING:{exists:true}}});
  assert.equal(reserved.result.kind,'unresolved');assert.deepEqual(reserved.s.exportRoute(),reserved.original);
 }
+
+
+// Keep the same completion effects while trimming only replay-proven
+// surplus inputs of an existing single-target display route.
+import {compactSeedResources as compactResourceFixture} from '../public/soldiers/modern/seed-supply-upgrade.js';
+{
+ const ext=(items,funds=0,extra={})=>({type:'externalInputs',items,functions:[],funds,assumption:true,reason:'fixture',...extra});
+ const lab=id=>({type:'research',id});
+ const d={researchRules:{GOAL:{cost:5,needItem:true,neededItem:'A',destroyItem:true},R:{cost:5}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-resource-compaction'}}},
+  itemSupply:{M:{exists:true},X:{exists:true},A:{exists:true,manufacture:[{id:'MAKE_A',quantity:1,cost:10,requires:[],requiresBaseFunc:[],requiredItems:{M:1}}]},
+   REWARD:{exists:true,researchGrants:[{research:'R',count:1}]}}};
+ const make=actions=>replayLogicalResearchRoute(actions,d,{contextual:false});
+ const base=make([ext({M:3},50),{type:'manufacture',item:'A',recipe:'MAKE_A',count:1},lab('GOAL')]);
+ assert.equal(base.kind,'conditional-replayed',base.reason);
+ const result=compactResourceFixture(base,d,newForwardSession);
+ assert.equal(result.resourceCompaction.removedUnits,2);assert.equal(result.resourceCompaction.fundsReduced,40);
+ assert.deepEqual(result.history[0].step.items,{M:1});assert.equal(result.history[0].step.funds,10);
+ assert.deepEqual(make(result.history.map(x=>x.step)).history,result.history);
+ const s=newForwardSession(d);assert(s.append(ext({X:1},5)).ok);assert(s.append(lab('R')).ok);
+ assert(s.append(s.itemRewards()[0].step).ok);
+ const receipt=make(s.history().map(x=>x.step)),trimmed=compactResourceFixture(receipt,d,newForwardSession);
+ assert.equal(trimmed.resourceCompaction.removedSteps,1);assert.equal(trimmed.history[1].step.sourceIndex,0);
+ assert.equal(trimmed.history[1].step.receiptKey,receipt.history[2].step.receiptKey);
+ assert.deepEqual(make(trimmed.history.map(x=>x.step)).history,trimmed.history);
+ const keep={...d,researchRules:{R:{cost:5,needItem:true,neededItem:'X',returnsItem:true}}};
+ const sample=replayLogicalResearchRoute([ext({X:1}),lab('R')],keep,{contextual:false});
+ assert.equal(sample.kind,'conditional-replayed',sample.reason);
+ assert.strictEqual(compactResourceFixture(sample,keep,newForwardSession),sample);
+ assert.strictEqual(compactResourceFixture(base,d,newForwardSession,{maxTrials:0}),base);
+}

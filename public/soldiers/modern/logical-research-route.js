@@ -1,7 +1,7 @@
 import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
-import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict} from './seed-supply-upgrade.js?v=20261202-branch-acceptance-1';
+import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-resource-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
@@ -1520,6 +1520,9 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   // One preference policy for every existing acquisition screen.
   result=preferAcquiredResearchRoute(result,input,({partial,...limits})=>produceLogicalResearchRoute(id,input,{
    ...limits,maxAttempts:partial?200:350,maxVisits:partial?700:1200,maxChoiceRetries:partial?1:3}));
+  // Optimize the existing single-target display result, not the authored
+  // career ledger or a multi-milestone stock contract.
+  result=compactSeedResources(result,input,newForwardSession);
   cache.rows.set(id,result);
  }
  return {result:cache.rows.get(id),rules:cache.prepared.researchRules};
@@ -2465,7 +2468,8 @@ export function renderLogicalResearchRoute(host,result,name=x=>x,rules={}){
  }else if(result.specimenSearch?.selected)el(host,'p','외부 물품 주입이 없는 대체 경로를 재생하여 기존 조건부 경로를 교체했습니다. 이벤트·구매 등의 실제 실행은 여전히 별도 가정입니다.');
  if(result.seedContinuation)el(host,'p','기존 경로의 승인된 '+result.seedContinuation+'단계에서 이어서 목표를 탐색하고 전체 순서를 다시 재생했습니다.');
  if(result.seedPendingAwards)el(host,'p','기존 경로 끝에서 대기 중이던 무료 연구 지급 '+result.seedPendingAwards+'건을 원본 지급 규칙에 따라 처리했습니다. 무작위 지급은 조건부 가정입니다.');
- if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령 또는 조건부 구매로 대체했습니다.');
+ if(result.supplySubstitutions)el(host,'p','사전 계산 경로의 외부 표본 '+result.supplySubstitutions+'개를 보상 수령·조건부 구매·제조 등으로 대체했습니다.');
+ if(result.resourceCompaction){const c=result.resourceCompaction;el(host,'p','동일 연구 효과 재생 후 불필요한 외부 표본 '+c.removedUnits+'개 · 자금 가정 '+c.fundsReduced.toLocaleString('ko-KR')+' · 자원 가정 단계 '+c.removedSteps+'개 제거. 실제 획득 및 자금 조달은 별도 가정입니다.');}
  if(result.repairChanges?.length)el(host,'p','기존 연구경로 수정 '+result.repairChanges.length+'건 · 표시 경로는 전체 재생 결과이며 원본 행동 해시와 과거 원장은 보존합니다. 기존 최고치·육성 종결을 재인증하지 않습니다.');
  if(result.repairReason)el(host,'p','선행 연구 보충 재생 실패: '+result.repairReason);
  if(result.choiceRetry?.selectedAlternative)el(host,'p','이전 해금 방식 또는 무료 지급 후보를 변경하여 동일 시작 상태부터 다시 재생했습니다.');

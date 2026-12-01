@@ -248,3 +248,92 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
   activeResearch:[...world.researched].filter(id=>!world.disabled.has(id)),
   actualGameCertified:false,finalAdmission:false,precomputed:true,supplySubstitutions:substitutions,supplyResearchExpansions:canonicalExpansions,reusedResearchCompletions:receipts.reusedResearch()};
 }
+
+// Bounded optimization of existing single-target resource assumptions.
+export function compactSeedResources(result,data,newSession,{maxActions=128,maxTrials=8}={}){
+ if(result?.kind!=='conditional-replayed'||!Array.isArray(result.history)||result.history.length>maxActions||!result.history.length)return result;
+ const original=result.history.map(x=>x.step);
+ const eligible=s=>s?.type==='externalInputs'&&s.assumption===true&&
+  Object.keys(s).every(k=>['type','items','functions','funds','assumption','reason'].includes(k))&&
+  (s.items==null||typeof s.items==='object'&&!Array.isArray(s.items)&&Object.values(s.items).every(n=>Number.isSafeInteger(n)&&n>0))&&
+  (s.functions==null||Array.isArray(s.functions))&&(s.funds==null||Number.isSafeInteger(s.funds)&&s.funds>=0);
+ if(!original.some(s=>eligible(s)&&(Object.keys(s.items||{}).length||s.funds>0)))return result;
+ const canonical=x=>{
+  if(x instanceof Set)return JSON.stringify([...x].map(canonical).sort());
+  if(x instanceof Map)return JSON.stringify([...x].map(([k,v])=>[canonical(k),canonical(v)]).sort((a,b)=>a[0].localeCompare(b[0])));
+  if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';
+  if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+  return JSON.stringify(x);
+ };
+ const replay=steps=>{
+  const session=newSession(data),states=[session.current()];
+  for(const s of steps){if(!session.append(s).ok)return null;states.push(session.current());}
+  if(session.current().pendingFree)return null;
+  const rows=session.chronologicalHistory?.()||session.history();
+  return rows.length===steps.length?{steps,states,rows,world:session.current()}:null;
+ };
+ const value=(w,id)=>Number(w.items?.[id]||0);
+ const worldSignature=w=>{const {items,funds,...rest}=w;return canonical(rest);};
+ let current;
+ try{current=replay(original);}catch{return result;}
+ if(!current)return result;
+ let trials=0,removedUnits=0,fundsReduced=0,removedSteps=0;
+ const cap=Math.min(16,Math.max(0,Number.isSafeInteger(maxTrials)?maxTrials:8));
+ function tryReduction(i,items,funds){
+  if(trials>=cap)return false;
+  const before=current,old=before.steps[i],nextItems={...old.items};
+  for(const [id,n] of Object.entries(items)){nextItems[id]-=n;if(!nextItems[id])delete nextItems[id];}
+  const next={...old,items:nextItems,funds:Number(old.funds||0)-funds};
+  const drop=!Object.keys(nextItems).length&&!(next.functions||[]).length&&!next.funds;
+  const positions=new Map(),steps=[],sourceRows=[];
+  for(const [j,s] of before.steps.entries()){
+   if(j===i&&drop)continue;
+   let a=j===i?next:s;
+   if(a.type==='collectItemReward'){
+    const at=positions.get(a.sourceIndex);
+    if(at===undefined)return false;
+    if(at!==a.sourceIndex)a={...a,sourceIndex:at};
+   }
+   positions.set(j,steps.length);steps.push(a);sourceRows.push(j);
+  }
+  trials++;
+  let candidate;
+  try{candidate=replay(steps);}catch{return false;}
+  if(!candidate||worldSignature(candidate.world)!==worldSignature(before.world))return false;
+  // Do not silently change completion effects, free awards, automatic
+  // cascades or reward identity at any retained action.
+  if(candidate.rows.some((row,j)=>{
+   const prior=before.rows[sourceRows[j]];
+   return canonical(row.trace)!==canonical(prior.trace)||canonical(row.chronology)!==canonical(prior.chronology);
+  }))return false;
+  const keys=new Set([...Object.keys(before.world.items||{}),...Object.keys(candidate.world.items||{}),...Object.keys(items)]);
+  if([...keys].some(id=>value(before.world,id)-value(candidate.world,id)!==Number(items[id]||0))||
+    Number(before.world.funds||0)-Number(candidate.world.funds||0)!==funds)return false;
+  current=candidate;removedUnits+=Object.values(items).reduce((a,b)=>a+b,0);fundsReduced+=funds;if(drop)removedSteps++;
+  return true;
+ }
+ for(let i=current.steps.length-1;i>=0&&trials<cap;i--){
+  const s=current.steps[i];if(!eligible(s))continue;
+  const tail=current.states.slice(i+1),items={};
+  for(const [id,n] of Object.entries(s.items||{})){
+   const slack=Math.min(n,...tail.map(w=>value(w,id)));
+   if(Number.isSafeInteger(slack)&&slack>0)items[id]=slack;
+  }
+  const funds=Math.min(Number(s.funds||0),...tail.map(w=>Number(w.funds||0)));
+  const money=Number.isSafeInteger(funds)&&funds>0?funds:0;
+  if(!money&&!Object.keys(items).length)continue;
+  if(tryReduction(i,items,money))continue;
+  // A returned lab sample may be required despite a positive closing
+  // stock. Keep that sample, but salvage independent safe reductions.
+  if(money&&Object.keys(items).length&&tryReduction(i,{},money))continue;
+  if(Object.keys(items).length>1||money){
+   const [id,n]=Object.entries(items).sort((a,b)=>b[1]-a[1])[0]||[];
+   if(id)tryReduction(i,{[id]:n},0);
+  }
+ }
+ if(!removedUnits&&!fundsReduced&&!removedSteps)return result;
+ const remaining=current.steps.reduce((sum,s)=>sum+(s.type==='externalInputs'?Object.values(s.items||{}).reduce((n,q)=>n+q,0):0),0);
+ return {...result,history:current.rows,activeResearch:[...current.world.researched].filter(id=>!current.world.disabled.has(id)),
+  ...(result.specimenSearch?{specimenSearch:{...result.specimenSearch,remainingUnits:remaining}}:{}),
+  resourceCompaction:{removedUnits,fundsReduced,removedSteps,trials,beforeActions:original.length,afterActions:current.rows.length}};
+}
