@@ -812,3 +812,35 @@ import {plainMovableResearch as seedMovableResearch} from '../public/soldiers/mo
  assert.equal(alternate.kind,'conditional-replayed',alternate.reason);
  assert(!u.current().researched.has('NEXT'));assert(u.history().some(x=>x.step.recipe==='SAFE'));
 }
+
+
+// A temporary closure is legal only if the original active research is
+// actually restored and the stock goal still holds on the same ledger.
+{
+ const lab=id=>({type:'research',id});
+ const recipe={id:'MAKE_A',quantity:1,cost:0,requires:['CLOSE'],requiresBaseFunc:[],requiredItems:{}};
+ const d={researchRules:{OLD:{cost:5},CLOSE:{cost:5,disables:['OLD']},
+   RESTORE:{cost:5,dependencies:['CLOSE'],reenables:['OLD']}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-stock-reactivation'}}},
+  itemSupply:{A:{exists:true,manufacture:[recipe]}}};
+ const run=input=>{const s=newForwardSession(input);assert(s.append(lab('OLD')).ok);
+  const original=s.exportRoute();const result=canonicalSeedStock(s,input,'A',1);return {s,original,result};};
+ const {s,result}=run(d);
+ assert.equal(result.kind,'conditional-replayed',result.reason);
+ assert(s.current().researched.has('OLD'));assert(!s.current().disabled.has('OLD'));
+ assert.equal(s.current().items.A,1);
+ const rows=s.history().map(x=>x.step);
+ assert.deepEqual(rows.filter(x=>x.type==='research').map(x=>x.id),['OLD','CLOSE','RESTORE','OLD']);
+ assert(rows.findIndex(x=>x.type==='manufacture')<rows.findIndex(x=>x.id==='RESTORE'));
+ assert.deepEqual(replayLogicalResearchRoute(rows,d,{contextual:false}).history,result.history);
+ const consumption={...d,researchRules:{...d.researchRules,RESTORE:{...d.researchRules.RESTORE,needItem:true,neededItem:'A',destroyItem:true}}};
+ const c=run(consumption);
+ assert.equal(c.result.kind,'conditional-replayed',c.result.reason);assert.equal(c.s.current().items.A,1);
+ assert.equal(c.s.history().filter(x=>x.step.type==='manufacture').length,2);
+ const impossible={...d,researchRules:{OLD:{cost:5},CLOSE:{cost:5,disables:['OLD']}}};
+ const bad=run(impossible);assert.equal(bad.result.kind,'unresolved');
+ assert.deepEqual(bad.s.exportRoute(),bad.original);
+ const reserved=run({...d,researchRules:{...d.researchRules,RESTORE:{...d.researchRules.RESTORE,needItem:true,neededItem:'MISSING'}},
+  itemSupply:{...d.itemSupply,MISSING:{exists:true}}});
+ assert.equal(reserved.result.kind,'unresolved');assert.deepEqual(reserved.s.exportRoute(),reserved.original);
+}

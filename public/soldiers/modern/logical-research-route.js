@@ -328,7 +328,25 @@ export function indexedOccurrenceRoutes(data,event){
  return routes;
 }
 
-function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null}={}){
+// Restore joint stock and research requirements through the same replay.
+// Never accept a restored flag if its recovery consumed the target stock.
+export function settleStockResearch({required,active,stockReady,restore,acquireStock,exhausted=()=>false,pending=()=>false,maxPasses=3}){
+ const ready=()=>required.every(active)&&stockReady()&&!pending();
+ if(ready())return true;
+ for(let pass=0;pass<maxPasses;pass++){
+  if(exhausted()||pending())return false;
+  for(const id of required){
+   if(active(id))continue;
+   if(exhausted()||pending()||!restore(id))return false;
+  }
+  if(pending())return false;
+  if(!stockReady()&&(exhausted()||!acquireStock()))return false;
+  if(ready())return true;
+ }
+ return false;
+}
+
+function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -898,6 +916,28 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(stock()>=count)return true;
   record('필요 실물 확보 미해결: '+item+' ×'+(count-stock()));return false;
  };
+ // A stock extension may temporarily close an original topic. Reopen and,
+ // where necessary, finish it again with the SAME ensure() and remaining
+ // budget. A closed flag is never directly edited.
+ const settleStockGoal=()=>{
+  if(!acquireStockGoal())return false;
+  const required=[...new Set(arr(preserveStockResearch))];
+  const missing=required.filter(id=>!active(id));
+  if(!missing.length)return true;
+  const start=sessionActionCount(session),key=choiceKey('stock-restore-order',stockGoal.item,JSON.stringify(missing));
+  const orders=[...researchOrderVariants(missing,4)],orderIds=orders.map(x=>JSON.stringify(x));
+  const stockReady=()=>Number(session.current().items[stockGoal.item]||0)>=stockGoal.count;
+  for(const order of rankResearchChoices(orders,key,choiceBias,x=>JSON.stringify(x))){
+   if(budget)break;
+   rollback(start);
+   const joint=[...order,...required.filter(id=>!missing.includes(id))];
+   if(settleStockResearch({required:joint,active,stockReady,restore:id=>ensure(id),acquireStock:acquireStockGoal,
+      exhausted:()=>budget||attempts>=maxAttempts||visits>=maxVisits,pending:()=>!!session.current().pendingFree}))
+    return noteChoice(key,JSON.stringify(order),orderIds,start);
+   record('표본 확보 후 기존 연구 재활성화·재고 동시 충족 미해결: '+required.filter(id=>!active(id)).join(' / '));
+  }
+  rollback(start);return false;
+ };
  // Prepare the inputs of an original lab action without executing it.
  // The same supplies() routine serves target search and career repair.
  const prepareLabSupplies=()=>{
@@ -906,7 +946,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   visiting.add(labSupplyGoal);
   try{return supplies(r,labSupplyGoal);}finally{visiting.delete(labSupplyGoal);}
  };
- const complete=(!session.current().pendingFree||drain(target))&&(labSupplyGoal?prepareLabSupplies():eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?acquireStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
+ const complete=(!session.current().pendingFree||drain(target))&&(labSupplyGoal?prepareLabSupplies():eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?settleStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
  return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
 }
@@ -986,6 +1026,7 @@ export function extendSeedStock(session,data,item,count,hints={}){
   newSession:()=>session,trustedForwardSession:true,requireAcquiredSpecimens:true,
   maxAttempts:120,maxVisits:420,maxChoiceRetries:2,
   preferOpen:[...new Set([...preserved,...(hints.preferOpen||[])])],avoidActive:hints.avoidActive||[],
+  preserveStockResearch:preserved,
   completionIssue:s=>seedStockConflict(s,item,count,start,preserved,keepUndiscovered),
  });
 }
