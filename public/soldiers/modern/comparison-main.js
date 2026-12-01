@@ -14,12 +14,15 @@ function baseRow(profile){
  return {origin:profile.id,body:profile.soldierType,branch:null,order:[],traits:null,rank:null,medals:null,difficulties:[],current:null,cap:null,certified:false,complete:false};
 }
 // Existing signed acquisition/career archive, not an extra table or a new search.
-export async function loadOriginRows(modern,catalog){
- const errors=[],rows=modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
+export async function loadOriginRows(modern,catalog,{report:providedReport=null,evidenceOnly=false}={}){
+ const errors=[],rows=evidenceOnly?[]:modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
  try{
-  const res=await fetch('../../data/soldier-origin-candidates.json');
-  if(!res.ok)throw Error('HTTP '+res.status);
-  let report=await res.json();
+  let report=providedReport;
+  if(report===null){
+   const res=await fetch('../../data/soldier-origin-candidates.json');
+   if(!res.ok)throw Error('HTTP '+res.status);
+   report=await res.json();
+  }
   if(report?.format==='xpz-origin-report-gzip-v2'){
    if(report.compression!=='gzip'||report.encoding!=='base64'||typeof report.payload!=='string')throw Error('출생 원장 압축 형식 불일치');
    const zipped=Uint8Array.from(atob(report.payload),s=>s.charCodeAt(0)),bytes=await inflateArchivedGzip(zipped);
@@ -33,6 +36,7 @@ export async function loadOriginRows(modern,catalog){
   if(await hashJSON({rules:modern.meta.source.rules,profiles:modern.profiles,soldiers:modern.soldiers,bonuses:modern.bonuses,transforms:modern.transformations,research:modern.researchRules,missionResearch:modern.missionResearchSources||{},itemIds:catalog.itemIds,originSources})!==report.sourceHash)throw Error('출생 원장과 현재 원본 지문 불일치');
   // The same origin evidence is mandatory for recruit steps in every ledger.
   modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);
+  if(evidenceOnly)return {rows,errors};
   const seen=new Set();let rejected=0;
   for(const record of report.records){
    const profile=profiles.get(record.profileId);
