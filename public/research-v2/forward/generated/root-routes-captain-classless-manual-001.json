@@ -208,6 +208,63 @@
             "type": "research",
             "id": "STR_CAPTAIN_PURE_UP"
           }
+        },
+        {
+          "id": 13,
+          "parent": 12,
+          "depth": 7,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "research": "STR_CAPTAIN_PURE",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 14,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RED_UP"
+          }
+        },
+        {
+          "id": 15,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GREEN_UP"
+          }
+        },
+        {
+          "id": 16,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GOLD_UP"
+          }
+        },
+        {
+          "id": 17,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GRAY_UP"
+          }
+        },
+        {
+          "id": 18,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_ULTIMATE"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -221,8 +278,14 @@
     "STR_CAPTAIN_LAZYSORE_UP",
     "STR_CAPTAIN_SOREDUMB_UP",
     "STR_CAPTAIN_JACKDUMB_UP",
-    "STR_CAPTAIN_PURE_UP"
+    "STR_CAPTAIN_PURE_UP",
+    "STR_CAPTAIN_PURE",
+    "STR_CAPTAIN_RED_UP",
+    "STR_CAPTAIN_GREEN_UP",
+    "STR_CAPTAIN_GOLD_UP",
+    "STR_CAPTAIN_GRAY_UP",
+    "STR_CAPTAIN_ULTIMATE"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database."
 }
