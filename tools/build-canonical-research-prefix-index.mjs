@@ -765,6 +765,46 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
 
 // Import existing forward-producer results into the same canonical site pack.
 // Rebuild each tree from its prelude; never join sibling campaign states.
+// Bounded chronological tree traversal; resume by replaying only the required ancestors.
+export function scanForwardTree(children,{maxDepth,resumeAt=0,expired,append,undo,observe,capture,initial,waiting}){
+ const order=[],open=[],seen=new Set(),stack=(children.get(null)||[]).slice().reverse().map(node=>({node,depth:0}));
+ // Stable preorder with subtree boundaries: a resumed scan can skip
+ // completed subtrees without replaying them, but must replay its ancestors.
+ while(stack.length&&maxDepth>0){
+  const {node,depth}=stack.pop();
+  if(seen.has(node.id))continue;seen.add(node.id);
+  while(open.length>depth)order[open.pop()].end=order.length;
+  open.push(order.length);order.push({node,end:0});
+  if(depth+1<maxDepth){
+   const xs=children.get(node.id)||[];
+   for(let i=xs.length-1;i>=0;i--)stack.push({node:xs[i],depth:depth+1});
+  }
+ }
+ while(open.length)order[open.pop()].end=order.length;
+ const start=Number.isSafeInteger(resumeAt)&&resumeAt>=0&&resumeAt<=order.length?resumeAt:0;
+ let next=start,paused=false,visited=0;
+ if(start===0)capture(initial);
+ function visit(i,prior,pending){
+  const entry=order[i];
+  if(paused||entry.end<=start)return;
+  if(expired()){paused=true;return;}
+  if(i>=start)visited++;
+  const a=append(entry.node.step);
+  // All descendants require this exact action; reject the subtree together.
+  if(!a){next=Math.max(next,entry.end);return;}
+  try{
+   const observed=new Map(prior),wait=new Set(pending);observe(a,observed,wait);
+   if(i>=start){
+    if(observed.size>prior.size||a.trace?.reopened?.length)capture(observed);
+    next=i+1;
+   }
+   for(let child=i+1;child<entry.end&&!paused;child=order[child].end)visit(child,observed,wait);
+  }finally{undo();}
+ }
+ for(let i=0;i<order.length&&!paused;i=order[i].end)visit(i,initial,waiting);
+ return {next,done:!paused,visited,total:order.length};
+}
+
 export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  newSession=newForwardSession,finite=indexedFiniteSupply,maxActions=512,maxRows=160,maxBytes=CANONICAL_RESEARCH_PACK_CHAR_BUDGET,
  maxMs=120000,now=Date.now,scanKey='generatedRoots'
@@ -802,13 +842,17 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
  }
  const cursors={...pack.importedForwardScan?.cursors};
  const cursor=Number.isSafeInteger(cursors[scanKey])&&cursors[scanKey]>=0?cursors[scanKey]:0;
+ const rootProgress={...pack.importedForwardScan?.rootProgress};
+ const checkpoint=rootProgress[scanKey];delete rootProgress[scanKey];
  const offset=jobs.length?cursor%jobs.length:0,scannedPacks=new Set();
- let scannedRoots=0;
+ let scannedRoots=0,completedRoots=0,scannedNodes=0,paused=false;
  for(let n=0;n<jobs.length;n++){
    if(scanExpired())break;
-   const {packIndex,tree}=jobs[(offset+n)%jobs.length];
+   const root=(offset+n)%jobs.length,{packIndex,tree}=jobs[root];
+   const fingerprint=createHash('sha256').update(JSON.stringify([maxActions,tree.prelude||[],tree.nodes])).digest('hex');
+   const resumeAt=checkpoint?.root===root&&checkpoint.fingerprint===fingerprint?checkpoint.nextNode:0;
    scannedRoots++;scannedPacks.add(packIndex);
-   const session=newSession(data),path=[],children=new Map(),seen=new Set();
+   const session=newSession(data),path=[],children=new Map();
    let units=0;
    const itemUnits=step=>step?.type==='externalInputs'?Object.entries(step.items||{}):[];
    const countUnits=step=>itemUnits(step).reduce((n,[,v])=>n+(Number(v)>0?Number(v):0),0);
@@ -836,28 +880,29 @@ export function ingestGeneratedResearchRoutes(pack,data,generated,index,{
    }
    const start=new Map(),waiting=new Set();let valid=true;
    for(const p of tree.prelude||[]){const a=append(p?.step||p);if(!a){valid=false;break;}observe(a,start,waiting);}
-   if(!valid)continue;
+   if(!valid){completedRoots++;continue;}
    for(const node of tree.nodes){
     if(!Number.isSafeInteger(node.id)||node.parent!==null&&(!Number.isSafeInteger(node.parent)||node.parent>=node.id))continue;
     const list=children.get(node.parent)||[];list.push(node);children.set(node.parent,list);
    }
-   function visit(node,prior,pending){
-    if(scanExpired()||seen.has(node.id))return;seen.add(node.id);
-    const a=append(node.step);if(!a)return;
-    try{
-     const observed=new Map(prior),wait=new Set(pending);observe(a,observed,wait);
-     if(observed.size>prior.size||a.trace?.reopened?.length)capture(observed);
-     for(const child of children.get(node.id)||[])visit(child,observed,wait);
-    }finally{undo();}
+   const progress=scanForwardTree(children,{maxDepth:maxActions-path.length,resumeAt,expired:scanExpired,
+    append,undo,observe,capture,initial:start,waiting});
+   scannedNodes+=progress.visited;
+   if(!progress.done){
+    paused=true;rootProgress[scanKey]={root,fingerprint,nextNode:progress.next};
+    break;
    }
-   capture(start);
-   for(const node of children.get(null)||[])visit(node,start,waiting);
+   completedRoots++;
  }
  stats.packs=scannedPacks.size;
- stats.scannedRoots=scannedRoots;stats.availableRoots=jobs.length;
- stats.nextRoot=jobs.length?(offset+scannedRoots)%jobs.length:0;
+ stats.scannedRoots=scannedRoots;stats.completedRoots=completedRoots;stats.availableRoots=jobs.length;
+ stats.scannedNodes=scannedNodes;stats.scanPaused=paused;stats.nextNode=rootProgress[scanKey]?.nextNode??0;
+ stats.nextRoot=jobs.length?(offset+completedRoots)%jobs.length:0;
+ // If the deadline hit before a root was entered, retain its existing
+ // checkpoint rather than silently returning it to its first node.
+ if(!scannedRoots&&checkpoint?.root===stats.nextRoot)rootProgress[scanKey]=checkpoint;
  cursors[scanKey]=stats.nextRoot;
- const importedForwardScan={schema:'ATLAS_FORWARD_IMPORT_SCAN_V1',cursors};
+ const importedForwardScan={schema:'ATLAS_FORWARD_IMPORT_SCAN_V1',cursors,rootProgress};
  let bytes=JSON.stringify({...pack,rows,importedForwardScan}).length;
  const oldSizes=new Map(Object.entries(rows).map(([id,row])=>[id,JSON.stringify(row).length]));
  while(stats.added+stats.replaced<maxRows&&(!expired()||stats.added+stats.replaced===0)){
@@ -1201,7 +1246,14 @@ export async function importCareerResearchPaths(pack,data,index,file,{
  if(!nodes.length)return {pack:scannedPack,stats};
  // The adapter is an in-memory action trie, not a second published DB.
  const generated={schema:'XPZ_VO2_ROOT_FORWARD_V2',sourceVersion:'v.o2',sourceHashes:data.meta.source.rules,roots:[{nodes,prelude:[]}]};
- const imported=ingestGeneratedResearchRoutes(scannedPack,data,[generated],index,{maxRows:64,maxMs,maxBytes:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,scanKey:'careerRoots'});
+ const imported=ingestGeneratedResearchRoutes(scannedPack,data,[generated],index,{maxRows:64,maxMs,now,maxBytes:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,scanKey:'careerRoots'});
+ // An incomplete traversal must not advance the career-row scan past its
+ // temporary trie. Rebuild that batch next time, resuming only if the exact
+ // projected trie fingerprint still matches; changed data is scanned anew.
+ if(imported.stats.scanPaused||imported.stats.completedRoots<imported.stats.availableRoots){
+  stats.nextSection=section;stats.nextRow=startRow;
+  imported.pack={...imported.pack,careerResearchScan:{schema:'ATLAS_CAREER_RESEARCH_SCAN_V1',section,nextRow:startRow}};
+ }
  return {pack:imported.pack,stats:{...stats,...imported.stats}};
 }
 
