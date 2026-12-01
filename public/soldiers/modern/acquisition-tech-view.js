@@ -41,7 +41,10 @@ export function acquisitionBlockedResearch(history,blocked){
 }
 function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,name,cache}){
   const request=acquisitionResearchRequest(profile,{script,steps});
-  const key=JSON.stringify([profile.id,request.mode,request.script||null]);
+  // A profile can be reached by different chronological ledgers, and a
+  // script can have more than one selection mode/window. Cache the actual
+  // replay request, never just the profile or script identifier.
+  const key=JSON.stringify([profile.id,request]);
   const section=document.createElement('section');section.dataset.birthResearchChronology=request.mode;
   const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(profile.sourceId)||profile.sourceId)+' · 시간순 연구경로';section.append(h);
   const note=document.createElement('p');note.className='tech-adapter-notice';
