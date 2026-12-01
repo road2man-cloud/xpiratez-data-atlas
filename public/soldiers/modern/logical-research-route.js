@@ -1548,8 +1548,33 @@ function medicalBranchPrefixes(pack,id,metadata){
   {source:'manual-v59-farmer-rite',steps:cloneSteps(farmerRite)},
   {source:'manual-v59-bonding',steps:cloneSteps(bonding)}
  ];
- if(['STR_BONDING_CEREMONY','STR_PARTY_DEP','STR_RECRUITMENT_DEP'].includes(id))
-  return [{source:'manual-v59-bonding',steps:cloneSteps(bonding)}];
+ // V61: chronological farmer continuation. SHOP acquisition remains
+ // an explicit assumption, not a certified facility construction.
+ const machinery=[
+  {type:'externalInputs',functions:['SHOP'],assumption:true,reason:'기계류 조사에 필요한 SHOP 시설 기능 확보 조건 (시설 건설 미검증)'},
+  {type:'research',id:'STR_INSPECT_MACHINERY'},
+  {type:'freeResearch',source:'STR_INSPECT_MACHINERY',research:'STR_WELL',assumeOutcome:false}
+ ];
+ const contact={type:'research',id:'STR_CONTACT_SCAVENGERS'};
+ const science={type:'research',id:'STR_SCI_REP'};
+ const radar={type:'research',id:'STR_SMALL_RADAR_SYSTEM'};
+ const comm={type:'research',id:'STR_COMMUNICATIONS'};
+ const farmerContact=[...farmerOpening,...machinery,contact];
+ const festival=[...farmerRite,...MEDICAL_BRANCH_ACTIONS.slice(3,7),...machinery,contact,science,{type:'research',id:'STR_PEASANT_PARTY'}];
+ const candidate=(source,steps)=>({source:'manual-v61-'+source,steps:cloneSteps(steps)});
+ if(['STR_INSPECT_MACHINERY','STR_WELL'].includes(id))return [candidate('machinery',machinery)];
+ if(id==='STR_SCI_REP')return [candidate('science',[...MEDICAL_BRANCH_ACTIONS.slice(0,7),...machinery,science])];
+ if(['STR_CONTACT_SCAVENGERS','STR_LOOTBOX_SCAVENGING'].includes(id))return [candidate('scavengers',farmerContact)];
+ if(['STR_PEASANT_PARTY','STR_OFFICER_TRAINING_PREQ','STR_DURASUIT_PROCUREMENT_PREQ'].includes(id))return [candidate('festival',festival)];
+ if(id==='STR_FARMING')return [candidate('agriculture',[{type:'research',id:'STR_RECRUIT_PEASANTS'},{type:'research',id:'STR_UBER_WHEAT'},...machinery,{type:'research',id:'STR_FARMING'}])];
+ if(id==='STR_SMALL_RADAR_SYSTEM')return [candidate('radar',[...machinery,radar])];
+ if(id==='STR_COMMUNICATIONS')return [candidate('communications',[...MEDICAL_BRANCH_ACTIONS.slice(0,5),...MEDICAL_BRANCH_ACTIONS.slice(9,11),...machinery,radar,comm])];
+ if(id==='STR_PROPAGANDA')return [candidate('propaganda',[...festival,...MEDICAL_BRANCH_ACTIONS.slice(9,11),radar,comm,{type:'research',id:'STR_PROPAGANDA'}])];
+ if(id==='STR_POLAR_OUTFIT')return [candidate('polar',[{type:'research',id:'STR_RECRUIT_PEASANTS'},...MEDICAL_BRANCH_ACTIONS.slice(0,5),MEDICAL_BRANCH_ACTIONS[7],...MEDICAL_BRANCH_ACTIONS.slice(9,15),{type:'research',id:'STR_POLAR_OUTFIT'}])];
+ if(id==='STR_BONDING_CEREMONY')return [{source:'manual-v59-bonding',steps:cloneSteps(bonding)}];
+ if(['STR_PARTY_DEP','STR_RECRUITMENT_DEP'].includes(id))return [
+  {source:'manual-v59-bonding',steps:cloneSteps(bonding)},candidate('festival',festival)
+ ];
  if(id==='STR_CEREMONY_DEP')return [
   {source:'manual-v59-farmer-rite',steps:cloneSteps(farmerRite)},
   {source:'manual-v59-bonding',steps:cloneSteps(bonding)}
@@ -1793,7 +1818,9 @@ export function getLogicalResearchRoute(data,id,catalog=null){
     if(checked.kind==='conditional-replayed'&&checked.activeResearch?.includes(id)){
      const supply=reviewSeedSupply(checked.history,input,indexedFiniteSupply);
      const previous=result?reviewSeedSupply(result.history,input,indexedFiniteSupply):null;
-     if(supply.firstFiniteAt===null&&supply.externalUnits===0&&(!result||previous.firstFiniteAt!==null||previous.externalUnits>0||checked.history.length<result.history.length))
+     const assumedFunctions=history=>new Set(history.flatMap(({step})=>step?.type==='externalInputs'?(step.functions||[]):[]));
+     const extraFunctions=result&&[...assumedFunctions(checked.history)].some(fn=>!assumedFunctions(result.history).has(fn));
+     if(supply.firstFiniteAt===null&&supply.externalUnits===0&&(!result||!extraFunctions&&(previous.firstFiniteAt!==null||previous.externalUnits>0||checked.history.length<result.history.length)))
       result={...checked,target:id,remaining:[],precomputed:true,prefixSource:medical.source};
     }
    }
