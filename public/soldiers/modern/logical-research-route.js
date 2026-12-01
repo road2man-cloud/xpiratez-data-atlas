@@ -1114,7 +1114,7 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
    // number of passes. Never splice together mutually exclusive histories.
    const passes=Math.max(0,Math.min(4,Number.isFinite(maxGoalRepairPasses)?Math.floor(maxGoalRepairPasses):2));
    for(let pass=0;pass<=passes&&!error;pass++){
-    const before=sessionActionCount(trial);
+    const before=sessionActionCount(trial),deferredResearch=new Map(),deferredStock=new Map();
     for(const id of ids){
     if(active(trial,id))continue;
     if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 경로 탐색 한도';break;}
@@ -1126,17 +1126,17 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
     trialPoints.push(...(result.choicePoints||[]));
     if(result.kind!=='conditional-replayed'){
      while(sessionActionCount(trial)>n)trial.undo();
-     error=result.reason||'목표 연구 미해결: '+id;break;
+     // A later goal or its specimen supply can unlock the deferred research.
+     deferredResearch.set(id,result.reason||'목표 연구 미해결: '+id);
     }
    }
     if(!error){
      const itemOrder=Object.entries(g.items);
      if(lookahead)itemOrder.reverse();
-     const deferredStock=new Map();
      for(const [item,count] of itemOrder){
       if(!missingMilestoneStock(trial.current(),{[item]:count})[item])continue;
       if(attempts>=maxTotalAttempts||visits>=maxTotalVisits){error='공통 실물 경로 탐색 한도';break;}
-      const mark=trial.history().length;
+      const mark=sessionActionCount(trial);
       const result=produceLogicalStockRoute(item,count,data,{...options,retainChoicePoints:true,initialChoiceBias:stageChoiceBias,
        choiceScope:JSON.stringify([stageIndex,'stock',item]),preferOpen:[...new Set([...future,...g.ids])],avoidActive:[...new Set([...arr(options.avoidActive),...g.blocked])],
        priorityGoals:g.ids,newSession:()=>trial,trustedForwardSession:true,
@@ -1145,18 +1145,21 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
       if(result.kind!=='conditional-replayed'){
        // Another requested item can supply this one as a fixed coproduct.
        // Drop only the failed branch and keep searching in the same world.
-       while(trial.history().length>mark)trial.undo();
+       while(sessionActionCount(trial)>mark)trial.undo();
        deferredStock.set(item,result.reason||'필요 실물 확보 미해결: '+item);
       }
      }
      // Recheck actual simultaneous stock. A later successful route can
      // satisfy an earlier deferred item, or consume a previously held one.
-     const stillMissing=Object.keys(missingMilestoneStock(trial.current(),g.items));
-     if(!error&&stillMissing.length&&(pass===passes||trial.history().length===before)){
-      error=stillMissing.map(id=>deferredStock.get(id)||'필요 실물 확보 미해결: '+id).join(' / ');
-     }
     }
-    if(error||ids.every(id=>active(trial,id))&&!Object.keys(missingMilestoneStock(trial.current(),g.items)).length||sessionActionCount(trial)===before)break;
+    const missingResearch=ids.filter(id=>!active(trial,id));
+    const missingStock=Object.keys(missingMilestoneStock(trial.current(),g.items));
+    const stalled=sessionActionCount(trial)===before;
+    if(!error&&(missingResearch.length||missingStock.length)&&(pass===passes||stalled)){
+     error=[...missingResearch.map(id=>deferredResearch.get(id)||'목표 연구 미해결: '+id),
+      ...missingStock.map(id=>deferredStock.get(id)||'필요 실물 확보 미해결: '+id)].join(' / ');
+    }
+    if(error||(!missingResearch.length&&!missingStock.length)||stalled)break;
    }
    // A legal later completion can close a forbidden flag before the milestone.
    let closureRepair=[];
