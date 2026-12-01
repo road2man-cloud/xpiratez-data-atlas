@@ -108,6 +108,32 @@ export function mountProfileResearchChronology(host,{profile,steps=null,script=n
  };
  select.addEventListener('change',render);select.value=scripts.length===1?'0':'';render();
 }
+// A direct training rule is a readiness checkpoint, not an executed career.
+export function trainingResearchRequest(rule){
+ if(!rule||typeof rule.id!=='string'||!rule.id)throw Error('훈련 원본 ID 누락');
+ if(!Array.isArray(rule.requires)||rule.requires.some(id=>typeof id!=='string'||!id.trim()||id!==id.trim()))throw Error('훈련 직접 연구 요구 미확인');
+ if(!Object.hasOwn(rule,'requiredItems'))throw Error('훈련 필요 재료 원본 누락');
+ const items=rule.requiredItems===null?{}:rule.requiredItems;
+ if(!items||typeof items!=='object'||Array.isArray(items)||Object.entries(items).some(([id,n])=>!id.trim()||id!==id.trim()||!Number.isSafeInteger(n)||n<1||n>1000000))
+  throw Error('훈련 필요 재료 형식 또는 수량 미지원');
+ return {label:(rule.koName||rule.id)+' · 훈련 직전 요구 조건',ids:[...new Set(rule.requires)],items:Object.fromEntries(Object.entries(items))};
+}
+export function mountTrainingResearchChronology(host,{rule,data,catalog,name=x=>x}){
+ const section=document.createElement('section'),h=document.createElement('h3'),note=document.createElement('p'),output=document.createElement('div');
+ h.textContent='게임 시작 → 훈련 직전 연구·재료 동시 확보';
+ note.textContent='동일 캠페인 원장에서 직접 연구 활성 상태와 명시 재료 보유를 확인합니다. 실제 시술·소비, 선행 변신, 병종, 능력치, 계급, 기지 기능, 비용과 날짜는 별도입니다.';
+ section.append(h,note,output);host.append(section);
+ try{
+  const group=trainingResearchRequest(rule);
+  if(!group.ids.length&&!Object.keys(group.items).length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='명시 직접 연구·재료 요구 없음 · 훈련 실행 가능 여부는 별도입니다.';return;}
+  output.dataset.logicalResearchStatus='loading';output.textContent='공통 시간순 연구경로 생성 중…';
+  import('./logical-research-route.js?v=20261201-training-stock-1').then(engine=>{
+   if(!output.isConnected)return;
+   const {result,rules}=engine.getLogicalResearchGroups(data,[group],catalog);
+   engine.renderLogicalResearchRoute(output,result,name,rules);
+  }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+ }catch(error){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}
+}
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
   const engine=await import('./logical-research-route.js?v=20261201-birth-gates-1');
