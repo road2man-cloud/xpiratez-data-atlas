@@ -1,6 +1,6 @@
 import {loadRuntime} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261201-unified-overcap-chronology-1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261201-lazy-normalized-ledger-1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {projectCandidateStats} from './score-12.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
@@ -72,14 +72,16 @@ async function init(){
   $('search').value=params.get('q')||params.get('populationRoute')||'';
  $('catalogStatus').textContent='기존 출생·육성 원장 연결 중…';
  const archive=await loadOriginRows(modern,catalog);
- let normalized=null;
- try{
+ // Preserve origin-source validation before mounting. The larger normalized
+ // career archive is optional evidence, loaded by the first actual replay.
+ const loadNormalized=async()=>{
   const r=await fetch('../../data/soldier-career-normalized-v1.json.gz');
-  if(r.ok){const bytes=await inflateArchivedGzip(new Uint8Array(await r.arrayBuffer()));const pack=JSON.parse(new TextDecoder().decode(bytes));
-   if(pack.schema==='ATLAS_CAREER_NORMALIZED_V2'&&pack.sourceMetadataSha256===modern.meta.source.metadataSha256&&same(pack.sourceHashes,modern.meta.source.rules))normalized=pack;
-  }
- }catch(error){console.warn('사전 정상화 원장 미연결:',error);}
- const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,normalized});
+  if(!r.ok)return null;
+  const bytes=await inflateArchivedGzip(new Uint8Array(await r.arrayBuffer()));
+  const pack=JSON.parse(new TextDecoder().decode(bytes));
+  return pack.schema==='ATLAS_CAREER_NORMALIZED_V2'&&pack.sourceMetadataSha256===modern.meta.source.metadataSha256&&same(pack.sourceHashes,modern.meta.source.rules)?pack:null;
+ };
+ const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
  $('search').addEventListener('input',()=>table.searchChanged());
  for(const [id,dir] of [['scrollStatsLeft',-1],['scrollStatsRight',1]])$(id).onclick=()=>$('originTableScroll').scrollBy({left:260*dir,behavior:'smooth'});
  }catch(e){$('catalogStatus').textContent='비교표 연결 실패: '+e.message;console.error(e);}
