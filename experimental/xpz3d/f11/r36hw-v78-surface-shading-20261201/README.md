@@ -55,3 +55,7 @@ node source/fit-sprite-pose.cjs output/F11_V25_V78_CLOTHED.glb reports/sprite-si
 ```sh
 node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb reports/sprite-head-profile.json output/F11_SHARED_HEAD_V78_SPRITE_HAIR.glb reports/sprite-hair-refinement.json reports/sprite-hair-comparison.svg
 ```
+
+## Preferred shared head: local sprite hair contour
+
+`output/F11_SHARED_HEAD_V78_SPRITE_HAIR_CONTOUR.glb` directly refines 14 hair vertices from SPRITE_HAIR, retaining 190 triangles, 146 stored vertices, 63 joints, all non-hair binary data, topology and UV seam coincidence. Front material-mask IoU: outline 88.05% → 94.90%, hair 73.18% → 86.76%, face 73.47% → 84.27%. At 2x sampling the corresponding final values are 93.36%, 84.81%, 83.29%. Baked vertex positions and normals are recorded in `reports/sprite-hair-contour-vertices.json`; metrics and comparison are in `reports/sprite-hair-contour.json` and `reports/sprite-hair-contour.svg`. This supersedes SPRITE_HAIR for head-only visual refinement, not the full character. Native S2 and textured visual quality remain untested. No new production script was added.
