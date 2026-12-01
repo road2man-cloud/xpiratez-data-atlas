@@ -172,6 +172,42 @@
             "type": "research",
             "id": "STR_CHROMATIC_PSYCHOLOGY"
           }
+        },
+        {
+          "id": 9,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYSORE_UP"
+          }
+        },
+        {
+          "id": 10,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREDUMB_UP"
+          }
+        },
+        {
+          "id": 11,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKDUMB_UP"
+          }
+        },
+        {
+          "id": 12,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PURE_UP"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -181,8 +217,12 @@
   "candidateTargets": [
     "STR_CAPTAIN_DUMBLAZY_UP",
     "STR_CAPTAIN_JACKLAZY_UP",
-    "STR_CHROMATIC_PSYCHOLOGY"
+    "STR_CHROMATIC_PSYCHOLOGY",
+    "STR_CAPTAIN_LAZYSORE_UP",
+    "STR_CAPTAIN_SOREDUMB_UP",
+    "STR_CAPTAIN_JACKDUMB_UP",
+    "STR_CAPTAIN_PURE_UP"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Three manually derived alternative captain research routes reusing existing canonical event prefixes. The two classless alternatives use STR_CAPTAIN_JACKSORE_UP's prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate."
 }
