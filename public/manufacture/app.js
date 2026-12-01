@@ -187,7 +187,7 @@ async function openDetail(id){
       <section class="section"><h3>출처</h3><p class="muted">${(d.sourceFiles||[]).map(esc).join(" → ")||"—"}</p></section>
       ${rawMarkup(d)}</details>`;
     const chronologyHost=$("#detail [data-manufacture-chronology]");
-    if(chronologyHost)import("../tech-research-chronology.js?v=20261201-shared-manufacture-stock-1").then(({mountTechResearchChronology})=>{
+    if(chronologyHost)import("../tech-research-chronology.js?v=20261201-production-chronology-1").then(({mountTechResearchChronology})=>{
       if(generation!==detailGeneration||!chronologyHost.isConnected)return;
       mountTechResearchChronology(chronologyHost,{sourceVersion:"v.o1.1.1",recipeId:d.id,ids:(d.directResearch||[]).map(x=>x.id),initiallyOpen:true});
     }).catch(e=>{if(generation===detailGeneration&&chronologyHost.isConnected)chronologyHost.textContent="미해결 연구경로: "+e.message;});
