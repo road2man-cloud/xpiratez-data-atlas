@@ -259,9 +259,8 @@ export function buildSoldierData({effectiveMerged,sourceHistory,tr}){
     saintSlots:saintSlots.length
   };
 
-  // This cross-index preserves the research exclusivity graph and all known
-  // purchase/manufacture routes for items used by transformations. It does not
-  // assume that a research topic or a material is automatically obtainable.
+  // Shared chronological research, acquisition and manufacture rules. An
+  // indexed supply source is not proof that a specimen is obtainable.
   const researchRules=Object.fromEntries((Array.isArray(effectiveMerged.research)?effectiveMerged.research:[])
     .filter(x=>typeof x?.name==='string').map(x=>[x.name,{
       requires:Array.isArray(x.requires)?x.requires:[],
@@ -421,23 +420,43 @@ export function buildSoldierData({effectiveMerged,sourceHistory,tr}){
       missionTypeFilter:x.missionTypeFilter??[]
     }]));
   const birthSupplyItems=new Set(profiles.flatMap(p=>Object.keys(p.acquisitionRequiredItems||{})));
+  const declaredItems=new Set((Array.isArray(effectiveMerged.items)?effectiveMerged.items:[])
+    .filter(x=>typeof x?.type==="string").map(x=>x.type));
+  // One supply index for every existing consumer, not just soldier careers.
+  // Keep old referenced IDs (including unresolved ones); add every declared
+  // research specimen and ordinary item used by the manufacture planner.
   const neededItems=new Set([
     ...birthSupplyItems,
     ...transformationIndex.flatMap(x=>Object.keys(x.requiredItems||{})),
     ...armorCatalog.map(x=>x.storeItem).filter(id=>id&&id!=="STR_NONE"),
-    // Explicit near/far progression witnesses that lead to future gear.
-    "STR_DREAM_ECHO","STR_MYSTERY_BOX","STR_GDX_005",
-    "STR_AVATAR_MEDALLION"
+    "STR_DREAM_ECHO","STR_MYSTERY_BOX","STR_GDX_005","STR_AVATAR_MEDALLION"
   ]);
-  // Follow direct materials of future equippable/transform-required items.
-  // Do not infer that a supply path's existence guarantees its ingredients.
-  for(let depth=0;depth<2;depth++)for(const m of (Array.isArray(effectiveMerged.manufacture)?effectiveMerged.manufacture:[])){
+  const include=id=>{if(typeof id==="string"&&id&&id!=="STR_UNAVAILABLE"&&id!=="STR_NONE")neededItems.add(id);};
+  for(const rule of Object.values(researchRules))if(rule.needItem===true)include(rule.neededItem);
+  // Item-gated events and missions can also be prerequisite supply routes.
+  for(const script of [...eventScripts,...(Array.isArray(effectiveMerged.missionScripts)?effectiveMerged.missionScripts:[])])
+    for(const [id,value] of Object.entries(script.itemTriggers||{}))if(value===true&&declaredItems.has(id))include(id);
+  // The existing fixed-production replay indexes recipes by their outputs.
+  // Include all declared inputs AND outputs, including coproducts. Keep
+  // soldier/craft-only outputs out of this ordinary-item expansion.
+  const recipesForIndex=(Array.isArray(effectiveMerged.manufacture)?effectiveMerged.manufacture:[]);
+  const manufacturingEdges=recipesForIndex.map(m=>{
     const outputs=new Set(Object.keys(m.producedItems||{}));
-    if(!outputs.size&&!m.spawnedItem&&!(m.randomProducedItems||[]).length)outputs.add(m.name);
+    if(!outputs.size&&!m.spawnedItem&&!m.spawnedPersonType&&!(m.randomProducedItems||[]).length&&declaredItems.has(m.name))outputs.add(m.name);
     for(const row of (Array.isArray(m.randomProducedItems)?m.randomProducedItems:[]))
       if(Number(row?.[0])>0)for(const id of Object.keys(row?.[1]||{}))outputs.add(id);
-    if([...outputs].some(id=>neededItems.has(id)))
-      for(const ingredient of Object.keys(m.requiredItems||{}))neededItems.add(ingredient);
+    return {outputs:[...outputs],inputs:Object.keys(m.requiredItems||{})};
+  });
+  for(const {outputs,inputs} of manufacturingEdges)for(const id of [...outputs,...inputs])if(declaredItems.has(id))include(id);
+  // Close the supply dependency graph to a fixed point, not a two-pass
+  // approximation whose result depends on the original recipe order.
+  // Unknown/non-item ingredients remain explicit missing references.
+  let changed=true;
+  while(changed){
+    const before=neededItems.size;
+    for(const {outputs,inputs} of manufacturingEdges)if(outputs.some(id=>neededItems.has(id)))
+      for(const id of inputs)include(id);
+    changed=neededItems.size!==before;
   }
   const baseFacilityFunctions=Object.fromEntries((Array.isArray(effectiveMerged.facilities)?effectiveMerged.facilities:[])
     .filter(x=>typeof x?.type==="string")
@@ -485,13 +504,11 @@ export function buildSoldierData({effectiveMerged,sourceHistory,tr}){
         if(Number(group?.[id])>0)grants.push({mode:"randomMulti",count:group[id],choices:event.randomMultiItemList.length});
       if(grants.length)eventGrants.push({event:event.name,grants,
         scriptIds:[...new Set((eventScriptMatches.get(event.name)||[]).map(s=>s.script))],
-        // Only acquisition materials need full script gates in the browser.
-        // Preserve each script as an alternative; never combine OR into AND.
-        ...(birthSupplyItems.has(id)?{
-          scriptRoutes:eventScriptMatches.get(event.name)||[],
-          directResearchAwards:Array.isArray(event.researchList)?
-            [...new Set(event.researchList.filter(x=>typeof x==="string"))]:[]
-        }:{})});
+        // All consumers need full source gates, not only birth materials.
+        // Preserve OR alternatives and fixed award provenance.
+        scriptRoutes:eventScriptMatches.get(event.name)||[],
+        directResearchAwards:Array.isArray(event.researchList)?
+          [...new Set(event.researchList.filter(x=>typeof x==="string"))]:[]});
     }
     itemSupply[id]={exists:!!it,buyCost:it?.costBuy??0,
       // Only requiresBuy controls store visibility; item.requires is a distinct
