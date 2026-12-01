@@ -8,18 +8,36 @@ function movable(a,rules,allowClosure=false){
  const r=rules[a?.id];
  return a?.type==='research'&&Object.keys(a).every(k=>k==='type'||k==='id')&&r&&r.cost>0&&!r.repeatable&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&(allowClosure||!arr(r.disables).length&&!arr(r.reenables).length);
 }
+// Preserve reward identity even when a valid repair shifts its position.
+// The referenced action and occurrence, not merely the topic, must match.
+function receiptAwareKeys(actions){
+ const signatures=actions.map(canonical),occurrences=[],counts=new Map(),sources=new Set();
+ const keys=actions.map((a,i)=>{
+  const sig=signatures[i];
+  occurrences[i]=(counts.get(sig)||0)+1;counts.set(sig,occurrences[i]);
+  if(a?.type!=='collectItemReward')return 'action:'+sig;
+  const j=a.sourceIndex;
+  if(!Number.isSafeInteger(j)||j<0||j>=i||actions[j]?.type==='collectItemReward')return null;
+  const {sourceIndex,...receipt}=a,source=signatures[j];
+  sources.add(source);
+  return 'receipt:'+canonical([receipt,source,occurrences[j]]);
+ });
+ return keys.includes(null)?null:{keys,counts,sources};
+}
 export function preservesOriginalActions(original,saved,rules){
  if(!Array.isArray(original)||!Array.isArray(saved?.actions))return false;
  if(saved.kind==='replayed')return Array.isArray(saved.repairChanges)&&saved.repairChanges.length===0&&same(original,saved.actions);
  if(saved.kind!=='repaired'||!arr(saved.repairChanges).length)return false;
  // Preserve the precise sequence of soldier, rank, equipment and campaign actions.
  if(!same(original.filter(a=>activeActions.has(a.type)),saved.actions.filter(a=>activeActions.has(a.type))))return false;
- // Every original action must remain, including each repeated draw.
+ // Every original action and original reward occurrence must remain.
+ const beforeKeys=receiptAwareKeys(original),afterKeys=receiptAwareKeys(saved.actions);
+ if(!beforeKeys||!afterKeys||[...beforeKeys.sources].some(k=>beforeKeys.counts.get(k)!==afterKeys.counts.get(k)))return false;
  const counts=new Map();
- for(const a of saved.actions){const k=canonical(a);counts.set(k,(counts.get(k)||0)+1);}
- for(const a of original){const k=canonical(a),n=counts.get(k)||0;if(!n)return false;counts.set(k,n-1);}
+ for(const k of afterKeys.keys)counts.set(k,(counts.get(k)||0)+1);
+ for(const k of beforeKeys.keys){const n=counts.get(k)||0;if(!n)return false;counts.set(k,n-1);}
  // No new lifecycle actions or unrecognized action types may be inserted.
- for(const a of saved.actions)if((counts.get(canonical(a))||0)>0&&!insertionTypes.has(a.type))return false;
+ for(const [i,a] of saved.actions.entries())if((counts.get(afterKeys.keys[i])||0)>0&&!insertionTypes.has(a.type))return false;
  // All nonmovable original actions must remain in order, not just in a bag.
  // The common closure-window repair can postpone a deterministic closing
  // lab action. Accept only its explicitly recorded unique original move;
@@ -41,21 +59,20 @@ export function preservesOriginalActions(original,saved,rules){
   const a=original[ch.from],anchor=original[ch.before];
   if(a?.type!=='freeResearch'||a.research!==ch.id||!a.source||!anchor||ch.before<0||ch.before>=ch.from)continue;
   if(original.slice(ch.before,ch.from+1).some(x=>x.type==='campaignContext'))continue;
-  if(original.some(x=>x.type==='collectItemReward'&&(!Number.isInteger(x.sourceIndex)||x.sourceIndex>=ch.before&&x.sourceIndex<=ch.from)))continue;
-  const key=canonical(a),dest=canonical(anchor);
-  if(original.filter(x=>canonical(x)===key).length!==1||saved.actions.filter(x=>canonical(x)===key).length!==1||
-     original.filter(x=>canonical(x)===dest).length!==1||saved.actions.filter(x=>canonical(x)===dest).length!==1)continue;
-  if(saved.actions.findIndex(x=>canonical(x)===key)>=saved.actions.findIndex(x=>canonical(x)===dest))continue;
+  const key=beforeKeys.keys[ch.from],dest=beforeKeys.keys[ch.before];
+  if(beforeKeys.keys.filter(x=>x===key).length!==1||afterKeys.keys.filter(x=>x===key).length!==1||
+     beforeKeys.keys.filter(x=>x===dest).length!==1||afterKeys.keys.filter(x=>x===dest).length!==1)continue;
+  if(afterKeys.keys.indexOf(key)>=afterKeys.keys.indexOf(dest))continue;
   movedAwards.add(ch.from);
  }
- const required=original.filter((a,j)=>!movable(a,rules)&&!delayed.has(j)&&!movedAwards.has(j)).map(canonical);let i=0;
+ const required=beforeKeys.keys.filter((_,j)=>!movable(original[j],rules)&&!delayed.has(j)&&!movedAwards.has(j));let i=0;
  // No movable research may cross a campaign-context boundary. Compare
  // original occurrences within each exact campaign segment; extra repair
  // actions are allowed but every original occurrence must remain there.
- const segments=xs=>{const out=[new Map()];for(const a of xs){if(a.type==='campaignContext'){out.push(new Map());continue;}const k=canonical(a),m=out.at(-1);m.set(k,(m.get(k)||0)+1);}return out;};
- const before=segments(original),after=segments(saved.actions);
+ const segments=(xs,keys)=>{const out=[new Map()];for(const [j,a] of xs.entries()){if(a.type==='campaignContext'){out.push(new Map());continue;}const k=keys[j],m=out.at(-1);m.set(k,(m.get(k)||0)+1);}return out;};
+ const before=segments(original,beforeKeys.keys),after=segments(saved.actions,afterKeys.keys);
  if(before.length!==after.length||before.some((m,j)=>[...m].some(([k,n])=>(after[j].get(k)||0)<n)))return false;
- for(const a of saved.actions)if(canonical(a)===required[i])i++;
+ for(const k of afterKeys.keys)if(k===required[i])i++;
  return i===required.length;
 }
 export function matchesCareerIdentity(result,row){
