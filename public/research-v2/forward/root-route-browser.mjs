@@ -39,13 +39,14 @@ export function validateManualCandidatePack(pack,data){
   const rules=data.researchRules,roots=new Set();
   const trees=pack.roots.map(tree=>{
     if(tree.rootStatus!=='candidate'||typeof tree.root?.id!=='string'||roots.has(tree.root.id)||
-      !Array.isArray(tree.prelude)||tree.prelude.length||!Array.isArray(tree.nodes)||!tree.nodes.length)
+      !Array.isArray(tree.prelude)||tree.prelude.length>1||tree.prelude.some(s=>s?.type!=='campaignContext'||s.assumption!==true||!Number.isInteger(s.difficulty)||s.difficulty<0||s.difficulty>4||Object.keys(s).some(k=>!['type','difficulty','assumption'].includes(k)))||!Array.isArray(tree.nodes)||!tree.nodes.length)
       throw Error('수동 후보 시작 조건 오류');
     roots.add(tree.root.id);
     const nodes=tree.nodes.map((n,i)=>{
       const step=n.step,id=step?.type==='research'?step.id:step?.research;
       if(n.id!==i||typeof id!=='string'||!Object.hasOwn(rules,id)||n.trace!==undefined||n.choices!==undefined||
         (step?.type==='research'?Object.keys(step).some(k=>!['type','id'].includes(k)):
+          step?.type==='freeResearch'?typeof step.source!=='string'||!Object.hasOwn(rules,step.source)||typeof step.assumeOutcome!=='boolean'||Object.keys(step).some(k=>!['type','source','research','assumeOutcome'].includes(k)):
           step?.type!=='eventResearch'||typeof step.event!=='string'||!step.event||typeof step.script!=='string'||!step.script||
           step.assumeOutcome!==true||Object.keys(step).some(k=>!['type','event','script','research','assumeOutcome'].includes(k)))||
         (i===0?n.parent!==null||n.depth!==1||id!==tree.root.id:
@@ -98,7 +99,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
   const unifiedHost=el(host,'section');
   const sources=field(host,'생산 묶음','select');
   opt(sources,'four-roots','초기 4개 통합 · 일반 + SHOP 조건부');
-  opt(sources,'root-routes-captain-classless-manual-001.json','선장 인성 검사 · 수동 연구경로 후보 (재생 필요)');
+  opt(sources,'root-routes-captain-classless-manual-001.json','선장·훈련 수동 연구경로 후보 (재생 필요)');
   opt(sources,'root-routes-fixed-specimen-001.json','고정 보상 표본 대체 경로 · 12노드');
   opt(sources,'root-routes-event-independent-001.json','독립 이벤트 및 선장 연구 재생 경로');
   opt(sources,'root-routes-reward-chain-australia-001.json','호주 독립 보상 경로 · 7노드');
@@ -235,10 +236,11 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
       if(mine!==ticket)return;
       if(selection?.candidateResearch){
         if(!manual)throw Error('수동 후보 묶음 필요');
-        const t=candidate.roots.find(r=>r.nodes.some(n=>(n.step.id||n.step.research)===selection.candidateResearch));
-        const n=t?.nodes.find(n=>(n.step.id||n.step.research)===selection.candidateResearch);
-        if(!n||isHeld(t,n.id))throw Error('수동 후보 목표 없음 또는 보류됨');
-        selection={root:t.root.id,node:n.id};
+        const t=selection.root?candidate.roots.find(r=>r.root.id===selection.root):candidate.roots.find(r=>r.nodes.some(n=>(n.step.id||n.step.research)===selection.candidateResearch));
+        const n=Number.isInteger(selection.node)?t?.nodes[selection.node]:t?.nodes.find(n=>(n.step.id||n.step.research)===selection.candidateResearch);
+        if(!n||(n.step.id||n.step.research)!==selection.candidateResearch||isHeld(t,n.id))throw Error('수동 후보 목표 없음 또는 보류됨');
+        const payout=t.nodes.find(x=>x.parent===n.id&&x.step.type==='freeResearch'&&x.step.source===selection.candidateResearch);
+        selection={root:t.root.id,node:payout&&!isHeld(t,payout.id)?payout.id:n.id};
       }else if(selection){
         const t=candidate.roots.find(r=>r.root.id===selection.root),n=t?.nodes[selection.node];
         if(manual||!n||!n.trace.added.includes(selection.research)||isHeld(t,selection.node))throw Error('통합 인덱스 대상이 원본과 불일치하거나 보류됨');
@@ -293,7 +295,7 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
     el(candidateResults,'p',hits.length+'개 미인증 후보 · 실제 발견 기록 아님');
     for(const h of hits){
       const row=el(candidateResults,'p',label(h.id)+' · '+h.n.depth+'단계 · 재생 필요');
-      btn(row,'공통 경로에서 보기',()=>{sources.value=manualFile;loadSelected({candidateResearch:h.id});});
+      btn(row,'공통 경로에서 보기',()=>{sources.value=manualFile;loadSelected({candidateResearch:h.id,root:h.t.root.id,node:h.n.id});});
     }
   }
   async function searchManual(){
