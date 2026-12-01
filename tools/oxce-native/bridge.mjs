@@ -32,9 +32,57 @@ export function nativeInput(rules,initial,{target,limit=3000,depth=24}){
  return lines.join('\n')+'\n';
 }
 export function runNative(binary,rules,initial,options){
- const run=spawnSync(binary,[],{input:nativeInput(rules,initial,options),encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024});
+ const run=spawnSync(binary,[],{input:nativeInput(rules,initial,options),encoding:'utf8',timeout:options.timeoutMs??120000,maxBuffer:8*1024*1024});
  if(run.error||run.status!==0)throw Error(run.error?.message||run.stderr||'Native execution failed');
  return {...JSON.parse(run.stdout),engineCommit:pin,engineVersion:'8.7.1',scope:'native-research-subset',actualGameCertified:false,initial};
+}
+// The current browser ledger is the only input. Never synthesize stock,
+// researched flags, base functions, or a new campaign to make a path pass.
+const sorted=xs=>[...new Set(xs)].sort();
+const stock=x=>Object.fromEntries(Object.entries(x||{}).filter(([,n])=>n!==0).sort(([a],[b])=>a.localeCompare(b,'en')));
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export function nativeSnapshot(world){
+ if(!world||world.pendingFree||!(world.researched instanceof Set)||!(world.disabled instanceof Set)||
+    !(world.baseFunctions instanceof Set)||!(world.activeResearch instanceof Set)||world.inventoryKnown===false||world.baseFunctionsKnown===false)return null;
+ return {researched:sorted(world.researched),disabled:sorted(world.disabled),items:stock(world.items),
+  baseFunctions:sorted(world.baseFunctions),activeResearch:sorted(world.activeResearch)};
+}
+// A native route is a suffix of one continuous accepted ledger. The JS
+// replay remains a compatibility gate during migration. Check both final
+// research state and inventory; disagreement is not an accepted witness.
+export function appendNativeResearch(binary,target,data,session,{limit=1200,depth=12,timeoutMs=3500}={}){
+ const initial=nativeSnapshot(session.current());
+ if(!initial)return {ok:false,reason:'unsupported-native-snapshot'};
+ const start=session.history().length;
+ let accepted=false;
+ try{
+  const native=runNative(binary,data.researchRules,initial,{target,limit,depth,timeoutMs});
+  if(native.status!=='replayed'||!Array.isArray(native.steps)||!native.steps.length)return {ok:false,reason:native.status||'native-empty'};
+  for(const a of native.steps){
+   if(typeof a.id!=='string'||!data.researchRules[a.id])return {ok:false,reason:'native-action'};
+   const action=a.repeated?{type:'repeatResearch',id:a.id,assumeAvailability:true}:{type:'research',id:a.id};
+   if(!session.append(action).ok)return {ok:false,reason:'native-lab-replay'};
+   if(a.bonus){
+    const w=session.current(),token=w.pendingFree;
+    if(!token||token.source!==a.id)return {ok:false,reason:'native-award-source'};
+    const choices=token.tickets?token.tickets.map(t=>t.id):token.choices;
+    const live=(choices||[]).filter(id=>!w.researched.has(id)&&!w.disabled.has(id));
+    const conditional=!token.sequential&&new Set(live).size>1;
+    if(!session.append({type:'freeResearch',source:a.id,research:a.bonus,assumeOutcome:conditional}).ok)return {ok:false,reason:'native-award-replay'};
+   }
+   if(session.current().pendingFree)return {ok:false,reason:'native-pending-mismatch'};
+  }
+  const end=nativeSnapshot(session.current());
+  if(!end||!end.researched.includes(target)||end.disabled.includes(target)||
+    !equal(end.researched,sorted(native.researched))||!equal(end.disabled,sorted(native.disabled))||
+    !equal(end.items,stock(native.items))||!equal(end.baseFunctions,initial.baseFunctions)||
+    !equal(end.activeResearch,initial.activeResearch))return {ok:false,reason:'native-state-mismatch'};
+  accepted=true;
+  return {ok:true,kind:'conditional-replayed',history:session.chronologicalHistory?.()||session.history(),
+   nativeEvidence:{engineCommit:pin,scope:'native-lab-suffix',prefixActions:start,nativeActions:native.steps.length,
+    attempts:native.attempted,actualGameCertified:false}};
+ }catch(e){return {ok:false,reason:String(e?.message||e).slice(0,160)};}
+ finally{if(!accepted)while(session.history().length>start)session.undo();}
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const [binary,mode,arg]=process.argv.slice(2);
