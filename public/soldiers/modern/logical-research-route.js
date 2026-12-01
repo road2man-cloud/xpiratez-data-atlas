@@ -1387,7 +1387,7 @@ export function repairJointResearchGates(order,{active,produce,exhausted=()=>fal
  let last=null;
  for(let pass=0;pass<maxPasses;pass++){
   const missing=order.filter(id=>!active(id));
-  if(!missing.length)return {ok:true,reason:null};
+  if(!missing.length)return pending()?{ok:false,reason:'복합 선행 연구의 무료 지급 미해결'}:{ok:true,reason:null};
   for(const id of missing){
    if(active(id))continue;
    if(exhausted())return {ok:false,reason:'복합 선행 연구 탐색 한도'};
@@ -1424,7 +1424,9 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
   if(!session.current().pendingFree)return true;
   const key='free:'+i,remaining=actions.slice(i);
   const preferred=[...new Set(remaining.slice(0,25).flatMap(a=>careerStepResearchGates(a,data)))];
-  const result=repairPendingResearchAwards(session,rules,{remaining,preferred,offset:choiceOffsets[key]||0,maxTrials:Math.min(32,Math.max(0,maxAttempts-attempts)),risk:(id,future)=>researchClosureRisk(rules,id,future)});
+  // Indirect prerequisites are ranking hints, never mandatory additions.
+  const protectedTopics=researchLookaheadTopics(data,preferred,[],{maxNodes:96,reverse});
+  const result=repairPendingResearchAwards(session,rules,{remaining,preferred,offset:choiceOffsets[key]||0,maxTrials:Math.min(32,Math.max(0,maxAttempts-attempts)),risk:id=>researchClosureRisk(rules,id,protectedTopics)});
   attempts+=result.attempts;
   if(!result.ok)return false;
   gateDecisions.push({index:key,choice:result.choice});
@@ -1469,11 +1471,16 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    groups=[careerStepResearchGates(step,data)];
   }
   const uniq=new Map();
+  // Ordinary lab alternatives retain gates that are already active: later
+  // completions may close them. Reenable/repeat triggers remain sequential.
+  const simultaneous=step.type==='research'&&!session.current().disabled.has(target);
   for(const group of groups){
-   const missing=[...new Set(group)].filter(x=>!active(x));
-   if(missing.length&&missing.every(x=>rules[x]&&x!=="STR_UNAVAILABLE"&&x!==target))uniq.set(JSON.stringify(missing),missing);
+   const gates=[...new Set(group)],missing=gates.filter(x=>!active(x));
+   if(!missing.length)continue;
+   const candidate=simultaneous?gates:missing;
+   if(candidate.every(x=>rules[x]&&x!=="STR_UNAVAILABLE"&&x!==target))uniq.set(JSON.stringify(candidate),candidate);
   }
-  return [...uniq.values()].sort((a,b)=>a.length-b.length).slice(0,8);
+  return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
   if(movedLater.has(i)){
@@ -1500,11 +1507,12 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      return result;
     };
     const exhausted=()=>attempts>=maxAttempts||visits>=maxVisits;
-    const joint=['transform','recruit','manufacture','purchaseSpecimen','eventItem','eventResearch','missionResearch'].includes(step.type);
+    const labJoint=step.type==='research'&&!session.current().disabled.has(step.id);
+    const joint=labJoint||['transform','recruit','manufacture','purchaseSpecimen','eventItem','eventResearch','missionResearch'].includes(step.type);
     if(joint){
-     // Include requirements that were active before the repair but could
-     // have been closed by an inserted research or its automatic awards.
-     const gates=[...new Set([...order,...careerStepResearchGates(step,data)])];
+     // Lab dependencies and direct unlock alternatives are OR, not AND.
+     // Lifecycle actions still require the complete set of declared gates.
+     const gates=labJoint?order:[...new Set([...order,...careerStepResearchGates(step,data)])];
      const result=repairJointResearchGates(gates,{active,produce,exhausted,pending:()=>!!session.current().pendingFree});
      ok=result.ok;if(!ok)last=result.reason;
     }else for(const id of order){
