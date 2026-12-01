@@ -1986,6 +1986,30 @@ export function repairCareerGateAlternatives(actions,data,{contextual=true,first
  return best;
 }
 
+// Compose full permutations in original-ledger coordinates, including receipt references.
+export function composeCareerReorder(original,first,next){
+ const n=original.length,a=first?.originalPositions,b=next?.originalPositions;
+ const valid=p=>Array.isArray(p)&&p.length===n&&new Set(p).size===n&&p.every(i=>Number.isInteger(i)&&i>=0&&i<n);
+ if(!valid(a)||!valid(b)||!Array.isArray(first.repairActions)||!Array.isArray(next.repairActions))return null;
+ const initial=reindexCareerReceiptActions(a.map(index=>({index,action:original[index]})));
+ if(!initial||JSON.stringify(initial)!==JSON.stringify(first.repairActions))return null;
+ const positions=b.map(i=>a[i]),steps=reindexCareerReceiptActions(positions.map(index=>({index,action:original[index]})));
+ if(!steps||JSON.stringify(steps)!==JSON.stringify(next.repairActions))return null;
+ if(!Array.isArray(first.repairChanges)||!Array.isArray(next.repairChanges))return null;
+ const extra=[];
+ for(const change of next.repairChanges){
+  if(change.kind!=='moved')return null;
+  const remapped={...change};
+  for(const k of ['from','before','closureAt']){
+   if(change[k]===undefined)continue;
+   if(!Number.isInteger(change[k])||change[k]<0||change[k]>n||(change[k]===n&&k!=='before'))return null;
+   remapped[k]=change[k]===n?n:a[change[k]];
+  }
+  extra.push(remapped);
+ }
+ return {...next,repairActions:steps,originalPositions:positions,repairChanges:[...first.repairChanges,...extra],scope:'repaired-ledger',combinedRepair:true,actualGameCertified:false,finalAdmission:false};
+}
+
 export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptRepair=()=>true,extended=false}={}){
  const original=replayLogicalResearchRoute(actions,data,{contextual});
  if(!Array.isArray(actions))return original;
@@ -2013,6 +2037,35 @@ export function repairLogicalResearchRoute(actions,data,{contextual=true,acceptR
   if(moved?.kind==='conditional-replayed')return moved;
   if(moved&&moved.kind!=='conditional-replayed')reorderCandidates.push(moved);
  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
+ // Continue a locally valid permutation through different failure types.
+ // A repaired payout can expose a closure, and a repaired closure can
+ // expose a missing dependency. Preserve every original action and receipt.
+ const seenReorders=new Set();
+ const frontier=reorderCandidates.slice().sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
+ const reorderBudget=extended?4:2;
+ for(let turn=0;turn<reorderBudget&&frontier.length;){
+  const first=frontier.shift(),positions=first.originalPositions,steps=first.repairActions;
+  if(!Array.isArray(positions)||!Array.isArray(steps)||positions.length!==actions.length||steps.length!==actions.length||new Set(positions).size!==actions.length||!positions.every(i=>Number.isInteger(i)&&i>=0&&i<actions.length))continue;
+  const expected=reindexCareerReceiptActions(positions.map(index=>({index,action:actions[index]})));
+  if(!expected||JSON.stringify(expected)!==JSON.stringify(steps))continue;
+  const key=positions.join(',');if(seenReorders.has(key))continue;seenReorders.add(key);turn++;
+  const acceptNext=next=>{const combined=composeCareerReorder(actions,first,next);return combined!==null&&accepts(combined);};
+  const options=[
+   ()=>repairDeferredFreeAwards(steps,data,{contextual,maxMoves:extended?12:6,returnProgress:true}),
+   ()=>repairClosedResearchWindow(steps,data,{contextual,initialReplay:first,maxTrials:extended?32:12,maxMoves:extended?4:3,beamWidth:extended?4:3,returnProgress:true,acceptRepair:acceptNext}),
+   ()=>repairDeferredResearch(steps,data,{contextual,maxTrials:extended?32:12,maxMoves:extended?6:4,returnProgress:true,acceptRepair:acceptNext})
+  ];
+  for(const run of options)try{
+   const next=run(),combined=next&&composeCareerReorder(actions,first,next);
+   if(!combined)continue;
+   if(combined.kind==='conditional-replayed'){
+    if(accepts(combined))return combined;
+   }else if((combined.failedAt||0)>(first.failedAt||0)){
+    reorderCandidates.push(combined);frontier.push(combined);
+   }
+  }catch(e){partial={...partial,repairReason:String(e.message||e)};}
+  frontier.sort((a,b)=>(b.failedAt||0)-(a.failedAt||0));
+ }
  try{
   // Legacy prefix repair does not track positional receipt references.
   const candidate=actions.some(a=>a?.type==='collectItemReward')?{changes:[]}:repairResearchPrefix(actions,data,{initial:foundationWorld(),applyStep:applyOriginWitnessStep});

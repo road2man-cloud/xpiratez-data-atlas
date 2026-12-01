@@ -124,3 +124,21 @@ test('repeatable source actions cannot be relocated as ordinary lab discoveries'
  assert.equal(preservesOriginalActions(original,saved,{REPEATABLE:{cost:5,repeatable:true}}),false);
  assert.equal(preservesOriginalActions(original,saved,{REPEATABLE:{cost:5}}),true);
 });
+
+test('composes consecutive permutations in original coordinates and preserves receipt source',async()=>{
+ const {composeCareerReorder,reindexCareerReceiptActions}=await import('../public/soldiers/modern/logical-research-route.js');
+ const draw={type:'freeResearch',source:'DRAW',research:'AWARD',assumeOutcome:true};
+ const receipt={type:'collectItemReward',source:'DRAW',sourceIndex:0};
+ const original=[lab('DRAW'),lab('A'),draw,lab('CLOSE'),lab('B'),receipt];
+ const firstOrder=[0,2,1,3,4,5],nextOrder=[0,1,2,4,3,5];
+ const steps=order=>reindexCareerReceiptActions(order.map(index=>({index,action:original[index]})));
+ const first={originalPositions:firstOrder,repairActions:steps(firstOrder),repairChanges:[{kind:'moved',id:'AWARD',from:2,before:1,reason:'recorded-free-award-window'}]};
+ const next={kind:'conditional-replayed',originalPositions:nextOrder,repairActions:steps([0,2,1,4,3,5]),repairChanges:[{kind:'moved',id:'B',from:4,before:3,closureAt:3,reason:'before-closure'}]};
+ const combined=composeCareerReorder(original,first,next);
+ assert.deepEqual(combined.originalPositions,[0,2,1,4,3,5]);
+ assert.deepEqual(combined.repairActions,steps(combined.originalPositions));
+ assert.equal(combined.repairChanges.length,2);
+ assert.equal(combined.repairActions[5].sourceIndex,0);
+ assert.equal(composeCareerReorder(original,first,{...next,repairActions:next.repairActions.map((a,i)=>i===5?{...a,sourceIndex:2}:a)}),null);
+ assert.equal(composeCareerReorder(original,first,{...next,originalPositions:[0,1,2,3,3,5]}),null);
+});
