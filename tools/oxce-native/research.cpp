@@ -112,9 +112,14 @@ bool complete(World& w,const Mod& mod,const RuleResearch* r,const vector<const R
  if((chosen&&chosen->opaque)||(chosen&&chosen->lookup&&chosen->lookup->opaque)||(r->lookup&&r->lookup->opaque))return false;
  // Explicit scope: retainCorpses=false, no external specimen injection.
  if(r->need&&r->destroy&&!r->returns){if(w.base.stock.getItem(r->item)<1)return false;--w.base.stock.quantities[r->item];}
+ const auto before=w.save._discovered;
  bool repeated=w.save.isResearched(r,false);
  RNG::reset(i);auto* actual=finishLab(&w.save,&mod,&w.base,r);
  if(actual!=chosen)throw runtime_error("free ticket changed during completion");
+ // Reject newly discovered opaque automatic topics as well as explicit
+ // sources; their omitted effects cannot support a published witness.
+ for(auto* discovered:w.save._discovered)
+  if(discovered->opaque&&find(before.begin(),before.end(),discovered)==before.end())return false;
  action={r->name,actual?actual->name:"",i,repeated,choices.size()>1};return true;
 }
 vector<string> known(const World& w){vector<string> out;for(auto* r:w.save._discovered)out.push_back(r->name);sort(out.begin(),out.end());return out;}
