@@ -143,30 +143,76 @@ void result(const string& status,const Node& n,size_t tried,size_t states){
  for(auto& [id,n]:n.world.base.stock.quantities){if(!n)continue;if(!itemFirst)cout<<',';itemFirst=false;cout<<quoted(id)<<':'<<n;}
  cout<<"}}\n";
 }
-// Native forward BFS. No dependency recursion. Immediate goal effects rank
-// actions only AFTER the original availability function has admitted them.
+// Related topics are ranking hints, never availability rules.
+using Distances=map<const RuleResearch*,size_t>;
+Distances goalDistances(const Mod& mod,const RuleResearch* goal){
+ map<const RuleResearch*,vector<const RuleResearch*>> incoming;
+ auto edge=[&](const RuleResearch* from,const RuleResearch* to){if(from&&to&&from!=to)incoming[to].push_back(from);};
+ for(const auto& [id,r]:mod.index){
+  for(auto* d:r->deps)edge(d,r);
+  for(auto* d:r->requires_)edge(d,r);
+  for(auto* t:r->unlocks)edge(r,t);
+  for(auto* t:r->reenables)edge(r,t);
+  for(auto* t:r->free)edge(r,t);
+  edge(r,r->lookup);
+  for(const auto& [guard,awards]:r->protectedFree)for(auto* t:awards){edge(r,t);edge(guard,t);}
+ }
+ Distances ds{{goal,0}};deque<const RuleResearch*> todo{goal};
+ while(!todo.empty()){
+  auto* t=todo.front();todo.pop_front();
+  for(auto* source:incoming[t])if(ds.emplace(source,ds.at(t)+1).second)todo.push_back(source);
+ }
+ return ds;
+}
 void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t depth){
- const auto* goal=mod.rule(target);deque<Node> queue;queue.push_back({initial,{}});
- set<string> seen{key(initial)};size_t tried=0;bool cut=false;Node start{initial,{}};
- while(!queue.empty()){
-  Node n=std::move(queue.front());queue.pop_front();
-  if(active(n.world,goal)){result("replayed",n,tried,seen.size());return;}
-  if(n.steps.size()>=depth){cut=true;continue;}
-  auto labs=available(n.world,mod);
-  auto rank=[&](const RuleResearch* r){if(r==goal)return 0;auto ds=draws(n.world,r);if(find(ds.begin(),ds.end(),goal)!=ds.end()||find(r->unlocks.begin(),r->unlocks.end(),goal)!=r->unlocks.end()||r->lookup==goal)return 1;return 2;};
-  stable_sort(labs.begin(),labs.end(),[&](auto* a,auto* b){return rank(a)<rank(b);});
-  for(auto* r:labs){
-   auto choices=draws(n.world,r);
-   for(size_t i=0;i<choices.size();i++){
-    if(tried>=limit){result("bounded-unresolved",start,tried,seen.size());return;}++tried;
-    Node next=n;Action action;if(!complete(next.world,mod,r,choices,i,action))continue;
-    next.steps.push_back(std::move(action));
-    if(active(next.world,goal)){result("replayed",next,tried,seen.size());return;}
-    if(seen.insert(key(next.world)).second)queue.push_back(std::move(next));
+ const auto* goal=mod.rule(target);const auto ds=goalDistances(mod,goal);const size_t far=ds.size()+1;
+ auto distance=[&](const RuleResearch* r){auto it=ds.find(r);return it==ds.end()?far:it->second;};
+ auto priority=[&](const Node& n){
+  long long score=0;
+  for(auto* r:n.world.save._discovered){auto d=distance(r);if(d<far&&!n.world.save.isResearchRuleStatusDisabled(r->name))score+=static_cast<long long>(100/(1+d)+1);}
+  return static_cast<long long>(n.steps.size())*4-score;
+ };
+ Node start{initial,{}};size_t tried=0,totalStates=0;bool cut=false;
+ if(active(initial,goal)){result("replayed",start,0,1);return;}
+ for(bool focused:{true,false}){
+  size_t stop=focused?limit-limit/4:limit;
+  if(tried>=stop)continue;
+  multimap<long long,Node> queue;queue.emplace(priority(start),start);
+  map<string,size_t> seen{{key(initial),0}};totalStates++;
+  while(!queue.empty()&&tried<stop){
+   auto it=queue.begin();Node n=std::move(it->second);queue.erase(it);
+   if(seen.at(key(n.world))<n.steps.size())continue;
+   if(n.steps.size()>=depth){cut=true;continue;}
+   struct Choice{RuleResearch* rule;vector<const RuleResearch*> tickets;size_t rank;};
+   vector<Choice> candidates;
+   for(auto* r:available(n.world,mod)){
+    auto tickets=draws(n.world,r);auto rank=distance(r);
+    for(auto* t:tickets)rank=min(rank,distance(t));
+    if(focused&&rank==far)continue;
+    candidates.push_back({r,std::move(tickets),rank});
+   }
+   stable_sort(candidates.begin(),candidates.end(),[](const Choice& a,const Choice& b){return a.rank<b.rank;});
+   for(const auto& c:candidates){
+    if(tried>=stop)break;
+    vector<size_t> order;for(size_t i=0;i<c.tickets.size();i++)order.push_back(i);
+    stable_sort(order.begin(),order.end(),[&](size_t a,size_t b){return distance(c.tickets[a])<distance(c.tickets[b]);});
+    for(size_t i:order){
+     if(tried>=stop)break;
+     ++tried;Node next=n;Action action;
+     if(!complete(next.world,mod,c.rule,c.tickets,i,action))continue;
+     next.steps.push_back(std::move(action));
+     if(active(next.world,goal)){result("replayed",next,tried,totalStates);return;}
+     auto k=key(next.world);auto prev=seen.find(k);
+     if(prev!=seen.end()&&prev->second<=next.steps.size())continue;
+     if(prev==seen.end()){seen.emplace(std::move(k),next.steps.size());totalStates++;}
+     else prev->second=next.steps.size();
+     queue.emplace(priority(next),std::move(next));
+    }
    }
   }
+  if(tried>=stop)cut=true;
  }
- result(cut?"bounded-unresolved":"subset-exhausted",start,tried,seen.size());
+ result(cut?"bounded-unresolved":"subset-exhausted",start,tried,totalStates);
 }
 }
 int main(){
