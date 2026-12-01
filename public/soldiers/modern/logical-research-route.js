@@ -314,7 +314,7 @@ export function indexedOccurrenceRoutes(data,event){
  return routes;
 }
 
-function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null}={}){
+function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
@@ -874,7 +874,15 @@ function produceLogicalResearchRoutePass(target,data,{newSession=newForwardSessi
   if(stock()>=count)return true;
   record('필요 실물 확보 미해결: '+item+' ×'+(count-stock()));return false;
  };
- const complete=(!session.current().pendingFree||drain(target))&&(eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?acquireStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
+ // Prepare the inputs of an original lab action without executing it.
+ // The same supplies() routine serves target search and career repair.
+ const prepareLabSupplies=()=>{
+  const r=rules[labSupplyGoal];
+  if(!r||!(r.cost>0)||arr(r.requires).length)return false;
+  visiting.add(labSupplyGoal);
+  try{return supplies(r,labSupplyGoal);}finally{visiting.delete(labSupplyGoal);}
+ };
+ const complete=(!session.current().pendingFree||drain(target))&&(labSupplyGoal?prepareLabSupplies():eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?acquireStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
  return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
 }
@@ -1551,6 +1559,11 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    reason,originalReason,originalProcessed:processed,repairChanges:changes,gateDecisions,repairActions:session.history().map(x=>x.step),scope:"repaired-ledger",
    actualGameCertified:false,finalAdmission:false};
  }
+ function needsLabSupplies(step){
+  if(!['research','repeatResearch'].includes(step.type))return false;
+  const r=rules[step.id],w=session.current();
+  return !!r&&((r.needItem&&Number(w.items[r.neededItem||step.id]||0)<1)||arr(r.requiresBaseFunc).some(id=>!w.baseFunctions.has(id)));
+ }
  function alternatives(step){
   let groups=[],target=null;
   if(step.type==="research"){
@@ -1593,6 +1606,10 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
    const candidate=simultaneous?gates:missing;
    if(candidate.every(x=>rules[x]&&x!=="STR_UNAVAILABLE"&&x!==target))uniq.set(JSON.stringify(candidate),candidate);
   }
+  // A lab action with no missing research gates may still lack its specimen
+  // or base function. An empty alternative means prepare supplies and retry,
+  // not fabricate research completion. The original executor remains final.
+  if(needsLabSupplies(step))uniq.set('[]',[]);
   return [...uniq.values()].sort((a,b)=>a.filter(x=>!active(x)).length-b.filter(x=>!active(x)).length||a.length-b.length).slice(0,8);
  }
  for(const [i,step] of actions.entries()){
@@ -1643,6 +1660,12 @@ export function repairMissingResearchGates(actions,data,{contextual=true,maxAtte
      if(exhausted()){ok=false;break;}
      const result=produce(id,order.filter(x=>x!==id&&!active(x)));
      if(result.kind!=="conditional-replayed"){last=result.reason;ok=false;break;}
+    }
+    if(ok&&!session.current().pendingFree&&needsLabSupplies(step)){
+     const result=produceLogicalResearchRoute(step.id,data,{labSupplyGoal:step.id,preferOpen:[...new Set([...future,...order])],newSession:()=>session,retainChoicePoints:true,initialChoiceBias:bias,choiceScope:JSON.stringify(['career-lab-supply',i]),maxAttempts:Math.min(700,maxAttempts-attempts),maxVisits:Math.min(2400,maxVisits-visits)});
+     attempts+=result.attempts||0;visits+=result.visits||0;
+     points.push(...(result.choicePoints||[]));
+     ok=result.kind==='conditional-replayed';if(!ok)last=result.reason;
     }
     // Biases are preferences, not asserted state changes. The actual
     // producer, original action retry and full ledger replay still decide.
