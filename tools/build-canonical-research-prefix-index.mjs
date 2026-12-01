@@ -18,27 +18,56 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
   let list=rows.get(id);if(!list){list=[];rows.set(id,list);}
   if(!list.some(x=>x.source===source&&x.end===end))list.push({source,end,externalUnits});
  };
- for(const [source,row] of Object.entries(pack.rows||{}).sort(([a],[b])=>a.localeCompare(b,'en'))){
-  if(!Array.isArray(row.steps))continue;
-  const session=newSession(data),pending=new Set();
-  let end=0,externalUnits=0,stopped=null;
-  for(const step of row.steps.slice(0,maxActions)){
+ // Adjacent ledgers are ordered by their exact serialized actions, not by
+ // final research sets. Reuse only the common accepted chronological prefix.
+ // The forward session retains the full world, reward indices and undo history.
+ const entries=Object.entries(pack.rows||{}).filter(([,row])=>Array.isArray(row?.steps)).map(([source,row])=>({
+  source,row,keys:row.steps.slice(0,maxActions).map(step=>JSON.stringify(step))
+ }));
+ entries.sort((a,b)=>{
+  for(let i=0;i<Math.min(a.keys.length,b.keys.length);i++){
+   if(a.keys[i]!==b.keys[i])return a.keys[i]<b.keys[i]?-1:1;
+  }
+  return a.keys.length-b.keys.length||a.source.localeCompare(b.source,'en');
+ });
+ const replayStats={appendCalls:0,reusedActions:0,sessions:0};
+ let session=null,frames=[],acceptedKeys=[];
+ for(const {source,row,keys} of entries){
+  let common=0;
+  if(session&&typeof session.undo==='function'){
+   while(common<keys.length&&common<acceptedKeys.length&&keys[common]===acceptedKeys[common])common++;
+   while(frames.length>common){session.undo();frames.pop();acceptedKeys.pop();}
+  }else{
+   session=newSession(data);replayStats.sessions++;frames=[];acceptedKeys=[];
+  }
+  replayStats.reusedActions+=common;
+  let end=common,externalUnits=frames.at(-1)?.externalUnits||0,stopped=null;
+  const pending=new Set(frames.at(-1)?.pending||[]);
+  // Emit per-source references for reused actions too. Pending award state
+  // is restored from the exact checkpoint, not inferred from final flags.
+  for(let i=0;i<common;i++)for(const id of frames[i].observed)add(id,source,i+1,frames[i].externalUnits);
+  for(let i=common;i<keys.length;i++){
+   const step=row.steps[i];
+   let extra=0;
    if(step.type==='externalInputs'){
     const inputs=Object.entries(step.items||{});
     if(inputs.some(([id,n])=>Number.isSafeInteger(n)&&n>0&&finite(data,id))){stopped='finite-external-input';break;}
-    externalUnits+=inputs.reduce((sum,[,n])=>sum+(Number.isSafeInteger(n)&&n>0?n:0),0);
+    extra=inputs.reduce((sum,[,n])=>sum+(Number.isSafeInteger(n)&&n>0?n:0),0);
    }
+   replayStats.appendCalls++;
    const result=session.append(step);
    if(!result.ok){stopped='forward-rejected';break;}
-   end++;
-   // A free award, lookup, zero-cost cascade or reopening can complete
-   // more research than the ID written on the action. Wait for mandatory
-   // draws to finish, then index only currently active topics.
+   end++;externalUnits+=extra;
    for(const id of [...(result.trace?.added||[]),...(result.trace?.reopened||[])])pending.add(id);
-   const world=session.current();
-   if(world.pendingFree)continue;
-   for(const id of pending)if(world.researched.has(id)&&!world.disabled.has(id))add(id,source,end,externalUnits);
-   pending.clear();
+   const world=session.current(),observed=[];
+   if(!world.pendingFree){
+    for(const id of pending)if(world.researched.has(id)&&!world.disabled.has(id)){
+     observed.push(id);add(id,source,end,externalUnits);
+    }
+    pending.clear();
+   }
+   frames.push({externalUnits,pending:[...pending],observed});
+   acceptedKeys.push(keys[i]);
   }
   if(!stopped&&row.steps.length>maxActions)stopped='action-cap';
   if(!stopped&&session.current().pendingFree)stopped='pending-free';
@@ -46,6 +75,7 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
   const targetActive=!stopped&&world.researched.has(source)&&!world.disabled.has(source)&&!world.pendingFree;
   sources.push({source,actions:end,targetActive,...(stopped?{stopped}:{})});
  }
+ sources.sort((a,b)=>a.source.localeCompare(b.source,'en'));
  const ranked=Object.fromEntries([...rows].sort(([a],[b])=>a.localeCompare(b,'en')).map(([id,list])=>{
   list.sort((a,b)=>a.externalUnits-b.externalUnits||a.end-b.end||a.source.localeCompare(b.source,'en'));
   // Keep diverse source routes instead of filling all slots with later
@@ -55,7 +85,7 @@ export function produceResearchPrefixIndex(pack,data,{newSession=newForwardSessi
  }));
  return {schema:'ATLAS_RESEARCH_PREFIX_INDEX_V1',sourceVersion:pack.sourceVersion,
   sourceMetadataSha256:pack.sourceMetadataSha256,requiresCurrentReplay:true,
-  method:'shared-forward-session',sourceRows:Object.keys(pack.rows||{}).length,sources,rows:ranked};
+  method:'shared-forward-session',sourceRows:Object.keys(pack.rows||{}).length,sources,rows:ranked,replayStats};
 }
 
 // A conditional prefix is not safe to graft onto an unrelated live state.
@@ -376,6 +406,6 @@ function main(){
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
  console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
-  references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),sources:prefixIndex.sources},null,2));
+  references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
