@@ -1188,6 +1188,107 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_OPTRONICS"
+      },
+      {
+        "type": "research",
+        "id": "STR_SEA_TRANSPORT"
+      },
+      {
+        "type": "research",
+        "id": "STR_LOGISTICS"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 5
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_VODKA",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 6
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_HUMAN_CLERK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CLERK",
+        "research": "STR_BEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_BIKINI",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_SOCIALIZING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_BEASTMEN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 7
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_HUMANS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_PIRATEZ_HIERARCHY"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 8
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_LAPUTA",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -1612,6 +1713,107 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_OPTRONICS",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SEA_TRANSPORT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LOGISTICS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 5,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_MALE_3",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_VODKA",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_MALE_3"
+      },
+      {
+        "kind": "inserted",
+        "month": 6,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_CLERK",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BEER",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_CLERK"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_DATA_DISK_B",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BIKINI",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_DATA_DISK_B"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SOCIALIZING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_BEASTMEN",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_SOCIALIZING"
+      },
+      {
+        "kind": "inserted",
+        "month": 7,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_MALE_3",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMANS",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_MALE_3"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PIRATEZ_HIERARCHY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "month": 8,
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_ENGINEER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LAPUTA",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_SMUGGLER_ENGINEER"
       }
     ],
     "actualGameCertified": false,
@@ -1638,12 +1840,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "dc4415ec3441cf43846b04c5e2521bbc3247696c",
-      "baseActions": 208,
-      "addedActions": 7,
-      "replayedActions": 215,
+      "sourceCommit": "378072dbed9a46754280f9a1744e46e044695ea8",
+      "baseActions": 215,
+      "addedActions": 19,
+      "replayedActions": 234,
       "conditionalReplay": true,
-      "discoveredResearchCount": 309,
+      "discoveredResearchCount": 322,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -1678,9 +1880,21 @@ export const directCareerRows = {
           ]
         },
         {
+          "id": "STR_SC_WIRE_USE",
+          "missing": [
+            "STR_LASER_KNOWLEDGE",
+            "STR_TINKERING"
+          ]
+        },
+        {
+          "id": "STR_STUDY_ROOM",
+          "missing": [
+            "STR_ALCHEMY"
+          ]
+        },
+        {
           "id": "STR_TROPHY_GAMBLER_PREQ",
           "missing": [
-            "STR_SOCIALIZING",
             "STR_MELON",
             "STR_EGGPLANT",
             "STR_BANANAS",
@@ -1692,22 +1906,21 @@ export const directCareerRows = {
           ]
         },
         {
-          "id": "STR_SC_WIRE_USE",
+          "id": "STR_PERSUASION",
           "missing": [
-            "STR_LASER_KNOWLEDGE",
-            "STR_TINKERING"
+            "STR_CEREMONY_DEP",
+            "STR_MOST_COMMON_POWER",
+            "STR_WENCH_OUTFIT",
+            "STR_BOOK_OF_SERMONS"
           ]
         },
         {
-          "id": "STR_LOGISTICS",
+          "id": "STR_TINKERING",
           "missing": [
-            "STR_SEA_TRANSPORT"
-          ]
-        },
-        {
-          "id": "STR_STUDY_ROOM",
-          "missing": [
-            "STR_ALCHEMY"
+            "STR_ALIEN_ALLOYS"
+          ],
+          "missingBaseFunctions": [
+            "WORKS"
           ]
         }
       ],
@@ -1738,7 +1951,18 @@ export const directCareerRows = {
         "STR_NIGHT_OPS_ARMOR",
         "STR_LIBRARY",
         "STR_SCHOOLING_2",
-        "STR_OPTRONICS"
+        "STR_OPTRONICS",
+        "STR_SEA_TRANSPORT",
+        "STR_LOGISTICS",
+        "STR_VODKA",
+        "STR_BEER",
+        "STR_BIKINI",
+        "STR_LINGERIE_DEP",
+        "STR_SOCIALIZING",
+        "STR_BEASTMEN",
+        "STR_HUMANS",
+        "STR_PIRATEZ_HIERARCHY",
+        "STR_LAPUTA"
       ],
       "facilityObligation": {
         "id": "STR_PERSONAL_LABS",
@@ -1770,7 +1994,7 @@ export const directCareerRows = {
         "output": {
           "STR_DATA_DISK_B": 3
         },
-        "remainingDisk": 2,
+        "remainingDisk": 1,
         "modeledFunds": 40000,
         "facilityConstructionNotIncluded": true
       },
@@ -1779,7 +2003,14 @@ export const directCareerRows = {
         "addedOccurrences": 4,
         "calendarVerified": false,
         "randomOutcomesVerified": false,
-        "sourceResearchAlreadyDiscovered": true
+        "sourceResearchAlreadyDiscovered": true,
+        "latestAddedOccurrences": 4,
+        "latestMonths": [
+          5,
+          6,
+          7,
+          8
+        ]
       },
       "trophyDistinction": {
         "obtained": "STR_TROPHY_TARGET_50_JACK",
@@ -1792,7 +2023,7 @@ export const directCareerRows = {
           "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
         ]
       },
-      "remainingDisk": 2,
+      "remainingDisk": 1,
       "forwardCoreBlob": "8971c9f22c509e947e3f801327d8f2987d2871f4",
       "schoolBookRepair": {
         "source": "STR_GNOME",
@@ -1808,6 +2039,18 @@ export const directCareerRows = {
         ],
         "preservedOriginalActions": 208,
         "actualGameCertified": false
+      },
+      "socializingExtension": {
+        "firstMonth": 5,
+        "lastMonth": 8,
+        "eventOccurrences": 4,
+        "calendarVerified": false,
+        "randomOutcomesVerified": false,
+        "source": "STR_DATA_DISK_B",
+        "freeAward": "STR_BIKINI",
+        "lookupGate": "STR_LINGERIE_DEP",
+        "remainingDisk": 1,
+        "freeAwardTickets": 512
       }
     }
   }
