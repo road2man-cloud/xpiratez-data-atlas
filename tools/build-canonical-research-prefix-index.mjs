@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {appendNativeResearch} from './oxce-native/bridge.mjs';
 import {RESEARCH_SEED_PACK} from '../public/soldiers/modern/precomputed-research-seeds-v10.js';
 import {newForwardSession,prepareForwardData} from '../public/research-v2/forward/forward-core.js';
 import {indexedFiniteSupply} from '../public/soldiers/modern/specimen-supply.js';
@@ -154,7 +155,7 @@ export function continueFromKnownBlocker(target,reason,pack,data,{
 export function expandCanonicalResearchSeeds(pack,data,index,{
  produce=produceLogicalResearchRoute,replay=replayLogicalResearchRoute,
  finite=indexedFiniteSupply,maxTargets=6,maxMs=45000,maxActions=512,
- maxPackChars=600000,now=Date.now
+ maxPackChars=600000,now=Date.now,nativeBinary=null
 }={}){
  const rows={...pack.rows},attempts={...pack.seedExpansion?.attempts},started=now();
  const priority=new Set((pack.attempts||[]).filter(x=>x.kind==='unresolved').map(x=>x.id));
@@ -207,6 +208,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   if(i<urgent.length)queue.push(urgent[i++]);
   for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
  }
+ let nativeTried=0,nativeAccepted=0;
  let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,chars=JSON.stringify(pack).length;
  for(const id of queue){
   if(tried>=maxTargets||now()-started>=maxMs||chars>=maxPackChars)break;
@@ -233,7 +235,16 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    });
    // A failed target whose blocking research is already in the canonical
    // index gets a bounded continuation before another expensive cold search.
-   let route=prior.kind==='unresolved'?continueBlocker(hints):null;
+   let route=null;
+   // Native production is first choice, with the old JS planner retained
+   // for unsupported event/mission/specimen acquisition during migration.
+   if(nativeBinary&&!expired()&&nativeTried<8){
+    nativeTried++;
+    const session=newForwardSession(data);
+    const candidate=appendNativeResearch(nativeBinary,id,data,session,{limit:1200,depth:12,timeoutMs:Math.max(1,Math.min(3500,maxMs-(now()-started)))});
+    if(candidate.ok)route=candidate;
+   }
+   if(!route&&prior.kind==='unresolved')route=continueBlocker(hints);
    if(!route&&priorTries>=3){attempts[id]=remember(prior.reason);continue;}
    if(!route)route=produce(id,data,{...limits,seedPack:livePack});
    if(route.kind!=='conditional-replayed'&&!expired())
@@ -252,16 +263,17 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
     attempts[id]=remember(result.reason||'target-not-active');continue;
    }
    // Keep action indices unchanged (receipts refer to their original prefix).
-   const candidate={steps,actions:steps.length};
+   const candidate={steps,actions:steps.length,...(route.nativeEvidence?{nativeEvidence:route.nativeEvidence}:{})};
    const bytes=JSON.stringify([id,candidate]).length-(rows[id]?JSON.stringify([id,rows[id]]).length:0);
    if(chars+bytes>maxPackChars)break;
    chars+=bytes;rows[id]=candidate;added++;
    refreshLiveReferences(id,steps,result);
    if(route.blockerContinuation)blockerAccepted++;
+   if(route.nativeEvidence)nativeAccepted++;
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]=remember(e?.message||e);}
  }
- return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,nativeTried,nativeAccepted,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -423,7 +435,7 @@ function main(){
  const priorityTargets=seed.priorityTargets||seed.targets||[];
  const targets=[...new Set([...priorityTargets,...Object.keys(data.researchRules).filter(id=>id!=='STR_UNAVAILABLE')])];
  const expanded=expandCanonicalResearchSeeds({...imported.pack,priorityTargets,targets},data,importedIndex,{
-  maxTargets:64,maxMs:120000,maxPackChars:1800000
+  maxTargets:64,maxMs:120000,maxPackChars:1800000,nativeBinary:process.env.ATLAS_OXCE_NATIVE_BINARY||null
  });
  const pack=expanded.pack;
  const prefixIndex=expanded.added?produceResearchPrefixIndex(pack,data):importedIndex;
@@ -431,7 +443,7 @@ function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,imported:imported.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
