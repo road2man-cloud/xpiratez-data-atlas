@@ -1,0 +1,89 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_MOTION_CLOTHED.glb",
+  "outputGitBlob": "7386407a757652d2eaf75ab7211b7259674d6e9c",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_CLOTHED.glb",
+  "sourceGitBlob": "318c7aa34916d5bcb3fe760e612cfcd7fc281cba",
+  "bytes": 381664,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "animations": [
+    {
+      "name": "F11_IDLE_LOOP",
+      "durationSeconds": 3.2,
+      "keyframesPerChannel": 17,
+      "channels": 10,
+      "bones": [
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "L_Clavicle",
+        "L_UArm",
+        "L_LArm",
+        "R_Clavicle",
+        "R_UArm",
+        "R_LArm"
+      ]
+    },
+    {
+      "name": "F11_LOOK_AROUND_LOOP",
+      "durationSeconds": 4,
+      "keyframesPerChannel": 21,
+      "channels": 4,
+      "bones": [
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head"
+      ]
+    },
+    {
+      "name": "F11_WALK_IN_PLACE_LOOP",
+      "durationSeconds": 1.2,
+      "keyframesPerChannel": 25,
+      "channels": 20,
+      "bones": [
+        "Hip",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "L_Thigh",
+        "L_Leg",
+        "L_Foot",
+        "L_Toe",
+        "L_UArm",
+        "L_LArm",
+        "L_Hand",
+        "R_Thigh",
+        "R_Leg",
+        "R_Foot",
+        "R_Toe",
+        "R_UArm",
+        "R_LArm",
+        "R_Hand"
+      ]
+    }
+  ],
+  "totalAnimationChannels": 34,
+  "totalChannelKeyframes": 754,
+  "originalBufferViews": 41,
+  "originalAccessors": 37,
+  "addedBufferViews": 37,
+  "addedAccessors": 37,
+  "maxQuaternionNormError": 2.9479014118649616e-8,
+  "maxLoopError": 0,
+  "minAdjacentQuaternionDot": 0.9980008981094659,
+  "originalBinaryPreserved": true,
+  "originalStaticNodePosePreserved": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Authored animation clips use the existing joint hierarchy; no game animation was imported.",
+    "Loop endpoints match; endpoint derivative continuity, rendered motion and mesh intersections remain unverified.",
+    "The walk is a preliminary in-place cycle, without inverse kinematics or ground-contact locking.",
+    "Native S2 animation import and mapping remain untested.",
+    "The original static LOD2100 asset remains available."
+  ]
+}
