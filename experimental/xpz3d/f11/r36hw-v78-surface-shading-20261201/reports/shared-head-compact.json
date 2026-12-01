@@ -1,0 +1,29 @@
+{
+  "sourceGitBlob": "7d1255751468e2ebfd173a98196a32c32a564bcf",
+  "outputGitBlob": "24380e76b7b9188f3426c1ae563edd9948e35faa",
+  "before": {
+    "accessors": 36,
+    "bufferViews": 40,
+    "images": 4,
+    "textures": 4,
+    "samplers": 4,
+    "bytes": 163340
+  },
+  "after": {
+    "accessors": 29,
+    "bufferViews": 32,
+    "images": 3,
+    "textures": 3,
+    "samplers": 3,
+    "bytes": 143108
+  },
+  "bytesSaved": 20232,
+  "percentSaved": 12.386433206807885,
+  "triangles": 190,
+  "vertices": 165,
+  "joints": 63,
+  "liveBufferBytesIdentical": true,
+  "scope": "head only",
+  "nativeS2Tested": false,
+  "renderTested": false
+}

@@ -67,3 +67,7 @@ node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb
 ## Preferred shared head: sprite eye refinement
 
 `output/F11_SHARED_HEAD_V78_SPRITE_EYES.glb` extends SPRITE_FACE_ATLAS by adjusting the 20 existing eye vertices, normals and UVs, and embedding a 64x32 dark eye atlas. The previous hair, face texture, non-eye binary data, topology and 63-joint rig are retained. Eye mask IoU against the two archived sprite eye pixels improves from 10.63% to 63.91%; iris-only IoU from 1.98% to 36.16%, using a depth-tested front projection at 12x sampling. These limited two-pixel targets do not establish overall visual accuracy. Side-view eyelid intersection and native S2 import remain untested; sclera shading is an artistic estimate. 190 triangles, 165 vertices, 63 joints, 163340 bytes. Baked edits, atlas, report and material-mask preview are under `reports/sprite-eyes*`. No new production script. This is a head component, not a full character.
+
+## Preferred shared head: compact sprite asset
+
+`output/F11_SHARED_HEAD_V78_SPRITE_COMPACT.glb` repacks the SPRITE_EYES asset with only its referenced accessors, textures and buffer views. All retained binary data is copied byte-for-byte. 190 triangles, 165 vertices, 63 joints, three active textures. Size: 163340 → 143108 bytes (20232 bytes saved). This replaces SPRITE_EYES as the preferred compact head component while preserving the previous asset. No additional production script. Native S2 import and rendered appearance have not been tested. See `reports/shared-head-compact.json`.
