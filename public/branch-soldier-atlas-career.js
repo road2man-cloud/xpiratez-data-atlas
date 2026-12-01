@@ -2,7 +2,7 @@ import {completionEvidence} from './soldiers/modern/research-completion-view-v6.
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
-import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-shared-chronology-r154';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261201-birth-gates-1';
 import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
 import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1';
 import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=30';
@@ -14,6 +14,7 @@ import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
 import {overcapSource,overcapSuccessorSource,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
+import {mountProfileResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=20261201-birth-gates-1';
 const root=new URL('./',import.meta.url);
 export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
@@ -294,6 +295,14 @@ async function appendOvercapMaterials(content,r,token){
   section.append(table,el('p','총소모는 기록된 직접 소비량이며 중간재·자동 연구·환급은 포함하지 않습니다. 재사용 표본은 사용 횟수입니다.','small'),link('전체 재료 원장 JSON','data/'+sourceOf(r).material));
  }catch(e){if(token===dialogToken)section.append(el('p','재료 상세 미연결: '+e.message));}
 }
+function showBirthResearch(r){
+ const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
+ $('researchTitle').textContent=originName(r.origin)+' · 출생 조건의 시간순 연구경로';
+ content.replaceChildren();if(!dialog.open)dialog.showModal();
+ if(!profile){content.append(el('p','미해결: 출생 프로필 미연결'));return;}
+ const host=el('section');content.append(host);
+ try{mountProfileResearchChronology(host,{profile,data:modern,catalog,name});}catch(e){if(token===dialogToken){host.replaceChildren(el('p','미해결: '+e.message));}}
+}
 async function showResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
@@ -360,7 +369,7 @@ function renderRow(r,f){
    }break;
   case 'traitCount':if(r.traits!==null){td.textContent=fmt(r.traits.length);filled=true}break;
   case 'traits':if(r.traits!==null){appendList(td,r.traits,'bonus',' · ',r.traitCounts);filled=true}break;
-  case 'research':if(r.birthOnly){td.textContent='출생 기준값 (육성 경로 아님)';filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.replayProjection){td.append(el('div','기록된 연구 완료 '+fmt(r.replayResearchCount)+'회 · 전체 행동 '+fmt(r.replayActionCount)+'개'+(r.replayResearchUncertain?' · 내부 순서 일부 미확정':''),'small'));if(r.replayRepairCount)td.append(el('div','시간순 복구 '+fmt(r.replayRepairCount)+'건','small'));}filled=true}break;
+  case 'research':if(r.birthOnly){const btn=el('button','출생 조건 시간순 경로');btn.type='button';btn.onclick=()=>showBirthResearch(r);td.append(btn,el('div','출생 기준값 · 육성 원장 아님','small'));filled=true;}else if(r.legacy){td.append(link('출생·연구 원본',r.detailUrl));filled=true;}else if(!r.missing){const btn=el('button',canReplay(r)?'시간순 육성 경로':'원본 이력');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);if(r.replayProjection){td.append(el('div','기록된 연구 완료 '+fmt(r.replayResearchCount)+'회 · 전체 행동 '+fmt(r.replayActionCount)+'개'+(r.replayResearchUncertain?' · 내부 순서 일부 미확정':''),'small'));if(r.replayRepairCount)td.append(el('div','시간순 복구 '+fmt(r.replayRepairCount)+'건','small'));}filled=true}break;
   case 'blocked':if(r.replayProjection){detailsList(td,r.disabled,'research');filled=true;break;}if(b?.blockedResearch){detailsList(td,b.blockedResearch,'research');filled=true}break;
   case 'acquisition':if(p){
    const items=p.acquisitionRequiredItems||{},req=p.requires||[];const d=el('details'),label=p.sourceType||'획득';
@@ -369,6 +378,7 @@ function renderRow(r,f){
    for(const [id,n] of Object.entries(items)){div.append(el('br'),link(name(id)+' ×'+n,search('item',id)))}
    if(p.cost!=null)div.append(el('span','비용 '+fmt(p.cost),'small'));
    if(p.time!=null)div.append(el('span','시간 '+fmt(p.time),'small'));
+   const btn=el('button','모집 조건 시간순 경로');btn.type='button';btn.onclick=()=>showBirthResearch(r);div.append(btn);
    d.append(div);td.append(d);filled=true
   }break;
   case 'difficulty':if(r.difficulties.length){td.textContent=r.difficulties.join(', ');filled=true}break;
