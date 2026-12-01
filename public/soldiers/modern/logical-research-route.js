@@ -234,7 +234,7 @@ export function createResearchActionFailureMemo(limit=256){
  };
 }
 
-export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[]}={}){
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null}={}){
  const steps=seed?.steps;
  const history=session.history();
  const start=history.length;
@@ -262,6 +262,9 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
    indices.set(i,found);cursor=found+1;matched++;
   }
   if(steps.length-matched>Math.max(0,maxAppend))return fail('seed-budget');
+  // A requested free award must occur in the newly replayed suffix, from
+  // the exact requested source. An old receipt or unrelated unlock is not proof.
+  if(awardSource&&!steps.slice(matched).some(s=>s?.type==='freeResearch'&&s.source===awardSource&&s.research===target))return fail('seed-award-source');
   for(let i=matched;i<steps.length;i++){
    const step=rebase(steps[i],i);if(!step)return fail('seed-action');
    if(step.type==='campaignContext'&&sessionActionCount(session))return fail('seed-context');
@@ -850,21 +853,18 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(visits>=maxVisits)budget=true;else visits++;
   if(preferred&&active(preferred))return true;
   if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
-  if(active(id)){
-   if(!preferred||active(preferred))return true;
-   const n=sessionActionCount(session);
-   if(finishPreferred(id,preferred))return true;
-   rollback(n);return false;
-  }
+  if(active(id)&&!preferred)return true;
   const start=sessionActionCount(session);visiting.add(id);
   try{
    // Reuse a source-backed sequence only in the same continuous campaign.
    const metadata=data.meta?.source?.metadataSha256;
-   const seed=!preferred&&metadata&&seedPack?.sourceMetadataSha256===metadata?seedPack.rows?.[id]:null;
-   const seedCandidates=preferred?[]:[seed,...indexedResearchPrefixes(seedPack,id,metadata,{maxActions:512,maxCandidates:3,maxTotalActions:768})].filter(Boolean);
+   const seedTarget=preferred||id;
+   const seed=metadata&&seedPack?.sourceMetadataSha256===metadata?seedPack.rows?.[seedTarget]:null;
+   const seedCandidates=[seed,...indexedResearchPrefixes(seedPack,seedTarget,metadata,{maxActions:512,maxCandidates:3,maxTotalActions:768})].filter(Boolean);
    const uniqueSeeds=new Set();
    const usableSeeds=seedCandidates.filter(candidate=>{
     if(!initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}))return false;
+    if(preferred&&!candidate.steps.some(s=>s?.type==='freeResearch'&&s.source===id&&s.research===preferred))return false;
     const key=JSON.stringify(candidate.steps);
     if(uniqueSeeds.has(key))return false;
     uniqueSeeds.add(key);return true;
@@ -880,7 +880,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     // the offending candidate and continue from the identical checkpoint.
     for(const candidate of allowConflict&&heldSeed?[heldSeed]:usableSeeds){
      if(budget||attempts>=maxAttempts)break;
-     const r=replayCompatibleResearchSeed(candidate,session,{target:id,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
+     const r=replayCompatibleResearchSeed(candidate,session,{target:seedTarget,awardSource:preferred?id:null,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
      if(!r.ok)continue;
      if(!allowConflict&&[...avoid].some(x=>active(x)&&!previous.has(x))){
       heldSeed??=candidate;rollback(start);continue;
@@ -891,6 +891,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    };
    const searchFirst=choiceBias.get(seedKey)==='search';
    if(!searchFirst&&trySeed())return true;
+   if(active(id)){
+    if(finishPreferred(id,preferred))return usable?noteChoice(seedKey,'search',seedOptions,start):true;
+    rollback(start);
+    if(searchFirst&&trySeed())return true;
+    if(heldSeed&&trySeed(true))return true;
+    return false;
+   }
    if(session.current().disabled.has(id)){
     const recovery=(reverse.get(id)||[]).filter(x=>x.kind==="reenable"&&x.source!==id&&!visiting.has(x.source));
     // Ranking remains a hint; the forward session checks actual reopening.
