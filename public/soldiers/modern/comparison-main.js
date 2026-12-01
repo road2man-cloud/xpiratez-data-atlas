@@ -1,6 +1,6 @@
 import {loadRuntime,yieldToBrowser} from '../../db-runtime.js';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-5';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-6';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {projectCandidateStats} from './score-12.js';

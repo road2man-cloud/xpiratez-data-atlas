@@ -1079,6 +1079,84 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_DATA_MINING"
+      },
+      {
+        "type": "research",
+        "id": "STR_MESS_HALL"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_MONEY_PURSE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_HUMAN_CLERK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CLERK",
+        "research": "STR_CASH_BAG",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_GAMBLING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GAMBLING",
+        "research": "STR_TROPHY_TARGET_50_JACK",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_GNOME_TECH"
+      },
+      {
+        "type": "research",
+        "id": "STR_LARGE_RADAR_SYSTEM"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_ELECTRONIC_PIECES",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_UFO_NAVIGATION",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_OPTRONICS_BASICS"
       }
     ],
     "repairChanges": [
@@ -1390,6 +1468,81 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_DATA_MINING",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MESS_HALL",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_MALE_3",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MONEY_PURSE",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_MALE_3"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_CLERK",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CASH_BAG",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_HUMAN_CLERK"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GAMBLING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_TROPHY_TARGET_50_JACK",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_GAMBLING"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GNOME_TECH",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LARGE_RADAR_SYSTEM",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_ENGINEER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ELECTRONIC_PIECES",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_SMUGGLER_ENGINEER"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_ENGINEER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_UFO_NAVIGATION",
+        "reason": "common-forward-replay-extension",
+        "source": "STR_SMUGGLER_ENGINEER"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_OPTRONICS_BASICS",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -1416,12 +1569,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "af7f1d8301b9a0b4a076a62bb7374e1cbb0a390c",
-      "baseActions": 170,
-      "addedActions": 24,
-      "replayedActions": 194,
+      "sourceCommit": "4bbe22d2c9086c92feef189ad311169d7aeb801b",
+      "baseActions": 194,
+      "addedActions": 14,
+      "replayedActions": 208,
       "conditionalReplay": true,
-      "discoveredResearchCount": 290,
+      "discoveredResearchCount": 301,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -1454,6 +1607,33 @@ export const directCareerRows = {
             "STR_NEWSPAPER",
             "STR_CAPTAINS_RANK_03"
           ]
+        },
+        {
+          "id": "STR_TROPHY_GAMBLER_PREQ",
+          "missing": [
+            "STR_SOCIALIZING",
+            "STR_MELON",
+            "STR_EGGPLANT",
+            "STR_BANANAS",
+            "STR_PUMPKIN",
+            "STR_RED_PEPPER",
+            "STR_GRAPES",
+            "STR_ORANGE",
+            "STR_CHOCOLATE"
+          ]
+        },
+        {
+          "id": "STR_LIBRARY",
+          "missing": [
+            "STR_TACTICS",
+            "STR_SCHOOL_BOOKS"
+          ]
+        },
+        {
+          "id": "STR_OPTRONICS",
+          "missing": [
+            "STR_SCHOOLING_2"
+          ]
         }
       ],
       "originalLedgerAdmissionVerified": false,
@@ -1471,7 +1651,12 @@ export const directCareerRows = {
         "STR_HIDEOUT_DETECTOR",
         "STR_CONTACT_CAR_THIEVES",
         "STR_DATA_MINING",
-        "STR_SHADOWS"
+        "STR_SHADOWS",
+        "STR_GAMBLING",
+        "STR_TROPHY_TARGET_50_JACK",
+        "STR_GNOME_TECH",
+        "STR_LARGE_RADAR_SYSTEM",
+        "STR_OPTRONICS_BASICS"
       ],
       "facilityObligation": {
         "id": "STR_PERSONAL_LABS",
@@ -1506,7 +1691,26 @@ export const directCareerRows = {
         "remainingDisk": 2,
         "modeledFunds": 40000,
         "facilityConstructionNotIncluded": true
-      }
+      },
+      "repeatedEventObligations": {
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "addedOccurrences": 4,
+        "calendarVerified": false,
+        "randomOutcomesVerified": false,
+        "sourceResearchAlreadyDiscovered": true
+      },
+      "trophyDistinction": {
+        "obtained": "STR_TROPHY_TARGET_50_JACK",
+        "qualifiesForBasicTrophyGate": false,
+        "requiredAlternatives": [
+          "STR_TROPHY_GAMBLER",
+          "STR_TROPHY_TARGET_150_JACK",
+          "STR_TROPHY_TARGET_200_JACK",
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
+        ]
+      },
+      "remainingDisk": 2
     }
   }
 };
