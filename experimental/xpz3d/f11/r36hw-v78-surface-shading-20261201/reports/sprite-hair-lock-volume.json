@@ -1,0 +1,89 @@
+{
+  "sourceGitBlob": "2f115e8f96c171d00f7e697464e4fe1ec8d60bb1",
+  "scope": "head only",
+  "locks": [
+    {
+      "lock": 1,
+      "sourceVertices": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "frontWindingCorrected": false,
+      "thicknessModelUnits": [
+        0.009,
+        0.013,
+        0.011,
+        0.0045
+      ],
+      "closedWeldedEdges": 18,
+      "triangleCount": 12,
+      "signedVolume": 0.00005660964557663569,
+      "minTriangleArea": 0.00024056275894772142
+    },
+    {
+      "lock": 2,
+      "sourceVertices": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "frontWindingCorrected": false,
+      "thicknessModelUnits": [
+        0.009,
+        0.013,
+        0.011,
+        0.0045
+      ],
+      "closedWeldedEdges": 18,
+      "triangleCount": 12,
+      "signedVolume": 0.00007924252052474154,
+      "minTriangleArea": 0.00025060985779824655
+    },
+    {
+      "lock": 3,
+      "sourceVertices": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "frontWindingCorrected": false,
+      "thicknessModelUnits": [
+        0.009,
+        0.013,
+        0.011,
+        0.0045
+      ],
+      "closedWeldedEdges": 18,
+      "triangleCount": 12,
+      "signedVolume": 0.00004270773279493101,
+      "minTriangleArea": 0.00017787729859998158
+    }
+  ],
+  "originalHairVertices": 56,
+  "newHairVertices": 116,
+  "originalHairTriangles": 51,
+  "newHairTriangles": 81,
+  "originalTotalVertices": 177,
+  "newTotalVertices": 237,
+  "originalTotalTriangles": 190,
+  "newTotalTriangles": 220,
+  "joints": 63,
+  "originalBytes": 66504,
+  "newBytes": 71276,
+  "originalFrontPositionsPreserved": true,
+  "textureBytesPreserved": true,
+  "nonHairBufferBytesPreserved": true,
+  "closedLockGeometryChecked": true,
+  "fullHeadWatertightnessNotClaimed": true,
+  "nativeS2Tested": false,
+  "renderTested": false,
+  "limitations": [
+    "thickness and rear shapes are estimates",
+    "possible overlap with the hair cap not tested",
+    "no native renderer test"
+  ]
+}
