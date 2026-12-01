@@ -234,12 +234,13 @@ export function createResearchActionFailureMemo(limit=256){
  };
 }
 
-export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null,occurrenceEvent=null}={}){
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null,occurrenceEvent=null,stockGoal=null}={}){
  const steps=seed?.steps;
  const history=session.history();
  const start=history.length;
  const fail=reason=>({ok:false,reason,matched:0,appended:0});
- if(!Array.isArray(steps)||!steps.length||(!target&&!occurrenceEvent)||session.current().pendingFree)return fail('seed-input');
+ if(!Array.isArray(steps)||!steps.length||(!target&&!occurrenceEvent&&!stockGoal)||session.current().pendingFree)return fail('seed-input');
+ if(stockGoal&&(!stockGoal.item||!Number.isSafeInteger(stockGoal.count)||stockGoal.count<1))return fail('seed-stock-input');
  const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
  const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -274,7 +275,7 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
    if(!append(step)||sessionActionCount(session)!==n+1)return fail('seed-replay');
    indices.set(i,n);appended++;
   }
-  if(session.current().pendingFree||target&&!active(target)||occurrenceEvent&&!(Number(session.current().generatedEvents?.[occurrenceEvent]||0)>0)||preserve.some(id=>!active(id)))return fail('seed-final-state');
+  if(session.current().pendingFree||target&&!active(target)||occurrenceEvent&&!(Number(session.current().generatedEvents?.[occurrenceEvent]||0)>0)||stockGoal&&!(Number(session.current().items?.[stockGoal.item]||0)>=stockGoal.count)||preserve.some(id=>!active(id)))return fail('seed-final-state');
   committed=true;return {ok:true,matched,appended};
  }finally{if(!committed)rollback(start);}
 }
@@ -346,6 +347,31 @@ export function indexedEventOccurrencePrefixes(pack,event,metadata,{maxActions=5
    while(end<steps.length&&end<maxActions&&steps[end]?.type==='freeResearch')end++;
    if(steps[end]?.type==='freeResearch')continue;
    const prefix=steps.slice(0,end),key=JSON.stringify(prefix);
+   if(seen.has(key))continue;seen.add(key);
+   candidates.push({source,steps:prefix});
+  }
+ }
+ return candidates.sort((a,b)=>a.steps.length-b.steps.length||a.source.localeCompare(b.source,'en')).slice(0,maxCandidates);
+}
+
+// Locate actual inventory-producing actions in the existing seed ledger.
+// The index only proposes prefixes: stock, receipts and recipes are checked
+// again by the live forward session, including consumption of materials.
+export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidates=6}={}){
+ const metadata=data.meta?.source?.metadataSha256,supply=data.itemSupply?.[item];
+ if(!metadata||pack?.sourceMetadataSha256!==metadata||!supply?.exists)return [];
+ const research=new Set((supply.researchGrants||[]).map(g=>g.research));
+ const events=new Set((supply.eventGrants||[]).filter(g=>(g.grants||[]).some(x=>['every','everyMulti'].includes(x.mode)&&x.count>0)).map(g=>g.event));
+ const recipes=new Set((supply.manufacture||[]).map(g=>g.id));
+ const candidates=[],seen=new Set();
+ for(const [source,row] of Object.entries(pack.rows||{})){
+  const steps=row?.steps;if(!Array.isArray(steps))continue;
+  for(let i=0;i<Math.min(steps.length,maxActions);i++){
+   const s=steps[i];
+   if(!(s?.type==='purchaseSpecimen'&&s.item===item||
+     s?.type==='manufacture'&&(s.item===item||recipes.has(s.recipe)||Number(indexedFixedProduction(data,s.recipe)?.[item]||0)>0)||
+     s?.type==='collectItemReward'&&(s.sourceType==='research'&&research.has(s.source)||s.sourceType==='event'&&events.has(s.source))))continue;
+   const prefix=steps.slice(0,i+1),key=JSON.stringify(prefix);
    if(seen.has(key))continue;seen.add(key);
    candidates.push({source,steps:prefix});
   }
@@ -478,7 +504,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  }
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
- const acquiring=new Set();
+ const acquiring=new Set(),stockSeedCache=new Map();
  function acquireSample(item,count,depth=0){
   const stock=()=>Number(session.current().items[item]||0);
   if(stock()>=count)return true;
@@ -493,6 +519,26 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    }
    const supply=data.itemSupply?.[item];
    if(!supply?.exists)return false;
+   // Reuse a complete recorded acquisition before searching for new supply.
+   // Never inject external items; the same receipt and stock replay rules apply.
+   const seedMark=sessionActionCount(session);
+   if(!stockSeedCache.has(item))stockSeedCache.set(item,indexedStockPrefixes(seedPack,data,item));
+   const seedOptions=['seed','search'],seedKey=choiceKey('specimen-seed',item,JSON.stringify([count,depth,[...acquiring]]));
+   const candidates=stockSeedCache.get(item).filter(x=>initialGroupSeedAllowed(x,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
+   const tryStockSeed=()=>{
+    const before=new Set([...avoid].filter(active));
+    for(const candidate of candidates){
+     if(budget||attempts>=maxAttempts)break;
+     const result=replayCompatibleResearchSeed(candidate,session,{stockGoal:{item,count},append,rollback,
+      maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch),...arr(preserveStockResearch)]});
+     if(!result.ok)continue;
+     if([...avoid].some(id=>active(id)&&!before.has(id))){rollback(seedMark);continue;}
+     return noteChoice(seedKey,'seed',seedOptions,seedMark);
+    }
+    return false;
+   };
+   const searchFirst=choiceBias.get(seedKey)==='search';
+   if(!searchFirst&&tryStockSeed())return true;
    const collect=predicate=>{
     for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0&&predicate(x))){
      if(!append(reward.step))break;
@@ -627,9 +673,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    };
    const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
    const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
-   return combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:()=>budget,
+   const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:()=>budget,
     rankChoices:(choices,level,before)=>rankResearchChoices(choices,sourceChoiceKey(level,before),choiceBias,keyOf),
     onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
+   if(acquired)return candidates.length?noteChoice(seedKey,'search',seedOptions,seedMark):true;
+   if(searchFirst){rollback(seedMark);return tryStockSeed();}
+   return false;
   }finally{acquiring.delete(item);}
  }
  // A map-supported route remains an external item assumption and spends
