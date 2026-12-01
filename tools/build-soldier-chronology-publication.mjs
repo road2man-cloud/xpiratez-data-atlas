@@ -216,15 +216,14 @@ for(const r of eligible){
 // A deterministic research failure is not a fresh route on the same engine.
  // Retry it after a changed fingerprint; allow explicit retry for investigation.
  const retryFailed=process.env.ATLAS_NORMALIZE_RETRY_FAILED==='1';
- // Revisit existing Ogre failures once under the corrected admission path.
- // A finite retry limit avoids consuming every subsequent batch on the
- // same unresolved witness; a new engine fingerprint still resets failures.
+ // Revisit each standard chronology failure once with a deeper search.
+ // A standard-search failure is not proof of impossibility for any body.
+ // The finite retry limit prevents exhausted searches starving fresh rows.
+ const isChronologyFailure=a=>!!a&&['unresolved','projectionMismatch'].includes(a.kind);
  const boundedRetry=r=>{
   const a=attempts[r.key];
   if(!a||(a.tries||0)>=2)return false;
-  // Retry a transient input failure, or escalate an Ogre failure once.
-  // Never spend another batch on the same already-exhausted extended search.
-  return a.kind==='unavailable'||priority(r)===0&&a.searchProfile!=='extended'&&['unresolved','projectionMismatch'].includes(a.kind);
+  return a.kind==='unavailable'||a.searchProfile!=='extended'&&isChronologyFailure(a);
  };
  const queue=[],pending=eligible.filter(r=>!rows[r.key]&&!carryover[r.key]&&(!attempts[r.key]||retryFailed||boundedRetry(r)));
  summary.sameEngineDeferred=eligible.length-Object.keys(rows).length-Object.keys(carryover).length-pending.length;
@@ -261,6 +260,7 @@ const retryQueue=grouped(retry),repairQueue=grouped(pending.filter(r=>priorRepai
 const ogreRepairQueue=grouped(pending.filter(r=>priorRepairKeys.has(r.key)&&priority(r)===0));
 summary.ogreRepairCandidates=ogreRepairQueue.length;summary.ogreRepairAttempted=0;summary.ogreRepairAccepted=0;
 summary.extendedRepairAttempted=0;summary.extendedRepairAccepted=0;
+summary.extendedOtherAttempted=0;summary.extendedOtherAccepted=0;
 // A previously broken Ogre must receive actual repair time, not just
 // compete in the broad historical-failure lane. Retain cross-body coverage.
 let oi=0,ni=0,ri=0,pi=0,gi=0,cycle=0;
@@ -370,28 +370,28 @@ for(const r of repairOrder){
     else summary.directAdmissionRejected++;
    }
   }
-  // Previously broken Ogre routes get a deeper bounded search, not an
-  // identical retry. Do not start extended work near the batch deadline.
-  const previous=attempts[r.key];
-  const wantsExtended=!result&&priority(r)===0&&priorRepairKeys.has(r.key)&&previous?.searchProfile!=='extended';
+  // Keep the earlier Ogre deep-search priority. Other bodies receive one
+  // actual extended retry after a standard chronology failure.
+  const previous=attempts[r.key],isOgre=priority(r)===0;
+  const wantsExtended=!result&&priorRepairKeys.has(r.key)&&previous?.searchProfile!=='extended'&&(isOgre||isChronologyFailure(previous));
   const extended=wantsExtended&&maxMs-(Date.now()-start)>=45000;
-  // A retry that needs escalation must not consume its last attempt on
-  // the same standard search just because the batch is nearly over.
-  if(wantsExtended&&previous&&['unresolved','projectionMismatch'].includes(previous.kind)&&!extended){
+  // Near the deadline, preserve escalation for the next production batch.
+  if(wantsExtended&&isChronologyFailure(previous)&&!extended){
    summary.extendedRepairDeferred=(summary.extendedRepairDeferred||0)+1;
-   summary.attempted--;summary.ogreAttempted--;
-   if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted--;summary.ogreRepairAttempted--;}
+   summary.attempted--;if(isOgre)summary.ogreAttempted--;
+   if(directMisses.has(r.key))summary.directRepairAttempted--;
+   if(priorRepairKeys.has(r.key)){summary.priorRepairAttempted--;if(isOgre)summary.ogreRepairAttempted--;}
    continue;
   }
   if(!result){
    searchProfile=extended?'extended':'standard';
-   if(extended)summary.extendedRepairAttempted++;
+   if(extended){summary.extendedRepairAttempted++;if(!isOgre)summary.extendedOtherAttempted++;}
    result=repairLogicalResearchRoute(actions,prepared,{contextual:true,extended,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
   }
   result=visibleCareerResult(result,r,{original:actions,rules:prepared.researchRules});
   if(result.kind!=='conditional-replayed'){fail('unresolved',[result.reason,result.repairReason].filter(Boolean).join(' · '));continue;}
   if(!accept(r,result,actions)){fail('projectionMismatch','출생처·병종·시술 순서 또는 능력치 재생 불일치');continue;}
-  if(extended)summary.extendedRepairAccepted++;
+  if(extended){summary.extendedRepairAccepted++;if(!isOgre)summary.extendedOtherAccepted++;}
   if(directMisses.has(r.key)&&rows[r.key]?.kind==='repaired')summary.directRepairAccepted++;
  }catch(e){fail('unavailable',e.message);if(errors.length<80)errors.push(r.key+': '+e.message);}
  if(summary.attempted%25===0)console.log(JSON.stringify(summary));
