@@ -1495,10 +1495,26 @@ const MEDICAL_BRANCH_ACTIONS=Object.freeze([
  {type:'research',id:'STR_LOOTBOX_MEDICAL'},
  {type:'freeResearch',source:'STR_LOOTBOX_MEDICAL',research:'STR_NURSE_OUTFIT',assumeOutcome:false}
 ]);
-function medicalBranchPrefix(pack,id,metadata){
- if(pack!==RESEARCH_SEED_PACK||metadata!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||pack.sourceMetadataSha256!==metadata)return null;
- const end={STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27}[id];
- return Number.isSafeInteger(end)?{source:'manual-v50-medical-branch',steps:MEDICAL_BRANCH_ACTIONS.slice(0,end).map(step=>({...step}))}:null;
+// Source-backed shorter alternatives; retain the original chronological route.
+// Removing Schooling and Survival is conservative; the more compact alternative
+// additionally omits Weirdness and its Laboratory award. All remain candidates
+// until the current engine confirms the requested target and specimen supply.
+function medicalBranchPrefixes(pack,id,metadata){
+ if(pack!==RESEARCH_SEED_PACK||metadata!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||pack.sourceMetadataSha256!==metadata)return [];
+ const ends={STR_CONTACT_GENERAL_SUPPLIES:14,STR_DIVERGING_PATHS:18,STR_SLAVE_SOLDIERS:20,STR_SS_OPERATIONS:22,STR_LOOTBOX_PREPPER:22,STR_MASH:24,STR_PATIENT_OUTFIT:24,STR_IV_STAND:24,STR_LOOTBOX_MEDICAL:27,STR_NURSE_OUTFIT:27};
+ const end=ends[id];
+ if(!Number.isSafeInteger(end))return [];
+ const variants=[
+  {source:'manual-v53-compact-medical',omit:[5,6,8,14]},
+  {source:'manual-v54-laboratory-medical',omit:[8,14]},
+  {source:'manual-v50-medical-branch',omit:[]}
+ ];
+ return variants.map(({source,omit})=>({source,steps:MEDICAL_BRANCH_ACTIONS.slice(0,end).flatMap((step,i)=>{
+  if(omit.includes(i))return [];
+  const copy={...step};
+  if(copy.type==='collectItemReward')copy.sourceIndex-=omit.filter(j=>j<copy.sourceIndex).length;
+  return [copy];
+ })}));
 }
 // Reuse immutable prefixes from the canonical seed pack only after current
 // forward replay. The index is a hint, not proof of a completed research.
@@ -1509,10 +1525,7 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCand
  const rows=index.rows?.[id];
  const result=[];
  let total=0;
- const medical=medicalBranchPrefix(pack,id,metadata);
- if(medical&&maxCandidates>0&&medical.steps.length<=maxActions&&medical.steps.length<=maxTotalActions){
-  result.push(medical);total=medical.steps.length;
- }
+ const medicalCandidates=medicalBranchPrefixes(pack,id,metadata);
  for(const entry of Array.isArray(rows)?rows:[]){
   if(result.length>=maxCandidates)break;
   if(!entry||typeof entry.source!=='string')continue;
@@ -1521,6 +1534,12 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCand
   if(total+entry.end>maxTotalActions)continue;
   total+=entry.end;
   result.push({source:entry.source,steps:steps.slice(0,entry.end)});
+ }
+ // Keep persisted witnesses ahead of optional, not-yet-replayed candidates.
+ for(const medical of medicalCandidates){
+  if(result.length>=maxCandidates)break;
+  if(medical.steps.length>maxActions||total+medical.steps.length>maxTotalActions)continue;
+  result.push(medical);total+=medical.steps.length;
  }
  return result;
 }
@@ -1660,8 +1679,8 @@ export function getLogicalResearchRoute(data,id,catalog=null){
   // Prefer the recovered medical prefix only when it genuinely replays,
   // reaches the requested active topic, and improves the existing route.
   {
-   const input=cache.prepared,medical=medicalBranchPrefix(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256);
-   if(medical){
+   const input=cache.prepared;
+   for(const medical of medicalBranchPrefixes(RESEARCH_SEED_PACK,id,input.meta?.source?.metadataSha256)){
     const checked=replayLogicalResearchRoute(medical.steps,input,{contextual:false});
     if(checked.kind==='conditional-replayed'&&checked.activeResearch?.includes(id)){
      const supply=reviewSeedSupply(checked.history,input,indexedFiniteSupply);
