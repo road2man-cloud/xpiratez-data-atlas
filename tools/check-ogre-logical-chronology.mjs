@@ -754,3 +754,33 @@ import {createSeedReceiptLedger as seedReceiptLedger} from '../public/soldiers/m
  assert.equal(ledgerSession.current().items.X,1);
  assert.equal(seedReceiptLedger([lab('R'),{...reward,sourceIndex:1}],newForwardSession(d)),null);
 }
+
+
+// A lab required by a manufactured specimen may already have been moved
+// earlier by the shared stock planner. Do not run the same lab twice.
+import {plainMovableResearch as seedMovableResearch} from '../public/soldiers/modern/logical-research-route.js';
+{
+ const ext=items=>({type:'externalInputs',items,functions:[],funds:0,assumption:true,reason:'fixture'});
+ const lab=id=>({type:'research',id});
+ const d={researchRules:{GATE:{cost:5},GOAL:{cost:5,dependencies:['GATE'],needItem:true,neededItem:'A'}},
+  profiles:[],transformations:[],meta:{source:{rules:{fixture:'seed-reuse-lab'}}},
+  itemSupply:{A:{exists:true,manufacture:[{id:'MAKE_A',quantity:1,cost:0,requires:['GATE'],requiresBaseFunc:[],requiredItems:{}}]},
+   X:{exists:true,researchGrants:[{research:'GATE',count:1}]}}};
+ const original=newForwardSession(d);
+ assert(original.append(ext({A:1})).ok);assert(original.append(lab('GATE')).ok);
+ const reward=original.itemRewards()[0].step;assert(original.append(reward).ok);assert(original.append(lab('GOAL')).ok);
+ const steps=original.history().map(x=>x.step);
+ const run=(input,actions)=>upgradeManufactureSeed(actions,input,'GOAL',newForwardSession,()=>null,()=>null,{
+  acquireStock:(s,id,n,h)=>canonicalSeedStock(s,input,id,n,h),canReuseResearch:step=>seedMovableResearch(step,input.researchRules)});
+ const result=run(d,steps);assert(result);assert.equal(result.supplySubstitutions,1);
+ assert.equal(result.reusedResearchCompletions,1);
+ const rows=result.history.map(x=>x.step);
+ assert.equal(rows.filter(x=>x.type==='research'&&x.id==='GATE').length,1);
+ const gate=rows.findIndex(x=>x.type==='research'&&x.id==='GATE');
+ assert(gate<rows.findIndex(x=>x.type==='manufacture'));
+ const receipt=rows.find(x=>x.type==='collectItemReward');assert.equal(receipt.sourceIndex,gate);
+ assert.equal(receipt.source,'GATE');assert.equal(rows.filter(x=>x.type==='collectItemReward').length,1);
+ assert.deepEqual(replayLogicalResearchRoute(rows,d,{contextual:false}).history,result.history);
+ assert.equal(seedMovableResearch(lab('GATE'),{GATE:{cost:5,repeatable:true}}),false);
+ assert.equal(seedMovableResearch(lab('GATE'),{GATE:{cost:5,getOneFree:['GIFT']}}),false);
+}

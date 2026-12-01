@@ -35,9 +35,29 @@ export function tryCanonicalSeedStock(session,id,goal,acquireStock,hints={}){
  finally{if(!accepted)while(mark()>start)session.undo();}
 }
 
+// A moved laboratory completion must be an exact, independently replayed
+// direct action, not an active flag acquired by a different method.
+export function reusableSeedResearchIndex(rows,step,trace,claimed,canReuse){
+ if(typeof canReuse!=='function'||step?.type!=='research'||!canReuse(step)||!trace?.added?.includes(step.id))return -1;
+ const sameEffects=(a,b)=>['added','removed','closed','reopened'].every(key=>{
+  const x=a?.[key],y=b?.[key];return Array.isArray(x)&&Array.isArray(y)&&JSON.stringify([...x].sort())===JSON.stringify([...y].sort());
+ });
+ const candidates=[];
+ for(const [i,row] of rows.entries()){
+  const a=row.step;
+  if(claimed.has(i)||a?.type!=='research'||a.id!==step.id||!canReuse(a)||
+     !row.trace?.added?.includes(step.id)||!sameEffects(row.trace,trace)||
+     !!row.trace.conditional!==!!trace.conditional||
+     !row.chronology?.some(e=>e.kind==='complete'&&e.id===step.id&&e.method==='research'))continue;
+  candidates.push(i);
+ }
+ return candidates.length===1?candidates[0]:-1;
+}
+
 // Preserve original reward occurrences across inserted supply actions.
-export function createSeedReceiptLedger(steps,session){
- const mapped=new Map(),reserved=new Map();
+export function createSeedReceiptLedger(steps,session,{canReuseResearch=null}={}){
+ const mapped=new Map(),reserved=new Map(),claimed=new Set();
+ let reused=0;
  const identity=s=>JSON.stringify([s.sourceType,s.source,s.script??null]);
  for(const [i,s] of steps.entries()){
   if(s?.type!=='collectItemReward')continue;
@@ -59,8 +79,19 @@ export function createSeedReceiptLedger(steps,session){
   itemRewards:()=>itemRewards().filter(r=>!protectedReceipt(r.step)),
   append:step=>protectedReceipt(step)?{ok:false,reason:'기존 원장의 예정된 보상 수령 출처 보존'}:session.append(step)
  };
- function appendOriginal(step,i){
+ function appendOriginal(step,i,trace=null){
   const now=session.actionCount?.()??session.history().length;
+  if(step.type==='research'&&trace?.added?.includes(step.id)&&canReuseResearch?.(step)&&session.current().researched.has(step.id)&&!session.current().disabled.has(step.id)){
+   if(session.current().pendingFree)return false;
+   const rows=session.chronologicalHistory?.()||session.history();
+   const at=reusableSeedResearchIndex(rows,step,trace,claimed,canReuseResearch);
+   if(at<0)return false;
+   // A reserved receipt cannot be silently replaced by an earlier draw or
+   // by a receipt that the supply expansion has already consumed.
+   const available=itemRewards();
+   if([...(reserved.get(i)||[])].some(key=>available.filter(r=>r.step?.sourceIndex===at&&identity(r.step)===key).length!==1))return false;
+   claimed.add(at);if(reserved.has(i))mapped.set(i,at);reused++;return true;
+  }
   if(step.type==='collectItemReward'){
    const source=mapped.get(step.sourceIndex);
    if(source===undefined||source>=now)return false;
@@ -69,16 +100,16 @@ export function createSeedReceiptLedger(steps,session){
    const options=itemRewards().filter(r=>r.step?.sourceIndex===source&&identity(r.step)===identity(step));
    if(options.length!==1||!session.append(options[0].step).ok)return false;
   }else if(!session.append(step).ok)return false;
-  if(reserved.has(i))mapped.set(i,now);
+  claimed.add(now);if(reserved.has(i))mapped.set(i,now);
   return true;
  }
- return {guarded,appendOriginal};
+ return {guarded,appendOriginal,reusedResearch:()=>reused};
 }
 
-export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{acquireStock=null,maxCanonicalCalls=4}={}){
+export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{acquireStock=null,maxCanonicalCalls=4,canReuseResearch=null}={}){
  if(!Array.isArray(steps))return null;
  const session=newSession(data),baseline=newSession(data),history=()=>session.chronologicalHistory?.()||session.history();
- const receipts=createSeedReceiptLedger(steps,session);if(!receipts)return null;
+ const receipts=createSeedReceiptLedger(steps,session,{canReuseResearch});if(!receipts)return null;
  const mark=()=>session.actionCount?.()??session.history().length;
  const rollback=n=>{while(mark()>n)session.undo();};
  const active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -89,10 +120,10 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
  const callLimit=Math.min(8,Math.max(0,Number.isSafeInteger(maxCanonicalCalls)?maxCanonicalCalls:4));
  for(const [stepIndex,step] of steps.entries()){
   const originalBefore=baseline.current();
-  if(!baseline.append(step).ok)return null;
+  const originalResult=baseline.append(step);if(!originalResult.ok)return null;
   // Source-conditioned map recovery is indivisible evidence.
   if(step.type!=='externalInputs'||!Object.keys(step.items||{}).length||Object.hasOwn(step,'mapLootEvidence')){
-   if(!receipts.appendOriginal(step,stepIndex))return null;
+   if(!receipts.appendOriginal(step,stepIndex,originalResult.trace))return null;
    continue;
   }
   const entries=Object.entries(step.items);
@@ -200,5 +231,5 @@ export function upgradeSeedSupply(steps,data,target,newSession,purchase,finite,{
     [...original.researched].some(id=>!original.disabled.has(id)&&!active(id)))return null;
  return {kind:'conditional-replayed',target,history:history(),remaining:[],reason:null,
   activeResearch:[...world.researched].filter(id=>!world.disabled.has(id)),
-  actualGameCertified:false,finalAdmission:false,precomputed:true,supplySubstitutions:substitutions,supplyResearchExpansions:canonicalExpansions};
+  actualGameCertified:false,finalAdmission:false,precomputed:true,supplySubstitutions:substitutions,supplyResearchExpansions:canonicalExpansions,reusedResearchCompletions:receipts.reusedResearch()};
 }

@@ -1,7 +1,7 @@
 import {pendingFreeOutcomes} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
-import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261201-receipt-preservation-1';
+import {reviewSeedSupply,upgradeSeedSupply} from './seed-supply-upgrade.js?v=20261201-reused-lab-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
@@ -1433,7 +1433,7 @@ export function getLogicalResearchRoute(data,id,catalog=null){
    const input=cache.prepared,review=x=>reviewSeedSupply(x.history,input,indexedFiniteSupply);
    const initial=review(result);
    if(initial.upgradeableUnits){
-    const upgraded=upgradeSeedSupply(result.history.map(row=>row.step),input,id,newForwardSession,specimenPurchase,indexedFiniteSupply,{acquireStock:(session,item,count,hints)=>extendSeedStock(session,input,item,count,hints)});
+    const upgraded=upgradeSeedSupply(result.history.map(row=>row.step),input,id,newForwardSession,specimenPurchase,indexedFiniteSupply,{acquireStock:(session,item,count,hints)=>extendSeedStock(session,input,item,count,hints),canReuseResearch:step=>plainMovableResearch(step,input.researchRules)});
     if(upgraded&&review(upgraded).externalUnits<initial.externalUnits)result=upgraded;
     const remaining=review(result);
     if(remaining.firstFiniteAt!==null||remaining.upgradeableUnits){
@@ -1542,7 +1542,7 @@ export function replayLogicalResearchRoute(actions,data,{contextual=true}={}){
 // the original career ledger or replace its hash with the display candidate.
 // A plain one-time lab completion may be moved, never a draw, event, repeat,
 // lookup or action with explicit parameters. Replaying the entire candidate is mandatory.
-function plainMovableResearch(action,rules){
+export function plainMovableResearch(action,rules){
  const r=rules[action?.id],arr=x=>Array.isArray(x)?x:[];
  return action?.type==="research"&&typeof action.id==="string"&&Object.keys(action).every(k=>k==="type"||k==="id")&&r&&r.cost>0&&!r.repeatable&&!arr(r.requires).length&&!arr(r.getOneFree).length&&!Object.values(r.getOneFreeProtected||{}).some(v=>arr(v).length)&&!r.lookup&&!arr(r.disables).length&&!arr(r.reenables).length;
 }
