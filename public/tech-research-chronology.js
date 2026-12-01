@@ -3,6 +3,13 @@ import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from './resea
 import {loadRuntime} from './db-runtime.js';
 const root=new URL('./',import.meta.url),arr=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];
 const unique=x=>[...new Set(arr(x).filter(v=>typeof v==='string'&&v))];
+// Do not silently turn malformed source conditions into an empty gate set.
+function checkedResearchIds(value,{allowAbsent=false,label='직접 요구 연구'}={}){
+ if(value===undefined&&allowAbsent)return [];
+ const ids=typeof value==='string'?[value]:value;
+ if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!id.trim()||id!==id.trim()))throw Error(label+' 필드 형식 미지원 · 연구 요구 미해결');
+ return [...new Set(ids)];
+}
 let legacyPromise,modernPromise;
 function legacy(){if(!legacyPromise)legacyPromise=Promise.all([
  loadRuntime(new URL('research/acquisition-index.json',root).href),
@@ -48,8 +55,10 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
  if(itemGate&&sourceVersion!=='v.o2')throw Error('2.1 아이템 연구 조건만 지원합니다.');
  const staged=groups!==null;
  if(staged&&(sourceVersion!=='v.o2'||kind!=='manufacture'||!Array.isArray(groups)||groups.some(g=>!g||!Array.isArray(g.ids)||g.ids.some(id=>typeof id!=='string'||!id))))throw Error('2.1 제조 연구 단계 형식 불일치');
- const milestones=staged?groups.map(g=>({label:g.label||g.recipeId||'제조식 요구 연구',ids:unique(g.ids)})).filter(g=>g.ids.length):null;
- const goals=staged?unique(milestones.flatMap(g=>g.ids)):unique(ids),panel=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p'),output=document.createElement('div');
+ const milestones=staged?groups.map(g=>({label:g.label||g.recipeId||'제조식 요구 연구',ids:checkedResearchIds(g.ids,{label:'제조 단계 연구 요구'})})).filter(g=>g.ids.length):null;
+ const goals=staged?unique(milestones.flatMap(g=>g.ids)):checkedResearchIds(ids,{allowAbsent:kind==='manufacture'&&sourceVersion==='v.o2'});
+ if(kind==='research'&&goals.length!==1)throw Error('연구 상세는 정확히 하나의 연구 ID가 필요합니다');
+ const panel=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p'),output=document.createElement('div');
  summary.textContent=facilityGate?'시설 건설 해금까지 시간순 연구경로':kind==='research'?'초기 연구부터 시간순 연구 트리':kind==='item-general'?'아이템 일반 연구 요구까지 시간순 경로':kind==='item-buy'?'아이템 구매 연구 요구까지 시간순 경로':staged?'선택한 제조 순서의 시간순 연구경로':'제조 해금까지 시간순 연구경로';
  note.textContent=sourceVersion+' · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도'+(kind==='manufacture'?' · 제조 실행 미포함':'')+(staged?' · 하위 제조식부터 순서대로 요구 연구의 동시 활성 상태를 검사합니다. 실제 생산 및 세이브 상태와 별도입니다.':'');
  if(facilityGate)note.textContent+=' · 건설 직접 요구 연구의 동시 활성 상태만 검사합니다. 실제 완공·기지 기능·자금·재료와 시작 기지 배치는 별도입니다.';
@@ -58,7 +67,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-facility-unified-1');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=20261201-joint-gates-v41');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();
    if(facilityGate){
