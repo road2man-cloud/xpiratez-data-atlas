@@ -154,6 +154,24 @@
             "type": "research",
             "id": "STR_CAPTAIN_JACKLAZY_UP"
           }
+        },
+        {
+          "id": 7,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREASS"
+          }
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CHROMATIC_PSYCHOLOGY"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -162,8 +180,9 @@
   ],
   "candidateTargets": [
     "STR_CAPTAIN_DUMBLAZY_UP",
-    "STR_CAPTAIN_JACKLAZY_UP"
+    "STR_CAPTAIN_JACKLAZY_UP",
+    "STR_CHROMATIC_PSYCHOLOGY"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Two mutually exclusive captain research routes based on the existing canonical STR_CAPTAIN_JACKSORE_UP five-action prefix; events remain conditional. This file is input for the existing canonical ingestion, not a replay certificate."
+  "presentationNote": "Three manually derived alternative captain research routes reusing existing canonical event prefixes. The two classless alternatives use STR_CAPTAIN_JACKSORE_UP's prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate."
 }
