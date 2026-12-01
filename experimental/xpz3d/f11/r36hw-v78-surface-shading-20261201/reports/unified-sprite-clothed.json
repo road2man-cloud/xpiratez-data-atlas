@@ -1,0 +1,33 @@
+{
+  "output": "F11_V25_V78_UNIFIED_SPRITE_CLOTHED.glb",
+  "outputGitBlob": "69c420aba3e4bd97b0fab23d722a8575d19d10ce",
+  "headSource": "adf515e95640307d433d97a8c30b2f72bc7ae0e5",
+  "rigPoseSource": "10fe5ab276cc5e15ae0ac4e01b091312b7d703ab",
+  "bytes": 383200,
+  "triangles": 2486,
+  "storedVertices": 1659,
+  "joints": 63,
+  "primitives": 7,
+  "embeddedImages": 4,
+  "oldNeckTrianglesRemoved": 32,
+  "oldSkinVerticesRemoved": 184,
+  "oldSkinVerticesRemovedNote": "includes unused stored vertices as well as obsolete neck vertices",
+  "activeHeadJoints": [
+    12,
+    7
+  ],
+  "maxActiveBindDifference": 0,
+  "headBytesPreserved": true,
+  "clothTexturePreserved": true,
+  "clothGeometryPreserved": true,
+  "headAndNeckWelded": false,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "clothed": true,
+  "limitations": [
+    "Head and neck overlap rather than weld; collar contact and animated clipping remain untested.",
+    "Original pose and opaque olive training wear retained.",
+    "Triangle budget of 2100 not met.",
+    "Existing shared-head binary prefix retained, including unused former inverse-bind accessor."
+  ]
+}

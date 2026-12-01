@@ -87,3 +87,7 @@ node source/refine-sprite-hair.cjs output/F11_SHARED_HEAD_V78_SPRITE_PALETTE.glb
 ## Shared head: rigged neck adapter candidate
 
 `output/F11_SHARED_HEAD_V78_SPRITE_NECK_ADAPTER.glb` adds 40 triangles and 33 stored vertices using the V25 neck end rings, tapered middle ring and upper cap. 260 triangles, 270 vertices, 63 joints, 74,324 bytes. Existing head binary preserved. Eight intentional lower boundary edges; zero nonmanifold or inconsistent winding edges in adapter. Neck/Head weights: lower 100/0, middle 65/35, upper 0/100. Separate adapter, not welded to face. Remove old neck before assembly. Rendering and S2 untested. See `reports/shared-head-neck-adapter.json`. No new production script.
+
+## Unified sprite clothed candidate
+
+`output/F11_V25_V78_UNIFIED_SPRITE_CLOTHED.glb` replaces the older head and 32-triangle neck in the sprite-pose clothed model with the current 260-triangle shared head and rigged neck adapter. Retains opaque olive training wear, original cloth geometry, textile normal map and posed 63-joint skeleton. The active head and neck inverse bind matrices match numerically (maximum difference zero). The source head binary prefix is preserved; unused old skin vertices are removed. Total 2,486 triangles, 1,659 stored vertices, 383,200 bytes, 7 primitives, 4 embedded images. This is the preferred clothed integration candidate, not a completed NUDIST model. Head/neck welding, collar fit under animation, 2,100-triangle target and S2 import remain unresolved. See `reports/unified-sprite-clothed.json`. No new production script.
