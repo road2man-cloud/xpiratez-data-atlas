@@ -5,6 +5,7 @@
 // be conditionally collected between labs by the shared witness ledger.
 #include <algorithm>
 #include <bitset>
+#include <chrono>
 #include <deque>
 #include <functional>
 #include <iomanip>
@@ -183,7 +184,9 @@ Distances goalDistances(const Mod& mod,const RuleResearch* goal){
  }
  return ds;
 }
-void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t depth){
+void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t depth,size_t ms){
+ const auto deadline=chrono::steady_clock::now()+chrono::milliseconds(ms);
+ auto expired=[&](){return chrono::steady_clock::now()>=deadline;};
  const auto* goal=mod.rule(target);const auto ds=goalDistances(mod,goal);const size_t far=ds.size()+1;
  auto distance=[&](const RuleResearch* r){auto it=ds.find(r);return it==ds.end()?far:it->second;};
  auto priority=[&](const Node& n){
@@ -191,14 +194,25 @@ void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t 
   for(auto* r:n.world.save._discovered){auto d=distance(r);if(d<far&&!n.world.save.isResearchRuleStatusDisabled(r->name))score+=static_cast<long long>(100/(1+d)+1);}
   return static_cast<long long>(n.steps.size())*4-score;
  };
- Node start{initial,{}};size_t tried=0,totalStates=0;bool cut=false;
+ Node start{initial,{}},best=start;size_t tried=0,totalStates=0;bool cut=false;
+ // Return an actual reached snapshot, never a predicted completion set.
+ // Prefer newly active relevant research, then shorter productive paths.
+ auto gain=[&](const Node& n){
+  size_t weight=0;
+  for(auto* r:n.world.save._discovered)
+   if(!active(initial,r)&&active(n.world,r)&&r->name!="STR_UNAVAILABLE"){
+    auto d=distance(r);weight+=d<far?100/(1+d)+2:1;
+   }
+  return weight;
+ };
+ size_t bestGain=0;
  if(active(initial,goal)){result("replayed",start,0,1);return;}
  for(bool focused:{true,false}){
   size_t stop=focused?limit-limit/4:limit;
-  if(tried>=stop)continue;
+  if(tried>=stop||expired())continue;
   multimap<long long,Node> queue;queue.emplace(priority(start),start);
   map<string,size_t> seen{{key(initial),0}};totalStates++;
-  while(!queue.empty()&&tried<stop){
+  while(!queue.empty()&&tried<stop&&!expired()){
    auto it=queue.begin();Node n=std::move(it->second);queue.erase(it);
    if(seen.at(key(n.world))<n.steps.size())continue;
    if(n.steps.size()>=depth){cut=true;continue;}
@@ -212,15 +226,17 @@ void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t 
    }
    stable_sort(candidates.begin(),candidates.end(),[](const Choice& a,const Choice& b){return a.rank<b.rank;});
    for(const auto& c:candidates){
-    if(tried>=stop)break;
+    if(tried>=stop||expired())break;
     vector<size_t> order;for(size_t i=0;i<c.tickets.size();i++)order.push_back(i);
     stable_sort(order.begin(),order.end(),[&](size_t a,size_t b){return distance(c.tickets[a])<distance(c.tickets[b]);});
     for(size_t i:order){
-     if(tried>=stop)break;
+     if(tried>=stop||expired())break;
      ++tried;Node next=n;Action action;
      if(!complete(next.world,mod,c.rule,c.tickets,i,action))continue;
      next.steps.push_back(std::move(action));
      if(active(next.world,goal)){result("replayed",next,tried,totalStates);return;}
+     const auto g=gain(next);
+     if(g>bestGain||(g&&g==bestGain&&next.steps.size()<best.steps.size())){best=next;bestGain=g;}
      auto k=key(next.world);auto prev=seen.find(k);
      if(prev!=seen.end()&&prev->second<=next.steps.size())continue;
      if(prev==seen.end()){seen.emplace(std::move(k),next.steps.size());totalStates++;}
@@ -231,7 +247,7 @@ void plan(World initial,const Mod& mod,const string& target,size_t limit,size_t 
   }
   if(tried>=stop)cut=true;
  }
- result(cut?"bounded-unresolved":"subset-exhausted",start,tried,totalStates);
+ result(cut||expired()?"bounded-unresolved":"subset-exhausted",best,tried,totalStates);
 }
 }
 int main(){
@@ -263,7 +279,10 @@ int main(){
    }else if(cmd=="PLAN"){
     sealed=true;size_t limit,depth;s>>quoted(id)>>limit>>depth;
     if(!s||limit>20000||depth>128)throw runtime_error("invalid planning budget");
-    plan(world,mod,id,limit,depth);return 0;
+    size_t ms=30000;
+    s>>ws;
+    if(!s.eof()){s>>ms;if(!s||ms<1||ms>120000)throw runtime_error("invalid time budget");}
+    plan(world,mod,id,limit,depth,ms);return 0;
    }else throw runtime_error("unknown command");
    if(!s)throw runtime_error("invalid command");
    string extra;if(s>>extra)throw runtime_error("unexpected field");

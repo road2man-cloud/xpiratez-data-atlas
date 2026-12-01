@@ -30,7 +30,7 @@ function declaredRewards(rule){
  for(const item of arr(rule.spawnedItemList,'spawned item list'))items[item]=(items[item]||0)+1;
  return items;
 }
-export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply}){
+export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply,timeoutMs=120000}){
  const lines=[],known=new Set(Object.keys(rules)),assertId=id=>{if(!known.has(id))throw Error('Unindexed research '+id);return q(id);};
  const rewards=indexedResearchRewards(rules,itemSupply),acceptedRewards=new Map();
  const flag=(r,k)=>{if(r[k]!=null&&typeof r[k]!=='boolean')throw Error('Invalid boolean '+k);return Number(r[k]===true);};
@@ -53,7 +53,7 @@ export function nativeInput(rules,initial,{target,limit=3000,depth=24,itemSupply
  for(const [id,n] of Object.entries(initial.items||{}))lines.push('I '+q(id)+' '+count(n,'stock'));
  for(const f of arr(initial.baseFunctions,'initial functions'))lines.push('B '+q(f));
  for(const id of arr(initial.activeResearch,'initial ongoing'))lines.push('O '+assertId(id));
- lines.push('PLAN '+assertId(target)+' '+count(limit,'limit')+' '+count(depth,'depth'));
+ lines.push('PLAN '+assertId(target)+' '+count(limit,'limit')+' '+count(depth,'depth')+' '+Math.max(1,Math.min(120000,Math.floor(timeoutMs*0.75))));
  return lines.join('\n')+'\n';
 }
 export function runNative(binary,rules,initial,options){
@@ -83,7 +83,8 @@ export function appendNativeResearch(binary,target,data,session,{limit=1200,dept
  let accepted=false,deliveryAssumptions=0;
  try{
   const native=runNative(binary,data.researchRules,initial,{target,limit,depth,timeoutMs,itemSupply:data.itemSupply});
-  if(native.status!=='replayed'||!Array.isArray(native.steps)||!native.steps.length)return {ok:false,reason:native.status||'native-empty'};
+  const complete=native.status==='replayed';
+  if(!['replayed','bounded-unresolved','subset-exhausted'].includes(native.status)||!Array.isArray(native.steps)||!native.steps.length)return {ok:false,reason:native.status||'native-empty'};
   for(const a of native.steps){
    const actionStart=session.history().length;
    if(typeof a.id!=='string'||!data.researchRules[a.id])return {ok:false,reason:'native-action'};
@@ -107,14 +108,19 @@ export function appendNativeResearch(binary,target,data,session,{limit=1200,dept
    }
   }
   const end=nativeSnapshot(session.current());
-  if(!end||!end.researched.includes(target)||end.disabled.includes(target)||
+  if(!end||(complete&&(!end.researched.includes(target)||end.disabled.includes(target)))||
     !equal(end.researched,sorted(native.researched))||!equal(end.disabled,sorted(native.disabled))||
     !equal(end.items,stock(native.items))||!equal(end.baseFunctions,initial.baseFunctions)||
     !equal(end.activeResearch,initial.activeResearch))return {ok:false,reason:'native-state-mismatch'};
-  accepted=true;
-  return {ok:true,kind:'conditional-replayed',history:session.chronologicalHistory?.()||session.history(),
+  const route={ok:true,kind:'conditional-replayed',history:session.chronologicalHistory?.()||session.history(),
+   newlyActive:end.researched.filter(id=>!end.disabled.includes(id)&&(!initial.researched.includes(id)||initial.disabled.includes(id))),
    nativeEvidence:{engineCommit:pin,scope:'native-lab-suffix',prefixActions:start,nativeActions:native.steps.length,
     attempts:native.attempted,deliveryAssumptions,actualGameCertified:false}};
+  // Partial routes are returned only after the same final state comparison.
+  // Undo them in the caller's session; the ledger is independently reusable.
+  if(!complete)return {ok:false,reason:native.status,progress:route};
+  accepted=true;
+  return route;
  }catch(e){return {ok:false,reason:String(e?.message||e).slice(0,160)};}
  finally{if(!accepted)while(session.history().length>start)session.undo();}
 }
@@ -128,7 +134,9 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const itemSupply={SAMPLE:{exists:true,researchGrants:[{research:'GIVER',count:1}]}};
   const delivered=runNative(binary,itemRules,{}, {target:'GOAL',limit:100,depth:2,itemSupply});
   if(delivered.status!=='replayed'||delivered.steps[0]?.rewardSources?.[0]!=='GIVER'||delivered.items.SAMPLE)throw Error('Native transfer regression failed: '+JSON.stringify(delivered));
-  console.log(JSON.stringify({out,delivered}));
+  const partial=runNative(binary,{A:{cost:1},GOAL:{cost:1,dependencies:['A'],needItem:true,neededItem:'ABSENT'}},{},{target:'GOAL',limit:20,depth:3});
+  if(partial.status==='replayed'||!partial.researched.includes('A')||partial.researched.includes('GOAL'))throw Error('Native partial regression failed: '+JSON.stringify(partial));
+  console.log(JSON.stringify({out,delivered,partial}));
  }else{
   if(!binary||!mode||!arg)throw Error('usage: node bridge.mjs BINARY --smoke | BINARY TARGET INITIAL.json');
   const data=JSON.parse(gunzipSync(readFileSync(new URL('public/data/soldiers-modern-index.json.gz',root))));

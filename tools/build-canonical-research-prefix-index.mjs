@@ -462,13 +462,16 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   if(i<urgent.length)queue.push(urgent[i++]);
   for(let n=0;n<3&&j<general.length;n++)queue.push(general[j++]);
  }
- let nativeTried=0,nativeAccepted=0,nativeGrantAccepted=0;
+ let nativeTried=0,nativeAccepted=0,nativeGrantAccepted=0,nativeSalvaged=0;
+ let nativeProgress=[];
  const nativeFailures={};
  const nativeBudget=24;
  function tryNative(id,session){
   if(!nativeBinary||nativeTried>=nativeBudget||now()-started>=maxMs)return null;
   nativeTried++;
   const result=appendNativeResearch(nativeBinary,id,data,session,{limit:2400,depth:24,timeoutMs:Math.max(1,Math.min(3500,maxMs-(now()-started)))});
+  const progress=result.ok?result:result.progress;
+  if(progress?.nativeEvidence&&progress.newlyActive?.length&&nativeProgress.length<8)nativeProgress.push(progress);
   if(!result.ok){const reason=result.reason||'unknown';nativeFailures[reason]=(nativeFailures[reason]||0)+1;return null;}
   return result;
  }
@@ -484,6 +487,27 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
   return null;
  }
  let tried=0,added=0,skippedCovered=0,blockerTrials=0,blockerAccepted=0,retainedPrefixes=0,salvaged=0,chars=JSON.stringify(pack).length;
+ // Preserve full native-replayed ledgers under an actual newly active
+ // research. Never truncate a native witness or relabel the failed goal.
+ function saveNativeIntermediate(excluded){
+  for(const route of nativeProgress){
+   const steps=route.history?.map(r=>r.step);
+   if(!Array.isArray(steps)||!steps.length||steps.length>maxActions)continue;
+   if(steps.some(step=>step.type==='externalInputs'&&Object.entries(step.items||{}).some(([item,n])=>Number(n)>0&&finite(data,item))))continue;
+   const ids=route.newlyActive.filter(id=>id!==excluded&&id!=='STR_UNAVAILABLE'&&data.researchRules[id]&&!covered.has(id)&&!Object.hasOwn(rows,id));
+   ids.sort((a,b)=>Number(priorityIds.has(b))-Number(priorityIds.has(a))||a.localeCompare(b,'en'));
+   if(!ids.length)continue;
+   const id=ids[0],candidate=bindNativeCandidate(steps,route,pack);
+   if(!boundNativeEvidence(candidate,pack))continue;
+   const delta=JSON.stringify([id,candidate]).length+2;
+   if(chars+delta>maxPackChars)continue;
+   const replacement=produceResearchPrefixIndex({...pack,rows:{[id]:candidate}},data,{newSession,finite,maxActions});
+   if(!replacement.sources[0]?.targetActive)continue;
+   rows[id]=candidate;chars+=delta;added++;salvaged++;nativeSalvaged++;
+   refreshLiveReferences(id,replacement);
+  }
+  nativeProgress=[];
+ }
  function saveIntermediate(histories,excluded){
   for(const history of histories){
    if(now()-started>=maxMs||chars>=maxPackChars)break;
@@ -516,6 +540,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    blockerReasons:[...new Set([String(reason||'bounded-search').slice(0,240),...reasons])].slice(0,4),
    triedPrefixes:[...triedPrefixes].slice(-48)});
   let result;
+  nativeProgress=[];
   const progress=[];
   const rememberProgress=history=>{if(Array.isArray(history)&&history.length&&progress.length<6)progress.push(history);};
   try{
@@ -532,6 +557,8 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    if(nativeBinary&&!expired()&&nativeTried<nativeBudget){
     route=nativeFromPrefix(id,hints)||produceNativeGrantContinuation(id,data,newSession(data),tryNative,{expired:()=>nativeTried>=nativeBudget||expired(),maxTrials:2,maxActions})||tryNative(id,newSession(data));
    }
+   // Publish native progress before JS fallback so the same batch can reuse it.
+   saveNativeIntermediate(id);
    if(!route&&prior.kind==='unresolved')route=continueBlocker(hints);
    // Fresh targets can also reuse an existing source-declared gate; reserve
    // the main cold search budget by trying only one continuation first.
@@ -574,7 +601,7 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
    attempts[id]={tries,kind:'replayable',actions:steps.length};
   }catch(e){attempts[id]=remember(e?.message||e);}
  }
- return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,nativeGrantAccepted,nativeFailures,missing:missing.length};
+ return {pack:{...pack,rows,seedExpansion:{...pack.seedExpansion,schema:'ATLAS_RESEARCH_SEED_EXPANSION_V1',attempts}},tried,added,skippedCovered,liveRefs,blockerTrials,blockerAccepted,retainedPrefixes,salvaged,nativeTried,nativeAccepted,nativeGrantAccepted,nativeSalvaged,nativeFailures,missing:missing.length};
 }
 
 // Import existing forward-producer results into the same canonical site pack.
@@ -1116,7 +1143,7 @@ async function main(){
  const out=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('soldiers/modern/precomputed-research-seeds-v10.js',base));
  const text='// Canonical seed routes; replay every action before use.\nexport const RESEARCH_SEED_PACK='+JSON.stringify({...pack,prefixIndex})+';\n';
  writeFileSync(out+'.tmp',text,'utf8');renameSync(out+'.tmp',out);
- console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
+ console.log(JSON.stringify({recovered:recovered.stats,compactedBefore:initialCompaction.stats,compactedRecovered:recoveredCompaction.stats,imported:imported.stats,careerImported:career.stats,supplyImproved:quality.stats,nativeMigration:migration.stats,compactedAfter:finalCompaction.stats,productionTargets:targets.length,expanded:expanded.added,attempted:expanded.tried,skippedCovered:expanded.skippedCovered,liveRefs:expanded.liveRefs,retainedPrefixes:expanded.retainedPrefixes,salvaged:expanded.salvaged,packCharBudget:CANONICAL_RESEARCH_PACK_CHAR_BUDGET,blockerTrials:expanded.blockerTrials,blockerAccepted:expanded.blockerAccepted,nativeTried:expanded.nativeTried,nativeAccepted:expanded.nativeAccepted,nativeGrantAccepted:expanded.nativeGrantAccepted,nativeSalvaged:expanded.nativeSalvaged,nativeFailures:expanded.nativeFailures,missingBefore:expanded.missing,sourceRows:prefixIndex.sourceRows,targets:Object.keys(prefixIndex.rows).length,
   references:Object.values(prefixIndex.rows).reduce((n,v)=>n+v.length,0),replayStats:prefixIndex.replayStats,sources:prefixIndex.sources},null,2));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
