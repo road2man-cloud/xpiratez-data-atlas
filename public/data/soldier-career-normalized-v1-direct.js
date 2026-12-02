@@ -2795,6 +2795,39 @@ export const directCareerRows = {
         "source": "STR_HUMAN_FEMALE_4",
         "research": "STR_SHOTGUN_PA",
         "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_GOVT_ROGUE_OFFICER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_DOOM_HUMAN_AUTOPSY",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -3898,11 +3931,11 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 492,
+      "replayedActions": 497,
       "conditionalReplay": true,
-      "discoveredResearchCount": 607,
+      "discoveredResearchCount": 610,
       "originalActiveResearchLost": 0,
-      "pendingFree": false,
+      "pendingFree": true,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
       "calendarVerified": false,
       "scoreVerified": false,
@@ -4267,141 +4300,15 @@ export const directCareerRows = {
         "finalAdmission": false
       },
       "latestForwardExtension": {
-        "baseActions": 392,
-        "addedActions": 100,
-        "replayedActions": 492,
-        "priorDiscovered": 478,
-        "discoveredResearchCount": 607,
+        "baseActions": 492,
+        "addedActions": 5,
+        "replayedActions": 497,
+        "priorDiscovered": 607,
+        "discoveredResearchCount": 610,
         "newResearch": [
-          "ARMORED_CAR_ARMOR",
-          "ARMOR_BRUTE_SAILOR",
-          "ARMOR_PIRATE_CIV",
-          "AUX_BAD_TOUCH",
-          "AUX_GOOD_TOUCH",
-          "AUX_SMALL_SHIELD",
-          "BANDIT_ARMOR_P3",
-          "BANDIT_ARMOR_P9",
-          "CIVILIAN_DORF",
-          "CIVILIAN_MUT_3",
-          "CIVILIAN_MUT_4",
-          "CIVILIAN_MUT_5",
-          "CIVILIAN_MUT_7",
-          "CIV_ARMOR_DORF",
-          "CIV_ARMOR_F1",
-          "CIV_ARMOR_LOKNAR_2",
-          "CIV_ARMOR_M1",
-          "CIV_ARMOR_MUT_3",
-          "CIV_ARMOR_MUT_4",
-          "CIV_ARMOR_MUT_5",
-          "CIV_ARMOR_MUT_7",
-          "CIV_ARMOR_TRIBAL",
-          "FEMALE_CIVILIAN",
-          "GOVT_ARMOR_P10",
-          "GOVT_ARMOR_P5",
-          "HOE_ARMOR_P1",
-          "HUMAN_ARMOR_F11",
-          "HUMAN_ARMOR_F12",
-          "HUMAN_ARMOR_F4",
-          "HUMAN_ARMOR_F7",
-          "HUMAN_ARMOR_F8",
-          "HUMAN_ARMOR_M10",
-          "HUMAN_ARMOR_M14",
-          "HUMAN_ARMOR_M5",
-          "HUMAN_ARMOR_M6",
-          "HUMAN_ARMOR_M9",
-          "MALE_CIVILIAN",
-          "MEGAPOL_ARMOR_P0",
-          "OGRE_KONVIKT_ARMOR",
-          "RCF_TROOPER_ARMOR",
-          "RCF_VETERAN_ARMOR",
-          "RETICULAN_ARMOR_P1",
-          "SMUGGLER_ARMOR_P1",
-          "SMUGGLER_ARMOR_P2",
-          "SOLDIER_ARMOR_P3",
-          "STR_APPLE",
-          "STR_ARCANE_BOOK",
-          "STR_BANDIT",
-          "STR_BANDIT_BOY",
-          "STR_BANDIT_DRIFTER",
-          "STR_BARREL_BOMB",
-          "STR_BRIEFCASE",
-          "STR_BUCKSHOT_HV",
-          "STR_CAR_CORPSE",
-          "STR_CHITIN_KNIFE",
-          "STR_CIVILIAN_TRIBAL",
-          "STR_DB_SHOTGUN",
-          "STR_ECLIPSE_INTERCEPTOR",
-          "STR_EGYPT",
-          "STR_ESOTERICA_PLUS",
-          "STR_FLAK_TOWER_PREQ",
-          "STR_GOVT_EXTERMINATOR",
-          "STR_GOVT_MP",
-          "STR_GOVT_ROGUE_COLONEL",
-          "STR_GRENADE",
-          "STR_HIDDEN_DESIRES_PREQ",
-          "STR_HUMAN_CITY_GIRL",
-          "STR_HUMAN_FATMAN",
-          "STR_HUMAN_FEMALE_4",
-          "STR_HUMAN_GOLDEN_BOY",
-          "STR_HUMAN_HOE",
-          "STR_HUMAN_LABOURER",
-          "STR_HUMAN_LABOURER_FEM",
-          "STR_HUMAN_MASTER",
-          "STR_HUMAN_NOBLEWOMAN",
-          "STR_HUMAN_SHARP_GIRL",
-          "STR_HUMAN_SHARP_GUY",
-          "STR_INCENDIARY_GRENADE",
-          "STR_ITALY",
-          "STR_JETFIGHTER_LOOTED",
-          "STR_LIFTER",
-          "STR_LINGERIE",
-          "STR_LMG2_VV",
-          "STR_LOBSTERMAN_HIDE",
-          "STR_LOKNAR_SLAYER_ARMOR",
-          "STR_LOKNAR_SLAYER_S_UC",
-          "STR_MACHINEGUN_LIGHT",
-          "STR_MEGAPOL",
-          "STR_MEGAPOL_WOLFMAN",
-          "STR_MISSION_SUPERVISION",
-          "STR_MISSION_SWAY_GOVT",
-          "STR_MONSTER_EYE",
-          "STR_MUTANT_ALLIANCE_LORE",
-          "STR_NEKOMIMI",
-          "STR_NUNITY",
-          "STR_OGRE_GNOME_RESONANCE_PREQ",
-          "STR_OGRE_KONVIKT",
-          "STR_OGRE_RECRUITMENT_PREQ",
-          "STR_ONSEN_PREQ",
-          "STR_ORE",
-          "STR_PEREGRINES",
-          "STR_PINUP_132",
-          "STR_PIRATEZ_COOKING",
-          "STR_PSI_LAB",
-          "STR_PSI_LAB_PREQ",
-          "STR_RCF_TROOPER",
-          "STR_RCF_VETERAN",
-          "STR_RETICULAN",
-          "STR_RET_HYBRID",
-          "STR_ROYAL_GUARD",
-          "STR_SHOTGUNS_SUMMARY",
-          "STR_SHOTGUN_PA",
-          "STR_SHROOM_BAG",
-          "STR_SHROOM_RED",
-          "STR_SHROOM_WHITE",
-          "STR_SILVER_BAR",
-          "STR_SMUGGLED_ELECTRONICS",
-          "STR_SMUGGLER_CATGIRL",
-          "STR_SMUGGLER_GOON",
-          "STR_STICK_BOMB",
-          "STR_TAKE_ME_TO_YOUR_DEALER",
-          "STR_TECHNOCRACY",
-          "STR_THEBAN_CLONE",
-          "STR_UFO_POWER_SOURCE",
-          "STR_VESSEL_RUSTFIGHTER3",
-          "STR_VIP_020",
-          "STR_WAR_BIKE_ADVANCE",
-          "STR_WENCH_OUTFIT",
-          "THEBAN_CLONE_ARMOR"
+          "GOVT_ARMOR_P11",
+          "STR_DOOM_HUMAN_AUTOPSY",
+          "STR_GOVT_ROGUE_OFFICER"
         ],
         "goalResearch": [
           {
@@ -4431,7 +4338,7 @@ export const directCareerRows = {
         ],
         "newExternalItemGrants": 0,
         "originalActiveResearchLost": 0,
-        "pendingFree": false,
+        "pendingFree": true,
         "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
         "sourceGzipBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
         "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
@@ -4441,7 +4348,7 @@ export const directCareerRows = {
         "finalAdmission": false,
         "checkpointRestoreVerified": true,
         "fullPrefixReplayedThisBatch": false,
-        "selection": "goal-ancestor priority, direct ready lab, indexed grants and receipts, no new external input"
+        "selection": "goal prerequisite priority; existing forward-core append; no new external input"
       },
       "forwardExtensionHistory": [
         {
@@ -4680,12 +4587,63 @@ export const directCareerRows = {
           "finalAdmission": false,
           "checkpointRestoreVerified": true,
           "fullPrefixReplayedThisBatch": false
+        },
+        {
+          "baseActions": 492,
+          "addedActions": 5,
+          "replayedActions": 497,
+          "priorDiscovered": 607,
+          "discoveredResearchCount": 610,
+          "newResearch": [
+            "GOVT_ARMOR_P11",
+            "STR_DOOM_HUMAN_AUTOPSY",
+            "STR_GOVT_ROGUE_OFFICER"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "pendingFree": true,
+          "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+          "sourceGzipBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+          "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+          "replayModules": 15,
+          "originalLedgerAdmissionVerified": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "checkpointRestoreVerified": true,
+          "fullPrefixReplayedThisBatch": false,
+          "selection": "goal prerequisite priority; existing forward-core append; no new external input"
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "a222073149cf636edf307701b042a307760b5e56",
-        "actionCount": 492,
+        "baseCommit": "75470eef96e1bb2282735f62fcd702b1a31d9377",
+        "actionCount": 497,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -4782,14 +4740,11 @@ export const directCareerRows = {
               "type": "eventResearch",
               "event": "STR_GOLD_AT_SEANS_NEW_FACES",
               "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_FEMALE_4",
+              "research": "STR_GOVT_AGENT",
               "assumeOutcome": true
             },
             "trace": {
-              "added": [
-                "HUMAN_ARMOR_F4",
-                "STR_HUMAN_FEMALE_4"
-              ],
+              "added": [],
               "removed": [],
               "closed": [],
               "reopened": [],
@@ -4799,9 +4754,7 @@ export const directCareerRows = {
                 "월간 이벤트 가중치 추첨에서 선택되어야 함",
                 "이벤트 실행 및 연구 지급 추첨 결과를 가정",
                 "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_F4 ← STR_HUMAN_FEMALE_4",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_NUNITY, STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_ITALY, STR_CHILE, STR_TECHNOCRACY, STR_EGYPT, STR_TURAN, STR_GARLIC, STR_MEDALLION, STR_EVIL_GRASS, STR_REVOLVER, STR_DB_SHOTGUN, STR_SHOTGUN_PA, STR_WINCHESTER, STR_GRENADE, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_PRIZE_FREAK_001, STR_GRAVBALL_LEAGUE, STR_SENSOVISION, STR_PINUP_034, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_087, STR_PINUP_132, STR_PINUP_163"
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_GOVT_ROGUE_OFFICER, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
               ]
             },
             "items": {},
@@ -4816,20 +4769,23 @@ export const directCareerRows = {
           {
             "step": {
               "type": "freeResearch",
-              "source": "STR_HUMAN_FEMALE_4",
-              "research": "STR_TECHNOCRACY",
+              "source": "STR_GOVT_AGENT",
+              "research": "STR_GOVT_ROGUE_OFFICER",
               "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_TECHNOCRACY"
+                "GOVT_ARMOR_P11",
+                "STR_GOVT_ROGUE_OFFICER"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "무료 연구 무작위 선택 STR_TECHNOCRACY을 가정 · 추첨권 1/44"
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P11 ← STR_GOVT_ROGUE_OFFICER",
+                "무료 연구 무작위 선택 STR_GOVT_ROGUE_OFFICER을 가정 · 추첨권 1/69"
               ]
             },
             "items": {},
@@ -4844,15 +4800,11 @@ export const directCareerRows = {
               "type": "eventResearch",
               "event": "STR_GOLD_AT_SEANS_NEW_FACES",
               "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_MASTER",
+              "research": "STR_GOVT_AGENT",
               "assumeOutcome": true
             },
             "trace": {
-              "added": [
-                "HUMAN_ARMOR_M10",
-                "STR_HUMAN_MASTER",
-                "STR_PSI_LAB_PREQ"
-              ],
+              "added": [],
               "removed": [],
               "closed": [],
               "reopened": [],
@@ -4862,10 +4814,7 @@ export const directCareerRows = {
                 "월간 이벤트 가중치 추첨에서 선택되어야 함",
                 "이벤트 실행 및 연구 지급 추첨 결과를 가정",
                 "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_M10 ← STR_HUMAN_MASTER",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_PSI_LAB_PREQ ← STR_HUMAN_MASTER",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_MARSEC, STR_JILLSVILLE, STR_NCR, STR_USA, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_UK, STR_LATIN_EMPIRE, STR_ITALY, STR_MISSION_SWAY_GOVT, STR_ALIEN_RETALIATION, STR_MISSION_PASSENGER, STR_MISSION_SUPERVISION, STR_ART_PIECE, STR_ALIEN_ENTERTAINMENT, STR_MIND_PROBE, STR_TREASURE_BAG, STR_TREASURE_CHEST, STR_RING, STR_BLUE_GEM, STR_YELLOW_GEM, STR_RED_GEM, STR_GREEN_GEM, STR_DIAMOND, STR_SAFE, STR_JADE_URN, STR_ARCANE_BOOK, STR_HUMAN_SOLDIER_COMMANDO, STR_CHURCH_LEADER, STR_NAZI_LEADER, STR_MASTERS_CANE, STR_LONGEVITY_SERUM, STR_SILVER_BAR, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_MONSTER_TEETH, STR_MONSTER_EYE, STR_VAMPIRE_BLOOD, STR_BLACK_CAT, STR_NINJA, STR_NEKOMIMI, STR_PEREGRINES, STR_ANIMATRONS, STR_ERIDIAN, STR_NUBIRAN, STR_CEREBRALA, STR_TOGUA, STR_DEEP_ONE, STR_AQUATOID, STR_THE_SILENCE, STR_APOCALYPSE_CULT, STR_DOOM_HUMAN_AUTOPSY, STR_BRIEFCASE, STR_LOOTBOX_ARCANE, STR_NEURAL_SCANNER, STR_SENSOSPHERE, STR_RETEGES, STR_DATA_ENCRYPTION, STR_DISRUPTOR_MYSTICISM, STR_ALIEN_ABDUCTION_PIR, STR_VESSEL_PROBE, STR_PINK_DESERTS, STR_STAR_GODDESSES, STR_ROBOTIC_SPIDERS, STR_ROBOT_MAID, STR_STAR_GOD_MOTHERSHIP, STR_SECRET_SOCIETIES, STR_HISTORY_001, STR_HISTORY_002, STR_HISTORY_003, STR_HISTORY_004, STR_HISTORY_005, STR_HISTORY_006, STR_HISTORY_007, STR_HISTORY_008, STR_HISTORY_009, STR_HISTORY_010, STR_HISTORY_011, STR_HISTORY_016, STR_HISTORY_019, STR_PINUP_035, STR_PINUP_041, STR_PINUP_081, STR_PINUP_084, STR_PINUP_089, STR_PINUP_097, STR_PINUP_101, STR_PINUP_114, STR_PINUP_115, STR_PINUP_117, STR_PINUP_120, STR_PINUP_125, STR_PINUP_133, STR_PINUP_140, STR_PINUP_161, STR_VIP_010"
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
               ]
             },
             "items": {},
@@ -4880,139 +4829,20 @@ export const directCareerRows = {
           {
             "step": {
               "type": "freeResearch",
-              "source": "STR_HUMAN_MASTER",
-              "research": "STR_BRIEFCASE",
+              "source": "STR_GOVT_AGENT",
+              "research": "STR_DOOM_HUMAN_AUTOPSY",
               "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_BRIEFCASE"
+                "STR_DOOM_HUMAN_AUTOPSY"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "무료 연구 무작위 선택 STR_BRIEFCASE을 가정 · 추첨권 1/100"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_PSI_LAB"
-            },
-            "trace": {
-              "added": [
-                "STR_PSI_LAB"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
-              "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
-              "research": "STR_CIVILIAN_TRIBAL",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIV_ARMOR_TRIBAL",
-                "STR_CIVILIAN_TRIBAL"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 50%의 무작위 통과 필요",
-                "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
-                "기지 국가 부재 상태 미확인: STR_BRAZIL",
-                "기지 국가 부재 상태 미확인: STR_CHILE",
-                "기지 국가 부재 상태 미확인: STR_VENEZUELA",
-                "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_TRIBAL ← STR_CIVILIAN_TRIBAL",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_APPLE, STR_EVIL_GRASS, STR_PINK_DESERTS, STR_MUTANT_EGG, STR_SHROOM_RED, STR_SHROOM_WHITE, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_LUXURY_FUR, STR_MONSTER_EYE, STR_MONSTER_TEETH, STR_LOBSTERMAN_HIDE, STR_BLOOD_DOG_TERRORIST, STR_GIANTSPIDER_TERRORIST, STR_CHUPACABRA_TERRORIST, STR_GIANT_BEETLE_TERRORIST, STR_GIANT_RAT_TERRORIST, STR_SHAMBLER_TERRORIST, STR_REAPER_TERRORIST, STR_BULLFROG_TERRORIST, STR_RYBA_CORPSE, STR_KRAB_CORPSE, STR_DEEP_ONE, STR_PINUP_075, STR_PINUP_114, STR_PINUP_115, STR_PINUP_144, STR_PINUP_147, STR_POETRY_003"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_SOUTH_AMERICA_MEDITATION_EVENT": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_CIVILIAN_TRIBAL",
-              "research": "STR_LOBSTERMAN_HIDE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_CHITIN_KNIFE",
-                "STR_LOBSTERMAN_HIDE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_CHITIN_KNIFE ← STR_LOBSTERMAN_HIDE",
-                "무료 연구 무작위 선택 STR_LOBSTERMAN_HIDE을 가정 · 추첨권 1/29"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_LOKNAR_SLAYER_ARMOR"
-            },
-            "trace": {
-              "added": [
-                "AUX_SMALL_SHIELD",
-                "STR_LOKNAR_SLAYER_ARMOR",
-                "STR_LOKNAR_SLAYER_S_UC"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): AUX_SMALL_SHIELD ← STR_LOKNAR_SLAYER_ARMOR",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_LOKNAR_SLAYER_S_UC ← STR_LOKNAR_SLAYER_ARMOR"
+                "무료 연구 무작위 선택 STR_DOOM_HUMAN_AUTOPSY을 가정 · 추첨권 1/68"
               ]
             },
             "items": {},
@@ -5027,14 +4857,11 @@ export const directCareerRows = {
               "type": "eventResearch",
               "event": "STR_GOLD_AT_SEANS_NEW_FACES",
               "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_CITY_GIRL",
+              "research": "STR_GOVT_AGENT",
               "assumeOutcome": true
             },
             "trace": {
-              "added": [
-                "HUMAN_ARMOR_F8",
-                "STR_HUMAN_CITY_GIRL"
-              ],
+              "added": [],
               "removed": [],
               "closed": [],
               "reopened": [],
@@ -5044,2564 +4871,13 @@ export const directCareerRows = {
                 "월간 이벤트 가중치 추첨에서 선택되어야 함",
                 "이벤트 실행 및 연구 지급 추첨 결과를 가정",
                 "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_F8 ← STR_HUMAN_CITY_GIRL",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_NUNITY, STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_AUSTRALIA, STR_RUSSIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_ITALY, STR_CHILE, STR_ALIEN_RESEARCH, STR_ALIEN_ABDUCTION, STR_ALIEN_RETALIATION, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_SUPERVISION, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_TROLLETARIAT, STR_RING, STR_MEDALLION, STR_SAFE, STR_YELLOW_GEM, STR_BLUE_GEM, STR_GREEN_GEM, STR_TREASURE_BAG, STR_TREASURE_CHEST, STR_LINGERIE, STR_PISTOL_LT, STR_PISTOL_BM, STR_TEC9, STR_SMG, STR_PEREGRINES, STR_VESSEL_BANDIT_WASP, STR_PRIZE_FREAK_001, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_034, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_135, STR_PINUP_163"
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
               ]
             },
             "items": {},
             "events": {
               "STR_GOLD_AT_SEANS_NEW_FACES": 1
             },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_CITY_GIRL",
-              "research": "STR_MISSION_SUPERVISION",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MISSION_SUPERVISION"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_MISSION_SUPERVISION을 가정 · 추첨권 1/54"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_SHARP_GUY",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_M9",
-                "STR_HUMAN_SHARP_GUY"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_M9 ← STR_HUMAN_SHARP_GUY",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_ITALY, STR_CHILE, STR_ALIEN_RESEARCH, STR_ALIEN_ABDUCTION, STR_MISSION_SWAY_GOVT, STR_ALIEN_RETALIATION, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_ART_PIECE, STR_KALTES_KLARES, STR_FUNGO, STR_RING, STR_SAFE, STR_DOLLAR_BRIEFCASE, STR_BLUE_GEM, STR_LINGERIE, STR_SNUBBY, STR_PISTOL_BM, STR_SMG, STR_PISTOL, STR_HEAVY_PISTOL, STR_LASER_PISTOL_MINI, STR_SPORTS_RIFLE, STR_DEEP_ONE, STR_PEREGRINES, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_BANDIT_COBRA, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_132, STR_PINUP_133, STR_PINUP_135, STR_PINUP_147, STR_PINUP_151, STR_PINUP_154, STR_PINUP_156"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_SHARP_GUY",
-              "research": "STR_MISSION_SWAY_GOVT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MISSION_SWAY_GOVT"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_MISSION_SWAY_GOVT을 가정 · 추첨권 1/61"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_BANDIT_DRIFTER",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "BANDIT_ARMOR_P3",
-                "STR_BANDIT",
-                "STR_BANDIT_DRIFTER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): BANDIT_ARMOR_P3 ← STR_BANDIT_DRIFTER",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_BANDIT ← STR_BANDIT_DRIFTER",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MISSION_SMUGGLING, STR_POSTRAPTURE, STR_MEGAPOL, STR_RUSTY_BLADE, STR_PISTOL, STR_MAUSER, STR_PISTOL_BM, STR_OLD_MAGNUM, STR_MAGNUM, STR_TOMMYGUN, STR_SHOTGUN, STR_SHOTGUN_PA, STR_VARMINT_RIFLE, STR_OLD_RIFLE, STR_EVIL_GRASS, STR_MEGASCORPION_POISON, STR_CHUPACABRA_TERRORIST, STR_GIANTSPIDER_TERRORIST, STR_GIANT_BEETLE_TERRORIST, STR_GIANT_RAT_TERRORIST, STR_FLINTLOCK_BALLS_G, STR_LOOTBOX_PREPPER, STR_MUTANT_EGG, STR_SHROOM_RED, STR_MONSTER_EYE, STR_PEREGRINES, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_3, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MYTH_100, STR_PINUP_061, STR_PINUP_072, STR_PINUP_144, STR_PINUP_147, STR_PINUP_154, STR_PINUP_163, STR_PINUP_164, STR_PINUP_165, FIELD_GUN_ARMOR, STR_RED_BARON_INTERCEPTOR, STR_HURICANE_INTERCEPTOR, STR_VESSEL_PROBE, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_BANDIT_ZEPP, STR_VESSEL_BANDIT_WASP, STR_VESSEL_CRASHPLANE, STR_VESSEL_MILCONVOY, STR_VESSEL_GHOUL_CRAWLER_BLUEPRINT"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_BANDIT_DRIFTER",
-              "research": "STR_MONSTER_EYE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MONSTER_EYE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_MONSTER_EYE을 가정 · 추첨권 1/56"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_NOBLEWOMAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_F11",
-                "STR_HIDDEN_DESIRES_PREQ",
-                "STR_HUMAN_NOBLEWOMAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_F11 ← STR_HUMAN_NOBLEWOMAN",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HIDDEN_DESIRES_PREQ ← STR_HUMAN_NOBLEWOMAN",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_ITALY, STR_INDIA, STR_USA, STR_MARSEC, STR_SWORD_MDV, STR_DB_SHOTGUN, STR_SPORTS_RIFLE, STR_ARCANE_BOOK, STR_ALIEN_ENTERTAINMENT, STR_MIND_PROBE, STR_VAMPIRE_BLOOD, STR_LINGERIE, STR_NIGHTGOWN_UC, STR_MEDALLION, STR_RING, STR_CROWN, STR_GOLDEN_CROSS, STR_GOLDEN_CUP, STR_ANKH, STR_CRYSTAL_SKULL, STR_TREASURE_BAG, STR_TREASURE_CHEST, STR_SILVER_BAR, STR_BLUE_GEM, STR_YELLOW_GEM, STR_RED_GEM, STR_GREEN_GEM, STR_DIAMOND, STR_SAKE, STR_ART_PIECE, STR_LONGEVITY_SERUM, STR_LASER_PISTOL_MINI, STR_NINJA, STR_APOCALYPSE_CULT, STR_DOOM_HUMAN_AUTOPSY, GHOST_0_ARMOR, STR_LOOTBOX_ARCANE, STR_BLACK_CAT, STR_SENSOSPHERE, STR_RETEGES, STR_DISRUPTOR_MYSTICISM, STR_SLAVE_MAID, STR_SLAVE_BRUTE, STR_SLAVE_SKILLED, STR_SLAVE_MANAGER, STR_PINK_DESERTS, STR_ROBOTIC_SPIDERS, STR_ROBOT_MAID, STR_NEKOMIMI, STR_PEREGRINES, STR_GOLDEN_GUNS, STR_SECRET_SOCIETIES, STR_HISTORY_001, STR_HISTORY_002, STR_HISTORY_003, STR_HISTORY_004, STR_HISTORY_005, STR_HISTORY_006, STR_HISTORY_007, STR_HISTORY_008, STR_HISTORY_009, STR_HISTORY_010, STR_HISTORY_011, STR_HISTORY_016, STR_HISTORY_019, STR_PINUP_035, STR_PINUP_041, STR_PINUP_069, STR_PINUP_081, STR_PINUP_084, STR_PINUP_089, STR_PINUP_097, STR_PINUP_100, STR_PINUP_101, STR_PINUP_114, STR_PINUP_115, STR_PINUP_117, STR_PINUP_120, STR_PINUP_124, STR_PINUP_125, STR_PINUP_130, STR_PINUP_133, STR_PINUP_140, STR_PINUP_149, STR_VIP_005, STR_VIP_010"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_NOBLEWOMAN",
-              "research": "STR_ARCANE_BOOK",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_ARCANE_BOOK",
-                "STR_ESOTERICA_PLUS"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_ESOTERICA_PLUS ← STR_ARCANE_BOOK",
-                "무료 연구 무작위 선택 STR_ARCANE_BOOK을 가정 · 추첨권 1/86"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_RET_HYBRID",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "RETICULAN_ARMOR_P1",
-                "STR_RETICULAN",
-                "STR_RET_HYBRID"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): RETICULAN_ARMOR_P1 ← STR_RET_HYBRID",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_RETICULAN ← STR_RET_HYBRID",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_NUNITY, STR_POSTRAPTURE, STR_RETICULAN_CORPSE, STR_MAGNUM, STR_PISTOL, STR_REVOLVER, STR_REVOLVER_POLICE, STR_HEAVY_PISTOL, STR_LASER_PISTOL_MINI, STR_TEC9, STR_MINI_SMG, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_OLD_RIFLE, STR_SNIPER_RIFLE, STR_VARMINT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_BATTLE_RIFLE, STR_INFANTRY_RIFLE, STR_RIFLE_AK, STR_RIFLE_M16, STR_DRAGOON_RIFLE, STR_HUNTING_LASER, STR_MP, STR_SAW, STR_LMG, STR_MACHINEGUN_LIGHT, STR_ACID_GRENADE, STR_RETICULAN_ELECTROGUN, STR_RETICULAN_LASER_PISTOL, STR_RETICULAN_LASER_GUN, STR_RETICULAN_PLASMA_GUN, STR_FLINTLOCK_BALLS_G, STR_SHROOM_RED, STR_DEEP_ONE, STR_AQUATOID, STR_LIFTER, STR_VESSEL_POL_PATROL, STR_PEASANT_BONDAGE_GEAR_UC, STR_PINUP_068, STR_PINUP_122, STR_PINUP_135, STR_PINUP_154, STR_PINUP_163, STR_VIP_007"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_RET_HYBRID",
-              "research": "STR_LIFTER",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_LIFTER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_LIFTER을 가정 · 추첨권 1/46"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_SMUGGLER_CATGIRL",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "SMUGGLER_ARMOR_P2",
-                "STR_SMUGGLER_CATGIRL"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): SMUGGLER_ARMOR_P2 ← STR_SMUGGLER_CATGIRL",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_NEKO_STS, STR_MRSHAN_PISTOL, STR_MRSHAN_SHOTGUN, STR_MISSION_SMUGGLING, STR_SLAVE_MAID, STR_SLAVE_BRUTE, STR_SLAVE_SKILLED, STR_SLAVE_MANAGER, STR_SLAVE_MAGICAL, STR_KATANA, STR_THROWING_STARS, STR_FUSO_KNIVES, STR_CAT_PAWS, STR_MEIDO_OUTFIT, STR_YELLOW_GEM, STR_BLUE_GEM, STR_GREEN_GEM, STR_RED_GEM, STR_DIAMOND, STR_TREASURE_BAG, STR_TREASURE_CHEST, STR_LOOTBOX_SMUGGLER, STR_SILVER_BAR, STR_NINJA, STR_PEREGRINES, STR_GOLDEN_GUNS, STR_SPACE_JUNKERS, STR_RODELHIA, STR_RIMRIDERS, STR_ANIMATRONS, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_CEREBRALA, STR_TOGUA, STR_ERIDIAN, STR_NUBIRAN, STR_ALIEN_ABDUCTION_PIR, STR_SMUGGLED_ELECTRONICS, STR_PARADISE_WORLDS, STR_THE_SILENCE, STR_GRAVBALL_LEAGUE, STR_WAY_OF_PAIN, STR_WAY_OF_DEATH, STR_WAY_OF_CLAW, STR_WAY_OF_SHADOW, STR_WAY_OF_SUNLIGHT, STR_WAY_OF_BEAST, STR_WAY_OF_MISSED_STRIKE, STR_NEKOMIMI_GUNSHIP, STR_NEKOMIMI_BATTLESHIP, STR_PINUP_069, STR_PINUP_087, STR_PINUP_113, STR_PINUP_118, STR_PINUP_122, STR_PINUP_130, STR_PINUP_133, STR_PINUP_134, STR_PINUP_137, STR_PINUP_147, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_VIP_007, STR_VIP_020, STR_VIP_021, STR_VIP_022"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SMUGGLER_CATGIRL",
-              "research": "STR_SILVER_BAR",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_SILVER_BAR"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_SILVER_BAR을 가정 · 추첨권 1/71"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_NEKOMIMI"
-            },
-            "trace": {
-              "added": [
-                "STR_NEKOMIMI"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_PEREGRINES"
-            },
-            "trace": {
-              "added": [
-                "STR_PEREGRINES"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_MP",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "GOVT_ARMOR_P5",
-                "STR_GOVT_MP"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P5 ← STR_GOVT_MP",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_BATON, STR_MAGNUM, STR_PISTOL, STR_REVOLVER_POLICE, STR_HEAVY_PISTOL, STR_COMMANDO_PISTOL, STR_GOVT_MAGNUM, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_RIFLE, STR_MINI_SMG, STR_MP, STR_SHOTGUN_PA, STR_RIMRIDERS, STR_RIOT_GRENADE, STR_POLICE_SHIELD, STR_LOOTBOX_PREPPER, STR_GRAVBALL_LEAGUE, TRUCK_TURRET_14MM_ARMOR, STR_PINUP_090, STR_PINUP_100, STR_PINUP_114, STR_PINUP_115, STR_PINUP_133, STR_PINUP_154, STR_PINUP_162, STR_PINUP_164, STR_PINUP_165, STR_SENSOVISION, STR_NUNITY, STR_TROLLETARIAT, STR_FROG_INTERCEPTOR, STR_ECLIPSE_INTERCEPTOR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_WASP, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_GOVT_MP",
-              "research": "STR_ECLIPSE_INTERCEPTOR",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_ECLIPSE_INTERCEPTOR",
-                "STR_JETFIGHTER_LOOTED"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_JETFIGHTER_LOOTED ← STR_ECLIPSE_INTERCEPTOR",
-                "무료 연구 무작위 선택 STR_ECLIPSE_INTERCEPTOR을 가정 · 추첨권 1/39"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_FATMAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_M5",
-                "STR_HUMAN_FATMAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_M5 ← STR_HUMAN_FATMAN",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_ITALY, STR_CHILE, STR_EGYPT, STR_TURAN, STR_KALTES_KLARES, STR_FUNGO, STR_SAFE, STR_RING, STR_YELLOW_GEM, STR_BLUE_GEM, STR_MUTANT_EGG, STR_NUBIRAN, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_144, STR_PINUP_163"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_FATMAN",
-              "research": "STR_ITALY",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_ITALY",
-                "STR_ONSEN_PREQ"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_ONSEN_PREQ ← STR_ITALY",
-                "무료 연구 무작위 선택 STR_ITALY을 가정 · 추첨권 1/38"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_HOE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HOE_ARMOR_P1",
-                "STR_HUMAN_HOE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HOE_ARMOR_P1 ← STR_HUMAN_HOE",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_INDONESIA, STR_KALTES_KLARES, STR_FUNGO, STR_RING, STR_MEDALLION, STR_DIAMOND, STR_LINGERIE, AUX_BAD_TOUCH, STR_SLAVE_MAID, STR_GARLIC, STR_NINJA, STR_VESSEL_POL_PATROL, STR_SENSOVISION, MALE_CIVILIAN, CIVILIAN_MUT_3, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_PINUP_034, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_133, STR_PINUP_100, STR_PINUP_145, STR_PINUP_144, STR_PINUP_154, STR_PINUP_163, STR_VIP_020"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_HOE",
-              "research": "STR_LINGERIE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_LINGERIE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_LINGERIE을 가정 · 추첨권 1/30"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_WENCH_OUTFIT"
-            },
-            "trace": {
-              "added": [
-                "AUX_BAD_TOUCH",
-                "AUX_GOOD_TOUCH",
-                "STR_WENCH_OUTFIT"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): AUX_BAD_TOUCH ← STR_WENCH_OUTFIT",
-                "조건부 자동 연구 큐(엔진 실행 미검증): AUX_GOOD_TOUCH ← STR_WENCH_OUTFIT"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_LABOURER",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_M6",
-                "STR_HUMAN_LABOURER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_M6 ← STR_HUMAN_LABOURER",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MISSION_MINING, STR_MISSION_RAID, STR_ALIEN_SUPPLY, STR_ALIEN_RESEARCH, STR_TROLLETARIAT, STR_ORE, STR_YELLOW_GEM, STR_RED_GEM, STR_DIAMOND, STR_EVIL_GRASS, STR_DEEP_ONE, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_036, STR_PINUP_038, STR_PINUP_057, STR_PINUP_068, STR_PINUP_072, STR_PINUP_074, STR_PINUP_076, STR_PINUP_109, STR_PINUP_112, STR_PINUP_118, STR_PINUP_132, STR_PINUP_145, STR_PINUP_146, STR_PINUP_151, STR_POETRY_003"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_LABOURER",
-              "research": "STR_ORE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_ORE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_ORE을 가정 · 추첨권 1/28"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_LABOURER_FEM",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_F7",
-                "STR_HUMAN_LABOURER_FEM"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_F7 ← STR_HUMAN_LABOURER_FEM",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MISSION_MINING, STR_MISSION_RAID, STR_ALIEN_SUPPLY, STR_ALIEN_RESEARCH, STR_TROLLETARIAT, STR_YELLOW_GEM, STR_RED_GEM, STR_DIAMOND, STR_EVIL_GRASS, STR_DEEP_ONE, STR_PRIZE_FREAK_001, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_036, STR_PINUP_038, STR_PINUP_057, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_074, STR_PINUP_076, STR_PINUP_087, STR_PINUP_109, STR_PINUP_112, STR_PINUP_118, STR_PINUP_132, STR_PINUP_145, STR_PINUP_146, STR_PINUP_151, STR_POETRY_003"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_LABOURER_FEM",
-              "research": "STR_PINUP_132",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_FLAK_TOWER_PREQ",
-                "STR_PINUP_132"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_FLAK_TOWER_PREQ ← STR_PINUP_132",
-                "무료 연구 무작위 선택 STR_PINUP_132을 가정 · 추첨권 1/30"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_SHARP_GIRL",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_F12",
-                "STR_HUMAN_SHARP_GIRL"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_F12 ← STR_HUMAN_SHARP_GIRL",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_NCR, STR_CHINA, STR_USA, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_PASSENGER, STR_ART_PIECE, STR_KALTES_KLARES, STR_FUNGO, STR_RING, STR_SAFE, STR_MEDALLION, STR_AMPHORE, STR_SPIDER_SILK, STR_APPLE, STR_PISTOL_BM, STR_PISTOL_LT, STR_SAKE, STR_LONGEVITY_SERUM, STR_SENSOVISION, STR_SLAVE_MAID, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_123, STR_PINUP_147, STR_PINUP_151, STR_PINUP_156, STR_VIP_005, STR_PRIZE_BRAINER_001"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_SHARP_GIRL",
-              "research": "STR_APPLE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_APPLE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_APPLE을 가정 · 추첨권 1/34"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_ROYAL_GUARD",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "SOLDIER_ARMOR_P3",
-                "STR_ROYAL_GUARD"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): SOLDIER_ARMOR_P3 ← STR_ROYAL_GUARD",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_PBA_CORPSE, STR_UFO_POWER_SOURCE, STR_LIQUID_METALS, STR_DURANDAL_CANNON, STR_SWORD_MDV, STR_ROBOT_MAID, STR_CYBERDOG_TERRORIST, STR_HISTORY_004, STR_HISTORY_008, STR_HISTORY_011, STR_PINUP_006, STR_PINUP_009, STR_PINUP_011, STR_PINUP_017, STR_PINUP_021, STR_PINUP_028, STR_PINUP_030, STR_PINUP_040, STR_PINUP_041, STR_PINUP_042, STR_PINUP_064, STR_PINUP_071, STR_PINUP_078, STR_PINUP_090, STR_PINUP_098, STR_PINUP_099, STR_PINUP_100, STR_PINUP_111, STR_PINUP_114, STR_PINUP_115, STR_PINUP_116, STR_PINUP_133, STR_PINUP_141, STR_PINUP_148, STR_PINUP_162, STR_VIP_004, STR_VIP_005, STR_VIP_006, STR_VIP_007, STR_VIP_009, STR_VIP_010, STR_VIP_020"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_ROYAL_GUARD",
-              "research": "STR_UFO_POWER_SOURCE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_UFO_POWER_SOURCE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_UFO_POWER_SOURCE을 가정 · 추첨권 1/42"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_COOKING_EVENT_RECIPES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_SHROOM_RED",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_SHROOM_RED"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_COOKING_EVENT_RECIPES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_COOKING_EVENT_RECIPES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_SHROOM_WHITE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_SHROOM_WHITE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_COOKING_EVENT_RECIPES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_SHROOM_BAG"
-            },
-            "trace": {
-              "added": [
-                "STR_SHROOM_BAG"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_SMUGGLER_GOON",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "SMUGGLER_ARMOR_P1",
-                "STR_SMUGGLER_GOON"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): SMUGGLER_ARMOR_P1 ← STR_SMUGGLER_GOON",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_NINJA, STR_THROWING_STARS, STR_FUSO_KNIVES, STR_PISTOL, STR_OLD_MAGNUM, STR_MAGNUM, STR_HEAVY_PISTOL, STR_SKORPION, STR_MINI_SMG, STR_SMG_10MM, STR_MP, STR_SHOTGUN_POLICE, STR_SCOUT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_BATTLE_RIFLE, STR_SAW, STR_LMG, STR_SNIPER_RIFLE, STR_CAWS, STR_UAC_SHOTGUN, STR_LACC, STR_HUNTING_LASER, STR_MACHINEGUN_LIGHT, STR_MISSION_SMUGGLING, STR_ALIEN_ABDUCTION_PIR, STR_SMUGGLED_ELECTRONICS, STR_LOOTBOX_PREPPER, STR_FLINTLOCK_BALLS_G, STR_GRENADE_LAUNCHER, STR_DOLLAR_BRIEFCASE, STR_LOOTBOX_SMUGGLER, STR_SPACE_JUNKERS, STR_GOLDEN_GUNS, STR_RIMRIDERS, STR_ANIMATRONS, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_CEREBRALA, STR_TOGUA, STR_RODELHIA, STR_DEEP_ONE, STR_AQUATOID, STR_THE_SILENCE, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_MILCONVOY, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_133, STR_PINUP_135, STR_PINUP_136, STR_PINUP_143, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_007, STR_VIP_020, STR_VIP_021, STR_VIP_022"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SMUGGLER_GOON",
-              "research": "STR_SMUGGLED_ELECTRONICS",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_SMUGGLED_ELECTRONICS"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_SMUGGLED_ELECTRONICS을 가정 · 추첨권 1/73"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_AIR_BANDITS_EVENT",
-              "script": "STR_AIR_BANDITS_EVENT",
-              "research": "STR_VESSEL_RUSTFIGHTER3",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_VESSEL_RUSTFIGHTER3"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일회성 이벤트 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_AIR_BANDITS_EVENT": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GNOME_TECH_EVENT",
-              "script": "STR_GNOME_TECH_EVENT",
-              "research": "STR_CAR_CORPSE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "ARMORED_CAR_ARMOR",
-                "STR_CAR_CORPSE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 75%의 무작위 통과 필요",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "OXCE lookup 후속 연구: STR_CAR_CORPSE → ARMORED_CAR_ARMOR"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GNOME_TECH_EVENT": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_TAKE_ME_TO_YOUR_DEALER"
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIVILIAN_MUT_3"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_TAKE_ME_TO_YOUR_DEALER",
-              "research": "CIVILIAN_MUT_3",
-              "assumeOutcome": false
-            },
-            "trace": {
-              "added": [
-                "CIVILIAN_MUT_3",
-                "CIV_ARMOR_MUT_3",
-                "STR_TAKE_ME_TO_YOUR_DEALER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_MUT_3 ← CIVILIAN_MUT_3"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GNOME_TECH_EVENT",
-              "script": "STR_GNOME_TECH_EVENT",
-              "research": "STR_MACHINEGUN_LIGHT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MACHINEGUN_LIGHT"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 75%의 무작위 통과 필요",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GNOME_TECH_EVENT": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_LMG2_VV"
-            },
-            "trace": {
-              "added": [
-                "STR_LMG2_VV"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_WAR_BIKE_ADVANCE"
-            },
-            "trace": {
-              "added": [
-                "STR_WAR_BIKE_ADVANCE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_HUMAN_GOLDEN_BOY, STR_BANDIT_BOY, STR_MEGAPOL_WOLFMAN, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_GOVT_ROGUE_COLONEL, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022, STR_RCF_TROOPER, STR_RCF_VETERAN",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_GOVT_ROGUE_COLONEL",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "GOVT_ARMOR_P10",
-                "STR_GOVT_ROGUE_COLONEL"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P10 ← STR_GOVT_ROGUE_COLONEL",
-                "무료 연구 무작위 선택 STR_GOVT_ROGUE_COLONEL을 가정 · 추첨권 1/40"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_HUMAN_GOLDEN_BOY, STR_BANDIT_BOY, STR_MEGAPOL_WOLFMAN, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022, STR_RCF_TROOPER, STR_RCF_VETERAN",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_HUMAN_GOLDEN_BOY",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "HUMAN_ARMOR_M14",
-                "STR_HUMAN_GOLDEN_BOY"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): HUMAN_ARMOR_M14 ← STR_HUMAN_GOLDEN_BOY",
-                "무료 연구 무작위 선택 STR_HUMAN_GOLDEN_BOY을 가정 · 추첨권 1/39"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_BANDIT_BOY, STR_MEGAPOL_WOLFMAN, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022, STR_RCF_TROOPER, STR_RCF_VETERAN",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_RCF_TROOPER",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "RCF_TROOPER_ARMOR",
-                "STR_RCF_TROOPER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): RCF_TROOPER_ARMOR ← STR_RCF_TROOPER",
-                "무료 연구 무작위 선택 STR_RCF_TROOPER을 가정 · 추첨권 1/38"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_BANDIT_BOY, STR_MEGAPOL_WOLFMAN, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022, STR_RCF_VETERAN",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_RCF_VETERAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "RCF_VETERAN_ARMOR",
-                "STR_RCF_VETERAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): RCF_VETERAN_ARMOR ← STR_RCF_VETERAN",
-                "무료 연구 무작위 선택 STR_RCF_VETERAN을 가정 · 추첨권 1/37"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_BANDIT_BOY, STR_MEGAPOL_WOLFMAN, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_MEGAPOL_WOLFMAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "MEGAPOL_ARMOR_P0",
-                "STR_MEGAPOL",
-                "STR_MEGAPOL_WOLFMAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): MEGAPOL_ARMOR_P0 ← STR_MEGAPOL_WOLFMAN",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_MEGAPOL ← STR_MEGAPOL_WOLFMAN",
-                "무료 연구 무작위 선택 STR_MEGAPOL_WOLFMAN을 가정 · 추첨권 1/36"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_BANDIT_BOY, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_VIP_020",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_VIP_020"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_VIP_020을 가정 · 추첨권 1/35"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_BANDIT_BOY, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_BANDIT_BOY",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "BANDIT_ARMOR_P9",
-                "STR_BANDIT_BOY"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): BANDIT_ARMOR_P9 ← STR_BANDIT_BOY",
-                "무료 연구 무작위 선택 STR_BANDIT_BOY을 가정 · 추첨권 1/34"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "ARMOR_BRUTE_SAILOR",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "ARMOR_BRUTE_SAILOR",
-                "STR_OGRE_RECRUITMENT_PREQ"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_OGRE_RECRUITMENT_PREQ ← ARMOR_BRUTE_SAILOR",
-                "무료 연구 무작위 선택 ARMOR_BRUTE_SAILOR을 가정 · 추첨권 1/33"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, STR_OGRE_KONVIKT, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_OGRE_KONVIKT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "OGRE_KONVIKT_ARMOR",
-                "STR_OGRE_GNOME_RESONANCE_PREQ",
-                "STR_OGRE_KONVIKT"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): OGRE_KONVIKT_ARMOR ← STR_OGRE_KONVIKT",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_OGRE_GNOME_RESONANCE_PREQ ← STR_OGRE_KONVIKT",
-                "무료 연구 무작위 선택 STR_OGRE_KONVIKT을 가정 · 추첨권 1/33"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_GOVT_EXTERMINATOR",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_GOVT_EXTERMINATOR"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_GOVT_EXTERMINATOR을 가정 · 추첨권 1/32"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_NUNITY",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MUTANT_ALLIANCE_LORE",
-                "STR_NUNITY"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTANT_ALLIANCE_LORE ← STR_NUNITY",
-                "무료 연구 무작위 선택 STR_NUNITY을 가정 · 추첨권 1/31"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "ARMOR_PIRATE_CIV",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "ARMOR_PIRATE_CIV"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 ARMOR_PIRATE_CIV을 가정 · 추첨권 1/35"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, CIV_ARMOR_LOKNAR_2, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "CIV_ARMOR_LOKNAR_2",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIV_ARMOR_LOKNAR_2"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 CIV_ARMOR_LOKNAR_2을 가정 · 추첨권 1/34"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, CIVILIAN_DORF, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "CIVILIAN_DORF",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIVILIAN_DORF",
-                "CIV_ARMOR_DORF"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_DORF ← CIVILIAN_DORF",
-                "무료 연구 무작위 선택 CIVILIAN_DORF을 가정 · 추첨권 1/33"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "CIVILIAN_MUT_4",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIVILIAN_MUT_4",
-                "CIV_ARMOR_MUT_4"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_MUT_4 ← CIVILIAN_MUT_4",
-                "무료 연구 무작위 선택 CIVILIAN_MUT_4을 가정 · 추첨권 1/32"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_DOUBLEGRAY_SEE_THE_WORLD",
-              "script": "STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT",
-              "research": "STR_EGYPT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_EGYPT"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 16%의 무작위 통과 필요",
-                "기지 지역 보유 상태 미확인: STR_ANTARCTICA",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_DOUBLEGRAY_SEE_THE_WORLD": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_5, CIVILIAN_MUT_7, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_LAMIA_ENCLAVES, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022, STR_THEBAN_CLONE",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "STR_THEBAN_CLONE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_THEBAN_CLONE",
-                "THEBAN_CLONE_ARMOR"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): THEBAN_CLONE_ARMOR ← STR_THEBAN_CLONE",
-                "무료 연구 무작위 선택 STR_THEBAN_CLONE을 가정 · 추첨권 1/33"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_5, CIVILIAN_MUT_7, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_LAMIA_ENCLAVES, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "CIVILIAN_MUT_5",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIVILIAN_MUT_5",
-                "CIV_ARMOR_MUT_5"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_MUT_5 ← CIVILIAN_MUT_5",
-                "무료 연구 무작위 선택 CIVILIAN_MUT_5을 가정 · 추첨권 1/32"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_7, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_LAMIA_ENCLAVES, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "CIVILIAN_MUT_7",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIVILIAN_MUT_7",
-                "CIV_ARMOR_MUT_7"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_MUT_7 ← CIVILIAN_MUT_7",
-                "무료 연구 무작위 선택 CIVILIAN_MUT_7을 가정 · 추첨권 1/31"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, FEMALE_CIVILIAN, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_LAMIA_ENCLAVES, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "FEMALE_CIVILIAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIV_ARMOR_F1",
-                "FEMALE_CIVILIAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_F1 ← FEMALE_CIVILIAN",
-                "무료 연구 무작위 선택 FEMALE_CIVILIAN을 가정 · 추첨권 1/30"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "repeatResearch",
-              "id": "STR_SOCIALIZING",
-              "assumeAvailability": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TROLLETARIAT, STR_POSTRAPTURE, MALE_CIVILIAN, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_STOP_SIGN, STR_CIVILIAN_UBER_COWBOY, STR_VIP_001, STR_VIP_009, STR_VIP_010, STR_ROBOT_MAID, STR_VIP_005, STR_VIP_006, STR_SAKE, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_LAMIA_ENCLAVES, STR_NEKO_STS, STR_ORANGE_ROBE, STR_RODELHIA, STR_BLOBBERS, STR_ASTRONAUGHTS, STR_CLICKORS, STR_QUIRIANS, STR_SPACE_JUNKERS, STR_VIP_022",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_SOCIALIZING",
-              "research": "MALE_CIVILIAN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "CIV_ARMOR_M1",
-                "MALE_CIVILIAN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): CIV_ARMOR_M1 ← MALE_CIVILIAN",
-                "무료 연구 무작위 선택 MALE_CIVILIAN을 가정 · 추첨권 1/29"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_FEMALE_4",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_CHILE, STR_TURAN, STR_GARLIC, STR_MEDALLION, STR_EVIL_GRASS, STR_REVOLVER, STR_DB_SHOTGUN, STR_SHOTGUN_PA, STR_WINCHESTER, STR_GRENADE, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_PRIZE_FREAK_001, STR_GRAVBALL_LEAGUE, STR_SENSOVISION, STR_PINUP_034, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_087, STR_PINUP_163"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_FEMALE_4",
-              "research": "STR_GRENADE",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_GRENADE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_GRENADE을 가정 · 추첨권 1/38"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_INCENDIARY_GRENADE"
-            },
-            "trace": {
-              "added": [
-                "STR_INCENDIARY_GRENADE"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_PIRATEZ_COOKING"
-            },
-            "trace": {
-              "added": [
-                "STR_BARREL_BOMB",
-                "STR_PIRATEZ_COOKING"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_BARREL_BOMB ← STR_PIRATEZ_COOKING"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_STICK_BOMB"
-            },
-            "trace": {
-              "added": [
-                "STR_STICK_BOMB"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_FEMALE_4",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_CHILE, STR_TURAN, STR_GARLIC, STR_MEDALLION, STR_EVIL_GRASS, STR_REVOLVER, STR_DB_SHOTGUN, STR_SHOTGUN_PA, STR_WINCHESTER, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_PRIZE_FREAK_001, STR_GRAVBALL_LEAGUE, STR_SENSOVISION, STR_PINUP_034, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_087, STR_PINUP_163"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_FEMALE_4",
-              "research": "STR_DB_SHOTGUN",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_DB_SHOTGUN"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_DB_SHOTGUN을 가정 · 추첨권 1/37"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "research",
-              "id": "STR_SHOTGUNS_SUMMARY"
-            },
-            "trace": {
-              "added": [
-                "STR_BUCKSHOT_HV",
-                "STR_SHOTGUNS_SUMMARY"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_BUCKSHOT_HV ← STR_SHOTGUNS_SUMMARY"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_HUMAN_FEMALE_4",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_CHILE, STR_TURAN, STR_GARLIC, STR_MEDALLION, STR_EVIL_GRASS, STR_REVOLVER, STR_SHOTGUN_PA, STR_WINCHESTER, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_PRIZE_FREAK_001, STR_GRAVBALL_LEAGUE, STR_SENSOVISION, STR_PINUP_034, STR_PINUP_068, STR_PINUP_069, STR_PINUP_072, STR_PINUP_087, STR_PINUP_163"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_HUMAN_FEMALE_4",
-              "research": "STR_SHOTGUN_PA",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_SHOTGUN_PA"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_SHOTGUN_PA을 가정 · 추첨권 1/36"
-              ]
-            },
-            "items": {},
-            "events": {},
             "facilities": [],
             "baseFunctions": [],
             "removedFacilities": [],
@@ -8217,7 +5493,10 @@ export const directCareerRows = {
               "STR_DB_SHOTGUN",
               "STR_SHOTGUNS_SUMMARY",
               "STR_BUCKSHOT_HV",
-              "STR_SHOTGUN_PA"
+              "STR_SHOTGUN_PA",
+              "STR_GOVT_ROGUE_OFFICER",
+              "GOVT_ARMOR_P11",
+              "STR_DOOM_HUMAN_AUTOPSY"
             ]
           },
           "disabled": {
@@ -8316,7 +5595,7 @@ export const directCareerRows = {
             "STR_CAPTAIN_PERSONALITY_TEST": 1,
             "STR_CAPTAINS_RANK_01": 1,
             "STR_CAPTAINS_RANK_02": 1,
-            "STR_GOLD_AT_SEANS_NEW_FACES": 47,
+            "STR_GOLD_AT_SEANS_NEW_FACES": 50,
             "STR_BLACKMARCH_GNOME_EVENT": 1,
             "STR_COOKING_EVENT_RECIPES": 8,
             "STR_GNOME_TECH_EVENT": 12,
@@ -8474,7 +5753,351 @@ export const directCareerRows = {
             }
           ],
           "autoZeroEvidence": false,
-          "pendingFree": null
+          "pendingFree": {
+            "source": "STR_GOVT_AGENT",
+            "choices": [
+              "STR_MARSEC",
+              "STR_NINJA",
+              "STR_JILLSVILLE",
+              "STR_LAMIA_ENCLAVES",
+              "STR_ALIEN_RESEARCH",
+              "STR_ALIEN_HARVEST",
+              "STR_ALIEN_ABDUCTION",
+              "STR_ALIEN_BASE",
+              "STR_ALIEN_RETALIATION",
+              "STR_ALIEN_SUPPLY",
+              "STR_MISSION_FREIGHT",
+              "STR_MISSION_GOLD_TRANSPORT",
+              "STR_MISSION_MINING",
+              "STR_MISSION_MILITARY_SUPPLY",
+              "STR_MISSION_COURIER",
+              "STR_MISSION_PASSENGER",
+              "STR_ALIEN_INFILTRATION",
+              "STR_MISSION_SURVEY",
+              "STR_MISSION_MERCENARY_ASSIGNMENT",
+              "STR_MISSION_RAID",
+              "STR_MISSION_SMUGGLING",
+              "STR_BATON",
+              "STR_UAC_SHOTGUN",
+              "STR_UAC_CARBINE",
+              "STR_UAC_RIFLE",
+              "STR_PISTOL",
+              "STR_PISTOL_BM",
+              "STR_REVOLVER",
+              "STR_REVOLVER_POLICE",
+              "STR_SNUBBY",
+              "STR_GOVT_MAGNUM",
+              "STR_SMG_10MM",
+              "STR_MP",
+              "STR_MINI_SMG",
+              "STR_SHOTGUN_POLICE",
+              "STR_RODELHIA",
+              "STR_RIMRIDERS",
+              "STR_NUBIRAN",
+              "STR_DEEP_ONE",
+              "STR_AQUATOID",
+              "STR_ALIEN_ABDUCTION_PIR",
+              "STR_RAIDER_SUBCONTRACTING",
+              "STR_VESSEL_BANDIT_MOSQUITO",
+              "STR_VESSEL_BANDIT_WASP",
+              "STR_VESSEL_BANDIT_COBRA",
+              "STR_VESSEL_POL_PATROL",
+              "STR_VESSEL_MILCONVOY",
+              "STR_VESSEL_BANDIT_ZEPP",
+              "STR_DOLLAR_BRIEFCASE",
+              "STR_GRAVBALL_LEAGUE",
+              "STR_STARGOD_TIME",
+              "STR_PINUP_068",
+              "STR_PINUP_072",
+              "STR_PINUP_090",
+              "STR_PINUP_130",
+              "STR_PINUP_114",
+              "STR_PINUP_115",
+              "STR_PINUP_122",
+              "STR_PINUP_134",
+              "STR_PINUP_143",
+              "STR_PINUP_151",
+              "STR_PINUP_152",
+              "STR_PINUP_153",
+              "STR_PINUP_154",
+              "STR_PINUP_155",
+              "STR_VIP_009",
+              "STR_VIP_022"
+            ],
+            "tickets": [
+              {
+                "id": "STR_MARSEC",
+                "guard": null
+              },
+              {
+                "id": "STR_NINJA",
+                "guard": null
+              },
+              {
+                "id": "STR_JILLSVILLE",
+                "guard": null
+              },
+              {
+                "id": "STR_LAMIA_ENCLAVES",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_RESEARCH",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_HARVEST",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_ABDUCTION",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_BASE",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_RETALIATION",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_SUPPLY",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_FREIGHT",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_GOLD_TRANSPORT",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_MINING",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_MILITARY_SUPPLY",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_COURIER",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_PASSENGER",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_INFILTRATION",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_SURVEY",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_MERCENARY_ASSIGNMENT",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_RAID",
+                "guard": null
+              },
+              {
+                "id": "STR_MISSION_SMUGGLING",
+                "guard": null
+              },
+              {
+                "id": "STR_BATON",
+                "guard": null
+              },
+              {
+                "id": "STR_UAC_SHOTGUN",
+                "guard": null
+              },
+              {
+                "id": "STR_UAC_CARBINE",
+                "guard": null
+              },
+              {
+                "id": "STR_UAC_RIFLE",
+                "guard": null
+              },
+              {
+                "id": "STR_PISTOL",
+                "guard": null
+              },
+              {
+                "id": "STR_PISTOL_BM",
+                "guard": null
+              },
+              {
+                "id": "STR_REVOLVER",
+                "guard": null
+              },
+              {
+                "id": "STR_REVOLVER_POLICE",
+                "guard": null
+              },
+              {
+                "id": "STR_SNUBBY",
+                "guard": null
+              },
+              {
+                "id": "STR_GOVT_MAGNUM",
+                "guard": null
+              },
+              {
+                "id": "STR_SMG_10MM",
+                "guard": null
+              },
+              {
+                "id": "STR_MP",
+                "guard": null
+              },
+              {
+                "id": "STR_MINI_SMG",
+                "guard": null
+              },
+              {
+                "id": "STR_SHOTGUN_POLICE",
+                "guard": null
+              },
+              {
+                "id": "STR_RODELHIA",
+                "guard": null
+              },
+              {
+                "id": "STR_RIMRIDERS",
+                "guard": null
+              },
+              {
+                "id": "STR_NUBIRAN",
+                "guard": null
+              },
+              {
+                "id": "STR_DEEP_ONE",
+                "guard": null
+              },
+              {
+                "id": "STR_AQUATOID",
+                "guard": null
+              },
+              {
+                "id": "STR_ALIEN_ABDUCTION_PIR",
+                "guard": null
+              },
+              {
+                "id": "STR_RAIDER_SUBCONTRACTING",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_BANDIT_WASP",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_BANDIT_COBRA",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_POL_PATROL",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_MILCONVOY",
+                "guard": null
+              },
+              {
+                "id": "STR_VESSEL_BANDIT_ZEPP",
+                "guard": null
+              },
+              {
+                "id": "STR_DOLLAR_BRIEFCASE",
+                "guard": null
+              },
+              {
+                "id": "STR_GRAVBALL_LEAGUE",
+                "guard": null
+              },
+              {
+                "id": "STR_STARGOD_TIME",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_068",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_072",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_090",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_130",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_114",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_115",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_122",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_134",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_143",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_151",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_152",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_153",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_154",
+                "guard": null
+              },
+              {
+                "id": "STR_PINUP_155",
+                "guard": null
+              },
+              {
+                "id": "STR_VIP_009",
+                "guard": null
+              },
+              {
+                "id": "STR_VIP_022",
+                "guard": null
+              }
+            ],
+            "sequential": false,
+            "phase": "after-source",
+            "eligibility": null
+          }
         },
         "chronologicalHistory": [
           {
@@ -64795,6 +62418,1303 @@ export const directCareerRows = {
                   "guards": [],
                   "phase": "after-source"
                 }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_GOVT_AGENT",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_GOVT_ROGUE_OFFICER, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_GOVT_AGENT",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_GOVT_AGENT",
+                "phase": "after-source",
+                "choices": [
+                  "STR_MARSEC",
+                  "STR_NINJA",
+                  "STR_JILLSVILLE",
+                  "STR_LAMIA_ENCLAVES",
+                  "STR_ALIEN_RESEARCH",
+                  "STR_ALIEN_HARVEST",
+                  "STR_ALIEN_ABDUCTION",
+                  "STR_ALIEN_BASE",
+                  "STR_ALIEN_RETALIATION",
+                  "STR_ALIEN_SUPPLY",
+                  "STR_MISSION_FREIGHT",
+                  "STR_MISSION_GOLD_TRANSPORT",
+                  "STR_MISSION_MINING",
+                  "STR_MISSION_MILITARY_SUPPLY",
+                  "STR_MISSION_COURIER",
+                  "STR_MISSION_PASSENGER",
+                  "STR_ALIEN_INFILTRATION",
+                  "STR_MISSION_SURVEY",
+                  "STR_MISSION_MERCENARY_ASSIGNMENT",
+                  "STR_MISSION_RAID",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_BATON",
+                  "STR_UAC_SHOTGUN",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_PISTOL",
+                  "STR_PISTOL_BM",
+                  "STR_REVOLVER",
+                  "STR_REVOLVER_POLICE",
+                  "STR_SNUBBY",
+                  "STR_GOVT_MAGNUM",
+                  "STR_SMG_10MM",
+                  "STR_MP",
+                  "STR_MINI_SMG",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_GOVT_ROGUE_OFFICER",
+                  "STR_RODELHIA",
+                  "STR_RIMRIDERS",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_DOOM_HUMAN_AUTOPSY",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_VESSEL_BANDIT_ZEPP",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_STARGOD_TIME",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_090",
+                  "STR_PINUP_130",
+                  "STR_PINUP_114",
+                  "STR_PINUP_115",
+                  "STR_PINUP_122",
+                  "STR_PINUP_134",
+                  "STR_PINUP_143",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_VIP_009",
+                  "STR_VIP_022"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_MARSEC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NINJA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LAMIA_ENCLAVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RESEARCH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_HARVEST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_BASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_FREIGHT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_GOLD_TRANSPORT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MINING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MILITARY_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_COURIER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_PASSENGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_INFILTRATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SURVEY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MERCENARY_ASSIGNMENT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_RAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL_BM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNUBBY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOVT_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINI_SMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOVT_ROGUE_OFFICER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOOM_HUMAN_AUTOPSY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_ZEPP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_STARGOD_TIME",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_090",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_114",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_115",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_134",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_022",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_GOVT_AGENT",
+              "research": "STR_GOVT_ROGUE_OFFICER",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "GOVT_ARMOR_P11",
+                "STR_GOVT_ROGUE_OFFICER"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P11 ← STR_GOVT_ROGUE_OFFICER",
+                "무료 연구 무작위 선택 STR_GOVT_ROGUE_OFFICER을 가정 · 추첨권 1/69"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_GOVT_ROGUE_OFFICER",
+                "method": "free",
+                "source": "STR_GOVT_AGENT",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_ALIEN_ORIGINS",
+                  "STR_HUMAN_CARAPACE_ARMOR",
+                  "STR_MILITARY_DRILL_TRAINING_PREQ"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_GOVT_ROGUE_OFFICER",
+                  "ticketCount": 1,
+                  "totalTickets": 69,
+                  "probability": 0.014492753623188406,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "GOVT_ARMOR_P11",
+                "method": "auto-zero",
+                "source": "STR_GOVT_ROGUE_OFFICER",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_GOVT_ROGUE_OFFICER"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_GOVT_ROGUE_OFFICER"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_GOVT_AGENT",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_GOVT_AGENT",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_GOVT_AGENT",
+                "phase": "after-source",
+                "choices": [
+                  "STR_MARSEC",
+                  "STR_NINJA",
+                  "STR_JILLSVILLE",
+                  "STR_LAMIA_ENCLAVES",
+                  "STR_ALIEN_RESEARCH",
+                  "STR_ALIEN_HARVEST",
+                  "STR_ALIEN_ABDUCTION",
+                  "STR_ALIEN_BASE",
+                  "STR_ALIEN_RETALIATION",
+                  "STR_ALIEN_SUPPLY",
+                  "STR_MISSION_FREIGHT",
+                  "STR_MISSION_GOLD_TRANSPORT",
+                  "STR_MISSION_MINING",
+                  "STR_MISSION_MILITARY_SUPPLY",
+                  "STR_MISSION_COURIER",
+                  "STR_MISSION_PASSENGER",
+                  "STR_ALIEN_INFILTRATION",
+                  "STR_MISSION_SURVEY",
+                  "STR_MISSION_MERCENARY_ASSIGNMENT",
+                  "STR_MISSION_RAID",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_BATON",
+                  "STR_UAC_SHOTGUN",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_PISTOL",
+                  "STR_PISTOL_BM",
+                  "STR_REVOLVER",
+                  "STR_REVOLVER_POLICE",
+                  "STR_SNUBBY",
+                  "STR_GOVT_MAGNUM",
+                  "STR_SMG_10MM",
+                  "STR_MP",
+                  "STR_MINI_SMG",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_RODELHIA",
+                  "STR_RIMRIDERS",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_DOOM_HUMAN_AUTOPSY",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_VESSEL_BANDIT_ZEPP",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_STARGOD_TIME",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_090",
+                  "STR_PINUP_130",
+                  "STR_PINUP_114",
+                  "STR_PINUP_115",
+                  "STR_PINUP_122",
+                  "STR_PINUP_134",
+                  "STR_PINUP_143",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_VIP_009",
+                  "STR_VIP_022"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_MARSEC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NINJA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LAMIA_ENCLAVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RESEARCH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_HARVEST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_BASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_FREIGHT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_GOLD_TRANSPORT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MINING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MILITARY_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_COURIER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_PASSENGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_INFILTRATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SURVEY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MERCENARY_ASSIGNMENT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_RAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL_BM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNUBBY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOVT_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINI_SMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOOM_HUMAN_AUTOPSY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_ZEPP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_STARGOD_TIME",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_090",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_114",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_115",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_134",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_022",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_GOVT_AGENT",
+              "research": "STR_DOOM_HUMAN_AUTOPSY",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_DOOM_HUMAN_AUTOPSY"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_DOOM_HUMAN_AUTOPSY을 가정 · 추첨권 1/68"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_DOOM_HUMAN_AUTOPSY",
+                "method": "free",
+                "source": "STR_GOVT_AGENT",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_DOOM_HUMAN_AUTOPSY",
+                  "ticketCount": 1,
+                  "totalTickets": 68,
+                  "probability": 0.014705882352941176,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_GOVT_AGENT",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_GOVT_AGENT",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_GOVT_AGENT",
+                "phase": "after-source",
+                "choices": [
+                  "STR_MARSEC",
+                  "STR_NINJA",
+                  "STR_JILLSVILLE",
+                  "STR_LAMIA_ENCLAVES",
+                  "STR_ALIEN_RESEARCH",
+                  "STR_ALIEN_HARVEST",
+                  "STR_ALIEN_ABDUCTION",
+                  "STR_ALIEN_BASE",
+                  "STR_ALIEN_RETALIATION",
+                  "STR_ALIEN_SUPPLY",
+                  "STR_MISSION_FREIGHT",
+                  "STR_MISSION_GOLD_TRANSPORT",
+                  "STR_MISSION_MINING",
+                  "STR_MISSION_MILITARY_SUPPLY",
+                  "STR_MISSION_COURIER",
+                  "STR_MISSION_PASSENGER",
+                  "STR_ALIEN_INFILTRATION",
+                  "STR_MISSION_SURVEY",
+                  "STR_MISSION_MERCENARY_ASSIGNMENT",
+                  "STR_MISSION_RAID",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_BATON",
+                  "STR_UAC_SHOTGUN",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_PISTOL",
+                  "STR_PISTOL_BM",
+                  "STR_REVOLVER",
+                  "STR_REVOLVER_POLICE",
+                  "STR_SNUBBY",
+                  "STR_GOVT_MAGNUM",
+                  "STR_SMG_10MM",
+                  "STR_MP",
+                  "STR_MINI_SMG",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_RODELHIA",
+                  "STR_RIMRIDERS",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_VESSEL_BANDIT_ZEPP",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_STARGOD_TIME",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_090",
+                  "STR_PINUP_130",
+                  "STR_PINUP_114",
+                  "STR_PINUP_115",
+                  "STR_PINUP_122",
+                  "STR_PINUP_134",
+                  "STR_PINUP_143",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_VIP_009",
+                  "STR_VIP_022"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_MARSEC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NINJA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LAMIA_ENCLAVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RESEARCH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_HARVEST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_BASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_FREIGHT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_GOLD_TRANSPORT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MINING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MILITARY_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_COURIER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_PASSENGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_INFILTRATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SURVEY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MERCENARY_ASSIGNMENT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_RAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PISTOL_BM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNUBBY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOVT_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINI_SMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_ZEPP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_STARGOD_TIME",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_090",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_114",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_115",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_134",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_022",
+                    "guard": null
+                  }
+                ]
               }
             ]
           }
