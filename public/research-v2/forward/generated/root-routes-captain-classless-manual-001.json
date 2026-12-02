@@ -773,6 +773,217 @@
             "type": "research",
             "id": "STR_EMBRACE_THE_POWER"
           }
+        },
+        {
+          "id": 43,
+          "parent": 42,
+          "depth": 33,
+          "step": {
+            "type": "research",
+            "id": "STR_HARDWARE_SHOPPING"
+          }
+        },
+        {
+          "id": 44,
+          "parent": 43,
+          "depth": 34,
+          "step": {
+            "type": "research",
+            "id": "STR_LOOT_DISTRIBUTION"
+          }
+        },
+        {
+          "id": 45,
+          "parent": 44,
+          "depth": 35,
+          "step": {
+            "type": "research",
+            "id": "STR_NEPOTISM"
+          }
+        },
+        {
+          "id": 46,
+          "parent": 45,
+          "depth": 36,
+          "step": {
+            "type": "research",
+            "id": "STR_RECRUITMENT"
+          }
+        },
+        {
+          "id": 47,
+          "parent": 46,
+          "depth": 37,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_RECRUITMENT",
+            "research": "STR_DIVERGING_PATHS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 48,
+          "parent": 47,
+          "depth": 38,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_REVOLUTION_PREQ"
+          }
+        },
+        {
+          "id": 49,
+          "parent": 48,
+          "depth": 39,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_TRAINING"
+          }
+        },
+        {
+          "id": 50,
+          "parent": 49,
+          "depth": 40,
+          "step": {
+            "type": "eventItem",
+            "event": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "script": "STR_PROPAGANDA_1",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 51,
+          "parent": 50,
+          "depth": 41,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "sourceIndex": 40,
+            "script": "STR_PROPAGANDA_1",
+            "receiptKey": "event:STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "assumeDelivery": true
+          }
+        },
+        {
+          "id": 52,
+          "parent": 51,
+          "depth": 42,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_GIRL"
+          }
+        },
+        {
+          "id": 53,
+          "parent": 49,
+          "depth": 40,
+          "step": {
+            "type": "research",
+            "id": "STR_MELEE_SUMMARY"
+          }
+        },
+        {
+          "id": 54,
+          "parent": 53,
+          "depth": 41,
+          "step": {
+            "type": "research",
+            "id": "STR_GYMNASTICS"
+          }
+        },
+        {
+          "id": 55,
+          "parent": 54,
+          "depth": 42,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_GYMNASTICS",
+            "research": "STR_GYM_OUTFIT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 56,
+          "parent": 55,
+          "depth": 43,
+          "step": {
+            "type": "research",
+            "id": "STR_BOWS_SUMMARY"
+          }
+        },
+        {
+          "id": 57,
+          "parent": 56,
+          "depth": 44,
+          "step": {
+            "type": "research",
+            "id": "STR_PRIMITIVE_WEAPONS"
+          }
+        },
+        {
+          "id": 58,
+          "parent": 57,
+          "depth": 45,
+          "step": {
+            "type": "research",
+            "id": "STR_CAMOUFLAGE"
+          }
+        },
+        {
+          "id": 59,
+          "parent": 58,
+          "depth": 46,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CAMOUFLAGE",
+            "research": "STR_CAMO_PAINT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 60,
+          "parent": 59,
+          "depth": 47,
+          "step": {
+            "type": "research",
+            "id": "STR_ANIMAL_TAMING"
+          }
+        },
+        {
+          "id": 61,
+          "parent": 60,
+          "depth": 48,
+          "step": {
+            "type": "research",
+            "id": "STR_PROTECTIVE_GEAR"
+          }
+        },
+        {
+          "id": 62,
+          "parent": 61,
+          "depth": 49,
+          "step": {
+            "type": "research",
+            "id": "STR_SKINNING"
+          }
+        },
+        {
+          "id": 63,
+          "parent": 62,
+          "depth": 50,
+          "step": {
+            "type": "research",
+            "id": "STR_FIRST_AID_KIT_SMALL"
+          }
+        },
+        {
+          "id": 64,
+          "parent": 63,
+          "depth": 51,
+          "step": {
+            "type": "research",
+            "id": "STR_SMITHING"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -817,8 +1028,23 @@
     "STR_BALLISTICS",
     "STR_MUTANT_ABILITIES",
     "STR_QUESTION_OF_DRILL",
-    "STR_EMBRACE_THE_POWER"
+    "STR_EMBRACE_THE_POWER",
+    "STR_HARDWARE_SHOPPING",
+    "STR_LOOT_DISTRIBUTION",
+    "STR_NEPOTISM",
+    "STR_MELEE_SUMMARY",
+    "STR_GYMNASTICS",
+    "STR_GYM_OUTFIT",
+    "STR_BOWS_SUMMARY",
+    "STR_PRIMITIVE_WEAPONS",
+    "STR_CAMOUFLAGE",
+    "STR_CAMO_PAINT",
+    "STR_ANIMAL_TAMING",
+    "STR_PROTECTIVE_GEAR",
+    "STR_SKINNING",
+    "STR_FIRST_AID_KIT_SMALL",
+    "STR_SMITHING"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified."
 }
