@@ -72,8 +72,8 @@
   "packs": [
     {
       "file": "root-routes-event-independent-001.json",
-      "blob": "7298ea1689f110b4459afc2530926f879aefa027",
-      "nodes": 95,
+      "blob": "923eb85c4d5229252460770d98789ab596b8e8c8",
+      "nodes": 101,
       "withheld": 0
     }
   ],
@@ -3331,6 +3331,127 @@
         "root": "STR_RECRUIT_PEASANTS",
         "node": 53,
         "depth": 54,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ARMORED_CORSET": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 54,
+        "depth": 55,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_THE_PHARMACIST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 55,
+        "depth": 56,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CONTACT_GENERAL_SUPPLIES": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 56,
+        "depth": 57,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CONTACT_GENERAL_SUPPLIES_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 56,
+        "depth": 57,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PRIMITIVE_WEAPONS_2": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 57,
+        "depth": 58,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PRIMITIVE_WEAPONS_2_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 57,
+        "depth": 58,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BASIC_ARMOR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 58,
+        "depth": 59,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PERSONAL_ARMOR_PREQ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 58,
+        "depth": 59,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_JUNK_PILE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 59,
+        "depth": 60,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PINUP_001": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 59,
+        "depth": 60,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SCHOOLING_1": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 59,
+        "depth": 60,
         "events": [],
         "externalItems": 0,
         "conditional": true

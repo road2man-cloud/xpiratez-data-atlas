@@ -4498,6 +4498,240 @@
           "pendingFree": false,
           "frontierCounts": {},
           "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ARMORED_CORSET\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ARMORED_CORSET"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 54
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "parent": 53,
+          "depth": 55,
+          "step": {
+            "type": "research",
+            "id": "STR_ARMORED_CORSET"
+          },
+          "trace": {
+            "added": [
+              "STR_ARMORED_CORSET"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 103,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_THE_PHARMACIST\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_THE_PHARMACIST"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 55
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "parent": 54,
+          "depth": 56,
+          "step": {
+            "type": "research",
+            "id": "STR_THE_PHARMACIST"
+          },
+          "trace": {
+            "added": [
+              "STR_THE_PHARMACIST"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 104,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CONTACT_GENERAL_SUPPLIES\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CONTACT_GENERAL_SUPPLIES"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 56
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "parent": 55,
+          "depth": 57,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_GENERAL_SUPPLIES"
+          },
+          "trace": {
+            "added": [
+              "STR_CONTACT_GENERAL_SUPPLIES",
+              "STR_CONTACT_GENERAL_SUPPLIES_ZZZ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← STR_CONTACT_GENERAL_SUPPLIES"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 106,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_PRIMITIVE_WEAPONS_2\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_PRIMITIVE_WEAPONS_2"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 57
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "parent": 56,
+          "depth": 58,
+          "step": {
+            "type": "research",
+            "id": "STR_PRIMITIVE_WEAPONS_2"
+          },
+          "trace": {
+            "added": [
+              "STR_PRIMITIVE_WEAPONS_2",
+              "STR_PRIMITIVE_WEAPONS_2_ZZZ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PRIMITIVE_WEAPONS_2_ZZZ ← STR_PRIMITIVE_WEAPONS_2"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 108,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_BASIC_ARMOR\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BASIC_ARMOR"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 58
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "parent": 57,
+          "depth": 59,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_ARMOR"
+          },
+          "trace": {
+            "added": [
+              "STR_BASIC_ARMOR",
+              "STR_PERSONAL_ARMOR_PREQ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PERSONAL_ARMOR_PREQ ← STR_BASIC_ARMOR"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 110,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_SCHOOLING_1\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_SCHOOLING_1"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 59
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "parent": 58,
+          "depth": 60,
+          "step": {
+            "type": "research",
+            "id": "STR_SCHOOLING_1"
+          },
+          "trace": {
+            "added": [
+              "STR_JUNK_PILE",
+              "STR_PINUP_001",
+              "STR_SCHOOLING_1"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_JUNK_PILE ← STR_SCHOOLING_1",
+              "OXCE lookup 후속 연구: STR_SCHOOLING_1 → STR_PINUP_001"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 113,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
           "choices": []
         }
       ],
@@ -4508,12 +4742,12 @@
   "summary": {
     "rootCandidates": 2,
     "producedRoots": 2,
-    "nodes": 95,
-    "distinctDiscovered": 153,
+    "nodes": 101,
+    "distinctDiscovered": 164,
     "independentTargets": 7,
     "captainReplayNodes": 26,
     "priestTrainingReplayNodes": 4,
-    "farmerReplayNodes": 54
+    "farmerReplayNodes": 60
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -4623,7 +4857,7 @@
       "reason": null
     }
   ],
-  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete.",
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model.",
   "captainReplay": {
     "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
     "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
@@ -5265,6 +5499,39 @@
     "startNode": 41,
     "terminalNode": 53,
     "terminalResearch": "STR_SMITHING",
+    "blocked": [],
+    "skipped": [],
+    "actualGameCertified": false,
+    "exhaustive": false
+  },
+  "farmerExtension2": {
+    "sourceCommit": "fc0464b46822cee49a198a14daa5dcbcfe3e290e",
+    "basePackBlob": "7298ea1689f110b4459afc2530926f879aefa027",
+    "candidateBlob": "738b7bc4afbeadf4d18eb45294d6110ba40eaa6d",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "startNode": 53,
+    "terminalNode": 59,
+    "terminalResearch": "STR_SCHOOLING_1",
     "blocked": [],
     "skipped": [],
     "actualGameCertified": false,
