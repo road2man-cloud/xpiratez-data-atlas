@@ -4732,6 +4732,2039 @@
           "pendingFree": false,
           "frontierCounts": {},
           "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"externalInputs\",\"functions\":[\"SHOP\"],\"items\":{},\"assumption\":true,\"reason\":\"Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource.\"}",
+              "step": {
+                "type": "externalInputs",
+                "functions": [
+                  "SHOP"
+                ],
+                "items": {},
+                "assumption": true,
+                "reason": "Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource."
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 60
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "parent": 59,
+          "depth": 61,
+          "step": {
+            "type": "externalInputs",
+            "functions": [
+              "SHOP"
+            ],
+            "items": {},
+            "assumption": true,
+            "reason": "Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource."
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "외부 획득 미검증: Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource."
+            ]
+          },
+          "conditional": true,
+          "activeCount": 113,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_INSPECT_MACHINERY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_INSPECT_MACHINERY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 61
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "parent": 60,
+          "depth": 62,
+          "step": {
+            "type": "research",
+            "id": "STR_INSPECT_MACHINERY"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_WELL"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 113,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_INSPECT_MACHINERY\",\"research\":\"STR_WELL\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_INSPECT_MACHINERY",
+                "research": "STR_WELL",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 62
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "parent": 61,
+          "depth": 63,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_INSPECT_MACHINERY",
+            "research": "STR_WELL",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_GENERAL_STORES_ARMORED",
+              "STR_INSPECT_MACHINERY",
+              "STR_WELL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_GENERAL_STORES_ARMORED ← STR_INSPECT_MACHINERY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 116,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_EXPLORE_TUNNELS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_EXPLORE_TUNNELS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 63
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "parent": 62,
+          "depth": 64,
+          "step": {
+            "type": "research",
+            "id": "STR_EXPLORE_TUNNELS"
+          },
+          "trace": {
+            "added": [
+              "STR_EXPLORE_TUNNELS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 117,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_SMALL_RADAR_SYSTEM\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_SMALL_RADAR_SYSTEM"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 64
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "parent": 63,
+          "depth": 65,
+          "step": {
+            "type": "research",
+            "id": "STR_SMALL_RADAR_SYSTEM"
+          },
+          "trace": {
+            "added": [
+              "STR_SMALL_RADAR_SYSTEM"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 118,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_FARMING\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_FARMING"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 65
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "parent": 64,
+          "depth": 66,
+          "step": {
+            "type": "research",
+            "id": "STR_FARMING"
+          },
+          "trace": {
+            "added": [
+              "STR_FARMING",
+              "STR_HYDROPONICS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYDROPONICS ← STR_FARMING"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 120,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CONTACT_BUILDERS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CONTACT_BUILDERS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 66
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "parent": 65,
+          "depth": 67,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_BUILDERS"
+          },
+          "trace": {
+            "added": [
+              "STR_CONTACT_BUILDERS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 121,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_BASIC_INCENDIARIES\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BASIC_INCENDIARIES"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 67
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "parent": 66,
+          "depth": 68,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_INCENDIARIES"
+          },
+          "trace": {
+            "added": [
+              "STR_BASIC_INCENDIARIES",
+              "STR_BASIC_INCENDIARIES_ZZZ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_BASIC_INCENDIARIES_ZZZ ← STR_BASIC_INCENDIARIES"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 123,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ESTABLISHING_HIDEOUTS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ESTABLISHING_HIDEOUTS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 68
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "parent": 67,
+          "depth": 69,
+          "step": {
+            "type": "research",
+            "id": "STR_ESTABLISHING_HIDEOUTS"
+          },
+          "trace": {
+            "added": [
+              "STR_ESTABLISHING_HIDEOUTS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 124,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_BIKES\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BIKES"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 69
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "parent": 68,
+          "depth": 70,
+          "step": {
+            "type": "research",
+            "id": "STR_BIKES"
+          },
+          "trace": {
+            "added": [
+              "STR_BIKES"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 125,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_SCI_REP\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_SCI_REP"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 70
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "parent": 69,
+          "depth": 71,
+          "step": {
+            "type": "research",
+            "id": "STR_SCI_REP"
+          },
+          "trace": {
+            "added": [
+              "STR_SCI_REP"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 126,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_MESS_HALL\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_MESS_HALL"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 71
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "parent": 70,
+          "depth": 72,
+          "step": {
+            "type": "research",
+            "id": "STR_MESS_HALL"
+          },
+          "trace": {
+            "added": [
+              "STR_MESS_HALL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 127,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_JUNGLEFIGHTER_GIRL\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_JUNGLEFIGHTER_GIRL"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 72
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "parent": 71,
+          "depth": 73,
+          "step": {
+            "type": "research",
+            "id": "STR_JUNGLEFIGHTER_GIRL"
+          },
+          "trace": {
+            "added": [
+              "STR_JUNGLEFIGHTER_GIRL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 128,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ANIMAL_RIDING\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ANIMAL_RIDING"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 73
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "parent": 72,
+          "depth": 74,
+          "step": {
+            "type": "research",
+            "id": "STR_ANIMAL_RIDING"
+          },
+          "trace": {
+            "added": [
+              "AUX_HYENA_WEAPON",
+              "STR_ANIMAL_RIDING",
+              "STR_HYENA_RIDER_ARMOR_UC"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYENA_RIDER_ARMOR_UC ← STR_ANIMAL_RIDING",
+              "조건부 자동 연구 큐(엔진 실행 미검증): AUX_HYENA_WEAPON ← STR_HYENA_RIDER_ARMOR_UC"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 131,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_SMGS_SUMMARY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_SMGS_SUMMARY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 74
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "parent": 73,
+          "depth": 75,
+          "step": {
+            "type": "research",
+            "id": "STR_SMGS_SUMMARY"
+          },
+          "trace": {
+            "added": [
+              "STR_FIREARMS_SUMMARY",
+              "STR_SMGS_SUMMARY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_FIREARMS_SUMMARY ← STR_SMGS_SUMMARY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 133,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_MONSTER_HUNT\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_MONSTER_HUNT"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 75
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "parent": 74,
+          "depth": 76,
+          "step": {
+            "type": "research",
+            "id": "STR_MONSTER_HUNT"
+          },
+          "trace": {
+            "added": [
+              "STR_MEGASCORPION_CORPSE",
+              "STR_MEGASCORPION_STING",
+              "STR_MONSTER_HUNT"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_MEGASCORPION_CORPSE ← STR_MONSTER_HUNT",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_MEGASCORPION_STING ← STR_MONSTER_HUNT"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 136,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_POLAR_OUTFIT\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_POLAR_OUTFIT"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 76
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "parent": 75,
+          "depth": 77,
+          "step": {
+            "type": "research",
+            "id": "STR_POLAR_OUTFIT"
+          },
+          "trace": {
+            "added": [
+              "STR_POLAR_OUTFIT"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 137,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_TIGER_TOURS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_TIGER_TOURS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 77
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "parent": 76,
+          "depth": 78,
+          "step": {
+            "type": "research",
+            "id": "STR_TIGER_TOURS"
+          },
+          "trace": {
+            "added": [
+              "STR_TIGER_TOURS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 138,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CRAFT_WEAPONS_SUMMARY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CRAFT_WEAPONS_SUMMARY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 78
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "parent": 77,
+          "depth": 79,
+          "step": {
+            "type": "research",
+            "id": "STR_CRAFT_WEAPONS_SUMMARY"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_CRAFT_PIR_CANNON_UC"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 138,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_CRAFT_WEAPONS_SUMMARY\",\"research\":\"STR_CRAFT_PIR_CANNON_UC\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_CRAFT_WEAPONS_SUMMARY",
+                "research": "STR_CRAFT_PIR_CANNON_UC",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 79
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "parent": 78,
+          "depth": 80,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CRAFT_WEAPONS_SUMMARY",
+            "research": "STR_CRAFT_PIR_CANNON_UC",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_CRAFT_PIR_CANNON_UC",
+              "STR_CRAFT_WEAPONS_SUMMARY",
+              "STR_CRAFT_WEAPONS_SUMMARY_ZZZ",
+              "STR_GL_VV_UC",
+              "STR_HMG_VV_UC",
+              "STR_LMG_VV_UC",
+              "STR_MINIGUN_VV_UC",
+              "STR_ROTOGUN_VV_UC",
+              "STR_RPG_VV_UC"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CRAFT_WEAPONS_SUMMARY_ZZZ ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_GL_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_HMG_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_LMG_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_MINIGUN_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_ROTOGUN_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_RPG_VV_UC ← STR_CRAFT_WEAPONS_SUMMARY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 147,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_BOW_QUIVER_STUN\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BOW_QUIVER_STUN"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 80
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "parent": 79,
+          "depth": 81,
+          "step": {
+            "type": "research",
+            "id": "STR_BOW_QUIVER_STUN"
+          },
+          "trace": {
+            "added": [
+              "STR_BOW_QUIVER_STUN"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 148,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_COMMUNICATIONS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_COMMUNICATIONS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 81
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "parent": 80,
+          "depth": 82,
+          "step": {
+            "type": "research",
+            "id": "STR_COMMUNICATIONS"
+          },
+          "trace": {
+            "added": [
+              "STR_COMMUNICATIONS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 149,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CONTACT_SCAVENGERS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CONTACT_SCAVENGERS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 82
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "parent": 81,
+          "depth": 83,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_SCAVENGERS"
+          },
+          "trace": {
+            "added": [
+              "STR_CONTACT_SCAVENGERS",
+              "STR_LOOTBOX_SCAVENGING"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_LOOTBOX_SCAVENGING ← STR_CONTACT_SCAVENGERS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 151,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CRAFT_AUXILARY_SYSTEMS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 83
+            }
+          ]
+        },
+        {
+          "id": 83,
+          "parent": 82,
+          "depth": 84,
+          "step": {
+            "type": "research",
+            "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_CRAFT_BATTERY_PACK"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 151,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_CRAFT_AUXILARY_SYSTEMS\",\"research\":\"STR_CRAFT_BATTERY_PACK\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+                "research": "STR_CRAFT_BATTERY_PACK",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 84
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "parent": 83,
+          "depth": 85,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+            "research": "STR_CRAFT_BATTERY_PACK",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_CRAFT_AUXILARY_SYSTEMS",
+              "STR_CRAFT_AUXILARY_SYSTEMS_REFERENCE",
+              "STR_CRAFT_BATTERY_PACK"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CRAFT_AUXILARY_SYSTEMS_REFERENCE ← STR_CRAFT_AUXILARY_SYSTEMS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 154,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_CHEM_FUEL_TANK\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_CHEM_FUEL_TANK"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 85
+            }
+          ]
+        },
+        {
+          "id": 85,
+          "parent": 84,
+          "depth": 86,
+          "step": {
+            "type": "research",
+            "id": "STR_CHEM_FUEL_TANK"
+          },
+          "trace": {
+            "added": [
+              "STR_CHEM_FUEL_TANK"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 155,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ENGINE_NITRO\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ENGINE_NITRO"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 86
+            }
+          ]
+        },
+        {
+          "id": 86,
+          "parent": 85,
+          "depth": 87,
+          "step": {
+            "type": "research",
+            "id": "STR_ENGINE_NITRO"
+          },
+          "trace": {
+            "added": [
+              "STR_ENGINE_NITRO"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 156,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ENGINE_OVERCHARGER\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ENGINE_OVERCHARGER"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 87
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "parent": 86,
+          "depth": 88,
+          "step": {
+            "type": "research",
+            "id": "STR_ENGINE_OVERCHARGER"
+          },
+          "trace": {
+            "added": [
+              "STR_ENGINE_OVERCHARGER"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 157,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_EXCAVATION\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_EXCAVATION"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 88
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "parent": 87,
+          "depth": 89,
+          "step": {
+            "type": "research",
+            "id": "STR_EXCAVATION"
+          },
+          "trace": {
+            "added": [
+              "STR_EXCAVATION",
+              "STR_PICKAXE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PICKAXE ← STR_EXCAVATION"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 159,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_BEAST_DEN\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_BEAST_DEN"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 89
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "parent": 88,
+          "depth": 90,
+          "step": {
+            "type": "research",
+            "id": "STR_BEAST_DEN"
+          },
+          "trace": {
+            "added": [
+              "STR_BEAST_DEN"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 160,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_FLINTLOCKS_PRODUCTION\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_FLINTLOCKS_PRODUCTION"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 90
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "parent": 89,
+          "depth": 91,
+          "step": {
+            "type": "research",
+            "id": "STR_FLINTLOCKS_PRODUCTION"
+          },
+          "trace": {
+            "added": [
+              "STR_FLINTLOCKS_PRODUCTION",
+              "STR_FLINTLOCKS_PRODUCTION_ZZZ",
+              "STR_PEPPER_PISTOL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_FLINTLOCKS_PRODUCTION_ZZZ ← STR_FLINTLOCKS_PRODUCTION",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PEPPER_PISTOL ← STR_FLINTLOCKS_PRODUCTION"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 163,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_GENERAL_STORES_LARGE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_GENERAL_STORES_LARGE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 91
+            }
+          ]
+        },
+        {
+          "id": 91,
+          "parent": 90,
+          "depth": 92,
+          "step": {
+            "type": "research",
+            "id": "STR_GENERAL_STORES_LARGE"
+          },
+          "trace": {
+            "added": [
+              "STR_GENERAL_STORES_LARGE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 164,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_HULL_REINFORCEMENT_BASIC\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_HULL_REINFORCEMENT_BASIC"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 92
+            }
+          ]
+        },
+        {
+          "id": 92,
+          "parent": 91,
+          "depth": 93,
+          "step": {
+            "type": "research",
+            "id": "STR_HULL_REINFORCEMENT_BASIC"
+          },
+          "trace": {
+            "added": [
+              "STR_HULL_REINFORCEMENT_BASIC"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 165,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_HUMVEE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_HUMVEE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 93
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "parent": 92,
+          "depth": 94,
+          "step": {
+            "type": "research",
+            "id": "STR_HUMVEE"
+          },
+          "trace": {
+            "added": [
+              "STR_HUMVEE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 166,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_HUEY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_HUEY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 94
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "parent": 93,
+          "depth": 95,
+          "step": {
+            "type": "research",
+            "id": "STR_HUEY"
+          },
+          "trace": {
+            "added": [
+              "STR_HUEY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 167,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_LITTLE_BIRD_ASSEMBLY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_LITTLE_BIRD_ASSEMBLY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 95
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "parent": 94,
+          "depth": 96,
+          "step": {
+            "type": "research",
+            "id": "STR_LITTLE_BIRD_ASSEMBLY"
+          },
+          "trace": {
+            "added": [
+              "STR_LITTLE_BIRD",
+              "STR_LITTLE_BIRD_ASSEMBLY",
+              "STR_OLD_AIRCRAFT_REPAIRED"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_OLD_AIRCRAFT_REPAIRED ← STR_LITTLE_BIRD_ASSEMBLY",
+              "OXCE lookup 후속 연구: STR_LITTLE_BIRD_ASSEMBLY → STR_LITTLE_BIRD"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 170,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_LIVING_QUARTERS_SMALL\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_LIVING_QUARTERS_SMALL"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 96
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "parent": 95,
+          "depth": 97,
+          "step": {
+            "type": "research",
+            "id": "STR_LIVING_QUARTERS_SMALL"
+          },
+          "trace": {
+            "added": [
+              "STR_LIVING_QUARTERS_SMALL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 171,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_PEASANT_PARTY\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_PEASANT_PARTY"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 97
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "parent": 96,
+          "depth": 98,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_PARTY"
+          },
+          "trace": {
+            "added": [
+              "STR_DURASUIT_PROCUREMENT_PREQ",
+              "STR_OFFICER_TRAINING_PREQ",
+              "STR_PARTY_DEP",
+              "STR_PEASANT_PARTY",
+              "STR_RECRUITMENT_DEP"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_DURASUIT_PROCUREMENT_PREQ ← STR_PEASANT_PARTY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_OFFICER_TRAINING_PREQ ← STR_PEASANT_PARTY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PARTY_DEP ← STR_PEASANT_PARTY",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_RECRUITMENT_DEP ← STR_PEASANT_PARTY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 176,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_PROPAGANDA\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_PROPAGANDA"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 98
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "parent": 97,
+          "depth": 99,
+          "step": {
+            "type": "research",
+            "id": "STR_PROPAGANDA"
+          },
+          "trace": {
+            "added": [
+              "STR_PROPAGANDA"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 177,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_RAIDER_CORPSE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_RAIDER_CORPSE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 99
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "parent": 98,
+          "depth": 100,
+          "step": {
+            "type": "research",
+            "id": "STR_RAIDER_CORPSE"
+          },
+          "trace": {
+            "added": [
+              "STR_RAIDER_CORPSE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 178,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_HELLERIUM_CHARM\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_HELLERIUM_CHARM"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 100
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "parent": 99,
+          "depth": 101,
+          "step": {
+            "type": "research",
+            "id": "STR_HELLERIUM_CHARM"
+          },
+          "trace": {
+            "added": [
+              "STR_HELLERIUM_CHARM"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 179,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_REVOLUTIONARY_CELL\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_REVOLUTIONARY_CELL"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 101
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "parent": 100,
+          "depth": 102,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_CELL"
+          },
+          "trace": {
+            "added": [
+              "STR_REVOLUTIONARY_CELL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 180,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_TACTICS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_TACTICS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 102
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "parent": 101,
+          "depth": 103,
+          "step": {
+            "type": "research",
+            "id": "STR_TACTICS"
+          },
+          "trace": {
+            "added": [
+              "STR_TACTICS",
+              "STR_TACTICS_ZZZ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_TACTICS_ZZZ ← STR_TACTICS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 182,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_PEASANT_MILITIA\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_PEASANT_MILITIA"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 103
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "parent": 102,
+          "depth": 104,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_MILITIA"
+          },
+          "trace": {
+            "added": [
+              "STR_PEASANT_ARMOR_MILITIA",
+              "STR_PEASANT_MILITIA",
+              "STR_QUARTERSTAFF",
+              "STR_TANKP_PREQ"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_PEASANT_ARMOR_MILITIA ← STR_PEASANT_MILITIA",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_QUARTERSTAFF ← STR_PEASANT_MILITIA",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_TANKP_PREQ ← STR_PEASANT_MILITIA"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 186,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_ANUS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_ANUS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 104
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "parent": 103,
+          "depth": 105,
+          "step": {
+            "type": "research",
+            "id": "STR_ANUS"
+          },
+          "trace": {
+            "added": [
+              "STR_ANUS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 187,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_TRAP_ROOM\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_TRAP_ROOM"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 105
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "parent": 104,
+          "depth": 106,
+          "step": {
+            "type": "research",
+            "id": "STR_TRAP_ROOM"
+          },
+          "trace": {
+            "added": [
+              "STR_TRAP_ROOM"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 188,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_UNDERGROUND_HUNTING\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_UNDERGROUND_HUNTING"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 106
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "parent": 105,
+          "depth": 107,
+          "step": {
+            "type": "research",
+            "id": "STR_UNDERGROUND_HUNTING"
+          },
+          "trace": {
+            "added": [
+              "STR_UNDERGROUND_HUNTING"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 189,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_UNDERGROUND_MISSIONS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_UNDERGROUND_MISSIONS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 107
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "parent": 106,
+          "depth": 108,
+          "step": {
+            "type": "research",
+            "id": "STR_UNDERGROUND_MISSIONS"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_UNDERGROUND_ANOMALY"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 189,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_UNDERGROUND_MISSIONS\",\"research\":\"STR_UNDERGROUND_ANOMALY\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_UNDERGROUND_MISSIONS",
+                "research": "STR_UNDERGROUND_ANOMALY",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 108
+            }
+          ]
+        },
+        {
+          "id": 108,
+          "parent": 107,
+          "depth": 109,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_UNDERGROUND_MISSIONS",
+            "research": "STR_UNDERGROUND_ANOMALY",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_UNDERGROUND_ANOMALY",
+              "STR_UNDERGROUND_MISSIONS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 191,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_WAR_BARRACKS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_WAR_BARRACKS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 109
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "parent": 108,
+          "depth": 110,
+          "step": {
+            "type": "research",
+            "id": "STR_WAR_BARRACKS"
+          },
+          "trace": {
+            "added": [
+              "STR_WAR_BARRACKS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 192,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_WAR_HARVESTER\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_WAR_HARVESTER"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 110
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "parent": 109,
+          "depth": 111,
+          "step": {
+            "type": "research",
+            "id": "STR_WAR_HARVESTER"
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LARGE_CRAFTS"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 192,
+          "pendingFree": true,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_WAR_HARVESTER\",\"research\":\"STR_LARGE_CRAFTS\",\"assumeOutcome\":false}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_WAR_HARVESTER",
+                "research": "STR_LARGE_CRAFTS",
+                "assumeOutcome": false
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 111
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "parent": 110,
+          "depth": 112,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_WAR_HARVESTER",
+            "research": "STR_LARGE_CRAFTS",
+            "assumeOutcome": false
+          },
+          "trace": {
+            "added": [
+              "STR_LARGE_CRAFTS",
+              "STR_WAR_HARVESTER"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 194,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_WE_NEED_CRAFT_WEAPONS\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_WE_NEED_CRAFT_WEAPONS"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 112
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "parent": 111,
+          "depth": 113,
+          "step": {
+            "type": "research",
+            "id": "STR_WE_NEED_CRAFT_WEAPONS"
+          },
+          "trace": {
+            "added": [
+              "STR_WE_NEED_CRAFT_WEAPONS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 195,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
           "choices": []
         }
       ],
@@ -4742,12 +6775,12 @@
   "summary": {
     "rootCandidates": 2,
     "producedRoots": 2,
-    "nodes": 101,
-    "distinctDiscovered": 164,
+    "nodes": 154,
+    "distinctDiscovered": 246,
     "independentTargets": 7,
     "captainReplayNodes": 26,
     "priestTrainingReplayNodes": 4,
-    "farmerReplayNodes": 60
+    "farmerReplayNodes": 113
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -4857,7 +6890,7 @@
       "reason": null
     }
   ],
-  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model.",
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model. Farmer extension 3: starting extractor SHOP is explicitly assumed; infrastructure and available non-closing research replayed, not a completed career.",
   "captainReplay": {
     "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
     "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
@@ -5534,6 +7567,42 @@
     "terminalResearch": "STR_SCHOOLING_1",
     "blocked": [],
     "skipped": [],
+    "actualGameCertified": false,
+    "exhaustive": false
+  },
+  "farmerExtension3": {
+    "sourceCommit": "4e7e7b87dcbda041bf342e6ce79f93e935fcf39d",
+    "basePackBlob": "923eb85c4d5229252460770d98789ab596b8e8c8",
+    "candidateBlob": "15bf4e40d6b0474aba2c6c960dbce751dbc983a0",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+      "initialFacility": "6dbcd3ec4e5c7b6e48013231893e6bd30c54eb64"
+    },
+    "startNode": 59,
+    "terminalNode": 112,
+    "terminalResearch": "STR_WE_NEED_CRAFT_WEAPONS",
+    "blocked": [],
+    "skipped": [],
+    "selectionPolicy": "Initial operational extractor SHOP explicitly assumed, then planned candidate chain followed by directly available non-closing lab research, resolving only deterministic free research; no external items or unearned event grants.",
+    "deferred": [],
     "actualGameCertified": false,
     "exhaustive": false
   }
