@@ -3,7 +3,19 @@ import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
-import {RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
+import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
+import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=1';
+// Resolve explicit priority routes against canonical steps; native rows always win.
+const priorityRows = {};
+for (const [id, {source, end}] of Object.entries(PRIORITY_RESEARCH_PREFIXES)) {
+ if (BASE_RESEARCH_SEED_PACK.rows[id]) continue;
+ const steps = BASE_RESEARCH_SEED_PACK.rows[source]?.steps;
+ if (!Array.isArray(steps) || !Number.isSafeInteger(end) || end < 1 || end > steps.length) continue;
+ const last = steps[end - 1];
+ if (last?.id !== id && last?.research !== id) continue;
+ priorityRows[id] = {steps: steps.slice(0, end), actions: end};
+}
+const RESEARCH_SEED_PACK = {...BASE_RESEARCH_SEED_PACK, rows: {...BASE_RESEARCH_SEED_PACK.rows, ...priorityRows}};
 import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch,renderCompletionPath} from './research-completion-view-v6.js?v=20261202-primary-completion-2';
 // One source-backed logical route; the existing forward replay is authoritative.
