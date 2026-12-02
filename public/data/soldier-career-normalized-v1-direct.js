@@ -1567,6 +1567,612 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_TIGER_TOURS"
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 170,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 172,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:2",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 174,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:3",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 199,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:4",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 201,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:5",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 207,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:6",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 209,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:7",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 220,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:8",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 223,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:9",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 230,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:10",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 234,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:11",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 249,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:12",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GAMBLING",
+        "sourceIndex": 204,
+        "receiptKey": "research:STR_GAMBLING",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_INSPECT_MACHINERY",
+        "sourceIndex": 55,
+        "receiptKey": "research:STR_INSPECT_MACHINERY",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_LOGISTICS",
+        "sourceIndex": 218,
+        "receiptKey": "research:STR_LOGISTICS",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_SCHOOLING_1",
+        "sourceIndex": 80,
+        "receiptKey": "research:STR_SCHOOLING_1",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_METAL_ARMOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_PILOT_PLUS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_PILOT_PLUS",
+        "research": "STR_PINUP_012",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_THERMAL_EXCHANGE_MESH"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_THERMAL_EXCHANGE_MESH",
+        "research": "STR_THERMAL_SHIRT",
+        "assumeOutcome": false
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ARC_WELDER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CANTEEN_WEED"
+      },
+      {
+        "type": "research",
+        "id": "STR_CRUSADER_ARMOR"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_GOVT_GENERAL",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 318,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:13",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HELLERIUM_CHARM"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_WEAPON_ADV",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_POLAR_OUTFIT"
+      },
+      {
+        "type": "research",
+        "id": "STR_SAT_NETWORK"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SECURITY_CORPSE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_AY_GOGGLES"
+      },
+      {
+        "type": "research",
+        "id": "STR_SWIMSUIT_PRODUCTION"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_ACADEMY_STUDENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_STUDENT",
+        "research": "STR_CONSUMER_GOODS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 328,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:14",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_AMMO_MANUFACTURING_1"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_CHURCH_BOY",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CHURCH_BOY",
+        "research": "STR_MISSION_CONVERSION",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 332,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:15",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_CHURCH_HANDMAID",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CHURCH_HANDMAID",
+        "research": "STR_CANADA",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 335,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:16",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ELERIUM_115",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_PILOT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_PILOT",
+        "research": "STR_GECKO_SAM",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 339,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:17",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GUILD_ATTENDANT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GUILD_ATTENDANT",
+        "research": "STR_MARS_BACKGROUND",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 342,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:18",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GUILD_MEDIC",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GUILD_MEDIC",
+        "research": "STR_ALIEN_FOOD",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 345,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:19",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GUILD_SOLDIER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GUILD_SOLDIER",
+        "research": "STR_ALIEN_TERROR",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 348,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:20",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_MISSION_SEA_ADVENTURE"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_MISSION_SEA_ADVENTURE",
+        "research": "STR_UNDERWATER_MODE",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_PEASANT_MILITIA"
+      },
+      {
+        "type": "research",
+        "id": "STR_SHAKEUP_CEREMONY"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+        "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+        "research": "STR_SHROOM_BROWN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SMALL_MEDIPACK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_CAPTAIN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CAPTAIN",
+        "research": "STR_MISSION_DIPLOMACY",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 357,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:21",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SSRL",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_EXPLOSIVES_SUMMARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_MINE"
+      },
+      {
+        "type": "research",
+        "id": "STR_AIRBALLS_TECH"
+      },
+      {
+        "type": "research",
+        "id": "STR_AIRBALLS_LAUNCHER_M"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SWIMSUIT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 365,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:22",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_VIP_002",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 367,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:23",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_RED_WAY_OF_THE_SWORD",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "research": "CHURCH_ARMOR_P2",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WAY_OF_THE_SWORD",
+        "sourceIndex": 369,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WAY_OF_THE_SWORD",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CLOCKWORK_GUN_PRODUCTION"
+      },
+      {
+        "type": "research",
+        "id": "STR_FLINTLOCK_RIFLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_AMMO_MANUFACTURING_2"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_DYNAMITE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_FAN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 375,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:24",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_AIR_FILTRATION"
+      },
+      {
+        "type": "research",
+        "id": "STR_SMOKEY_ARMOR"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_DETECTIVE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 379,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:25",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_ELITE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ELITE",
+        "research": "STR_GOVT_CORRUPTION",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 381,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:26",
+        "assumeDelivery": true
       }
     ],
     "repairChanges": [
@@ -2191,6 +2797,456 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_ALIEN_ALLOYS",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GAMBLING",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_INSPECT_MACHINERY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LOGISTICS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SCHOOLING_1",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_METAL_ARMOR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PILOT_PLUS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PINUP_012",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_THERMAL_EXCHANGE_MESH",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_THERMAL_SHIRT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ARC_WELDER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CANTEEN_WEED",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CRUSADER_ARMOR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_AGENT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_GENERAL",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HELLERIUM_CHARM",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PARTS_WEAPON_ADV",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_POLAR_OUTFIT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SAT_NETWORK",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SECURITY_CORPSE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AY_GOGGLES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SWIMSUIT_PRODUCTION",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ACADEMY_STUDENT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CONSUMER_GOODS",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AMMO_MANUFACTURING_1",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CHURCH_BOY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MISSION_CONVERSION",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CHURCH_HANDMAID",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CANADA",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ELERIUM_115",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_PILOT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GECKO_SAM",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GUILD_ATTENDANT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MARS_BACKGROUND",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GUILD_MEDIC",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ALIEN_FOOD",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GUILD_SOLDIER",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ALIEN_TERROR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MISSION_SEA_ADVENTURE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_UNDERWATER_MODE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_PEASANT_MILITIA",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SHAKEUP_CEREMONY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SHROOM_BROWN",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMALL_MEDIPACK",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_CAPTAIN",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MISSION_DIPLOMACY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SSRL",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_EXPLOSIVES_SUMMARY",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MINE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AIRBALLS_TECH",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AIRBALLS_LAUNCHER_M",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SWIMSUIT",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_VIP_002",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "CHURCH_ARMOR_P2",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RED_WAY_OF_THE_SWORD",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CLOCKWORK_GUN_PRODUCTION",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_FLINTLOCK_RIFLE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AMMO_MANUFACTURING_2",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_DYNAMITE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_FAN",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AIR_FILTRATION",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMOKEY_ARMOR",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_DETECTIVE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_ELITE",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_CORRUPTION",
+        "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "reason": "common-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -2220,9 +3276,9 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 294,
+      "replayedActions": 384,
       "conditionalReplay": true,
-      "discoveredResearchCount": 377,
+      "discoveredResearchCount": 468,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -2586,6 +3642,141 @@ export const directCareerRows = {
         "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
         "replayCoreBlob": "8971c9f22c509e947e3f801327d8f2987d2871f4",
         "replayModules": 15,
+        "finalAdmission": false
+      },
+      "latestForwardExtension": {
+        "baseActions": 294,
+        "addedActions": 90,
+        "replayedActions": 384,
+        "priorDiscovered": 377,
+        "discoveredResearchCount": 468,
+        "newResearch": [
+          "AUX_CRUSADER_SHIELD",
+          "CHURCH_ARMOR_P10",
+          "CHURCH_ARMOR_P11",
+          "CHURCH_ARMOR_P2",
+          "FLOATER_ARMOR_P1",
+          "FLOATER_ARMOR_P15",
+          "GOVT_ARMOR_P1",
+          "GOVT_ARMOR_P3",
+          "GOVT_ARMOR_P4",
+          "GOVT_ARMOR_P6",
+          "HUMAN_ARMOR_STEWARDESS",
+          "SECTOID_ARMOR_P12",
+          "SMUGGLER_ARMOR_P4",
+          "STR_ACADEMY_STUDENT",
+          "STR_AIRBALLS_LAUNCHER_M",
+          "STR_AIRBALLS_TECH",
+          "STR_AIR_FILTRATION",
+          "STR_ALIEN_FOOD",
+          "STR_ALIEN_TERROR",
+          "STR_AMMO_MANUFACTURING_1",
+          "STR_AMMO_MANUFACTURING_2",
+          "STR_ARC_WELDER",
+          "STR_AY_GOGGLES",
+          "STR_BIKINI_SEA_UC",
+          "STR_BRAINER_OUTFIT_SEA_UC",
+          "STR_CANADA",
+          "STR_CANTEEN_WEED",
+          "STR_CEREMONY_DEP",
+          "STR_CHURCH_BOY",
+          "STR_CHURCH_HANDMAID",
+          "STR_CLOCKWORK_GUN_PRODUCTION",
+          "STR_CONSUMER_GOODS",
+          "STR_CRUSADER_ARMOR",
+          "STR_DYNAMITE",
+          "STR_ELERIUM_115",
+          "STR_EXPLOSIVES_SUMMARY",
+          "STR_FAN",
+          "STR_FLINTLOCK_RIFLE",
+          "STR_FLOATER",
+          "STR_GAS_MASK",
+          "STR_GECKO_SAM",
+          "STR_GNOME_BIKINI_SEA_UC",
+          "STR_GNOME_EXPLORER_SEA_UC",
+          "STR_GOVT_AGENT",
+          "STR_GOVT_CORRUPTION",
+          "STR_GOVT_DETECTIVE",
+          "STR_GOVT_ELITE",
+          "STR_GOVT_GENERAL",
+          "STR_GOVT_PILOT",
+          "STR_GUILD_ATTENDANT",
+          "STR_GUILD_MEDIC",
+          "STR_GUILD_SOLDIER",
+          "STR_HELLERIUM_CHARM",
+          "STR_MARS_BACKGROUND",
+          "STR_METAL_ARMOR",
+          "STR_MILITARY_DRILL_TRAINING_PREQ",
+          "STR_MINE",
+          "STR_MISSION_CONVERSION",
+          "STR_MISSION_DIPLOMACY",
+          "STR_MISSION_SEA_ADVENTURE",
+          "STR_MISSION_SEA_ADVENTURE_ZZZ",
+          "STR_PARTS_WEAPON_ADV",
+          "STR_PEASANT_ARMOR_MILITIA",
+          "STR_PEASANT_MILITIA",
+          "STR_PEASANT_NUDE_SEA_UC",
+          "STR_PILOT_PLUS",
+          "STR_PINUP_012",
+          "STR_POLAR_OUTFIT",
+          "STR_POLAR_OUTFIT_SS_UC",
+          "STR_QUARTERSTAFF",
+          "STR_SAT_NETWORK",
+          "STR_SECURITY_CORPSE",
+          "STR_SHAKEUP_CEREMONY",
+          "STR_SHIELDS_GOLD_PREQ",
+          "STR_SHROOM_BROWN",
+          "STR_SLAVE_ARMOR_LOINCLOTH_SEA_UC",
+          "STR_SLAVE_NUDE_SEA_UC",
+          "STR_SMALL_MEDIPACK",
+          "STR_SMOKEY_ARMOR",
+          "STR_SMUGGLER_CAPTAIN",
+          "STR_SNAKEMAN",
+          "STR_SSRL",
+          "STR_SWIMSUIT",
+          "STR_SWIMSUIT_PEASANT_SEA_UC",
+          "STR_SWIMSUIT_PEASANT_UC",
+          "STR_SWIMSUIT_PRODUCTION",
+          "STR_SWIMSUIT_SEA_UC",
+          "STR_THERMAL_EXCHANGE_MESH",
+          "STR_THERMAL_SHIRT",
+          "STR_UNDERWATER_MODE",
+          "STR_VIP_002"
+        ],
+        "goalResearch": [
+          {
+            "id": "STR_CYDONIA_OR_BUST",
+            "active": false
+          },
+          {
+            "id": "STR_MARS_CAPSULE",
+            "active": false
+          },
+          {
+            "id": "STR_BASIC_INTERCEPTOR",
+            "active": false
+          },
+          {
+            "id": "STR_TEC_190",
+            "active": false
+          },
+          {
+            "id": "STR_ZAN_01",
+            "active": false
+          },
+          {
+            "id": "STR_DOCTOR_X_KNIGHT_60",
+            "active": false
+          }
+        ],
+        "newExternalItemGrants": 0,
+        "originalActiveResearchLost": 0,
+        "pendingFree": false,
+        "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+        "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+        "replayModules": 16,
+        "originalLedgerAdmissionVerified": false,
+        "actualGameCertified": false,
         "finalAdmission": false
       }
     }
