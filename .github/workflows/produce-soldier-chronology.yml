@@ -31,22 +31,24 @@ on:
 permissions:
   contents: write
   actions: write
-concurrency:
-  group: soldier-career-chronology-producer
-  cancel-in-progress: false
 jobs:
-  produce:
+  # ALT4 is a separate lane: a previous career/index batch must not
+  # consume its queue slot. Both lanes still use the original engine.
+  alt4:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    concurrency:
+      group: alt4-campaign-checkpoint-producer
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Use latest main after waiting in the production queue
         run: |
           set -euo pipefail
-          git fetch origin main
+          git fetch --depth=1 origin main
           git checkout --detach origin/main
           echo "ATLAS_PRODUCTION_SOURCE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
@@ -224,7 +226,7 @@ jobs:
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js ':(exclude)public/soldiers/modern/precomputed-research-seeds-v10.js' ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
               echo "ALT4 input changed; preserving candidate artifact."
               exit 0
             fi
@@ -240,11 +242,33 @@ jobs:
           done
           echo "Concurrent main update; retaining ALT4 candidate artifact."
       - name: Preserve ALT4 checkpoint candidate
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: alt4-campaign-checkpoint
           path: ${{ runner.temp }}/alt4-direct-next.js
           if-no-files-found: ignore
+  produce:
+    needs: alt4
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: soldier-career-chronology-producer
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Use latest main after waiting in the production queue
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          echo "ATLAS_PRODUCTION_SOURCE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Test all original ledger reconstructions
         run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
       - name: Build original OXCE research core for canonical production
