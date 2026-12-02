@@ -1,0 +1,79 @@
+// Explicit priority research routes, sharing canonical step storage.
+export const PRIORITY_RESEARCH_PREFIXES = {
+  "STR_POLTERGEIST_EMBODIMENT": {
+    "source": "STR_FORMER_ZOMBIE_TRAIT",
+    "end": 361
+  },
+  "STR_GLAMOUR": {
+    "source": "STR_THE_GREAT_CAUSE",
+    "end": 4
+  },
+  "STR_PEREGRINES": {
+    "source": "STR_ABDUCTOR_BLUEPRINT",
+    "end": 5
+  },
+  "STR_ART_OF_TROUNCING": {
+    "source": "STR_CAT_WAYS",
+    "end": 211
+  },
+  "STR_BASIC_FIREARMS_TRAINING": {
+    "source": "STR_PARIAH_TRAINING",
+    "end": 28
+  },
+  "STR_BOOT_CAMP_TRAINING": {
+    "source": "STR_MILITARY_DRILL_TRAINING",
+    "end": 157
+  },
+  "STR_BRIDES_TO_THE_QUEEN": {
+    "source": "STR_PSI_EXCESS",
+    "end": 460
+  },
+  "STR_CENOBITE_TRAINING": {
+    "source": "STR_REALM_OF_VOID",
+    "end": 363
+  },
+  "STR_CHARMY_DANCE_TRAINING": {
+    "source": "STR_NINJA_ENDURING",
+    "end": 293
+  },
+  "STR_GLADIATOR_TRAINING": {
+    "source": "STR_BEASTMEN_TAMING",
+    "end": 154
+  },
+  "STR_GUN_KATA_TRAINING": {
+    "source": "STR_ARMS_AUTHORITY",
+    "end": 375
+  },
+  "STR_HERBALIST_TRAINING": {
+    "source": "STR_MEDI_KIT",
+    "end": 293
+  },
+  "STR_HOLY_WARRIORS": {
+    "source": "STR_SQUIRE",
+    "end": 111
+  },
+  "STR_NEKO_BODYBUILDER_TRAINING": {
+    "source": "STR_ORANGE_ROBE",
+    "end": 191
+  },
+  "STR_PEASANT_MILITIA": {
+    "source": "STR_THE_GREAT_CAUSE",
+    "end": 91
+  },
+  "STR_PEOPLES_ARMY_PREQ": {
+    "source": "STR_THE_GREAT_CAUSE",
+    "end": 118
+  },
+  "STR_PERSONAL_ATTENTION": {
+    "source": "STR_MISSION_SMUGGLING",
+    "end": 127
+  },
+  "STR_SIVALINGA_RESURRECTION": {
+    "source": "STR_LIFTER",
+    "end": 56
+  },
+  "STR_SLEEPING_BEAUTY_PROJECT": {
+    "source": "STR_IV_STAND",
+    "end": 77
+  }
+};
