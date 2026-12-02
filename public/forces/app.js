@@ -184,6 +184,81 @@ async function openUnitCatalog(){
   }catch(err){if(location.hash!=="#units")return;$("#detail").innerHTML='<p class="negative">'+esc(err.message)+'</p>';$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;}
 }
 
+let unitResearchPromise=null;
+function unitResearchIndex(data){
+  if(data?.meta?.schema!=="xpiratez-v2-mod-research/v1"||data.meta.sourceVersion!=="v.o2"||!Array.isArray(data.entries))throw Error("v.o2 연구 원장 형식/버전 불일치");
+  const rows=new Map(),reverse=new Map();
+  for(const row of data.entries){
+    if(!row?.id||!row.fields||row.fields.delete===true)continue;
+    rows.set(row.id,row);
+  }
+  for(const row of rows.values()){
+    for(const field of ["dependencies","requires"]){
+      const ids=Array.isArray(row.fields[field])?row.fields[field]:[];
+      for(const id of new Set(ids)){
+        if(typeof id!=="string")continue;
+        if(!reverse.has(id))reverse.set(id,[]);
+        reverse.get(id).push({id:row.id,field});
+      }
+    }
+  }
+  return {rows,reverse};
+}
+
+function unitResearchLink(index,id,kind="research"){
+  const row=kind==="research"?index.rows.get(id):null;
+  const url="../"+(kind==="manufacture"?"manufacture-v2":"research-v2")+"/?id="+encodeURIComponent(id);
+  return '<a class="chip" href="'+url+'"><b>'+esc(row?.koName||row?.enName||id)+'</b><span class="sub">'+esc(id)+'</span></a>';
+}
+
+function unitResearchIds(x){
+  return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"))]:[];
+}
+
+function unitResearchList(index,ids,kind="research"){
+  return ids.length?ids.map(id=>unitResearchLink(index,id,kind)).join(""):'<p class="muted">기록 없음</p>';
+}
+
+function unitResearchMarkup(index,id){
+  const row=index.rows.get(id);
+  const head='<h3>생포 / 유닛 ID 연구 · X-Piratez 2.1</h3><p class="sub">연구는 v.o2 통합 원장을 사용합니다. 위 전투 능력치의 데이터 버전과 별개입니다. 동일 ID 연결은 생포 가능 여부 자체를 보증하지 않습니다.</p>';
+  if(!row)return head+'<p class="warning-note">동일 ID의 활성 연구 선언을 찾지 못했습니다. 생포 불가나 연구 보상 없음으로 단정하지 않습니다.</p>';
+  const f=row.fields;
+  const bool=k=>f[k]===true?"예":f[k]===false?"아니오":"미선언";
+  const val=k=>Object.hasOwn(f,k)?fmt(f[k]):"미선언";
+  const unlocks=unitResearchIds(f.unlocks),free=unitResearchIds(f.getOneFree),disabled=unitResearchIds(f.disables);
+  const protectedGroups=f.getOneFreeProtected&&typeof f.getOneFreeProtected==="object"&&!Array.isArray(f.getOneFreeProtected)?Object.entries(f.getOneFreeProtected).filter(([k,v])=>Array.isArray(v)):[];
+  const reverse=index.reverse.get(id)||[];
+  const manufactures=unitResearchIds(row.links?.manufactureUnlocked);
+  const deps=unitResearchIds(f.dependencies),req=unitResearchIds(f.requires);
+  const section=(title,ids,kind="research")=>'<h4>'+esc(title)+' ('+fmt(ids.length)+')</h4>'+unitResearchList(index,ids,kind);
+  return head+'<p>'+unitResearchLink(index,id)+'</p><table class="trajectory"><tbody>'+
+    [["연구 비용",val("cost")],["연구 점수",val("points")],["아이템 요구 (needItem)",bool("needItem")],["아이템 소모 (destroyItem)",bool("destroyItem")]].map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</tbody></table>'+
+    '<p class="sub">needItem/destroyItem은 연구 원본 필드이며 실제 포로 생성·수용 조건은 별도입니다. 미선언은 엔진 기본값을 임의 적용하지 않은 표시입니다.</p>'+
+    (deps.length?section("선행 dependencies",deps):"")+(req.length?section("추가 requires",req):"")+
+    (f.requiresBaseFunc!=null?'<p class="sub">시설 기능 요구: '+esc(JSON.stringify(f.requiresBaseFunc))+'</p>':"")+
+    section("직접 해금 unlocks",unlocks)+
+    '<p class="muted">직접 해금은 즉시 연구 완료나 모든 선행 충족을 의미하지 않습니다.</p>'+
+    '<details'+(free.length<=8&&free.length?' open':'')+'><summary>무료 연구 후보 getOneFree '+fmt(free.length)+'개</summary><p class="muted">후보 중 일부를 얻는 규칙입니다. 전부 지급되지 않으며 이미 완료한 연구 및 엔진 선택 상태에 따라 달라집니다.</p>'+unitResearchList(index,free)+'</details>'+
+    '<details><summary>조건부 무료 연구 getOneFreeProtected '+fmt(protectedGroups.length)+'그룹</summary>'+
+    (protectedGroups.length?protectedGroups.map(([gate,ids])=>'<div class="armor-line"><b>조건 연구</b> '+unitResearchLink(index,gate)+unitResearchList(index,unitResearchIds(ids))+'</div>').join(""):'<p class="muted">기록 없음</p>')+'</details>'+
+    (reverse.length?'<details><summary>이 연구를 참조하는 후속 연구 '+fmt(reverse.length)+'개</summary><p class="muted">dependencies/requires 역참조이며 필요충분조건 또는 직접 해금과 다릅니다.</p>'+reverse.map(x=>'<div>'+unitResearchLink(index,x.id)+' <span class="sub">'+esc(x.field)+'</span></div>').join("")+'</details>':"")+
+    (manufactures.length?section("연결 제조 / 약탈 / 해체 후보",manufactures,"manufacture"):"")+
+    (disabled.length?section("차단 연구 disables",disabled):"")+
+    '<p class="sub">원본 참조 파일: '+esc((row.sourceFiles||[]).join(" → ")||"미표기")+' · 가공 데이터: research-v2-index.json</p>';
+}
+
+async function mountUnitResearch(host,id){
+  if(!host)return;
+  try{
+    if(!unitResearchPromise)unitResearchPromise=fetch(dataBase+"/research-v2-index.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(unitResearchIndex).catch(e=>{unitResearchPromise=null;throw e});
+    const index=await unitResearchPromise;
+    if(host.isConnected)host.innerHTML=unitResearchMarkup(index,id);
+  }catch(e){
+    if(host.isConnected)host.innerHTML='<h3>생포 / 유닛 ID 연구</h3><p class="warning-note">v.o2 연구 원장 연결 실패: '+esc(e.message||e)+' · 전투 정보는 계속 사용할 수 있습니다. 상세 화면을 다시 열면 재시도합니다.</p>';
+  }
+}
+
 async function openUnitDetail(id,compare=""){
   const requested=location.hash;
   try{
@@ -194,9 +269,11 @@ async function openUnitDetail(id,compare=""){
     const missions=(db.index||[]).filter(m=>String(m.searchText||"").toLowerCase().split(/\s+/).includes(id.toLowerCase()));
     $("#detail").innerHTML='<p><a class="force-link" href="#units">← 적 유닛 검색</a></p><h2>'+esc(u.koName||u.id)+'</h2><div class="id">'+esc(u.enName||"")+' · '+esc(u.id)+'</div><p>'+esc(unitRaceName(u))+' · '+esc(unitRankLabel(u.rank))+'</p>'+
       unitSourceNote()+detailDifficultyControlMarkup()+unitComparisonMarkup(u,compare)+
+      '<section id="unitResearch" class="section" aria-live="polite"><h3>생포 / 유닛 ID 연구</h3><p class="muted">v.o2 연구 원장 연결 중…</p></section>'+
       '<section class="section"><h3>방어구 / 내장무장</h3>'+armorMarkup(u.armor,unitProfile(u).armor)+(u.builtInWeapons?.length?u.builtInWeapons.map(itemLink).join(""):'<p class="muted">내장무장 없음 (임무별 itemSets와는 별개)</p>')+'</section>'+
       '<section class="section"><h3>관련 작전 후보 '+fmt(missions.length)+'개</h3><p class="muted">작전 인덱스의 유닛 참조를 검색한 결과이며 실제 출현을 보장하지 않습니다.</p>'+missions.map(m=>namedChip(m,"#force="+encodeURIComponent(m.id))).join("")+'</section>';
     $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;
+    void mountUnitResearch($("#unitResearch"),u.id);
   }catch(err){if(location.hash!==requested)return;$("#detail").innerHTML='<p class="negative">'+esc(err.message)+'</p>';$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;}
 }
 
