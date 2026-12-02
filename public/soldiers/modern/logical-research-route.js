@@ -432,6 +432,12 @@ export function settleStockResearch({required,active,stockReady,restore,acquireS
 function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[]}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
+ // A closed branch without an indexed reenabler cannot be activated by
+ // the modeled executor. Keep recoverable branches and reversible event
+ // conflicts; do not confuse an ordinary missing prerequisite with closure.
+ const permanentlyClosed=id=>session.current().disabled.has(id)&&!(reverse.get(id)||[]).some(x=>x.kind==='reenable'&&x.source!==id);
+ const permanentlyActive=id=>active(id)&&!(reverse.get(id)||[]).some(x=>x.kind==='disable'&&x.source!==id);
+ const impossibleEvent=script=>earliestSpecimenEventMonth(script,session.current().month||0)===null||arr(script.researchPositive).some(permanentlyClosed)||arr(script.researchNegative).some(permanentlyActive);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
  // This checks the indexed supply model, not in-game impossibility.
  const externalLimit=requireAcquiredSpecimens?0:Number.isFinite(maxExternalUnits)?Math.max(0,Math.floor(maxExternalUnits)):Infinity;
@@ -814,12 +820,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,guard:m.guard,rank:m.kind==="lookup"?2:4});
   for(const [kind,map] of [["event",data.eventResearchSources||data.researchEventSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
-   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success")continue;
+   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success"||impossibleEvent(script))continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
   const estimates=new Map();
   function estimate(topic){
-   if(active(topic))return 0;if(visiting.has(topic))return 50;
+   if(active(topic))return 0;if(permanentlyClosed(topic))return 10000;if(visiting.has(topic))return 50;
    if(estimates.has(topic))return estimates.get(topic);
    const r=rules[topic];if(!r)return 60;
    const incoming=reverse.get(topic)||[],w=session.current();
@@ -828,14 +834,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const baseCost=1+(r.needItem?2:0)+(r.cost===0?2:0);
    let score=lab?baseCost+Math.min(20,missing(r.dependencies)+missing(r.requires)):45;
    for(const m of incoming){
-    if(m.kind==="disable"||m.kind==="reenable"||visiting.has(m.source))continue;
+    if(m.kind==="disable"||m.kind==="reenable"||visiting.has(m.source)||permanentlyClosed(m.source)||m.guard&&permanentlyClosed(m.guard))continue;
     if(m.kind==="unlock"){if(lab)score=Math.min(score,baseCost+(active(m.source)?0:3)+missing(r.requires));continue;}
     const source=rules[m.source];if(!source)continue;
     const sourceCost=active(m.source)?1:samplePossible(source,m.source)?2+(source.needItem?2:0)+Math.min(12,missing(source.dependencies)):14;
     score=Math.min(score,sourceCost+(m.guard&&!active(m.guard)?3:0)+(m.kind==="lookup"?1:3));
    }
    for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])for(const source of arr(map?.[topic]))for(const script of arr(source.scripts)){
-    if(script.executionOdds===0||arr(script.researchNegative).some(active))continue;
+    if(script.executionOdds===0||impossibleEvent(script)||arr(script.researchNegative).some(active))continue;
     score=Math.min(score,4+missing(script.researchPositive)+Math.min(5,Math.max(0,(Number(script.firstMonth)||0)-(w.month||0))));
    }
    if(w.disabled.has(topic))score+=incoming.some(x=>x.kind==="reenable")?6:30;
@@ -843,9 +849,16 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   const score=o=>o.rank+o.deps.reduce((n,id)=>n+estimate(id),0)+(o.kind==="lab"&&rule.needItem?2:0)+
     [...new Set(o.deps)].reduce((n,id)=>n+closurePenalty(id),0);
-  // Exact duplicate candidates must not consume the bounded method slots.
-  const distinct=new Map();
-  for(const method of out){const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);}
+  // Remove impossible mandatory dependencies BEFORE the method budget.
+  // Otherwise numerous mutually exclusive role/event routes can consume
+  // every slot, hiding a valid alternative even on larger retry tiers.
+  const distinct=new Map(),blocked=new Set();
+  for(const method of out){
+   const closed=method.deps.filter(permanentlyClosed);
+   if(closed.length){for(const dep of closed)blocked.add(dep);continue;}
+   const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);
+  }
+  if(!distinct.size&&blocked.size)record('현 캠페인에서 복구 불가능한 선행 연구: '+[...blocked].sort().join(' / '));
   return [...distinct.values()].sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
  }
  // The live explorer and target search consume the same laboratory candidates.
@@ -977,6 +990,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(preferred&&active(preferred))return true;
   if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
   if(active(id)&&!preferred)return true;
+  if(permanentlyClosed(id)){record('현 캠페인에서 복구 불가능한 폐쇄 연구: '+id);return false;}
   const start=sessionActionCount(session);visiting.add(id);
   try{
    // Reuse a source-backed sequence only in the same continuous campaign.
