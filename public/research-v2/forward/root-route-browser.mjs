@@ -191,6 +191,22 @@ export function mountRootRouteBrowser({host,data,newSession,name,onReplay}){
         if(e.count)el(info,'p','지급 출처 기록 '+e.count+'건');
       }
     }
+    // Show alternative free-research awards as mutually exclusive siblings, not a linear route.
+    if(n.step.type==='freeResearch'&&n.parent!==null){
+      const siblings=tree.nodes.filter(x=>x.parent===n.parent&&x.step.type==='freeResearch'&&x.step.source===n.step.source&&(!isHeld(tree,x.id)||showHeld.checked));
+      if(siblings.length>1){
+        const alternatives=el(detail,'section');
+        el(alternatives,'h3','동일 무료 연구 지급의 대체 분기');
+        el(alternatives,'p','같은 지급 시점에서 하나를 선택하는 별도 경로입니다. 아래 저장 분기 '+siblings.length+'개는 전체 지급 후보 수나 확률이 아닙니다.');
+        for(const x of siblings){
+          const row=el(alternatives,'div');
+          const b=btn(row,label(x.step.research)+' · #'+x.id+(x.id===id?' · 현재 선택':''),()=>jump(x.id));
+          b.disabled=x.id===id;b.setAttribute('aria-current',x.id===id?'true':'false');
+          if(isHeld(tree,x.id))el(row,'span',' · 지리 미해결');
+          else el(row,'span',' · '+x.activeCount+'개 활성 연구');
+        }
+      }
+    }
     const history=el(detail,'section');
     try{
       const verified=replayRootNode(data,newSession,tree,id);
