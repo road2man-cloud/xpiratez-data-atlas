@@ -1,0 +1,172 @@
+{
+  "output": "F11_V25_V78_UNIFIED_INTERLEAVED_STATIC_CLOTHED.glb",
+  "outputGitBlob": "0ef70be21b4247b4f1c99721c4dcfea821dff390",
+  "source": "F11_V25_V78_UNIFIED_ORBIT_RECONSTRUCTED_CLOTHED.glb",
+  "sourceGitBlob": "079138384242afc5ff052a496bd1363311444ee8",
+  "sourceBytes": 199544,
+  "bytes": 199024,
+  "bufferViewsBefore": 19,
+  "bufferViewsAfter": 7,
+  "vertexBufferViewsBefore": 13,
+  "vertexBufferViewsAfter": 2,
+  "indexViewsBefore": 2,
+  "indexViewsAfter": 1,
+  "layouts": [
+    {
+      "material": 0,
+      "count": 318,
+      "stride": 68,
+      "bytes": 21624,
+      "bufferView": 0,
+      "attributes": [
+        {
+          "name": "POSITION",
+          "offset": 0,
+          "size": 12,
+          "componentType": 5126,
+          "type": "VEC3"
+        },
+        {
+          "name": "NORMAL",
+          "offset": 12,
+          "size": 12,
+          "componentType": 5126,
+          "type": "VEC3"
+        },
+        {
+          "name": "JOINTS_0",
+          "offset": 24,
+          "size": 4,
+          "componentType": 5121,
+          "type": "VEC4"
+        },
+        {
+          "name": "WEIGHTS_0",
+          "offset": 28,
+          "size": 16,
+          "componentType": 5126,
+          "type": "VEC4"
+        },
+        {
+          "name": "COLOR_0",
+          "offset": 44,
+          "size": 16,
+          "componentType": 5126,
+          "type": "VEC4"
+        },
+        {
+          "name": "TEXCOORD_0",
+          "offset": 60,
+          "size": 8,
+          "componentType": 5126,
+          "type": "VEC2"
+        }
+      ]
+    },
+    {
+      "material": 1,
+      "count": 1150,
+      "stride": 84,
+      "bytes": 96600,
+      "bufferView": 1,
+      "attributes": [
+        {
+          "name": "POSITION",
+          "offset": 0,
+          "size": 12,
+          "componentType": 5126,
+          "type": "VEC3"
+        },
+        {
+          "name": "NORMAL",
+          "offset": 12,
+          "size": 12,
+          "componentType": 5126,
+          "type": "VEC3"
+        },
+        {
+          "name": "JOINTS_0",
+          "offset": 24,
+          "size": 4,
+          "componentType": 5121,
+          "type": "VEC4"
+        },
+        {
+          "name": "WEIGHTS_0",
+          "offset": 28,
+          "size": 16,
+          "componentType": 5126,
+          "type": "VEC4"
+        },
+        {
+          "name": "COLOR_0",
+          "offset": 44,
+          "size": 16,
+          "componentType": 5126,
+          "type": "VEC4"
+        },
+        {
+          "name": "TEXCOORD_0",
+          "offset": 60,
+          "size": 8,
+          "componentType": 5126,
+          "type": "VEC2"
+        },
+        {
+          "name": "TANGENT",
+          "offset": 68,
+          "size": 16,
+          "componentType": 5126,
+          "type": "VEC4"
+        }
+      ]
+    }
+  ],
+  "indexBufferView": 2,
+  "indexBufferBytes": 12612,
+  "indexLayout": [
+    {
+      "accessor": 6,
+      "offset": 0,
+      "count": 1026
+    },
+    {
+      "accessor": 14,
+      "offset": 2052,
+      "count": 5280
+    }
+  ],
+  "verifiedAccessorElements": 16327,
+  "verifiedAccessorBytes": 134868,
+  "accessorMismatch": 0,
+  "textureAndRigViewsPreserved": 4,
+  "triangles": 2102,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "allGeometryAttributesAndTriangleOrderUnchanged": true,
+  "scalpRemeshAttempt": {
+    "tested": 1417,
+    "eligible": 0,
+    "adopted": false
+  },
+  "skinColorCheck": {
+    "source": "F11_V25_V78_UNIFIED_JAW_NECK_CLOTHED.glb",
+    "sourceGitBlob": "41a557df887fbd88b4e5081e56be73471fb90dc9",
+    "matchingPositions": 46,
+    "sourceColorComponentType": 5121,
+    "normalized": true,
+    "checkedExamplesMatchMaterialFactor": true,
+    "changed": false
+  },
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Interleaved layout is a standard glTF representation; actual importer support and GPU performance are not measured.",
+    "No new geometric intersection improvement is claimed; the 58 previously detected head crossings are unchanged because geometry and indices are unchanged.",
+    "Scalp remesh proposals failed the no-new-partner and crossing-reduction constraints. No such modification was adopted.",
+    "Previous noninterleaved asset retained as an import fallback."
+  ]
+}
