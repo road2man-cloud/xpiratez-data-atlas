@@ -13,10 +13,15 @@ on:
       - public/research-v2/forward/**
       - public/research-methods-v173.js
       - public/branch-soldier-atlas-career.js
+      - public/data/soldier-career-normalized-v1-direct.js
       - public/data/soldier-origin-candidates.json
       - public/data/soldiers-modern-index.json.gz
       - public/data/soldier-source-catalog.json
       - public/data/branch-soldier-results.json.gz
+  # Resume bounded production from the persisted canonical packs even when
+  # no source commit occurs. Use the existing serialized standard runner.
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       limit:
