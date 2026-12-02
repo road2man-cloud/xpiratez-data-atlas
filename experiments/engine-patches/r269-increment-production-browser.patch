@@ -1,11 +1,11 @@
-Subject: [PATCH R270 candidate] Production browser incremental from R269
+Subject: [PATCH R270 candidate] Production browser and weapon HUD incremental from R269
 
 R269 archive SHA256 DC8729B953AF04B393EEF0F7D280ADFD6D9A04F055DE2E5AFE0F57F3E40A9F70
 R269 NewManufactureListState.cpp.obj SHA256 CCF916E69D3326222C6E597F2ED96E435295B2EF8663490504D14AB80D91A84B (matches R143 integration of R152 search branch).
 Source baseline: D:/daphne_auto/oxce-r152-filter-cache-ui-20261118/src/Basescape/.
 NewManufactureListState.cpp SHA256 5b724c5f302c437d94effc22525ccec1526e51a1127a35a3bdfbd90cbc189a0a
 NewManufactureListState.h SHA256 d9cf31060dbe1e46fb2cdd8510bd09f3c80a82d51c58511570423c41ff57a263
-Only NewManufactureListState.cpp.obj is intended for replacement. No class data members, no Options/Game/State binary replacement. R237 stack export and R269 TextList are reused. Source candidate, not compiled, linked, or deployed. Build against original R269 archive and R152 search headers; retain every other object, including R269 font and capacity changes. Per-master settings in xpz-manufacture-browser.cfg.
+Only NewManufactureListState.cpp.obj and Map.cpp.obj are intended for replacement. No class data members, no Options/Game/State binary replacement. R237 stack export and R269 TextList are reused. R262 Map.cpp SHA256 3b20bacb13887f2ab15c563344f994103f3e8518b4a4dc6d7ae3ba656c1d6501; its Map.cpp.obj SHA256 6DB00DF44C46F62ADDD030486E26AEF22781B74D88506D0790577E4B033769ED matches R269 member 98. Direct-shot preview range uses the planned source; legal shots retain native H/B/M/F sampling. Illegal/unsupported shots show unavailable fields, not fabricated odds. Source candidate, not compiled, linked, or deployed. Build against original R269 archive and R152 search headers; retain every other object, including R269 font and capacity changes. Per-master settings in xpz-manufacture-browser.cfg.
 
 diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufactureListState.cpp
 --- a/src/Basescape/NewManufactureListState.cpp
@@ -446,3 +446,167 @@ diff --git a/src/Basescape/NewManufactureListState.h b/src/Basescape/NewManufact
  	/// Handler for clicking the OK button.
  	void btnOkClick(Action * action);
  	/// Handlers for Quick Search.
+diff --git a/src/Battlescape/Map.cpp b/src/Battlescape/Map.cpp
+--- a/src/Battlescape/Map.cpp
++++ b/src/Battlescape/Map.cpp
+@@ -1890,7 +1890,33 @@
+     }
+ }
+ 
+-// LOSLOF_R22_RECON_PREVIEW.
++// R270: use the hypothetical firing tile for preview range only.
++// Native live fire, short-range diagonal exceptions, and R69 large-unit
++// muzzle/target-volume checks keep their existing rules.
++static bool r270PreviewShotOutOfRange(BattleAction &action, SavedBattleGame *save,
++    const Position &source, const Position &muzzle)
++{
++    if (!action.actor || !action.weapon || !action.weapon->getRules())
++        return true;
++    const RuleItem *rule = action.weapon->getRules();
++    if (source == action.actor->getPosition() ||
++        (action.actor->isBigUnit() && rule->getMaxRange() > 2 &&
++         !action.sprayTargeting && save && save->getTileEngine() &&
++         (action.type == BA_SNAPSHOT || action.type == BA_AIMEDSHOT ||
++          action.type == BA_AUTOSHOT) && save->getTile(action.target)))
++        return r69ShotOutOfRange(action, save, &muzzle);
++    int dx = source.x - action.target.x;
++    int dy = source.y - action.target.y;
++    const int dz = source.z - action.target.z;
++    if (action.actor->isBigUnit())
++    {
++        if (source.x < action.target.x) ++dx;
++        if (source.y < action.target.y) ++dy;
++    }
++    return rule->isOutOfRange(dx*dx + dy*dy + dz*dz);
++}
++
++// LOSLOF_R22_RECON_PREVIEW.
+ // This preview is not a replacement for the R21 ballistics, pellet or risk engine.
+ // R22 HUD: contrast backplate, 5-letter stance, fixed 42px stats origin.
+ // Only draws; leaves targeting state and input untouched.
+@@ -1938,7 +1964,36 @@
+     std::string firstLine = modeName ? std::string(" ") + modeName + tail : tail;
+     // R161: no VIEW tag reserves HUD width.
+     const int maxWidth = getWidth();
+-    const int maxTextWidth = std::max(0, maxWidth - 44);
++    const int maxTextWidth = std::max(0, maxWidth - 44);
++    // R270: preserve H/B/M/F as a single group, including no-shot states.
++    // Do not take the CQC or resistance rows. On very narrow screens
++    // prefer complete odds over the duplicate TU in the top line.
++    size_t oddsAt = firstLine.find(" H~");
++    if (oddsAt == std::string::npos) oddsAt = firstLine.find(" H--");
++    if (oddsAt != std::string::npos &&
++        firstLine.find(" F", oddsAt + 1) != std::string::npos &&
++        r68SmallHudWidth(firstLine) > maxTextWidth)
++    {
++        const std::string prefix = firstLine.substr(0, oddsAt);
++        std::string odds = firstLine.substr(oddsAt + 1);
++        for (const std::string token : {" B ", " M "})
++        {
++            const size_t pos = odds.find(token);
++            if (pos != std::string::npos) odds.erase(pos + 2, 1);
++        }
++        const size_t oor = odds.find("OUT OF RANGE");
++        if (oor != std::string::npos) odds.replace(oor, 12, "OOR");
++        firstLine = prefix + " " + odds;
++        if (r68SmallHudWidth(firstLine) > maxTextWidth)
++        {
++            std::string shortPrefix = modeName ? std::string(" ") + modeName : "";
++            if (prefix.find("ARC") != std::string::npos) shortPrefix += " ARC";
++            if (prefix.find("IF FRONT") != std::string::npos) shortPrefix += " IF FRONT";
++            firstLine = shortPrefix + " " + odds;
++        }
++        if (r68SmallHudWidth(firstLine) > maxTextWidth)
++            firstLine = " " + odds;
++    }
+     // R138C: do not lose the regained F~ field merely because R136 added
+     // ACC and the shot-mode prefix to a narrow native 320px HMS line.
+     // Preserve the historical H/B/M/F order on wide viewports. On narrow
+@@ -2534,11 +2589,11 @@
+     }
+     else
+     {
+-        text << "ARC H~" << _r22HitSamples*100U/known
+-             << " B~" << _r22BlockedSamples*100U/known
+-             << " M~" << _r22MissSamples*100U/known
+-             << " F~" << _r68FriendSamples*100U/known
+-             << " n" << _r22SampleCount;
++        text << "ARC H~" << _r22HitSamples*100U/known
++             << "% B~" << _r22BlockedSamples*100U/known
++             << "% M~" << _r22MissSamples*100U/known
++             << "% F~" << _r68FriendSamples*100U/known
++             << "% n" << _r22SampleCount;
+         if (_r22RiskSamples) text << " U" << _r22RiskSamples;
+     }
+     _r22StatsText=text.str();
+@@ -2627,7 +2682,7 @@
+         upperLimit, lowerLimit, _save->getDepth(), action->type);
+     BattleAction r69RangeAction = *action;
+     r69RangeAction.target = target;
+-    const bool outOfRange = r69ShotOutOfRange(r69RangeAction,_save,&muzzle);
++    const bool outOfRange = r270PreviewShotOutOfRange(r69RangeAction,_save,source,muzzle);
+     // R65: 1-tile STR_CRUSH-style attacks are native short-range shots,
+     // not BA_HIT melee. Show a separate frontal contact what-if without
+     // pretending that an out-of-range real click can attack.
+@@ -6309,13 +6364,13 @@
+     if (!ammo || !ammo->getRules() ||
+         !ammo->getRules()->getDamageType()) {
+         clearInvalidPreview();
+-        _r22StatsText = "HMS -- NO AMMO";
++        _r22StatsText = "H-- B-- M-- F-- NO AMMO";
+         return;
+     }
+     const RuleItemAction *conf = weapon->getActionConf(current->type);
+     if (!conf) {
+         clearInvalidPreview();
+-        _r22StatsText = "HMS -- NO ACTION";
++        _r22StatsText = "H-- B-- M-- F-- NO ACTION";
+         return;
+     }
+     int shots = conf->shots;
+@@ -6338,7 +6393,7 @@
+     if (shots < 1 || shots > 64 || pellets < 1 || pellets > 20 ||
+         shots*pellets > 256) {
+         clearInvalidPreview();
+-        _r22StatsText = "HMS -- VOLLEY TOO LARGE";
++        _r22StatsText = "H-- B-- M-- F-- VOLLEY TOO LARGE";
+         return;
+     }
+     // R142: native finite clips may fire a truncated burst. Sample the
+@@ -6352,7 +6407,7 @@
+             std::max(0, ammo->getAmmoQuantity()) / roundsPerShot);
+     if (shots == 0) {
+         clearInvalidPreview();
+-        _r22StatsText = "HMS -- LOW AMMO";
++        _r22StatsText = "H-- B-- M-- F-- LOW AMMO";
+         return;
+     }
+     // Resolve actual occupier, not merely the owner/root tile. Multi-tile
+@@ -6422,8 +6477,8 @@
+         displayedAccuracy=displayedAccuracy*noLosPenalty/100;
+     // R69: use the same physical 2x2 muzzle as the real shot.
+     // All one-tile unit ranges continue using the native predicate.
+-    const bool outOfRange=!action.sprayTargeting &&
+-        r69ShotOutOfRange(action,_save,&muzzle);
++    const bool outOfRange=!action.sprayTargeting &&
++        r270PreviewShotOutOfRange(action,_save,origin,muzzle);
+     if (outOfRange || displayedAccuracy<=0) displayedAccuracy=0;
+     // Real ProjectileFlyBState rejects fire beyond the weapon max range.
+     // Never show an attainable hit chance when native fire is forbidden.
+@@ -6448,11 +6503,11 @@
+                 frontAccuracy-=(1-upperLimit)*dropoff;
+             else if (1<lowerLimit)
+                 frontAccuracy-=(lowerLimit-1)*dropoff;
+-            _r22StatsText="IF FRONT ACC~"+
+-                std::to_string(std::max(0,frontAccuracy))+"%";
+-        }
+-        else
+-            _r22StatsText="ACC~0% OUT OF RANGE";
++            _r22StatsText="IF FRONT ACC~"+
++                std::to_string(std::max(0,frontAccuracy))+"% H-- B-- M-- F-- OOR";
++        }
++        else
++            _r22StatsText="ACC~0% H-- B-- M-- F-- OUT OF RANGE";
+         return;
+     }
+ 
