@@ -77,7 +77,7 @@ jobs:
           const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
-          const {produceLogicalResearchRoute,researchLookaheadTopics}=await import('./public/soldiers/modern/logical-research-route.js');
+          const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply}=await import('./public/soldiers/modern/specimen-supply.js');
           const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
           const modern=await loadRuntime('../../data/soldiers-modern-index.json');
@@ -107,7 +107,10 @@ jobs:
           const nominal=[...researchLookaheadTopics(data,goals,[],{includeInbound:false,maxNodes:512})];
           const future=[...researchLookaheadTopics(data,goals,[],{includeInbound:true,maxNodes:768})];
           const nominalSet=new Set(nominal),goalSet=new Set(goals);
-          const relevantItems=[...new Set(future.filter(id=>data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id))];
+          const relevantItems=new Set(future.filter(id=>data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id));
+          const sharedResearch=new Set();
+          const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
+          const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Set();
           const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
@@ -117,11 +120,38 @@ jobs:
             const content='// Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.\nexport const directCareerMetadata = '+JSON.stringify(directCareerMetadata)+';\nexport const directCareerRows = '+JSON.stringify({...directCareerRows,[key]:next},serialize,2)+';\n';
             await writeFile(process.argv[2]+'.tmp',content);await rename(process.argv[2]+'.tmp',process.argv[2]);
           };
+          // One explicit supply or research task can remove a blocker shared
+          // by many targets. Failure text is a hint, never admission evidence.
+          const blockerGroups=w=>{
+            const groups=new Map();
+            for(const [id,record] of Object.entries(attempts)){
+              if(id.startsWith('stock:')||record.accepted||active(w,id))continue;
+              const reason=String(record.reason||'');
+              const match=reason.match(/(STR_[A-Z0-9_]+)\s*$/);
+              if(!match)continue;
+              const blocker=match[1],stock=/표본|실물|재고/.test(reason);
+              if(stock){
+                if(Number(w.items?.[blocker]||0)>0||!data.itemSupply?.[blocker]?.exists)continue;
+                relevantItems.add(blocker);
+              }else{
+                if(!data.researchRules[blocker]||active(w,blocker))continue;
+                // A closed mutually exclusive origin/role is not a research
+                // target unless a rule actually offers a reactivation path.
+                if(w.disabled.has(blocker)&&(!reenablers.has(blocker)||['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(blocker)))continue;
+                sharedResearch.add(blocker);
+              }
+              const k=stock?'stock:'+blocker:blocker;
+              if(!groups.has(k))groups.set(k,{key:k,id:blocker,stock,affected:[]});
+              groups.get(k).affected.push(id);
+            }
+            return groups;
+          };
           const score=w=>[
             goals.filter(id=>active(w,id)).length,
             nominal.filter(id=>active(w,id)).length,
             future.filter(id=>active(w,id)).length,
-            relevantItems.filter(id=>Number(w.items?.[id]||0)>0).length
+            [...sharedResearch].filter(id=>active(w,id)).length,
+            [...relevantItems].filter(id=>Number(w.items?.[id]||0)>0).length
           ];
           const improves=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;};
           const retryTiers=[
@@ -130,17 +160,24 @@ jobs:
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
           while(processed<maxTargets&&Date.now()-started<maxBatchMs){
-            const base=session.actionCount(),initial=session.current(),beforeScore=score(initial);
+            const base=session.actionCount(),initial=session.current(),groups=blockerGroups(initial),beforeScore=score(initial);
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
-            const pending=future.filter(id=>!active(initial,id)&&!visited.has(id));
-            // Fair retries persist across successful checkpoints. Nominal
-            // prerequisites outrank alternative-source topics on equal tries.
-            pending.sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(nominalSet.has(b))-Number(nominalSet.has(a))||missing(initial,a).length-missing(initial,b).length||Number(goalSet.has(b))-Number(goalSet.has(a))||a.localeCompare(b,'en'));
-            const target=pending[0];
-            if(!target)break;
-            visited.add(target);processed++;
-            const previous=attempts[target]||{},protectedGoals=goals.filter(id=>active(initial,id));
+            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!visited.has(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
+            const fair=(a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(goalSet.has(b))-Number(goalSet.has(a))||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
+            const direct=pending.filter(id=>nominalSet.has(id)).sort(fair);
+            const general=pending.sort(fair);
+            const common=[...groups.values()].filter(g=>!visited.has(g.key)&&g.affected.length>=2)
+              .sort((a,b)=>b.affected.length-a.affected.length||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
+            // Alternate shared blockers, endgame prerequisites and other
+            // acquisition routes instead of spending every slot on easy topics.
+            const lane=processed%3;
+            const researchTask=id=>id?{key:id,id,stock:false,affected:groups.get(id)?.affected||[]}:null;
+            const task=(lane===0?common[0]:lane===1?researchTask(direct[0]):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
+            if(!task)break;
+            const target=task.id,targetKey=task.key;
+            visited.add(targetKey);processed++;
+            const previous=attempts[targetKey]||{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
             // A map placement is a conditional, source-backed recovery, not
@@ -181,18 +218,19 @@ jobs:
             try{
               const tier=retryTiers[Math.min(previous.tries||0,retryTiers.length-1)];
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:future,preferOpen:nominal,completionIssue:issue};
-              result=produceLogicalResearchRoute(target,data,{...options,requireAcquiredSpecimens:true});
+              const plan=opts=>task.stock?produceLogicalStockRoute(target,1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
+              result=plan({...options,requireAcquiredSpecimens:true});
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
               // rejected by the append guard in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&/표본|지도|확보|획득 대안/.test(String(result.reason||''))){
+              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test(String(result.reason||'')))){
                 rollback();
-                const fallback=produceLogicalResearchRoute(target,data,{...options,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,180),maxVisits:Math.min(tier.maxVisits,600),maxChoiceRetries:1});
+                const fallback=plan({...options,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,180),maxVisits:Math.min(tier.maxVisits,600),maxChoiceRetries:1});
                 if(fallback.kind==='conditional-replayed'||(fallback.history?.length||0)>(result.history?.length||0))result=fallback;
                 else rollback();
               }
               const issueNow=issue();
-              accepted=result.kind==='conditional-replayed'&&active(session.current(),target)&&!issueNow&&improves(score(session.current()),beforeScore);
+              accepted=result.kind==='conditional-replayed'&&(task.stock?Number(session.current().items?.[target]||0)>Number(initial.items?.[target]||0):active(session.current(),target))&&!issueNow&&improves(score(session.current()),beforeScore);
               reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
               // Salvage the best settled, strictly improving prefix rather
               // than the longest failed history or an unsettled award.
@@ -212,12 +250,12 @@ jobs:
                 if(accepted)reason='replayed-partial-goal-progress';
               }
             }catch(e){reason=String(e?.message||e);rollback();}
-            attempts[target]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),accepted};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),accepted,taskType:task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
               await save(currentRow);
-              console.log(JSON.stringify({ALT4:base,target,status:'blocked',reason:attempts[target].reason}));
+              console.log(JSON.stringify({ALT4:base,target:targetKey,affectedCount:task.affected.length,status:'blocked',reason:attempts[targetKey].reason}));
               continue;
             }
             const w=session.current(),history=session.chronologicalHistory(),actions=history.map(x=>x.step);
@@ -231,7 +269,7 @@ jobs:
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
             currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts}}};
             await save(currentRow);successes++;
-            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
+            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
           console.log(JSON.stringify({ALT4:session.actionCount(),processed,successfulExtensions:successes,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
