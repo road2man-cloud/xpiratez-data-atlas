@@ -52,6 +52,143 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Continue ALT4 campaign ledger from its existing checkpoint
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          set -euo pipefail
+          file=public/data/soldier-career-normalized-v1-direct.js
+          out="$RUNNER_TEMP/alt4-direct-next.js"
+          # Use the existing forward engine and planner, not the independent
+          # research-seed index or a second campaign simulator.
+          if ! timeout 150s node --input-type=module - "$out" <<'JS'
+          import {readFile,writeFile,rename} from 'node:fs/promises';
+          import {resolve,sep} from 'node:path';
+          import {pathToFileURL,fileURLToPath} from 'node:url';
+          const root=pathToFileURL(resolve('public')+sep),page=new URL('soldiers/modern/',root);
+          globalThis.fetch=async input=>{
+            const u=new URL(input instanceof Request?input.url:String(input),page);
+            if(u.protocol!=='file:'||!u.pathname.startsWith(root.pathname))throw Error('Unsupported source '+u);
+            try{return new Response(await readFile(fileURLToPath(u)),{status:200});}catch{return new Response(null,{status:404});}
+          };
+          const {loadRuntime}=await import('./public/db-runtime.js');
+          const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
+          const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
+          const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
+          const {produceLogicalResearchRoute,researchLookaheadTopics}=await import('./public/soldiers/modern/logical-research-route.js');
+          const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
+          const modern=await loadRuntime('../../data/soldiers-modern-index.json');
+          const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
+          const archive=await loadOriginRows(modern,catalog);
+          if(!modern.originRows?.length)throw Error('Origin archive not connected: '+archive.errors.join('; '));
+          const registry=await loadBranchSoldierResults();
+          const metadata=modern.meta.source.metadataSha256;
+          if(metadata!==directCareerMetadata||metadata!==registry.sourceMetadataSha256)throw Error('ALT4 source mismatch');
+          const data={...prepareForwardData(modern,catalog),careerReplayPolicies:registry.populationMissingOriginCareer?.summary};
+          const [key,row]=Object.entries(directCareerRows).filter(([k,r])=>k.startsWith('alternating:ALT4:')&&r.extensionReplay?.incrementalCheckpoint).sort((a,b)=>b[1].actions.length-a[1].actions.length)[0]||[];
+          if(!row)throw Error('No existing ALT4 checkpoint');
+          const checkpoint=row.extensionReplay.incrementalCheckpoint;
+          if(checkpoint.actionCount!==row.actions.length||checkpoint.sourceMetadataSha256!==metadata)throw Error('ALT4 checkpoint identity mismatch');
+          const session=newForwardSession(data,{contextual:true});
+          for(const [i,action] of row.actions.entries()){
+            const result=session.append(action);
+            if(!result.ok)throw Error('ALT4 replay stopped at '+(i+1)+': '+result.reason);
+          }
+          const base=row.actions.length,initial=session.current();
+          const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
+          const protectedIds=[...initial.researched].filter(id=>active(initial,id));
+          const goals=(checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>data.researchRules[id]);
+          const unresolved=goals.filter(id=>!active(initial,id));
+          if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));process.exit(0);}
+          const future=[...researchLookaheadTopics(data,unresolved,[],{includeInbound:false,maxNodes:256})];
+          const missing=id=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(session.current(),x));
+          const prior=row.extensionReplay.cloudAttempts;
+          const attempts=prior?.baseActions===base?{...prior.targets}:{};
+          const pending=future.filter(id=>!active(initial,id)).sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(a).length-missing(b).length||Number(unresolved.includes(b))-Number(unresolved.includes(a))||a.localeCompare(b,'en'));
+          const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+          const rollback=()=>{while(session.actionCount()>base)session.undo();};
+          const issue=()=>{
+            const w=session.current(),suffix=session.history().slice(base);
+            if(!suffix.length||suffix.length>64||suffix.some(x=>!allowed.has(x.step.type)))return 'unsafe-or-empty-extension';
+            if(w.pendingFree)return 'unsettled-free-award';
+            if(protectedIds.some(id=>!active(w,id)))return 'existing-active-research-lost';
+            return null;
+          };
+          const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
+          const save=async next=>{
+            const content='// Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.\nexport const directCareerMetadata = '+JSON.stringify(directCareerMetadata)+';\nexport const directCareerRows = '+JSON.stringify({...directCareerRows,[key]:next},serialize,2)+';\n';
+            await writeFile(process.argv[2]+'.tmp',content);await rename(process.argv[2]+'.tmp',process.argv[2]);
+          };
+          const started=Date.now();
+          for(const target of pending.slice(0,4)){
+            if(Date.now()-started>75000)break;
+            const result=produceLogicalResearchRoute(target,data,{newSession:()=>session,trustedForwardSession:true,requireAcquiredSpecimens:true,maxAttempts:180,maxVisits:600,maxDepth:24,maxMethods:12,maxChoiceRetries:1,maxDependencyOrders:6,priorityGoals:unresolved,preferOpen:future,completionIssue:issue});
+            let accepted=result.kind==='conditional-replayed'&&active(session.current(),target)&&!issue();
+            // The existing planner rolls back failed searches. A source-bound
+            // partial result can still advance this exact campaign if it
+            // replays and actually unlocks a goal prerequisite.
+            if(!accepted){
+              rollback();
+              const partial=(result.history||[]).slice(base,base+64);
+              for(const entry of partial){
+                if(!allowed.has(entry.step?.type)||!session.append(entry.step).ok)break;
+              }
+              while(session.actionCount()>base&&session.current().pendingFree)session.undo();
+              accepted=!issue()&&future.some(id=>!protectedIds.includes(id)&&active(session.current(),id));
+            }
+            attempts[target]={tries:(attempts[target]?.tries||0)+1,reason:accepted?'replayed':String(result.reason||'no-safe-progress').slice(0,240)};
+            if(!accepted){
+              rollback();
+              await save({...row,extensionReplay:{...row.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}});
+              console.log(JSON.stringify({ALT4:base,target,status:'blocked',reason:attempts[target].reason}));
+              continue;
+            }
+            const w=session.current(),history=session.chronologicalHistory(),actions=history.map(x=>x.step);
+            const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
+            const goalResearch=goals.map(id=>({id,active:active(w,id)}));
+            const latest={baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:0,originalActiveResearchLost:0,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'existing goal-directed forward planner; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
+            const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return {id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})};});
+            const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
+            await save({...row,actions,repairChanges:[...row.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...row.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:0,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(row.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:{}}}});
+            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target,goalResearch,actualGameCertified:false}));
+            break;
+          }
+          JS
+          then
+            echo "ALT4 search stopped; any completed attempt output is retained."
+          fi
+          if [ ! -s "$out" ] || cmp -s "$file" "$out"; then exit 0; fi
+          # Publish only against the same ledger and rule inputs. Keep the
+          # original on concurrent edits, and preserve the result as artifact.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          index=$(mktemp)
+          rm -f "$index"
+          trap 'rm -f "$index"' EXIT
+          for n in 1 2 3; do
+            git fetch origin main
+            parent=$(git rev-parse origin/main)
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js; then
+              echo "ALT4 input changed; preserving candidate artifact."
+              exit 0
+            fi
+            blob=$(git hash-object -w "$out")
+            GIT_INDEX_FILE="$index" git read-tree "$parent"
+            GIT_INDEX_FILE="$index" git update-index --add --cacheinfo 100644 "$blob" "$file"
+            tree=$(GIT_INDEX_FILE="$index" git write-tree)
+            commit=$(git commit-tree "$tree" -p "$parent" -m "Continue ALT4 campaign checkpoint with shared cloud forward planner")
+            if git push origin "$commit":refs/heads/main; then
+              cp "$out" "$file"
+              exit 0
+            fi
+          done
+          echo "Concurrent main update; retaining ALT4 candidate artifact."
+      - name: Preserve ALT4 checkpoint candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: alt4-campaign-checkpoint
+          path: ${{ runner.temp }}/alt4-direct-next.js
+          if-no-files-found: ignore
       - name: Test all original ledger reconstructions
         run: node --test tools/test-career-original-ledger-extension.mjs tools/test-career-closure-repair.mjs
       - name: Build original OXCE research core for canonical production
