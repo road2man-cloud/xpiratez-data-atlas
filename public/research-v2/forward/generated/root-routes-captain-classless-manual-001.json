@@ -1150,6 +1150,121 @@
             "type": "research",
             "id": "STR_SCHOOLING_1"
           }
+        },
+        {
+          "id": 83,
+          "parent": 82,
+          "depth": 61,
+          "step": {
+            "type": "externalInputs",
+            "functions": [
+              "SHOP"
+            ],
+            "items": {},
+            "assumption": true,
+            "reason": "Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource."
+          }
+        },
+        {
+          "id": 84,
+          "parent": 83,
+          "depth": 62,
+          "step": {
+            "type": "research",
+            "id": "STR_INSPECT_MACHINERY"
+          }
+        },
+        {
+          "id": 85,
+          "parent": 84,
+          "depth": 63,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_INSPECT_MACHINERY",
+            "research": "STR_WELL",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 86,
+          "parent": 85,
+          "depth": 64,
+          "step": {
+            "type": "research",
+            "id": "STR_EXPLORE_TUNNELS"
+          }
+        },
+        {
+          "id": 87,
+          "parent": 86,
+          "depth": 65,
+          "step": {
+            "type": "research",
+            "id": "STR_SMALL_RADAR_SYSTEM"
+          }
+        },
+        {
+          "id": 88,
+          "parent": 87,
+          "depth": 66,
+          "step": {
+            "type": "research",
+            "id": "STR_FARMING"
+          }
+        },
+        {
+          "id": 89,
+          "parent": 88,
+          "depth": 67,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_BUILDERS"
+          }
+        },
+        {
+          "id": 90,
+          "parent": 89,
+          "depth": 68,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_INCENDIARIES"
+          }
+        },
+        {
+          "id": 91,
+          "parent": 90,
+          "depth": 69,
+          "step": {
+            "type": "research",
+            "id": "STR_ESTABLISHING_HIDEOUTS"
+          }
+        },
+        {
+          "id": 92,
+          "parent": 91,
+          "depth": 70,
+          "step": {
+            "type": "research",
+            "id": "STR_BIKES"
+          }
+        },
+        {
+          "id": 93,
+          "parent": 92,
+          "depth": 71,
+          "step": {
+            "type": "research",
+            "id": "STR_SCI_REP"
+          }
+        },
+        {
+          "id": 94,
+          "parent": 93,
+          "depth": 72,
+          "step": {
+            "type": "research",
+            "id": "STR_MESS_HALL"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -1215,8 +1330,19 @@
     "STR_CONTACT_GENERAL_SUPPLIES",
     "STR_PRIMITIVE_WEAPONS_2",
     "STR_BASIC_ARMOR",
-    "STR_SCHOOLING_1"
+    "STR_SCHOOLING_1",
+    "STR_INSPECT_MACHINERY",
+    "STR_WELL",
+    "STR_EXPLORE_TUNNELS",
+    "STR_SMALL_RADAR_SYSTEM",
+    "STR_FARMING",
+    "STR_CONTACT_BUILDERS",
+    "STR_BASIC_INCENDIARIES",
+    "STR_ESTABLISHING_HIDEOUTS",
+    "STR_BIKES",
+    "STR_SCI_REP",
+    "STR_MESS_HALL"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified. Farmer-priest full revolutionary girl receipt branch now continues through the existing twelve-step technology sequence, then Armored Corset, Pharmacist, General Supplies, Tools & Blades, Warrior Armor and Schooling 1. These six paid rules have no additional item or base-function requirements in the effective research chunks; their dependencies are present on the selected prefix. No claim of automatic zero-cost unlock completion or campaign completion. SHOP-gated Inspect Machinery remains outside this continuation. Candidate only; existing sibling routes retained."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified. Farmer-priest full revolutionary girl receipt branch now continues through the existing twelve-step technology sequence, then Armored Corset, Pharmacist, General Supplies, Tools & Blades, Warrior Armor and Schooling 1. These six paid rules have no additional item or base-function requirements in the effective research chunks; their dependencies are present on the selected prefix. No claim of automatic zero-cost unlock completion or campaign completion. SHOP-gated Inspect Machinery remains outside this continuation. Candidate only; existing sibling routes retained. Farmer-priest full receipt route: after Schooling 1, conditionally account for the retained starting Extractor (STR_WELL, startingCount 1, startingBase.facilities.7.type, provides WELL/SHOP; public/data/facility-chunks/7.json). Existing replay's externalInputs action records this known starting-facility condition as an assumption; no item grants, no arbitrary facility build, no modification of earlier receipts or preludes. Inspect Machinery and its WELL payout then nine dependent paid studies (Tunnels, Radar, Farming, Builders, Basic Incendiaries, Hideouts, Bikes, SCI_REP, Mess Hall). Effective rules: public/items/data/research-chunks/1,2,3,6,7,9,a,c,f.json. Menacing Hull physical acquisition remains unresolved; no Codex or campaign completion claim. Candidate only, pending canonical replay."
 }
