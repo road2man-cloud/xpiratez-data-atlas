@@ -3,7 +3,7 @@ import {START_ROOTS,renderProducedRootChoices} from '../../soldiers/modern/resea
 // Inspect persisted root-route checkpoints without treating them as gameplay certification.
 import {auditStartGeography,geographyForTree} from '../../soldiers/modern/start-geography.mjs';
 import {mountUnifiedRouteSearch} from './unified-route-search.mjs';
-const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','missionResearch','advanceMonth','manufacture','collectItemReward']);
+const allowedStep=new Set(['research','freeResearch','repeatResearch','externalInputs','campaignContext','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward']);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validateRootPack(pack,data){
   if(pack?.schema!=='XPZ_VO2_ROOT_FORWARD_V2'||pack.sourceVersion!==data.meta.mod.version||

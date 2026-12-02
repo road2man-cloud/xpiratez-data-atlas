@@ -7531,6 +7531,126 @@
               "conditional": true,
               "status": "produced",
               "child": 130
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_UFO_POWER_SOURCE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_UFO_POWER_SOURCE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 131
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_UFO_NAVIGATION\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_UFO_NAVIGATION",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 132
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ELERIUM_115\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ELERIUM_115",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 133
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_ALLOYS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_ALLOYS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 134
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ADVANCED_WEAPONS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ADVANCED_WEAPONS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 136
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_INTERSTELLAR_TRAVEL_SUMMARY\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 137
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_MUTANT_ORIGINS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_MUTANT_ORIGINS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 138
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_LIQUID_METALS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_LIQUID_METALS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 139
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ELECTRONIC_PIECES\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ELECTRONIC_PIECES",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 140
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_HELLERIUM_ECONOMY\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_HELLERIUM_ECONOMY",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 141
             }
           ]
         },
@@ -7563,6 +7683,342 @@
           "frontierCounts": {},
           "newlyOpened": [],
           "choices": []
+        },
+        {
+          "id": 131,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_UFO_POWER_SOURCE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_UFO_POWER_SOURCE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_UFO_POWER_SOURCE을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 132,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_UFO_NAVIGATION",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_UFO_NAVIGATION"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_UFO_NAVIGATION을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 133,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ELERIUM_115",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_ELERIUM_115"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ELERIUM_115을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 134,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_ALLOYS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_ALLOYS",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_ALLOYS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_TECH_KNIFE\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_TECH_KNIFE"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 135
+            }
+          ]
+        },
+        {
+          "id": 135,
+          "parent": 134,
+          "depth": 132,
+          "step": {
+            "type": "research",
+            "id": "STR_TECH_KNIFE"
+          },
+          "trace": {
+            "added": [
+              "STR_TECH_KNIFE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 206,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 136,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ADVANCED_WEAPONS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ADVANCED_WEAPONS",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ADVANCED_WEAPONS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 137,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_INTERSTELLAR_TRAVEL_SUMMARY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_INTERSTELLAR_TRAVEL_SUMMARY을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 138,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_MUTANT_ORIGINS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_MUTANT_ORIGINS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_MUTANT_ORIGINS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 139,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_LIQUID_METALS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_LIQUID_METALS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_LIQUID_METALS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 140,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ELECTRONIC_PIECES",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_ELECTRONIC_PIECES"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ELECTRONIC_PIECES을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 141,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_HELLERIUM_ECONOMY",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_HELLERIUM_ECONOMY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_HELLERIUM_ECONOMY을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
         }
       ],
       "rootStatus": "produced",
@@ -7572,12 +8028,12 @@
   "summary": {
     "rootCandidates": 2,
     "producedRoots": 2,
-    "nodes": 172,
-    "distinctDiscovered": 256,
+    "nodes": 183,
+    "distinctDiscovered": 267,
     "independentTargets": 7,
     "captainReplayNodes": 26,
     "priestTrainingReplayNodes": 4,
-    "farmerReplayNodes": 131
+    "farmerReplayNodes": 142
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -7687,7 +8143,7 @@
       "reason": null
     }
   ],
-  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model. Farmer extension 3: starting extractor SHOP is explicitly assumed; infrastructure and available non-closing research replayed, not a completed career. Farmer extension 4: indexed item receipt and eligible farmer-related conditional event/mission grants, deterministic free payouts and available research; no calendar or mission victory certification. Farmer extension 5: CPU retention is an explicit assumption (v.o2 provider, legacy starting placement), earned disk manufacturing and conditional research payouts; not actual game certification.",
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model. Farmer extension 3: starting extractor SHOP is explicitly assumed; infrastructure and available non-closing research replayed, not a completed career. Farmer extension 4: indexed item receipt and eligible farmer-related conditional event/mission grants, deterministic free payouts and available research; no calendar or mission victory certification. Farmer extension 5: CPU retention is an explicit assumption (v.o2 provider, legacy starting placement), earned disk manufacturing and conditional research payouts; not actual game certification. Farmer data disk: replayed ten separate, mutually exclusive payouts from node 129; the plastasteel payout enables TECH_KNIFE with no additional input. Alternative payouts are not simultaneously acquired.",
   "captainReplay": {
     "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
     "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
@@ -8633,6 +9089,169 @@
     "receipts": [],
     "grantActions": [],
     "deferred": [],
+    "actualGameCertified": false,
+    "exhaustive": false
+  },
+  "farmerExtension6": {
+    "sourceCommit": "9e5ead49c27b3d955defa299c90fff7947963e4e",
+    "basePackBlob": "04708f4562b79340486fd2f10318f79af15e5b55",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "startNode": 129,
+    "priorTerminalNode": 130,
+    "newNodeCount": 11,
+    "branches": [
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_UFO_POWER_SOURCE",
+        "first": 131,
+        "start": 131,
+        "terminal": 131,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_UFO_NAVIGATION",
+        "first": 132,
+        "start": 132,
+        "terminal": 132,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_ELERIUM_115",
+        "first": 133,
+        "start": 133,
+        "terminal": 133,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_ALIEN_ALLOYS",
+        "first": 134,
+        "start": 134,
+        "terminal": 135,
+        "addedNodes": 1,
+        "active": 206,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_ADVANCED_WEAPONS",
+        "first": 136,
+        "start": 136,
+        "terminal": 136,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+        "first": 137,
+        "start": 137,
+        "terminal": 137,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_MUTANT_ORIGINS",
+        "first": 138,
+        "start": 138,
+        "terminal": 138,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_LIQUID_METALS",
+        "first": 139,
+        "start": 139,
+        "terminal": 139,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_ELECTRONIC_PIECES",
+        "first": 140,
+        "start": 140,
+        "terminal": 140,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      },
+      {
+        "kind": "alternate-data-disk",
+        "payout": "STR_HELLERIUM_ECONOMY",
+        "first": 141,
+        "start": 141,
+        "terminal": 141,
+        "addedNodes": 0,
+        "active": 205,
+        "tickets": {
+          "selected": 1,
+          "total": 531
+        }
+      }
+    ],
+    "selectionPolicy": "Ten explicitly selected strategic alternative random awards independently replayed from pending data disk; directly ready follow-up research only; no new external inventory or facility grants. Existing 131-node prefix reproduced exactly against v.o2 common forward core.",
     "actualGameCertified": false,
     "exhaustive": false
   }
