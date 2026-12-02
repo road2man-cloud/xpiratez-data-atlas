@@ -1,0 +1,162 @@
+Subject: [PATCH R271] Full-canvas shared trade categories from R270
+
+Baseline archive 3EAA45FE509A60467F096A1E52503C2397EE83A9273C02A6B095FF449D3C2778. R148 purchase/sell and R241 transfer lineage. Incremental work; not compiled or deployed. Shared master-mod settings; new filters preserve pending trade quantities.
+
+diff --git a/src/Basescape/R271TradeBrowser.h b/src/Basescape/R271TradeBrowser.h
+new file mode 100644
+--- /dev/null
++++ b/src/Basescape/R271TradeBrowser.h
+@@ -0,0 +1,153 @@
++#pragma once
++// R271 shared trade browser: no existing class data members changed.
++#include <algorithm>
++#include <fstream>
++#include <map>
++#include <set>
++#include <string>
++#include <vector>
++#include "../Engine/State.h"
++#include "../Engine/Options.h"
++#include "../Engine/CrossPlatform.h"
++#include "../Interface/Window.h"
++#include "../Interface/TextButton.h"
++#include "../Interface/Text.h"
++#include "../Interface/TextList.h"
++namespace OpenXcom { namespace R271Trade {
++struct Prefs {
++    std::string path;
++    std::set<std::string> hidden;
++    bool collapsed = false;
++    unsigned revision = 0;
++};
++inline Prefs &prefs() {
++    static Prefs p;
++    const auto path = Options::getMasterUserFolder()+"xpz-trade-browser.cfg";
++    if (p.path != path) {
++        p.path=path; p.hidden.clear(); p.collapsed=false; ++p.revision;
++        std::ifstream in(path); std::string line;
++        while (std::getline(in,line)) {
++            if (!line.empty() && line.back()=='\r') line.pop_back();
++            if (line=="collapsed 1") p.collapsed=true;
++            else if (line.compare(0,5,"hide ")==0) p.hidden.insert(line.substr(5));
++        }
++    }
++    return p;
++}
++inline void save() {
++    auto &p=prefs(); ++p.revision;
++    const auto tmp=p.path+".tmp";
++    std::ofstream out(tmp,std::ios::trunc);
++    if (!out) return;
++    out<<"collapsed "<<(p.collapsed?1:0)<<'\n';
++    for (const auto &id:p.hidden) out<<"hide "<<id<<'\n';
++    out.close(); if(out) CrossPlatform::moveFile(tmp,p.path);
++}
++inline std::string key(const std::string &id) { return id.empty()?"STR_UNASSIGNED":id; }
++inline bool visible(const std::string &id,int pending) {
++    // A checkbox must never silently conceal a pending transaction.
++    return pending!=0 || !prefs().hidden.count(key(id));
++}
++inline void place(Surface *s,int x,int y,int w,int h) {
++    if(s->getWidth()!=w) s->setWidth(w);
++    if(s->getHeight()!=h) s->setHeight(h);
++    s->setX(x); s->setY(y);
++}
++inline void background(Window *win,const Surface *bg,int w,int h) {
++    place(win,0,0,w,h);
++    if(bg && w<=bg->getWidth() && h<=bg->getHeight()) {
++        win->setInnerColor(0); win->setBackground(bg);
++    } else {
++        const auto *pal=win->getPalette();
++        int shade=win->getColor()?win->getColor():1, best=0x7fffffff;
++        if(pal) for(int i=1;i<256;++i) {
++            const int lum=2126*int(pal[i].r)+7152*int(pal[i].g)+722*int(pal[i].b);
++            if(lum<best){best=lum;shade=i;}
++        }
++        win->setBackground(nullptr); win->setInnerColor(static_cast<Uint8>(shade));
++    }
++}
++struct Browser {
++    TextButton *clear=nullptr,*extra=nullptr,*toggle=nullptr,*all=nullptr,*none=nullptr,*prev=nullptr,*next=nullptr;
++    Text *count=nullptr,*pageText=nullptr;
++    std::vector<TextButton*> checks;
++    std::vector<std::string> groups;
++    size_t page=0,slots=6;
++    unsigned revision=0;
++    void create(State *owner,const std::string &menu,ActionHandler handler) {
++        auto button=[&](int w) {
++            auto *b=new TextButton(w,13,0,0);
++            owner->add(b,"button",menu); b->onMouseClick(handler); return b;
++        };
++        toggle=button(26); all=button(90); none=button(90);
++        prev=button(20); next=button(20);
++        pageText=new Text(44,9,0,0);
++        owner->add(pageText,"text",menu); pageText->setAlign(ALIGN_CENTER);
++        for(int i=0;i<12;++i) checks.push_back(button(96));
++        all->setText(std::string("[X] ")+owner->tr("STR_ALL_ITEMS").c_str());
++        none->setText(std::string("[ ] ")+owner->tr("STR_ALL_ITEMS").c_str());
++        prev->setText("<"); next->setText(">");
++    }
++    int layout(int w,int y) {
++        const int cols=std::max(3,std::min(6,(w-12)/98)),cell=(w-12)/cols;
++        const int tw=(w-136)/2 - 2;
++        const size_t first=page*slots; slots=static_cast<size_t>(cols*2); page=first/slots;
++        place(toggle,6,y,prefs().collapsed?154:26,13);
++        place(all,34,y,tw,13); place(none,36+tw,y,tw,13);
++        place(prev,w-94,y,20,13); place(pageText,w-72,y+2,44,9); place(next,w-26,y,20,13);
++        for(size_t i=0;i<checks.size();++i)
++            place(checks[i],6+int(i%cols)*cell,y+14+int(i/cols)*14,cell-2,13);
++        return y+14+(prefs().collapsed?0:28);
++    }
++    void paint(State *owner) {
++        const auto &p=prefs(); revision=p.revision;
++        const size_t pages=std::max<size_t>(1,(groups.size()+slots-1)/slots);
++        page=std::min(page,pages-1);
++        size_t enabled=0; for(const auto &id:groups) if(!p.hidden.count(id)) ++enabled;
++        toggle->setText(p.collapsed?std::string("[+] ")+owner->tr("STR_CATEGORY").c_str()+" "+std::to_string(enabled)+"/"+std::to_string(groups.size()):"[-]");
++        all->setVisible(!p.collapsed); none->setVisible(!p.collapsed);
++        pageText->setText(std::to_string(page+1)+"/"+std::to_string(pages));
++        pageText->setVisible(!p.collapsed&&pages>1);
++        prev->setVisible(!p.collapsed&&page>0); next->setVisible(!p.collapsed&&page+1<pages);
++        for(size_t i=0;i<checks.size();++i) {
++            const size_t j=page*slots+i;
++            const bool show=!p.collapsed&&i<slots&&j<groups.size();
++            checks[i]->setVisible(show);
++            if(show) checks[i]->setText(std::string(p.hidden.count(groups[j])?"[ ] ":"[X] ")+owner->tr(groups[j]).c_str());
++        }
++    }
++    template<class Key>
++    void refresh(State *owner,const std::vector<std::string> &cats,size_t size,Key group) {
++        std::set<std::string> used; std::vector<std::string> ordered;
++        for(size_t i=0;i<size;++i) {
++            const auto id=key(group(i));
++            if(used.insert(id).second) ordered.push_back(id);
++        }
++        groups.clear();
++        for(const auto &id:cats) if(used.erase(id)) groups.push_back(id);
++        for(const auto &id:ordered) if(used.erase(id)) groups.push_back(id);
++        paint(owner);
++    }
++    int click(State *owner,Surface *sender) {
++        auto &p=prefs();
++        if(sender==toggle){p.collapsed=!p.collapsed;save();return 2;}
++        if(p.collapsed)return 0;
++        if(sender==prev||sender==next){
++            if(sender==prev&&page)--page;
++            if(sender==next&&(page+1)*slots<groups.size())++page;
++            paint(owner);return 0;
++        }
++        if(sender==all){p.hidden.clear();save();paint(owner);return 1;}
++        if(sender==none){p.hidden.insert(groups.begin(),groups.end());save();paint(owner);return 1;}
++        for(size_t i=0;i<slots&&i<checks.size();++i){
++            const size_t j=page*slots+i;
++            if(sender==checks[i]&&j<groups.size()){
++                if(!p.hidden.erase(groups[j]))p.hidden.insert(groups[j]);
++                save();paint(owner);return 1;
++            }
++        }
++        return 0;
++    }
++};
++inline std::map<const State*,Browser> &views(){static std::map<const State*,Browser> v;return v;}
++} }
