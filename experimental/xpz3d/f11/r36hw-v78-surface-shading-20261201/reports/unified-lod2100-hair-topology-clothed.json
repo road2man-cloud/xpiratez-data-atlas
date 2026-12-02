@@ -1,0 +1,115 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_HAIR_TOPOLOGY_CLOTHED.glb",
+  "outputGitBlob": "bd63d4b24a17d26773f8fb59ce0e5e69d8f57f91",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_HAIR_CLEARANCE_CLOTHED.glb",
+  "sourceGitBlob": "a4ca5b0dc8de3eb33b5e9c81d11333e3579198ce",
+  "sourceBytes": 199540,
+  "bytes": 199400,
+  "triangles": 2100,
+  "storedVertices": 1466,
+  "joints": 63,
+  "materials": 2,
+  "animations": 0,
+  "exactAttributeMerges": [
+    {
+      "remove": 183,
+      "keep": 180
+    },
+    {
+      "remove": 185,
+      "keep": 182
+    }
+  ],
+  "headVerticesBefore": 318,
+  "headVerticesAfter": 316,
+  "rawBoundaryBefore": 230,
+  "rawBoundaryAfter": 228,
+  "weldedBoundaryBefore": 78,
+  "weldedBoundaryAfter": 78,
+  "hairWeldedBoundary": 9,
+  "headProperIntersectionPairsBefore": 75,
+  "headProperIntersectionPairsAfter": 75,
+  "newProperIntersectionPairs": [],
+  "acceptedDiagonalFlips": 0,
+  "diagonalCandidates": [
+    {
+      "triangles": [
+        300,
+        301
+      ],
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "triangles": [
+        302,
+        303
+      ],
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "triangles": [
+        310,
+        311
+      ],
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "triangles": [
+        312,
+        313
+      ],
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "triangles": [
+        320,
+        321
+      ],
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "triangles": [
+        326,
+        327
+      ],
+      "added": 0,
+      "removed": 0
+    }
+  ],
+  "projection": {
+    "views": 126,
+    "pixelsPerModelUnit": 800,
+    "maxLabelDiff": 0,
+    "maxTriangleDiff": 0,
+    "maxDepth": 0,
+    "maxRMSE": 0,
+    "minIoU": 1,
+    "eyesLost": 0,
+    "eyesGained": 0
+  },
+  "untouchedBufferViews": 12,
+  "allRetainedVertexAttributesUnchanged": true,
+  "allTexturesRigClothingUnchanged": true,
+  "hiddenTriangleCandidates": [
+    310,
+    311,
+    323
+  ],
+  "hiddenScanViews": 86,
+  "interiorTrimProduced": false,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Only exact duplicate full-attribute vertices were merged; UV and normal seams with different attributes are retained.",
+    "Geometric boundary edges and the 75 detected proper crossings remain unchanged. This is not a watertight union.",
+    "Six diagonal flips were assessed; none met intersection-improvement criteria.",
+    "Three hair triangles had zero visible pixels in an 86-view scan; removal was not adopted. A follow-up binary blob read failed with a UTF-8 decode error before a trim candidate could be produced.",
+    "The 126 depth/class projections are sampled unskinned orthographic views, not textured renders or original-sprite comparisons.",
+    "Prior variant retained."
+  ]
+}
