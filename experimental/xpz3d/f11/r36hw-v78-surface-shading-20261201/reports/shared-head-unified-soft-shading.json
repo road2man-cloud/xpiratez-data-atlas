@@ -1,0 +1,938 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_SOFT_SHADING",
+      "bytes": 50088,
+      "binaryByteDiffs": 1126,
+      "source": "F11_SHARED_HEAD_V78_UNIFIED_STATIC.glb",
+      "sourceSha": "ed0fd130083e90d1e217758803c7a58d9302dceb",
+      "triangles": 262,
+      "vertices": 272,
+      "sha": "f623047f220bf33a46f788c7ef0d9b5934dc49fe"
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_SOFT_SHADING_CLOTHED",
+      "bytes": 199200,
+      "binaryByteDiffs": 1126,
+      "source": "F11_V25_V78_UNIFIED_INTERLEAVED_STATIC_CLOTHED.glb",
+      "sourceSha": "0ef70be21b4247b4f1c99721c4dcfea821dff390",
+      "triangles": 2102,
+      "vertices": 1468,
+      "sha": "c162295b7a9a37f74d60351fb7d8dcf10e791c7f"
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_SOFT_SHADING_CLOTHED",
+      "bytes": 196532,
+      "binaryByteDiffs": 1126,
+      "source": "F11_V27_V78_UNIFIED_LOD2100_CLOTHED.glb",
+      "sourceSha": "f3cab261d1b0ea376f02ceb977d04594d6f94e82",
+      "triangles": 2100,
+      "vertices": 1467,
+      "sha": "f462a256848c55c56a6a0857c026e8833269f5fc"
+    }
+  ],
+  "sourceHeadGitBlob": "ed0fd130083e90d1e217758803c7a58d9302dceb",
+  "changedNormals": 114,
+  "changedByRegion": {
+    "face_neck": 34,
+    "main_hair": 8,
+    "hair_lock_soft_rim": 72
+  },
+  "faceNeckCornerDots": {
+    "before": {
+      "corners": 483,
+      "min": 0.0013698712697016169,
+      "mean": 0.8110667732527312,
+      "below01": 10,
+      "below02": 16,
+      "negative": 0
+    },
+    "after": {
+      "corners": 483,
+      "min": 0.08505131387026679,
+      "mean": 0.810437558831766,
+      "below01": 7,
+      "below02": 9,
+      "negative": 0
+    }
+  },
+  "allHeadCornerDots": {
+    "before": {
+      "corners": 786,
+      "min": 0.0013698712697016169,
+      "mean": 0.847796033869028,
+      "below01": 10,
+      "below02": 16,
+      "negative": 0
+    },
+    "after": {
+      "corners": 786,
+      "min": 0.08505131387026679,
+      "mean": 0.8447757926937509,
+      "below01": 7,
+      "below02": 9,
+      "negative": 0
+    }
+  },
+  "hairLockCornerDots": {
+    "before": {
+      "corners": 114,
+      "min": 0.8866592152619905,
+      "mean": 0.9840382984095373,
+      "below01": 0,
+      "below02": 0,
+      "negative": 0
+    },
+    "after": {
+      "corners": 114,
+      "min": 0.8664273377733647,
+      "mean": 0.9631335752604406,
+      "below01": 0,
+      "below02": 0,
+      "negative": 0
+    }
+  },
+  "hairLockModerateSeamPairs": 54,
+  "hairLockModerateSeamMeanAngleDegrees": {
+    "before": 85.1282785131087,
+    "after": 66.87860250006526
+  },
+  "maxNormalRotationDegrees": 22.000000000000046,
+  "protectedCollarVertices": 17,
+  "geometryTopologyUVWeightsTextureRigAndHandsUnchanged": true,
+  "changes": [
+    {
+      "kind": "face_neck",
+      "vertices": [
+        8,
+        34,
+        127,
+        132
+      ],
+      "oldMin": 0.3151612936095596,
+      "newMin": 0.5545274049400436,
+      "meanBefore": 0.7347063353077502,
+      "meanAfter": 0.71573668939619,
+      "maxRotation": 21.999999999999964
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        9
+      ],
+      "oldMin": 0.3731539871093957,
+      "newMin": 0.5798800667444054,
+      "meanBefore": 0.7203493096175211,
+      "meanAfter": 0.6961380317700486,
+      "maxRotation": 13.999999999999973
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        10
+      ],
+      "oldMin": 0.40042462476107776,
+      "newMin": 0.6648772309432872,
+      "meanBefore": 0.7370266190170645,
+      "meanAfter": 0.7469681901371087,
+      "maxRotation": 19.999999999999993
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        11
+      ],
+      "oldMin": 0.29270677957681385,
+      "newMin": 0.5866099585597427,
+      "meanBefore": 0.6967055649197236,
+      "meanAfter": 0.6882298484777131,
+      "maxRotation": 19.999999999999993
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        13
+      ],
+      "oldMin": 0.12791395712461567,
+      "newMin": 0.45899792973841486,
+      "meanBefore": 0.4795868288352083,
+      "meanAfter": 0.552806806867989,
+      "maxRotation": 21.999999999999996
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        24,
+        29
+      ],
+      "oldMin": 0.3920454337883256,
+      "newMin": 0.6997389869202443,
+      "meanBefore": 0.8352940423544674,
+      "meanAfter": 0.8345928259641201,
+      "maxRotation": 21.999999999999996
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        35,
+        128
+      ],
+      "oldMin": 0.21135747316231507,
+      "newMin": 0.3811129610350843,
+      "meanBefore": 0.6077034071329988,
+      "meanAfter": 0.6024889607521745,
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        41
+      ],
+      "oldMin": 0.42230595934516724,
+      "newMin": 0.6015034086427061,
+      "meanBefore": 0.7302425412991832,
+      "meanAfter": 0.7063293168503793,
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        59,
+        67
+      ],
+      "oldMin": 0.01400274796963899,
+      "newMin": 0.09288623454260497,
+      "meanBefore": 0.37283815016327965,
+      "meanAfter": 0.36362319623819694,
+      "maxRotation": 5.999999999999966
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        60,
+        64
+      ],
+      "oldMin": 0.06103890724343399,
+      "newMin": 0.27058832341890376,
+      "meanBefore": 0.5892045853462824,
+      "meanAfter": 0.5651191466418906,
+      "maxRotation": 13.999999999999973
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        61,
+        63
+      ],
+      "oldMin": 0.04327078735303913,
+      "newMin": 0.08505131387026679,
+      "meanBefore": 0.10240596112727833,
+      "meanAfter": 0.08847875684817706,
+      "maxRotation": 4.000000000000132
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        62,
+        65
+      ],
+      "oldMin": 0.06413569083410176,
+      "newMin": 0.08776640298619276,
+      "meanBefore": 0.343757444370084,
+      "meanAfter": 0.33498457988549346,
+      "maxRotation": 8.000000000000027
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        66,
+        71
+      ],
+      "oldMin": 0.03721606062438329,
+      "newMin": 0.3693991466578966,
+      "meanBefore": 0.4714695615626046,
+      "meanAfter": 0.4480551564736259,
+      "maxRotation": 19.999999999999993
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        68
+      ],
+      "oldMin": 0.25392337759323425,
+      "newMin": 0.5977622238801092,
+      "meanBefore": 0.6675420217902176,
+      "meanAfter": 0.6788567158839259,
+      "maxRotation": 21.999999999999964
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        69,
+        70
+      ],
+      "oldMin": 0.049209736173717045,
+      "newMin": 0.4098971476418678,
+      "meanBefore": 0.5311440803828473,
+      "meanAfter": 0.5334332252782064,
+      "maxRotation": 22.000000000000046
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        72
+      ],
+      "oldMin": 0.4467188337425738,
+      "newMin": 0.7493355702147283,
+      "meanBefore": 0.8049600636346473,
+      "meanAfter": 0.8136778108395207,
+      "maxRotation": 22.00000000000003
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        85
+      ],
+      "oldMin": 0.116991158830833,
+      "newMin": 0.42192626186818705,
+      "meanBefore": 0.40943457734685484,
+      "meanAfter": 0.4502622962453081,
+      "maxRotation": 19.999999999999993
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        87
+      ],
+      "oldMin": 0.0013698712697016169,
+      "newMin": 0.1362649143083144,
+      "meanBefore": 0.5264910938819145,
+      "meanAfter": 0.5016485102069999,
+      "maxRotation": 7.9999999999999805
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        88
+      ],
+      "oldMin": 0.02396630384939461,
+      "newMin": 0.3966189014162516,
+      "meanBefore": 0.6307505729252719,
+      "meanAfter": 0.624919012355313,
+      "maxRotation": 22.000000000000014
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        89
+      ],
+      "oldMin": 0.06482815759674793,
+      "newMin": 0.21943117615914642,
+      "meanBefore": 0.5211002815776137,
+      "meanAfter": 0.4963099408357541,
+      "maxRotation": 10.000000000000048
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        92
+      ],
+      "oldMin": 0.3669511281087518,
+      "newMin": 0.6255104990413538,
+      "meanBefore": 0.6671871611802641,
+      "meanAfter": 0.6911751345430585,
+      "maxRotation": 17.999999999999986
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        96
+      ],
+      "oldMin": 0.3222365663688548,
+      "newMin": 0.5310373566035087,
+      "meanBefore": 0.5740524631456037,
+      "meanAfter": 0.5603908075268754,
+      "maxRotation": 17.999999999999968
+    },
+    {
+      "kind": "face_neck",
+      "vertices": [
+        100
+      ],
+      "oldMin": 0.4231183253571479,
+      "newMin": 0.640646994534603,
+      "meanBefore": 0.675862604910772,
+      "meanAfter": 0.6937178681034643,
+      "maxRotation": 15.999999999999902
+    },
+    {
+      "kind": "main_hair",
+      "vertices": [
+        147
+      ],
+      "oldMin": 0.2637833172548515,
+      "newMin": 0.605814077210793,
+      "meanBefore": 0.7721012040879326,
+      "meanAfter": 0.7629473908612429,
+      "maxRotation": 21.999999999999996
+    },
+    {
+      "kind": "main_hair",
+      "vertices": [
+        151
+      ],
+      "oldMin": 0.23568046556035954,
+      "newMin": 0.5538365452860319,
+      "meanBefore": 0.6546845941188116,
+      "meanAfter": 0.6831355978934178,
+      "maxRotation": 20.00000000000001
+    },
+    {
+      "kind": "main_hair",
+      "vertices": [
+        153,
+        154
+      ],
+      "oldMin": 0.43940800109279826,
+      "newMin": 0.5778698490863449,
+      "meanBefore": 0.6941070496690208,
+      "meanAfter": 0.7090975781841121,
+      "maxRotation": 10.000000000000012
+    },
+    {
+      "kind": "main_hair",
+      "vertices": [
+        169,
+        170
+      ],
+      "oldMin": 0.4427035205611085,
+      "newMin": 0.5864687014531358,
+      "meanBefore": 0.6752997648945007,
+      "meanAfter": 0.6630303196362276,
+      "maxRotation": 9.999999999999977
+    },
+    {
+      "kind": "main_hair",
+      "vertices": [
+        173,
+        174
+      ],
+      "oldMin": 0.22896316310643208,
+      "newMin": 0.5462391320657923,
+      "meanBefore": 0.7016400756613018,
+      "meanAfter": 0.7348926168173239,
+      "maxRotation": 20.815042525520287
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        175
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        192
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        195
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        176
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        191
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        200
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        177
+      ],
+      "maxRotation": 12.00000000000008
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        196
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        203
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        178
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        199
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        204
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        179
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        212
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        215
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        180
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        211
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        220
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        181
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        216
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        223
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        182
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        219
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        224
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        183
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        232
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        235
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        184
+      ],
+      "maxRotation": 12.00000000000008
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        231
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        240
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        185
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        236
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        243
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        186
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        239
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        244
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        187
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        193
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        198
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        188
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        194
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        201
+      ],
+      "maxRotation": 12.00000000000008
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        189
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        197
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        206
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        190
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        202
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        205
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        207
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        213
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        218
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        208
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        214
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        221
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        209
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        217
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        226
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        210
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        222
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        225
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        227
+      ],
+      "maxRotation": 11.999999999999925
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        233
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        238
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        228
+      ],
+      "maxRotation": 11.999999999999957
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        234
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        241
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        229
+      ],
+      "maxRotation": 11.999999999999986
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        237
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        246
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        230
+      ],
+      "maxRotation": 12.000000000000018
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        242
+      ],
+      "maxRotation": 12.000000000000048
+    },
+    {
+      "kind": "hair_lock_soft_rim",
+      "vertices": [
+        245
+      ],
+      "maxRotation": 12.000000000000048
+    }
+  ],
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Normal-only shading refinement, no silhouette, geometry, UV, or intersection change.",
+    "Hair rim smoothing is an artistic interpretation; actual textured render not performed.",
+    "V25 remains at 2102 triangles; V27 remains at 2100."
+  ]
+}
