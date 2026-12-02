@@ -94,65 +94,121 @@ jobs:
             const result=session.append(action);
             if(!result.ok)throw Error('ALT4 replay stopped at '+(i+1)+': '+result.reason);
           }
-          const base=row.actions.length,initial=session.current();
+          // Process up to 100 distinct blockers, but retain the hard runner
+          // deadline. Every successful extension is saved before another trial.
+          const maxTargets=100,maxBatchMs=100000,maxAppend=64,started=Date.now();
+          let currentRow=row,successes=0,processed=0;
           const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
-          const protectedIds=[...initial.researched].filter(id=>active(initial,id));
-          const goals=(checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>data.researchRules[id]);
-          const unresolved=goals.filter(id=>!active(initial,id));
-          if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));process.exit(0);}
-          const future=[...researchLookaheadTopics(data,unresolved,[],{includeInbound:false,maxNodes:256})];
-          const missing=id=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(session.current(),x));
-          const prior=row.extensionReplay.cloudAttempts;
-          const attempts=prior?.baseActions===base?{...prior.targets}:{};
-          const pending=future.filter(id=>!active(initial,id)).sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(a).length-missing(b).length||Number(unresolved.includes(b))-Number(unresolved.includes(a))||a.localeCompare(b,'en'));
+          const goals=[...new Set((checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>typeof id==='string'&&id))];
+          if(!goals.length)throw Error('ALT4 goal list missing');
+          const nominal=[...researchLookaheadTopics(data,goals,[],{includeInbound:false,maxNodes:512})];
+          const future=[...researchLookaheadTopics(data,goals,[],{includeInbound:true,maxNodes:768})];
+          const nominalSet=new Set(nominal),goalSet=new Set(goals);
+          const relevantItems=[...new Set(future.filter(id=>data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id))];
+          const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
+          const visited=new Set();
           const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
-          const rollback=()=>{while(session.actionCount()>base)session.undo();};
-          const issue=()=>{
-            const w=session.current(),suffix=session.history().slice(base);
-            if(!suffix.length||suffix.length>64||suffix.some(x=>!allowed.has(x.step.type)))return 'unsafe-or-empty-extension';
-            if(w.pendingFree)return 'unsettled-free-award';
-            if(protectedIds.some(id=>!active(w,id)))return 'existing-active-research-lost';
-            return null;
-          };
+          const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
           const save=async next=>{
             const content='// Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.\nexport const directCareerMetadata = '+JSON.stringify(directCareerMetadata)+';\nexport const directCareerRows = '+JSON.stringify({...directCareerRows,[key]:next},serialize,2)+';\n';
             await writeFile(process.argv[2]+'.tmp',content);await rename(process.argv[2]+'.tmp',process.argv[2]);
           };
-          const started=Date.now();
-          for(const target of pending.slice(0,4)){
-            if(Date.now()-started>75000)break;
-            const result=produceLogicalResearchRoute(target,data,{newSession:()=>session,trustedForwardSession:true,requireAcquiredSpecimens:true,maxAttempts:180,maxVisits:600,maxDepth:24,maxMethods:12,maxChoiceRetries:1,maxDependencyOrders:6,priorityGoals:unresolved,preferOpen:future,completionIssue:issue});
-            let accepted=result.kind==='conditional-replayed'&&active(session.current(),target)&&!issue();
-            // The existing planner rolls back failed searches. A source-bound
-            // partial result can still advance this exact campaign if it
-            // replays and actually unlocks a goal prerequisite.
-            if(!accepted){
-              rollback();
-              const partial=(result.history||[]).slice(base,base+64);
-              for(const entry of partial){
-                if(!allowed.has(entry.step?.type)||!session.append(entry.step).ok)break;
+          const score=w=>[
+            goals.filter(id=>active(w,id)).length,
+            nominal.filter(id=>active(w,id)).length,
+            future.filter(id=>active(w,id)).length,
+            relevantItems.filter(id=>Number(w.items?.[id]||0)>0).length
+          ];
+          const improves=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;};
+          const retryTiers=[
+            {maxAttempts:180,maxVisits:600,maxDepth:24,maxMethods:12,maxChoiceRetries:1,maxDependencyOrders:6},
+            {maxAttempts:300,maxVisits:1000,maxDepth:32,maxMethods:18,maxChoiceRetries:2,maxDependencyOrders:10},
+            {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
+          ];
+          while(processed<maxTargets&&Date.now()-started<maxBatchMs){
+            const base=session.actionCount(),initial=session.current(),beforeScore=score(initial);
+            const unresolved=goals.filter(id=>!active(initial,id));
+            if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
+            const pending=future.filter(id=>!active(initial,id)&&!visited.has(id));
+            // Fair retries persist across successful checkpoints. Nominal
+            // prerequisites outrank alternative-source topics on equal tries.
+            pending.sort((a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(nominalSet.has(b))-Number(nominalSet.has(a))||missing(initial,a).length-missing(initial,b).length||Number(goalSet.has(b))-Number(goalSet.has(a))||a.localeCompare(b,'en'));
+            const target=pending[0];
+            if(!target)break;
+            visited.add(target);processed++;
+            const previous=attempts[target]||{},protectedGoals=goals.filter(id=>active(initial,id));
+            const initialActive=[...initial.researched].filter(id=>active(initial,id));
+            const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
+            const guard=step=>{
+              if(!allowed.has(step?.type))return 'forbidden-new-action:'+String(step?.type||'missing');
+              if(session.actionCount()-base>=maxAppend)return 'extension-action-limit';
+              if(Date.now()-started>=maxBatchMs)return 'batch-deadline';
+              return null;
+            };
+            // Reject unsupported specimen/funds/function injections at the
+            // planner's append boundary, before spending time exploring their
+            // descendants. The original session remains the only executor.
+            const guardedSession={...session,append:step=>{
+              const reason=guard(step);return reason?{ok:false,reason}:session.append(step);
+            }};
+            const lost=w=>initialActive.filter(id=>!active(w,id));
+            const issue=()=>{
+              const w=session.current(),suffix=session.history().slice(base);
+              if(!suffix.length||suffix.length>maxAppend||suffix.some(x=>!allowed.has(x.step.type)))return 'unsafe-or-empty-extension';
+              if(w.pendingFree)return 'unsettled-free-award';
+              if(protectedGoals.some(id=>!active(w,id)))return 'tracked-goal-lost';
+              // Legitimate game-rule closures are not arbitrary research
+              // deletion. Permit only recorded closures of non-goal research.
+              const closed=new Set(suffix.flatMap(x=>x.trace?.closed||[]));
+              if(lost(w).some(id=>!closed.has(id)))return 'unexplained-active-research-loss';
+              return null;
+            };
+            let result,reason='no-safe-progress',accepted=false;
+            try{
+              const tier=retryTiers[Math.min(previous.tries||0,retryTiers.length-1)];
+              result=produceLogicalResearchRoute(target,data,{newSession:()=>guardedSession,trustedForwardSession:true,requireAcquiredSpecimens:true,...tier,priorityGoals:future,preferOpen:nominal,completionIssue:issue});
+              const issueNow=issue();
+              accepted=result.kind==='conditional-replayed'&&active(session.current(),target)&&!issueNow&&improves(score(session.current()),beforeScore);
+              reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
+              // Salvage the best settled, strictly improving prefix rather
+              // than the longest failed history or an unsettled award.
+              if(!accepted){
+                rollback();
+                let best=base,bestScore=beforeScore;
+                const partial=(result.history||[]).slice(base,base+maxAppend);
+                for(const entry of partial){
+                  if(guard(entry.step)||!session.append(entry.step).ok)break;
+                  if(!issue()){
+                    const s=score(session.current());
+                    if(improves(s,bestScore)){best=session.actionCount();bestScore=s;}
+                  }
+                }
+                rollback(best);
+                accepted=best>base&&!issue();
+                if(accepted)reason='replayed-partial-goal-progress';
               }
-              while(session.actionCount()>base&&session.current().pendingFree)session.undo();
-              accepted=!issue()&&future.some(id=>!protectedIds.includes(id)&&active(session.current(),id));
-            }
-            attempts[target]={tries:(attempts[target]?.tries||0)+1,reason:accepted?'replayed':String(result.reason||'no-safe-progress').slice(0,240)};
+            }catch(e){reason=String(e?.message||e);rollback();}
+            attempts[target]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),accepted};
             if(!accepted){
               rollback();
-              await save({...row,extensionReplay:{...row.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}});
+              currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
+              await save(currentRow);
               console.log(JSON.stringify({ALT4:base,target,status:'blocked',reason:attempts[target].reason}));
               continue;
             }
             const w=session.current(),history=session.chronologicalHistory(),actions=history.map(x=>x.step);
             const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
             const goalResearch=goals.map(id=>({id,active:active(w,id)}));
-            const latest={baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:0,originalActiveResearchLost:0,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'existing goal-directed forward planner; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
-            const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return {id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})};});
+            const closures=lost(w).sort();
+            const latest={baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:0,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
+            const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return r?{id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})}:{id,missingRule:true};});
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
-            await save({...row,actions,repairChanges:[...row.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...row.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:0,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(row.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:{}}}});
-            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target,goalResearch,actualGameCertified:false}));
-            break;
+            currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts}}};
+            await save(currentRow);successes++;
+            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target,goalResearch,ruleClosedResearch:closures,actualGameCertified:false}));
           }
+          console.log(JSON.stringify({ALT4:session.actionCount(),processed,successfulExtensions:successes,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
             echo "ALT4 search stopped; any completed attempt output is retained."
