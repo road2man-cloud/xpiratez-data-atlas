@@ -1758,6 +1758,150 @@
             "type": "research",
             "id": "STR_CAPTAIN_LAZYASS"
           }
+        },
+        {
+          "id": 148,
+          "parent": 144,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 149,
+          "parent": 141,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 150,
+          "parent": 149,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 151,
+          "parent": 149,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 152,
+          "parent": 142,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 153,
+          "parent": 152,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 154,
+          "parent": 152,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 155,
+          "parent": 143,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 156,
+          "parent": 155,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 157,
+          "parent": 155,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 158,
+          "parent": 146,
+          "depth": 14,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 159,
+          "parent": 158,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 160,
+          "parent": 158,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 161,
+          "parent": 147,
+          "depth": 14,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 162,
+          "parent": 161,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 163,
+          "parent": 161,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
         }
       ],
       "rootStatus": "candidate",
@@ -1881,5 +2025,5 @@
     "STR_CAPTAIN_UNCLASSED_UP"
   ],
   "sourceResearchCount": 4654,
-  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified. Farmer-priest full revolutionary girl receipt branch now continues through the existing twelve-step technology sequence, then Armored Corset, Pharmacist, General Supplies, Tools & Blades, Warrior Armor and Schooling 1. These six paid rules have no additional item or base-function requirements in the effective research chunks; their dependencies are present on the selected prefix. No claim of automatic zero-cost unlock completion or campaign completion. SHOP-gated Inspect Machinery remains outside this continuation. Candidate only; existing sibling routes retained. Farmer-priest full receipt route: after Schooling 1, conditionally account for the retained starting Extractor (STR_WELL, startingCount 1, startingBase.facilities.7.type, provides WELL/SHOP; public/data/facility-chunks/7.json). Existing replay's externalInputs action records this known starting-facility condition as an assumption; no item grants, no arbitrary facility build, no modification of earlier receipts or preludes. Inspect Machinery and its WELL payout then nine dependent paid studies (Tunnels, Radar, Farming, Builders, Basic Incendiaries, Hideouts, Bikes, SCI_REP, Mess Hall). Effective rules: public/items/data/research-chunks/1,2,3,6,7,9,a,c,f.json. Menacing Hull physical acquisition remains unresolved; no Codex or campaign completion claim. Candidate only, pending canonical replay. Farmer-priest receipt branch continuation from Mess Hall: STR_MONSTER_HUNT, STR_POLAR_OUTFIT, STR_UNDERGROUND_HUNTING, STR_BOW_QUIVER_STUN, STR_RAIDER_CORPSE, STR_COMMUNICATIONS, STR_EXCAVATION, STR_FLINTLOCKS_PRODUCTION, STR_TIGER_TOURS. Effective paid research dependencies checked against the selected ancestor path and its explicit disables; no additional item or base-function requirements declared. Candidate only; no replay or campaign completion certification. Added Craft Weapons (STR_CRAFT_WEAPONS_SUMMARY) after the latest farmer-priest continuation; progression-research prerequisites Gun Shopping and Hardware Shopping present, no item or base function requirement. Detailed effective-rule effects and replay remain unverified; candidate only. Farmer-priest route extension from the current longest branch: STR_CRAFT_PIR_CANNON_UC, STR_CRAFT_AUXILARY_SYSTEMS, STR_CRAFT_BATTERY_PACK, STR_HUMVEE, STR_WE_NEED_CRAFT_WEAPONS, STR_HUEY, STR_ENGINE_OVERCHARGER, STR_CHEM_FUEL_TANK, STR_HULL_REINFORCEMENT_BASIC, STR_GENERAL_STORES_LARGE, STR_LIVING_QUARTERS_SMALL, STR_HELLERIUM_CHARM, STR_TRAP_ROOM, STR_BEAST_DEN. Paid research dependencies and explicit disables checked against the ancestor path using effective research chunks; single-result getOneFree payouts represented by explicit freeResearch steps. No new external inputs or item grants. Candidate only; replay and campaign completion not certified. Farmer-priest revolutionary receipt continuation: use the actual Gun Shopping spawnedItem (STR_GUNS_N_AMMO) via a research collectItemReward for ancestor depth/sourceIndex 10 (campaignContext is index 0; delivery assumed), then Guns & Ammo (consumes the book) with conditional free outcome STR_HUNTING_RIFLE. Gun almanac unlocks Pistols Summary, General Supplies unlocks SMGs Summary, and the rifle free award unlocks Rifles Summary. All three summaries unlock zero-cost STR_FIREARMS_SUMMARY; it is an expected automatic completion, never a fabricated manual research step. Tactics then Peasant Militia use Farming, Smithing and the prior origin. TRAININGS already received at depth 22; no duplicate free payout. Rule sources: public/items/data/research-chunks/0,2,4,9,b,d,e,f.json; receipt semantics: public/research-v2/forward/item-reward-replay.mjs and public/soldiers/modern/event-chronology.js. No external item grants. Candidate only: item receipt index, automatic queue behavior, and entire branch require canonical replay; no actual campaign or trait-application certification. Chaplain Training remains gated by Book of Sermons and Glamour (CULT). Farmer-priest continuation: Basic Firearms Training (STR_BASIC_FIREARMS_TRAINING), effective research-chunks/1.json: cost 12, points 20, dependencies PISTOLS_SUMMARY, SMGS_SUMMARY, RIFLES_SUMMARY, SURVIVAL all on ancestor path. Single TRAININGS free payout already received; no duplicate receipt. Candidate only, pending replay. Farmer-priest continuation: Nitro Booster (STR_ENGINE_NITRO), effective research-chunks/2.json: cost 5, points 20, dependencies CRAFT_AUXILARY_SYSTEMS and CADILLAC present in ancestor path; no item, base-function, free payout or disable fields in rule. Candidate only, pending replay. Farmer-priest alternative drill decision: STR_REJECT_THE_POWER (research-chunks/9.json, cost 1, points 200, dependency STR_QUESTION_OF_DRILL) branches independently from the question node, not from STR_EMBRACE_THE_POWER. Disables STR_EMBRACE_THE_POWER and STR_TINY_DRILL_INVESTIGATION; unlocks STR_CINDERELLA_PROJECT_PREQ, whose completion is not asserted. Existing long branch retained. Candidate only, pending canonical replay. Farmer-priest continuation: Little Bird Assembly (STR_LITTLE_BIRD_ASSEMBLY), research-chunks/3.json, cost 40, points 40, dependencies WEIRDNESS, EXPLORE_TUNNELS, CRAFT_WEAPONS_SUMMARY, BIG_BIRD present. Lookup STR_LITTLE_BIRD and unlock STR_OLD_AIRCRAFT_REPAIRED are rule effects; explicit conditional receipt of spawnedItem STR_HELICOPTER_WRECKAGE. Candidate only, pending replay; not a MENACING_HULL grant. Farmer-priest longest branch continuation: STR_CLOCKWORK_GUN_PRODUCTION (Clockwork Gun Production), effective public/items/data/research-chunks/6.json, cost 20, points 50; all three dependencies STR_FLINTLOCKS_PRODUCTION, STR_PISTOLS_SUMMARY and STR_BALLISTICS occur on the selected ancestor path. Rule declares no item requirement, base function, free payout or disables. Candidate only, pending canonical replay. Cinderella PREQ remains gated by Gnome Tomes 3, 5, 6, 9, 13 in addition to Reject the Power (research-chunks/9.json); unlock is not completion. Farmer-priest continuation: STR_OLD_PISTOL_2, STR_OLD_PISTOL_CLIP_MAGNUM, STR_FLINTLOCK_RIFLE, STR_ANUS. Effective research-chunks/5,9,6,c,7.json: paid dependencies on ancestor path, no item or base-function gates or free awards. FLINTLOCK_RIFLE unlocks but does not complete SNIPER_SUMMARY. ANUS opens later Beastmen/Amazon prerequisites, not completion. No external grants; candidate only, pending canonical replay and site ingestion. Farmer origin alternative captain branch: STR_CAPTAIN_THIEF, cost 1, points 25, dependency STR_CAPTAIN_PUSSY_UP, effective public/items/data/research-chunks/7.json. Separate sibling of priest, not appended to priest route; disables PRIEST, MAGE, RULER, UNCLASSED_UP. Captain color and trait unlocks are not asserted complete. Candidate only, pending replay. Farmer-priest origin decision alternatives at node 47: sibling STR_GALS_ARE_SUPERIOR_PREQ (cost 24, points 0) and STR_WE_NEED_MALE_TOUCH_PREQ (cost 3, points 25), with its single getOneFree STR_SLAVE_SOLDIERS. Effective rules: public/items/data/research-chunks/6.json and f.json. Both disable competing origin preqs including PEASANT_REVOLUTION_PREQ; lookup effects are not manual completions. Candidate only, pending replay. Farmer-root captain alternatives: independent siblings at the STR_CAPTAIN_PUSSY_UP event node, STR_CAPTAIN_MAGE, STR_CAPTAIN_RULER and STR_CAPTAIN_UNCLASSED_UP (each cost 1, points 25, mutually exclusive; effective research-chunks/e.json and b.json). Existing priest and thief choices retained. Thief branch continues with STR_QUESTION_OF_DRILL (cost 1, points 5, dependency WAT_DO; 6.json) and STR_EMBRACE_THE_POWER (f.json; excludes the rejection path). Candidate only; no claim of automatically completed unlocks, actual game replay, or campaign completion. Farmer-root personality alternatives: independent JACKASS and LAZYASS choices under node 11 (STR_CAPTAIN_PERSONALITY_TEST); effective research-chunks/1.json, 2.json and 3.json consulted in prior session, each cost 1, points 50, mutually exclusive with PUSSY and other personalities. No event outcome or downstream color completion asserted; candidate only, pending canonical replay."
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified. Farmer-priest full revolutionary girl receipt branch now continues through the existing twelve-step technology sequence, then Armored Corset, Pharmacist, General Supplies, Tools & Blades, Warrior Armor and Schooling 1. These six paid rules have no additional item or base-function requirements in the effective research chunks; their dependencies are present on the selected prefix. No claim of automatic zero-cost unlock completion or campaign completion. SHOP-gated Inspect Machinery remains outside this continuation. Candidate only; existing sibling routes retained. Farmer-priest full receipt route: after Schooling 1, conditionally account for the retained starting Extractor (STR_WELL, startingCount 1, startingBase.facilities.7.type, provides WELL/SHOP; public/data/facility-chunks/7.json). Existing replay's externalInputs action records this known starting-facility condition as an assumption; no item grants, no arbitrary facility build, no modification of earlier receipts or preludes. Inspect Machinery and its WELL payout then nine dependent paid studies (Tunnels, Radar, Farming, Builders, Basic Incendiaries, Hideouts, Bikes, SCI_REP, Mess Hall). Effective rules: public/items/data/research-chunks/1,2,3,6,7,9,a,c,f.json. Menacing Hull physical acquisition remains unresolved; no Codex or campaign completion claim. Candidate only, pending canonical replay. Farmer-priest receipt branch continuation from Mess Hall: STR_MONSTER_HUNT, STR_POLAR_OUTFIT, STR_UNDERGROUND_HUNTING, STR_BOW_QUIVER_STUN, STR_RAIDER_CORPSE, STR_COMMUNICATIONS, STR_EXCAVATION, STR_FLINTLOCKS_PRODUCTION, STR_TIGER_TOURS. Effective paid research dependencies checked against the selected ancestor path and its explicit disables; no additional item or base-function requirements declared. Candidate only; no replay or campaign completion certification. Added Craft Weapons (STR_CRAFT_WEAPONS_SUMMARY) after the latest farmer-priest continuation; progression-research prerequisites Gun Shopping and Hardware Shopping present, no item or base function requirement. Detailed effective-rule effects and replay remain unverified; candidate only. Farmer-priest route extension from the current longest branch: STR_CRAFT_PIR_CANNON_UC, STR_CRAFT_AUXILARY_SYSTEMS, STR_CRAFT_BATTERY_PACK, STR_HUMVEE, STR_WE_NEED_CRAFT_WEAPONS, STR_HUEY, STR_ENGINE_OVERCHARGER, STR_CHEM_FUEL_TANK, STR_HULL_REINFORCEMENT_BASIC, STR_GENERAL_STORES_LARGE, STR_LIVING_QUARTERS_SMALL, STR_HELLERIUM_CHARM, STR_TRAP_ROOM, STR_BEAST_DEN. Paid research dependencies and explicit disables checked against the ancestor path using effective research chunks; single-result getOneFree payouts represented by explicit freeResearch steps. No new external inputs or item grants. Candidate only; replay and campaign completion not certified. Farmer-priest revolutionary receipt continuation: use the actual Gun Shopping spawnedItem (STR_GUNS_N_AMMO) via a research collectItemReward for ancestor depth/sourceIndex 10 (campaignContext is index 0; delivery assumed), then Guns & Ammo (consumes the book) with conditional free outcome STR_HUNTING_RIFLE. Gun almanac unlocks Pistols Summary, General Supplies unlocks SMGs Summary, and the rifle free award unlocks Rifles Summary. All three summaries unlock zero-cost STR_FIREARMS_SUMMARY; it is an expected automatic completion, never a fabricated manual research step. Tactics then Peasant Militia use Farming, Smithing and the prior origin. TRAININGS already received at depth 22; no duplicate free payout. Rule sources: public/items/data/research-chunks/0,2,4,9,b,d,e,f.json; receipt semantics: public/research-v2/forward/item-reward-replay.mjs and public/soldiers/modern/event-chronology.js. No external item grants. Candidate only: item receipt index, automatic queue behavior, and entire branch require canonical replay; no actual campaign or trait-application certification. Chaplain Training remains gated by Book of Sermons and Glamour (CULT). Farmer-priest continuation: Basic Firearms Training (STR_BASIC_FIREARMS_TRAINING), effective research-chunks/1.json: cost 12, points 20, dependencies PISTOLS_SUMMARY, SMGS_SUMMARY, RIFLES_SUMMARY, SURVIVAL all on ancestor path. Single TRAININGS free payout already received; no duplicate receipt. Candidate only, pending replay. Farmer-priest continuation: Nitro Booster (STR_ENGINE_NITRO), effective research-chunks/2.json: cost 5, points 20, dependencies CRAFT_AUXILARY_SYSTEMS and CADILLAC present in ancestor path; no item, base-function, free payout or disable fields in rule. Candidate only, pending replay. Farmer-priest alternative drill decision: STR_REJECT_THE_POWER (research-chunks/9.json, cost 1, points 200, dependency STR_QUESTION_OF_DRILL) branches independently from the question node, not from STR_EMBRACE_THE_POWER. Disables STR_EMBRACE_THE_POWER and STR_TINY_DRILL_INVESTIGATION; unlocks STR_CINDERELLA_PROJECT_PREQ, whose completion is not asserted. Existing long branch retained. Candidate only, pending canonical replay. Farmer-priest continuation: Little Bird Assembly (STR_LITTLE_BIRD_ASSEMBLY), research-chunks/3.json, cost 40, points 40, dependencies WEIRDNESS, EXPLORE_TUNNELS, CRAFT_WEAPONS_SUMMARY, BIG_BIRD present. Lookup STR_LITTLE_BIRD and unlock STR_OLD_AIRCRAFT_REPAIRED are rule effects; explicit conditional receipt of spawnedItem STR_HELICOPTER_WRECKAGE. Candidate only, pending replay; not a MENACING_HULL grant. Farmer-priest longest branch continuation: STR_CLOCKWORK_GUN_PRODUCTION (Clockwork Gun Production), effective public/items/data/research-chunks/6.json, cost 20, points 50; all three dependencies STR_FLINTLOCKS_PRODUCTION, STR_PISTOLS_SUMMARY and STR_BALLISTICS occur on the selected ancestor path. Rule declares no item requirement, base function, free payout or disables. Candidate only, pending canonical replay. Cinderella PREQ remains gated by Gnome Tomes 3, 5, 6, 9, 13 in addition to Reject the Power (research-chunks/9.json); unlock is not completion. Farmer-priest continuation: STR_OLD_PISTOL_2, STR_OLD_PISTOL_CLIP_MAGNUM, STR_FLINTLOCK_RIFLE, STR_ANUS. Effective research-chunks/5,9,6,c,7.json: paid dependencies on ancestor path, no item or base-function gates or free awards. FLINTLOCK_RIFLE unlocks but does not complete SNIPER_SUMMARY. ANUS opens later Beastmen/Amazon prerequisites, not completion. No external grants; candidate only, pending canonical replay and site ingestion. Farmer origin alternative captain branch: STR_CAPTAIN_THIEF, cost 1, points 25, dependency STR_CAPTAIN_PUSSY_UP, effective public/items/data/research-chunks/7.json. Separate sibling of priest, not appended to priest route; disables PRIEST, MAGE, RULER, UNCLASSED_UP. Captain color and trait unlocks are not asserted complete. Candidate only, pending replay. Farmer-priest origin decision alternatives at node 47: sibling STR_GALS_ARE_SUPERIOR_PREQ (cost 24, points 0) and STR_WE_NEED_MALE_TOUCH_PREQ (cost 3, points 25), with its single getOneFree STR_SLAVE_SOLDIERS. Effective rules: public/items/data/research-chunks/6.json and f.json. Both disable competing origin preqs including PEASANT_REVOLUTION_PREQ; lookup effects are not manual completions. Candidate only, pending replay. Farmer-root captain alternatives: independent siblings at the STR_CAPTAIN_PUSSY_UP event node, STR_CAPTAIN_MAGE, STR_CAPTAIN_RULER and STR_CAPTAIN_UNCLASSED_UP (each cost 1, points 25, mutually exclusive; effective research-chunks/e.json and b.json). Existing priest and thief choices retained. Thief branch continues with STR_QUESTION_OF_DRILL (cost 1, points 5, dependency WAT_DO; 6.json) and STR_EMBRACE_THE_POWER (f.json; excludes the rejection path). Candidate only; no claim of automatically completed unlocks, actual game replay, or campaign completion. Farmer-root personality alternatives: independent JACKASS and LAZYASS choices under node 11 (STR_CAPTAIN_PERSONALITY_TEST); effective research-chunks/1.json, 2.json and 3.json consulted in prior session, each cost 1, points 50, mutually exclusive with PUSSY and other personalities. No event outcome or downstream color completion asserted; candidate only, pending canonical replay. Farmer-root drill decision alternatives under Thief, Mage, Ruler, unclassed-up, Jackass and Lazyass: STR_QUESTION_OF_DRILL (cost 1, points 5, dependency WAT_DO; effective research-chunks/6.json) and separate mutually exclusive STR_EMBRACE_THE_POWER and STR_REJECT_THE_POWER siblings (effective f.json and 9.json). The known ancestor prefix includes WAT_DO; no assumption of color, item, event or Cinderella completion. Candidate routes only; canonical replay pending."
 }
