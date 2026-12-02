@@ -1,0 +1,351 @@
+{
+  "output": "F11_V25_V78_UNIFIED_ORBIT_RECONSTRUCTED_CLOTHED.glb",
+  "outputGitBlob": "079138384242afc5ff052a496bd1363311444ee8",
+  "source": "F11_V25_V78_UNIFIED_HAIRLINE_RECONSTRUCTED_CLOTHED.glb",
+  "sourceGitBlob": "877a750b1ca293766a92caaf71443ede8bb87568",
+  "sourceBytes": 199552,
+  "bytes": 199544,
+  "triangles": 2102,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "headProperIntersectionPairsBefore": 65,
+  "headProperIntersectionPairsAfter": 58,
+  "socketRelatedPairsBefore": 32,
+  "socketRelatedPairsAfter": 25,
+  "newProperIntersectionPairs": [],
+  "changes": [
+    {
+      "vertex": 96,
+      "axis": "X",
+      "delta": 0.005,
+      "before": [
+        -0.06750000268220901,
+        -0.04866998270153999,
+        1.7430000305175781
+      ],
+      "after": [
+        -0.0625,
+        -0.04866998270153999,
+        1.7430000305175781
+      ],
+      "removedPairs": [
+        [
+          81,
+          115
+        ],
+        [
+          60,
+          120
+        ],
+        [
+          61,
+          120
+        ],
+        [
+          60,
+          123
+        ],
+        [
+          81,
+          123
+        ]
+      ],
+      "minNormalDot": 0.9668368848790584,
+      "minAreaRatio": 0.8385483149731409
+    },
+    {
+      "vertex": 85,
+      "axis": "X",
+      "delta": -0.012,
+      "before": [
+        0.02250000089406967,
+        -0.06042824313044548,
+        1.7445000410079956
+      ],
+      "after": [
+        0.010500000789761543,
+        -0.06042824313044548,
+        1.7445000410079956
+      ],
+      "removedPairs": [
+        [
+          16,
+          111
+        ],
+        [
+          40,
+          111
+        ]
+      ],
+      "minNormalDot": 0.9201331186480844,
+      "minAreaRatio": 1.0651979201038628
+    }
+  ],
+  "changedTriangleCount": 7,
+  "updatedNormals": 7,
+  "projectionScale": 850,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "eyePixels": 484,
+      "labelDiff": 64,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        263,
+        395
+      ],
+      "socketPixelsAfter": [
+        246,
+        362
+      ],
+      "socketIoU": [
+        0.8851851851851852,
+        0.9164556962025316
+      ],
+      "depthRMSE": 0.00005776495930688111
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "eyePixels": 326,
+      "labelDiff": 45,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        234,
+        238
+      ],
+      "socketPixelsAfter": [
+        218,
+        217
+      ],
+      "socketIoU": [
+        0.8991596638655462,
+        0.9117647058823529
+      ],
+      "depthRMSE": 0.0007619161399987109
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "eyePixels": 339,
+      "labelDiff": 53,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        159,
+        355
+      ],
+      "socketPixelsAfter": [
+        136,
+        327
+      ],
+      "socketIoU": [
+        0.84375,
+        0.9211267605633803
+      ],
+      "depthRMSE": 0.00009149010947439849
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "eyePixels": 20,
+      "labelDiff": 0,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        0,
+        0
+      ],
+      "socketPixelsAfter": [
+        0,
+        0
+      ],
+      "socketIoU": [
+        1,
+        1
+      ],
+      "depthRMSE": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "eyePixels": 39,
+      "labelDiff": 9,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        0,
+        90
+      ],
+      "socketPixelsAfter": [
+        0,
+        81
+      ],
+      "socketIoU": [
+        1,
+        0.9
+      ],
+      "depthRMSE": 0.00007383953583961105
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "eyePixels": 346,
+      "labelDiff": 32,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        68,
+        235
+      ],
+      "socketPixelsAfter": [
+        63,
+        220
+      ],
+      "socketIoU": [
+        0.7702702702702703,
+        0.9361702127659575
+      ],
+      "depthRMSE": 0.0000429241289217075
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "eyePixels": 458,
+      "labelDiff": 89,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        296,
+        425
+      ],
+      "socketPixelsAfter": [
+        253,
+        393
+      ],
+      "socketIoU": [
+        0.8118811881188119,
+        0.9247058823529412
+      ],
+      "depthRMSE": 0.001675463485865699
+    },
+    {
+      "yaw": 45,
+      "elevation": 30,
+      "eyePixels": 221,
+      "labelDiff": 13,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        88,
+        165
+      ],
+      "socketPixelsAfter": [
+        82,
+        158
+      ],
+      "socketIoU": [
+        0.9318181818181818,
+        0.9575757575757575
+      ],
+      "depthRMSE": 0.00003671587484784585
+    },
+    {
+      "yaw": -45,
+      "elevation": 30,
+      "eyePixels": 225,
+      "labelDiff": 33,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        17,
+        153
+      ],
+      "socketPixelsAfter": [
+        13,
+        124
+      ],
+      "socketIoU": [
+        0.7647058823529411,
+        0.8104575163398693
+      ],
+      "depthRMSE": 0.000037616601287008127
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "eyePixels": 0,
+      "labelDiff": 0,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "socketPixelsBefore": [
+        0,
+        0
+      ],
+      "socketPixelsAfter": [
+        0,
+        0
+      ],
+      "socketIoU": [
+        1,
+        1
+      ],
+      "depthRMSE": 0
+    }
+  ],
+  "unchangedBufferViews": 17,
+  "changedBufferViews": [
+    0,
+    1
+  ],
+  "allNonSocketGeometryUnchanged": true,
+  "allUVIndicesWeightsTexturesRigUnchanged": true,
+  "search": {
+    "trials": 1896,
+    "rounds": [
+      {
+        "round": 0,
+        "candidates": 21,
+        "lowValid": 3,
+        "accepted": true
+      },
+      {
+        "round": 1,
+        "candidates": 12,
+        "lowValid": 1,
+        "accepted": true
+      },
+      {
+        "round": 2,
+        "candidates": 7,
+        "lowValid": 0,
+        "accepted": false
+      }
+    ]
+  },
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Localized orbit reshaping, not a Boolean union or topology rebuild; triangle indices and boundary topology are unchanged.",
+    "The original baseline count of 28 face/socket pairs is supplemented by four hair/socket pairs, yielding 32 total socket-related crossings.",
+    "The crossing test excludes coplanar/boundary contacts and shared-position triangle pairs and covers only the head/skin primitive.",
+    "Ten unskinned, untextured orthographic depth projections retain all eye pixels and foreground coverage; visible orbit masks do change. Minimum sampled orbit IoU is 0.764706; front orbit IoU is 0.885185/0.916456.",
+    "58 detected head crossings remain. Actual texture rendering and native S2 import are untested; previous hairline asset retained."
+  ]
+}
