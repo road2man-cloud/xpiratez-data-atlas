@@ -7651,6 +7651,150 @@
               "conditional": true,
               "status": "produced",
               "child": 141
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_FOOD\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_FOOD",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 142
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_UFO_POWER_SOURCE_SMALL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_UFO_POWER_SOURCE_SMALL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 143
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_ENTERTAINMENT\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_ENTERTAINMENT",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 144
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_BASE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_BASE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 145
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_HABITAT\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_HABITAT",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 146
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_PARTS_GAUSS_COIL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_PARTS_GAUSS_COIL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 147
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_REPRODUCTION\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_REPRODUCTION",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 148
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_UAC_BLUEPRINTS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_UAC_BLUEPRINTS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 149
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_PARTS_LASER_CRYSTAL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_PARTS_LASER_CRYSTAL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 150
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_NUCLEAR_MATERIALS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_NUCLEAR_MATERIALS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 151
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_MARS_TUNNELS\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_MARS_TUNNELS",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 152
+            },
+            {
+              "key": "manual:{\"type\":\"freeResearch\",\"source\":\"STR_DATA_DISK_B\",\"research\":\"STR_ALIEN_RESEARCH\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "freeResearch",
+                "source": "STR_DATA_DISK_B",
+                "research": "STR_ALIEN_RESEARCH",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 153
             }
           ]
         },
@@ -8019,6 +8163,370 @@
           "frontierCounts": {},
           "newlyOpened": [],
           "choices": []
+        },
+        {
+          "id": 142,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_FOOD",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_FOOD",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_FOOD을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 143,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_UFO_POWER_SOURCE_SMALL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_UFO_POWER_SOURCE_SMALL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_UFO_POWER_SOURCE_SMALL을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 144,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_ENTERTAINMENT",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_ENTERTAINMENT",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_ENTERTAINMENT을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 145,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_BASE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_BASE",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_BASE을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 146,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_HABITAT",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_HABITAT",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_HABITAT을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 147,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_PARTS_GAUSS_COIL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_PARTS_GAUSS_COIL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_PARTS_GAUSS_COIL을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 148,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_REPRODUCTION",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_REPRODUCTION",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_REPRODUCTION을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 149,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_UAC_BLUEPRINTS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_UAC_BLUEPRINTS",
+              "STR_UAC_PLASMAGUN"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_UAC_PLASMAGUN ← STR_UAC_BLUEPRINTS",
+              "OXCE lookup 재실행: STR_UAC_BLUEPRINTS → STR_UAC_PLASMAGUN",
+              "무료 연구 무작위 선택 STR_UAC_BLUEPRINTS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 206,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 150,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_PARTS_LASER_CRYSTAL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_PARTS_LASER_CRYSTAL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_PARTS_LASER_CRYSTAL을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 151,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_NUCLEAR_MATERIALS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_NUCLEAR_MATERIALS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_NUCLEAR_MATERIALS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 152,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_MARS_TUNNELS",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DATA_DISK_B",
+              "STR_MARS_TUNNELS"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_MARS_TUNNELS을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
+        },
+        {
+          "id": 153,
+          "parent": 129,
+          "depth": 131,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_DATA_DISK_B",
+            "research": "STR_ALIEN_RESEARCH",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_ALIEN_RESEARCH",
+              "STR_DATA_DISK_B"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "무료 연구 무작위 선택 STR_ALIEN_RESEARCH을 가정 · 추첨권 1/531"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 205,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": []
         }
       ],
       "rootStatus": "produced",
@@ -8028,12 +8536,12 @@
   "summary": {
     "rootCandidates": 2,
     "producedRoots": 2,
-    "nodes": 183,
-    "distinctDiscovered": 267,
+    "nodes": 195,
+    "distinctDiscovered": 280,
     "independentTargets": 7,
     "captainReplayNodes": 26,
     "priestTrainingReplayNodes": 4,
-    "farmerReplayNodes": 142
+    "farmerReplayNodes": 154
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -9252,6 +9760,195 @@
       }
     ],
     "selectionPolicy": "Ten explicitly selected strategic alternative random awards independently replayed from pending data disk; directly ready follow-up research only; no new external inventory or facility grants. Existing 131-node prefix reproduced exactly against v.o2 common forward core.",
+    "actualGameCertified": false,
+    "exhaustive": false
+  },
+  "farmerExtension7": {
+    "sourceCommit": "26d72867b33aa74b3cc03bedd13af1e55bc54682",
+    "basePackBlob": "84eb817bb7c4caa7dbe81b1ce2785cb97ff22432",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    "dataBlobs": {
+      "modernJson": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "startNode": 129,
+    "newNodeCount": 12,
+    "branches": [
+      {
+        "payout": "STR_ALIEN_FOOD",
+        "first": 142,
+        "terminal": 142,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_FOOD",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "생명유지장치"
+      },
+      {
+        "payout": "STR_UFO_POWER_SOURCE_SMALL",
+        "first": 143,
+        "terminal": 143,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_UFO_POWER_SOURCE_SMALL"
+        ],
+        "name": "소형 선박 엔진"
+      },
+      {
+        "payout": "STR_ALIEN_ENTERTAINMENT",
+        "first": 144,
+        "terminal": 144,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_ENTERTAINMENT",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "최면 패널"
+      },
+      {
+        "payout": "STR_ALIEN_BASE",
+        "first": 145,
+        "terminal": 145,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_BASE",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "비밀 기지"
+      },
+      {
+        "payout": "STR_ALIEN_HABITAT",
+        "first": 146,
+        "terminal": 146,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_HABITAT",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "스테이시스 포드"
+      },
+      {
+        "payout": "STR_PARTS_GAUSS_COIL",
+        "first": 147,
+        "terminal": 147,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_PARTS_GAUSS_COIL"
+        ],
+        "name": "가우스 코일"
+      },
+      {
+        "payout": "STR_ALIEN_REPRODUCTION",
+        "first": 148,
+        "terminal": 148,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_REPRODUCTION",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "재생실"
+      },
+      {
+        "payout": "STR_UAC_BLUEPRINTS",
+        "first": 149,
+        "terminal": 149,
+        "depth": 131,
+        "active": 206,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_UAC_BLUEPRINTS",
+          "STR_UAC_PLASMAGUN"
+        ],
+        "name": "UAC 무기 설계도"
+      },
+      {
+        "payout": "STR_PARTS_LASER_CRYSTAL",
+        "first": 150,
+        "terminal": 150,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_PARTS_LASER_CRYSTAL"
+        ],
+        "name": "집중용 수정"
+      },
+      {
+        "payout": "STR_NUCLEAR_MATERIALS",
+        "first": 151,
+        "terminal": 151,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_NUCLEAR_MATERIALS"
+        ],
+        "name": "불법 농축 우라늄"
+      },
+      {
+        "payout": "STR_MARS_TUNNELS",
+        "first": 152,
+        "terminal": 152,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_DATA_DISK_B",
+          "STR_MARS_TUNNELS"
+        ],
+        "name": "화성의 터널"
+      },
+      {
+        "payout": "STR_ALIEN_RESEARCH",
+        "first": 153,
+        "terminal": 153,
+        "depth": 131,
+        "active": 205,
+        "addedNodes": 1,
+        "discoveries": [
+          "STR_ALIEN_RESEARCH",
+          "STR_DATA_DISK_B"
+        ],
+        "name": "일간 업무"
+      }
+    ],
+    "selectionPolicy": "Replay existing pending data disk prefix; select strategic new mutually exclusive payouts and directly ready lab follow-ups; no new external grants. Each terminal rechecked against shared forward core in isolated GPT runtime.",
     "actualGameCertified": false,
     "exhaustive": false
   }

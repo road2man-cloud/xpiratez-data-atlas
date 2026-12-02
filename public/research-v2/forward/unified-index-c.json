@@ -67,13 +67,13 @@
       "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
     }
   ],
-  "sourceCommit": "d1a3c145275bbe901bcb0f4dac14e578c4bc27a9",
+  "sourceCommit": "670aac3b2f7dc2c787953e57cc5bb253cd5e6dd1",
   "actualGameCertified": false,
   "packs": [
     {
       "file": "root-routes-event-independent-001.json",
-      "blob": "84eb817bb7c4caa7dbe81b1ce2785cb97ff22432",
-      "nodes": 183,
+      "blob": "c7ac5ae0a865ec240db1f96dfdedc5c68d117161",
+      "nodes": 195,
       "withheld": 0
     }
   ],
@@ -4557,6 +4557,114 @@
         "events": [],
         "externalItems": 0,
         "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 142,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 143,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 144,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 145,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 146,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 147,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 148,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 149,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 150,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 151,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 152,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 153,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
       }
     ],
     "STR_UFO_POWER_SOURCE": [
@@ -4674,6 +4782,149 @@
         "pack": "root-routes-event-independent-001.json",
         "root": "STR_RECRUIT_PEASANTS",
         "node": 141,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_FOOD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 142,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_UFO_POWER_SOURCE_SMALL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 143,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_ENTERTAINMENT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 144,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_BASE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 145,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_HABITAT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 146,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PARTS_GAUSS_COIL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 147,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_REPRODUCTION": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 148,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_UAC_BLUEPRINTS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 149,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_UAC_PLASMAGUN": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 149,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PARTS_LASER_CRYSTAL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 150,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_NUCLEAR_MATERIALS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 151,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_MARS_TUNNELS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 152,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_ALIEN_RESEARCH": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 153,
         "depth": 131,
         "events": [],
         "externalItems": 0,
