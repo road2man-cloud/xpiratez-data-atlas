@@ -72,8 +72,8 @@
   "packs": [
     {
       "file": "root-routes-event-independent-001.json",
-      "blob": "8b9b129fa0548c26c1fbffc155f5bb662a9195d2",
-      "nodes": 168,
+      "blob": "04708f4562b79340486fd2f10318f79af15e5b55",
+      "nodes": 172,
       "withheld": 0
     }
   ],
@@ -4442,6 +4442,28 @@
         "root": "STR_RECRUIT_PEASANTS",
         "node": 126,
         "depth": 127,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "FIELD_GUN_ARMOR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 130,
+        "depth": 131,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DATA_DISK_B": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 130,
+        "depth": 131,
         "events": [],
         "externalItems": 0,
         "conditional": true
