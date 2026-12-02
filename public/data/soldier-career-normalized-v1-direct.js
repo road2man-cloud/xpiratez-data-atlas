@@ -1,5 +1,5 @@
 // Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.
-export const directCareerMetadata = 'a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e';
+export const directCareerMetadata = "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e";
 export const directCareerRows = {
   "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0": {
     "hash": "3932186a8055f5ea5cb55e53a3f9f7eabd363ffcbdb79148d59ecfeb08fc2fbc",
@@ -2894,6 +2894,125 @@ export const directCareerRows = {
         "source": "STR_GOVT_AGENT",
         "research": "STR_PISTOL_BM",
         "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 20,
+        "assumeContinuity": true
+      },
+      {
+        "type": "eventResearch",
+        "research": "STR_CLOAKING_DEVICE",
+        "event": "STR_ENJOYING_THE_DREAM",
+        "script": "STR_ENJOYING_THE_DREAM",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_GOLDHAWK_PROCUREMENT"
+      },
+      {
+        "type": "research",
+        "id": "STR_SHADOWTECH"
+      },
+      {
+        "type": "manufacture",
+        "item": "STR_DATA_DISK_B",
+        "recipe": "STR_DATA_DISK_B",
+        "count": 1
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_ATG_RIFLE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_ENFORCER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ENFORCER",
+        "research": "STR_AUTO_CANNON",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CANNONS_MANUFACTURING_1"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_MEGAPOL_WOLFMAN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_MEGAPOL_WOLFMAN",
+        "research": "STR_EVENT_001",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_GOON",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_GOON",
+        "research": "STR_LMG",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_ENFORCER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ENFORCER",
+        "research": "STR_MINIGUN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FATMAN",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FATMAN",
+        "research": "STR_MUTANT_EGG",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_RCF_TROOPER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_RCF_TROOPER",
+        "research": "STR_RECOILLESS_RIFLE",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -3968,6 +4087,106 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_GOLD_AT_SEANS_NEW_FACES",
         "reason": "common-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "advanceMonth",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CLOAKING_DEVICE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLDHAWK_PROCUREMENT",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SHADOWTECH",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "manufacture",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_DATA_DISK_B",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_ATG_RIFLE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_ENFORCER",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_AUTO_CANNON",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_CANNONS_MANUFACTURING_1",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MEGAPOL_WOLFMAN",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_EVENT_001",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_GOON",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LMG",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOVT_ENFORCER",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MINIGUN",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HUMAN_FATMAN",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_MUTANT_EGG",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RCF_TROOPER",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RECOILLESS_RIFLE",
+        "reason": "cloud-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -3997,9 +4216,9 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 507,
+      "replayedActions": 527,
       "conditionalReplay": true,
-      "discoveredResearchCount": 615,
+      "discoveredResearchCount": 631,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -4366,17 +4585,13 @@ export const directCareerRows = {
         "finalAdmission": false
       },
       "latestForwardExtension": {
-        "baseActions": 497,
-        "addedActions": 10,
-        "replayedActions": 507,
-        "priorDiscovered": 610,
-        "discoveredResearchCount": 615,
+        "baseActions": 525,
+        "addedActions": 2,
+        "replayedActions": 527,
+        "priorDiscovered": 630,
+        "discoveredResearchCount": 631,
         "newResearch": [
-          "STR_GOVT_MAGNUM",
-          "STR_MINI_SMG",
-          "STR_MP",
-          "STR_PISTOL",
-          "STR_PISTOL_BM"
+          "STR_RECOILLESS_RIFLE"
         ],
         "goalResearch": [
           {
@@ -4406,17 +4621,13 @@ export const directCareerRows = {
         ],
         "newExternalItemGrants": 0,
         "originalActiveResearchLost": 0,
+        "ruleClosedResearch": [],
         "pendingFree": false,
-        "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
-        "sourceGzipBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-        "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
-        "replayModules": 15,
-        "originalLedgerAdmissionVerified": false,
         "actualGameCertified": false,
         "finalAdmission": false,
-        "checkpointRestoreVerified": true,
-        "fullPrefixReplayedThisBatch": false,
-        "selection": "goal prerequisite priority; existing forward-core append; goal item receipts; no new external input"
+        "originalLedgerAdmissionVerified": false,
+        "selection": "bounded fair goal and source search; exact current ledger replay",
+        "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
       },
       "forwardExtensionHistory": [
         {
@@ -4759,12 +4970,424 @@ export const directCareerRows = {
           "checkpointRestoreVerified": true,
           "fullPrefixReplayedThisBatch": false,
           "selection": "goal prerequisite priority; existing forward-core append; goal item receipts; no new external input"
+        },
+        {
+          "baseActions": 507,
+          "addedActions": 4,
+          "replayedActions": 511,
+          "priorDiscovered": 615,
+          "discoveredResearchCount": 618,
+          "newResearch": [
+            "STR_CLOAKING_DEVICE",
+            "STR_GOLDHAWK_PROCUREMENT",
+            "STR_SHADOWTECH"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 511,
+          "addedActions": 3,
+          "replayedActions": 514,
+          "priorDiscovered": 618,
+          "discoveredResearchCount": 619,
+          "newResearch": [
+            "STR_ATG_RIFLE"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 514,
+          "addedActions": 2,
+          "replayedActions": 516,
+          "priorDiscovered": 619,
+          "discoveredResearchCount": 622,
+          "newResearch": [
+            "STR_AUTO_CANNON",
+            "STR_AUTO_CANNON_PLUS",
+            "STR_CANNONS_MANUFACTURING_PREQ"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 516,
+          "addedActions": 1,
+          "replayedActions": 517,
+          "priorDiscovered": 622,
+          "discoveredResearchCount": 624,
+          "newResearch": [
+            "STR_CANNONS_MANUFACTURING_1",
+            "STR_EXPLOSIVE_AMMO_PREQ"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 517,
+          "addedActions": 2,
+          "replayedActions": 519,
+          "priorDiscovered": 624,
+          "discoveredResearchCount": 625,
+          "newResearch": [
+            "STR_EVENT_001"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 519,
+          "addedActions": 2,
+          "replayedActions": 521,
+          "priorDiscovered": 625,
+          "discoveredResearchCount": 626,
+          "newResearch": [
+            "STR_LMG"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 521,
+          "addedActions": 2,
+          "replayedActions": 523,
+          "priorDiscovered": 626,
+          "discoveredResearchCount": 629,
+          "newResearch": [
+            "STR_CANNON_PREQ",
+            "STR_MINIGUN",
+            "STR_MINIGUN_PLUS"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 523,
+          "addedActions": 2,
+          "replayedActions": 525,
+          "priorDiscovered": 629,
+          "discoveredResearchCount": 630,
+          "newResearch": [
+            "STR_MUTANT_EGG"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
+        },
+        {
+          "baseActions": 525,
+          "addedActions": 2,
+          "replayedActions": 527,
+          "priorDiscovered": 630,
+          "discoveredResearchCount": 631,
+          "newResearch": [
+            "STR_RECOILLESS_RIFLE"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "6a5658ff91842ba73b222b56107e6e628267d65c"
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "4385b6a3ff71610120029ec39d2f385cb970dfc8",
-        "actionCount": 507,
+        "baseCommit": "6a5658ff91842ba73b222b56107e6e628267d65c",
+        "actionCount": 527,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -4858,65 +5481,10 @@ export const directCareerRows = {
         "lastDelta": [
           {
             "step": {
-              "type": "freeResearch",
-              "source": "STR_GOVT_AGENT",
-              "research": "STR_GOVT_MAGNUM",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_GOVT_MAGNUM"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_GOVT_MAGNUM을 가정 · 추첨권 1/67"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "collectItemReward",
-              "sourceType": "research",
-              "source": "STR_TAKE_ME_TO_YOUR_DEALER",
-              "sourceIndex": 437,
-              "receiptKey": "research:STR_TAKE_ME_TO_YOUR_DEALER",
-              "assumeDelivery": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "원천 STR_TAKE_ME_TO_YOUR_DEALER의 색인된 고정 아이템 보상: STR_SECTOWEED ×1",
-                "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
-              ]
-            },
-            "items": {
-              "STR_SECTOWEED": 1
-            },
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
               "type": "eventResearch",
               "event": "STR_GOLD_AT_SEANS_NEW_FACES",
               "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_AGENT",
+              "research": "STR_RCF_TROOPER",
               "assumeOutcome": true
             },
             "trace": {
@@ -4930,880 +5498,981 @@ export const directCareerRows = {
                 "월간 이벤트 가중치 추첨에서 선택되어야 함",
                 "이벤트 실행 및 연구 지급 추첨 결과를 가정",
                 "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_RIFLE_M16, STR_SNIPER_RIFLE, STR_GRENADE_LAUNCHER, STR_RECOILLESS_RIFLE, STR_INFANTRY_LASER, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154"
               ]
             },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_RCF_TROOPER",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_RCF_TROOPER",
+                "phase": "after-source",
+                "choices": [
+                  "STR_RIFLE_M16",
+                  "STR_SNIPER_RIFLE",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_RECOILLESS_RIFLE",
+                  "STR_INFANTRY_LASER",
+                  "PILLBOX_ARMOR",
+                  "FIELD_GUN_ARMOR",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_003",
+                  "STR_PINUP_006",
+                  "STR_PINUP_009",
+                  "STR_PINUP_016",
+                  "STR_PINUP_020",
+                  "STR_PINUP_023",
+                  "STR_PINUP_028",
+                  "STR_PINUP_033",
+                  "STR_PINUP_039",
+                  "STR_PINUP_040",
+                  "STR_PINUP_044",
+                  "STR_PINUP_046",
+                  "STR_PINUP_047",
+                  "STR_PINUP_056",
+                  "STR_PINUP_062",
+                  "STR_PINUP_066",
+                  "STR_PINUP_071",
+                  "STR_PINUP_078",
+                  "STR_PINUP_079",
+                  "STR_PINUP_080",
+                  "STR_PINUP_083",
+                  "STR_PINUP_085",
+                  "STR_PINUP_095",
+                  "STR_PINUP_102",
+                  "STR_PINUP_100",
+                  "STR_PINUP_104",
+                  "STR_PINUP_105",
+                  "STR_PINUP_106",
+                  "STR_PINUP_122",
+                  "STR_PINUP_126",
+                  "STR_PINUP_130",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_RIFLE_M16",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_RECOILLESS_RIFLE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_INFANTRY_LASER",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "PILLBOX_ARMOR",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "FIELD_GUN_ARMOR",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_003",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_006",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_009",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_016",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_020",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_023",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_028",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_033",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_039",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_040",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_044",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_046",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_047",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_056",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_062",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_066",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_071",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_078",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_079",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_080",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_083",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_085",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_095",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_102",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_100",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_104",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_105",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_106",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_126",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": "STR_CANADA"
+                  }
+                ]
+              }
+            ]
           },
           {
             "step": {
               "type": "freeResearch",
-              "source": "STR_GOVT_AGENT",
-              "research": "STR_MINI_SMG",
+              "source": "STR_RCF_TROOPER",
+              "research": "STR_RECOILLESS_RIFLE",
               "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_MINI_SMG"
+                "STR_RECOILLESS_RIFLE"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "무료 연구 무작위 선택 STR_MINI_SMG을 가정 · 추첨권 1/66"
+                "무료 연구 무작위 선택 STR_RECOILLESS_RIFLE을 가정 · 추첨권 1/43"
               ]
             },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_AGENT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_SMG_10MM, STR_MP, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_GOVT_AGENT",
-              "research": "STR_MP",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_MP"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_MP을 가정 · 추첨권 1/65"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_AGENT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_SMG_10MM, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_GOVT_AGENT",
-              "research": "STR_PISTOL",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_PISTOL"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_PISTOL을 가정 · 추첨권 1/64"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_AGENT",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_BATON, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_SMG_10MM, STR_SHOTGUN_POLICE, STR_RODELHIA, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_ALIEN_ABDUCTION_PIR, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": 1
-            },
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
-          },
-          {
-            "step": {
-              "type": "freeResearch",
-              "source": "STR_GOVT_AGENT",
-              "research": "STR_PISTOL_BM",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "STR_PISTOL_BM"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "무료 연구 무작위 선택 STR_PISTOL_BM을 가정 · 추첨권 1/63"
-              ]
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": [],
-            "removedFacilities": [],
-            "removedBaseFunctions": []
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_RECOILLESS_RIFLE",
+                "method": "free",
+                "source": "STR_RCF_TROOPER",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_HEAVY_WEAPONS_SUMMARY"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_RECOILLESS_RIFLE",
+                  "ticketCount": 1,
+                  "totalTickets": 43,
+                  "probability": 0.023255813953488372,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": false,
+                  "guards": [
+                    "STR_CANADA"
+                  ],
+                  "phase": "after-source"
+                }
+              }
+            ]
           }
         ],
         "state": {
-          "researched": {
-            "$set": [
-              "STR_RECRUIT_PEASANTS",
-              "STR_PEASANTS_ZZZ",
-              "STR_UBER_WHEAT",
-              "STR_CAPTAIN_PERSONALITY_TEST",
-              "STR_CAPTAIN_JACKASS",
-              "STR_CAPTAIN_DOUBLEGRAY",
-              "STR_CAPTAIN_GOLD",
-              "STR_CAPTAIN_GRAY",
-              "STR_CAPTAIN_JACKDUMB",
-              "STR_CAPTAIN_JACKLAZY",
-              "STR_CAPTAIN_JACKSORE",
-              "STR_CAPTAIN_PERSONALITY_TEST_DONE",
-              "STR_CAPTAIN_RED",
-              "STR_CAPTAIN_YESGOLD_NOGREEN",
-              "STR_CAPTAIN_YESRED_NOGREEN",
-              "STR_REPROBATE",
-              "STR_WARRIOR_CULTURE_PREQ",
-              "STR_CREATIVITY",
-              "STR_HONOR",
-              "STR_JUSTICE",
-              "STR_SAVVYNESS",
-              "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
-              "STR_SHADOW_PLOT",
-              "STR_CODEX_GOLD",
-              "STR_CODEX_GOLD_EXP",
-              "STR_CODEX_GRAY_EXP",
-              "STR_CODEX_GREEN_EXP",
-              "STR_CODEX_GR_GD",
-              "STR_CODEX_GY_GD",
-              "STR_CODEX_REDGOLD",
-              "STR_CROWNING_UC",
-              "STR_FLAME_CANNON_REPORT",
-              "STR_OFFICERS_BATON",
-              "STR_QUEEN_GOLD",
-              "CIV_ARMOR_LOKNAR_1",
-              "STR_JACKSTOWN_SCOUTING",
-              "STR_JACKSTOWN_ZZZ",
-              "STR_TAC_VEST_PEASANT_UC",
-              "STR_WAT_DO",
-              "STR_PIRATE_LIFE",
-              "STR_LOOT_DISTRIBUTION",
-              "STR_DIVERGING_PATHS",
-              "STR_RECRUITMENT",
-              "STR_GALS_ARE_SUPERIOR_PREQ",
-              "STR_GALS_ARE_SUPERIOR",
-              "STR_LAMIA_RECRUITMENT_PREQ",
-              "STR_WORLDLY_MORALITY",
-              "STR_COLT45",
-              "STR_PISTOLS_SUMMARY",
-              "STR_FIREARMS_SUMMARY",
-              "STR_ASMG",
-              "STR_SMGS_SUMMARY",
-              "STR_AUTO_RIFLE",
-              "STR_AMMO_MANUFACTURING_2_PREQ",
-              "STR_RIFLE_CLIP",
-              "STR_RIFLES_SUMMARY",
-              "STR_PIRATE_STYLE",
-              "STR_SAILOR_UNIFORM",
-              "STR_KULTUR",
-              "STR_CLOTHING_UC",
-              "STR_PIRATE_FLAG",
-              "STR_SURVIVAL",
-              "STR_FIRST_AID_KIT",
-              "STR_SURVIVAL_ZZZ",
-              "STR_TRAININGS",
-              "STR_BASIC_FIREARMS_TRAINING",
-              "STR_BOW_H",
-              "STR_BOWS_SUMMARY",
-              "STR_VIOLENCE",
-              "STR_VIOLENCE_ZZZ",
-              "STR_MELEE_SUMMARY",
-              "STR_KNUCKLES_SPIKED",
-              "STR_UNARMED_GAUNTLET",
-              "STR_UNARMED_WRESTLING",
-              "STR_PRIMITIVE_WEAPONS",
-              "STR_PRIMITIVE_WEAPONS_ZZZ",
-              "STR_SKULL",
-              "STR_BIG_BONE",
-              "STR_SHAMBLER_CORPSE",
-              "SHAMBLER_ARMOR",
-              "STR_PROUD_WARRIOR",
-              "STR_WARRIOR_CULTURE",
-              "STR_PORN",
-              "STR_ACADEMY_COUNSELLOR",
-              "SECTOID_ARMOR_P14",
-              "STR_HEALER_PLUS",
-              "STR_LEADER_PLUS",
-              "STR_SECTOID",
-              "STR_OFFICER_PLUS",
-              "STR_ALIEN_ORIGINS",
-              "STR_WELL",
-              "STR_INSPECT_MACHINERY",
-              "STR_GENERAL_STORES_ARMORED",
-              "STR_FARMING",
-              "STR_HYDROPONICS",
-              "STR_GROG_BARREL",
-              "STR_CUNNING",
-              "STR_GLAMOUR",
-              "STR_SALVAGE",
-              "STR_SLAVE_GLADIATRIX",
-              "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS",
-              "STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS_PREQ",
-              "STR_GYM_ADVANCE_PREQ",
-              "STR_ONE_TROPHY_MA",
-              "STR_SOLDIER_TYPE_BASIC_PREQ_A",
-              "STR_SOLDIER_TYPE_BASIC_PREQ_B",
-              "STR_LABORATORY",
-              "STR_WEIRDNESS",
-              "STR_WEIRDNESS_ZZZ",
-              "STR_MUTANT_ABILITIES",
-              "STR_OLD_BOOKS",
-              "STR_SECTOID_MEDIC",
-              "SECTOID_ARMOR_P3",
-              "STR_MUTANT_ORIGINS",
-              "STR_SOLDIER_TYPE_BASIC",
-              "STR_GYM_OUTFIT",
-              "STR_GYMNASTICS",
-              "STR_KUNG_FU",
-              "STR_CUISINE",
-              "STR_MUTANT_SAUSAGE",
-              "STR_DAMSEL_VICTIM",
-              "STR_HARDWARE_SHOPPING",
-              "STR_SCHOOLING_1",
-              "STR_JUNK_PILE",
-              "STR_PINUP_001",
-              "STR_MEDICAL_SUPPLIES",
-              "STR_SECTOWEED",
-              "STR_CRACK",
-              "STR_THE_PHARMACIST",
-              "STR_MEDICINE",
-              "STR_CS_GAS",
-              "STR_GYM_ADVANCE",
-              "STR_SLAVE",
-              "STR_SLAVE_SOLDIERS",
-              "STR_SLAVE_ARMOR_PIRATE_UC",
-              "STR_SLAVE_ARMOR_TAC_VEST_UC",
-              "STR_SLAVE_ARMOR_TUNIC_UC",
-              "STR_SLAVE_SOLDIERS_ZZZ",
-              "STR_GUILD_CORPSE",
-              "STR_GUILD_AUTOPSY",
-              "STR_SMITHING",
-              "STR_SMITHING_ZZZ",
-              "STR_GUN_SHOPPING",
-              "STR_CONTACT_GENERAL_SUPPLIES",
-              "STR_CONTACT_GENERAL_SUPPLIES_ZZZ",
-              "STR_PRIMITIVE_WEAPONS_2",
-              "STR_PRIMITIVE_WEAPONS_2_ZZZ",
-              "STR_SUPER_STAPLER",
-              "STR_DURATHREAD_WORKING",
-              "STR_BURA",
-              "STR_GENTLE_PUSH",
-              "STR_RUNT_OUTFIT",
-              "STR_PEASANT_ARMOR_JUMPSUIT_UC",
-              "STR_SLAVE_ARMOR_JUMPSUIT_UC",
-              "STR_PIROMAN_ARMOR",
-              "AUX_ROMAN_SHIELD",
-              "STR_EXPLORE_TUNNELS",
-              "STR_EXCAVATION",
-              "STR_PICKAXE",
-              "STR_DOGE_PROCUREMENT",
-              "AUX_DOGE_BARK",
-              "AUX_DOGG_WEAPON",
-              "AUX_SMELL_SCANNER",
-              "STR_DOGE_NAMED",
-              "STR_DOGE_COLLAR",
-              "STR_DOGE_UNARMORED_UC",
-              "STR_ANIMAL_TAMING",
-              "STR_BEAST_DEN",
-              "STR_GLADIATOR_TRAINING",
-              "STR_ALIEN_HABITAT",
-              "STR_MED_BAY",
-              "STR_VESSEL_LABSHIP_BLUEPRINT",
-              "STR_ACADEMY_SCIENTIST",
-              "ADRONE_ARMOR",
-              "SECTOID_ARMOR_P13",
-              "STR_ENGINEER_PLUS_PREQ",
-              "STR_HELMET",
-              "STR_SHIELDS_BLUE_PREQ",
-              "STR_SHIELDS_1_PREQ",
-              "STR_CONTACT_BUILDERS",
-              "STR_BASIC_INCENDIARIES",
-              "STR_BASIC_INCENDIARIES_ZZZ",
-              "STR_FLINTLOCKS_PRODUCTION",
-              "STR_FLINTLOCKS_PRODUCTION_ZZZ",
-              "STR_PEPPER_PISTOL",
-              "STR_SCI_REP",
-              "STR_WRENCH",
-              "STR_STEAM_POWER",
-              "STR_WORKSHOP",
-              "STR_ENGINEER_PLUS",
-              "STR_SHAPED_CHARGES",
-              "STR_PROTECTIVE_GEAR",
-              "STR_DUST_MASK",
-              "STR_SHAWL",
-              "STR_PATIENT_OUTFIT",
-              "STR_IV_STAND",
-              "STR_SLEEPING_BEAUTY_PROJECT",
-              "STR_NEPOTISM",
-              "STR_CONTACT_TIGER_TRANSPORT",
-              "STR_CADILLAC",
-              "STR_BIG_BIRD",
-              "STR_EXPEDITIONS",
-              "STR_EXPEDITION",
-              "STR_EXPEDITION_RESEARCH",
-              "STR_EXPEDITION_RESEARCH_INCOMPLETE",
-              "STR_QUESTION_OF_DRILL",
-              "CIVILIAN_YOUNG_UBER",
-              "STR_YOUNG_UBER_RECRUITMENT",
-              "STR_PARTY",
-              "STR_PARTY_DEP",
-              "STR_CAMO_PAINT",
-              "STR_PEASANT_CAMO_UC",
-              "STR_CAMOUFLAGE",
-              "STR_SKINNING",
-              "STR_MONSTER_HUNT",
-              "STR_MEGASCORPION_CORPSE",
-              "STR_MEGASCORPION_STING",
-              "STR_CRAFT_PIR_CANNON_UC",
-              "STR_CRAFT_WEAPONS_SUMMARY",
-              "STR_CRAFT_WEAPONS_SUMMARY_ZZZ",
-              "STR_GL_VV_UC",
-              "STR_HMG_VV_UC",
-              "STR_LMG_VV_UC",
-              "STR_MINIGUN_VV_UC",
-              "STR_ROTOGUN_VV_UC",
-              "STR_RPG_VV_UC",
-              "STR_CRAFT_BATTERY_PACK",
-              "STR_CRAFT_AUXILARY_SYSTEMS",
-              "STR_CRAFT_AUXILARY_SYSTEMS_REFERENCE",
-              "STR_HUMVEE",
-              "STR_ARMORED_CORSET",
-              "STR_FIRST_AID_KIT_SMALL",
-              "STR_ANIMAL_RIDING",
-              "STR_HYENA_RIDER_ARMOR_UC",
-              "AUX_HYENA_WEAPON",
-              "STR_BOW_QUIVER_STUN",
-              "STR_CAPTAINS_RANK_01",
-              "STR_LOKNAR_RECRUITMENT",
-              "STR_LOKNAR_RECRUITMENT_ZZZ",
-              "STR_TANKP_PREQ",
-              "STR_LOKNAR_ORIGINS",
-              "STR_UNDERGROUND_HUNTING",
-              "STR_UNDERGROUND_ANOMALY",
-              "STR_UNDERGROUND_MISSIONS",
-              "STR_CAPTAINS_RANK_02",
-              "STR_SMALL_RADAR_SYSTEM",
-              "STR_COMMUNICATIONS",
-              "STR_HUMAN_MALE_3",
-              "HUMAN_ARMOR_M3",
-              "STR_GOVT_CORPSE",
-              "STR_GOVT_AUTOPSY",
-              "STR_HUMAN_CLERK",
-              "HUMAN_ARMOR_M13",
-              "STR_PADD",
-              "STR_SMUGGLER_ENGINEER",
-              "SMUGGLER_ARMOR_P3",
-              "STR_SMUGGLER",
-              "STR_SPACEMAN_PLUS",
-              "STR_STUN_BATON",
-              "STR_BOUNTY_HUNTING",
-              "STR_TROPHIES",
-              "STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_DURATHREAD_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_EAGLE_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_PIRANHA_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_SILENCED_PISTOL_PREQ",
-              "STR_SHADOWS",
-              "STR_GNOME",
-              "STR_SOLDIER_TYPE_GNOME",
-              "AUX_INNOCENCE",
-              "STR_GNOME_CAMO_PAINT_UC",
-              "STR_GNOME_DRESS_UC",
-              "STR_GNOME_NUDE_UC",
-              "STR_GNOME_RECRUITMENT",
-              "STR_SC_WIRE",
-              "STR_PERSONAL_LABS",
-              "STR_SCHOOL_BOOKS_ITEM",
-              "STR_PERSONAL_LABS_EXIST",
-              "STR_SCHOOL_BOOKS",
-              "STR_CHOCOLATE",
-              "STR_ACADEMY_CORPSE",
-              "STR_SECTOID_AUTOPSY",
-              "STR_DATA_DISK_B",
-              "STR_BASIC_ELECTRONICS",
-              "AUX_IDENT",
-              "STR_BRAINER_OUTFIT",
-              "STR_HIDEOUT_DETECTOR",
-              "STR_CONTACT_CAR_THIEVES",
-              "STR_CONTACT_CAR_THIEVES_ZZZ",
-              "STR_DATA_MINING",
-              "STR_MESS_HALL",
-              "STR_MONEY_PURSE",
-              "STR_CASH_BAG",
-              "STR_TROPHY_TARGET_50_JACK",
-              "STR_GAMBLING",
-              "STR_GNOME_TECH",
-              "STR_GNOME_EXPLORER_OUTFIT",
-              "STR_LARGE_RADAR_SYSTEM",
-              "STR_ELECTRONIC_PIECES",
-              "STR_UFO_NAVIGATION",
-              "STR_OPTRONICS_BASICS",
-              "STR_TACTICS",
-              "STR_TACTICS_ZZZ",
-              "STR_NIGHT_OPS_ARMOR",
-              "STR_LIBRARY",
-              "STR_SCHOOLING_2",
-              "STR_OPTRONICS",
-              "STR_SEA_TRANSPORT",
-              "STR_ANCHOR",
-              "STR_LOGISTICS",
-              "STR_ROTOGUN",
-              "STR_VODKA",
-              "STR_BEER",
-              "STR_BIKINI",
-              "STR_LINGERIE_DEP",
-              "STR_BEASTMEN",
-              "STR_SOCIALIZING",
-              "STR_HUMANS",
-              "STR_PIRATEZ_HIERARCHY",
-              "STR_LAPUTA",
-              "STR_MELON",
-              "STR_EGGPLANT",
-              "STR_BANANAS",
-              "STR_PUMPKIN",
-              "STR_RED_PEPPER",
-              "STR_GRAPES",
-              "STR_ORANGE",
-              "STR_TROPHY_GAMBLER_PREQ",
-              "STR_ALIEN_ALLOYS",
-              "STR_ADVANCED_WEAPONS",
-              "STR_PARTS_LASER_CRYSTAL",
-              "STR_PARTS_LASER_LENS",
-              "STR_WE_NEED_CRAFT_WEAPONS",
-              "STR_BALLISTICS",
-              "STR_BALLISTICS_ZZZ",
-              "STR_ENGINE_OVERCHARGER",
-              "STR_HYPERWAVES",
-              "STR_CRAFT_COMBAT_RADAR",
-              "STR_ENGINE_NITRO",
-              "STR_CHEM_FUEL_TANK",
-              "STR_HULL_REINFORCEMENT_BASIC",
-              "STR_IRRADIATOR_TOWER",
-              "STR_GENERAL_STORES_LARGE",
-              "STR_ESTABLISHING_HIDEOUTS",
-              "STR_TREASURE_HUNTING",
-              "STR_LOOTBOX_SCAVENGING",
-              "STR_HUEY",
-              "STR_LITTLE_BIRD_ASSEMBLY",
-              "STR_OLD_AIRCRAFT_REPAIRED",
-              "STR_LITTLE_BIRD",
-              "STR_BIKES",
-              "STR_BASIC_ARMOR",
-              "STR_PERSONAL_ARMOR_PREQ",
-              "STR_LEATHER_ARMOR",
-              "STR_MEDIPACK",
-              "STR_TECH_KNIFE",
-              "STR_OLD_EARTH_VOODOO",
-              "STR_RAIDER_CORPSE",
-              "STR_INTERSTELLAR_TRAVEL_SUMMARY",
-              "STR_LOKNAR_EXAMINATION",
-              "STR_MISSION_GUILD_OUTPOST",
-              "STR_TRAP_ROOM",
-              "STR_BLACKMAIL",
-              "STR_MILITARIZING_GNOMES",
-              "STR_SOLDIER_M_RECRUITMENT",
-              "STR_RECRUITMENT_DEP",
-              "STR_SOLDIER_TYPE_SS",
-              "STR_SOLDIER_TYPE_PEA",
-              "STR_GNOME_EXPERIMENT_OUTFIT",
-              "AUX_GNOME_NEEDLE",
-              "STR_HEATVISION",
-              "STR_CHROMATIC_PSYCHOLOGY",
-              "STR_ARISTOCRACY",
-              "STR_TIGER_TOURS",
-              "STR_METAL_ARMOR",
-              "STR_PINUP_012",
-              "STR_PILOT_PLUS",
-              "STR_THERMAL_SHIRT",
-              "STR_THERMAL_EXCHANGE_MESH",
-              "STR_ARC_WELDER",
-              "STR_CANTEEN_WEED",
-              "STR_CRUSADER_ARMOR",
-              "AUX_CRUSADER_SHIELD",
-              "STR_GOVT_AGENT",
-              "GOVT_ARMOR_P1",
-              "STR_GOVT_GENERAL",
-              "GOVT_ARMOR_P6",
-              "STR_MILITARY_DRILL_TRAINING_PREQ",
-              "STR_HELLERIUM_CHARM",
-              "STR_PARTS_WEAPON_ADV",
-              "STR_POLAR_OUTFIT",
-              "STR_POLAR_OUTFIT_SS_UC",
-              "STR_SAT_NETWORK",
-              "STR_SECURITY_CORPSE",
-              "STR_AY_GOGGLES",
-              "STR_SWIMSUIT_PRODUCTION",
-              "STR_ACADEMY_STUDENT",
-              "SECTOID_ARMOR_P12",
-              "STR_CONSUMER_GOODS",
-              "STR_AMMO_MANUFACTURING_1",
-              "STR_CHURCH_BOY",
-              "CHURCH_ARMOR_P10",
-              "STR_SNAKEMAN",
-              "STR_MISSION_CONVERSION",
-              "STR_CHURCH_HANDMAID",
-              "CHURCH_ARMOR_P11",
-              "STR_CANADA",
-              "STR_ELERIUM_115",
-              "STR_GOVT_PILOT",
-              "GOVT_ARMOR_P4",
-              "STR_GECKO_SAM",
-              "STR_GUILD_ATTENDANT",
-              "HUMAN_ARMOR_STEWARDESS",
-              "STR_FLOATER",
-              "STR_MARS_BACKGROUND",
-              "STR_GUILD_MEDIC",
-              "FLOATER_ARMOR_P15",
-              "STR_ALIEN_FOOD",
-              "STR_GUILD_SOLDIER",
-              "FLOATER_ARMOR_P1",
-              "STR_ALIEN_TERROR",
-              "STR_UNDERWATER_MODE",
-              "STR_MISSION_SEA_ADVENTURE",
-              "STR_BIKINI_SEA_UC",
-              "STR_BRAINER_OUTFIT_SEA_UC",
-              "STR_GNOME_BIKINI_SEA_UC",
-              "STR_GNOME_EXPLORER_SEA_UC",
-              "STR_MISSION_SEA_ADVENTURE_ZZZ",
-              "STR_PEASANT_NUDE_SEA_UC",
-              "STR_SLAVE_ARMOR_LOINCLOTH_SEA_UC",
-              "STR_SLAVE_NUDE_SEA_UC",
-              "STR_PEASANT_MILITIA",
-              "STR_PEASANT_ARMOR_MILITIA",
-              "STR_QUARTERSTAFF",
-              "STR_SHAKEUP_CEREMONY",
-              "STR_CEREMONY_DEP",
-              "STR_SHROOM_BROWN",
-              "STR_SMALL_MEDIPACK",
-              "STR_SMUGGLER_CAPTAIN",
-              "SMUGGLER_ARMOR_P4",
-              "STR_MISSION_DIPLOMACY",
-              "STR_SSRL",
-              "STR_EXPLOSIVES_SUMMARY",
-              "STR_MINE",
-              "STR_AIRBALLS_TECH",
-              "STR_AIRBALLS_LAUNCHER_M",
-              "STR_SWIMSUIT",
-              "STR_SWIMSUIT_PEASANT_SEA_UC",
-              "STR_SWIMSUIT_PEASANT_UC",
-              "STR_SWIMSUIT_SEA_UC",
-              "STR_VIP_002",
-              "CHURCH_ARMOR_P2",
-              "STR_SHIELDS_GOLD_PREQ",
-              "STR_CLOCKWORK_GUN_PRODUCTION",
-              "STR_FLINTLOCK_RIFLE",
-              "STR_AMMO_MANUFACTURING_2",
-              "STR_DYNAMITE",
-              "STR_FAN",
-              "STR_AIR_FILTRATION",
-              "STR_GAS_MASK",
-              "STR_SMOKEY_ARMOR",
-              "STR_GOVT_DETECTIVE",
-              "STR_GOVT_ELITE",
-              "GOVT_ARMOR_P3",
-              "STR_GOVT_CORRUPTION",
-              "STR_HUMAN_CARAPACE_ARMOR",
-              "STR_GOVT_ENFORCER",
-              "GOVT_ARMOR_P2",
-              "STR_ROCKET_LAUNCHER",
-              "STR_ROCKET_LAUNCHER_VV_UC",
-              "STR_HEAVY_WEAPONS_SUMMARY",
-              "STR_HELLERIUM_ECONOMY",
-              "STR_CHRONICLES_001",
-              "STR_REJECT_THE_POWER",
-              "STR_CINDERELLA_PROJECT_PREQ",
-              "STR_HUMAN_FEMALE_4",
-              "HUMAN_ARMOR_F4",
-              "STR_TECHNOCRACY",
-              "STR_HUMAN_MASTER",
-              "HUMAN_ARMOR_M10",
-              "STR_PSI_LAB_PREQ",
-              "STR_BRIEFCASE",
-              "STR_PSI_LAB",
-              "STR_CIVILIAN_TRIBAL",
-              "CIV_ARMOR_TRIBAL",
-              "STR_LOBSTERMAN_HIDE",
-              "STR_CHITIN_KNIFE",
-              "STR_LOKNAR_SLAYER_ARMOR",
-              "AUX_SMALL_SHIELD",
-              "STR_LOKNAR_SLAYER_S_UC",
-              "STR_HUMAN_CITY_GIRL",
-              "HUMAN_ARMOR_F8",
-              "STR_MISSION_SUPERVISION",
-              "STR_HUMAN_SHARP_GUY",
-              "HUMAN_ARMOR_M9",
-              "STR_MISSION_SWAY_GOVT",
-              "STR_BANDIT_DRIFTER",
-              "BANDIT_ARMOR_P3",
-              "STR_BANDIT",
-              "STR_MONSTER_EYE",
-              "STR_HUMAN_NOBLEWOMAN",
-              "HUMAN_ARMOR_F11",
-              "STR_HIDDEN_DESIRES_PREQ",
-              "STR_ARCANE_BOOK",
-              "STR_ESOTERICA_PLUS",
-              "STR_RET_HYBRID",
-              "RETICULAN_ARMOR_P1",
-              "STR_RETICULAN",
-              "STR_LIFTER",
-              "STR_SMUGGLER_CATGIRL",
-              "SMUGGLER_ARMOR_P2",
-              "STR_SILVER_BAR",
-              "STR_NEKOMIMI",
-              "STR_PEREGRINES",
-              "STR_GOVT_MP",
-              "GOVT_ARMOR_P5",
-              "STR_ECLIPSE_INTERCEPTOR",
-              "STR_JETFIGHTER_LOOTED",
-              "STR_HUMAN_FATMAN",
-              "HUMAN_ARMOR_M5",
-              "STR_ITALY",
-              "STR_ONSEN_PREQ",
-              "STR_HUMAN_HOE",
-              "HOE_ARMOR_P1",
-              "STR_LINGERIE",
-              "STR_WENCH_OUTFIT",
-              "AUX_BAD_TOUCH",
-              "AUX_GOOD_TOUCH",
-              "STR_HUMAN_LABOURER",
-              "HUMAN_ARMOR_M6",
-              "STR_ORE",
-              "STR_HUMAN_LABOURER_FEM",
-              "HUMAN_ARMOR_F7",
-              "STR_PINUP_132",
-              "STR_FLAK_TOWER_PREQ",
-              "STR_HUMAN_SHARP_GIRL",
-              "HUMAN_ARMOR_F12",
-              "STR_APPLE",
-              "STR_ROYAL_GUARD",
-              "SOLDIER_ARMOR_P3",
-              "STR_UFO_POWER_SOURCE",
-              "STR_SHROOM_RED",
-              "STR_SHROOM_WHITE",
-              "STR_SHROOM_BAG",
-              "STR_SMUGGLER_GOON",
-              "SMUGGLER_ARMOR_P1",
-              "STR_SMUGGLED_ELECTRONICS",
-              "STR_VESSEL_RUSTFIGHTER3",
-              "STR_CAR_CORPSE",
-              "ARMORED_CAR_ARMOR",
-              "CIVILIAN_MUT_3",
-              "CIV_ARMOR_MUT_3",
-              "STR_TAKE_ME_TO_YOUR_DEALER",
-              "STR_MACHINEGUN_LIGHT",
-              "STR_LMG2_VV",
-              "STR_WAR_BIKE_ADVANCE",
-              "STR_GOVT_ROGUE_COLONEL",
-              "GOVT_ARMOR_P10",
-              "STR_HUMAN_GOLDEN_BOY",
-              "HUMAN_ARMOR_M14",
-              "STR_RCF_TROOPER",
-              "RCF_TROOPER_ARMOR",
-              "STR_RCF_VETERAN",
-              "RCF_VETERAN_ARMOR",
-              "STR_MEGAPOL_WOLFMAN",
-              "MEGAPOL_ARMOR_P0",
-              "STR_MEGAPOL",
-              "STR_VIP_020",
-              "STR_BANDIT_BOY",
-              "BANDIT_ARMOR_P9",
-              "ARMOR_BRUTE_SAILOR",
-              "STR_OGRE_RECRUITMENT_PREQ",
-              "STR_OGRE_KONVIKT",
-              "OGRE_KONVIKT_ARMOR",
-              "STR_OGRE_GNOME_RESONANCE_PREQ",
-              "STR_GOVT_EXTERMINATOR",
-              "STR_NUNITY",
-              "STR_MUTANT_ALLIANCE_LORE",
-              "ARMOR_PIRATE_CIV",
-              "CIV_ARMOR_LOKNAR_2",
-              "CIVILIAN_DORF",
-              "CIV_ARMOR_DORF",
-              "CIVILIAN_MUT_4",
-              "CIV_ARMOR_MUT_4",
-              "STR_EGYPT",
-              "STR_THEBAN_CLONE",
-              "THEBAN_CLONE_ARMOR",
-              "CIVILIAN_MUT_5",
-              "CIV_ARMOR_MUT_5",
-              "CIVILIAN_MUT_7",
-              "CIV_ARMOR_MUT_7",
-              "FEMALE_CIVILIAN",
-              "CIV_ARMOR_F1",
-              "MALE_CIVILIAN",
-              "CIV_ARMOR_M1",
-              "STR_GRENADE",
-              "STR_INCENDIARY_GRENADE",
-              "STR_PIRATEZ_COOKING",
-              "STR_BARREL_BOMB",
-              "STR_STICK_BOMB",
-              "STR_DB_SHOTGUN",
-              "STR_SHOTGUNS_SUMMARY",
-              "STR_BUCKSHOT_HV",
-              "STR_SHOTGUN_PA",
-              "STR_GOVT_ROGUE_OFFICER",
-              "GOVT_ARMOR_P11",
-              "STR_DOOM_HUMAN_AUTOPSY",
-              "STR_GOVT_MAGNUM",
-              "STR_MINI_SMG",
-              "STR_MP",
-              "STR_PISTOL",
-              "STR_PISTOL_BM"
-            ]
-          },
-          "disabled": {
-            "$set": [
-              "STR_CAPTAIN_DUMBASS",
-              "STR_CAPTAIN_LAZYASS",
-              "STR_CAPTAIN_SOREASS",
-              "STR_CAPTAIN_PUSSY",
-              "STR_SCAMMING",
-              "STR_BULK_EXCAVATION",
-              "STR_HOTEL",
-              "STR_JAIL_DOUBLE",
-              "STR_GENERAL_STORES_XLARGE",
-              "STR_CAPSULE_QUARTERS",
-              "STR_TACTICAL_CENTER",
-              "STR_NONPROFIT_LAB",
-              "STR_CODEX_GRAY",
-              "STR_CODEX_GREEN",
-              "STR_CODEX_RED",
-              "STR_BERSERKER_ARMOR",
-              "STR_POWERED_BY_RAGE",
-              "STR_AGGRESSOR_ARMOR_PRODUCTION",
-              "STR_ZOMBIE_MEDICINE",
-              "STR_MUSHROOM_MEDICINE",
-              "STR_ASTROSENSORIUM",
-              "STR_MUTANT_MAGIC",
-              "STR_GRIMOIRE",
-              "STR_QUEEN_SAVAGE",
-              "STR_QUEEN_GRAY",
-              "STR_QUEEN_GREEN",
-              "STR_QUEEN_RED",
-              "STR_CAT_PATH",
-              "STR_CAT_PATH_PREQ",
-              "STR_NEKOMIMI_NETWORK",
-              "STR_WE_NEED_MALE_TOUCH",
-              "STR_WE_NEED_MALE_TOUCH_PREQ",
-              "STR_PEASANT_REVOLUTION",
-              "STR_PEASANT_REVOLUTION_PREQ",
-              "STR_HYBRID_PATH",
-              "STR_HYBRID_PATH_PREQ",
-              "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS_PREQ",
-              "STR_GDX_190_PREQ",
-              "STR_EMBRACE_THE_POWER",
-              "STR_TINY_DRILL_INVESTIGATION"
-            ]
-          },
+          "researched": [
+            "STR_RECRUIT_PEASANTS",
+            "STR_PEASANTS_ZZZ",
+            "STR_UBER_WHEAT",
+            "STR_CAPTAIN_PERSONALITY_TEST",
+            "STR_CAPTAIN_JACKASS",
+            "STR_CAPTAIN_DOUBLEGRAY",
+            "STR_CAPTAIN_GOLD",
+            "STR_CAPTAIN_GRAY",
+            "STR_CAPTAIN_JACKDUMB",
+            "STR_CAPTAIN_JACKLAZY",
+            "STR_CAPTAIN_JACKSORE",
+            "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+            "STR_CAPTAIN_RED",
+            "STR_CAPTAIN_YESGOLD_NOGREEN",
+            "STR_CAPTAIN_YESRED_NOGREEN",
+            "STR_REPROBATE",
+            "STR_WARRIOR_CULTURE_PREQ",
+            "STR_CREATIVITY",
+            "STR_HONOR",
+            "STR_JUSTICE",
+            "STR_SAVVYNESS",
+            "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+            "STR_SHADOW_PLOT",
+            "STR_CODEX_GOLD",
+            "STR_CODEX_GOLD_EXP",
+            "STR_CODEX_GRAY_EXP",
+            "STR_CODEX_GREEN_EXP",
+            "STR_CODEX_GR_GD",
+            "STR_CODEX_GY_GD",
+            "STR_CODEX_REDGOLD",
+            "STR_CROWNING_UC",
+            "STR_FLAME_CANNON_REPORT",
+            "STR_OFFICERS_BATON",
+            "STR_QUEEN_GOLD",
+            "CIV_ARMOR_LOKNAR_1",
+            "STR_JACKSTOWN_SCOUTING",
+            "STR_JACKSTOWN_ZZZ",
+            "STR_TAC_VEST_PEASANT_UC",
+            "STR_WAT_DO",
+            "STR_PIRATE_LIFE",
+            "STR_LOOT_DISTRIBUTION",
+            "STR_DIVERGING_PATHS",
+            "STR_RECRUITMENT",
+            "STR_GALS_ARE_SUPERIOR_PREQ",
+            "STR_GALS_ARE_SUPERIOR",
+            "STR_LAMIA_RECRUITMENT_PREQ",
+            "STR_WORLDLY_MORALITY",
+            "STR_COLT45",
+            "STR_PISTOLS_SUMMARY",
+            "STR_FIREARMS_SUMMARY",
+            "STR_ASMG",
+            "STR_SMGS_SUMMARY",
+            "STR_AUTO_RIFLE",
+            "STR_AMMO_MANUFACTURING_2_PREQ",
+            "STR_RIFLE_CLIP",
+            "STR_RIFLES_SUMMARY",
+            "STR_PIRATE_STYLE",
+            "STR_SAILOR_UNIFORM",
+            "STR_KULTUR",
+            "STR_CLOTHING_UC",
+            "STR_PIRATE_FLAG",
+            "STR_SURVIVAL",
+            "STR_FIRST_AID_KIT",
+            "STR_SURVIVAL_ZZZ",
+            "STR_TRAININGS",
+            "STR_BASIC_FIREARMS_TRAINING",
+            "STR_BOW_H",
+            "STR_BOWS_SUMMARY",
+            "STR_VIOLENCE",
+            "STR_VIOLENCE_ZZZ",
+            "STR_MELEE_SUMMARY",
+            "STR_KNUCKLES_SPIKED",
+            "STR_UNARMED_GAUNTLET",
+            "STR_UNARMED_WRESTLING",
+            "STR_PRIMITIVE_WEAPONS",
+            "STR_PRIMITIVE_WEAPONS_ZZZ",
+            "STR_SKULL",
+            "STR_BIG_BONE",
+            "STR_SHAMBLER_CORPSE",
+            "SHAMBLER_ARMOR",
+            "STR_PROUD_WARRIOR",
+            "STR_WARRIOR_CULTURE",
+            "STR_PORN",
+            "STR_ACADEMY_COUNSELLOR",
+            "SECTOID_ARMOR_P14",
+            "STR_HEALER_PLUS",
+            "STR_LEADER_PLUS",
+            "STR_SECTOID",
+            "STR_OFFICER_PLUS",
+            "STR_ALIEN_ORIGINS",
+            "STR_WELL",
+            "STR_INSPECT_MACHINERY",
+            "STR_GENERAL_STORES_ARMORED",
+            "STR_FARMING",
+            "STR_HYDROPONICS",
+            "STR_GROG_BARREL",
+            "STR_CUNNING",
+            "STR_GLAMOUR",
+            "STR_SALVAGE",
+            "STR_SLAVE_GLADIATRIX",
+            "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS",
+            "STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS_PREQ",
+            "STR_GYM_ADVANCE_PREQ",
+            "STR_ONE_TROPHY_MA",
+            "STR_SOLDIER_TYPE_BASIC_PREQ_A",
+            "STR_SOLDIER_TYPE_BASIC_PREQ_B",
+            "STR_LABORATORY",
+            "STR_WEIRDNESS",
+            "STR_WEIRDNESS_ZZZ",
+            "STR_MUTANT_ABILITIES",
+            "STR_OLD_BOOKS",
+            "STR_SECTOID_MEDIC",
+            "SECTOID_ARMOR_P3",
+            "STR_MUTANT_ORIGINS",
+            "STR_SOLDIER_TYPE_BASIC",
+            "STR_GYM_OUTFIT",
+            "STR_GYMNASTICS",
+            "STR_KUNG_FU",
+            "STR_CUISINE",
+            "STR_MUTANT_SAUSAGE",
+            "STR_DAMSEL_VICTIM",
+            "STR_HARDWARE_SHOPPING",
+            "STR_SCHOOLING_1",
+            "STR_JUNK_PILE",
+            "STR_PINUP_001",
+            "STR_MEDICAL_SUPPLIES",
+            "STR_SECTOWEED",
+            "STR_CRACK",
+            "STR_THE_PHARMACIST",
+            "STR_MEDICINE",
+            "STR_CS_GAS",
+            "STR_GYM_ADVANCE",
+            "STR_SLAVE",
+            "STR_SLAVE_SOLDIERS",
+            "STR_SLAVE_ARMOR_PIRATE_UC",
+            "STR_SLAVE_ARMOR_TAC_VEST_UC",
+            "STR_SLAVE_ARMOR_TUNIC_UC",
+            "STR_SLAVE_SOLDIERS_ZZZ",
+            "STR_GUILD_CORPSE",
+            "STR_GUILD_AUTOPSY",
+            "STR_SMITHING",
+            "STR_SMITHING_ZZZ",
+            "STR_GUN_SHOPPING",
+            "STR_CONTACT_GENERAL_SUPPLIES",
+            "STR_CONTACT_GENERAL_SUPPLIES_ZZZ",
+            "STR_PRIMITIVE_WEAPONS_2",
+            "STR_PRIMITIVE_WEAPONS_2_ZZZ",
+            "STR_SUPER_STAPLER",
+            "STR_DURATHREAD_WORKING",
+            "STR_BURA",
+            "STR_GENTLE_PUSH",
+            "STR_RUNT_OUTFIT",
+            "STR_PEASANT_ARMOR_JUMPSUIT_UC",
+            "STR_SLAVE_ARMOR_JUMPSUIT_UC",
+            "STR_PIROMAN_ARMOR",
+            "AUX_ROMAN_SHIELD",
+            "STR_EXPLORE_TUNNELS",
+            "STR_EXCAVATION",
+            "STR_PICKAXE",
+            "STR_DOGE_PROCUREMENT",
+            "AUX_DOGE_BARK",
+            "AUX_DOGG_WEAPON",
+            "AUX_SMELL_SCANNER",
+            "STR_DOGE_NAMED",
+            "STR_DOGE_COLLAR",
+            "STR_DOGE_UNARMORED_UC",
+            "STR_ANIMAL_TAMING",
+            "STR_BEAST_DEN",
+            "STR_GLADIATOR_TRAINING",
+            "STR_ALIEN_HABITAT",
+            "STR_MED_BAY",
+            "STR_VESSEL_LABSHIP_BLUEPRINT",
+            "STR_ACADEMY_SCIENTIST",
+            "ADRONE_ARMOR",
+            "SECTOID_ARMOR_P13",
+            "STR_ENGINEER_PLUS_PREQ",
+            "STR_HELMET",
+            "STR_SHIELDS_BLUE_PREQ",
+            "STR_SHIELDS_1_PREQ",
+            "STR_CONTACT_BUILDERS",
+            "STR_BASIC_INCENDIARIES",
+            "STR_BASIC_INCENDIARIES_ZZZ",
+            "STR_FLINTLOCKS_PRODUCTION",
+            "STR_FLINTLOCKS_PRODUCTION_ZZZ",
+            "STR_PEPPER_PISTOL",
+            "STR_SCI_REP",
+            "STR_WRENCH",
+            "STR_STEAM_POWER",
+            "STR_WORKSHOP",
+            "STR_ENGINEER_PLUS",
+            "STR_SHAPED_CHARGES",
+            "STR_PROTECTIVE_GEAR",
+            "STR_DUST_MASK",
+            "STR_SHAWL",
+            "STR_PATIENT_OUTFIT",
+            "STR_IV_STAND",
+            "STR_SLEEPING_BEAUTY_PROJECT",
+            "STR_NEPOTISM",
+            "STR_CONTACT_TIGER_TRANSPORT",
+            "STR_CADILLAC",
+            "STR_BIG_BIRD",
+            "STR_EXPEDITIONS",
+            "STR_EXPEDITION",
+            "STR_EXPEDITION_RESEARCH",
+            "STR_EXPEDITION_RESEARCH_INCOMPLETE",
+            "STR_QUESTION_OF_DRILL",
+            "CIVILIAN_YOUNG_UBER",
+            "STR_YOUNG_UBER_RECRUITMENT",
+            "STR_PARTY",
+            "STR_PARTY_DEP",
+            "STR_CAMO_PAINT",
+            "STR_PEASANT_CAMO_UC",
+            "STR_CAMOUFLAGE",
+            "STR_SKINNING",
+            "STR_MONSTER_HUNT",
+            "STR_MEGASCORPION_CORPSE",
+            "STR_MEGASCORPION_STING",
+            "STR_CRAFT_PIR_CANNON_UC",
+            "STR_CRAFT_WEAPONS_SUMMARY",
+            "STR_CRAFT_WEAPONS_SUMMARY_ZZZ",
+            "STR_GL_VV_UC",
+            "STR_HMG_VV_UC",
+            "STR_LMG_VV_UC",
+            "STR_MINIGUN_VV_UC",
+            "STR_ROTOGUN_VV_UC",
+            "STR_RPG_VV_UC",
+            "STR_CRAFT_BATTERY_PACK",
+            "STR_CRAFT_AUXILARY_SYSTEMS",
+            "STR_CRAFT_AUXILARY_SYSTEMS_REFERENCE",
+            "STR_HUMVEE",
+            "STR_ARMORED_CORSET",
+            "STR_FIRST_AID_KIT_SMALL",
+            "STR_ANIMAL_RIDING",
+            "STR_HYENA_RIDER_ARMOR_UC",
+            "AUX_HYENA_WEAPON",
+            "STR_BOW_QUIVER_STUN",
+            "STR_CAPTAINS_RANK_01",
+            "STR_LOKNAR_RECRUITMENT",
+            "STR_LOKNAR_RECRUITMENT_ZZZ",
+            "STR_TANKP_PREQ",
+            "STR_LOKNAR_ORIGINS",
+            "STR_UNDERGROUND_HUNTING",
+            "STR_UNDERGROUND_ANOMALY",
+            "STR_UNDERGROUND_MISSIONS",
+            "STR_CAPTAINS_RANK_02",
+            "STR_SMALL_RADAR_SYSTEM",
+            "STR_COMMUNICATIONS",
+            "STR_HUMAN_MALE_3",
+            "HUMAN_ARMOR_M3",
+            "STR_GOVT_CORPSE",
+            "STR_GOVT_AUTOPSY",
+            "STR_HUMAN_CLERK",
+            "HUMAN_ARMOR_M13",
+            "STR_PADD",
+            "STR_SMUGGLER_ENGINEER",
+            "SMUGGLER_ARMOR_P3",
+            "STR_SMUGGLER",
+            "STR_SPACEMAN_PLUS",
+            "STR_STUN_BATON",
+            "STR_BOUNTY_HUNTING",
+            "STR_TROPHIES",
+            "STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_DURATHREAD_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_EAGLE_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_PIRANHA_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_SILENCED_PISTOL_PREQ",
+            "STR_SHADOWS",
+            "STR_GNOME",
+            "STR_SOLDIER_TYPE_GNOME",
+            "AUX_INNOCENCE",
+            "STR_GNOME_CAMO_PAINT_UC",
+            "STR_GNOME_DRESS_UC",
+            "STR_GNOME_NUDE_UC",
+            "STR_GNOME_RECRUITMENT",
+            "STR_SC_WIRE",
+            "STR_PERSONAL_LABS",
+            "STR_SCHOOL_BOOKS_ITEM",
+            "STR_PERSONAL_LABS_EXIST",
+            "STR_SCHOOL_BOOKS",
+            "STR_CHOCOLATE",
+            "STR_ACADEMY_CORPSE",
+            "STR_SECTOID_AUTOPSY",
+            "STR_DATA_DISK_B",
+            "STR_BASIC_ELECTRONICS",
+            "AUX_IDENT",
+            "STR_BRAINER_OUTFIT",
+            "STR_HIDEOUT_DETECTOR",
+            "STR_CONTACT_CAR_THIEVES",
+            "STR_CONTACT_CAR_THIEVES_ZZZ",
+            "STR_DATA_MINING",
+            "STR_MESS_HALL",
+            "STR_MONEY_PURSE",
+            "STR_CASH_BAG",
+            "STR_TROPHY_TARGET_50_JACK",
+            "STR_GAMBLING",
+            "STR_GNOME_TECH",
+            "STR_GNOME_EXPLORER_OUTFIT",
+            "STR_LARGE_RADAR_SYSTEM",
+            "STR_ELECTRONIC_PIECES",
+            "STR_UFO_NAVIGATION",
+            "STR_OPTRONICS_BASICS",
+            "STR_TACTICS",
+            "STR_TACTICS_ZZZ",
+            "STR_NIGHT_OPS_ARMOR",
+            "STR_LIBRARY",
+            "STR_SCHOOLING_2",
+            "STR_OPTRONICS",
+            "STR_SEA_TRANSPORT",
+            "STR_ANCHOR",
+            "STR_LOGISTICS",
+            "STR_ROTOGUN",
+            "STR_VODKA",
+            "STR_BEER",
+            "STR_BIKINI",
+            "STR_LINGERIE_DEP",
+            "STR_BEASTMEN",
+            "STR_SOCIALIZING",
+            "STR_HUMANS",
+            "STR_PIRATEZ_HIERARCHY",
+            "STR_LAPUTA",
+            "STR_MELON",
+            "STR_EGGPLANT",
+            "STR_BANANAS",
+            "STR_PUMPKIN",
+            "STR_RED_PEPPER",
+            "STR_GRAPES",
+            "STR_ORANGE",
+            "STR_TROPHY_GAMBLER_PREQ",
+            "STR_ALIEN_ALLOYS",
+            "STR_ADVANCED_WEAPONS",
+            "STR_PARTS_LASER_CRYSTAL",
+            "STR_PARTS_LASER_LENS",
+            "STR_WE_NEED_CRAFT_WEAPONS",
+            "STR_BALLISTICS",
+            "STR_BALLISTICS_ZZZ",
+            "STR_ENGINE_OVERCHARGER",
+            "STR_HYPERWAVES",
+            "STR_CRAFT_COMBAT_RADAR",
+            "STR_ENGINE_NITRO",
+            "STR_CHEM_FUEL_TANK",
+            "STR_HULL_REINFORCEMENT_BASIC",
+            "STR_IRRADIATOR_TOWER",
+            "STR_GENERAL_STORES_LARGE",
+            "STR_ESTABLISHING_HIDEOUTS",
+            "STR_TREASURE_HUNTING",
+            "STR_LOOTBOX_SCAVENGING",
+            "STR_HUEY",
+            "STR_LITTLE_BIRD_ASSEMBLY",
+            "STR_OLD_AIRCRAFT_REPAIRED",
+            "STR_LITTLE_BIRD",
+            "STR_BIKES",
+            "STR_BASIC_ARMOR",
+            "STR_PERSONAL_ARMOR_PREQ",
+            "STR_LEATHER_ARMOR",
+            "STR_MEDIPACK",
+            "STR_TECH_KNIFE",
+            "STR_OLD_EARTH_VOODOO",
+            "STR_RAIDER_CORPSE",
+            "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+            "STR_LOKNAR_EXAMINATION",
+            "STR_MISSION_GUILD_OUTPOST",
+            "STR_TRAP_ROOM",
+            "STR_BLACKMAIL",
+            "STR_MILITARIZING_GNOMES",
+            "STR_SOLDIER_M_RECRUITMENT",
+            "STR_RECRUITMENT_DEP",
+            "STR_SOLDIER_TYPE_SS",
+            "STR_SOLDIER_TYPE_PEA",
+            "STR_GNOME_EXPERIMENT_OUTFIT",
+            "AUX_GNOME_NEEDLE",
+            "STR_HEATVISION",
+            "STR_CHROMATIC_PSYCHOLOGY",
+            "STR_ARISTOCRACY",
+            "STR_TIGER_TOURS",
+            "STR_METAL_ARMOR",
+            "STR_PINUP_012",
+            "STR_PILOT_PLUS",
+            "STR_THERMAL_SHIRT",
+            "STR_THERMAL_EXCHANGE_MESH",
+            "STR_ARC_WELDER",
+            "STR_CANTEEN_WEED",
+            "STR_CRUSADER_ARMOR",
+            "AUX_CRUSADER_SHIELD",
+            "STR_GOVT_AGENT",
+            "GOVT_ARMOR_P1",
+            "STR_GOVT_GENERAL",
+            "GOVT_ARMOR_P6",
+            "STR_MILITARY_DRILL_TRAINING_PREQ",
+            "STR_HELLERIUM_CHARM",
+            "STR_PARTS_WEAPON_ADV",
+            "STR_POLAR_OUTFIT",
+            "STR_POLAR_OUTFIT_SS_UC",
+            "STR_SAT_NETWORK",
+            "STR_SECURITY_CORPSE",
+            "STR_AY_GOGGLES",
+            "STR_SWIMSUIT_PRODUCTION",
+            "STR_ACADEMY_STUDENT",
+            "SECTOID_ARMOR_P12",
+            "STR_CONSUMER_GOODS",
+            "STR_AMMO_MANUFACTURING_1",
+            "STR_CHURCH_BOY",
+            "CHURCH_ARMOR_P10",
+            "STR_SNAKEMAN",
+            "STR_MISSION_CONVERSION",
+            "STR_CHURCH_HANDMAID",
+            "CHURCH_ARMOR_P11",
+            "STR_CANADA",
+            "STR_ELERIUM_115",
+            "STR_GOVT_PILOT",
+            "GOVT_ARMOR_P4",
+            "STR_GECKO_SAM",
+            "STR_GUILD_ATTENDANT",
+            "HUMAN_ARMOR_STEWARDESS",
+            "STR_FLOATER",
+            "STR_MARS_BACKGROUND",
+            "STR_GUILD_MEDIC",
+            "FLOATER_ARMOR_P15",
+            "STR_ALIEN_FOOD",
+            "STR_GUILD_SOLDIER",
+            "FLOATER_ARMOR_P1",
+            "STR_ALIEN_TERROR",
+            "STR_UNDERWATER_MODE",
+            "STR_MISSION_SEA_ADVENTURE",
+            "STR_BIKINI_SEA_UC",
+            "STR_BRAINER_OUTFIT_SEA_UC",
+            "STR_GNOME_BIKINI_SEA_UC",
+            "STR_GNOME_EXPLORER_SEA_UC",
+            "STR_MISSION_SEA_ADVENTURE_ZZZ",
+            "STR_PEASANT_NUDE_SEA_UC",
+            "STR_SLAVE_ARMOR_LOINCLOTH_SEA_UC",
+            "STR_SLAVE_NUDE_SEA_UC",
+            "STR_PEASANT_MILITIA",
+            "STR_PEASANT_ARMOR_MILITIA",
+            "STR_QUARTERSTAFF",
+            "STR_SHAKEUP_CEREMONY",
+            "STR_CEREMONY_DEP",
+            "STR_SHROOM_BROWN",
+            "STR_SMALL_MEDIPACK",
+            "STR_SMUGGLER_CAPTAIN",
+            "SMUGGLER_ARMOR_P4",
+            "STR_MISSION_DIPLOMACY",
+            "STR_SSRL",
+            "STR_EXPLOSIVES_SUMMARY",
+            "STR_MINE",
+            "STR_AIRBALLS_TECH",
+            "STR_AIRBALLS_LAUNCHER_M",
+            "STR_SWIMSUIT",
+            "STR_SWIMSUIT_PEASANT_SEA_UC",
+            "STR_SWIMSUIT_PEASANT_UC",
+            "STR_SWIMSUIT_SEA_UC",
+            "STR_VIP_002",
+            "CHURCH_ARMOR_P2",
+            "STR_SHIELDS_GOLD_PREQ",
+            "STR_CLOCKWORK_GUN_PRODUCTION",
+            "STR_FLINTLOCK_RIFLE",
+            "STR_AMMO_MANUFACTURING_2",
+            "STR_DYNAMITE",
+            "STR_FAN",
+            "STR_AIR_FILTRATION",
+            "STR_GAS_MASK",
+            "STR_SMOKEY_ARMOR",
+            "STR_GOVT_DETECTIVE",
+            "STR_GOVT_ELITE",
+            "GOVT_ARMOR_P3",
+            "STR_GOVT_CORRUPTION",
+            "STR_HUMAN_CARAPACE_ARMOR",
+            "STR_GOVT_ENFORCER",
+            "GOVT_ARMOR_P2",
+            "STR_ROCKET_LAUNCHER",
+            "STR_ROCKET_LAUNCHER_VV_UC",
+            "STR_HEAVY_WEAPONS_SUMMARY",
+            "STR_HELLERIUM_ECONOMY",
+            "STR_CHRONICLES_001",
+            "STR_REJECT_THE_POWER",
+            "STR_CINDERELLA_PROJECT_PREQ",
+            "STR_HUMAN_FEMALE_4",
+            "HUMAN_ARMOR_F4",
+            "STR_TECHNOCRACY",
+            "STR_HUMAN_MASTER",
+            "HUMAN_ARMOR_M10",
+            "STR_PSI_LAB_PREQ",
+            "STR_BRIEFCASE",
+            "STR_PSI_LAB",
+            "STR_CIVILIAN_TRIBAL",
+            "CIV_ARMOR_TRIBAL",
+            "STR_LOBSTERMAN_HIDE",
+            "STR_CHITIN_KNIFE",
+            "STR_LOKNAR_SLAYER_ARMOR",
+            "AUX_SMALL_SHIELD",
+            "STR_LOKNAR_SLAYER_S_UC",
+            "STR_HUMAN_CITY_GIRL",
+            "HUMAN_ARMOR_F8",
+            "STR_MISSION_SUPERVISION",
+            "STR_HUMAN_SHARP_GUY",
+            "HUMAN_ARMOR_M9",
+            "STR_MISSION_SWAY_GOVT",
+            "STR_BANDIT_DRIFTER",
+            "BANDIT_ARMOR_P3",
+            "STR_BANDIT",
+            "STR_MONSTER_EYE",
+            "STR_HUMAN_NOBLEWOMAN",
+            "HUMAN_ARMOR_F11",
+            "STR_HIDDEN_DESIRES_PREQ",
+            "STR_ARCANE_BOOK",
+            "STR_ESOTERICA_PLUS",
+            "STR_RET_HYBRID",
+            "RETICULAN_ARMOR_P1",
+            "STR_RETICULAN",
+            "STR_LIFTER",
+            "STR_SMUGGLER_CATGIRL",
+            "SMUGGLER_ARMOR_P2",
+            "STR_SILVER_BAR",
+            "STR_NEKOMIMI",
+            "STR_PEREGRINES",
+            "STR_GOVT_MP",
+            "GOVT_ARMOR_P5",
+            "STR_ECLIPSE_INTERCEPTOR",
+            "STR_JETFIGHTER_LOOTED",
+            "STR_HUMAN_FATMAN",
+            "HUMAN_ARMOR_M5",
+            "STR_ITALY",
+            "STR_ONSEN_PREQ",
+            "STR_HUMAN_HOE",
+            "HOE_ARMOR_P1",
+            "STR_LINGERIE",
+            "STR_WENCH_OUTFIT",
+            "AUX_BAD_TOUCH",
+            "AUX_GOOD_TOUCH",
+            "STR_HUMAN_LABOURER",
+            "HUMAN_ARMOR_M6",
+            "STR_ORE",
+            "STR_HUMAN_LABOURER_FEM",
+            "HUMAN_ARMOR_F7",
+            "STR_PINUP_132",
+            "STR_FLAK_TOWER_PREQ",
+            "STR_HUMAN_SHARP_GIRL",
+            "HUMAN_ARMOR_F12",
+            "STR_APPLE",
+            "STR_ROYAL_GUARD",
+            "SOLDIER_ARMOR_P3",
+            "STR_UFO_POWER_SOURCE",
+            "STR_SHROOM_RED",
+            "STR_SHROOM_WHITE",
+            "STR_SHROOM_BAG",
+            "STR_SMUGGLER_GOON",
+            "SMUGGLER_ARMOR_P1",
+            "STR_SMUGGLED_ELECTRONICS",
+            "STR_VESSEL_RUSTFIGHTER3",
+            "STR_CAR_CORPSE",
+            "ARMORED_CAR_ARMOR",
+            "CIVILIAN_MUT_3",
+            "CIV_ARMOR_MUT_3",
+            "STR_TAKE_ME_TO_YOUR_DEALER",
+            "STR_MACHINEGUN_LIGHT",
+            "STR_LMG2_VV",
+            "STR_WAR_BIKE_ADVANCE",
+            "STR_GOVT_ROGUE_COLONEL",
+            "GOVT_ARMOR_P10",
+            "STR_HUMAN_GOLDEN_BOY",
+            "HUMAN_ARMOR_M14",
+            "STR_RCF_TROOPER",
+            "RCF_TROOPER_ARMOR",
+            "STR_RCF_VETERAN",
+            "RCF_VETERAN_ARMOR",
+            "STR_MEGAPOL_WOLFMAN",
+            "MEGAPOL_ARMOR_P0",
+            "STR_MEGAPOL",
+            "STR_VIP_020",
+            "STR_BANDIT_BOY",
+            "BANDIT_ARMOR_P9",
+            "ARMOR_BRUTE_SAILOR",
+            "STR_OGRE_RECRUITMENT_PREQ",
+            "STR_OGRE_KONVIKT",
+            "OGRE_KONVIKT_ARMOR",
+            "STR_OGRE_GNOME_RESONANCE_PREQ",
+            "STR_GOVT_EXTERMINATOR",
+            "STR_NUNITY",
+            "STR_MUTANT_ALLIANCE_LORE",
+            "ARMOR_PIRATE_CIV",
+            "CIV_ARMOR_LOKNAR_2",
+            "CIVILIAN_DORF",
+            "CIV_ARMOR_DORF",
+            "CIVILIAN_MUT_4",
+            "CIV_ARMOR_MUT_4",
+            "STR_EGYPT",
+            "STR_THEBAN_CLONE",
+            "THEBAN_CLONE_ARMOR",
+            "CIVILIAN_MUT_5",
+            "CIV_ARMOR_MUT_5",
+            "CIVILIAN_MUT_7",
+            "CIV_ARMOR_MUT_7",
+            "FEMALE_CIVILIAN",
+            "CIV_ARMOR_F1",
+            "MALE_CIVILIAN",
+            "CIV_ARMOR_M1",
+            "STR_GRENADE",
+            "STR_INCENDIARY_GRENADE",
+            "STR_PIRATEZ_COOKING",
+            "STR_BARREL_BOMB",
+            "STR_STICK_BOMB",
+            "STR_DB_SHOTGUN",
+            "STR_SHOTGUNS_SUMMARY",
+            "STR_BUCKSHOT_HV",
+            "STR_SHOTGUN_PA",
+            "STR_GOVT_ROGUE_OFFICER",
+            "GOVT_ARMOR_P11",
+            "STR_DOOM_HUMAN_AUTOPSY",
+            "STR_GOVT_MAGNUM",
+            "STR_MINI_SMG",
+            "STR_MP",
+            "STR_PISTOL",
+            "STR_PISTOL_BM",
+            "STR_CLOAKING_DEVICE",
+            "STR_GOLDHAWK_PROCUREMENT",
+            "STR_SHADOWTECH",
+            "STR_ATG_RIFLE",
+            "STR_AUTO_CANNON",
+            "STR_AUTO_CANNON_PLUS",
+            "STR_CANNONS_MANUFACTURING_PREQ",
+            "STR_CANNONS_MANUFACTURING_1",
+            "STR_EXPLOSIVE_AMMO_PREQ",
+            "STR_EVENT_001",
+            "STR_LMG",
+            "STR_MINIGUN",
+            "STR_MINIGUN_PLUS",
+            "STR_CANNON_PREQ",
+            "STR_MUTANT_EGG",
+            "STR_RECOILLESS_RIFLE"
+          ],
+          "disabled": [
+            "STR_CAPTAIN_DUMBASS",
+            "STR_CAPTAIN_LAZYASS",
+            "STR_CAPTAIN_SOREASS",
+            "STR_CAPTAIN_PUSSY",
+            "STR_SCAMMING",
+            "STR_BULK_EXCAVATION",
+            "STR_HOTEL",
+            "STR_JAIL_DOUBLE",
+            "STR_GENERAL_STORES_XLARGE",
+            "STR_CAPSULE_QUARTERS",
+            "STR_TACTICAL_CENTER",
+            "STR_NONPROFIT_LAB",
+            "STR_CODEX_GRAY",
+            "STR_CODEX_GREEN",
+            "STR_CODEX_RED",
+            "STR_BERSERKER_ARMOR",
+            "STR_POWERED_BY_RAGE",
+            "STR_AGGRESSOR_ARMOR_PRODUCTION",
+            "STR_ZOMBIE_MEDICINE",
+            "STR_MUSHROOM_MEDICINE",
+            "STR_ASTROSENSORIUM",
+            "STR_MUTANT_MAGIC",
+            "STR_GRIMOIRE",
+            "STR_QUEEN_SAVAGE",
+            "STR_QUEEN_GRAY",
+            "STR_QUEEN_GREEN",
+            "STR_QUEEN_RED",
+            "STR_CAT_PATH",
+            "STR_CAT_PATH_PREQ",
+            "STR_NEKOMIMI_NETWORK",
+            "STR_WE_NEED_MALE_TOUCH",
+            "STR_WE_NEED_MALE_TOUCH_PREQ",
+            "STR_PEASANT_REVOLUTION",
+            "STR_PEASANT_REVOLUTION_PREQ",
+            "STR_HYBRID_PATH",
+            "STR_HYBRID_PATH_PREQ",
+            "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS_PREQ",
+            "STR_GDX_190_PREQ",
+            "STR_EMBRACE_THE_POWER",
+            "STR_TINY_DRILL_INVESTIGATION"
+          ],
           "items": {
             "STR_CODEX_GOLD": 1,
             "STR_COLT45": 1,
@@ -5828,47 +6497,42 @@ export const directCareerRows = {
             "STR_TROPHY_TARGET_50_JACK": 1,
             "STR_CIGS": 1,
             "STR_SCAVENGER_OUTFIT": 1,
-            "STR_DATA_DISK": 1,
+            "STR_DATA_DISK": 0,
             "STR_CULTURAL_WEALTH": 1,
             "STR_SECTOWEED": 1
           },
-          "baseFunctions": {
-            "$set": [
-              "CPU",
-              "LIB",
-              "CULT",
-              "SHOP",
-              "DEN",
-              "MED",
-              "LAB",
-              "STUDY"
-            ]
-          },
-          "facilities": {
-            "$set": []
-          },
+          "baseFunctions": [
+            "CPU",
+            "LIB",
+            "CULT",
+            "SHOP",
+            "DEN",
+            "MED",
+            "LAB",
+            "STUDY"
+          ],
+          "facilities": [],
           "globalFacilities": null,
           "otherItems": {},
-          "activeResearch": {
-            "$set": []
-          },
+          "activeResearch": [],
           "generatedEvents": {
             "STR_START_COUNTRY_NIGERIA_EVENT": 1,
             "STR_CAPTAIN_PERSONALITY_TEST": 1,
             "STR_CAPTAINS_RANK_01": 1,
             "STR_CAPTAINS_RANK_02": 1,
-            "STR_GOLD_AT_SEANS_NEW_FACES": 54,
+            "STR_GOLD_AT_SEANS_NEW_FACES": 60,
             "STR_BLACKMARCH_GNOME_EVENT": 1,
             "STR_COOKING_EVENT_RECIPES": 8,
             "STR_GNOME_TECH_EVENT": 12,
             "STR_SOUTH_AMERICA_MEDITATION_EVENT": 2,
             "STR_RED_WAY_OF_THE_SWORD": 1,
             "STR_AIR_BANDITS_EVENT": 1,
-            "STR_DOUBLEGRAY_SEE_THE_WORLD": 1
+            "STR_DOUBLEGRAY_SEE_THE_WORLD": 1,
+            "STR_ENJOYING_THE_DREAM": 1
           },
           "completedMissions": null,
           "funds": 40000,
-          "month": 18,
+          "month": 20,
           "autoZeroScenario": true,
           "inventoryKnown": true,
           "baseFunctionsKnown": true,
@@ -5912,89 +6576,39 @@ export const directCareerRows = {
                 },
                 "exactStats": true,
                 "bonusCounts": {
-                  "$map": [
-                    [
-                      "STR_HEROIC",
-                      1
-                    ],
-                    [
-                      "STR_TOUGH_TRAIT",
-                      1
-                    ],
-                    [
-                      "STR_JUDGE",
-                      1
-                    ],
-                    [
-                      "STR_HALF_UBER",
-                      1
-                    ],
-                    [
-                      "STR_BASIC_FIREARMS_TRAINING",
-                      1
-                    ],
-                    [
-                      "STR_PROUD_WARRIOR",
-                      1
-                    ],
-                    [
-                      "STR_GLADIATOR_TRAINING",
-                      1
-                    ],
-                    [
-                      "STR_STASIS_POD_ASSIGNED",
-                      1
-                    ]
-                  ]
+                  "STR_HEROIC": 1,
+                  "STR_TOUGH_TRAIT": 1,
+                  "STR_JUDGE": 1,
+                  "STR_HALF_UBER": 1,
+                  "STR_BASIC_FIREARMS_TRAINING": 1,
+                  "STR_PROUD_WARRIOR": 1,
+                  "STR_GLADIATOR_TRAINING": 1,
+                  "STR_STASIS_POD_ASSIGNED": 1
                 },
-                "bonusIds": {
-                  "$set": [
-                    "STR_HEROIC",
-                    "STR_TOUGH_TRAIT",
-                    "STR_JUDGE",
-                    "STR_HALF_UBER",
-                    "STR_BASIC_FIREARMS_TRAINING",
-                    "STR_PROUD_WARRIOR",
-                    "STR_GLADIATOR_TRAINING",
-                    "STR_STASIS_POD_ASSIGNED"
-                  ]
-                },
+                "bonusIds": [
+                  "STR_HEROIC",
+                  "STR_TOUGH_TRAIT",
+                  "STR_JUDGE",
+                  "STR_HALF_UBER",
+                  "STR_BASIC_FIREARMS_TRAINING",
+                  "STR_PROUD_WARRIOR",
+                  "STR_GLADIATOR_TRAINING",
+                  "STR_STASIS_POD_ASSIGNED"
+                ],
                 "history": {
-                  "$map": [
-                    [
-                      "STR_UBERIZATION",
-                      1
-                    ],
-                    [
-                      "STR_JUDICAL_EDUCATION",
-                      1
-                    ],
-                    [
-                      "STR_BASIC_FIREARMS_TRAINING",
-                      1
-                    ],
-                    [
-                      "STR_PROUD_WARRIOR",
-                      1
-                    ],
-                    [
-                      "STR_GLADIATOR_TRAINING",
-                      1
-                    ],
-                    [
-                      "STR_ASSIGN_STASIS_POD",
-                      1
-                    ]
-                  ]
+                  "STR_UBERIZATION": 1,
+                  "STR_JUDICAL_EDUCATION": 1,
+                  "STR_BASIC_FIREARMS_TRAINING": 1,
+                  "STR_PROUD_WARRIOR": 1,
+                  "STR_GLADIATOR_TRAINING": 1,
+                  "STR_ASSIGN_STASIS_POD": 1
                 },
-                "researchIds": {
-                  "$set": [
-                    "STR_BASIC_FIREARMS_TRAINING",
-                    "STR_PROUD_WARRIOR",
-                    "STR_GLADIATOR_TRAINING",
-                    "STR_SLEEPING_BEAUTY_PROJECT"
-                  ]
-                },
+                "researchIds": [
+                  "STR_BASIC_FIREARMS_TRAINING",
+                  "STR_PROUD_WARRIOR",
+                  "STR_GLADIATOR_TRAINING",
+                  "STR_SLEEPING_BEAUTY_PROJECT"
+                ],
                 "steps": [
                   "STR_BASIC_FIREARMS_TRAINING",
                   "STR_PROUD_WARRIOR",
@@ -6004,12 +6618,8 @@ export const directCareerRows = {
                 "retired": false,
                 "remarks": [],
                 "historyKnown": true,
-                "researchCompleted": {
-                  "$set": []
-                },
-                "researchDisabled": {
-                  "$set": []
-                }
+                "researchCompleted": [],
+                "researchDisabled": []
               },
               "commendations": {}
             }
@@ -65394,27 +66004,5415 @@ export const directCareerRows = {
                 }
               }
             ]
+          },
+          {
+            "step": {
+              "type": "advanceMonth",
+              "month": 20,
+              "assumeContinuity": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": []
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "research": "STR_CLOAKING_DEVICE",
+              "event": "STR_ENJOYING_THE_DREAM",
+              "script": "STR_ENJOYING_THE_DREAM",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_CLOAKING_DEVICE"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "난이도 미확인",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_CLOAKING_DEVICE",
+                "method": "event",
+                "source": "STR_ENJOYING_THE_DREAM",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [],
+                  "negative": [],
+                  "repeated": false
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_GOLDHAWK_PROCUREMENT"
+            },
+            "trace": {
+              "added": [
+                "STR_GOLDHAWK_PROCUREMENT"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": false,
+              "notes": []
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_GOLDHAWK_PROCUREMENT",
+                "method": "research",
+                "source": null,
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_SHADOWTECH"
+                ],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [
+                    "STR_CODEX_GOLD",
+                    "STR_CLOAKING_DEVICE",
+                    "STR_CONTACT_CAR_THIEVES"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_SHADOWTECH"
+            },
+            "trace": {
+              "added": [
+                "STR_SHADOWTECH"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": false,
+              "notes": []
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_SHADOWTECH",
+                "method": "research",
+                "source": null,
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [
+                    "STR_GOLDHAWK_PROCUREMENT",
+                    "STR_SAKURABUS_PROCUREMENT",
+                    "STR_WHITEWORM_PROCUREMENT",
+                    "STR_SCARAB_PROCUREMENT",
+                    "STR_MI2400_PROCUREMENT",
+                    "STR_VERDANT_SNAKE_PROCUREMENT",
+                    "STR_SAPPHIRE_JELLYFISH_PROCUREMENT",
+                    "STR_SHADOWBAT_PROCUREMENT"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_GOLDHAWK_PROCUREMENT"
+                  ],
+                  "requires": []
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "manufacture",
+              "item": "STR_DATA_DISK_B",
+              "recipe": "STR_DATA_DISK_B",
+              "count": 1
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": false,
+              "notes": []
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "repeatResearch",
+              "id": "STR_DATA_DISK_B",
+              "assumeAvailability": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 지급·자동 연구 처리 전 표본 소모: STR_DATA_DISK_B ×1 (시체 반환 옵션 별도 미모델링)",
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_SMALL_SCOUT_BLUEPRINT, STR_MEDIUM_SCOUT_BLUEPRINT, STR_LARGE_SCOUT_BLUEPRINT, STR_HARVESTER_BLUEPRINT, STR_SUPPLY_SHIP_BLUEPRINT, STR_ABDUCTOR_BLUEPRINT, STR_TERROR_SHIP_BLUEPRINT, STR_BATTLESHIP_BLUEPRINT, STR_VESSEL_BOARDING_TORPEDO_BLUEPRINT, STR_VESSEL_BREAKER_BLUEPRINT, STR_VESSEL_ASSAULT_TRANSPORT_BLUEPRINT, STR_FRIGATE_BLUEPRINT, STR_VESSEL_HOPPER_BLUEPRINT, STR_VESSEL_EXCAVATOR_BLUEPRINT, STR_VESSEL_COURIER_BLUEPRINT, STR_VESSEL_MESSENGER, STR_VESSEL_FREIGHTER_BLUEPRINT, STR_VESSEL_GUNBOAT_BLUEPRINT, STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT, STR_VESSEL_MILITARY_TRANSPORT_BLUEPRINT, STR_VESSEL_ESCORT_BLUEPRINT, STR_VESSEL_GUNSHIP_BLUEPRINT, STR_VESSEL_HEAVY_GUNSHIP_BLUEPRINT, STR_VESSEL_CORVETTE_BLUEPRINT, STR_VESSEL_DESTROYER_BLUEPRINT, STR_VESSEL_SOTL_BLUEPRINT, STR_VESSEL_BOMBER_BLUEPRINT, STR_VESSEL_GOVSHIP, STR_VESSEL_RAIDER, STR_VESSEL_RAIDER_GUNSHIP, STR_VESSEL_RAIDER_FIGHTER, STR_VESSEL_SENTRY_BLUEPRINT, STR_VESSEL_FIGHTER_BLUEPRINT, STR_VESSEL_VIPER_FIGHTER_BLUEPRINT, STR_VESSEL_SNAKEBOAT, STR_VESSEL_HOTROD, STR_VESSEL_PROBE, STR_VESSEL_FOOT_PATROL, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CRUISER, STR_VESSEL_POL_INTERCEPTOR, STR_VESSEL_POL_DROPSHIP, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_ALIEN_BASE, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_PARADISE_WORLDS, STR_STARGOD_TIME, STR_FROG_INTERCEPTOR, STR_X35_INTERCEPTOR, STR_MIG_INTERCEPTOR, STR_RED_BARON_INTERCEPTOR, STR_HURICANE_INTERCEPTOR, PILLBOX_ARMOR, FIELD_GUN_ARMOR, TRUCK_TURRET_14MM_ARMOR, STR_TURRET_MINIGUN_ARMOR, MANHACK_ARMOR, STR_CYBERDOG_TERRORIST, STR_VIPER_LAUNCHER_DAMAGED, STR_CANNON_PARTS, STR_MED_CANNON_PARTS, STR_RPC_PARTS, STR_GAUSS_CANNON_PARTS, STR_GAT_LASCANNON_PARTS, STR_PBA_CORPSE, STR_PEASANT_BONDAGE_GEAR_UC, STR_CATTLE_PROD, STR_WAKIZASHI, STR_SLICER, STR_KATANA, STR_TECH_CLEAVER, STR_CAT_PAWS, STR_SWORD_MDV, STR_FLINTLOCK_BALLS_G, STR_REVOLVER_POLICE, STR_OLD_MAGNUM, STR_MAGNUM, STR_HEAVY_PISTOL, STR_COMMANDO_PISTOL, STR_MAUSER, STR_SKORPION, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_SMG_10MM, STR_TOMMYGUN, STR_RUGER, STR_OLD_RIFLE, STR_OLD_SNIPER_RIFLE, STR_RIFLE, STR_RIFLE_ADV, STR_BATTLE_RIFLE, STR_INFANTRY_RIFLE, STR_OMEGA_RIFLE, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_UAC_SHOTGUN, STR_SAW, STR_LMG, STR_SPARTAN_MG, STR_HUNTING_RIFLE, STR_SCOUT_RIFLE, STR_DRAGOON_RIFLE, STR_NITRO_EXPRESS, STR_SNIPER_RIFLE, STR_CAWS, STR_LACC, STR_MUTANT_MG, STR_GRENADE_LAUNCHER, STR_HEAVY_CANNON, STR_AUTO_CANNON, STR_MINIGUN, STR_CHAINGUN, STR_ATG_RIFLE, STR_RECOILLESS_RIFLE, STR_TOXIGUN, STR_FLAMETHROWER_LR, STR_HAND_FLAMER, STR_LASER_PISTOL_MINI, STR_LASER_PISTOL_LT, STR_KRUGER, STR_MPG, STR_INFANTRY_LASER, STR_HUNTING_LASER, STR_HYDRA_LASER, STR_WYVERN_PLASMA_GUN, STR_RETICULAN_ELECTROGUN, STR_RETICULAN_LASER_PISTOL, STR_RETICULAN_LASER_GUN, STR_RETICULAN_PLASMA_GUN, STR_DURANDAL_CANNON, STR_SL_ACID, STR_SL_EMP, STR_SL_HELL, STR_GAS_GRENADE, STR_CRY_GRENADE, STR_ACID_GRENADE, STR_RIOT_GRENADE, STR_PIR_ALIEN_GRENADE, STR_GRENADE_BLOWFISHE, STR_UAC_SPACE_SUIT, STR_BOOM_FRUIT, STR_SECFLOWER, STR_EVIL_GRASS, STR_PINK_DESERTS, STR_CYBERHEADS, STR_GARLIC, STR_COMBAT_DRUGS, STR_CHURCH_CORPSE, STR_TANK_CORPSE, SECTOID_ARMOR_P9, STR_MEGASCORPION_POISON, STR_SPIDER_SILK, STR_MONSTER_TEETH, STR_LUXURY_FUR, STR_MEIDO_OUTFIT, STR_LAMIA_ENCLAVES, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_UFO_POWER_SOURCE_SMALL, STR_ALIEN_ENTERTAINMENT, STR_ALIEN_REPRODUCTION, STR_LIQUID_METALS, STR_LONGEVITY_SERUM, STR_SENSOSPHERE, STR_MEDALLION, STR_RING, STR_GOLDEN_HELM, STR_YELLOW_GEM, STR_BLUE_GEM, STR_GREEN_GEM, STR_RED_GEM, STR_DIAMOND, STR_TREASURE_BAG, STR_TREASURE_CHEST, STR_NUCLEAR_MATERIALS, STR_COINS, STR_DOLLAR_BRIEFCASE, STR_MERC_BIZCARD, STR_UAC_BLUEPRINTS, STR_BABY_NUKE_BLUEPRINTS, STR_PARTS_WEAPON_MC, STR_PARTS_HEAVY_COUPLINGS, STR_PARTS_GAUSS_CAPACITOR, STR_PARTS_GAUSS_COIL, STR_PARTS_PLASMA_CHAMBER, STR_PARTS_PLASMA_ACCELERATOR, STR_PARTS_WEAPON_PSI, STR_ALIEN_ABDUCTION_PIR, STR_ROBOT_MAID, STR_JILLSVILLE, STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_CHILE, STR_TURAN, STR_DEEP_ONE, STR_AQUATOID, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_RODELHIA, STR_RIMRIDERS, STR_CEREBRALA, STR_TOGUA, STR_SHADOWSYNS, STR_CHAOS_SYNS, STR_ANIMATRONS, STR_ERIDIAN, STR_NUBIRAN, STR_THE_SILENCE, STR_SLAVE_MAID, STR_SLAVE_BRUTE, STR_ROBOTIC_SPIDERS, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_KOSCHEY_LEGENDS, STR_MARS_TUNNELS, STR_MARSEC_HYPERCUTTER, STR_MARSEC_HYPERCORVETTE, STR_STAR_GOD_MOTHERSHIP, STR_REPORT_001, STR_REPORT_002, STR_REPORT_003, STR_REPORT_005, STR_REPORT_006, STR_REPORT_007, STR_REPORT_008, STR_HISTORY_001, STR_HISTORY_002, STR_HISTORY_003, STR_HISTORY_004, STR_HISTORY_005, STR_HISTORY_006, STR_HISTORY_007, STR_HISTORY_008, STR_HISTORY_009, STR_HISTORY_010, STR_HISTORY_011, STR_HISTORY_016, STR_HISTORY_100, STR_MISCLOG_001, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_002, STR_PINUP_003, STR_PINUP_004, STR_PINUP_005, STR_PINUP_006, STR_PINUP_008, STR_PINUP_009, STR_PINUP_010, STR_PINUP_011, STR_PINUP_013, STR_PINUP_014, STR_PINUP_015, STR_PINUP_016, STR_PINUP_018, STR_PINUP_019, STR_PINUP_020, STR_PINUP_021, STR_PINUP_023, STR_PINUP_024, STR_PINUP_025, STR_PINUP_026, STR_PINUP_027, STR_PINUP_028, STR_PINUP_029, STR_PINUP_030, STR_PINUP_031, STR_PINUP_032, STR_PINUP_033, STR_PINUP_036, STR_PINUP_037, STR_PINUP_038, STR_PINUP_039, STR_PINUP_040, STR_PINUP_041, STR_PINUP_043, STR_PINUP_044, STR_PINUP_045, STR_PINUP_046, STR_PINUP_047, STR_PINUP_048, STR_PINUP_049, STR_PINUP_050, STR_PINUP_051, STR_PINUP_052, STR_PINUP_053, STR_PINUP_054, STR_PINUP_055, STR_PINUP_056, STR_PINUP_057, STR_PINUP_059, STR_PINUP_060, STR_PINUP_063, STR_PINUP_061, STR_PINUP_062, STR_PINUP_065, STR_PINUP_066, STR_PINUP_067, STR_PINUP_068, STR_PINUP_070, STR_PINUP_071, STR_PINUP_072, STR_PINUP_073, STR_PINUP_074, STR_PINUP_075, STR_PINUP_076, STR_PINUP_077, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_081, STR_PINUP_082, STR_PINUP_083, STR_PINUP_084, STR_PINUP_085, STR_PINUP_086, STR_PINUP_087, STR_PINUP_088, STR_PINUP_089, STR_PINUP_090, STR_PINUP_091, STR_PINUP_092, STR_PINUP_093, STR_PINUP_094, STR_PINUP_095, STR_PINUP_096, STR_PINUP_097, STR_PINUP_098, STR_PINUP_099, STR_PINUP_100, STR_PINUP_101, STR_PINUP_102, STR_PINUP_103, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_107, STR_PINUP_108, STR_PINUP_109, STR_PINUP_110, STR_PINUP_111, STR_PINUP_112, STR_PINUP_113, STR_PINUP_114, STR_PINUP_115, STR_PINUP_116, STR_PINUP_117, STR_PINUP_118, STR_PINUP_119, STR_PINUP_120, STR_PINUP_121, STR_PINUP_122, STR_PINUP_123, STR_PINUP_124, STR_PINUP_125, STR_PINUP_126, STR_PINUP_127, STR_PINUP_128, STR_PINUP_129, STR_PINUP_130, STR_PINUP_131, STR_PINUP_133, STR_PINUP_134, STR_PINUP_135, STR_PINUP_136, STR_PINUP_137, STR_PINUP_138, STR_PINUP_139, STR_PINUP_140, STR_PINUP_141, STR_PINUP_142, STR_PINUP_143, STR_PINUP_144, STR_PINUP_145, STR_PINUP_146, STR_PINUP_147, STR_PINUP_148, STR_PINUP_149, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_157, STR_PINUP_158, STR_PINUP_159, STR_PINUP_160, STR_PINUP_161, STR_PINUP_162, STR_PINUP_163, STR_PINUP_164, STR_PINUP_165, STR_GODS_G1, STR_GODS_G2, STR_GODS_G3, STR_GODS_G4, STR_GODS_G5, STR_GODS_G6, STR_GODS_G7, STR_GODS_G8, STR_GODS_E1, STR_GODS_E2, STR_GODS_E3, STR_GODS_E4, STR_GODS_E5, STR_GODS_E6, STR_GODS_E7, STR_GODS_E8, STR_VIP_001, STR_VIP_003, STR_VIP_004, STR_VIP_005, STR_VIP_006, STR_VIP_007, STR_VIP_008, STR_VIP_009, STR_VIP_010",
+                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_DATA_DISK_B",
+                "phase": "before-source",
+                "choices": [
+                  "STR_SMALL_SCOUT_BLUEPRINT",
+                  "STR_MEDIUM_SCOUT_BLUEPRINT",
+                  "STR_LARGE_SCOUT_BLUEPRINT",
+                  "STR_HARVESTER_BLUEPRINT",
+                  "STR_SUPPLY_SHIP_BLUEPRINT",
+                  "STR_ABDUCTOR_BLUEPRINT",
+                  "STR_TERROR_SHIP_BLUEPRINT",
+                  "STR_BATTLESHIP_BLUEPRINT",
+                  "STR_VESSEL_BOARDING_TORPEDO_BLUEPRINT",
+                  "STR_VESSEL_BREAKER_BLUEPRINT",
+                  "STR_VESSEL_ASSAULT_TRANSPORT_BLUEPRINT",
+                  "STR_FRIGATE_BLUEPRINT",
+                  "STR_VESSEL_HOPPER_BLUEPRINT",
+                  "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+                  "STR_VESSEL_COURIER_BLUEPRINT",
+                  "STR_VESSEL_MESSENGER",
+                  "STR_VESSEL_FREIGHTER_BLUEPRINT",
+                  "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                  "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                  "STR_VESSEL_MILITARY_TRANSPORT_BLUEPRINT",
+                  "STR_VESSEL_ESCORT_BLUEPRINT",
+                  "STR_VESSEL_GUNSHIP_BLUEPRINT",
+                  "STR_VESSEL_HEAVY_GUNSHIP_BLUEPRINT",
+                  "STR_VESSEL_CORVETTE_BLUEPRINT",
+                  "STR_VESSEL_DESTROYER_BLUEPRINT",
+                  "STR_VESSEL_SOTL_BLUEPRINT",
+                  "STR_VESSEL_BOMBER_BLUEPRINT",
+                  "STR_VESSEL_GOVSHIP",
+                  "STR_VESSEL_RAIDER",
+                  "STR_VESSEL_RAIDER_GUNSHIP",
+                  "STR_VESSEL_RAIDER_FIGHTER",
+                  "STR_VESSEL_SENTRY_BLUEPRINT",
+                  "STR_VESSEL_FIGHTER_BLUEPRINT",
+                  "STR_VESSEL_VIPER_FIGHTER_BLUEPRINT",
+                  "STR_VESSEL_SNAKEBOAT",
+                  "STR_VESSEL_HOTROD",
+                  "STR_VESSEL_PROBE",
+                  "STR_VESSEL_FOOT_PATROL",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_POL_CRUISER",
+                  "STR_VESSEL_POL_INTERCEPTOR",
+                  "STR_VESSEL_POL_DROPSHIP",
+                  "STR_ALIEN_RESEARCH",
+                  "STR_ALIEN_HARVEST",
+                  "STR_ALIEN_ABDUCTION",
+                  "STR_ALIEN_BASE",
+                  "STR_ALIEN_RETALIATION",
+                  "STR_ALIEN_SUPPLY",
+                  "STR_MISSION_FREIGHT",
+                  "STR_MISSION_GOLD_TRANSPORT",
+                  "STR_MISSION_MINING",
+                  "STR_MISSION_MILITARY_SUPPLY",
+                  "STR_MISSION_COURIER",
+                  "STR_MISSION_PASSENGER",
+                  "STR_ALIEN_INFILTRATION",
+                  "STR_MISSION_SURVEY",
+                  "STR_MISSION_MERCENARY_ASSIGNMENT",
+                  "STR_MISSION_RAID",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_PARADISE_WORLDS",
+                  "STR_STARGOD_TIME",
+                  "STR_FROG_INTERCEPTOR",
+                  "STR_X35_INTERCEPTOR",
+                  "STR_MIG_INTERCEPTOR",
+                  "STR_RED_BARON_INTERCEPTOR",
+                  "STR_HURICANE_INTERCEPTOR",
+                  "PILLBOX_ARMOR",
+                  "FIELD_GUN_ARMOR",
+                  "TRUCK_TURRET_14MM_ARMOR",
+                  "STR_TURRET_MINIGUN_ARMOR",
+                  "MANHACK_ARMOR",
+                  "STR_CYBERDOG_TERRORIST",
+                  "STR_VIPER_LAUNCHER_DAMAGED",
+                  "STR_CANNON_PARTS",
+                  "STR_MED_CANNON_PARTS",
+                  "STR_RPC_PARTS",
+                  "STR_GAUSS_CANNON_PARTS",
+                  "STR_GAT_LASCANNON_PARTS",
+                  "STR_PBA_CORPSE",
+                  "STR_PEASANT_BONDAGE_GEAR_UC",
+                  "STR_CATTLE_PROD",
+                  "STR_WAKIZASHI",
+                  "STR_SLICER",
+                  "STR_KATANA",
+                  "STR_TECH_CLEAVER",
+                  "STR_CAT_PAWS",
+                  "STR_SWORD_MDV",
+                  "STR_FLINTLOCK_BALLS_G",
+                  "STR_REVOLVER_POLICE",
+                  "STR_OLD_MAGNUM",
+                  "STR_MAGNUM",
+                  "STR_HEAVY_PISTOL",
+                  "STR_COMMANDO_PISTOL",
+                  "STR_MAUSER",
+                  "STR_SKORPION",
+                  "STR_SHOTGUN",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_SMG_10MM",
+                  "STR_TOMMYGUN",
+                  "STR_RUGER",
+                  "STR_OLD_RIFLE",
+                  "STR_OLD_SNIPER_RIFLE",
+                  "STR_RIFLE",
+                  "STR_RIFLE_ADV",
+                  "STR_BATTLE_RIFLE",
+                  "STR_INFANTRY_RIFLE",
+                  "STR_OMEGA_RIFLE",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_UAC_SHOTGUN",
+                  "STR_SAW",
+                  "STR_LMG",
+                  "STR_SPARTAN_MG",
+                  "STR_HUNTING_RIFLE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_DRAGOON_RIFLE",
+                  "STR_NITRO_EXPRESS",
+                  "STR_SNIPER_RIFLE",
+                  "STR_CAWS",
+                  "STR_LACC",
+                  "STR_MUTANT_MG",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_HEAVY_CANNON",
+                  "STR_AUTO_CANNON",
+                  "STR_MINIGUN",
+                  "STR_CHAINGUN",
+                  "STR_ATG_RIFLE",
+                  "STR_RECOILLESS_RIFLE",
+                  "STR_TOXIGUN",
+                  "STR_FLAMETHROWER_LR",
+                  "STR_HAND_FLAMER",
+                  "STR_LASER_PISTOL_MINI",
+                  "STR_LASER_PISTOL_LT",
+                  "STR_KRUGER",
+                  "STR_MPG",
+                  "STR_INFANTRY_LASER",
+                  "STR_HUNTING_LASER",
+                  "STR_HYDRA_LASER",
+                  "STR_WYVERN_PLASMA_GUN",
+                  "STR_RETICULAN_ELECTROGUN",
+                  "STR_RETICULAN_LASER_PISTOL",
+                  "STR_RETICULAN_LASER_GUN",
+                  "STR_RETICULAN_PLASMA_GUN",
+                  "STR_DURANDAL_CANNON",
+                  "STR_SL_ACID",
+                  "STR_SL_EMP",
+                  "STR_SL_HELL",
+                  "STR_GAS_GRENADE",
+                  "STR_CRY_GRENADE",
+                  "STR_ACID_GRENADE",
+                  "STR_RIOT_GRENADE",
+                  "STR_PIR_ALIEN_GRENADE",
+                  "STR_GRENADE_BLOWFISHE",
+                  "STR_UAC_SPACE_SUIT",
+                  "STR_BOOM_FRUIT",
+                  "STR_SECFLOWER",
+                  "STR_EVIL_GRASS",
+                  "STR_PINK_DESERTS",
+                  "STR_CYBERHEADS",
+                  "STR_GARLIC",
+                  "STR_COMBAT_DRUGS",
+                  "STR_CHURCH_CORPSE",
+                  "STR_TANK_CORPSE",
+                  "SECTOID_ARMOR_P9",
+                  "STR_MEGASCORPION_POISON",
+                  "STR_SPIDER_SILK",
+                  "STR_MONSTER_TEETH",
+                  "STR_LUXURY_FUR",
+                  "STR_MEIDO_OUTFIT",
+                  "STR_LAMIA_ENCLAVES",
+                  "REBEL_ARMOR_1",
+                  "REBEL_ARMOR_2",
+                  "REBEL_ARMOR_3",
+                  "REBEL_ARMOR_4",
+                  "REBEL_ARMOR_5",
+                  "STR_UFO_POWER_SOURCE_SMALL",
+                  "STR_ALIEN_ENTERTAINMENT",
+                  "STR_ALIEN_REPRODUCTION",
+                  "STR_LIQUID_METALS",
+                  "STR_LONGEVITY_SERUM",
+                  "STR_SENSOSPHERE",
+                  "STR_MEDALLION",
+                  "STR_RING",
+                  "STR_GOLDEN_HELM",
+                  "STR_YELLOW_GEM",
+                  "STR_BLUE_GEM",
+                  "STR_GREEN_GEM",
+                  "STR_RED_GEM",
+                  "STR_DIAMOND",
+                  "STR_TREASURE_BAG",
+                  "STR_TREASURE_CHEST",
+                  "STR_NUCLEAR_MATERIALS",
+                  "STR_COINS",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_MERC_BIZCARD",
+                  "STR_UAC_BLUEPRINTS",
+                  "STR_BABY_NUKE_BLUEPRINTS",
+                  "STR_PARTS_WEAPON_MC",
+                  "STR_PARTS_HEAVY_COUPLINGS",
+                  "STR_PARTS_GAUSS_CAPACITOR",
+                  "STR_PARTS_GAUSS_COIL",
+                  "STR_PARTS_PLASMA_CHAMBER",
+                  "STR_PARTS_PLASMA_ACCELERATOR",
+                  "STR_PARTS_WEAPON_PSI",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_ROBOT_MAID",
+                  "STR_JILLSVILLE",
+                  "STR_GERMANY",
+                  "STR_NCR",
+                  "STR_CHINA",
+                  "STR_USA",
+                  "STR_BRAZIL",
+                  "STR_AUSTRALIA",
+                  "STR_RUSSIA",
+                  "STR_FRANCE",
+                  "STR_JAPAN",
+                  "STR_INDIA",
+                  "STR_NIGERIA",
+                  "STR_INDONESIA",
+                  "STR_UK",
+                  "STR_LATIN_EMPIRE",
+                  "STR_SPAIN",
+                  "STR_VENEZUELA",
+                  "STR_SOUTH_AFRICA",
+                  "STR_CHILE",
+                  "STR_TURAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_ASTRONAUGHTS",
+                  "STR_BLOBBERS",
+                  "STR_CLICKORS",
+                  "STR_QUIRIANS",
+                  "STR_RODELHIA",
+                  "STR_RIMRIDERS",
+                  "STR_CEREBRALA",
+                  "STR_TOGUA",
+                  "STR_SHADOWSYNS",
+                  "STR_CHAOS_SYNS",
+                  "STR_ANIMATRONS",
+                  "STR_ERIDIAN",
+                  "STR_NUBIRAN",
+                  "STR_THE_SILENCE",
+                  "STR_SLAVE_MAID",
+                  "STR_SLAVE_BRUTE",
+                  "STR_ROBOTIC_SPIDERS",
+                  "STR_TROLLETARIAT",
+                  "STR_POSTRAPTURE",
+                  "STR_KOSCHEY_LEGENDS",
+                  "STR_MARS_TUNNELS",
+                  "STR_MARSEC_HYPERCUTTER",
+                  "STR_MARSEC_HYPERCORVETTE",
+                  "STR_STAR_GOD_MOTHERSHIP",
+                  "STR_REPORT_001",
+                  "STR_REPORT_002",
+                  "STR_REPORT_003",
+                  "STR_REPORT_005",
+                  "STR_REPORT_006",
+                  "STR_REPORT_007",
+                  "STR_REPORT_008",
+                  "STR_HISTORY_001",
+                  "STR_HISTORY_002",
+                  "STR_HISTORY_003",
+                  "STR_HISTORY_004",
+                  "STR_HISTORY_005",
+                  "STR_HISTORY_006",
+                  "STR_HISTORY_007",
+                  "STR_HISTORY_008",
+                  "STR_HISTORY_009",
+                  "STR_HISTORY_010",
+                  "STR_HISTORY_011",
+                  "STR_HISTORY_016",
+                  "STR_HISTORY_100",
+                  "STR_MISCLOG_001",
+                  "STR_SENSOVISION",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_002",
+                  "STR_PINUP_003",
+                  "STR_PINUP_004",
+                  "STR_PINUP_005",
+                  "STR_PINUP_006",
+                  "STR_PINUP_008",
+                  "STR_PINUP_009",
+                  "STR_PINUP_010",
+                  "STR_PINUP_011",
+                  "STR_PINUP_013",
+                  "STR_PINUP_014",
+                  "STR_PINUP_015",
+                  "STR_PINUP_016",
+                  "STR_PINUP_018",
+                  "STR_PINUP_019",
+                  "STR_PINUP_020",
+                  "STR_PINUP_021",
+                  "STR_PINUP_023",
+                  "STR_PINUP_024",
+                  "STR_PINUP_025",
+                  "STR_PINUP_026",
+                  "STR_PINUP_027",
+                  "STR_PINUP_028",
+                  "STR_PINUP_029",
+                  "STR_PINUP_030",
+                  "STR_PINUP_031",
+                  "STR_PINUP_032",
+                  "STR_PINUP_033",
+                  "STR_PINUP_036",
+                  "STR_PINUP_037",
+                  "STR_PINUP_038",
+                  "STR_PINUP_039",
+                  "STR_PINUP_040",
+                  "STR_PINUP_041",
+                  "STR_PINUP_043",
+                  "STR_PINUP_044",
+                  "STR_PINUP_045",
+                  "STR_PINUP_046",
+                  "STR_PINUP_047",
+                  "STR_PINUP_048",
+                  "STR_PINUP_049",
+                  "STR_PINUP_050",
+                  "STR_PINUP_051",
+                  "STR_PINUP_052",
+                  "STR_PINUP_053",
+                  "STR_PINUP_054",
+                  "STR_PINUP_055",
+                  "STR_PINUP_056",
+                  "STR_PINUP_057",
+                  "STR_PINUP_059",
+                  "STR_PINUP_060",
+                  "STR_PINUP_063",
+                  "STR_PINUP_061",
+                  "STR_PINUP_062",
+                  "STR_PINUP_065",
+                  "STR_PINUP_066",
+                  "STR_PINUP_067",
+                  "STR_PINUP_068",
+                  "STR_PINUP_070",
+                  "STR_PINUP_071",
+                  "STR_PINUP_072",
+                  "STR_PINUP_073",
+                  "STR_PINUP_074",
+                  "STR_PINUP_075",
+                  "STR_PINUP_076",
+                  "STR_PINUP_077",
+                  "STR_PINUP_078",
+                  "STR_PINUP_079",
+                  "STR_PINUP_080",
+                  "STR_PINUP_081",
+                  "STR_PINUP_082",
+                  "STR_PINUP_083",
+                  "STR_PINUP_084",
+                  "STR_PINUP_085",
+                  "STR_PINUP_086",
+                  "STR_PINUP_087",
+                  "STR_PINUP_088",
+                  "STR_PINUP_089",
+                  "STR_PINUP_090",
+                  "STR_PINUP_091",
+                  "STR_PINUP_092",
+                  "STR_PINUP_093",
+                  "STR_PINUP_094",
+                  "STR_PINUP_095",
+                  "STR_PINUP_096",
+                  "STR_PINUP_097",
+                  "STR_PINUP_098",
+                  "STR_PINUP_099",
+                  "STR_PINUP_100",
+                  "STR_PINUP_101",
+                  "STR_PINUP_102",
+                  "STR_PINUP_103",
+                  "STR_PINUP_104",
+                  "STR_PINUP_105",
+                  "STR_PINUP_106",
+                  "STR_PINUP_107",
+                  "STR_PINUP_108",
+                  "STR_PINUP_109",
+                  "STR_PINUP_110",
+                  "STR_PINUP_111",
+                  "STR_PINUP_112",
+                  "STR_PINUP_113",
+                  "STR_PINUP_114",
+                  "STR_PINUP_115",
+                  "STR_PINUP_116",
+                  "STR_PINUP_117",
+                  "STR_PINUP_118",
+                  "STR_PINUP_119",
+                  "STR_PINUP_120",
+                  "STR_PINUP_121",
+                  "STR_PINUP_122",
+                  "STR_PINUP_123",
+                  "STR_PINUP_124",
+                  "STR_PINUP_125",
+                  "STR_PINUP_126",
+                  "STR_PINUP_127",
+                  "STR_PINUP_128",
+                  "STR_PINUP_129",
+                  "STR_PINUP_130",
+                  "STR_PINUP_131",
+                  "STR_PINUP_133",
+                  "STR_PINUP_134",
+                  "STR_PINUP_135",
+                  "STR_PINUP_136",
+                  "STR_PINUP_137",
+                  "STR_PINUP_138",
+                  "STR_PINUP_139",
+                  "STR_PINUP_140",
+                  "STR_PINUP_141",
+                  "STR_PINUP_142",
+                  "STR_PINUP_143",
+                  "STR_PINUP_144",
+                  "STR_PINUP_145",
+                  "STR_PINUP_146",
+                  "STR_PINUP_147",
+                  "STR_PINUP_148",
+                  "STR_PINUP_149",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_156",
+                  "STR_PINUP_157",
+                  "STR_PINUP_158",
+                  "STR_PINUP_159",
+                  "STR_PINUP_160",
+                  "STR_PINUP_161",
+                  "STR_PINUP_162",
+                  "STR_PINUP_163",
+                  "STR_PINUP_164",
+                  "STR_PINUP_165",
+                  "STR_GODS_G1",
+                  "STR_GODS_G2",
+                  "STR_GODS_G3",
+                  "STR_GODS_G4",
+                  "STR_GODS_G5",
+                  "STR_GODS_G6",
+                  "STR_GODS_G7",
+                  "STR_GODS_G8",
+                  "STR_GODS_E1",
+                  "STR_GODS_E2",
+                  "STR_GODS_E3",
+                  "STR_GODS_E4",
+                  "STR_GODS_E5",
+                  "STR_GODS_E6",
+                  "STR_GODS_E7",
+                  "STR_GODS_E8",
+                  "STR_VIP_001",
+                  "STR_VIP_003",
+                  "STR_VIP_004",
+                  "STR_VIP_005",
+                  "STR_VIP_006",
+                  "STR_VIP_007",
+                  "STR_VIP_008",
+                  "STR_VIP_009",
+                  "STR_VIP_010"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_SMALL_SCOUT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MEDIUM_SCOUT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LARGE_SCOUT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HARVESTER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SUPPLY_SHIP_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ABDUCTOR_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TERROR_SHIP_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATTLESHIP_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BOARDING_TORPEDO_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BREAKER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_ASSAULT_TRANSPORT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FRIGATE_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_HOPPER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_COURIER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MESSENGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_FREIGHTER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILITARY_TRANSPORT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_ESCORT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_GUNSHIP_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_HEAVY_GUNSHIP_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_CORVETTE_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_DESTROYER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_SOTL_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BOMBER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_GOVSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_RAIDER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_RAIDER_FIGHTER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_SENTRY_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_FIGHTER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_VIPER_FIGHTER_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_SNAKEBOAT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_HOTROD",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_PROBE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_FOOT_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CRUISER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_DROPSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RESEARCH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_HARVEST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_BASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_FREIGHT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_GOLD_TRANSPORT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MINING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MILITARY_SUPPLY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_COURIER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_PASSENGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_INFILTRATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SURVEY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_MERCENARY_ASSIGNMENT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_RAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARADISE_WORLDS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_STARGOD_TIME",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FROG_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_X35_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MIG_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RED_BARON_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HURICANE_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "PILLBOX_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "FIELD_GUN_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "TRUCK_TURRET_14MM_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TURRET_MINIGUN_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "MANHACK_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CYBERDOG_TERRORIST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIPER_LAUNCHER_DAMAGED",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CANNON_PARTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MED_CANNON_PARTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RPC_PARTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GAUSS_CANNON_PARTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GAT_LASCANNON_PARTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PBA_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PEASANT_BONDAGE_GEAR_UC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CATTLE_PROD",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_WAKIZASHI",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SLICER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_KATANA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TECH_CLEAVER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CAT_PAWS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SWORD_MDV",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FLINTLOCK_BALLS_G",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HEAVY_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_COMMANDO_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MAUSER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SKORPION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TOMMYGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RUGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE_ADV",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATTLE_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INFANTRY_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OMEGA_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SAW",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPARTAN_MG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SCOUT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DRAGOON_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NITRO_EXPRESS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CAWS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LACC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MUTANT_MG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HEAVY_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AUTO_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINIGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHAINGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ATG_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RECOILLESS_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TOXIGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FLAMETHROWER_LR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HAND_FLAMER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LASER_PISTOL_MINI",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LASER_PISTOL_LT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_KRUGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MPG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INFANTRY_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HYDRA_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_WYVERN_PLASMA_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_ELECTROGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_LASER_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_LASER_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_PLASMA_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DURANDAL_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SL_ACID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SL_EMP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SL_HELL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GAS_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CRY_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ACID_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIOT_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PIR_ALIEN_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRENADE_BLOWFISHE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SPACE_SUIT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BOOM_FRUIT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SECFLOWER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_EVIL_GRASS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINK_DESERTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CYBERHEADS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GARLIC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_COMBAT_DRUGS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHURCH_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TANK_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "SECTOID_ARMOR_P9",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MEGASCORPION_POISON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPIDER_SILK",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MONSTER_TEETH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LUXURY_FUR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MEIDO_OUTFIT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LAMIA_ENCLAVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "REBEL_ARMOR_1",
+                    "guard": null
+                  },
+                  {
+                    "id": "REBEL_ARMOR_2",
+                    "guard": null
+                  },
+                  {
+                    "id": "REBEL_ARMOR_3",
+                    "guard": null
+                  },
+                  {
+                    "id": "REBEL_ARMOR_4",
+                    "guard": null
+                  },
+                  {
+                    "id": "REBEL_ARMOR_5",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UFO_POWER_SOURCE_SMALL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ENTERTAINMENT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_REPRODUCTION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LIQUID_METALS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LONGEVITY_SERUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SENSOSPHERE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MEDALLION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOLDEN_HELM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_YELLOW_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BLUE_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GREEN_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RED_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DIAMOND",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TREASURE_BAG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TREASURE_CHEST",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUCLEAR_MATERIALS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_COINS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MERC_BIZCARD",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_BLUEPRINTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BABY_NUKE_BLUEPRINTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_WEAPON_MC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_HEAVY_COUPLINGS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_GAUSS_CAPACITOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_GAUSS_COIL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_PLASMA_CHAMBER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_PLASMA_ACCELERATOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_WEAPON_PSI",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ROBOT_MAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GERMANY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NCR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHINA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_USA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BRAZIL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AUSTRALIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RUSSIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FRANCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JAPAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INDIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NIGERIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INDONESIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UK",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LATIN_EMPIRE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPAIN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VENEZUELA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SOUTH_AFRICA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHILE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TURAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ASTRONAUGHTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BLOBBERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CLICKORS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_QUIRIANS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CEREBRALA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TOGUA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHADOWSYNS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHAOS_SYNS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ANIMATRONS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ERIDIAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THE_SILENCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SLAVE_MAID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SLAVE_BRUTE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ROBOTIC_SPIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TROLLETARIAT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_POSTRAPTURE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_KOSCHEY_LEGENDS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MARS_TUNNELS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MARSEC_HYPERCUTTER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MARSEC_HYPERCORVETTE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_STAR_GOD_MOTHERSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_001",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_002",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_005",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_007",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REPORT_008",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_001",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_002",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_004",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_005",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_007",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_008",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_010",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_011",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_016",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HISTORY_100",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISCLOG_001",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SENSOVISION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_002",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_004",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_005",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_008",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_010",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_011",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_013",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_014",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_015",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_016",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_018",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_019",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_020",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_021",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_023",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_024",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_025",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_026",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_027",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_028",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_029",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_030",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_031",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_032",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_033",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_036",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_037",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_038",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_039",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_040",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_041",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_043",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_044",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_045",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_046",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_047",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_048",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_049",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_050",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_051",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_052",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_053",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_054",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_055",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_056",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_057",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_059",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_060",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_063",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_061",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_062",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_065",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_066",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_067",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_070",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_071",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_073",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_074",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_075",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_076",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_077",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_078",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_079",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_080",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_081",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_082",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_083",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_084",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_085",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_086",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_087",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_088",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_089",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_090",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_091",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_092",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_093",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_094",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_095",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_096",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_097",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_098",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_099",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_100",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_101",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_102",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_103",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_104",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_105",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_106",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_107",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_108",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_109",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_110",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_111",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_112",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_113",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_114",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_115",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_116",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_117",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_118",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_119",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_120",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_121",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_123",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_124",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_125",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_126",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_127",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_128",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_129",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_131",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_133",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_134",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_135",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_137",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_138",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_139",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_140",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_141",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_142",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_144",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_145",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_146",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_147",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_148",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_149",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_156",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_157",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_158",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_159",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_160",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_161",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_162",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_163",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_165",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G1",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G2",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G3",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G4",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G5",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G6",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G7",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_G8",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E1",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E2",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E3",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E4",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E5",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E6",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E7",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GODS_E8",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_001",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_004",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_005",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_008",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_010",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_DATA_DISK_B",
+              "research": "STR_ATG_RIFLE",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_ATG_RIFLE"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_ATG_RIFLE을 가정 · 추첨권 1/452"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_ATG_RIFLE",
+                "method": "free",
+                "source": "STR_DATA_DISK_B",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_HEAVY_WEAPONS_SUMMARY"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_ATG_RIFLE",
+                  "ticketCount": 1,
+                  "totalTickets": 452,
+                  "probability": 0.0022123893805309734,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "repeat",
+                "id": "STR_DATA_DISK_B",
+                "method": "lab-after-free",
+                "source": "STR_ATG_RIFLE",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_GOVT_ENFORCER",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_COMMANDO_PISTOL, STR_RIFLE, STR_BATTLE_RIFLE, STR_LMG, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_CAWS, STR_SNIPER_RIFLE, STR_SCOUT_RIFLE, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_UAC_SHOTGUN, STR_GRENADE_LAUNCHER, STR_LACC, STR_MINIGUN, STR_HEAVY_CANNON, STR_AUTO_CANNON, STR_RAIDER_SUBCONTRACTING, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_RIMRIDERS, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_162, STR_PINUP_164, STR_VIP_009"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_GOVT_ENFORCER",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_GOVT_ENFORCER",
+                "phase": "after-source",
+                "choices": [
+                  "STR_COMMANDO_PISTOL",
+                  "STR_RIFLE",
+                  "STR_BATTLE_RIFLE",
+                  "STR_LMG",
+                  "STR_SHOTGUN",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_CAWS",
+                  "STR_SNIPER_RIFLE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_UAC_SHOTGUN",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_LACC",
+                  "STR_MINIGUN",
+                  "STR_HEAVY_CANNON",
+                  "STR_AUTO_CANNON",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "PILLBOX_ARMOR",
+                  "FIELD_GUN_ARMOR",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_RIMRIDERS",
+                  "STR_PINUP_003",
+                  "STR_PINUP_006",
+                  "STR_PINUP_009",
+                  "STR_PINUP_016",
+                  "STR_PINUP_020",
+                  "STR_PINUP_023",
+                  "STR_PINUP_028",
+                  "STR_PINUP_033",
+                  "STR_PINUP_039",
+                  "STR_PINUP_040",
+                  "STR_PINUP_044",
+                  "STR_PINUP_046",
+                  "STR_PINUP_047",
+                  "STR_PINUP_056",
+                  "STR_PINUP_062",
+                  "STR_PINUP_066",
+                  "STR_PINUP_071",
+                  "STR_PINUP_078",
+                  "STR_PINUP_079",
+                  "STR_PINUP_080",
+                  "STR_PINUP_083",
+                  "STR_PINUP_085",
+                  "STR_PINUP_095",
+                  "STR_PINUP_102",
+                  "STR_PINUP_100",
+                  "STR_PINUP_104",
+                  "STR_PINUP_105",
+                  "STR_PINUP_106",
+                  "STR_PINUP_122",
+                  "STR_PINUP_126",
+                  "STR_PINUP_130",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_162",
+                  "STR_PINUP_164",
+                  "STR_VIP_009"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_COMMANDO_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATTLE_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CAWS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SCOUT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LACC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINIGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HEAVY_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AUTO_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "PILLBOX_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "FIELD_GUN_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_016",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_020",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_023",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_028",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_033",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_039",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_040",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_044",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_046",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_047",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_056",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_062",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_066",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_071",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_078",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_079",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_080",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_083",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_085",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_095",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_102",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_100",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_104",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_105",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_106",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_126",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_162",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_GOVT_ENFORCER",
+              "research": "STR_AUTO_CANNON",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_AUTO_CANNON",
+                "STR_AUTO_CANNON_PLUS",
+                "STR_CANNONS_MANUFACTURING_PREQ"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_AUTO_CANNON_PLUS ← STR_AUTO_CANNON",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_CANNONS_MANUFACTURING_PREQ ← STR_AUTO_CANNON",
+                "무료 연구 무작위 선택 STR_AUTO_CANNON을 가정 · 추첨권 1/61"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_AUTO_CANNON",
+                "method": "free",
+                "source": "STR_GOVT_ENFORCER",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_CANNONS_MANUFACTURING_PREQ",
+                  "STR_HEAVY_WEAPONS_SUMMARY",
+                  "STR_AUTO_CANNON_PLUS"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_AUTO_CANNON",
+                  "ticketCount": 1,
+                  "totalTickets": 61,
+                  "probability": 0.01639344262295082,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_AUTO_CANNON_PLUS",
+                "method": "auto-zero",
+                "source": "STR_AUTO_CANNON",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_AUTO_CANNON",
+                    "STR_BOUNTY_HUNTING_PRIZE_AUTOCANNONS"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_AUTO_CANNON"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_AUTO_CANNON"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_CANNONS_MANUFACTURING_PREQ",
+                "method": "auto-zero",
+                "source": "STR_AUTO_CANNON",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_HEAVY_CANNON",
+                    "STR_AUTO_CANNON"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_AUTO_CANNON"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_AUTO_CANNON"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_CANNONS_MANUFACTURING_1"
+            },
+            "trace": {
+              "added": [
+                "STR_CANNONS_MANUFACTURING_1",
+                "STR_EXPLOSIVE_AMMO_PREQ"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_EXPLOSIVE_AMMO_PREQ ← STR_CANNONS_MANUFACTURING_1"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_CANNONS_MANUFACTURING_1",
+                "method": "research",
+                "source": null,
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_EXPLOSIVE_AMMO_PREQ"
+                ],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [
+                    "STR_CANNONS_MANUFACTURING_PREQ",
+                    "STR_AMMO_MANUFACTURING_2"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_EXPLOSIVE_AMMO_PREQ",
+                "method": "auto-zero",
+                "source": "STR_CANNONS_MANUFACTURING_1",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_CANNONS_MANUFACTURING_1",
+                    "STR_LIGHT_CANNONS"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_CANNONS_MANUFACTURING_1"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_CANNONS_MANUFACTURING_1"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_MEGAPOL_WOLFMAN",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_ALIEN_RESEARCH, STR_BATON, STR_REVOLVER_POLICE, STR_SHOTGUN_POLICE, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_POL_CRUISER, STR_VESSEL_POL_DROPSHIP, STR_VESSEL_POL_INTERCEPTOR, STR_EVENT_001, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_152, STR_PINUP_154"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_MEGAPOL_WOLFMAN",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_MEGAPOL_WOLFMAN",
+                "phase": "after-source",
+                "choices": [
+                  "STR_ALIEN_RESEARCH",
+                  "STR_BATON",
+                  "STR_REVOLVER_POLICE",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_POL_CHASER",
+                  "STR_VESSEL_POL_CRUISER",
+                  "STR_VESSEL_POL_DROPSHIP",
+                  "STR_VESSEL_POL_INTERCEPTOR",
+                  "STR_EVENT_001",
+                  "STR_SENSOVISION",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_068",
+                  "STR_PINUP_152",
+                  "STR_PINUP_154"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_ALIEN_RESEARCH",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CHASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CRUISER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_DROPSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_INTERCEPTOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_EVENT_001",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SENSOVISION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_MEGAPOL_WOLFMAN",
+              "research": "STR_EVENT_001",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_EVENT_001"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_EVENT_001을 가정 · 추첨권 1/16"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_EVENT_001",
+                "method": "free",
+                "source": "STR_MEGAPOL_WOLFMAN",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_BEASTMEN"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_EVENT_001",
+                  "ticketCount": 1,
+                  "totalTickets": 16,
+                  "probability": 0.0625,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_SMUGGLER_GOON",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_NINJA, STR_THROWING_STARS, STR_FUSO_KNIVES, STR_OLD_MAGNUM, STR_MAGNUM, STR_HEAVY_PISTOL, STR_SKORPION, STR_SMG_10MM, STR_SHOTGUN_POLICE, STR_SCOUT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_BATTLE_RIFLE, STR_SAW, STR_LMG, STR_SNIPER_RIFLE, STR_CAWS, STR_UAC_SHOTGUN, STR_LACC, STR_HUNTING_LASER, STR_MISSION_SMUGGLING, STR_ALIEN_ABDUCTION_PIR, STR_LOOTBOX_PREPPER, STR_FLINTLOCK_BALLS_G, STR_GRENADE_LAUNCHER, STR_DOLLAR_BRIEFCASE, STR_LOOTBOX_SMUGGLER, STR_SPACE_JUNKERS, STR_GOLDEN_GUNS, STR_RIMRIDERS, STR_ANIMATRONS, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_CEREBRALA, STR_TOGUA, STR_RODELHIA, STR_DEEP_ONE, STR_AQUATOID, STR_THE_SILENCE, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_MILCONVOY, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_133, STR_PINUP_135, STR_PINUP_136, STR_PINUP_143, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_007, STR_VIP_021, STR_VIP_022"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_SMUGGLER_GOON",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_SMUGGLER_GOON",
+                "phase": "after-source",
+                "choices": [
+                  "STR_NINJA",
+                  "STR_THROWING_STARS",
+                  "STR_FUSO_KNIVES",
+                  "STR_OLD_MAGNUM",
+                  "STR_MAGNUM",
+                  "STR_HEAVY_PISTOL",
+                  "STR_SKORPION",
+                  "STR_SMG_10MM",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_RIFLE",
+                  "STR_UAC_RIFLE",
+                  "STR_BATTLE_RIFLE",
+                  "STR_SAW",
+                  "STR_LMG",
+                  "STR_SNIPER_RIFLE",
+                  "STR_CAWS",
+                  "STR_UAC_SHOTGUN",
+                  "STR_LACC",
+                  "STR_HUNTING_LASER",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_LOOTBOX_PREPPER",
+                  "STR_FLINTLOCK_BALLS_G",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_LOOTBOX_SMUGGLER",
+                  "STR_SPACE_JUNKERS",
+                  "STR_GOLDEN_GUNS",
+                  "STR_RIMRIDERS",
+                  "STR_ANIMATRONS",
+                  "STR_ASTRONAUGHTS",
+                  "STR_BLOBBERS",
+                  "STR_CLICKORS",
+                  "STR_QUIRIANS",
+                  "STR_CEREBRALA",
+                  "STR_TOGUA",
+                  "STR_RODELHIA",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_THE_SILENCE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_POL_CHASER",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_087",
+                  "STR_PINUP_133",
+                  "STR_PINUP_135",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_156",
+                  "STR_PINUP_164",
+                  "STR_VIP_006",
+                  "STR_VIP_007",
+                  "STR_VIP_021",
+                  "STR_VIP_022"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_NINJA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THROWING_STARS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FUSO_KNIVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HEAVY_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SKORPION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SCOUT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATTLE_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SAW",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LMG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CAWS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LACC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LOOTBOX_PREPPER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FLINTLOCK_BALLS_G",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LOOTBOX_SMUGGLER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPACE_JUNKERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOLDEN_GUNS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ANIMATRONS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ASTRONAUGHTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BLOBBERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CLICKORS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_QUIRIANS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CEREBRALA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TOGUA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THE_SILENCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CHASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_087",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_133",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_135",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_156",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_021",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_022",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_SMUGGLER_GOON",
+              "research": "STR_LMG",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_LMG"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_LMG을 가정 · 추첨권 1/66"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_LMG",
+                "method": "free",
+                "source": "STR_SMUGGLER_GOON",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_AMMO_MANUFACTURING_2_PREQ",
+                  "STR_HEAVY_WEAPONS_SUMMARY"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_LMG",
+                  "ticketCount": 1,
+                  "totalTickets": 66,
+                  "probability": 0.015151515151515152,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_GOVT_ENFORCER",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_COMMANDO_PISTOL, STR_RIFLE, STR_BATTLE_RIFLE, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_CAWS, STR_SNIPER_RIFLE, STR_SCOUT_RIFLE, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_UAC_SHOTGUN, STR_GRENADE_LAUNCHER, STR_LACC, STR_MINIGUN, STR_HEAVY_CANNON, STR_RAIDER_SUBCONTRACTING, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_RIMRIDERS, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_162, STR_PINUP_164, STR_VIP_009"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_GOVT_ENFORCER",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_GOVT_ENFORCER",
+                "phase": "after-source",
+                "choices": [
+                  "STR_COMMANDO_PISTOL",
+                  "STR_RIFLE",
+                  "STR_BATTLE_RIFLE",
+                  "STR_SHOTGUN",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_CAWS",
+                  "STR_SNIPER_RIFLE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_UAC_CARBINE",
+                  "STR_UAC_RIFLE",
+                  "STR_UAC_SHOTGUN",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_LACC",
+                  "STR_MINIGUN",
+                  "STR_HEAVY_CANNON",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "PILLBOX_ARMOR",
+                  "FIELD_GUN_ARMOR",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_RIMRIDERS",
+                  "STR_PINUP_003",
+                  "STR_PINUP_006",
+                  "STR_PINUP_009",
+                  "STR_PINUP_016",
+                  "STR_PINUP_020",
+                  "STR_PINUP_023",
+                  "STR_PINUP_028",
+                  "STR_PINUP_033",
+                  "STR_PINUP_039",
+                  "STR_PINUP_040",
+                  "STR_PINUP_044",
+                  "STR_PINUP_046",
+                  "STR_PINUP_047",
+                  "STR_PINUP_056",
+                  "STR_PINUP_062",
+                  "STR_PINUP_066",
+                  "STR_PINUP_071",
+                  "STR_PINUP_078",
+                  "STR_PINUP_079",
+                  "STR_PINUP_080",
+                  "STR_PINUP_083",
+                  "STR_PINUP_085",
+                  "STR_PINUP_095",
+                  "STR_PINUP_102",
+                  "STR_PINUP_100",
+                  "STR_PINUP_104",
+                  "STR_PINUP_105",
+                  "STR_PINUP_106",
+                  "STR_PINUP_122",
+                  "STR_PINUP_126",
+                  "STR_PINUP_130",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_162",
+                  "STR_PINUP_164",
+                  "STR_VIP_009"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_COMMANDO_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BATTLE_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CAWS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SCOUT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_CARBINE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LACC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MINIGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HEAVY_CANNON",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "PILLBOX_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "FIELD_GUN_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_003",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_009",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_016",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_020",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_023",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_028",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_033",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_039",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_040",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_044",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_046",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_047",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_056",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_062",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_066",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_071",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_078",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_079",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_080",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_083",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_085",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_095",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_102",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_100",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_104",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_105",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_106",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_126",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_162",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_GOVT_ENFORCER",
+              "research": "STR_MINIGUN",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_CANNON_PREQ",
+                "STR_MINIGUN",
+                "STR_MINIGUN_PLUS"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_MINIGUN_PLUS ← STR_MINIGUN",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_CANNON_PREQ ← STR_MINIGUN_PLUS",
+                "무료 연구 무작위 선택 STR_MINIGUN을 가정 · 추첨권 1/59"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_MINIGUN",
+                "method": "free",
+                "source": "STR_GOVT_ENFORCER",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_MINIGUN_PLUS",
+                  "STR_HEAVY_WEAPONS_SUMMARY"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_MINIGUN",
+                  "ticketCount": 1,
+                  "totalTickets": 59,
+                  "probability": 0.01694915254237288,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_MINIGUN_PLUS",
+                "method": "auto-zero",
+                "source": "STR_MINIGUN",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_AMMO_MANUFACTURING_2_PREQ"
+                ],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_CHAINGUN",
+                    "STR_MINIGUN"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_MINIGUN"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_MINIGUN"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_CANNON_PREQ",
+                "method": "auto-zero",
+                "source": "STR_MINIGUN_PLUS",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_AUTO_CANNON_PLUS",
+                    "STR_MINIGUN_PLUS"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_MINIGUN_PLUS"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_HUMAN_FATMAN",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_GERMANY, STR_NCR, STR_CHINA, STR_USA, STR_BRAZIL, STR_AUSTRALIA, STR_RUSSIA, STR_FRANCE, STR_JAPAN, STR_INDIA, STR_NIGERIA, STR_INDONESIA, STR_UK, STR_LATIN_EMPIRE, STR_SPAIN, STR_VENEZUELA, STR_SOUTH_AFRICA, STR_CHILE, STR_TURAN, STR_KALTES_KLARES, STR_FUNGO, STR_SAFE, STR_RING, STR_YELLOW_GEM, STR_BLUE_GEM, STR_MUTANT_EGG, STR_NUBIRAN, STR_DEEP_ONE, STR_VESSEL_POL_PATROL, STR_SENSOVISION, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_144, STR_PINUP_163"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_HUMAN_FATMAN",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_HUMAN_FATMAN",
+                "phase": "after-source",
+                "choices": [
+                  "STR_GERMANY",
+                  "STR_NCR",
+                  "STR_CHINA",
+                  "STR_USA",
+                  "STR_BRAZIL",
+                  "STR_AUSTRALIA",
+                  "STR_RUSSIA",
+                  "STR_FRANCE",
+                  "STR_JAPAN",
+                  "STR_INDIA",
+                  "STR_NIGERIA",
+                  "STR_INDONESIA",
+                  "STR_UK",
+                  "STR_LATIN_EMPIRE",
+                  "STR_SPAIN",
+                  "STR_VENEZUELA",
+                  "STR_SOUTH_AFRICA",
+                  "STR_CHILE",
+                  "STR_TURAN",
+                  "STR_KALTES_KLARES",
+                  "STR_FUNGO",
+                  "STR_SAFE",
+                  "STR_RING",
+                  "STR_YELLOW_GEM",
+                  "STR_BLUE_GEM",
+                  "STR_MUTANT_EGG",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_SENSOVISION",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_144",
+                  "STR_PINUP_163"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_GERMANY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NCR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHINA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_USA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BRAZIL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AUSTRALIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RUSSIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FRANCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JAPAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INDIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NIGERIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INDONESIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UK",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LATIN_EMPIRE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPAIN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VENEZUELA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SOUTH_AFRICA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHILE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TURAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_KALTES_KLARES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FUNGO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SAFE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_YELLOW_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BLUE_GEM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MUTANT_EGG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SENSOVISION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_144",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_163",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_HUMAN_FATMAN",
+              "research": "STR_MUTANT_EGG",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_MUTANT_EGG"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_MUTANT_EGG을 가정 · 추첨권 1/35"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_MUTANT_EGG",
+                "method": "free",
+                "source": "STR_HUMAN_FATMAN",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_MUTANT_EGG",
+                  "ticketCount": 1,
+                  "totalTickets": 35,
+                  "probability": 0.02857142857142857,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_RCF_TROOPER",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_RIFLE_M16, STR_SNIPER_RIFLE, STR_GRENADE_LAUNCHER, STR_RECOILLESS_RIFLE, STR_INFANTRY_LASER, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_RCF_TROOPER",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_RCF_TROOPER",
+                "phase": "after-source",
+                "choices": [
+                  "STR_RIFLE_M16",
+                  "STR_SNIPER_RIFLE",
+                  "STR_GRENADE_LAUNCHER",
+                  "STR_RECOILLESS_RIFLE",
+                  "STR_INFANTRY_LASER",
+                  "PILLBOX_ARMOR",
+                  "FIELD_GUN_ARMOR",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_003",
+                  "STR_PINUP_006",
+                  "STR_PINUP_009",
+                  "STR_PINUP_016",
+                  "STR_PINUP_020",
+                  "STR_PINUP_023",
+                  "STR_PINUP_028",
+                  "STR_PINUP_033",
+                  "STR_PINUP_039",
+                  "STR_PINUP_040",
+                  "STR_PINUP_044",
+                  "STR_PINUP_046",
+                  "STR_PINUP_047",
+                  "STR_PINUP_056",
+                  "STR_PINUP_062",
+                  "STR_PINUP_066",
+                  "STR_PINUP_071",
+                  "STR_PINUP_078",
+                  "STR_PINUP_079",
+                  "STR_PINUP_080",
+                  "STR_PINUP_083",
+                  "STR_PINUP_085",
+                  "STR_PINUP_095",
+                  "STR_PINUP_102",
+                  "STR_PINUP_100",
+                  "STR_PINUP_104",
+                  "STR_PINUP_105",
+                  "STR_PINUP_106",
+                  "STR_PINUP_122",
+                  "STR_PINUP_126",
+                  "STR_PINUP_130",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_RIFLE_M16",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_GRENADE_LAUNCHER",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_RECOILLESS_RIFLE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_INFANTRY_LASER",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "PILLBOX_ARMOR",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "FIELD_GUN_ARMOR",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_003",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_006",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_009",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_016",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_020",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_023",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_028",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_033",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_039",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_040",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_044",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_046",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_047",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_056",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_062",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_066",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_071",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_078",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_079",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_080",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_083",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_085",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_095",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_102",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_100",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_104",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_105",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_106",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_126",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_130",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": "STR_CANADA"
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": "STR_CANADA"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_RCF_TROOPER",
+              "research": "STR_RECOILLESS_RIFLE",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_RECOILLESS_RIFLE"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_RECOILLESS_RIFLE을 가정 · 추첨권 1/43"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_RECOILLESS_RIFLE",
+                "method": "free",
+                "source": "STR_RCF_TROOPER",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_HEAVY_WEAPONS_SUMMARY"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_RECOILLESS_RIFLE",
+                  "ticketCount": 1,
+                  "totalTickets": 43,
+                  "probability": 0.023255813953488372,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": false,
+                  "guards": [
+                    "STR_CANADA"
+                  ],
+                  "phase": "after-source"
+                }
+              }
+            ]
           }
         ],
-        "moduleBlobs": {
-          "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
-          "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
-          "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
-          "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
-          "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
-          "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
-          "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
-          "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
-          "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
-          "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
-          "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
-          "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
-          "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
-          "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
-          "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
-        },
-        "restoreMode": "serialized-world-and-chronology; same source and all module blobs matched; existing forward-core append from saved snapshots; full prefix not replayed this batch",
+        "restoreMode": "replay exact ledger with current engine; snapshot is diagnostic only",
         "actualGameCertified": false
+      },
+      "cloudAttempts": {
+        "baseActions": 527,
+        "targets": {
+          "STR_DOCTOR_X_KNIGHT_60": {
+            "tries": 1,
+            "lastBase": 507,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_KNIGHT_60",
+            "accepted": false
+          },
+          "STR_ZAN_01": {
+            "tries": 1,
+            "lastBase": 507,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_ZAN_01",
+            "accepted": false
+          },
+          "STR_14MM_CHAINGUN": {
+            "tries": 1,
+            "lastBase": 507,
+            "stateTries": 1,
+            "reason": "replayed-partial-goal-progress",
+            "accepted": true
+          },
+          "STR_ACADEMY_COM_KNOWHOW": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+            "accepted": false
+          },
+          "STR_ACADEMY_MED_KNOWHOW": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+            "accepted": false
+          },
+          "STR_ACADEMY_NURSE": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_ACADEMY_NURSE",
+            "accepted": false
+          },
+          "STR_ACADEMY_THRALL": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_ACADEMY_THRALL",
+            "accepted": false
+          },
+          "STR_AQUAMAN_CORPSE": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+            "accepted": false
+          },
+          "STR_AQUATOID_MEDIC": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_AQUATOID_MEDIC",
+            "accepted": false
+          },
+          "STR_ATG_RIFLE": {
+            "tries": 1,
+            "lastBase": 511,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_AUTO_CANNON": {
+            "tries": 1,
+            "lastBase": 514,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_BANDIT_GHOUL": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS",
+            "accepted": false
+          },
+          "STR_BANDIT_GHOUL_SCI": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BANDIT_GHOUL_SCI",
+            "accepted": false
+          },
+          "STR_BANDIT_PMC": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BANDIT_PMC",
+            "accepted": false
+          },
+          "STR_BEASTMASTER_TERRORIST": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_BOOK_OF_SERMONS": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOOK_OF_SERMONS",
+            "accepted": false
+          },
+          "STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
+            "accepted": false
+          },
+          "STR_BUGEYE_VICTIM": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BUGEYE_VICTIM",
+            "accepted": false
+          },
+          "STR_CANNONS_MANUFACTURING_1": {
+            "tries": 1,
+            "lastBase": 516,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_CAPTAINS_RANK_03": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
+            "accepted": false
+          },
+          "STR_CAPTAINS_RANK_04": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+            "accepted": false
+          },
+          "STR_CAPTAINS_RANK_06": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+            "accepted": false
+          },
+          "STR_CHAINGUN": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+            "accepted": false
+          },
+          "STR_CHURCH_CORPSE": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_SHADOW_ORB_BLUE",
+            "accepted": false
+          },
+          "STR_CHURCH_ELITE": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+            "accepted": false
+          },
+          "STR_CHURCH_LEADER": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_CHURCH_MAIDEN": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_MAIDEN",
+            "accepted": false
+          },
+          "STR_CHURCH_MATRON": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+            "accepted": false
+          },
+          "STR_CHURCH_NAVIGATOR": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_NAVIGATOR",
+            "accepted": false
+          },
+          "STR_CHURCH_PRIEST": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_PRIEST",
+            "accepted": false
+          },
+          "STR_CHURCH_SOLDIER": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_SOLDIER",
+            "accepted": false
+          },
+          "STR_CODEX_GRAY": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_CODEX_GRAY",
+            "accepted": false
+          },
+          "STR_CODEX_GREEN": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_CODEX_GREEN",
+            "accepted": false
+          },
+          "STR_CODEX_RED": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_CODEX_RED",
+            "accepted": false
+          },
+          "STR_DEEP_ONE_9_CORPSE_BATTLE": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_DEEP_ONE_9_CORPSE_BATTLE",
+            "accepted": false
+          },
+          "STR_DEEP_ONE_CORPSE": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_JUNGLE_GAL",
+            "accepted": false
+          },
+          "STR_DUMBASS_MINOTAUR_DEFEATED": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_DUMBASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_DUMBASS",
+            "accepted": false
+          },
+          "STR_ERIDIAN_LEADER": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_ERIDIAN_LEADER",
+            "accepted": false
+          },
+          "STR_EVENT_001": {
+            "tries": 1,
+            "lastBase": 517,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_EXPERIMENT_VICTIM": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_EXPERIMENT_VICTIM",
+            "accepted": false
+          },
+          "STR_GDX_053": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
+            "accepted": false
+          },
+          "STR_GDX_129": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "STR_NAZI_BLACK_KNIGHT: 아이템 필요: STR_DOCTOR_X_A60",
+            "accepted": false
+          },
+          "STR_GDX_LAB": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_GDX_LAB_BLUEPRINT",
+            "accepted": false
+          },
+          "STR_GRAV_CORPSE": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_GUILD_ENGINEER": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_GUILD_EXTERMINATOR": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_GUILD_EXTERMINATOR",
+            "accepted": false
+          },
+          "STR_GUILD_GUARD": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_GUILD_GUARD",
+            "accepted": false
+          },
+          "STR_GUILD_LEADER": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_GUILD_NAVIGATOR": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_GUILD_NAVIGATOR",
+            "accepted": false
+          },
+          "STR_GUILD_PILOT": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_GUILD_SHIP_OFFICER": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_GUILD_SHIP_OFFICER",
+            "accepted": false
+          },
+          "STR_GUILD_SPACE_TECH": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_GUILD_SPACEMAN": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_GUILD_TEAM_LEADER": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_GUILD_TEAM_LEADER",
+            "accepted": false
+          },
+          "STR_HARPOON": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_HARPOON",
+            "accepted": false
+          },
+          "STR_HMG": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "externalInputs: forbidden-new-action:externalInputs",
+            "accepted": false
+          },
+          "STR_HUMAN_POWER_ARMOR": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_HUMAN_SOLDIER_COMMANDO": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_HUMAN_SOLDIER_COMMANDO",
+            "accepted": false
+          },
+          "STR_HYDRA_LASER": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_KEYCARD_YELLOW": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_LMG": {
+            "tries": 1,
+            "lastBase": 519,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_MAIDEN_VICTIM": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_MAIDEN_VICTIM",
+            "accepted": false
+          },
+          "STR_MARS_TUNNELS": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+            "accepted": false
+          },
+          "STR_MARSEC_BODYGUARD": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_MARSEC_MARINE": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_MARSEC_MI": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_MARSEC_MI",
+            "accepted": false
+          },
+          "STR_MARSEC_SECURITY": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_SECURITY",
+            "accepted": false
+          },
+          "STR_MARSEC_TROOPER": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_MARSEC_TROOPER",
+            "accepted": false
+          },
+          "STR_MEGAPOL_APEMAN": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "배타 연구 조건 충돌: STR_MEGAPOL_APEMAN",
+            "accepted": false
+          },
+          "STR_MEGAPOL_DETECTIVE": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_MEGAPOL_DETECTIVE",
+            "accepted": false
+          },
+          "STR_MEGAPOL_ENFORCER": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "배타 연구 조건 충돌: STR_MEGAPOL_ENFORCER",
+            "accepted": false
+          },
+          "STR_MINIGUN": {
+            "tries": 1,
+            "lastBase": 521,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_MUTANT_EGG": {
+            "tries": 1,
+            "lastBase": 523,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_MUTANT_MG": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+            "accepted": false
+          },
+          "STR_MUTON_HEAVY": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+            "accepted": false
+          },
+          "STR_MUTON_NAVIGATOR": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+            "accepted": false
+          },
+          "STR_MUTON_SOLDIER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_NAZI_KKK": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_NAZI_KKK",
+            "accepted": false
+          },
+          "STR_NAZI_LEADER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_NAZI_SOLDIER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_NAZI_SOLDIER",
+            "accepted": false
+          },
+          "STR_NAZI_SS": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_NAZI_STORMTROOPER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+            "accepted": false
+          },
+          "STR_NAZI_SUPERSOLDIER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_CODE_NAZI",
+            "accepted": false
+          },
+          "STR_NEWSPAPER_007": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+            "accepted": false
+          },
+          "STR_NINJA_MEDIC": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_DATING_SAYA",
+            "accepted": false
+          },
+          "STR_OSIRON_LAD": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_OSIRON_LAD",
+            "accepted": false
+          },
+          "STR_QUEEN_SAVAGE": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_QUEEN_SAVAGE",
+            "accepted": false
+          },
+          "STR_RAIDER_BOSS": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+            "accepted": false
+          },
+          "STR_RAIDER_BUZZARD": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_BUZZARD",
+            "accepted": false
+          },
+          "STR_RAIDER_FIREBAT": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_RAIDER_FLAME_GUARD": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_RAIDER_FLAME_GUARD",
+            "accepted": false
+          },
+          "STR_RAIDER_HUMONGOUS": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_HUMONGOUS",
+            "accepted": false
+          },
+          "STR_RAIDER_MISTRESS": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
+            "accepted": false
+          },
+          "STR_RAIDER_MUDDER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_RAIDER_MUDDER",
+            "accepted": false
+          },
+          "STR_RAIDER_SCOUT": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_SCOUT",
+            "accepted": false
+          },
+          "STR_RAIDER_SLUDGEBRINGER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "accepted": false
+          },
+          "STR_RAIDER_SLUDGER": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_RAIDER_SLUDGER",
+            "accepted": false
+          },
+          "STR_RAIDER_THUG": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_THUG",
+            "accepted": false
+          },
+          "STR_RECOILLESS_RIFLE": {
+            "tries": 1,
+            "lastBase": 525,
+            "stateTries": 1,
+            "reason": "replayed",
+            "accepted": true
+          },
+          "STR_RET_COMMANDO": {
+            "tries": 1,
+            "lastBase": 527,
+            "stateTries": 1,
+            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_HYBRID_PATH",
+            "accepted": false
+          }
+        }
       }
     }
   }
