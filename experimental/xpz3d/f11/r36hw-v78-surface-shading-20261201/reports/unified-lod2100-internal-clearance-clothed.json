@@ -1,0 +1,124 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_INTERNAL_CLEARANCE_CLOTHED.glb",
+  "outputGitBlob": "2f4f3573b4ca1d8a0e3efddaf98b098bb32a1c37",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_FACE_RELIEF_CLOTHED.glb",
+  "sourceGitBlob": "3e3d06062f0ffa9463744d9568f4e4486128ecd9",
+  "sourceBytes": 199532,
+  "bytes": 199548,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "animations": 0,
+  "headProperIntersectionPairsBefore": 112,
+  "headProperIntersectionPairsAfter": 89,
+  "affectedPairsBefore": 59,
+  "affectedPairsAfter": 36,
+  "newProperIntersectionPairs": [],
+  "categoriesBefore": {
+    "outerFace/rightSocket": 17,
+    "outerFace/hair": 14,
+    "outerFace/eyes": 2,
+    "outerFace/leftSocket": 15,
+    "mouthCavity/mouthDetail": 23,
+    "rightSocket/hair": 4,
+    "hair/hair": 37
+  },
+  "categoriesAfter": {
+    "outerFace/rightSocket": 17,
+    "outerFace/hair": 14,
+    "outerFace/eyes": 2,
+    "outerFace/leftSocket": 15,
+    "rightSocket/hair": 4,
+    "hair/hair": 37
+  },
+  "mouthStoredVertices": [
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "mouthDepthShift": 0.03,
+  "mouthIntersectionsRemoved": 23,
+  "eyeFreeVertices": [
+    88,
+    89,
+    90,
+    92,
+    100
+  ],
+  "eyeChanges": [],
+  "normalCount": 0,
+  "projectionScale": 900,
+  "projection": [
+    {
+      "angleDegrees": 0,
+      "eyePixels": 539,
+      "labelDiff": 0,
+      "triangleDiff": 0,
+      "lostEye": 0,
+      "gainedEye": 0,
+      "foregroundIoU": 1
+    },
+    {
+      "angleDegrees": 45,
+      "eyePixels": 384,
+      "labelDiff": 0,
+      "triangleDiff": 0,
+      "lostEye": 0,
+      "gainedEye": 0,
+      "foregroundIoU": 1
+    },
+    {
+      "angleDegrees": -45,
+      "eyePixels": 371,
+      "labelDiff": 0,
+      "triangleDiff": 0,
+      "lostEye": 0,
+      "gainedEye": 0,
+      "foregroundIoU": 1
+    },
+    {
+      "angleDegrees": 90,
+      "eyePixels": 45,
+      "labelDiff": 0,
+      "triangleDiff": 0,
+      "lostEye": 0,
+      "gainedEye": 0,
+      "foregroundIoU": 1
+    },
+    {
+      "angleDegrees": -90,
+      "eyePixels": 24,
+      "labelDiff": 0,
+      "triangleDiff": 0,
+      "lostEye": 0,
+      "gainedEye": 0,
+      "foregroundIoU": 1
+    }
+  ],
+  "unchangedBufferViews": 18,
+  "changedBufferViews": [
+    0
+  ],
+  "externalGeometryUnchanged": true,
+  "allUVIndicesWeightsTexturesRigUnchanged": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "The mouth cavity is a separate internal shell translated rigidly by +0.03 along the depth axis. This removes 23 proper crossing pairs with the mouth detail shell, not every possible intersection in the model.",
+    "The intersection test excludes coplanar contacts, boundary contacts and triangle pairs sharing a quantized position. It covers the 340-triangle head/skin primitive, not the garment or animation.",
+    "Five unskinned orthographic depth projections show identical visible triangle IDs at 900 pixels/model unit; this is not a textured or posed render.",
+    "The candidate eye-socket adjustments did not meet the combined intersection and visibility constraints, so all socket positions were retained.",
+    "The 89 remaining detected pairs include hair overlaps and eye-socket intersections. The previous static variant remains available."
+  ]
+}
