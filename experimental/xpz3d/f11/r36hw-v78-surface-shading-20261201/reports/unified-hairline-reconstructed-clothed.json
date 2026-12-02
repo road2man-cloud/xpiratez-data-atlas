@@ -1,0 +1,319 @@
+{
+  "output": "F11_V25_V78_UNIFIED_HAIRLINE_RECONSTRUCTED_CLOTHED.glb",
+  "outputGitBlob": "877a750b1ca293766a92caaf71443ede8bb87568",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_HAIR_TOPOLOGY_CLOTHED.glb",
+  "sourceGitBlob": "bd63d4b24a17d26773f8fb59ce0e5e69d8f57f91",
+  "sourceBytes": 199400,
+  "bytes": 199552,
+  "trianglesBefore": 2100,
+  "triangles": 2102,
+  "storedVerticesBefore": 1466,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "sourceTriangle": 256,
+  "sourceTriangleVertices": [
+    196,
+    199,
+    198
+  ],
+  "sourcePartners": [
+    12,
+    15,
+    18,
+    20,
+    29,
+    30,
+    34,
+    35,
+    37,
+    59,
+    104,
+    105,
+    110,
+    113
+  ],
+  "remainingPatchPartners": [
+    18,
+    20,
+    34,
+    59
+  ],
+  "removedPatchPartners": [
+    12,
+    15,
+    29,
+    30,
+    35,
+    37,
+    104,
+    105,
+    110,
+    113
+  ],
+  "newPatchPartners": [],
+  "headProperIntersectionPairsBefore": 75,
+  "headProperIntersectionPairsAfter": 65,
+  "subdivisionFractions": [
+    0.2,
+    0.55
+  ],
+  "offsetsXY": [
+    [
+      0.036,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "newPositions": [
+    [
+      0.07507474720478058,
+      -0.051481448113918304,
+      1.7578221559524536
+    ],
+    [
+      0.09147105365991592,
+      -0.02739775739610195,
+      1.6623890399932861
+    ]
+  ],
+  "replacementTriangles": [
+    [
+      196,
+      316,
+      198
+    ],
+    [
+      316,
+      317,
+      198
+    ],
+    [
+      317,
+      199,
+      198
+    ]
+  ],
+  "patchNormalMinDot": 0.9195695411339878,
+  "minAreaRelativeToOriginal": 0.1294479988699801,
+  "headWeldedBoundaryBefore": 78,
+  "headWeldedBoundaryAfter": 80,
+  "oldBoundaryReplacedWithChain": true,
+  "nonManifoldBefore": 0,
+  "nonManifoldAfter": 0,
+  "badWindingBefore": 0,
+  "badWindingAfter": 0,
+  "spriteProfileSource": "reports/sprite-head-profile.json",
+  "spriteProjection": {
+    "width": 23,
+    "height": 20,
+    "pixelsPerModelUnit": 52.5,
+    "xCenter": 11,
+    "zTop": 1.9762877225875854
+  },
+  "spriteBefore": {
+    "hairIoU": 0.7521367521367521,
+    "faceIoU": 0.8333333333333334,
+    "foregroundIoU": 0.8488745980707395,
+    "labelMismatchPixels": 60
+  },
+  "spriteAfter": {
+    "hairIoU": 0.7510729613733905,
+    "faceIoU": 0.8351648351648352,
+    "foregroundIoU": 0.8488745980707395,
+    "labelMismatchPixels": 60
+  },
+  "projectionPixelsPerModelUnit": 950,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "labelDiff": 964,
+      "triDiff": 1105,
+      "eyeCount": 599,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.968797540055025,
+      "hairIoU": 0.9865231371452537,
+      "depthRMSE": 0.0062214149532413944,
+      "foregroundPixels": 102060
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "labelDiff": 1011,
+      "triDiff": 1011,
+      "eyeCount": 412,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9574064711830131,
+      "hairIoU": 0.9857138819805562,
+      "depthRMSE": 0.001444729997538909,
+      "foregroundPixels": 93905
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "labelDiff": 148,
+      "triDiff": 339,
+      "eyeCount": 427,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9944277108433734,
+      "hairIoU": 0.9976649521946294,
+      "depthRMSE": 0.004997584983261742,
+      "foregroundPixels": 90221
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "labelDiff": 0,
+      "triDiff": 0,
+      "eyeCount": 26,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 1,
+      "hairIoU": 1,
+      "depthRMSE": 0,
+      "foregroundPixels": 76333
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "labelDiff": 2,
+      "triDiff": 2,
+      "eyeCount": 50,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9998303071440693,
+      "hairIoU": 0.9999689917673142,
+      "depthRMSE": 0.0009704677268708544,
+      "foregroundPixels": 76333
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "labelDiff": 0,
+      "triDiff": 0,
+      "eyeCount": 0,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 1,
+      "hairIoU": 1,
+      "depthRMSE": 3.7110028735380456e-11,
+      "foregroundPixels": 102060
+    },
+    {
+      "yaw": 0,
+      "elevation": 35,
+      "labelDiff": 803,
+      "triDiff": 803,
+      "eyeCount": 389,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 0.9981404958677685,
+      "faceIoU": 0.9707666347425549,
+      "hairIoU": 0.9877301550920621,
+      "depthRMSE": 0.0015854130924386099,
+      "foregroundPixels": 87120
+    },
+    {
+      "yaw": 0,
+      "elevation": -35,
+      "labelDiff": 845,
+      "triDiff": 981,
+      "eyeCount": 561,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9741439980416756,
+      "hairIoU": 0.9876148738769109,
+      "depthRMSE": 0.0078752894573556,
+      "foregroundPixels": 100624
+    },
+    {
+      "yaw": 45,
+      "elevation": 35,
+      "labelDiff": 670,
+      "triDiff": 670,
+      "eyeCount": 240,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9611368909512761,
+      "hairIoU": 0.9901990901244861,
+      "depthRMSE": 0.001864557205059405,
+      "foregroundPixels": 85171
+    },
+    {
+      "yaw": -45,
+      "elevation": 35,
+      "labelDiff": 108,
+      "triDiff": 121,
+      "eyeCount": 252,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 0.9944000829617339,
+      "hairIoU": 0.998420937203012,
+      "depthRMSE": 0.0019262410057934243,
+      "foregroundPixels": 87825
+    },
+    {
+      "yaw": 90,
+      "elevation": 35,
+      "labelDiff": 0,
+      "triDiff": 0,
+      "eyeCount": 0,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 1,
+      "hairIoU": 1,
+      "depthRMSE": 0,
+      "foregroundPixels": 75499
+    },
+    {
+      "yaw": -90,
+      "elevation": 35,
+      "labelDiff": 0,
+      "triDiff": 0,
+      "eyeCount": 43,
+      "eyesLost": 0,
+      "eyesGained": 0,
+      "foregroundIoU": 1,
+      "faceIoU": 1,
+      "hairIoU": 1,
+      "depthRMSE": 0,
+      "foregroundPixels": 83409
+    }
+  ],
+  "untouchedBufferViews": 12,
+  "existingVertexAttributesPreserved": true,
+  "normalMethod": "normalized linear interpolation of existing endpoint normals",
+  "search": {
+    "firstStrictPassAccepted": 0,
+    "secondGeometricCandidatesTested": 1538,
+    "eligible": 564
+  },
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Existing open hairline edge is replaced by a chain of three edges, not a new boundary hole. The numerical edge count increases by two.",
+    "This is a hairline remesh, not a watertight union of scalp and locks. 65 proper crossing pairs remain.",
+    "The preferred conservative compromise removes ten crossings; zero-crossing patch alternatives exceeded the appearance constraints. Front face-class IoU versus the previous model is 0.968798, hair-class IoU 0.986523; the original sprite crop comparison shows unchanged foreground IoU and total mismatch count but slightly lower hair IoU.",
+    "The projection is an unskinned, untextured sampled mask, not an actual game render. Texture interpolation and appearance on the changed triangles may differ; prior candidate retained.",
+    "The triangle budget is intentionally increased by two rather than altering the garment. S2 compatibility remains untested."
+  ]
+}
