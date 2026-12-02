@@ -6765,6 +6765,639 @@
           "pendingFree": false,
           "frontierCounts": {},
           "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"research\",\"source\":\"STR_SCHOOLING_1\",\"sourceIndex\":60,\"receiptKey\":\"research:STR_SCHOOLING_1\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "research",
+                "source": "STR_SCHOOLING_1",
+                "sourceIndex": 60,
+                "receiptKey": "research:STR_SCHOOLING_1",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 113
+            }
+          ]
+        },
+        {
+          "id": 113,
+          "parent": 112,
+          "depth": 114,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "research",
+            "source": "STR_SCHOOLING_1",
+            "sourceIndex": 60,
+            "receiptKey": "research:STR_SCHOOLING_1",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_SCHOOLING_1의 색인된 고정 아이템 보상: STR_DATA_DISK ×1",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 195,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"research\",\"source\":\"STR_INSPECT_MACHINERY\",\"sourceIndex\":63,\"receiptKey\":\"research:STR_INSPECT_MACHINERY\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "research",
+                "source": "STR_INSPECT_MACHINERY",
+                "sourceIndex": 63,
+                "receiptKey": "research:STR_INSPECT_MACHINERY",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 114
+            }
+          ]
+        },
+        {
+          "id": 114,
+          "parent": 113,
+          "depth": 115,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "research",
+            "source": "STR_INSPECT_MACHINERY",
+            "sourceIndex": 63,
+            "receiptKey": "research:STR_INSPECT_MACHINERY",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_INSPECT_MACHINERY의 색인된 고정 아이템 보상: STR_CIGS ×1",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 195,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"research\",\"source\":\"STR_CONTACT_SCAVENGERS\",\"sourceIndex\":83,\"receiptKey\":\"research:STR_CONTACT_SCAVENGERS\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "research",
+                "source": "STR_CONTACT_SCAVENGERS",
+                "sourceIndex": 83,
+                "receiptKey": "research:STR_CONTACT_SCAVENGERS",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 115
+            }
+          ]
+        },
+        {
+          "id": 115,
+          "parent": 114,
+          "depth": 116,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "research",
+            "source": "STR_CONTACT_SCAVENGERS",
+            "sourceIndex": 83,
+            "receiptKey": "research:STR_CONTACT_SCAVENGERS",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_CONTACT_SCAVENGERS의 색인된 고정 아이템 보상: STR_SCAVENGER_OUTFIT ×1",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 195,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_SCAVENGER_OUTFIT\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_SCAVENGER_OUTFIT"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 116
+            }
+          ]
+        },
+        {
+          "id": 116,
+          "parent": 115,
+          "depth": 117,
+          "step": {
+            "type": "research",
+            "id": "STR_SCAVENGER_OUTFIT"
+          },
+          "trace": {
+            "added": [
+              "STR_SCAVENGER_OUTFIT"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 196,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_REVOLUTIONARY_REINFORCEMENTS\",\"script\":\"STR_REVOLUTIONARY_REINFORCEMENTS_A\",\"research\":\"STR_DURASUIT\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_REVOLUTIONARY_REINFORCEMENTS",
+                "script": "STR_REVOLUTIONARY_REINFORCEMENTS_A",
+                "research": "STR_DURASUIT",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 117
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "parent": 116,
+          "depth": 118,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_REVOLUTIONARY_REINFORCEMENTS",
+            "script": "STR_REVOLUTIONARY_REINFORCEMENTS_A",
+            "research": "STR_DURASUIT",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_DURASUIT"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 25%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 197,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"event\",\"source\":\"STR_REVOLUTIONARY_REINFORCEMENTS\",\"sourceIndex\":118,\"script\":\"STR_REVOLUTIONARY_REINFORCEMENTS_A\",\"receiptKey\":\"event:STR_REVOLUTIONARY_REINFORCEMENTS\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "event",
+                "source": "STR_REVOLUTIONARY_REINFORCEMENTS",
+                "sourceIndex": 118,
+                "script": "STR_REVOLUTIONARY_REINFORCEMENTS_A",
+                "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 118
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "parent": 117,
+          "depth": 119,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_REINFORCEMENTS",
+            "sourceIndex": 118,
+            "script": "STR_REVOLUTIONARY_REINFORCEMENTS_A",
+            "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_REVOLUTIONARY_REINFORCEMENTS의 색인된 고정 아이템 보상: STR_REVOLUTIONARY_GIRL ×5, STR_LOOTBOX_PREPPER ×1",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 197,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"research\",\"id\":\"STR_LOOTBOX_PREPPER\"}",
+              "step": {
+                "type": "research",
+                "id": "STR_LOOTBOX_PREPPER"
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 119
+            }
+          ]
+        },
+        {
+          "id": 119,
+          "parent": 118,
+          "depth": 120,
+          "step": {
+            "type": "research",
+            "id": "STR_LOOTBOX_PREPPER"
+          },
+          "trace": {
+            "added": [
+              "STR_LOOTBOX_PREPPER"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": false,
+            "notes": []
+          },
+          "conditional": true,
+          "activeCount": 198,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_GOLD_AT_SEANS_NEW_FACES\",\"script\":\"STR_CAPTAIN_GOLD_EVENTS_1\",\"research\":\"STR_PEASANT_BONDAGE_GEAR_UC\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+                "research": "STR_PEASANT_BONDAGE_GEAR_UC",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 120
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "parent": 119,
+          "depth": 121,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+            "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+            "research": "STR_PEASANT_BONDAGE_GEAR_UC",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_PEASANT_BONDAGE_GEAR_UC"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 199,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"event\",\"source\":\"STR_GOLD_AT_SEANS_NEW_FACES\",\"sourceIndex\":121,\"script\":\"STR_CAPTAIN_GOLD_EVENTS_1\",\"receiptKey\":\"event:STR_GOLD_AT_SEANS_NEW_FACES\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "sourceIndex": 121,
+                "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+                "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 121
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "parent": 120,
+          "depth": 122,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+            "sourceIndex": 121,
+            "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+            "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_GOLD_AT_SEANS_NEW_FACES의 색인된 고정 아이템 보상: STR_GLAMOUR ×5",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 199,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_REVOLUTIONARY_SPEECH_THEBES\",\"script\":\"STR_PROPAGANDA_1\",\"research\":\"STR_THEBAN_ASSAULT_CLONE_LICENSE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_REVOLUTIONARY_SPEECH_THEBES",
+                "script": "STR_PROPAGANDA_1",
+                "research": "STR_THEBAN_ASSAULT_CLONE_LICENSE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 122
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "parent": 121,
+          "depth": 123,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_REVOLUTIONARY_SPEECH_THEBES",
+            "script": "STR_PROPAGANDA_1",
+            "research": "STR_THEBAN_ASSAULT_CLONE_LICENSE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_THEBAN_ASSAULT_CLONE_LICENSE"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 23%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 200,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"event\",\"source\":\"STR_REVOLUTIONARY_SPEECH_THEBES\",\"sourceIndex\":123,\"script\":\"STR_PROPAGANDA_1\",\"receiptKey\":\"event:STR_REVOLUTIONARY_SPEECH_THEBES\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "event",
+                "source": "STR_REVOLUTIONARY_SPEECH_THEBES",
+                "sourceIndex": 123,
+                "script": "STR_PROPAGANDA_1",
+                "receiptKey": "event:STR_REVOLUTIONARY_SPEECH_THEBES",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 123
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "parent": 122,
+          "depth": 124,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_SPEECH_THEBES",
+            "sourceIndex": 123,
+            "script": "STR_PROPAGANDA_1",
+            "receiptKey": "event:STR_REVOLUTIONARY_SPEECH_THEBES",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_REVOLUTIONARY_SPEECH_THEBES의 색인된 고정 아이템 보상: STR_THEBAN_ASSAULT_CLONE_LICENSE ×3",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 200,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"eventResearch\",\"event\":\"STR_REVOLUTIONARY_REINFORCEMENTS_3\",\"script\":\"STR_REVOLUTIONARY_REINFORCEMENTS_B\",\"research\":\"STR_WASTELAND_GIRL\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "eventResearch",
+                "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+                "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+                "research": "STR_WASTELAND_GIRL",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 124
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "parent": 123,
+          "depth": 125,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+            "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+            "research": "STR_WASTELAND_GIRL",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_WASTELAND_GIRL"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "실행 확률 40%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함",
+              "시설 보유 상태 미확인: STR_WAR_BARRACKS",
+              "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+              "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 201,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"collectItemReward\",\"sourceType\":\"event\",\"source\":\"STR_REVOLUTIONARY_REINFORCEMENTS_3\",\"sourceIndex\":125,\"script\":\"STR_REVOLUTIONARY_REINFORCEMENTS_B\",\"receiptKey\":\"event:STR_REVOLUTIONARY_REINFORCEMENTS_3\",\"assumeDelivery\":true}",
+              "step": {
+                "type": "collectItemReward",
+                "sourceType": "event",
+                "source": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+                "sourceIndex": 125,
+                "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+                "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS_3",
+                "assumeDelivery": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 125
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "parent": 124,
+          "depth": 126,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+            "sourceIndex": 125,
+            "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+            "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS_3",
+            "assumeDelivery": true
+          },
+          "trace": {
+            "added": [],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "원천 STR_REVOLUTIONARY_REINFORCEMENTS_3의 색인된 고정 아이템 보상: STR_WASTELAND_GIRL ×5, STR_LOOTBOX_PREPPER ×1",
+              "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 201,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
+          "choices": [
+            {
+              "key": "manual:{\"type\":\"missionResearch\",\"deployment\":\"STR_LOC_RATLING_VILLAGE\",\"script\":\"ratlingVillage\",\"research\":\"STR_LOC_RATLING_VILLAGE_DONE\",\"assumeOutcome\":true}",
+              "step": {
+                "type": "missionResearch",
+                "deployment": "STR_LOC_RATLING_VILLAGE",
+                "script": "ratlingVillage",
+                "research": "STR_LOC_RATLING_VILLAGE_DONE",
+                "assumeOutcome": true
+              },
+              "conditional": true,
+              "status": "produced",
+              "child": 126
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "parent": 125,
+          "depth": 127,
+          "step": {
+            "type": "missionResearch",
+            "deployment": "STR_LOC_RATLING_VILLAGE",
+            "script": "ratlingVillage",
+            "research": "STR_LOC_RATLING_VILLAGE_DONE",
+            "assumeOutcome": true
+          },
+          "trace": {
+            "added": [
+              "STR_LOC_RATLING_VILLAGE_DONE",
+              "STR_RATMEN_ANGRY"
+            ],
+            "removed": [],
+            "closed": [],
+            "reopened": [],
+            "conditional": true,
+            "notes": [
+              "X-Piratez v.o2 mission-success unlockedResearch: STR_LOC_RATLING_VILLAGE -> STR_LOC_RATLING_VILLAGE_DONE",
+              "임무 생성·승리 및 전투 시작 조건 실측 미검증",
+              "실행 확률 28%의 무작위 통과 필요",
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_RATMEN_ANGRY ← STR_LOC_RATLING_VILLAGE_DONE"
+            ]
+          },
+          "conditional": true,
+          "activeCount": 203,
+          "pendingFree": false,
+          "frontierCounts": {},
+          "newlyOpened": [],
           "choices": []
         }
       ],
@@ -6775,12 +7408,12 @@
   "summary": {
     "rootCandidates": 2,
     "producedRoots": 2,
-    "nodes": 154,
-    "distinctDiscovered": 246,
+    "nodes": 168,
+    "distinctDiscovered": 254,
     "independentTargets": 7,
     "captainReplayNodes": 26,
     "priestTrainingReplayNodes": 4,
-    "farmerReplayNodes": 113
+    "farmerReplayNodes": 127
   },
   "sourceResearchCount": 4654,
   "productionResults": [
@@ -6890,7 +7523,7 @@
       "reason": null
     }
   ],
-  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model. Farmer extension 3: starting extractor SHOP is explicitly assumed; infrastructure and available non-closing research replayed, not a completed career.",
+  "presentationNote": "Independent event reward witnesses. Actual event region, availability and RNG remain conditional. Reused STR_WAT_DO and its existing captain event prefix; only replayed actions with real forward-core traces were appended. Inactive targets are not counted as active acquisitions (including GOLD_UP if self-disabled). Conditional model, not actual gameplay certification. Priest training route: reuse priest prefix, assume South America tribal event and SURVIVAL award, complete bread-and-fishes training and resolve TRAININGS free award. All steps replayed in shared conditional forward model; no external item grant or native gameplay certification. Farmer recruitment witness replayed from STR_RECRUIT_PEASANTS in the same forward model; not a completed soldier career or native gameplay certification. Farmer extension: common forward replay from the existing settled farmer route; physical training and early equipment research, conditional and incomplete. Farmer extension 2: armor, pharmacy, supplies and basic education in the same replay model. Farmer extension 3: starting extractor SHOP is explicitly assumed; infrastructure and available non-closing research replayed, not a completed career. Farmer extension 4: indexed item receipt and eligible farmer-related conditional event/mission grants, deterministic free payouts and available research; no calendar or mission victory certification.",
   "captainReplay": {
     "sourceCommit": "108040a9878e9d42210b7d747f1c7a4be3b3f611",
     "candidateBlob": "e8266062b43be400d8a3f8804f600e52cec201d2",
@@ -7602,6 +8235,168 @@
     "blocked": [],
     "skipped": [],
     "selectionPolicy": "Initial operational extractor SHOP explicitly assumed, then planned candidate chain followed by directly available non-closing lab research, resolving only deterministic free research; no external items or unearned event grants.",
+    "deferred": [],
+    "actualGameCertified": false,
+    "exhaustive": false
+  },
+  "farmerExtension4": {
+    "sourceCommit": "c566f0359571b8be73fa3e08ecad44471bb36026",
+    "basePackBlob": "b62c341529aa16299eadaf50dc19519d9c464bc6",
+    "engineBlobs": {
+      "public/research-v2/forward/forward-core.js": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+      "public/soldiers/modern/item-only-event.js": "b15121de80096d73b0f5aeee7ee91abbfaa15ab9",
+      "public/soldiers/modern/event-chronology.js": "44978d69146ade080e1838ff4d23002a1ef4d105",
+      "public/soldiers/modern/origin-witness.js": "e7f5e4d508d448cd947ea1f882913f8881735739",
+      "public/soldiers/modern/specimen-supply.js": "67286351c4186f7e5b51ab2e4a975870f990e8f3",
+      "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+      "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "public/research-v2/forward/item-reward-replay.mjs": "19537084b6064907f7c5db665a30cb10718c5707",
+      "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    "dataBlobs": {
+      "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    "startNode": 112,
+    "terminalNode": 126,
+    "terminalResearch": "STR_LOC_RATLING_VILLAGE_DONE",
+    "selectionPolicy": "Indexed fixed research/event receipts with delivery assumption, then non-closing ready lab topics and farmer-related eligible event/mission grants; actual occurrence and mission victory remain assumed; deterministic free only; no new external item or function grants.",
+    "receipts": [
+      {
+        "source": "STR_SCHOOLING_1",
+        "items": {
+          "STR_DATA_DISK": 1
+        },
+        "index": 113
+      },
+      {
+        "source": "STR_INSPECT_MACHINERY",
+        "items": {
+          "STR_CIGS": 1
+        },
+        "index": 114
+      },
+      {
+        "source": "STR_CONTACT_SCAVENGERS",
+        "items": {
+          "STR_SCAVENGER_OUTFIT": 1
+        },
+        "index": 115
+      },
+      {
+        "source": "STR_REVOLUTIONARY_REINFORCEMENTS",
+        "items": {
+          "STR_REVOLUTIONARY_GIRL": 5,
+          "STR_LOOTBOX_PREPPER": 1
+        },
+        "index": 118
+      },
+      {
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "items": {
+          "STR_GLAMOUR": 5
+        },
+        "index": 121
+      },
+      {
+        "source": "STR_REVOLUTIONARY_SPEECH_THEBES",
+        "items": {
+          "STR_THEBAN_ASSAULT_CLONE_LICENSE": 3
+        },
+        "index": 123
+      },
+      {
+        "source": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+        "items": {
+          "STR_WASTELAND_GIRL": 5,
+          "STR_LOOTBOX_PREPPER": 1
+        },
+        "index": 125
+      }
+    ],
+    "grantActions": [
+      {
+        "id": "STR_DURASUIT",
+        "step": {
+          "type": "eventResearch",
+          "event": "STR_REVOLUTIONARY_REINFORCEMENTS",
+          "script": "STR_REVOLUTIONARY_REINFORCEMENTS_A",
+          "research": "STR_DURASUIT",
+          "assumeOutcome": true
+        },
+        "conditions": [
+          "실행 확률 25%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "newResearch": 1
+      },
+      {
+        "id": "STR_PEASANT_BONDAGE_GEAR_UC",
+        "step": {
+          "type": "eventResearch",
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+          "research": "STR_PEASANT_BONDAGE_GEAR_UC",
+          "assumeOutcome": true
+        },
+        "conditions": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "newResearch": 1
+      },
+      {
+        "id": "STR_THEBAN_ASSAULT_CLONE_LICENSE",
+        "step": {
+          "type": "eventResearch",
+          "event": "STR_REVOLUTIONARY_SPEECH_THEBES",
+          "script": "STR_PROPAGANDA_1",
+          "research": "STR_THEBAN_ASSAULT_CLONE_LICENSE",
+          "assumeOutcome": true
+        },
+        "conditions": [
+          "실행 확률 23%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "newResearch": 1
+      },
+      {
+        "id": "STR_WASTELAND_GIRL",
+        "step": {
+          "type": "eventResearch",
+          "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+          "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+          "research": "STR_WASTELAND_GIRL",
+          "assumeOutcome": true
+        },
+        "conditions": [
+          "실행 확률 40%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "시설 보유 상태 미확인: STR_WAR_BARRACKS"
+        ],
+        "newResearch": 1
+      },
+      {
+        "id": "STR_LOC_RATLING_VILLAGE_DONE",
+        "step": {
+          "type": "missionResearch",
+          "deployment": "STR_LOC_RATLING_VILLAGE",
+          "script": "ratlingVillage",
+          "research": "STR_LOC_RATLING_VILLAGE_DONE",
+          "assumeOutcome": true
+        },
+        "conditions": [
+          "실행 확률 28%의 무작위 통과 필요"
+        ],
+        "newResearch": 2
+      }
+    ],
     "deferred": [],
     "actualGameCertified": false,
     "exhaustive": false

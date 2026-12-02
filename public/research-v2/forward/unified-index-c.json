@@ -72,8 +72,8 @@
   "packs": [
     {
       "file": "root-routes-event-independent-001.json",
-      "blob": "b62c341529aa16299eadaf50dc19519d9c464bc6",
-      "nodes": 154,
+      "blob": "8b9b129fa0548c26c1fbffc155f5bb662a9195d2",
+      "nodes": 168,
       "withheld": 0
     }
   ],
@@ -4354,6 +4354,94 @@
         "root": "STR_RECRUIT_PEASANTS",
         "node": 112,
         "depth": 113,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SCAVENGER_OUTFIT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 116,
+        "depth": 117,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DURASUIT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 117,
+        "depth": 118,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_LOOTBOX_PREPPER": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 119,
+        "depth": 120,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PEASANT_BONDAGE_GEAR_UC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 120,
+        "depth": 121,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_THEBAN_ASSAULT_CLONE_LICENSE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 122,
+        "depth": 123,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_WASTELAND_GIRL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 124,
+        "depth": 125,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_LOC_RATLING_VILLAGE_DONE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 126,
+        "depth": 127,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_RATMEN_ANGRY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 126,
+        "depth": 127,
         "events": [],
         "externalItems": 0,
         "conditional": true
