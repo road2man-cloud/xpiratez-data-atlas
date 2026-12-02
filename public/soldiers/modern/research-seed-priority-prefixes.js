@@ -1,5 +1,6 @@
 // Explicit priority research routes, sharing canonical step storage.
 // checkpoint: true refers to an exact existing prefixIndex entry; replay remains authoritative.
+// anchor + suffix: manually composed new conditional actions, not replay-certified.
 export const PRIORITY_RESEARCH_PREFIXES = {
   "STR_POLTERGEIST_EMBODIMENT": {
     "source": "STR_FORMER_ZOMBIE_TRAIT",
@@ -126,5 +127,109 @@ export const PRIORITY_RESEARCH_PREFIXES = {
     "source": "STR_SEER",
     "end": 495,
     "checkpoint": true
+  },
+  "STR_HERO_RED_TRAINING": {
+    "source": "STR_VIP_CLUB",
+    "end": 401,
+    "anchor": {
+      "type": "research",
+      "id": "STR_MISSION_SET_THE_WORLD_ON_FIRE"
+    },
+    "suffix": [
+      {
+        "type": "eventResearch",
+        "event": "STR_KNOCK_KNOCK_PENITENT",
+        "script": "STR_KNOCK_KNOCK_0",
+        "research": "STR_HERO",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HERO_RED_TRAINING"
+      }
+    ]
+  },
+  "STR_HERO_GREEN_TRAINING": {
+    "source": "STR_ZOMBIFICATION",
+    "end": 400,
+    "anchor": {
+      "type": "freeResearch",
+      "source": "STR_ZOMBIE_MEDICINE",
+      "research": "STR_ZOMBIE_COCKTAIL",
+      "assumeOutcome": false
+    },
+    "suffix": [
+      {
+        "type": "repeatResearch",
+        "id": "STR_CODEX_GREEN",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CODEX_GREEN",
+        "research": "STR_GODS_E3",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_KNOCK_KNOCK_PENITENT",
+        "script": "STR_KNOCK_KNOCK_0",
+        "research": "STR_HERO",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HERO_GREEN_TRAINING"
+      }
+    ]
+  },
+  "STR_HERO_GOLD_TRAINING": {
+    "source": "STR_PSI_EXCESS",
+    "end": 458,
+    "anchor": {
+      "type": "eventResearch",
+      "event": "STR_CODEX_GOLD_AWAKENS",
+      "script": "STR_CODEX_GOLD_AWAKENS",
+      "research": "STR_CODEX_GOLD_AWAKENED",
+      "assumeOutcome": true
+    },
+    "suffix": [
+      {
+        "type": "repeatResearch",
+        "id": "STR_CODEX_GOLD",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CODEX_GOLD",
+        "research": "STR_GODS_E1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOOM_HUMAN_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "reason": "연구 표본의 외부 확보 가정: STR_DOOM_HUMAN_CORPSE",
+        "assumption": true
+      },
+      {
+        "type": "research",
+        "id": "STR_DOOM_HUMAN_CORPSE"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_KNOCK_KNOCK_PENITENT",
+        "script": "STR_KNOCK_KNOCK_0",
+        "research": "STR_HERO",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HERO_GOLD_TRAINING"
+      }
+    ]
   }
 };

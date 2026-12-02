@@ -4,7 +4,7 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
-import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=2';
+import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=3';
 // Resolve explicit priority routes against canonical steps; native rows always win.
 const priorityRows = {};
 const priorityIndex = BASE_RESEARCH_SEED_PACK.prefixIndex;
@@ -12,11 +12,21 @@ const compatiblePriorityIndex = priorityIndex?.schema === 'ATLAS_RESEARCH_PREFIX
  priorityIndex.sourceVersion === BASE_RESEARCH_SEED_PACK.sourceVersion &&
  !!priorityIndex.sourceMetadataSha256 &&
  priorityIndex.sourceMetadataSha256 === BASE_RESEARCH_SEED_PACK.sourceMetadataSha256;
-for (const [id, {source, end, checkpoint}] of Object.entries(PRIORITY_RESEARCH_PREFIXES)) {
+for (const [id, {source, end, checkpoint, anchor, suffix}] of Object.entries(PRIORITY_RESEARCH_PREFIXES)) {
  if (BASE_RESEARCH_SEED_PACK.rows[id]) continue;
  const steps = BASE_RESEARCH_SEED_PACK.rows[source]?.steps;
  if (!Array.isArray(steps) || !Number.isSafeInteger(end) || end < 1 || end > steps.length) continue;
  const last = steps[end - 1];
+ // Explicit new actions continue an anchored canonical prefix. They are
+ // candidates only: the common chronological replay must accept every step.
+ if (Array.isArray(suffix)) {
+  if (!compatiblePriorityIndex || !anchor || typeof anchor !== 'object' ||
+      !Object.keys(anchor).length || !Object.entries(anchor).every(([key,value])=>last?.[key]===value) ||
+      !suffix.length || suffix.at(-1)?.type !== 'research' || suffix.at(-1)?.id !== id) continue;
+  const route = [...steps.slice(0,end), ...suffix];
+  priorityRows[id] = {steps:route, actions:route.length};
+  continue;
+ }
  // Checkpoints may end with a resolved free-research ticket or an automatic
  // grant, not the target itself. Only accept an exact canonical index entry.
  const indexed = checkpoint === true && compatiblePriorityIndex &&
