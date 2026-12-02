@@ -1,6 +1,6 @@
-Subject: [PATCH] Fullscreen manufacture browser and persistent category filters
+Subject: [PATCH v2] Fullscreen manufacture browser and persistent category filters
 
-Baseline: MeridianOXC/OpenXcom oxce-plus. Candidate only: not built against R269 custom source, not deployed. Uses existing font and logical resolution. Category IDs stored in options.cfg. Includes parent base synchronization.
+Baseline: MeridianOXC/OpenXcom oxce-plus. Candidate only: not built against R269 custom source, not deployed. Uses existing font and logical resolution. Category IDs stored in options.cfg. Includes parent base synchronization, a persistent collapsible filter panel, and adaptive category capacity. On compact resolutions, collapsing the panel returns 28 logical pixels to the list without changing font size.
 
 src/Basescape/NewManufactureListState.cpp 24250b13dc96059a61fbfaf24f73c63f1be13dbf
 src/Basescape/NewManufactureListState.h bfed426e367f9b90b2202d127449bbca600672e5
@@ -23,7 +23,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  #include "NewManufactureListState.h"
  #include "../Interface/Window.h"
  #include "../Interface/TextButton.h"
-@@ -49,22 +52,35 @@
+@@ -49,22 +52,38 @@
   * @param game Pointer to the core game.
   * @param base Pointer to the base to get info from.
   */
@@ -61,11 +61,14 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	_prevPage = new TextButton(20, 13, 220, 39);
 +	_nextPage = new TextButton(20, 13, 294, 39);
 +	_pageInfo = new Text(44, 12, 242, 40);
++	_toggleCategories = new TextButton(26, 13, 6, 39);
++	_categoriesCollapsed = Options::oxceManufactureCategoriesCollapsed;
 +	for (size_t i = 0; i < 8; ++i)
 +	{
 +		_baseKeys.push_back(new TextButton(18, 15, 0, 0));
-+		_categoryChecks.push_back(new TextButton(98, 13, 0, 0));
 +	}
++	for (size_t i = 0; i < 12; ++i)
++		_categoryChecks.push_back(new TextButton(98, 13, 0, 0));
 +	std::istringstream in(Options::oxceHiddenManufactureCategories);
 +	std::string id;
 +	while (std::getline(in, id, ';'))
@@ -74,13 +77,13 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  
  	// Set palette
  	setInterface("selectNewManufacture");
-@@ -77,22 +93,35 @@
+@@ -77,22 +96,36 @@
  	add(_txtItem, "text", "selectNewManufacture");
  	add(_txtCategory, "text", "selectNewManufacture");
  	add(_lstManufacture, "list", "selectNewManufacture");
 +	for (auto* b : _baseKeys) add(b, "button", "selectNewManufacture");
 +	for (auto* b : _categoryChecks) add(b, "button", "selectNewManufacture");
-+	for (auto* b : {_checkAll, _uncheckAll, _prevPage, _nextPage})
++	for (auto* b : {_checkAll, _uncheckAll, _prevPage, _nextPage, _toggleCategories})
 +		add(b, "button", "selectNewManufacture");
 +	add(_pageInfo, "text", "selectNewManufacture");
 +	touchComponentsAdd("button2", "selectNewManufacture", _window);
@@ -114,10 +117,11 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	_prevPage->onMouseClick((ActionHandler)&NewManufactureListState::pageClick);
 +	_nextPage->onMouseClick((ActionHandler)&NewManufactureListState::pageClick);
 +	_pageInfo->setAlign(ALIGN_CENTER);
++	_toggleCategories->onMouseClick((ActionHandler)&NewManufactureListState::toggleCategoriesClick);
  
  	_txtTitle->setText(tr("STR_PRODUCTION_ITEMS"));
  	_txtTitle->setBig();
-@@ -102,7 +131,6 @@
+@@ -102,7 +135,6 @@
  
  	_txtCategory->setText(tr("STR_CATEGORY"));
  
@@ -125,7 +129,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  	_lstManufacture->setSelectable(true);
  	_lstManufacture->setBackground(_window);
  	_lstManufacture->setMargin(2);
-@@ -139,14 +167,222 @@
+@@ -139,14 +171,245 @@
  	_btnQuickSearch->setVisible(Options::oxceQuickSearchButton);
  
  	_btnOk->onKeyboardRelease((ActionHandler)&NewManufactureListState::btnQuickSearchToggle, Options::keyToggleQuickSearch);
@@ -138,7 +142,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	const int w = Options::baseXResolution, h = Options::baseYResolution;
 +	const bool touch = Options::oxceBaseTouchButtons;
 +	const int by = touch ? 23 : 5, fy = by + 17, py = fy + 17;
-+	const int cy = py + 14, hy = cy + 28, ly = hy + 10, foot = h - 21;
++	const int cy = py + 14, hy = cy + (_categoriesCollapsed ? 0 : 28), ly = hy + 10, foot = h - 21;
 +	const int lw = w - 28, iw = (lw - 14) * 60 / 100, cw = lw - iw - 14;
 +	auto place = [](Surface *s, int x, int y, int width, int height)
 +	{
@@ -151,7 +155,10 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	const auto* bg = _game->getMod()->getSurface(bgName);
 +	// Fill the whole logical canvas; do not stretch the original 320x200 texture.
 +	if (w <= bg->getWidth() && h <= bg->getHeight())
++	{
++		_window->setInnerColor(0);
 +		_window->setBackground(bg);
++	}
 +	else
 +	{
 +		Uint8 color = bg->getPixel(bg->getWidth() / 2, bg->getHeight() / 2);
@@ -164,14 +171,19 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	_cbxFilter->setX(6); _cbxFilter->setY(fy);
 +	_cbxCategory->setX(130); _cbxCategory->setY(fy);
 +	_btnQuickSearch->setX(w - 70); _btnQuickSearch->setY(fy + 3);
-+	const int tw = (w - 108) / 2;
-+	place(_checkAll, 6, py, tw, 13);
-+	place(_uncheckAll, 8 + tw, py, tw, 13);
++	const int tw = (w - 140) / 2;
++	place(_toggleCategories, 6, py, _categoriesCollapsed ? std::min(150, w - 12) : 26, 13);
++	place(_checkAll, 34, py, tw, 13);
++	place(_uncheckAll, 36 + tw, py, tw, 13);
 +	place(_prevPage, w - 94, py, 20, 13);
 +	place(_pageInfo, w - 72, py + 1, 44, 12);
 +	place(_nextPage, w - 26, py, 20, 13);
-+	const int cols = w >= 400 ? 4 : 3, cell = (w - 12) / cols;
++	const int cols = std::max(3, std::min(6, (w - 12) / 98));
++	const int cell = (w - 12) / cols;
++	// Preserve the first category on screen when the number of columns changes.
++	const size_t first = _categoryPage * _slots;
 +	_slots = static_cast<size_t>(cols * 2);
++	_categoryPage = first / _slots;
 +	for (size_t i = 0; i < _categoryChecks.size(); ++i)
 +		place(_categoryChecks[i], 6 + static_cast<int>(i % cols) * cell,
 +			cy + static_cast<int>(i / cols) * 14, cell - 2, 13);
@@ -282,12 +294,16 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	const size_t pages = std::max<size_t>(1, (count + _slots - 1) / _slots);
 +	_categoryPage = std::min(_categoryPage, pages - 1);
 +	_pageInfo->setText(std::to_string(_categoryPage + 1) + "/" + std::to_string(pages));
-+	_prevPage->setVisible(_categoryPage > 0);
-+	_nextPage->setVisible(_categoryPage + 1 < pages);
++	_toggleCategories->setText(_categoriesCollapsed ? std::string("[+] ") + tr("STR_CATEGORY").c_str() : "[-]");
++	_checkAll->setVisible(!_categoriesCollapsed);
++	_uncheckAll->setVisible(!_categoriesCollapsed);
++	_pageInfo->setVisible(!_categoriesCollapsed && pages > 1);
++	_prevPage->setVisible(!_categoriesCollapsed && _categoryPage > 0);
++	_nextPage->setVisible(!_categoriesCollapsed && _categoryPage + 1 < pages);
 +	for (size_t i = 0; i < _categoryChecks.size(); ++i)
 +	{
 +		const size_t index = 1 + _categoryPage * _slots + i;
-+		const bool show = i < _slots && index < _catStrings.size();
++		const bool show = !_categoriesCollapsed && i < _slots && index < _catStrings.size();
 +		_categoryChecks[i]->setVisible(show);
 +		if (show)
 +		{
@@ -338,6 +354,17 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
 +	paintCategories();
 +}
 +
++void NewManufactureListState::toggleCategoriesClick(Action *)
++{
++	_lstScroll = _lstManufacture->getScroll();
++	_categoriesCollapsed = !_categoriesCollapsed;
++	Options::oxceManufactureCategoriesCollapsed = _categoriesCollapsed;
++	Options::save();
++	layoutBrowser();
++	paintCategories();
++	fillProductionList(false);
++}
++
  /**
   * Initializes state (fills list of possible productions).
   */
@@ -348,7 +375,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  
  	if (_doInit)
  	{
-@@ -173,6 +409,7 @@
+@@ -173,6 +436,7 @@
   */
  void NewManufactureListState::lstProdClick(Action* action)
  {
@@ -356,7 +383,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  	if (_game->isLeftClick(action, true))
  	{
  		lstProdClickLeft(action);
-@@ -382,10 +619,7 @@
+@@ -382,10 +646,7 @@
  	Unicode::upperCase(searchString);
  
  	if (refreshCategories)
@@ -368,7 +395,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  
  	_showRequirements = false;
  
-@@ -400,6 +634,7 @@
+@@ -400,6 +661,7 @@
  	bool hasUnseen = false;
  	for (const auto* manuf : _possibleProductions)
  	{
@@ -376,7 +403,7 @@ diff --git a/src/Basescape/NewManufactureListState.cpp b/src/Basescape/NewManufa
  		if ((manuf->getCategory() == _catStrings[_cbxCategory->getSelected()]) || (_catStrings[_cbxCategory->getSelected()] == "STR_ALL_ITEMS"))
  		{
  			// filter
-@@ -501,35 +736,6 @@
+@@ -501,35 +763,6 @@
  		_lstScroll = 0;
  	}
  
@@ -429,16 +456,17 @@ diff --git a/src/Basescape/NewManufactureListState.h b/src/Basescape/NewManufact
  class TextButton;
  class ToggleTextButton;
  class Window;
-@@ -40,6 +42,23 @@
+@@ -40,6 +42,25 @@
  {
  private:
  	Base *_base;
 +	ManufactureState *_parent;
 +	std::vector<TextButton*> _baseKeys, _categoryChecks;
-+	TextButton *_checkAll, *_uncheckAll, *_prevPage, *_nextPage;
++	TextButton *_checkAll, *_uncheckAll, *_prevPage, *_nextPage, *_toggleCategories;
 +	Text *_pageInfo;
 +	std::set<std::string> _hiddenCategories;
 +	size_t _categoryPage = 0, _slots = 6;
++	bool _categoriesCollapsed = false;
 +	void layoutBrowser();
 +	void refreshCategories();
 +	void paintCategories();
@@ -450,10 +478,11 @@ diff --git a/src/Basescape/NewManufactureListState.h b/src/Basescape/NewManufact
 +	void checkAllClick(Action *);
 +	void uncheckAllClick(Action *);
 +	void pageClick(Action *);
++	void toggleCategoriesClick(Action *);
  	bool _showRequirements, _refreshCategories, _doInit;
  	TextButton *_btnOk;
  	ToggleTextButton *_btnShowOnlyNew;
-@@ -58,7 +77,9 @@
+@@ -58,7 +79,9 @@
  
  public:
  	/// Creates the state.
@@ -563,22 +592,24 @@ diff --git a/src/Basescape/BasescapeState.cpp b/src/Basescape/BasescapeState.cpp
 diff --git a/src/Engine/Options.inc.h b/src/Engine/Options.inc.h
 --- a/src/Engine/Options.inc.h
 +++ b/src/Engine/Options.inc.h
-@@ -93,6 +93,7 @@
+@@ -93,6 +93,8 @@
  OPT int oxceResearchScrollSpeed;
  OPT int oxceResearchScrollSpeedWithCtrl;
  OPT bool oxceManufactureFilterSuppliesOK;
 +OPT std::string oxceHiddenManufactureCategories;
++OPT bool oxceManufactureCategoriesCollapsed;
  OPT int oxceManufactureScrollSpeed;
  OPT int oxceManufactureScrollSpeedWithCtrl;
  OPT bool oxcePersonalLayoutIncludingArmor;
 diff --git a/src/Engine/Options.cpp b/src/Engine/Options.cpp
 --- a/src/Engine/Options.cpp
 +++ b/src/Engine/Options.cpp
-@@ -481,6 +481,7 @@
+@@ -481,6 +481,8 @@
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxceResearchScrollSpeed", &oxceResearchScrollSpeed, 1, "STR_RESEARCH_SCROLL_SPEED", "STR_BASESCAPE"));
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxceResearchScrollSpeedWithCtrl", &oxceResearchScrollSpeedWithCtrl, 10, "STR_RESEARCH_SCROLL_SPEED_CTRL", "STR_BASESCAPE"));
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxceManufactureFilterSuppliesOK", &oxceManufactureFilterSuppliesOK, false, "STR_MANUFACTURE_FILTER_SUPPLIES_OK", "STR_BASESCAPE"));
 +	_info.push_back(OptionInfo(OPTION_OXCE, "oxceHiddenManufactureCategories", &oxceHiddenManufactureCategories, "", "", "HIDDEN"));
++	_info.push_back(OptionInfo(OPTION_OXCE, "oxceManufactureCategoriesCollapsed", &oxceManufactureCategoriesCollapsed, false, "", "HIDDEN"));
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxceManufactureScrollSpeed", &oxceManufactureScrollSpeed, 1, "STR_MANUFACTURE_SCROLL_SPEED", "STR_BASESCAPE"));
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxceManufactureScrollSpeedWithCtrl", &oxceManufactureScrollSpeedWithCtrl, 10, "STR_MANUFACTURE_SCROLL_SPEED_CTRL", "STR_BASESCAPE"));
  	_info.push_back(OptionInfo(OPTION_OXCE, "oxcePersonalLayoutIncludingArmor", &oxcePersonalLayoutIncludingArmor, true, "STR_PERSONAL_LAYOUT_INCLUDING_ARMOR", "STR_BASESCAPE"));
