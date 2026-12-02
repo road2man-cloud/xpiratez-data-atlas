@@ -1,0 +1,113 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_FACE_RELIEF_CLOTHED.glb",
+  "outputGitBlob": "3e3d06062f0ffa9463744d9568f4e4486128ecd9",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_HAIR_RELIEF_CLOTHED.glb",
+  "sourceGitBlob": "89dc7b947a569b9cf39c8a78f5d8d0f937c9487d",
+  "sourceBytes": 199532,
+  "bytes": 199532,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "animations": 0,
+  "depthScale": 0.8,
+  "changedPositionVertices": 11,
+  "changedFaceTriangles": 35,
+  "recomputedNormalVertices": 27,
+  "depthChanges": [
+    {
+      "region": "nose tip",
+      "vertex": 10,
+      "dy": -0.009599998593330383
+    },
+    {
+      "region": "nose bridge",
+      "vertex": 9,
+      "dy": -0.003600001335144043
+    },
+    {
+      "region": "nose wing right",
+      "vertex": 3,
+      "dy": -0.0032000020146369934
+    },
+    {
+      "region": "nose base",
+      "vertex": 4,
+      "dy": -0.002800002694129944
+    },
+    {
+      "region": "right cheekbone",
+      "vertex": 7,
+      "dy": -0.003600001335144043
+    },
+    {
+      "region": "left cheekbone",
+      "vertex": 40,
+      "dy": -0.003600001335144043
+    },
+    {
+      "region": "right lower cheek",
+      "vertex": 5,
+      "dy": -0.003199998289346695
+    },
+    {
+      "region": "left lower cheek",
+      "vertex": 39,
+      "dy": -0.003199998289346695
+    },
+    {
+      "region": "right jaw transition",
+      "vertex": 2,
+      "dy": -0.0024000033736228943
+    },
+    {
+      "region": "chin transition",
+      "vertex": 1,
+      "dy": -0.0032000020146369934
+    },
+    {
+      "region": "lower face center",
+      "vertex": 0,
+      "dy": -0.001999996602535248
+    }
+  ],
+  "minTriangleNormalDot": 0.9714753939793335,
+  "minAreaRatio": 0.9708195852924056,
+  "properIntersectionPairsBefore": 23,
+  "properIntersectionPairsAfter": 21,
+  "newProperIntersectionPairs": [],
+  "intersectionScope": "Affected face triangles versus nonadjacent head triangles; proper noncoplanar interior segment-triangle crossings only; excludes shared-position vertices and boundary contacts.",
+  "projection": {
+    "width": 324,
+    "height": 300,
+    "pixelsPerModelUnit": 800,
+    "unskinned": true,
+    "frontAxis": "negative Y",
+    "foregroundIoU": 1,
+    "faceIoU": 0.9985863134195507,
+    "hairIoU": 0.9994556780839868,
+    "eyeIoU": 1,
+    "visibleEyePixelsBefore": 425,
+    "eyesLost": 0,
+    "eyesGained": 0,
+    "changedLabelPixels": 27
+  },
+  "firstAttemptRejected": {
+    "depthScale": 1,
+    "newProperIntersectionPairs": [
+      "83,114"
+    ]
+  },
+  "unchangedBufferViews": 17,
+  "protectedJawAndEyeGeometry": true,
+  "allXZUnchanged": true,
+  "allUVIndicesWeightsTexturesRigUnchanged": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Depth relief is an authored interpretation; the frontal sprite does not establish side-view facial depth.",
+    "Projection is a clipped orthographic unskinned depth/class mask, not a textured render or a comparison against the original sprite.",
+    "Twenty-one pre-existing proper crossing pairs remain in the tested scope. This is not a full-model self-intersection audit.",
+    "Hair, clothing, eye and jaw-seam positions are unchanged. The prior static asset remains available."
+  ]
+}
