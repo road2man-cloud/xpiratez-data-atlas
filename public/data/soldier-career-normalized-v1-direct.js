@@ -1394,6 +1394,179 @@ export const directCareerRows = {
         "script": "STR_GNOME_TECH_EVENT",
         "research": "STR_ALIEN_ALLOYS",
         "assumeOutcome": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_ADVANCED_WEAPONS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 17
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_LASER_CRYSTAL",
+        "assumeOutcome": true
+      },
+      {
+        "type": "advanceMonth",
+        "month": 18
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_LASER_LENS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_WE_NEED_CRAFT_WEAPONS"
+      },
+      {
+        "type": "research",
+        "id": "STR_BALLISTICS"
+      },
+      {
+        "type": "research",
+        "id": "STR_ENGINE_OVERCHARGER"
+      },
+      {
+        "type": "research",
+        "id": "STR_HYPERWAVES"
+      },
+      {
+        "type": "research",
+        "id": "STR_CRAFT_COMBAT_RADAR"
+      },
+      {
+        "type": "research",
+        "id": "STR_ENGINE_NITRO"
+      },
+      {
+        "type": "research",
+        "id": "STR_CHEM_FUEL_TANK"
+      },
+      {
+        "type": "research",
+        "id": "STR_HULL_REINFORCEMENT_BASIC"
+      },
+      {
+        "type": "research",
+        "id": "STR_IRRADIATOR_TOWER"
+      },
+      {
+        "type": "research",
+        "id": "STR_GENERAL_STORES_LARGE"
+      },
+      {
+        "type": "research",
+        "id": "STR_ESTABLISHING_HIDEOUTS"
+      },
+      {
+        "type": "research",
+        "id": "STR_TREASURE_HUNTING"
+      },
+      {
+        "type": "research",
+        "id": "STR_HUEY"
+      },
+      {
+        "type": "research",
+        "id": "STR_LITTLE_BIRD_ASSEMBLY"
+      },
+      {
+        "type": "research",
+        "id": "STR_BIKES"
+      },
+      {
+        "type": "research",
+        "id": "STR_BASIC_ARMOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_LEATHER_ARMOR"
+      },
+      {
+        "type": "research",
+        "id": "STR_MEDIPACK"
+      },
+      {
+        "type": "research",
+        "id": "STR_TECH_KNIFE"
+      },
+      {
+        "type": "research",
+        "id": "STR_OLD_EARTH_VOODOO"
+      },
+      {
+        "type": "research",
+        "id": "STR_RAIDER_CORPSE"
+      },
+      {
+        "type": "research",
+        "id": "STR_INTERSTELLAR_TRAVEL_SUMMARY"
+      },
+      {
+        "type": "research",
+        "id": "STR_LOKNAR_EXAMINATION"
+      },
+      {
+        "type": "research",
+        "id": "STR_MISSION_GUILD_OUTPOST"
+      },
+      {
+        "type": "research",
+        "id": "STR_TRAP_ROOM"
+      },
+      {
+        "type": "research",
+        "id": "STR_BLACKMAIL"
+      },
+      {
+        "type": "research",
+        "id": "STR_MILITARIZING_GNOMES"
+      },
+      {
+        "type": "research",
+        "id": "STR_SOLDIER_M_RECRUITMENT"
+      },
+      {
+        "type": "research",
+        "id": "STR_SOLDIER_TYPE_SS"
+      },
+      {
+        "type": "research",
+        "id": "STR_SOLDIER_TYPE_PEA"
+      },
+      {
+        "type": "research",
+        "id": "STR_GNOME_EXPERIMENT_OUTFIT"
+      },
+      {
+        "type": "research",
+        "id": "STR_HEATVISION"
+      },
+      {
+        "type": "research",
+        "id": "STR_CHROMATIC_PSYCHOLOGY"
+      },
+      {
+        "type": "research",
+        "id": "STR_ARISTOCRACY"
+      },
+      {
+        "type": "research",
+        "id": "STR_TIGER_TOURS"
       }
     ],
     "repairChanges": [
@@ -2044,12 +2217,12 @@ export const directCareerRows = {
     },
     "extensionReplay": {
       "sourceIndexBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
-      "sourceCommit": "dd088759f843c8fbd282e864be41cdc77c17cd3e",
-      "baseActions": 234,
-      "addedActions": 19,
-      "replayedActions": 253,
+      "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
+      "baseActions": 253,
+      "addedActions": 41,
+      "replayedActions": 294,
       "conditionalReplay": true,
-      "discoveredResearchCount": 332,
+      "discoveredResearchCount": 377,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -2166,7 +2339,52 @@ export const directCareerRows = {
         "STR_ORANGE",
         "STR_CHOCOLATE",
         "STR_TROPHY_GAMBLER_PREQ",
-        "STR_ALIEN_ALLOYS"
+        "STR_ALIEN_ALLOYS",
+        "AUX_GNOME_NEEDLE",
+        "STR_ADVANCED_WEAPONS",
+        "STR_ARISTOCRACY",
+        "STR_BALLISTICS",
+        "STR_BALLISTICS_ZZZ",
+        "STR_BASIC_ARMOR",
+        "STR_BIKES",
+        "STR_BLACKMAIL",
+        "STR_CHEM_FUEL_TANK",
+        "STR_CHROMATIC_PSYCHOLOGY",
+        "STR_CRAFT_COMBAT_RADAR",
+        "STR_ENGINE_NITRO",
+        "STR_ENGINE_OVERCHARGER",
+        "STR_ESTABLISHING_HIDEOUTS",
+        "STR_GENERAL_STORES_LARGE",
+        "STR_GNOME_EXPERIMENT_OUTFIT",
+        "STR_HEATVISION",
+        "STR_HUEY",
+        "STR_HULL_REINFORCEMENT_BASIC",
+        "STR_HYPERWAVES",
+        "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+        "STR_IRRADIATOR_TOWER",
+        "STR_LEATHER_ARMOR",
+        "STR_LITTLE_BIRD",
+        "STR_LITTLE_BIRD_ASSEMBLY",
+        "STR_LOKNAR_EXAMINATION",
+        "STR_LOOTBOX_SCAVENGING",
+        "STR_MEDIPACK",
+        "STR_MILITARIZING_GNOMES",
+        "STR_MISSION_GUILD_OUTPOST",
+        "STR_OLD_AIRCRAFT_REPAIRED",
+        "STR_OLD_EARTH_VOODOO",
+        "STR_PARTS_LASER_CRYSTAL",
+        "STR_PARTS_LASER_LENS",
+        "STR_PERSONAL_ARMOR_PREQ",
+        "STR_RAIDER_CORPSE",
+        "STR_RECRUITMENT_DEP",
+        "STR_SOLDIER_M_RECRUITMENT",
+        "STR_SOLDIER_TYPE_PEA",
+        "STR_SOLDIER_TYPE_SS",
+        "STR_TECH_KNIFE",
+        "STR_TIGER_TOURS",
+        "STR_TRAP_ROOM",
+        "STR_TREASURE_HUNTING",
+        "STR_WE_NEED_CRAFT_WEAPONS"
       ],
       "facilityObligation": {
         "id": "STR_PERSONAL_LABS",
@@ -2198,7 +2416,7 @@ export const directCareerRows = {
         "output": {
           "STR_DATA_DISK_B": 3
         },
-        "remainingDisk": 1,
+        "remainingDisk": 0,
         "modeledFunds": 40000,
         "facilityConstructionNotIncluded": true
       },
@@ -2227,7 +2445,7 @@ export const directCareerRows = {
           "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
         ]
       },
-      "remainingDisk": 1,
+      "remainingDisk": 0,
       "forwardCoreBlob": "8971c9f22c509e947e3f801327d8f2987d2871f4",
       "schoolBookRepair": {
         "source": "STR_GNOME",
@@ -2293,6 +2511,82 @@ export const directCareerRows = {
         "assumedMonth": 16,
         "eventExecutionOddsPercent": 75,
         "randomOutcomesVerified": false
+      },
+      "sourceUncompressedIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "technologyExtension": {
+        "priorActionCount": 253,
+        "priorDiscovered": 332,
+        "addedActions": 41,
+        "discoveredResearch": [
+          "AUX_GNOME_NEEDLE",
+          "STR_ADVANCED_WEAPONS",
+          "STR_ARISTOCRACY",
+          "STR_BALLISTICS",
+          "STR_BALLISTICS_ZZZ",
+          "STR_BASIC_ARMOR",
+          "STR_BIKES",
+          "STR_BLACKMAIL",
+          "STR_CHEM_FUEL_TANK",
+          "STR_CHROMATIC_PSYCHOLOGY",
+          "STR_CRAFT_COMBAT_RADAR",
+          "STR_ENGINE_NITRO",
+          "STR_ENGINE_OVERCHARGER",
+          "STR_ESTABLISHING_HIDEOUTS",
+          "STR_GENERAL_STORES_LARGE",
+          "STR_GNOME_EXPERIMENT_OUTFIT",
+          "STR_HEATVISION",
+          "STR_HUEY",
+          "STR_HULL_REINFORCEMENT_BASIC",
+          "STR_HYPERWAVES",
+          "STR_INTERSTELLAR_TRAVEL_SUMMARY",
+          "STR_IRRADIATOR_TOWER",
+          "STR_LEATHER_ARMOR",
+          "STR_LITTLE_BIRD",
+          "STR_LITTLE_BIRD_ASSEMBLY",
+          "STR_LOKNAR_EXAMINATION",
+          "STR_LOOTBOX_SCAVENGING",
+          "STR_MEDIPACK",
+          "STR_MILITARIZING_GNOMES",
+          "STR_MISSION_GUILD_OUTPOST",
+          "STR_OLD_AIRCRAFT_REPAIRED",
+          "STR_OLD_EARTH_VOODOO",
+          "STR_PARTS_LASER_CRYSTAL",
+          "STR_PARTS_LASER_LENS",
+          "STR_PERSONAL_ARMOR_PREQ",
+          "STR_RAIDER_CORPSE",
+          "STR_RECRUITMENT_DEP",
+          "STR_SOLDIER_M_RECRUITMENT",
+          "STR_SOLDIER_TYPE_PEA",
+          "STR_SOLDIER_TYPE_SS",
+          "STR_TECH_KNIFE",
+          "STR_TIGER_TOURS",
+          "STR_TRAP_ROOM",
+          "STR_TREASURE_HUNTING",
+          "STR_WE_NEED_CRAFT_WEAPONS"
+        ],
+        "preservedOriginalActions": 253,
+        "remainingDiskBefore": 1,
+        "remainingDiskAfter": 0,
+        "diskAward": "STR_ADVANCED_WEAPONS",
+        "diskAwardTickets": 506,
+        "gnomeEventAwards": [
+          {
+            "month": 17,
+            "research": "STR_PARTS_LASER_CRYSTAL"
+          },
+          {
+            "month": 18,
+            "research": "STR_PARTS_LASER_LENS"
+          }
+        ],
+        "calendarVerified": false,
+        "randomOutcomesVerified": false,
+        "newExternalItemGrants": 0,
+        "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+        "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+        "replayCoreBlob": "8971c9f22c509e947e3f801327d8f2987d2871f4",
+        "replayModules": 15,
+        "finalAdmission": false
       }
     }
   }
