@@ -4,15 +4,25 @@ import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-ev
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
-import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=1';
+import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=2';
 // Resolve explicit priority routes against canonical steps; native rows always win.
 const priorityRows = {};
-for (const [id, {source, end}] of Object.entries(PRIORITY_RESEARCH_PREFIXES)) {
+const priorityIndex = BASE_RESEARCH_SEED_PACK.prefixIndex;
+const compatiblePriorityIndex = priorityIndex?.schema === 'ATLAS_RESEARCH_PREFIX_INDEX_V1' &&
+ priorityIndex.sourceVersion === BASE_RESEARCH_SEED_PACK.sourceVersion &&
+ !!priorityIndex.sourceMetadataSha256 &&
+ priorityIndex.sourceMetadataSha256 === BASE_RESEARCH_SEED_PACK.sourceMetadataSha256;
+for (const [id, {source, end, checkpoint}] of Object.entries(PRIORITY_RESEARCH_PREFIXES)) {
  if (BASE_RESEARCH_SEED_PACK.rows[id]) continue;
  const steps = BASE_RESEARCH_SEED_PACK.rows[source]?.steps;
  if (!Array.isArray(steps) || !Number.isSafeInteger(end) || end < 1 || end > steps.length) continue;
  const last = steps[end - 1];
- if (last?.id !== id && last?.research !== id) continue;
+ // Checkpoints may end with a resolved free-research ticket or an automatic
+ // grant, not the target itself. Only accept an exact canonical index entry.
+ const indexed = checkpoint === true && compatiblePriorityIndex &&
+  Array.isArray(priorityIndex.rows?.[id]) &&
+  priorityIndex.rows[id].some(entry => entry.source === source && entry.end === end);
+ if (last?.id !== id && last?.research !== id && !indexed) continue;
  priorityRows[id] = {steps: steps.slice(0, end), actions: end};
 }
 const RESEARCH_SEED_PACK = {...BASE_RESEARCH_SEED_PACK, rows: {...BASE_RESEARCH_SEED_PACK.rows, ...priorityRows}};

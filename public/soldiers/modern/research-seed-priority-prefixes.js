@@ -1,4 +1,5 @@
 // Explicit priority research routes, sharing canonical step storage.
+// checkpoint: true refers to an exact existing prefixIndex entry; replay remains authoritative.
 export const PRIORITY_RESEARCH_PREFIXES = {
   "STR_POLTERGEIST_EMBODIMENT": {
     "source": "STR_FORMER_ZOMBIE_TRAIT",
@@ -75,5 +76,55 @@ export const PRIORITY_RESEARCH_PREFIXES = {
   "STR_SLEEPING_BEAUTY_PROJECT": {
     "source": "STR_IV_STAND",
     "end": 77
+  },
+  "STR_CATGIRL_VICTIM": {
+    "source": "STR_HONORED_WARRIOR_TRAINING",
+    "end": 4,
+    "checkpoint": true
+  },
+  "STR_GLAMOUR_RECRUITMENT": {
+    "source": "STR_NINJA_ENDURING",
+    "end": 200,
+    "checkpoint": true
+  },
+  "STR_SOLDIER_V_RECRUITMENT": {
+    "source": "STR_NINJA_JETBIKES",
+    "end": 263,
+    "checkpoint": true
+  },
+  "STR_TURANIAN_UBER_RECRUITMENT": {
+    "source": "STR_DREAMLINK_TRAINING",
+    "end": 81,
+    "checkpoint": true
+  },
+  "STR_ELEMENTALISTA": {
+    "source": "STR_SEER",
+    "end": 495,
+    "checkpoint": true
+  },
+  "STR_HIGH_MAGOS": {
+    "source": "STR_SEER",
+    "end": 495,
+    "checkpoint": true
+  },
+  "STR_PSI_INITIATION": {
+    "source": "STR_DREAMLINK_TRAINING",
+    "end": 70,
+    "checkpoint": true
+  },
+  "STR_SARGEANT_TRAINING": {
+    "source": "STR_OFFICER_TRAINING",
+    "end": 134,
+    "checkpoint": true
+  },
+  "STR_SHAKEUP_CEREMONY": {
+    "source": "STR_FROG_INTERCEPTOR",
+    "end": 74,
+    "checkpoint": true
+  },
+  "STR_XENOMANCER": {
+    "source": "STR_SEER",
+    "end": 495,
+    "checkpoint": true
   }
 };
