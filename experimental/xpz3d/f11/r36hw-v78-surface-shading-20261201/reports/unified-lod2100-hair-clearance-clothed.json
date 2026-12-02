@@ -1,0 +1,229 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_HAIR_CLEARANCE_CLOTHED.glb",
+  "outputGitBlob": "a4ca5b0dc8de3eb33b5e9c81d11333e3579198ce",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_INTERNAL_CLEARANCE_CLOTHED.glb",
+  "sourceGitBlob": "2f4f3573b4ca1d8a0e3efddaf98b098bb32a1c37",
+  "sourceBytes": 199548,
+  "bytes": 199540,
+  "triangles": 2100,
+  "storedVertices": 1468,
+  "joints": 63,
+  "materials": 2,
+  "animations": 0,
+  "headProperIntersectionPairsBefore": 89,
+  "headProperIntersectionPairsAfter": 75,
+  "newProperIntersectionPairs": [],
+  "categoriesBefore": {
+    "outerFace/rightSocket": 17,
+    "outerFace/hair": 14,
+    "outerFace/eyes": 2,
+    "outerFace/leftSocket": 15,
+    "rightSocket/hair": 4,
+    "hair/hair": 37
+  },
+  "categoriesAfter": {
+    "outerFace/rightSocket": 17,
+    "outerFace/hair": 10,
+    "outerFace/eyes": 2,
+    "outerFace/leftSocket": 15,
+    "rightSocket/hair": 4,
+    "hair/hair": 27
+  },
+  "steps": [
+    {
+      "vertices": [
+        220
+      ],
+      "axis": "Z",
+      "delta": -0.004,
+      "removedPairs": [
+        [
+          277,
+          309
+        ],
+        [
+          277,
+          314
+        ],
+        [
+          277,
+          315
+        ],
+        [
+          282,
+          290
+        ],
+        [
+          282,
+          291
+        ],
+        [
+          282,
+          310
+        ],
+        [
+          282,
+          311
+        ],
+        [
+          282,
+          314
+        ]
+      ],
+      "minNormalDot": 0.9965548468915908,
+      "minAreaRatio": 0.9753352855195776
+    },
+    {
+      "vertices": [
+        275,
+        281,
+        286
+      ],
+      "axis": "Z",
+      "delta": 0.004,
+      "removedPairs": [
+        [
+          58,
+          318
+        ],
+        [
+          58,
+          320
+        ],
+        [
+          58,
+          321
+        ],
+        [
+          58,
+          323
+        ]
+      ],
+      "minNormalDot": 0.9427903143298717,
+      "minAreaRatio": 0.7194040071243943
+    },
+    {
+      "vertices": [
+        255,
+        261,
+        266
+      ],
+      "axis": "Y",
+      "delta": -0.004,
+      "removedPairs": [
+        [
+          276,
+          308
+        ],
+        [
+          276,
+          313
+        ]
+      ],
+      "minNormalDot": 0.9133688169234557,
+      "minAreaRatio": 0.6822300320520717
+    }
+  ],
+  "changedVertices": [
+    220,
+    255,
+    261,
+    266,
+    275,
+    281,
+    286
+  ],
+  "changedTriangleCount": 12,
+  "updatedNormalVertices": 24,
+  "projectionScale": 900,
+  "projection": [
+    {
+      "angleDegrees": 0,
+      "labelDiff": 0,
+      "triangleDiff": 15,
+      "eyePixels": 539,
+      "foregroundIoU": 1,
+      "hairIoU": 1,
+      "hairDepthRMSE": 0.00009348666549777702,
+      "hairMaxDepthChange": 0.013479349831282433,
+      "lostEye": 0,
+      "gainedEye": 0
+    },
+    {
+      "angleDegrees": 45,
+      "labelDiff": 16,
+      "triangleDiff": 34,
+      "eyePixels": 384,
+      "foregroundIoU": 0.9998023764235073,
+      "hairIoU": 0.999718710993126,
+      "hairDepthRMSE": 0.00012973531998726842,
+      "hairMaxDepthChange": 0.02107748685001717,
+      "lostEye": 0,
+      "gainedEye": 0
+    },
+    {
+      "angleDegrees": -45,
+      "labelDiff": 0,
+      "triangleDiff": 7,
+      "eyePixels": 371,
+      "foregroundIoU": 1,
+      "hairIoU": 1,
+      "hairDepthRMSE": 0.000032492274072063906,
+      "hairMaxDepthChange": 0.0022429326085961765,
+      "lostEye": 0,
+      "gainedEye": 0
+    },
+    {
+      "angleDegrees": 90,
+      "labelDiff": 53,
+      "triangleDiff": 358,
+      "eyePixels": 45,
+      "foregroundIoU": 0.9992267740429505,
+      "hairIoU": 0.9990852764018571,
+      "hairDepthRMSE": 0.0019468485634410756,
+      "hairMaxDepthChange": 0.08768891705830187,
+      "lostEye": 0,
+      "gainedEye": 0
+    },
+    {
+      "angleDegrees": -90,
+      "labelDiff": 53,
+      "triangleDiff": 55,
+      "eyePixels": 24,
+      "foregroundIoU": 0.9992267740429505,
+      "hairIoU": 0.9991230102260317,
+      "hairDepthRMSE": 0.00013234109091757478,
+      "hairMaxDepthChange": 0.010159420687759609,
+      "lostEye": 0,
+      "gainedEye": 0
+    },
+    {
+      "angleDegrees": 180,
+      "labelDiff": 0,
+      "triangleDiff": 245,
+      "eyePixels": 0,
+      "foregroundIoU": 1,
+      "hairIoU": 1,
+      "hairDepthRMSE": 0.0006058949626856,
+      "hairMaxDepthChange": 0.009400705295478297,
+      "lostEye": 0,
+      "gainedEye": 0
+    }
+  ],
+  "unchangedBufferViews": 17,
+  "changedBufferViews": [
+    0,
+    1
+  ],
+  "allNonHairGeometryUnchanged": true,
+  "allUVIndicesWeightsTexturesRigUnchanged": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Local vertex repositioning, not a Boolean union or watertight weld. No topology change.",
+    "Proper nonadjacent crossing test excludes coplanar and boundary contacts and pairs with shared quantized vertex positions; scope is head/skin primitive.",
+    "Six orthographic depth/class projections are unskinned and untextured, and are not original-sprite comparisons.",
+    "Visible triangle IDs change; at +90 degrees maximum hair depth difference is 0.087689 model units due to a change of visible surface, despite per-vertex movements of about 0.004. Inspect actual textured side rendering before accepting as final.",
+    "75 detected proper crossing pairs remain. Previous model retained."
+  ]
+}
