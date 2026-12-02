@@ -2201,6 +2201,20 @@ export const directCareerRows = {
         "script": "STR_CAPTAIN_GOLD_EVENTS_1",
         "research": "STR_GOVT_ENFORCER",
         "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ENFORCER",
+        "research": "STR_HELLERIUM_ECONOMY",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CHRONICLES_001"
+      },
+      {
+        "type": "research",
+        "id": "STR_REJECT_THE_POWER"
       }
     ],
     "repairChanges": [
@@ -3673,18 +3687,16 @@ export const directCareerRows = {
         "finalAdmission": false
       },
       "latestForwardExtension": {
-        "baseActions": 384,
-        "addedActions": 5,
-        "replayedActions": 389,
-        "priorDiscovered": 468,
-        "discoveredResearchCount": 474,
+        "baseActions": 389,
+        "addedActions": 3,
+        "replayedActions": 392,
+        "priorDiscovered": 474,
+        "discoveredResearchCount": 478,
         "newResearch": [
-          "GOVT_ARMOR_P2",
-          "STR_GOVT_ENFORCER",
-          "STR_HEAVY_WEAPONS_SUMMARY",
-          "STR_HUMAN_CARAPACE_ARMOR",
-          "STR_ROCKET_LAUNCHER",
-          "STR_ROCKET_LAUNCHER_VV_UC"
+          "STR_CHRONICLES_001",
+          "STR_CINDERELLA_PROJECT_PREQ",
+          "STR_HELLERIUM_ECONOMY",
+          "STR_REJECT_THE_POWER"
         ],
         "goalResearch": [
           {
@@ -3714,14 +3726,16 @@ export const directCareerRows = {
         ],
         "newExternalItemGrants": 0,
         "originalActiveResearchLost": 0,
-        "pendingFree": true,
+        "pendingFree": false,
         "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
         "sourceGzipBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
         "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
         "replayModules": 15,
         "originalLedgerAdmissionVerified": false,
         "actualGameCertified": false,
-        "finalAdmission": false
+        "finalAdmission": false,
+        "checkpointRestoreVerified": true,
+        "fullPrefixReplayedThisBatch": false
       },
       "forwardExtensionHistory": [
         {
@@ -3858,12 +3872,63 @@ export const directCareerRows = {
           "originalLedgerAdmissionVerified": false,
           "actualGameCertified": false,
           "finalAdmission": false
+        },
+        {
+          "baseActions": 384,
+          "addedActions": 5,
+          "replayedActions": 389,
+          "priorDiscovered": 468,
+          "discoveredResearchCount": 474,
+          "newResearch": [
+            "GOVT_ARMOR_P2",
+            "STR_GOVT_ENFORCER",
+            "STR_HEAVY_WEAPONS_SUMMARY",
+            "STR_HUMAN_CARAPACE_ARMOR",
+            "STR_ROCKET_LAUNCHER",
+            "STR_ROCKET_LAUNCHER_VV_UC"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "originalActiveResearchLost": 0,
+          "pendingFree": true,
+          "sourceIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+          "sourceGzipBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+          "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+          "replayModules": 15,
+          "originalLedgerAdmissionVerified": false,
+          "actualGameCertified": false,
+          "finalAdmission": false
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "eb027c6e73d7d0f9763a276f358eda35fe1603f6",
-        "actionCount": 389,
+        "baseCommit": "fe67fd7483b381fd5375cc1c7992dff88e6b8516",
+        "actionCount": 392,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -3953,81 +4018,21 @@ export const directCareerRows = {
         "lastDelta": [
           {
             "step": {
-              "type": "research",
-              "id": "STR_HUMAN_CARAPACE_ARMOR"
-            },
-            "trace": {
-              "added": [
-                "STR_HUMAN_CARAPACE_ARMOR"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": false,
-              "notes": []
-            },
-            "items": {},
-            "events": {},
-            "facilities": [],
-            "baseFunctions": []
-          },
-          {
-            "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_ENFORCER",
-              "assumeOutcome": true
-            },
-            "trace": {
-              "added": [
-                "GOVT_ARMOR_P2",
-                "STR_GOVT_ENFORCER"
-              ],
-              "removed": [],
-              "closed": [],
-              "reopened": [],
-              "conditional": true,
-              "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P2 ← STR_GOVT_ENFORCER",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_PISTOL, STR_COMMANDO_PISTOL, STR_RIFLE, STR_BATTLE_RIFLE, STR_LMG, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_CAWS, STR_SNIPER_RIFLE, STR_SCOUT_RIFLE, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_UAC_SHOTGUN, STR_GRENADE_LAUNCHER, STR_LACC, STR_MINIGUN, STR_HEAVY_CANNON, STR_AUTO_CANNON, STR_ROCKET_LAUNCHER, STR_RAIDER_SUBCONTRACTING, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_RIMRIDERS, STR_HELLERIUM_ECONOMY, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_162, STR_PINUP_164, STR_VIP_009"
-              ]
-            },
-            "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": [
-                26,
-                27
-              ]
-            },
-            "facilities": [],
-            "baseFunctions": []
-          },
-          {
-            "step": {
               "type": "freeResearch",
               "source": "STR_GOVT_ENFORCER",
-              "research": "STR_ROCKET_LAUNCHER",
+              "research": "STR_HELLERIUM_ECONOMY",
               "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_ROCKET_LAUNCHER",
-                "STR_ROCKET_LAUNCHER_VV_UC"
+                "STR_HELLERIUM_ECONOMY"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
-                "조건부 자동 연구 큐(엔진 실행 미검증): STR_ROCKET_LAUNCHER_VV_UC ← STR_ROCKET_LAUNCHER",
-                "무료 연구 무작위 선택 STR_ROCKET_LAUNCHER을 가정 · 추첨권 1/65"
+                "무료 연구 무작위 선택 STR_HELLERIUM_ECONOMY을 가정 · 추첨권 1/64"
               ]
             },
             "items": {},
@@ -4038,11 +4043,11 @@ export const directCareerRows = {
           {
             "step": {
               "type": "research",
-              "id": "STR_HEAVY_WEAPONS_SUMMARY"
+              "id": "STR_CHRONICLES_001"
             },
             "trace": {
               "added": [
-                "STR_HEAVY_WEAPONS_SUMMARY"
+                "STR_CHRONICLES_001"
               ],
               "removed": [],
               "closed": [],
@@ -4057,33 +4062,28 @@ export const directCareerRows = {
           },
           {
             "step": {
-              "type": "eventResearch",
-              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
-              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
-              "research": "STR_GOVT_ENFORCER",
-              "assumeOutcome": true
+              "type": "research",
+              "id": "STR_REJECT_THE_POWER"
             },
             "trace": {
-              "added": [],
+              "added": [
+                "STR_CINDERELLA_PROJECT_PREQ",
+                "STR_REJECT_THE_POWER"
+              ],
               "removed": [],
-              "closed": [],
+              "closed": [
+                "STR_EMBRACE_THE_POWER",
+                "STR_TINY_DRILL_INVESTIGATION"
+              ],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "실행 확률 15%의 무작위 통과 필요",
-                "월간 이벤트 가중치 추첨에서 선택되어야 함",
-                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
-                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
-                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_MEGAPOL, STR_PISTOL, STR_COMMANDO_PISTOL, STR_RIFLE, STR_BATTLE_RIFLE, STR_LMG, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_CAWS, STR_SNIPER_RIFLE, STR_SCOUT_RIFLE, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_UAC_SHOTGUN, STR_GRENADE_LAUNCHER, STR_LACC, STR_MINIGUN, STR_HEAVY_CANNON, STR_AUTO_CANNON, STR_RAIDER_SUBCONTRACTING, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_GRAVBALL_LEAGUE, STR_RIMRIDERS, STR_HELLERIUM_ECONOMY, STR_PINUP_003, STR_PINUP_006, STR_PINUP_009, STR_PINUP_016, STR_PINUP_020, STR_PINUP_023, STR_PINUP_028, STR_PINUP_033, STR_PINUP_039, STR_PINUP_040, STR_PINUP_044, STR_PINUP_046, STR_PINUP_047, STR_PINUP_056, STR_PINUP_062, STR_PINUP_066, STR_PINUP_071, STR_PINUP_078, STR_PINUP_079, STR_PINUP_080, STR_PINUP_083, STR_PINUP_085, STR_PINUP_095, STR_PINUP_102, STR_PINUP_100, STR_PINUP_104, STR_PINUP_105, STR_PINUP_106, STR_PINUP_122, STR_PINUP_126, STR_PINUP_130, STR_PINUP_136, STR_PINUP_143, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_162, STR_PINUP_164, STR_VIP_009"
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_CINDERELLA_PROJECT_PREQ ← STR_REJECT_THE_POWER"
               ]
             },
             "items": {},
-            "events": {
-              "STR_GOLD_AT_SEANS_NEW_FACES": [
-                27,
-                28
-              ]
-            },
+            "events": {},
             "facilities": [],
             "baseFunctions": []
           }
@@ -4564,7 +4564,11 @@ export const directCareerRows = {
               "GOVT_ARMOR_P2",
               "STR_ROCKET_LAUNCHER",
               "STR_ROCKET_LAUNCHER_VV_UC",
-              "STR_HEAVY_WEAPONS_SUMMARY"
+              "STR_HEAVY_WEAPONS_SUMMARY",
+              "STR_HELLERIUM_ECONOMY",
+              "STR_CHRONICLES_001",
+              "STR_REJECT_THE_POWER",
+              "STR_CINDERELLA_PROJECT_PREQ"
             ]
           },
           "disabled": {
@@ -4606,7 +4610,9 @@ export const directCareerRows = {
               "STR_HYBRID_PATH",
               "STR_HYBRID_PATH_PREQ",
               "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS_PREQ",
-              "STR_GDX_190_PREQ"
+              "STR_GDX_190_PREQ",
+              "STR_EMBRACE_THE_POWER",
+              "STR_TINY_DRILL_INVESTIGATION"
             ]
           },
           "items": {
@@ -4817,336 +4823,7 @@ export const directCareerRows = {
             }
           ],
           "autoZeroEvidence": false,
-          "pendingFree": {
-            "source": "STR_GOVT_ENFORCER",
-            "choices": [
-              "STR_MEGAPOL",
-              "STR_PISTOL",
-              "STR_COMMANDO_PISTOL",
-              "STR_RIFLE",
-              "STR_BATTLE_RIFLE",
-              "STR_LMG",
-              "STR_SHOTGUN",
-              "STR_SHOTGUN_POLICE",
-              "STR_CAWS",
-              "STR_SNIPER_RIFLE",
-              "STR_SCOUT_RIFLE",
-              "STR_UAC_CARBINE",
-              "STR_UAC_RIFLE",
-              "STR_UAC_SHOTGUN",
-              "STR_GRENADE_LAUNCHER",
-              "STR_LACC",
-              "STR_MINIGUN",
-              "STR_HEAVY_CANNON",
-              "STR_AUTO_CANNON",
-              "STR_RAIDER_SUBCONTRACTING",
-              "PILLBOX_ARMOR",
-              "FIELD_GUN_ARMOR",
-              "STR_GRAVBALL_LEAGUE",
-              "STR_RIMRIDERS",
-              "STR_HELLERIUM_ECONOMY",
-              "STR_PINUP_003",
-              "STR_PINUP_006",
-              "STR_PINUP_009",
-              "STR_PINUP_016",
-              "STR_PINUP_020",
-              "STR_PINUP_023",
-              "STR_PINUP_028",
-              "STR_PINUP_033",
-              "STR_PINUP_039",
-              "STR_PINUP_040",
-              "STR_PINUP_044",
-              "STR_PINUP_046",
-              "STR_PINUP_047",
-              "STR_PINUP_056",
-              "STR_PINUP_062",
-              "STR_PINUP_066",
-              "STR_PINUP_071",
-              "STR_PINUP_078",
-              "STR_PINUP_079",
-              "STR_PINUP_080",
-              "STR_PINUP_083",
-              "STR_PINUP_085",
-              "STR_PINUP_095",
-              "STR_PINUP_102",
-              "STR_PINUP_100",
-              "STR_PINUP_104",
-              "STR_PINUP_105",
-              "STR_PINUP_106",
-              "STR_PINUP_122",
-              "STR_PINUP_126",
-              "STR_PINUP_130",
-              "STR_PINUP_136",
-              "STR_PINUP_143",
-              "STR_PINUP_153",
-              "STR_PINUP_154",
-              "STR_PINUP_155",
-              "STR_PINUP_162",
-              "STR_PINUP_164",
-              "STR_VIP_009"
-            ],
-            "tickets": [
-              {
-                "id": "STR_MEGAPOL",
-                "guard": null
-              },
-              {
-                "id": "STR_PISTOL",
-                "guard": null
-              },
-              {
-                "id": "STR_COMMANDO_PISTOL",
-                "guard": null
-              },
-              {
-                "id": "STR_RIFLE",
-                "guard": null
-              },
-              {
-                "id": "STR_BATTLE_RIFLE",
-                "guard": null
-              },
-              {
-                "id": "STR_LMG",
-                "guard": null
-              },
-              {
-                "id": "STR_SHOTGUN",
-                "guard": null
-              },
-              {
-                "id": "STR_SHOTGUN_POLICE",
-                "guard": null
-              },
-              {
-                "id": "STR_CAWS",
-                "guard": null
-              },
-              {
-                "id": "STR_SNIPER_RIFLE",
-                "guard": null
-              },
-              {
-                "id": "STR_SCOUT_RIFLE",
-                "guard": null
-              },
-              {
-                "id": "STR_UAC_CARBINE",
-                "guard": null
-              },
-              {
-                "id": "STR_UAC_RIFLE",
-                "guard": null
-              },
-              {
-                "id": "STR_UAC_SHOTGUN",
-                "guard": null
-              },
-              {
-                "id": "STR_GRENADE_LAUNCHER",
-                "guard": null
-              },
-              {
-                "id": "STR_LACC",
-                "guard": null
-              },
-              {
-                "id": "STR_MINIGUN",
-                "guard": null
-              },
-              {
-                "id": "STR_HEAVY_CANNON",
-                "guard": null
-              },
-              {
-                "id": "STR_AUTO_CANNON",
-                "guard": null
-              },
-              {
-                "id": "STR_RAIDER_SUBCONTRACTING",
-                "guard": null
-              },
-              {
-                "id": "PILLBOX_ARMOR",
-                "guard": null
-              },
-              {
-                "id": "FIELD_GUN_ARMOR",
-                "guard": null
-              },
-              {
-                "id": "STR_GRAVBALL_LEAGUE",
-                "guard": null
-              },
-              {
-                "id": "STR_RIMRIDERS",
-                "guard": null
-              },
-              {
-                "id": "STR_HELLERIUM_ECONOMY",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_003",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_006",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_009",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_016",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_020",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_023",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_028",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_033",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_039",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_040",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_044",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_046",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_047",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_056",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_062",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_066",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_071",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_078",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_079",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_080",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_083",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_085",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_095",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_102",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_100",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_104",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_105",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_106",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_122",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_126",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_130",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_136",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_143",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_153",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_154",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_155",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_162",
-                "guard": null
-              },
-              {
-                "id": "STR_PINUP_164",
-                "guard": null
-              },
-              {
-                "id": "STR_VIP_009",
-                "guard": null
-              }
-            ],
-            "sequential": false,
-            "phase": "after-source",
-            "eligibility": null
-          }
+          "pendingFree": null
         },
         "chronologicalHistory": [
           {
@@ -46431,6 +46108,166 @@ export const directCareerRows = {
                 ]
               }
             ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_GOVT_ENFORCER",
+              "research": "STR_HELLERIUM_ECONOMY",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_HELLERIUM_ECONOMY"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_HELLERIUM_ECONOMY을 가정 · 추첨권 1/64"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_HELLERIUM_ECONOMY",
+                "method": "free",
+                "source": "STR_GOVT_ENFORCER",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_HELLERIUM_ECONOMY",
+                  "ticketCount": 1,
+                  "totalTickets": 64,
+                  "probability": 0.015625,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_CHRONICLES_001"
+            },
+            "trace": {
+              "added": [
+                "STR_CHRONICLES_001"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": false,
+              "notes": []
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_CHRONICLES_001",
+                "method": "research",
+                "source": null,
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [
+                    "STR_KULTUR",
+                    "STR_BIKES"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_REJECT_THE_POWER"
+            },
+            "trace": {
+              "added": [
+                "STR_CINDERELLA_PROJECT_PREQ",
+                "STR_REJECT_THE_POWER"
+              ],
+              "removed": [],
+              "closed": [
+                "STR_EMBRACE_THE_POWER",
+                "STR_TINY_DRILL_INVESTIGATION"
+              ],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_CINDERELLA_PROJECT_PREQ ← STR_REJECT_THE_POWER"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_REJECT_THE_POWER",
+                "method": "research",
+                "source": null,
+                "conditional": false,
+                "disables": [
+                  "STR_EMBRACE_THE_POWER",
+                  "STR_TINY_DRILL_INVESTIGATION"
+                ],
+                "reenables": [],
+                "unlocks": [
+                  "STR_CINDERELLA_PROJECT_PREQ"
+                ],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [
+                    "STR_QUESTION_OF_DRILL"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_CINDERELLA_PROJECT_PREQ",
+                "method": "auto-zero",
+                "source": "STR_REJECT_THE_POWER",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_GNOME_TOME_3",
+                    "STR_GNOME_TOME_5",
+                    "STR_GNOME_TOME_6",
+                    "STR_GNOME_TOME_9",
+                    "STR_REJECT_THE_POWER",
+                    "STR_GNOME_TOME_13"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_REJECT_THE_POWER"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_REJECT_THE_POWER"
+                }
+              }
+            ]
           }
         ],
         "moduleBlobs": {
@@ -46450,7 +46287,7 @@ export const directCareerRows = {
           "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
           "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
         },
-        "restoreMode": "serialized-world-and-chronology; current public forward-core restores by replay",
+        "restoreMode": "serialized-world-and-chronology; source and module blobs matched; existing origin-witness transitions; full prefix not replayed this batch",
         "actualGameCertified": false
       }
     }
