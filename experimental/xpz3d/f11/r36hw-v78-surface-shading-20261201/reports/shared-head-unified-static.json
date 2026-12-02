@@ -1,0 +1,22 @@
+{
+  "output": "F11_SHARED_HEAD_V78_UNIFIED_STATIC.glb",
+  "outputGitBlob": "ed0fd130083e90d1e217758803c7a58d9302dceb",
+  "source": "F11_V25_V78_UNIFIED_INTERLEAVED_STATIC_CLOTHED.glb",
+  "sourceGitBlob": "0ef70be21b4247b4f1c99721c4dcfea821dff390",
+  "bytes": 49888,
+  "triangles": 262,
+  "storedVertices": 272,
+  "joints": 63,
+  "materials": 1,
+  "textures": 2,
+  "bufferViews": 5,
+  "animations": 0,
+  "removedSkinTriangleRangeZeroBased": [
+    161,
+    240
+  ],
+  "removedSkinVertices": 46,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "otherClothingReuseTested": false
+}
