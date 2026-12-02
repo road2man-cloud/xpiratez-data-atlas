@@ -1,1 +1,3110 @@
-{"schema":"XPZ_VO2_UNIFIED_ROUTE_INDEX_V1","sourceVersion":"v.o2","sourceHashes":[{"file":"HitFX-basic.rul","sha256":"bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"},{"file":"Piratez_Armors.rul","sha256":"4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"},{"file":"Piratez_BaseNames.rul","sha256":"d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"},{"file":"Piratez_Bonuses.rul","sha256":"8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"},{"file":"Piratez_Events.rul","sha256":"00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"},{"file":"Piratez_Factions.rul","sha256":"c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"},{"file":"Piratez_Globals.rul","sha256":"edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"},{"file":"Piratez_Mapscripts.rul","sha256":"3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"},{"file":"Piratez_Planet.rul","sha256":"8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"},{"file":"Piratez_Resources.rul","sha256":"c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"},{"file":"Piratez_Transformations.rul","sha256":"de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"},{"file":"Piratez_Wardrobe.rul","sha256":"2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"},{"file":"Piratez.rul","sha256":"ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"},{"file":"Recolr.rul","sha256":"d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"},{"file":"Shotguns_Rebalance.rul","sha256":"2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"},{"file":"Yankes_Scripts.rul","sha256":"3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"}],"sourceCommit":"d1a3c145275bbe901bcb0f4dac14e578c4bc27a9","actualGameCertified":false,"packs":[{"file":"root-routes-event-independent-001.json","blob":"796888e8d5f43e378e1e675767439dae31ce79d8","nodes":41,"withheld":0}],"hits":{"STR_PIRATE_LIFE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":0,"depth":1,"events":[],"externalItems":0,"conditional":true}],"STR_WAT_DO":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":0,"depth":1,"events":[],"externalItems":0,"conditional":true}],"STR_BULLFROG_TERRORIST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":1,"depth":2,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PERSONALITY_TEST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":2,"depth":2,"events":[],"externalItems":0,"conditional":true}],"STR_CHUPACABRA_TERRORIST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":3,"depth":2,"events":[],"externalItems":0,"conditional":true}],"CHUPACABRA_ARMOR":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":4,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CHUPACABRA_CORPSE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":4,"depth":3,"events":[],"externalItems":0,"conditional":true}],"CIV_ARMOR_TRIBAL":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":5,"depth":2,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":37,"depth":6,"events":[],"externalItems":0,"conditional":true}],"STR_CIVILIAN_TRIBAL":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":5,"depth":2,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":37,"depth":6,"events":[],"externalItems":0,"conditional":true}],"STR_APPLE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":6,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_COCONUT":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":7,"depth":2,"events":[],"externalItems":0,"conditional":true}],"STR_GIANTSPIDER_TERRORIST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":8,"depth":2,"events":[],"externalItems":0,"conditional":true}],"GIANTSPIDER_ARMOR":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":9,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_GIANTSPIDER_CORPSE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":9,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_GIANT_BEETLE_TERRORIST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":10,"depth":2,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PERSONALITY_TEST_DONE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":11,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PUSSY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":11,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_NONPROFIT_LAB_PREQ":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":11,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PUSSY_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":12,"depth":4,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_UNCLASSED_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":13,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_UNCLASSED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":14,"depth":6,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DOUBLEGOLD":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DOUBLEGREEN":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":25,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DUMBLAZY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DUMBLAZY_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_GOLD":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_GREEN":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":25,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PERSONALITY_TEST_FINISHED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":25,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":27,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":28,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGOLD_NOGRAY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGREEN_NORED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_SAVVYNESS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":15,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_GRAY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":27,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKLAZY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKLAZY_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGOLD_NOGREEN":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGRAY_NORED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CREATIVITY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":16,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":25,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DOUBLERED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKSORE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_LAZYSORE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_RED":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_SOREASS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_SOREDUMB":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGRAY_NOGOLD":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESGREEN_NOGOLD":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_HONOR":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_JUSTICE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":27,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_REPROBATE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":17,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CHROMATIC_PSYCHOLOGY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":18,"depth":4,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_LAZYSORE_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESRED_NOGREEN":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":19,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_SOREDUMB_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_YESRED_NOGRAY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":20,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKDUMB":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKDUMB_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_WARRIOR_CULTURE_PREQ":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":21,"depth":7,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PURE_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":22,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PURE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":23,"depth":8,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_RED_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":24,"depth":9,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_GREEN_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":25,"depth":9,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DOUBLEGRAY":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":27,"depth":9,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true},{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_GRAY_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":27,"depth":9,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_ULTIMATE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":28,"depth":9,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKASS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":29,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_DUMBASS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":30,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_LAZYASS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":31,"depth":3,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_THIEF":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":32,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_PRIEST":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":33,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_MAGE":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":34,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_RULER":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":35,"depth":5,"events":[],"externalItems":0,"conditional":true}],"STR_CAPTAIN_JACKSORE_UP":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":36,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_FIRST_AID_KIT":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":38,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_SURVIVAL":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":38,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_SURVIVAL_ZZZ":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":38,"depth":7,"events":[],"externalItems":0,"conditional":true}],"STR_BREAD_AND_FISHES_TRAINING":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":40,"depth":9,"events":[],"externalItems":0,"conditional":true}],"STR_TRAININGS":[{"pack":"root-routes-event-independent-001.json","root":"STR_WAT_DO","node":40,"depth":9,"events":[],"externalItems":0,"conditional":true}]},"quarantine":[]}
+{
+  "schema": "XPZ_VO2_UNIFIED_ROUTE_INDEX_V1",
+  "sourceVersion": "v.o2",
+  "sourceHashes": [
+    {
+      "file": "HitFX-basic.rul",
+      "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+    },
+    {
+      "file": "Piratez_Armors.rul",
+      "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+    },
+    {
+      "file": "Piratez_BaseNames.rul",
+      "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+    },
+    {
+      "file": "Piratez_Bonuses.rul",
+      "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+    },
+    {
+      "file": "Piratez_Events.rul",
+      "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+    },
+    {
+      "file": "Piratez_Factions.rul",
+      "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+    },
+    {
+      "file": "Piratez_Globals.rul",
+      "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+    },
+    {
+      "file": "Piratez_Mapscripts.rul",
+      "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+    },
+    {
+      "file": "Piratez_Planet.rul",
+      "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+    },
+    {
+      "file": "Piratez_Resources.rul",
+      "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+    },
+    {
+      "file": "Piratez_Transformations.rul",
+      "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+    },
+    {
+      "file": "Piratez_Wardrobe.rul",
+      "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+    },
+    {
+      "file": "Piratez.rul",
+      "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+    },
+    {
+      "file": "Recolr.rul",
+      "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+    },
+    {
+      "file": "Shotguns_Rebalance.rul",
+      "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+    },
+    {
+      "file": "Yankes_Scripts.rul",
+      "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+    }
+  ],
+  "sourceCommit": "d1a3c145275bbe901bcb0f4dac14e578c4bc27a9",
+  "actualGameCertified": false,
+  "packs": [
+    {
+      "file": "root-routes-event-independent-001.json",
+      "blob": "baaf99044b092b4e92eec1b36d1d6c0045f71037",
+      "nodes": 83,
+      "withheld": 0
+    }
+  ],
+  "hits": {
+    "STR_PIRATE_LIFE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 0,
+        "depth": 1,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 10,
+        "depth": 11,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_WAT_DO": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 0,
+        "depth": 1,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 10,
+        "depth": 11,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BULLFROG_TERRORIST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 1,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PERSONALITY_TEST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 2,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 11,
+        "depth": 12,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CHUPACABRA_TERRORIST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 3,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "CHUPACABRA_ARMOR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 4,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CHUPACABRA_CORPSE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 4,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "CIV_ARMOR_TRIBAL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 5,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 37,
+        "depth": 6,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CIVILIAN_TRIBAL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 5,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 37,
+        "depth": 6,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_APPLE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 6,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_COCONUT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 7,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_GIANTSPIDER_TERRORIST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 8,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "GIANTSPIDER_ARMOR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 9,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_GIANTSPIDER_CORPSE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 9,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_GIANT_BEETLE_TERRORIST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 10,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PERSONALITY_TEST_DONE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 11,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 12,
+        "depth": 13,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PUSSY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 11,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 12,
+        "depth": 13,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_NONPROFIT_LAB_PREQ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 11,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 12,
+        "depth": 13,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PUSSY_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 12,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 13,
+        "depth": 14,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_UNCLASSED_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 13,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_UNCLASSED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 14,
+        "depth": 6,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DOUBLEGOLD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DOUBLEGREEN": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 25,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DUMBLAZY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DUMBLAZY_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_GOLD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_GREEN": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 25,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PERSONALITY_TEST_FINISHED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 25,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 27,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 28,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGOLD_NOGRAY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGREEN_NORED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SAVVYNESS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 15,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_GRAY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 27,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKLAZY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKLAZY_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGOLD_NOGREEN": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGRAY_NORED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CREATIVITY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 16,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 25,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DOUBLERED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKSORE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_LAZYSORE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_RED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_SOREASS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_SOREDUMB": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGRAY_NOGOLD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESGREEN_NOGOLD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_HONOR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_JUSTICE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 27,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_REPROBATE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 17,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CHROMATIC_PSYCHOLOGY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 18,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_LAZYSORE_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESRED_NOGREEN": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 19,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_SOREDUMB_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_YESRED_NOGRAY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 20,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKDUMB": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKDUMB_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_WARRIOR_CULTURE_PREQ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 21,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PURE_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 22,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PURE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 23,
+        "depth": 8,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_RED_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 24,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_GREEN_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 25,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DOUBLEGRAY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 27,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_GRAY_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 27,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_ULTIMATE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 28,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKASS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 29,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_DUMBASS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 30,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_LAZYASS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 31,
+        "depth": 3,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_THIEF": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 32,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_PRIEST": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 33,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 14,
+        "depth": 15,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_MAGE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 34,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_RULER": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 35,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CAPTAIN_JACKSORE_UP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 36,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_FIRST_AID_KIT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 38,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 19,
+        "depth": 20,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SURVIVAL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 38,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 19,
+        "depth": 20,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SURVIVAL_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 38,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 19,
+        "depth": 20,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BREAD_AND_FISHES_TRAINING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 40,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 21,
+        "depth": 22,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_TRAININGS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_WAT_DO",
+        "node": 40,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      },
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 21,
+        "depth": 22,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PEASANTS_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 0,
+        "depth": 1,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_RECRUIT_PEASANTS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 0,
+        "depth": 1,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_UBER_WHEAT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 1,
+        "depth": 2,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "CIV_ARMOR_LOKNAR_1": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 3,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_JACKSTOWN_SCOUTING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 3,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_JACKSTOWN_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 3,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_TAC_VEST_PEASANT_UC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 3,
+        "depth": 4,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BOW_H": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 4,
+        "depth": 5,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CONTACT_TIGER_TRANSPORT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 5,
+        "depth": 6,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CADILLAC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 6,
+        "depth": 7,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BIG_BIRD": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 7,
+        "depth": 8,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "AUX_DOGE_BARK": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "AUX_DOGG_WEAPON": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "AUX_SMELL_SCANNER": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DOGE_COLLAR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DOGE_NAMED": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DOGE_PROCUREMENT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DOGE_UNARMORED_UC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 8,
+        "depth": 9,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_GUN_SHOPPING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 9,
+        "depth": 10,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PIRATE_STYLE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 15,
+        "depth": 16,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_SAILOR_UNIFORM": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 15,
+        "depth": 16,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CLOTHING_UC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 16,
+        "depth": 17,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_KULTUR": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 16,
+        "depth": 17,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PIRATE_FLAG": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 16,
+        "depth": 17,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CUNNING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 18,
+        "depth": 19,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_GROG_BARREL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 18,
+        "depth": 19,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_HARDWARE_SHOPPING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 22,
+        "depth": 23,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_LOOT_DISTRIBUTION": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 23,
+        "depth": 24,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_NEPOTISM": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 24,
+        "depth": 25,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_DIVERGING_PATHS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 26,
+        "depth": 27,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_RECRUITMENT": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 26,
+        "depth": 27,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_LAMIA_RECRUITMENT_PREQ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 27,
+        "depth": 28,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PEASANT_REVOLUTION": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 27,
+        "depth": 28,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PEASANT_REVOLUTION_PREQ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 27,
+        "depth": 28,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_CEREMONY_DEP": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 28,
+        "depth": 29,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_REVOLUTIONARY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 28,
+        "depth": 29,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_REVOLUTIONARY_TRAINING": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 28,
+        "depth": 29,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_REVOLUTIONARY_GIRL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 31,
+        "depth": 32,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_LABORATORY": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 33,
+        "depth": 34,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_WEIRDNESS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 33,
+        "depth": 34,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_WEIRDNESS_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 33,
+        "depth": 34,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_VIOLENCE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 34,
+        "depth": 35,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_VIOLENCE_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 34,
+        "depth": 35,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_EXPEDITION": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 35,
+        "depth": 36,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_EXPEDITIONS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 35,
+        "depth": 36,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_EXPEDITION_RESEARCH": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 35,
+        "depth": 36,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_EXPEDITION_RESEARCH_INCOMPLETE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 35,
+        "depth": 36,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_MISSION_SEA_ADVENTURE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 37,
+        "depth": 38,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_MISSION_SEA_ADVENTURE_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 37,
+        "depth": 38,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_PEASANT_NUDE_SEA_UC": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 37,
+        "depth": 38,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_UNDERWATER_MODE": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 37,
+        "depth": 38,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BALLISTICS": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 38,
+        "depth": 39,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_BALLISTICS_ZZZ": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 38,
+        "depth": 39,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_MUTANT_ABILITIES": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 39,
+        "depth": 40,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_QUESTION_OF_DRILL": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 40,
+        "depth": 41,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ],
+    "STR_EMBRACE_THE_POWER": [
+      {
+        "pack": "root-routes-event-independent-001.json",
+        "root": "STR_RECRUIT_PEASANTS",
+        "node": 41,
+        "depth": 42,
+        "events": [],
+        "externalItems": 0,
+        "conditional": true
+      }
+    ]
+  },
+  "quarantine": []
+}
