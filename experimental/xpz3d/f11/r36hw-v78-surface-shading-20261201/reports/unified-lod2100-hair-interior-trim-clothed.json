@@ -1,0 +1,62 @@
+{
+  "output": "F11_V25_V78_UNIFIED_LOD2100_HAIR_INTERIOR_TRIM_CLOTHED.glb",
+  "outputGitBlob": "4016b80cb8149ac569142de0f67cd9be7aba27cd",
+  "source": "F11_V25_V78_UNIFIED_LOD2100_HAIR_TOPOLOGY_CLOTHED.glb",
+  "sourceGitBlob": "bd63d4b24a17d26773f8fb59ce0e5e69d8f57f91",
+  "sourceBytes": 199400,
+  "bytes": 199340,
+  "triangles": 2099,
+  "storedVertices": 1465,
+  "joints": 63,
+  "materials": 2,
+  "textures": 3,
+  "animations": 0,
+  "removedTriangleIds": [
+    310
+  ],
+  "removedTriangleVertices": [
+    [
+      257,
+      258,
+      259
+    ]
+  ],
+  "visibilityCounts": {
+    "310": 0,
+    "311": 16,
+    "323": 0
+  },
+  "scanViews": 266,
+  "scanPixelsPerModelUnit": 1000,
+  "confirmationViews": 38,
+  "confirmationPixelsPerModelUnit": 1200,
+  "confirmationChangedPixels": 0,
+  "headProperIntersectionPairsBefore": 75,
+  "headProperIntersectionPairsAfter": 74,
+  "removedPairs": [
+    [
+      277,
+      310
+    ]
+  ],
+  "headWeldedBoundaryBefore": 78,
+  "headWeldedBoundaryAfter": 81,
+  "addedBoundary": [
+    "225,226",
+    "225,253",
+    "226,253"
+  ],
+  "nonManifoldBefore": 0,
+  "nonManifoldAfter": 0,
+  "untouchedBufferViews": 12,
+  "allRetainedAttributesUnchanged": true,
+  "experimental": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Only triangle 310 met the zero-sampled-visibility and intersection-removal criteria. Triangle 311 was visible in 16 sampled pixels; triangle 323 did not participate in a detected proper crossing.",
+    "Removal adds three positional boundary edges; this is not a watertight hair union. Keep the exact-weld variant as the preferred conservative static model.",
+    "Finite unskinned, untextured orthographic samples do not prove invisibility from all directions or in the game.",
+    "74 proper crossing pairs remain; the test excludes coplanar contacts, boundary contacts and shared-position triangle pairs."
+  ]
+}
