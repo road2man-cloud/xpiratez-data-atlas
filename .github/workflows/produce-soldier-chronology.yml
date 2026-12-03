@@ -209,7 +209,9 @@ jobs:
             common.sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||urgency(b)-urgency(a)||Number(urgent.has(b.id))-Number(urgent.has(a.id))||b.affected.length-a.affected.length);
             direct.sort((a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(urgent.has(b))-Number(urgent.has(a))||fair(a,b));
             const researchTask=id=>id?{key:id,id,stock:false,affected:groups.get(id)?.affected||[]}:null;
-            const task=(lane===0?common[0]:lane===1?researchTask(direct[0]):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
+            // Give high-fanout blockers one dedicated lane before ordinary targets.
+            const leverage=[...common].filter(g=>!batchTries.has(g.key)&&g.affected.length>=16).sort((a,b)=>b.affected.length-a.affected.length);
+            const task=(lane===0?(leverage[0]||common[0]):lane===1?researchTask(direct[0]):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
@@ -252,7 +254,9 @@ jobs:
             };
             let result,reason='no-safe-progress',accepted=false;const candidateHistories=[];
             try{
-              const tier=retryTiers[Math.min(stateTries(targetKey),retryTiers.length-1)];
+              // Shared blockers need deeper alternatives even after an unrelated state advance.
+              const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
+              const tier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier),retryTiers.length-1)];
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:future,preferOpen:nominal,completionIssue:issue};
               const plan=opts=>task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               result=plan({...options,requireAcquiredSpecimens:true});
