@@ -27,7 +27,19 @@ async function completeModernSpecimenIndex(url,data){
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
   const fruitIds=['STR_BOOK_OF_SERMONS','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
   const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
-  if(!missing.length&&!missingFruit.length)return data;
+  // These specific acquisition roots have independent positive recipe
+  // witnesses in the same v.o2 manufacture index. Do not grant stock here.
+  const rootSpecimenRecipes=[
+    ['STR_BOOK_OF_SERMONS','STR_CASINO_KUPON_1_RECLAIM','random'],
+    ['STR_BOOK_OF_SERMONS','STR_CASINO_KUPON_2_RECLAIM','random'],
+    ['STR_BOOK_OF_SERMONS','STR_CASINO_KUPON_3_RECLAIM','random'],
+    ['STR_BOOK_OF_SERMONS','STR_LOOTBOX_EXPEDITION_EX','random'],
+    ['STR_NINJA_SCROLL','STR_SPY_ON_NINJAS','random'],
+    ['STR_DOCTOR_X_A60','STR_MARRY_DR_X','fixed']
+  ];
+  const missingRoots=rootSpecimenRecipes.filter(([item,recipe,kind])=>data.researchRules?.[item]?.needItem===true&&data.researchRules[item].neededItem===item&&
+    !data.itemSupply[item]?.[kind==='fixed'?'manufacture':'randomManufacture']?.some(r=>r.id===recipe));
+  if(!missing.length&&!missingFruit.length&&!missingRoots.length)return data;
   const hash=data.meta.source?.metadataSha256;
   if(typeof hash!=='string'||!hash)return data;
   try{
@@ -54,6 +66,56 @@ async function completeModernSpecimenIndex(url,data){
       const old=data.itemSupply[id]||{};
       data.itemSupply[id]={...old,exists:true,manufacture:[...(old.manufacture||[]),{id,quantity:1,implicit:true,requires:f.requires,
         requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
+    }
+    // Reconnect only the inspected missing recipes. Both the item and
+    // manufacture projections must match the same source metadata. No
+    // implicit drops, free items or unconditional random results are added.
+    if(missingRoots.length){
+      const response=await fetch(url.replace(/soldiers-modern-index\.json(?:\?.*)?$/,'items-v2-index.json'));
+      if(response.ok){
+        const items=await response.json();
+        if(items.meta?.sourceVersion==='v.o2'&&items.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)&&Array.isArray(items.items)){
+          const itemIndex=new Map(items.items.map(x=>[x.id,x]));
+          const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+          const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
+          const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
+          const same=(a,b)=>a!==null&&b!==null&&JSON.stringify(a)===JSON.stringify(b);
+          const materialSignature=x=>Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b));
+          for(const [item,recipe,kind] of missingRoots){
+            const row=index.entries?.find(x=>x.id===recipe),f=row?.fields,links=row?.links;
+            if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
+               !Number.isSafeInteger(f.cost)||f.cost<0||!Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length)continue;
+            const requires=ids(f.requires),functions=ids(f.requiresBaseFunc),materials=quantities(f.requiredItems);
+            if(requires===null||functions===null||!materials||requires.some(k=>!data.researchRules[k])||
+               !same(ids(links.requiredItems),Object.keys(materials).sort()))continue;
+            const common={id:recipe,requires,requiredItems:materials,requiresBaseFunc:functions,cost:f.cost};
+            if(kind==='random'){
+              const pool=f.randomProducedItems;
+              if(!Array.isArray(pool)||!pool.length||!pool.every(x=>Array.isArray(x)&&Number.isSafeInteger(x[0])&&x[0]>=0&&x[1]&&typeof x[1]==='object'&&!Array.isArray(x[1])))continue;
+              const total=pool.reduce((n,x)=>n+x[0],0);
+              const selected=pool.filter(([weight,output])=>valid(weight)&&valid(output[item])).sort((a,b)=>b[1][item]-a[1][item]||b[0]-a[0])[0];
+              if(!valid(total)||!selected)continue;
+              const old=data.itemSupply[item]||{};
+              data.itemSupply[item]={...old,exists:true,randomManufacture:[...(old.randomManufacture||[]),{...common,quantity:selected[1][item],weight:selected[0],weightTotal:total}]};
+            }else{
+              const outputs=quantities(f.producedItems);
+              if(f.randomProducedItems!=null||!outputs||!valid(outputs[item])||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
+              // A single normal manufacture credits every fixed coproduct
+              // in the common replay. Reject conflicts with existing rows.
+              const conflicts=Object.entries(data.itemSupply).some(([out,supply])=>(supply.manufacture||[]).some(r=>r.id===recipe&&
+                (!valid(outputs[out])||(r.quantity??r.count??1)!==outputs[out]||
+                 !same(ids(r.requires),requires)||!same(ids(r.requiresBaseFunc),functions)||
+                 !same(materialSignature(r.requiredItems),materialSignature(materials))||(r.cost??0)!==f.cost||r.weight!==undefined)));
+              if(conflicts)continue;
+              for(const [out,quantity] of Object.entries(outputs)){
+                const old=data.itemSupply[out]||{};
+                if((old.manufacture||[]).some(r=>r.id===recipe))continue;
+                data.itemSupply[out]={...old,exists:true,manufacture:[...(old.manufacture||[]),{...common,quantity}]};
+              }
+            }
+          }
+        }
+      }
     }
     // The v.o2 career projection omits these food specimens although the
     // full manufacture rules contain actual positive-weight outcomes.
