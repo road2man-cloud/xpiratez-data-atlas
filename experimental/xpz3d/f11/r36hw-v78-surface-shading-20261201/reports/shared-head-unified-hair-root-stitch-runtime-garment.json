@@ -1,0 +1,113 @@
+{
+  "sourceGitBlob": "5848d914bb30bf71a61a6a74bc942960ab313f17",
+  "output": "F11_V27_V78_UNIFIED_LOD2104_HAIR_ROOT_STITCH_RUNTIME_GARMENT_CLOTHED.glb",
+  "sourceBytes": 197508,
+  "outputBytes": 197740,
+  "trianglesBefore": 2112,
+  "trianglesAfter": 2104,
+  "headAndHandTriangles": 354,
+  "garmentTrianglesBefore": 1758,
+  "garmentTrianglesAfter": 1750,
+  "remainingOverBudget": 4,
+  "lockedGarmentVertices": 520,
+  "boundaryEdgesPreserved": 520,
+  "existingDefectiveEdges": 0,
+  "skinJoints": 63,
+  "allVertexAttributeBytesPreserved": true,
+  "headHandIndicesPreserved": true,
+  "textureAndInverseBindBytesPreserved": true,
+  "removedIndexBytes": 48,
+  "firstPass": {
+    "evaluated": 93,
+    "rejected": {
+      "face_or_uv": 89
+    },
+    "accepted": 4
+  },
+  "secondPass": {
+    "evaluated": 16,
+    "rejected": {
+      "face_or_uv": 16
+    },
+    "accepted": 0
+  },
+  "accepted": [
+    {
+      "keep": 897,
+      "drop": 1119,
+      "length": 0.01346982119802555,
+      "removed": [
+        1387,
+        1388
+      ],
+      "changed": [
+        1380,
+        1383,
+        1384
+      ],
+      "minAreaRatio": 0.9812221531674372,
+      "minFaceNormalDot": 0.9999822424037992,
+      "minUVAreaRatio": 1
+    },
+    {
+      "keep": 796,
+      "drop": 1011,
+      "length": 0.013971013919157133,
+      "removed": [
+        798,
+        799
+      ],
+      "changed": [
+        791,
+        794,
+        795
+      ],
+      "minAreaRatio": 1.0267176109513674,
+      "minFaceNormalDot": 0.9998904379898528,
+      "minUVAreaRatio": 1
+    },
+    {
+      "keep": 1047,
+      "drop": 1046,
+      "length": 0.01513616820785489,
+      "removed": [
+        1134,
+        1135
+      ],
+      "changed": [
+        1136,
+        1162,
+        1164,
+        1165
+      ],
+      "minAreaRatio": 1.0022827494345494,
+      "minFaceNormalDot": 0.9969139135433733,
+      "minUVAreaRatio": 1
+    },
+    {
+      "keep": 918,
+      "drop": 922,
+      "length": 0.02206260694473328,
+      "removed": [
+        1488,
+        1489
+      ],
+      "changed": [
+        1481,
+        1484,
+        1485
+      ],
+      "minAreaRatio": 1.038426730817581,
+      "minFaceNormalDot": 0.9999789464907645,
+      "minUVAreaRatio": 1
+    }
+  ],
+  "limitations": [
+    "Strict interior crossings checked only for changed garment triangles; not a full-body collision or coplanar test.",
+    "Second pass allows unchanged degenerate UV triangles only when collapsed endpoints have identical UVs, and expands edge length limit to 0.045; existing geometry is not claimed visually identical.",
+    "All unused garment vertices intentionally retained.",
+    "No new rendered silhouette, animated deformation, or native S2 import test.",
+    "Existing 2112-triangle source and preferred BALANCED asset retained."
+  ],
+  "source": "F11_V27_V78_UNIFIED_LOD2112_HAIR_ROOT_STITCH_RUNTIME_CLOTHED.glb"
+}
