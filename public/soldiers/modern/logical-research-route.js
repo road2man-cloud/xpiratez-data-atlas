@@ -2463,8 +2463,7 @@ export function careerActionEventScript(step,data){
   return alt&&p.sourceId?originEventScript(alt,p.sourceId):null;
  }
  if(step.type==='eventResearch'){
-  const route=arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(x=>x.event===step.event);
-  const script=arr(route?.scripts).find(x=>x.script===step.script);
+  const script=arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).filter(x=>x.event===step.event).flatMap(x=>arr(x.scripts)).find(x=>x.script===step.script);
   return script?{...script,eventId:step.event}:null;
  }
  if(step.type==='eventItem'){
@@ -2498,8 +2497,8 @@ export function careerStepResearchGates(step,data){
  if(step.type==='eventItem'&&step.assumeOutcome===true)
   return arr(itemOnlyEventIndex(data).find(x=>x.event===step.event&&x.script.script===step.script)?.script?.researchPositive);
  if(step.type==='eventResearch'||step.type==='missionResearch'){
-  const source=step.type==='eventResearch'?arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).find(x=>x.event===step.event):arr(data.missionResearchSources?.[step.research]).find(x=>x.deployment===step.deployment);
-  return arr(arr(source?.scripts).find(x=>x.script===step.script)?.researchPositive);
+  const sources=step.type==='eventResearch'?arr((data.eventResearchSources||data.researchEventSources)?.[step.research]).filter(x=>x.event===step.event):arr(data.missionResearchSources?.[step.research]).filter(x=>x.deployment===step.deployment);
+  return arr(sources.flatMap(x=>arr(x.scripts)).find(x=>x.script===step.script)?.researchPositive);
  }
  return [];
 }
