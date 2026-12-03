@@ -69,10 +69,17 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
  const out=[],seen=new Set(),s=data.itemSupply?.[item];
  if(!s?.exists)return out;
  for(const source of list(s.mapLoot?.sources)){
-  if(source.placement!=='fixedOnBlock'||!valid(source.count)||source.count<count)continue;
+  const random=source.placement==='randomOnBlock';
+  // A positive indexed draw proves a possible outcome, not guaranteed loot.
+  // Limit random placements to one item per source/month, independently of
+  // draw count; never extrapolate an omitted month or credit an entire pool.
+  if(random){
+   if(count!==1||!list(source.draws).some(d=>valid(d?.itemDraws)&&valid(d?.occurrences)&&valid(d?.poolLength)&&d.occurrences<=d.poolLength))continue;
+  }else if(source.placement!=='fixedOnBlock'||!valid(source.count)||source.count<count)continue;
   for(const path of list(source.missionPaths)){
    const evidence={item,terrain:source.terrain,block:source.block,deployment:path.deployment,mission:path.mission,script:path.script};
    if(mapKeys.some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
+   if(random)evidence.placement='randomOnBlock';
    if(!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)continue;
    const first=path.firstMonth??0,last=path.lastMonth??-1;
    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))continue;
@@ -89,7 +96,7 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
  return out.sort((a,b)=>a.evidence.month-b.evidence.month);
 }
 export function sameMapSpecimenSource(a,b){
- return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k]);
+ return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){
  const e=step.mapLootEvidence,entries=Object.entries(step.items||{});
@@ -101,5 +108,5 @@ export function checkMapSpecimenAssumption(world,step,data){
  const routes=mapSpecimenRoutes(data,e.item,count,world.month).filter(x=>sameMapSpecimenSource(x.evidence,e)&&x.evidence.month===e.month);
  const route=routes.find(x=>x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||world.otherItems!=null&&!x.itemNegative.some(has)));
  if(!route)return {ok:false,reason:'지도 표본 출처·수량·임무 연구/아이템 조건 미충족'};
- return {ok:true,notes:['색인 임무 조건: '+e.deployment+' / '+e.script+' · '+e.month+'개월 · '+e.terrain+' / '+e.block,'지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증']};
+ return {ok:true,notes:['색인 임무 조건: '+e.deployment+' / '+e.script+' · '+e.month+'개월 · '+e.terrain+' / '+e.block,e.placement==='randomOnBlock'?'색인 확률 배치에서 1개를 뽑아 회수한다는 조건부 가정. 실제 임무·배치·회수 미검증':'지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증']};
 }

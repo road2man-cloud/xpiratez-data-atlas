@@ -38,3 +38,20 @@ assert.equal(mapSpecimenRoutes(mapData,'I',2,0)[0].evidence.month,2);
 assert(checkMapSpecimenAssumption({...mapWorld,month:4},{...action,mapLootEvidence:later.evidence},mapData).ok);
 assert(!checkMapSpecimenAssumption({...mapWorld,month:3},{...action,mapLootEvidence:{...later.evidence,month:3}},mapData).ok);
 console.log('PASS claimed map source-month does not hide later explicit positive months');
+
+// Random placement is evidence for a single conditional draw, not fixed loot.
+const randomMap=structuredClone(mapData);
+const src=randomMap.itemSupply.I.mapLoot.sources[0];
+src.placement='randomOnBlock';delete src.count;
+src.draws=[{itemDraws:1,occurrences:1,poolLength:13,mixed:true}];
+const randomRoute=mapSpecimenRoutes(randomMap,'I',1,2)[0];
+assert.equal(randomRoute.evidence.placement,'randomOnBlock');
+assert.equal(mapSpecimenRoutes(randomMap,'I',2,2).length,0);
+assert.equal(mapSpecimenRoutes(randomMap,'I',1,5).length,0);
+const drawAction={...action,items:{I:1},mapLootEvidence:randomRoute.evidence};
+assert(checkMapSpecimenAssumption(mapWorld,drawAction,randomMap).ok);
+assert(!checkMapSpecimenAssumption(mapWorld,drawAction,mapData).ok);
+assert(!checkMapSpecimenAssumption(mapWorld,{...drawAction,mapLootEvidence:route.evidence},randomMap).ok);
+src.draws[0].occurrences=0;
+assert.equal(mapSpecimenRoutes(randomMap,'I',1,2).length,0);
+console.log('PASS indexed random map draws remain single-unit conditional recovery');
