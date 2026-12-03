@@ -266,7 +266,7 @@ export function createResearchActionFailureMemo(limit=256){
  };
 }
 
-export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null,occurrenceEvent=null,stockGoal=null}={}){
+export function replayCompatibleResearchSeed(seed,session,{target,append=step=>session.append(step).ok,rollback=n=>{while(sessionActionCount(session)>n)session.undo();},maxAppend=64,protectedIds=[],awardSource=null,occurrenceEvent=null,stockGoal=null,allowMapSpecimens=false,closedResearch=()=>false}={}){
  const steps=seed?.steps;
  const history=session.history();
  const start=history.length;
@@ -299,10 +299,18 @@ export function replayCompatibleResearchSeed(seed,session,{target,append=step=>s
   // the exact requested source. An old receipt or unrelated unlock is not proof.
   if(awardSource&&!steps.slice(matched).some(s=>s?.type==='freeResearch'&&s.source===awardSource&&s.research===target))return fail('seed-award-source');
   if(occurrenceEvent&&(Number(session.current().generatedEvents?.[occurrenceEvent]||0)>0||!steps.slice(matched).some(s=>['eventResearch','eventItem'].includes(s?.type)&&s.event===occurrenceEvent)))return fail('seed-event-source');
+  // Reject a suffix with irreversibly closed targets before spending any
+  // replay budget. The caller only supplies a no-reenabler closure test.
+  const suffix=steps.slice(matched);
+  if(suffix.some(step=>['research','repeatResearch','freeResearch','eventResearch','missionResearch'].includes(step?.type)&&closedResearch(step.id||step.research)))return fail('seed-closed-target');
+  // A source-backed map receipt is different from unrestricted stock injection.
+  // Admission is still checked by the current forward session on append.
+  const mapReceipt=step=>allowMapSpecimens&&step.assumption===true&&!!step.mapLootEvidence&&Object.keys(step.items||{}).length===1&&Object.keys(step.items)[0]===step.mapLootEvidence.item&&!(step.functions||[]).length&&Number(step.funds||0)===0;
+  if(suffix.some(step=>step?.type==='externalInputs'&&Object.keys(step.items||{}).length&&!mapReceipt(step)))return fail('seed-external-items');
   for(let i=matched;i<steps.length;i++){
    const step=rebase(steps[i],i);if(!step)return fail('seed-action');
    if(step.type==='campaignContext'&&sessionActionCount(session))return fail('seed-context');
-   if(step.type==='externalInputs'&&Object.keys(step.items||{}).length)return fail('seed-external-items');
+   if(step.type==='externalInputs'&&Object.keys(step.items||{}).length&&!mapReceipt(step))return fail('seed-external-items');
    const n=sessionActionCount(session);
    if(!append(step)||sessionActionCount(session)!==n+1)return fail('seed-replay');
    indices.set(i,n);appended++;
@@ -511,7 +519,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const previous=new Set([...avoid].filter(active));
    for(const candidate of seeds){
     if(budget||attempts>=maxAttempts)break;
-    const replay=replayCompatibleResearchSeed(candidate,session,{occurrenceEvent:event,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
+    const replay=replayCompatibleResearchSeed(candidate,session,{allowMapSpecimens:preferMapLootEvidence&&!requireAcquiredSpecimens,closedResearch:permanentlyClosed,occurrenceEvent:event,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
     if(!replay.ok)continue;
     if([...avoid].some(id=>active(id)&&!previous.has(id))){rollback(start);continue;}
     return true;
@@ -599,7 +607,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const before=new Set([...avoid].filter(active));
     for(const candidate of candidates){
      if(budget||attempts>=maxAttempts)break;
-     const result=replayCompatibleResearchSeed(candidate,session,{stockGoal:{item,count},append,rollback,
+     const result=replayCompatibleResearchSeed(candidate,session,{allowMapSpecimens:preferMapLootEvidence&&!requireAcquiredSpecimens,closedResearch:permanentlyClosed,stockGoal:{item,count},append,rollback,
       maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch),...arr(preserveStockResearch)]});
      if(!result.ok)continue;
      if([...avoid].some(id=>active(id)&&!before.has(id))){rollback(seedMark);continue;}
@@ -1100,7 +1108,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     // the offending candidate and continue from the identical checkpoint.
     for(const candidate of allowConflict&&heldSeed?[heldSeed]:usableSeeds){
      if(budget||attempts>=maxAttempts)break;
-     const r=replayCompatibleResearchSeed(candidate,session,{target:seedTarget,awardSource:preferred?id:null,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
+     const r=replayCompatibleResearchSeed(candidate,session,{allowMapSpecimens:preferMapLootEvidence&&!requireAcquiredSpecimens,closedResearch:permanentlyClosed,target:seedTarget,awardSource:preferred?id:null,append,rollback,maxAppend:Math.min(64,Math.floor((maxAttempts-attempts)/3)),protectedIds:[...visiting,...demand.keys(),...laterGoals,...arr(seedProtectedResearch)]});
      if(!r.ok)continue;
      if(!allowConflict&&[...avoid].some(x=>active(x)&&!previous.has(x))){
       heldSeed??=candidate;rollback(start);continue;
