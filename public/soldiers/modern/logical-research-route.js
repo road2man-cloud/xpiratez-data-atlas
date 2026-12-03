@@ -847,10 +847,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research));
    const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>(route.items[item]>0||route.randomItems?.includes(item))&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
    const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item,{allowRandomOneOf:true}).filter(r=>!visiting.has(r.research)&&!permanentlyClosed(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
+   // A placement can supply only part of a bill of materials. Keep it in
+   // the existing bounded supply combination alongside actual receipts.
+   const allowMapSource=preferMapLootEvidence&&!requireAcquiredSpecimens&&!indexedFiniteSupply(data,item)&&arr(supply.mapLoot?.sources).length>0;
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
-    ...fixedRoutes.map(r=>supplyScriptCost(r.script))
+    ...fixedRoutes.map(r=>supplyScriptCost(r.script)),
+    ...(allowMapSource?[6]:[])
    ];
    const eligibleRecipe=recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id===item||acquiring.has(id)&&Number(session.current().items[id]||0)<q);
    const productionRecipes=()=>[...arr(supply.manufacture),...indexedRandomRecipes(supply,item)].filter(eligibleRecipe);
@@ -864,7 +868,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const sourceKeys=[
     ...grants.map(x=>JSON.stringify(['research',x.research])),
     ...itemRoutes.map(x=>JSON.stringify(['eventItem',x.event,x.script.script])),
-    ...fixedRoutes.map(x=>JSON.stringify(['eventResearch',x.research,x.event,x.script.script]))
+    ...fixedRoutes.map(x=>JSON.stringify(['eventResearch',x.research,x.event,x.script.script])),
+    ...(allowMapSource?[JSON.stringify(['map',item])]:[])
    ];
    const sources=[
     ...grants.map(grant=>()=>{
@@ -923,7 +928,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       progressed=true;
      }
      return progressed;
-    })
+    }),
+    ...(allowMapSource?[()=>assumeMapSample(item,count,false,false,true)]:[])
    ];
    const finish=()=>{
    if(stock()>=count)return true;
@@ -1029,6 +1035,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
    const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
    const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:stopRequested,
+    maxDepth:allowMapSource?Math.min(8,Math.max(3,count-stock())):3,maxExtraTrials:allowMapSource?24:16,
     rankChoices:(choices,level,before)=>{
      const finishCost=finishRank();
      const cost=c=>c.kind==='finish'?finishCost:(sourceRanks[c.index]??10000);
@@ -1062,12 +1069,16 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(acquireSample(item,count,depth))return true;
   return !budget&&assumeMapSample(item,count);
  }
- function assumeMapSample(item,count,readyOnly=false,lowCostOnly=false){
+ function assumeMapSample(item,count,readyOnly=false,lowCostOnly=false,partialSource=false){
   const remaining=()=>Math.max(0,count-Number(session.current().items[item]||0));
   if(!remaining())return true;
-  if(!preferMapLootEvidence||requireAcquiredSpecimens||!visitSupply()||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
+  const recoverable=()=>Math.min(remaining(),Math.max(0,Math.floor(externalLimit-externalUsed())));
+  // A partial source is called inside acquireSample's existing cycle guard.
+  // All standalone callers still require the full requested stock.
+  const ownedByCaller=acquiring.has(item);
+  if(!preferMapLootEvidence||requireAcquiredSpecimens||!visitSupply()||recoverable()<1||(!partialSource&&recoverable()<remaining())||ownedByCaller!==partialSource||indexedFiniteSupply(data,item))return false;
   const start=sessionActionCount(session);
-  acquiring.add(item);
+  if(!ownedByCaller)acquiring.add(item);
   try{
    const initial=session.current();
    // Match the cloud admission rule before spending search budget on a
@@ -1075,20 +1086,20 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const claimedKey=e=>JSON.stringify([e.item,e.terrain,e.block,e.deployment,e.mission,e.script,e.month]);
    const unclaimedMapRoutes=(n,month)=>{
     const claimed=new Set(session.history().filter(({step})=>step?.type==='externalInputs'&&step.mapLootEvidence).map(({step})=>claimedKey(step.mapLootEvidence)));
-    return mapSpecimenRoutes(data,item,n,month,{excludeEvidence:e=>claimed.has(claimedKey(e))});
+    return mapSpecimenRoutes(data,item,n,month,{excludeEvidence:e=>claimed.has(claimedKey(e)),allowPartial:partialSource});
    };
    const hasInitially=id=>Number(initial.items?.[id]||0)>0||Number(initial.otherItems?.[id]||0)>0;
-   const mapRoutes=unclaimedMapRoutes(remaining(),initial.month||0)
+   const mapRoutes=unclaimedMapRoutes(recoverable(),initial.month||0)
     .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive)&&!circularGates(route.researchPositive)&&!arr(route.itemPositive).some(id=>acquiring.has(id)&&!hasInitially(id)))
     .filter(route=>!readyOnly||(route.evidence.month===initial.month&&arr(route.researchPositive).every(active)&&!arr(route.researchNegative).some(active)&&arr(route.itemPositive).every(hasInitially)&&!arr(route.itemNegative).some(hasInitially)))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
     .filter(x=>!lowCostOnly||x.score<40&&arr(x.route.itemPositive).every(hasInitially))
-    .sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.route);
+    .sort((a,b)=>a.score-b.score||(b.route.quantity||0)-(a.route.quantity||0)||a.i-b.i).map(x=>x.route);
    // Keep map-source choices in the existing retry frontier. Apply a
    // saved preference before truncation so a different source can enter
    // the bounded shortlist on a subsequent cloud pass.
    const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative,...(route.evidence.placement==='randomOnBlock'?['randomOnBlock']:[])]);
-   const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,[...acquiring]]));
+   const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,partialSource,remaining(),[...acquiring]]));
    const ranked=rankResearchChoices(mapRoutes,key,choiceBias,sourceKey);
    const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,32);
    const limit=lowCostOnly?3:Math.max(8,Math.min(24,maxMethods));
@@ -1131,16 +1142,18 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     }
     if(!gatesReady||!route.itemPositive.every(has))continue;
     if(!remaining())return noteChoice(key,sourceKey(route),alternatives,start);
-    const deficit=remaining();
-    if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
-    const w=session.current(),next=unclaimedMapRoutes(deficit,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has)));
+    const deficit=recoverable();
+    if(deficit<1||(!partialSource&&deficit<remaining())||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
+    const w=session.current(),next=unclaimedMapRoutes(deficit,w.month||0).filter(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has))).sort((a,b)=>(b.quantity||0)-(a.quantity||0)||a.evidence.month-b.evidence.month)[0];
     if(!next)continue;
+    const quantity=partialSource?next.quantity:deficit;
+    if(!Number.isSafeInteger(quantity)||quantity<1||quantity>deficit)continue;
     if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
-    if(append({type:'externalInputs',items:{[item]:deficit},functions:[],funds:0,assumption:true,
+    if(append({type:'externalInputs',items:{[item]:quantity},functions:[],funds:0,assumption:true,
      reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return noteChoice(key,sourceKey(route),alternatives,start);
    }
    rollback(start);return false;
-  }finally{acquiring.delete(item);}
+  }finally{if(!ownedByCaller)acquiring.delete(item);}
  }
  function supplies(rule,id){
   const sample=rule.needItem?(rule.neededItem||id):null;

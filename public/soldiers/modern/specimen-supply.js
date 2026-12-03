@@ -64,18 +64,19 @@ export function indexedFiniteSupply(data,item){
 // not an executed mission or a reward. Old indexes omit zero-weight buckets,
 // so only explicitly recorded positive months are used, never extrapolated.
 const mapKeys=['item','terrain','block','deployment','mission','script'];
-export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidence=()=>false}={}){
+export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidence=()=>false,allowPartial=false}={}){
  if(!valid(count)||!Number.isSafeInteger(currentMonth)||currentMonth<0)return [];
  const out=[],seen=new Set(),s=data.itemSupply?.[item];
  if(!s?.exists)return out;
  for(const source of list(s.mapLoot?.sources)){
   const random=source.placement==='randomOnBlock';
+  const quantity=random?1:Math.min(count,source.count);
   // A positive indexed draw proves a possible outcome, not guaranteed loot.
   // Limit random placements to one item per source/month, independently of
   // draw count; never extrapolate an omitted month or credit an entire pool.
   if(random){
-   if(count!==1||!list(source.draws).some(d=>valid(d?.itemDraws)&&valid(d?.occurrences)&&valid(d?.poolLength)&&d.occurrences<=d.poolLength))continue;
-  }else if(source.placement!=='fixedOnBlock'||!valid(source.count)||source.count<count)continue;
+   if((!allowPartial&&count!==1)||!list(source.draws).some(d=>valid(d?.itemDraws)&&valid(d?.occurrences)&&valid(d?.poolLength)&&d.occurrences<=d.poolLength))continue;
+  }else if(source.placement!=='fixedOnBlock'||!valid(source.count)||(!allowPartial&&source.count<count))continue;
   for(const path of list(source.missionPaths)){
    const evidence={item,terrain:source.terrain,block:source.block,deployment:path.deployment,mission:path.mission,script:path.script};
    if(mapKeys.some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
@@ -89,7 +90,7 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
    if(month===undefined)continue;
    const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
    if(fields.some(k=>path[k]!=null&&(!Array.isArray(path[k])||path[k].some(id=>typeof id!=='string'||!id))))continue;
-   const row={evidence:{...evidence,month},...Object.fromEntries(fields.map(k=>[k,list(path[k])]))};
+   const row={evidence:{...evidence,month},...Object.fromEntries(fields.map(k=>[k,list(path[k])])),...(allowPartial?{quantity}:{})};
    const key=JSON.stringify(row);if(!seen.has(key)){seen.add(key);out.push(row);}
   }
  }

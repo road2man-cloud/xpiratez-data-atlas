@@ -53,3 +53,20 @@ assert.equal(availableItemRewards(randomData,settled,delayedReceived.world).leng
 assert(!applyItemReward(randomData,settled,delayedReceived.world,delayed[0].step,structuredClone).ok);
 assert(!applyItemReward(randomData,[...history,{step:picked[0].step}],received.world,delayed[0].step,structuredClone).ok);
 console.log('PASS separate conditional draw after fixed receipt without duplicate grants');
+
+// Partial map candidates never alter the strict replay validator or inflate a placement.
+import {mapSpecimenRoutes,checkMapSpecimenAssumption} from '../public/soldiers/modern/specimen-supply.js';
+const mapPath={deployment:'DEPLOY',mission:'MISSION',script:'SCRIPT',executionOdds:100,monthWeights:[{month:0,weight:1},{month:1,weight:1}],researchPositive:['R']};
+const mapData={itemSupply:{SAMPLE:{exists:true,mapLoot:{sources:[{placement:'fixedOnBlock',terrain:'TERRAIN',block:'FIXED',count:2,missionPaths:[mapPath]},{placement:'randomOnBlock',terrain:'TERRAIN',block:'DRAW',draws:[{itemDraws:1,occurrences:1,poolLength:2}],missionPaths:[mapPath]}]}}}};
+assert.equal(mapSpecimenRoutes(mapData,'SAMPLE',3,0).length,0);
+const partialMaps=mapSpecimenRoutes(mapData,'SAMPLE',3,0,{allowPartial:true});
+assert.deepEqual(partialMaps.map(x=>x.quantity).sort(),[1,2]);
+for(const route of partialMaps){
+ const step={type:'externalInputs',items:{SAMPLE:route.quantity},assumption:true,mapLootEvidence:route.evidence};
+ assert(checkMapSpecimenAssumption(w,step,mapData).ok);
+ assert(!checkMapSpecimenAssumption(w,{...step,items:{SAMPLE:route.quantity+1}},mapData).ok);
+ assert(!checkMapSpecimenAssumption({...w,researched:new Set()},step,mapData).ok);
+ const later=mapSpecimenRoutes(mapData,'SAMPLE',3,0,{allowPartial:true,excludeEvidence:e=>e.block===route.evidence.block&&e.month===0});
+ assert.equal(later.find(x=>x.evidence.block===route.evidence.block).evidence.month,1);
+}
+console.log('PASS partial indexed map supply without over-credit or gate bypass');
