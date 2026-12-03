@@ -401,10 +401,10 @@ export function indexedOccurrenceRoutes(data,event){
  const routes=[],list=x=>Array.isArray(x)?x:[];
  for(const [research,sources] of Object.entries(data.eventResearchSources||data.researchEventSources||{})){
   if(!data.researchRules?.[research]||research==='STR_UNAVAILABLE')continue;
-  const source=list(sources).find(x=>x.event===event);
-  if(!source)continue;
+  // Match forwardGrantCandidates: a topic can have multiple indexed
+  // descriptors for the same event. Keep all distinct script alternatives.
   const seen=new Set();
-  for(const script of list(source.scripts)){
+  for(const source of list(sources).filter(x=>x.event===event))for(const script of list(source.scripts)){
    if(!script?.script||seen.has(script.script))continue;
    seen.add(script.script);
    routes.push({script,step:{type:'eventResearch',event,script:script.script,research,assumeOutcome:true}});
@@ -667,15 +667,33 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const acceptOccurrence=()=>{success=true;noteChoice(key,idOf(route),alternatives,start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;};
     if(!ensureEarlierEvents(script,event,depth))continue;
     if(obtained())return acceptOccurrence();
-    if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
-    if(obtained())return acceptOccurrence();
-    const supplied=ensureScriptItems(script,depth);
-    if(obtained())return acceptOccurrence();
-    if(!supplied||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
-    const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
-    if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
-    if(!append(route.step)||!drain(null)||!generated(event))continue;
-    return acceptOccurrence();
+    // The original event gates are conjunctive, but acquiring them in
+    // one fixed order can consume a required specimen or close a later gate.
+    // Explore a bounded set of orders on the same replay, not new grants.
+    const gateMark=sessionActionCount(session);
+    const orders=[...researchOrderVariants(arr(script.researchPositive),Math.min(4,maxDependencyOrders))];
+    const plans=orders.map(deps=>({deps,itemsFirst:false}));
+    if(missingScriptItems(script).length)plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
+    const gateKey=choiceKey('event-gate-order',event,idOf(route)),planId=p=>JSON.stringify([p.deps,p.itemsFirst]),planIds=plans.map(planId);
+    for(const plan of rankResearchChoices(plans,gateKey,choiceBias,planId)){
+     rollback(gateMark);if(budget)break;
+     probeChoice(gateKey,planId(plan),planIds);
+     let ok=!plan.itemsFirst||ensureScriptItems(script,depth);
+     if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
+     for(const id of plan.deps){
+      if(!ok)break;
+      ok=active(id)||ensure(id,depth+1);
+      if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
+     }
+     if(!ok)continue;
+     const supplied=ensureScriptItems(script,depth);
+     if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
+     if(!supplied||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
+     if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
+     if(!append(route.step)||!drain(null)||!generated(event))continue;
+     noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();
+    }
    }
    rollback(start);
    if(searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
