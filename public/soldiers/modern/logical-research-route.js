@@ -576,6 +576,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   try{
    if(!searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
    for(const route of rankResearchChoices(routes,key,choiceBias,idOf)){
+    if(!budget)probeChoice(key,idOf(route),routes.map(idOf));
     if(budget)break;
     rollback(start);
     const script=route.script;
@@ -767,6 +768,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
    const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
    for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
+    if(!budget)probeChoice(finishKey,option.key,finishOptions.map(x=>x.key));
     if(budget)break;
     if(option.kind==='purchase'){
      const n=sessionActionCount(session);
@@ -827,7 +829,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     rankChoices:(choices,level,before)=>{
      const finishCost=finishRank();
      const cost=c=>c.kind==='finish'?finishCost:(sourceRanks[c.index]??10000);
-     return rankResearchChoices(choices.slice().sort((a,b)=>cost(a)-cost(b)),sourceChoiceKey(level,before),choiceBias,keyOf);
+     const ranked=rankResearchChoices(choices.slice().sort((a,b)=>cost(a)-cost(b)),sourceChoiceKey(level,before),choiceBias,keyOf);
+     if(ranked.length&&!budget)probeChoice(sourceChoiceKey(level,before),keyOf(ranked[0]),ranked.map(keyOf));
+     return ranked;
     },
     onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
    if(acquired)return candidates.length?noteChoice(seedKey,'search',seedOptions,seedMark):true;
@@ -912,6 +916,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   safe.sort((a,b)=>rank(a)-rank(b)||closurePenalty(a)-closurePenalty(b));
   const start=sessionActionCount(session),key=choiceKey('free',t.source,preferred);
   for(const id of rankResearchChoices(safe,key,choiceBias)){
+   if(!budget)probeChoice(key,id,safe);
    if(budget)break;
    rollback(start);
    if(append({type:"freeResearch",source:t.source,research:id,assumeOutcome:outcomes.find(a=>a.id===id).conditional})&&drain(preferred,round+1))return noteChoice(key,id,safe,start);
@@ -1070,6 +1075,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   candidates.sort((a,b)=>a.score-b.score||a.c.id.localeCompare(b.c.id,'en'));
   const shortlist=candidates.slice(0,Math.max(12,Math.min(48,maxMethods))),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(x=>x.c.id);
   for(const {c} of rankResearchChoices(shortlist,key,choiceBias,x=>x.c.id)){
+   if(!budget)probeChoice(key,c.id,alternatives);
    const n=sessionActionCount(session);
    if(manual(c.id,preferred,c.kind==='repeat')&&accept())return noteChoice(key,c.id,alternatives,n);
    rollback(n);if(budget)break;
@@ -1242,6 +1248,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const key=choiceKey('reenable',id,preferred),alternatives=recovery.map(x=>x.source);
     const accepted=x=>{noteChoice(key,x.source,alternatives,start);return usable?noteChoice(seedKey,'search',seedOptions,start):true;};
     for(const x of rankResearchChoices(recovery,key,choiceBias,x=>x.source)){
+     if(!budget)probeChoice(key,x.source,alternatives);
      if(budget)break;
      rollback(start);
      if(!runReenabler(x.source,id,depth+1,preferred))continue;
@@ -1293,6 +1300,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const orders=[...researchOrderVariants(missing,4)],orderIds=orders.map(x=>JSON.stringify(x));
   const stockReady=()=>Number(session.current().items[stockGoal.item]||0)>=stockGoal.count;
   for(const order of rankResearchChoices(orders,key,choiceBias,x=>JSON.stringify(x))){
+   if(!budget)probeChoice(key,JSON.stringify(order),orderIds);
    if(budget)break;
    rollback(start);
    const joint=[...order,...required.filter(id=>!missing.includes(id))];
