@@ -306,9 +306,14 @@ jobs:
             const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
             const stateTries=k=>attempts[k]?.lastBase===base?(attempts[k]?.stateTries||0):0;
             const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
-            const direct=pending.filter(id=>nominalSet.has(id)).sort(fair);
-            const general=pending.sort(fair);
-            const common=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.event||g.affected.length>=2))
+            // Repeated failures at the identical ledger prefix must not consume
+            // every run's first slots. Retain a bounded probe for them below.
+            const stalled=k=>stateTries(k)>=2&&!attempts[k]?.targetResolved;
+            const preferFresh=(xs,key)=>{const fresh=xs.filter(x=>!stalled(key(x)));return fresh.length?fresh:xs;};
+            const direct=preferFresh(pending.filter(id=>nominalSet.has(id)),id=>id).sort(fair);
+            const general=preferFresh(pending,id=>id).sort(fair);
+            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.event||g.affected.length>=2));
+            const common=preferFresh(allCommon,g=>g.key)
               .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
             // acquisition routes instead of spending every slot on easy topics.
@@ -322,7 +327,10 @@ jobs:
             // Give high-fanout blockers one dedicated lane before ordinary targets.
             const leverage=[...common].filter(g=>!batchTries.has(g.key)&&g.affected.length>=16).sort((a,b)=>urgency(b)-urgency(a)||b.affected.length-a.affected.length);
             const goalFrontier=direct.filter(id=>proximity(id,unresolved)>0&&!batchTries.has(id)).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||fair(a,b));
-            const task=(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
+            // Preserve a high-impact retry after eight other probes, using the
+            // stored alternative-choice frontier rather than abandoning it.
+            const stalledProbe=processed===8?allCommon.filter(g=>stalled(g.key)&&!batchTries.has(g.key)).sort((a,b)=>b.affected.length-a.affected.length||urgency(b)-urgency(a))[0]:null;
+            const task=stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
@@ -381,7 +389,8 @@ jobs:
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
               const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
-              const tier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
+              const fullTier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
+              const tier=stalled(targetKey)?{...fullTier,maxAttempts:Math.min(fullTier.maxAttempts,260),maxVisits:Math.min(fullTier.maxVisits,850),maxChoiceRetries:1}:fullTier;
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               const strictChoice=nextBias(previous,'strict');
