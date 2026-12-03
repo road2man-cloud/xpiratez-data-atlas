@@ -11,6 +11,7 @@ const fallbacks={
 // These are ordinary paid/consuming manufactures, not external item grants.
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
+    ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:3750},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:600},[]],
     ['STR_BOUNTY_HUNTING_C_PASS',{STR_GLAMOUR:200},[]],
@@ -24,7 +25,7 @@ async function completeModernSpecimenIndex(url,data){
   ];
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
-  const fruitIds=['STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
+  const fruitIds=['STR_BOOK_OF_SERMONS','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
   const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
   if(!missing.length&&!missingFruit.length)return data;
   const hash=data.meta.source?.metadataSha256;
@@ -64,6 +65,9 @@ async function completeModernSpecimenIndex(url,data){
       if(items.meta?.sourceVersion!=='v.o2'||!items.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)||!Array.isArray(items.items))return data;
       const itemIndex=new Map(items.items.map(x=>[x.id,x]));
       const sources=[
+        ['STR_CASINO_KUPON_1_RECLAIM',['STR_GAMBLING'],['GAMB'],{STR_CASINO_KUPON_1:1}],
+        ['STR_CASINO_KUPON_2_RECLAIM',['STR_GAMBLING'],['GAMB'],{STR_CASINO_KUPON_2:1}],
+        ['STR_CASINO_KUPON_3_RECLAIM',['STR_GAMBLING'],['GAMB'],{STR_CASINO_KUPON_3:1}],
         ['STR_SPIN_THE_WHEEL',['STR_GAMBLING'],['GAMB'],{STR_CREDIT_CHIP_M:1,STR_TROPHY_CREDIT_JACK:1}],
         ['STR_LOOTBOX_EXPEDITION_EX',['STR_EXPEDITIONS'],[],{STR_LOOTBOX_EXPEDITION:1}],
         ['STR_LOOTBOX_SUPPLIES_EX',['STR_LOOTBOX_SUPPLIES'],[],{STR_LOOTBOX_SUPPLIES:1}]
