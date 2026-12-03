@@ -187,6 +187,28 @@ jobs:
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Map(),batchTries=new Map(),resolvedTargets=new Set();
+          // Keep a bounded frontier of alternative source/order choices across
+          // cloud batches. An unchanged checkpoint must not restart every
+          // expensive blocker from the same successful-but-dead-end prefix.
+          const choiceFrontier=points=>Array.isArray(points)?points.filter(p=>typeof p?.key==='string'&&p.key.length<=1600&&typeof p.selected==='string'&&p.selected.length<=1000&&Array.isArray(p.alternatives)&&p.alternatives.length>1).slice(-10).map(p=>({key:p.key,selected:p.selected,alternatives:[...new Set(p.alternatives.filter(a=>typeof a==='string'&&a.length<=1000))].slice(0,12)})):[];
+          const nextBias=(record,lane)=>{
+            const saved=record.choiceFrontiers?.[lane],points=choiceFrontier(saved?.points),tried=new Set(saved?.tried||[]);
+            const candidates=[];
+            for(let j=0;j<12;j++)for(const p of points.slice().reverse()){
+              const alt=p.alternatives.filter(a=>a!==p.selected)[j];if(alt===undefined)continue;
+              const signature=JSON.stringify([p.key,alt]);if(!tried.has(signature))candidates.push({signature,bias:new Map([[p.key,alt]])});
+            }
+            return candidates[0]||{signature:null,bias:new Map()};
+          };
+          const rememberChoices=(record,lane,result,chosen)=>{
+            const prior=record.choiceFrontiers?.[lane]||{},fresh=choiceFrontier(result?.choicePoints);
+            const tried=[...new Set([...(prior.tried||[]),...(chosen.signature?[chosen.signature]:[])])].slice(-32);
+            // Preserve alternatives from earlier failures as well as the
+            // latest route, and keep the result compact in the unified ledger.
+            const merged=new Map(choiceFrontier(prior.points).map(p=>[p.key,p]));
+            for(const p of fresh)merged.set(p.key,p);
+            return {points:[...merged.values()].slice(-10),tried};
+          };
           const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
@@ -228,7 +250,7 @@ jobs:
               if(r.needItem)add(id,r.neededItem||id,true);
             }
             for(const [owner,record] of Object.entries(attempts)){
-              if(!owner.startsWith('stock:')&&active(w,owner))continue;
+              if(!owner.startsWith('stock:')&&!owner.startsWith('event:')&&(active(w,owner)||closed(owner)))continue;
               if(owner.startsWith('event:')&&generated(w,owner.slice(6)))continue;
               // A salvaged partial history is not a completed target.
               if(owner.startsWith('stock:')&&record.targetResolved&&Number(w.items?.[owner.slice(6)]||0)>=(record.targetCount||1))continue;
@@ -304,7 +326,7 @@ jobs:
             if(!task)break;
             const target=task.id,targetKey=task.key;
             visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
-            const previous=attempts[targetKey]||{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
+            const previous=attempts[targetKey]||{},nextChoiceFrontiers={...(previous.choiceFrontiers||{})},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
             // A map placement is a conditional, source-backed recovery, not
@@ -360,16 +382,20 @@ jobs:
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
               const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
               const tier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
-              const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue};
+              const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
-              result=plan({...options,requireAcquiredSpecimens:true});
+              const strictChoice=nextBias(previous,'strict');
+              result=plan({...options,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
+              nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice);
               candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
               // rejected by the append guard in both lanes.
               if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))){
                 rollback();
-                const fallback=plan({...options,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
+                const mapChoice=nextBias(previous,'map');
+                const fallback=plan({...options,initialChoiceBias:mapChoice.bias,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
+                nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice);
                 candidateHistories.push(fallback.history||[]);trialErrors.push(fallback.reason,...(fallback.errors||[]));
                 // Keep the live session paired with the fallback result. Both
                 // candidates are independently replayed below if it fails.
@@ -405,7 +431,7 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
@@ -423,7 +449,7 @@ jobs:
             const closures=lost(w).sort();
             const mapRecoveries=actions.slice(base).filter(mapStep).map(a=>({evidence:a.mapLootEvidence,items:a.items}));
             const mapUnits=mapRecoveries.reduce((n,r)=>n+Object.values(r.items).reduce((s,v)=>s+Number(v),0),0);
-            const latest={baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:mapUnits,unbackedExternalItemGrants:0,conditionalMapRecoveries:mapRecoveries,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
+            const latest={resolvedBlockerKeys:[...resolvedTargets],baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:mapUnits,unbackedExternalItemGrants:0,conditionalMapRecoveries:mapRecoveries,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
             const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return r?{id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})}:{id,missingRule:true};});
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
             currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts}}};
