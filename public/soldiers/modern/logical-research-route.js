@@ -484,7 +484,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){record('지도 근거 없는 외부 확보 제외: '+Object.keys(step.items||{}).join(', '));return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
  const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();
