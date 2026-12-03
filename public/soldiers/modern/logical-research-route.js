@@ -1135,12 +1135,23 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5;
    candidates.push({c,score});
   }
-  candidates.sort((a,b)=>a.score-b.score||a.c.id.localeCompare(b.c.id,'en'));
-  const shortlist=candidates.slice(0,Math.max(12,Math.min(48,maxMethods))),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(x=>x.c.id);
-  for(const {c} of rankResearchChoices(shortlist,key,choiceBias,x=>x.c.id)){
-   if(!budget)probeChoice(key,c.id,alternatives);
+  // Event and mission grants also invoke the common completion queue.
+  // Consider only related, currently eligible grants; append remains authoritative.
+  for(const c of forwardGrantCandidates(forwardIndex,w)){
+   const src=c.id,r=rules[src],distance=related(src);
+   if(!r||distance===20||src===id||visiting.has(src)&&!sourceSet.has(src))continue;
+   if(arr(r.disables).some(x=>x===id||visiting.has(x)&&x!==src))continue;
+   candidates.push({c,score:distance*20+closurePenalty(src)+3+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5});
+  }
+  const candidateKey=({c})=>c.kind==='event'||c.kind==='mission'?JSON.stringify([c.kind,c.id,c.source,c.script]):c.id;
+  candidates.sort((a,b)=>a.score-b.score||candidateKey(a).localeCompare(candidateKey(b),'en'));
+  const shortlist=candidates.slice(0,Math.max(12,Math.min(48,maxMethods))),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(candidateKey);
+  for(const candidate of rankResearchChoices(shortlist,key,choiceBias,candidateKey)){
+   const {c}=candidate,selected=candidateKey(candidate);
+   if(!budget)probeChoice(key,selected,alternatives);
    const n=sessionActionCount(session);
-   if(manual(c.id,preferred,c.kind==='repeat')&&accept())return noteChoice(key,c.id,alternatives,n);
+   const completed=c.kind==='event'||c.kind==='mission'?append(c.step)&&drain(preferred):manual(c.id,preferred,c.kind==='repeat');
+   if(completed&&accept())return noteChoice(key,selected,alternatives,n);
    rollback(n);if(budget)break;
   }
   return false;
