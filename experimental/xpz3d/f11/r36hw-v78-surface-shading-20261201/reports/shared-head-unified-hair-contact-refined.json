@@ -1,0 +1,271 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_CONTACT_REFINED.glb",
+      "sha": "91205d63158f9ada9fd2453aa0f4d978760f2de4",
+      "source": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_PATCH_BALANCED.glb",
+      "sourceSha": "f359e17735e74f6670086cc45b3aa269042f7ff5",
+      "bytes": 52704,
+      "triangles": 262
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_CONTACT_REFINED_CLOTHED.glb",
+      "sha": "177b10c26b7c844be4910f45a8b4ebab4cd725a0",
+      "source": "F11_V25_V78_UNIFIED_HAIR_PATCH_BALANCED_CLOTHED.glb",
+      "sourceSha": "21675e02bf9196fe1ea189e4672caa6cf6ba9464",
+      "bytes": 201816,
+      "triangles": 2102
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_HAIR_CONTACT_REFINED_CLOTHED.glb",
+      "sha": "07183dcf777a241d30eaf99b8abf60be0954add1",
+      "source": "F11_V27_V78_UNIFIED_LOD2100_HAIR_PATCH_BALANCED_CLOTHED.glb",
+      "sourceSha": "7feb39f62c2638e67fdcae448f2a49b9fa603f90",
+      "bytes": 199148,
+      "triangles": 2100
+    }
+  ],
+  "sourceCommit": "66dda1c4d9acd4419b08aec554448f9ba5c80178",
+  "initialCrossings": 18,
+  "remainingCrossings": 18,
+  "netRemovedCrossings": 0,
+  "initialIntersectionLength": 0.2228101796606423,
+  "remainingIntersectionLength": 0.1821238001643582,
+  "newPairs": [],
+  "remainingPairs": [
+    [
+      192,
+      216
+    ],
+    [
+      192,
+      218
+    ],
+    [
+      192,
+      219
+    ],
+    [
+      192,
+      240
+    ],
+    [
+      192,
+      241
+    ],
+    [
+      192,
+      242
+    ],
+    [
+      192,
+      243
+    ],
+    [
+      193,
+      218
+    ],
+    [
+      193,
+      241
+    ],
+    [
+      193,
+      248
+    ],
+    [
+      193,
+      249
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      202,
+      211
+    ],
+    [
+      202,
+      220
+    ],
+    [
+      202,
+      222
+    ],
+    [
+      202,
+      223
+    ],
+    [
+      202,
+      224
+    ],
+    [
+      202,
+      225
+    ]
+  ],
+  "movedVertices": 10,
+  "changes": [
+    {
+      "vertex": 168,
+      "position": [
+        0.03891171142458916,
+        -0.0639851838350296,
+        1.9314799308776855
+      ]
+    },
+    {
+      "vertex": 177,
+      "position": [
+        -0.00752369686961174,
+        -0.028283333405852318,
+        1.9471250772476196
+      ]
+    },
+    {
+      "vertex": 189,
+      "position": [
+        -0.005542004480957985,
+        -0.025781329721212387,
+        1.9380861520767212
+      ]
+    },
+    {
+      "vertex": 196,
+      "position": [
+        -0.00752369686961174,
+        -0.028283333405852318,
+        1.9471250772476196
+      ]
+    },
+    {
+      "vertex": 197,
+      "position": [
+        -0.005542004480957985,
+        -0.025781329721212387,
+        1.9380861520767212
+      ]
+    },
+    {
+      "vertex": 203,
+      "position": [
+        -0.00752369686961174,
+        -0.028283333405852318,
+        1.9471250772476196
+      ]
+    },
+    {
+      "vertex": 206,
+      "position": [
+        -0.005542004480957985,
+        -0.025781329721212387,
+        1.9380861520767212
+      ]
+    },
+    {
+      "vertex": 229,
+      "position": [
+        0.05486125499010086,
+        -0.07439595460891724,
+        1.8950139284133911
+      ]
+    },
+    {
+      "vertex": 237,
+      "position": [
+        0.05486125499010086,
+        -0.07439595460891724,
+        1.8950139284133911
+      ]
+    },
+    {
+      "vertex": 246,
+      "position": [
+        0.05486125499010086,
+        -0.07439595460891724,
+        1.8950139284133911
+      ]
+    }
+  ],
+  "normalVerticesChanged": 0,
+  "minimumFaceNormalDotAgainstReference": 0.8224718995801253,
+  "minimumAreaRatioAgainstReference": 0.6637013821918997,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "foregroundIoU": 0.9924894468505017,
+      "eyePixelsBefore": 112,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "foregroundIoU": 0.9807210816224337,
+      "eyePixelsBefore": 78,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "foregroundIoU": 0.998253958697092,
+      "eyePixelsBefore": 76,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "foregroundIoU": 0.9801201691269193,
+      "eyePixelsBefore": 6,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "foregroundIoU": 0.980188469243897,
+      "eyePixelsBefore": 7,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "foregroundIoU": 0.9920743884173739,
+      "eyePixelsBefore": 79,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "foregroundIoU": 0.9822183195214313,
+      "eyePixelsBefore": 107,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "foregroundIoU": 0.9925422241719676,
+      "eyePixelsBefore": 0,
+      "eyePixelsLost": 0
+    }
+  ],
+  "projectionReference": "HAIR_CONTACT_FIT",
+  "projectionPixelsPerModelUnit": 400,
+  "minimumForegroundIoU": 0.9801201691269193,
+  "originalSilhouetteGate": 0.98,
+  "frontSilhouetteGate": 0.99,
+  "preferredReplacement": false,
+  "trialCount": 8737,
+  "validCandidates": 1309,
+  "qualifiedCandidates": 6,
+  "metricsReusedFromPreviousCandidateSearch": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Proper noncoplanar interior crossing pairs only; shared-position neighbors excluded.",
+    "Estimated segment length is not penetration depth or volume.",
+    "Unskinned orthographic masks, not textured render.",
+    "Retain HAIR_PATCH_BALANCED as preferred because refined candidate trades silhouette margin for shorter contacts."
+  ]
+}
