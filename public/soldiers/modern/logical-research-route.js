@@ -1074,8 +1074,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      const remainingPurchase=specimenPurchase(data,item,count-stock());
      const w=session.current(),functions=(remainingPurchase?.functions||[]).filter(id=>!w.baseFunctions.has(id));
      const funds=Math.max(0,(remainingPurchase?.cost||0)-Number(w.funds||0));
-     if(ok&&remainingPurchase&&remainingPurchase.research.every(active)){
-      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 구매의 기지 기능·자금 가정: "+item});
+     if(ok&&remainingPurchase&&remainingPurchase.research.every(active)&&!functions.length){
+      if(funds)ok=append({type:"externalInputs",items:{},functions:[],funds,assumption:true,reason:"표본 구매의 논리적 자금 조건: "+item});
       if(ok&&append({type:"purchaseSpecimen",item,count:remainingPurchase.count,assumeAvailability:true})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
      }
      rollback(n);continue;
@@ -1086,11 +1086,84 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const n=sessionActionCount(session);
     const materials=Object.entries(recipe.requiredItems||{});
     if(materials.some(([,q])=>!Number.isSafeInteger(q)||q<1))continue;
-    let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1))&&ensureBaseFunctions(recipe.requiresBaseFunc,depth+1);
-    collect(()=>true);
-    // Prerequisite research and intermediate production can already supply
-    // the target as a fixed coproduct. Size every remaining batch from
-    // live inventory rather than the stale pre-prerequisite deficit.
+    // All recipe gates are conjunctive; they do not prescribe the order
+    // in which the campaign must obtain research, facilities and inputs.
+    // A material route can itself unlock a research or facility prerequisite.
+    // Try the original order first and only expand the genuinely missing gates.
+    const requires=arr(recipe.requires),baseFuncs=arr(recipe.requiresBaseFunc);
+    const researchReady=()=>requires.every(active);
+    const facilityReady=()=>baseFuncs.every(id=>session.current().baseFunctions.has(id));
+    const firstBatch=specimenManufactureBatch(recipe,item,stock(),count);
+    const canPrefetch=!!firstBatch&&firstBatch.needed>0&&firstBatch.needed<=100&&
+      materials.some(([id,q])=>id!==item&&!acquiring.has(id)&&q*firstBatch.needed<=1000000&&Number(session.current().items[id]||0)<q*firstBatch.needed);
+    const gateOrders=[['research','facility']];
+    if(!researchReady()&&!facilityReady())gateOrders.push(['facility','research']);
+    if(canPrefetch&&(!researchReady()||!facilityReady())){
+     gateOrders.push(['materials','research','facility']);
+     if(!researchReady()&&!facilityReady())gateOrders.push(['materials','facility','research']);
+     if(!facilityReady())gateOrders.push(['research','materials','facility']);
+     if(!researchReady())gateOrders.push(['facility','materials','research']);
+    }
+    const gateKey=choiceKey('specimen-manufacture-gates',item,JSON.stringify([recipe.id,count,depth,stock(),[...acquiring]]));
+    const gateId=order=>order.join('|'),gateIds=gateOrders.map(gateId);
+    // Never repeat a failed gate in the same actual campaign state merely
+    // because a different ordering reached that same checkpoint.
+    const gateFailures=new Set();
+    const gateState=(stage)=>{
+     const w=session.current();
+     return JSON.stringify([stage,w.month,w.funds,[...w.researched].sort(),[...w.disabled].sort(),
+      [...w.baseFunctions].sort(),w.items,w.otherItems,w.generatedEvents,w.globalFacilities,
+      w.pendingFree,sessionActionCount(session)]);
+    };
+    const prefetch=()=>{
+     let progress=false;
+     const batch=specimenManufactureBatch(recipe,item,stock(),count);
+     if(!batch||batch.needed<1||batch.needed>100)return false;
+     const candidates=materials.filter(([id,q])=>id!==item&&!acquiring.has(id)&&q*batch.needed<=1000000&&Number(session.current().items[id]||0)<q*batch.needed);
+     const key=choiceKey('specimen-prefetch-material',item,JSON.stringify([recipe.id,batch.needed,depth,stock(),[...acquiring]]));
+     const ids=candidates.map(([id])=>id);
+     for(const [id,q] of rankResearchChoices(candidates,key,choiceBias,x=>x[0])){
+      if(stopRequested())break;
+      const current=specimenManufactureBatch(recipe,item,stock(),count);
+      if(!current||current.needed<1||current.needed>100||q*current.needed>1000000)continue;
+      const wanted=q*current.needed;
+      if(Number(session.current().items[id]||0)>=wanted)continue;
+      const mark=sessionActionCount(session);probeChoice(key,id,ids);
+      const obtained=acquireIndexedSample(id,wanted,depth+1);
+      collect(()=>true);
+      if(stock()>=count||obtained&&Number(session.current().items[id]||0)>=wanted){
+       noteChoice(key,id,ids,mark);progress=true;
+       if(stock()>=count)break;
+      }else rollback(mark);
+     }
+     return progress;
+    };
+    let ok=false;
+    for(const order of rankResearchChoices(gateOrders,gateKey,choiceBias,gateId)){
+     rollback(n);
+     if(stopRequested())break;
+     probeChoice(gateKey,gateId(order),gateIds);
+     let ready=true;
+     for(const stage of order){
+      if(stage==='research'&&researchReady()||stage==='facility'&&facilityReady())continue;
+      const state=gateState(stage);
+      if(gateFailures.has(state)){ready=false;break;}
+      const passed=stage==='research'?requires.every(id=>active(id)||ensure(id,depth+1)):
+        stage==='facility'?ensureBaseFunctions(baseFuncs,depth+1):prefetch();
+      collect(()=>true);
+      if(stock()>=count){
+       noteChoice(gateKey,gateId(order),gateIds,n);
+       return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+      }
+      if(!passed){gateFailures.add(state);ready=false;break;}
+     }
+     if(ready&&researchReady()&&facilityReady()){
+      noteChoice(gateKey,gateId(order),gateIds,n);ok=true;break;
+     }
+    }
+    if(!ok){rollback(n);continue;}
+    // Size remaining batches from live inventory, including any actual
+    // coproducts or event receipts earned while resolving the gates.
     if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     // Intermediate recipes may consume previously acquired ingredients.
     // Re-evaluate the whole bill of materials against the live ledger.
@@ -1154,8 +1227,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
-    if(ok&&materials.every(([id,q])=>Number(w.items[id]||0)>=q*units)&&arr(recipe.requires).every(active)&&funds<=1000000000){
-     if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
+    if(ok&&materials.every(([id,q])=>Number(w.items[id]||0)>=q*units)&&arr(recipe.requires).every(active)&&!functions.length&&funds<=1000000000){
+     if(funds)ok=append({type:"externalInputs",items:{},functions:[],funds,assumption:true,reason:"표본 제조의 논리적 자금 조건: "+recipe.id});
      if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units,...(random?{assumeOutcome:true}:{})})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     }
     rollback(n);
