@@ -1,0 +1,269 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_FIT.glb",
+      "sha": "e382ec4456299496b7c5639059ee3c53caf7f0c9",
+      "source": "F11_SHARED_HEAD_V78_UNIFIED_LOCAL_RETOPO.glb",
+      "sourceSha": "0bf846ff3fa2c0451a0ab7ec4a89d7fc16a1f7e7",
+      "bytes": 51068,
+      "triangles": 262
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_FIT_CLOTHED.glb",
+      "sha": "4ff3d9f70c4dc33561a5f4be78177b830525cdba",
+      "source": "F11_V25_V78_UNIFIED_LOCAL_RETOPO_CLOTHED.glb",
+      "sourceSha": "2cec64c46a414922dcbc3652f572fbac64e9132f",
+      "bytes": 200180,
+      "triangles": 2102
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_FIT_CLOTHED.glb",
+      "sha": "c10b429471987c12e72903921af2cc450e674602",
+      "source": "F11_V27_V78_UNIFIED_LOD2100_LOCAL_RETOPO_CLOTHED.glb",
+      "sourceSha": "39a29d0a3ee5849f6eb76fd9e1aadf6ca23396f7",
+      "bytes": 197512,
+      "triangles": 2100
+    }
+  ],
+  "initialCrossings": 31,
+  "remainingCrossings": 25,
+  "netRemovedCrossings": 6,
+  "removedPairs": [
+    [
+      10,
+      104
+    ],
+    [
+      12,
+      104
+    ],
+    [
+      16,
+      104
+    ],
+    [
+      40,
+      104
+    ],
+    [
+      203,
+      216
+    ],
+    [
+      203,
+      218
+    ],
+    [
+      203,
+      219
+    ],
+    [
+      203,
+      242
+    ]
+  ],
+  "newPairs": [
+    [
+      192,
+      216
+    ],
+    [
+      192,
+      219
+    ]
+  ],
+  "remainingPairs": [
+    [
+      192,
+      216
+    ],
+    [
+      192,
+      218
+    ],
+    [
+      192,
+      219
+    ],
+    [
+      192,
+      240
+    ],
+    [
+      192,
+      241
+    ],
+    [
+      192,
+      242
+    ],
+    [
+      192,
+      243
+    ],
+    [
+      193,
+      218
+    ],
+    [
+      193,
+      241
+    ],
+    [
+      193,
+      248
+    ],
+    [
+      193,
+      249
+    ],
+    [
+      199,
+      212
+    ],
+    [
+      199,
+      215
+    ],
+    [
+      199,
+      230
+    ],
+    [
+      199,
+      232
+    ],
+    [
+      199,
+      233
+    ],
+    [
+      199,
+      234
+    ],
+    [
+      199,
+      235
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      202,
+      211
+    ],
+    [
+      202,
+      220
+    ],
+    [
+      202,
+      222
+    ],
+    [
+      202,
+      223
+    ],
+    [
+      202,
+      224
+    ],
+    [
+      202,
+      225
+    ]
+  ],
+  "movedVertices": 2,
+  "normalVerticesChanged": 11,
+  "changes": [
+    {
+      "vertex": 11,
+      "position": [
+        0.03212131932377815,
+        -0.05437625199556351,
+        1.736742615699768
+      ]
+    },
+    {
+      "vertex": 168,
+      "position": [
+        0.07712491601705551,
+        -0.08895574510097504,
+        1.9357225894927979
+      ]
+    }
+  ],
+  "maxDisplacement": 0.012000001966953278,
+  "minimumFaceNormalDot": 0.9651829516907152,
+  "minimumAreaRatio": 0.8525155480517776,
+  "negativeNormalCornersAfter": 0,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 291,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 204,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "foregroundIoU": 0.9988155307606661,
+      "eyePixelsBefore": 204,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 21,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 23,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 207,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "foregroundIoU": 0.9977951576670272,
+      "eyePixelsBefore": 277,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 0,
+      "eyePixelsLost": 0
+    }
+  ],
+  "trialCount": 31356,
+  "acceptedCandidates": 1031,
+  "allIndicesUVWeightsTexturesBodyAndRigUnchanged": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Proper noncoplanar interior crossing pairs, shared-position neighbors and boundary contacts excluded.",
+    "New pair IDs allowed only within hair, and counted against net improvement.",
+    "Unskinned orthographic masks, not textured render."
+  ]
+}
