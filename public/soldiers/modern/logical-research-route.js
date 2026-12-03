@@ -634,8 +634,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(visits>=maxVisits){budget=true;return false;}visits++;
   const start=sessionActionCount(session);
   if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
-  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!impossibleEvent(x.script,event)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
   const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
+  const eligible=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!impossibleEvent(x.script,event)).map((route,i)=>({route,i,cost:supplyScriptCost(route.script)+missingScriptItems(route.script).length*4})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(x=>x.route);
+  const ranked=rankResearchChoices(eligible,key,choiceBias,idOf);
+  const routes=ranked.slice(0,Math.max(24,Math.min(72,maxMethods*2)));
+  const alternatives=[...new Set(ranked.map(idOf))].slice(0,12);
   if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
   const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
   const seedKey=choiceKey('event-occurrence-seed',event,null),seedOptions=['seed','search'];
@@ -655,19 +658,24 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   let success=false;
   try{
    if(!searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
-   for(const route of rankResearchChoices(routes,key,choiceBias,idOf)){
-    if(!budget)probeChoice(key,idOf(route),routes.map(idOf));
+   for(const route of routes){
+    if(!budget)probeChoice(key,idOf(route),alternatives);
     if(budget)break;
     rollback(start);
     const script=route.script;
+    const obtained=()=>generated(event)&&!session.current().pendingFree;
+    const acceptOccurrence=()=>{success=true;noteChoice(key,idOf(route),alternatives,start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;};
     if(!ensureEarlierEvents(script,event,depth))continue;
+    if(obtained())return acceptOccurrence();
     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
-    if(generated(event)&&!session.current().pendingFree){success=true;noteChoice(key,idOf(route),routes.map(idOf),start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;}
-    if(!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+    if(obtained())return acceptOccurrence();
+    const supplied=ensureScriptItems(script,depth);
+    if(obtained())return acceptOccurrence();
+    if(!supplied||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
     if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
     if(!append(route.step)||!drain(null)||!generated(event))continue;
-    success=true;noteChoice(key,idOf(route),routes.map(idOf),start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;
+    return acceptOccurrence();
    }
    rollback(start);
    if(searchFirst&&tryEventSeed()){success=true;return noteChoice(seedKey,'seed',seedOptions,start);}
@@ -683,9 +691,29 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  const scriptStock=mission=>mission?session.current().items:eventTriggerState(session.current()).triggerItems;
  const missingScriptItems=(script,mission=false)=>{const stock=scriptStock(mission);return stock==null?[]:arr(script.itemPositive).filter(id=>Number(stock[id]||0)<=0);};
  function ensureScriptItems(script,depth,mission=false){
-  for(const id of missingScriptItems(script,mission))if(!acquireIndexedSample(id,1,depth+1)){record('이벤트·임무 필수 표본 확보 미해결: '+id);return false;}
-  const stock=scriptStock(mission);
-  return stock==null||(!missingScriptItems(script,mission).length&&!arr(script.itemNegative).some(id=>Number(stock[id]||0)>0));
+  const seen=new Set();
+  const required=[...new Set(arr(script.itemPositive))];
+  for(let pass=0;pass<Math.min(32,Math.max(4,required.length*3));pass++){
+   const missing=[...new Set(missingScriptItems(script,mission))],stock=scriptStock(mission);
+   if(!missing.length)return stock==null||!arr(script.itemNegative).some(id=>Number(stock[id]||0)>0);
+   const state=JSON.stringify(required.map(id=>[id,Number(stock?.[id]||0)]));
+   if(budget||seen.has(state))break;seen.add(state);
+   const key=choiceKey('script-items',script.script||'',JSON.stringify([mission,required,missing,[...acquiring]]));
+   const ordered=rankResearchChoices(missing,key,choiceBias);
+   let progressed=false;
+   for(const id of ordered){
+    if(budget)break;
+    const mark=sessionActionCount(session);probeChoice(key,id,ordered);
+    if(acquireIndexedSample(id,1,depth+1)&&!missingScriptItems(script,mission).includes(id)){
+     noteChoice(key,id,ordered,mark);progressed=true;break;
+    }
+    rollback(mark);
+   }
+   if(!progressed)break;
+  }
+  const missing=missingScriptItems(script,mission),stock=scriptStock(mission);
+  if(missing.length)record('이벤트·임무 필수 표본 확보 미해결: '+missing.join(', '));
+  return stock==null||(!missing.length&&!arr(script.itemNegative).some(id=>Number(stock[id]||0)>0));
  }
  // Rank specimen routes using the LIVE campaign and current dependency
  // stack, before truncating candidate lists. This is a search hint only:
