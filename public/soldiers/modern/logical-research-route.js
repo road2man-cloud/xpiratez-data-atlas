@@ -678,10 +678,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
     ...fixedRoutes.map(r=>supplyScriptCost(r.script))
    ];
+   const eligibleRecipe=recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id===item||acquiring.has(id)&&Number(session.current().items[id]||0)<q);
+   const eligiblePurchase=()=>{const p=specimenPurchase(data,item,Math.max(1,count-stock()));return p&&!arr(p.research).some(permanentlyClosed)?p:null;};
    const finishRank=()=>{
-    const p=specimenPurchase(data,item,Math.max(1,count-stock())),w=session.current();
+    const p=eligiblePurchase(),w=session.current();
     const purchaseCost=p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100+(Number(p.cost||0)>Number(w.funds||0)?100:0):10000;
-    return Math.min(purchaseCost,...arr(supply.manufacture).map(supplyRecipeCost));
+    return Math.min(purchaseCost,...arr(supply.manufacture).filter(eligibleRecipe).map(supplyRecipeCost));
    };
    const sourceKeys=[
     ...grants.map(x=>JSON.stringify(['research',x.research])),
@@ -747,9 +749,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    ];
    const finish=()=>{
    if(stock()>=count)return true;
-   const recipes=rankSources(arr(supply.manufacture).filter(recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id===item||acquiring.has(id)&&Number(session.current().items[id]||0)<q)),supplyRecipeCost,6);
-   const candidatePurchase=specimenPurchase(data,item,count-stock());
-   const purchase=candidatePurchase&&!arr(candidatePurchase.research).some(permanentlyClosed)?candidatePurchase:null;
+   const recipes=rankSources(arr(supply.manufacture).filter(eligibleRecipe),supplyRecipeCost,6);
+   const purchase=eligiblePurchase();
    const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
    const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
    for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
