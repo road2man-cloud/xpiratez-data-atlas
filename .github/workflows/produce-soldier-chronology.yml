@@ -138,8 +138,8 @@ jobs:
             const result=session.append(action);
             if(!result.ok)throw Error('ALT4 replay stopped at '+(i+1)+': '+result.reason);
           }
-          // Merge only a strict extension of the current canonical ALT4 row.
-          // The artifact is data, never executable source. Replay just its suffix.
+          // Replay only strict action extensions. Identical ledgers may also
+          // contain useful failed-choice evidence, never new game state.
           const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
           const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
           const mapStep=step=>step?.type==='externalInputs'&&!!step.mapLootEvidence&&step.assumption===true&&!(step.functions||[]).length&&Number(step.funds||0)===0&&Object.keys(step.items||{}).length===1;
@@ -157,13 +157,13 @@ jobs:
               if(at<0||meta?.[1]!==metadata)continue;
               const candidate=JSON.parse(source.slice(at+marker.length).trim().replace(/;$/,''))[key];
               const cp=candidate?.extensionReplay?.incrementalCheckpoint;
-              if(!cp||cp.sourceMetadataSha256!==metadata||cp.schema!==checkpoint.schema||cp.origin!==checkpoint.origin||cp.actionCount!==candidate.actions?.length||candidate.actions.length<=canonicalCount)continue;
+              if(!cp||cp.sourceMetadataSha256!==metadata||cp.schema!==checkpoint.schema||cp.origin!==checkpoint.origin||cp.actionCount!==candidate.actions?.length||candidate.actions.length<canonicalCount)continue;
               if(JSON.stringify((cp.goalResearch||[]).map(x=>x.id))!==JSON.stringify(canonicalGoals))continue;
               if(!row.actions.every((step,i)=>JSON.stringify(step)===JSON.stringify(candidate.actions[i])))continue;
               candidates.push({run,candidate});
             }catch(e){console.log('ALT4 artifact parse skipped: '+run+' '+String(e?.message||e));}
           }
-          for(const {run,candidate} of candidates.sort((a,b)=>b.candidate.actions.length-a.candidate.actions.length)){
+          for(const {run,candidate} of candidates.filter(x=>x.candidate.actions.length>canonicalCount).sort((a,b)=>b.candidate.actions.length-a.candidate.actions.length)){
             try{
               const claimed=new Set(session.history().map(x=>x.step).filter(mapStep).map(mapEvidenceKey));
               for(const step of candidate.actions.slice(canonicalCount)){
@@ -266,6 +266,46 @@ jobs:
             // entry FIFO silently resurrected previously exhausted choices.
             return {points,tried:[...tried].slice(-2048)};
           };
+          // Recover failure evidence even if a batch added no action and its
+          // main push lost a concurrent update. Require an identical action
+          // sequence, exact live state signature and existing rule-backed target.
+          const recoverySignature=stateKey(session.current());
+          const validAttemptKey=k=>typeof k==='string'&&(k.startsWith('stock:')?data.itemSupply?.[k.slice(6)]?.exists:k.startsWith('event:')?indexedOccurrenceRoutes(data,k.slice(6)).length>0:!!data.researchRules[k]);
+          const mergeLane=(a,b)=>{
+            const points=new Map(choiceFrontier(a?.points).map(p=>[p.key,p]));
+            for(const p of choiceFrontier(b?.points)){
+              const old=points.get(p.key);
+              const alternatives=[...new Set([p.selected,...p.alternatives,...(old?[old.selected,...old.alternatives]:[])])].slice(0,frontierWidth);
+              points.delete(p.key);points.set(p.key,{...p,alternatives});
+            }
+            const tried=[...new Set([...(Array.isArray(a?.tried)?a.tried:[]),...(Array.isArray(b?.tried)?b.tried:[])].filter(s=>typeof s==='string'&&s.length<=2700))].slice(-2048);
+            return {points:[...points.values()].slice(-frontierPoints),tried};
+          };
+          const mergeAttempt=(old,fresh)=>{
+            if(old?.stateSignature!==recoverySignature)return fresh;
+            if(old.targetResolved)return old;
+            const latest=Number(fresh.stateTries||0)>=Number(old.stateTries||0)?fresh:old;
+            return {...latest,tries:Math.max(Number(old.tries)||0,Number(fresh.tries)||0),stateTries:Math.max(Number(old.stateTries)||0,Number(fresh.stateTries)||0),
+              strictTried:old.strictTried===true||fresh.strictTried===true,mapTried:old.mapTried===true||fresh.mapTried===true,
+              choiceFrontiers:{strict:mergeLane(old.choiceFrontiers?.strict,fresh.choiceFrontiers?.strict),map:mergeLane(old.choiceFrontiers?.map,fresh.choiceFrontiers?.map)}};
+          };
+          const exactActions=session.history().map(x=>x.step);
+          let recoveredAttempts=0;
+          for(const {candidate} of candidates){
+            const batch=candidate.extensionReplay?.cloudAttempts;
+            if(batch?.baseActions!==exactActions.length||candidate.actions.length!==exactActions.length||!exactActions.every((step,i)=>JSON.stringify(step)===JSON.stringify(candidate.actions[i])))continue;
+            for(const [k,record] of Object.entries(batch.targets||{})){
+              if(record?.stateSignature!==recoverySignature||record.targetResolved||!validAttemptKey(k))continue;
+              const merged=mergeAttempt(attempts[k],record);
+              if(JSON.stringify(attempts[k])===JSON.stringify(merged))continue;
+              attempts[k]=merged;recoveredAttempts++;
+            }
+          }
+          if(recoveredAttempts){
+            row={...row,extensionReplay:{...row.extensionReplay,cloudAttempts:{...row.extensionReplay.cloudAttempts,baseActions:exactActions.length,targets:attempts}}};
+            currentRow=row;
+            console.log(JSON.stringify({ALT4:exactActions.length,recoveredAttempts,actualGameCertified:false}));
+          }
           const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
@@ -341,6 +381,10 @@ jobs:
             // gate is a candidate root, not proof that all other routes fail.
             const focus=[...groups.values()].sort((a,b)=>b.affected.length-a.affected.length||a.key.localeCompare(b.key,'en')).slice(0,10).map(g=>({...g,affected:[...g.affected]}));
             const held=id=>Number(w.items?.[id]||0)>0||Number(w.otherItems?.[id]||0)>0;
+            // Event-issued personality flags can share needItem with zero-cost dummy research.
+            // A nonexistent physical item is not a valid laboratory acquisition candidate.
+            const physicalItem=id=>!!data.itemSupply?.[id]?.exists||data.sourceItemIds?.has(id)===true;
+            const labSamplePossible=(rule,id)=>!rule.needItem||physicalItem(rule.neededItem||id)||Number(w.items?.[rule.neededItem||id]||0)>0;
             const claimedMap=new Set(session.history().map(x=>x.step).filter(mapStep).map(mapEvidenceKey));
             const mapRouteCost=r=>(r.researchPositive||[]).filter(id=>!active(w,id)).length*4+(r.itemPositive||[]).filter(id=>!held(id)).length*3+(r.researchNegative||[]).filter(id=>active(w,id)).length*20+(r.itemNegative||[]).filter(held).length*20+Math.min(24,Math.max(0,r.evidence.month-w.month));
             rootAnalysis=[];sourceCandidates=new Map();
@@ -430,7 +474,7 @@ jobs:
                 // shared planner; a free or lookup grant need not use lab gates.
                 const inbound=acquisitionMethods.get(n.id)||[];
                 const labDeps=[...(rule.requires||[]),...(rule.dependencies||[])];
-                if((rule.cost>0&&!(rule.requires||[]).length||rule.cost===0&&!(rule.requires||[]).length)&&!labDeps.some(closed)){
+                if((rule.cost>0&&!(rule.requires||[]).length||rule.cost===0&&!(rule.requires||[]).length)&&!labDeps.some(closed)&&labSamplePossible(rule,n.id)){
                   for(const dep of labDeps)research(dep);
                   if(rule.needItem)specimen(rule.neededItem||n.id);
                 }
@@ -438,7 +482,7 @@ jobs:
                   if(method.kind==='disable'||method.source===n.id||closed(method.source)||method.guard&&closed(method.guard))continue;
                   if(method.kind==='reenable'&&!w.disabled.has(n.id))continue;
                   if(method.kind==='unlock'){
-                    if(rule.cost>0&&(rule.requires||[]).length||(rule.requires||[]).some(closed))continue;
+                    if(rule.cost>0&&(rule.requires||[]).length||(rule.requires||[]).some(closed)||!labSamplePossible(rule,n.id))continue;
                     for(const dep of rule.requires||[])research(dep);
                     if(rule.needItem)specimen(rule.neededItem||n.id);
                   }
@@ -448,7 +492,7 @@ jobs:
                     // A known award source may still require its consumed item
                     // for a legal replay of the remaining free-research ticket.
                     const sourceRule=data.researchRules[method.source];
-                    if(active(w,method.source)&&sourceRule?.needItem&&['free','free-protected','reenable'].includes(method.kind))
+                    if(active(w,method.source)&&sourceRule?.needItem&&labSamplePossible(sourceRule,method.source)&&['free','free-protected','reenable'].includes(method.kind))
                       specimen(sourceRule.neededItem||method.source);
                   }
                 }
@@ -459,6 +503,7 @@ jobs:
                        (script.researchPositive||[]).some(closed))continue;
                     for(const dep of script.researchPositive||[])research(dep);
                     for(const id of script.itemPositive||[])if(!held(id))specimen(id);
+                    if(kind==='event'&&script.mode==='oneTimeSequential')for(const event of script.oneTimeEarlier||[])if(!generated(w,event)&&eventExists(w,event))q.push({id:event,event:true,depth:n.depth+1});
                   }
                 if(q.length===before){roots.add(k);markLeaf(k);}
               }

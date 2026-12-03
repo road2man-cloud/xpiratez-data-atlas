@@ -1444,12 +1444,36 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const rule=rules[source],w=session.current();
   if(!rule)return false;
   if(!active(source)&&!rule.repeatable)return ensure(source,depth);
+  const mark=sessionActionCount(session),opened=()=>!session.current().disabled.has(target)&&!session.current().pendingFree;
   if(rule.cost>0&&!arr(rule.requires).length){
-   const c=forwardLabCandidates(forwardIndex,w).find(c=>c.id===source);
-   return !!c&&manual(source,preferred,c.kind==='repeat')&&!session.current().disabled.has(target);
+   // A repeatable source may never enter researched. Establish its actual
+   // lab prerequisites through the existing planner before executing it.
+   for(const method of options(source).filter(m=>m.kind==='lab').slice(0,maxMethods)){
+    rollback(mark);if(stopRequested())break;
+    if(!method.deps.every(id=>active(id)||ensure(id,depth+1)))continue;
+    if(opened())return true;
+    const c=forwardLabCandidates(forwardIndex,session.current()).find(c=>c.id===source);
+    if(c&&manual(source,preferred,c.kind==='repeat')&&opened())return true;
+   }
+   rollback(mark);
   }
-  if(rule.cost===0)return runCompletionTrigger(target,preferred,()=>!session.current().disabled.has(target),{sourceIds:[source]});
-  return false;
+  // Reenabling may come from an indexed event, including a legally
+  // repeatable payout. A completed source is not an automatic reenabler.
+  for(const route of arr((data.eventResearchSources||data.researchEventSources)?.[source]).flatMap(s=>arr(s.scripts).map(script=>({event:s.event,script}))).sort((a,b)=>supplyScriptCost(a.script)-supplyScriptCost(b.script)).slice(0,maxMethods)){
+   rollback(mark);if(stopRequested())break;
+   const script=route.script;
+   if(impossibleEvent(script,route.event)||circularGates(script.researchPositive)||!ensureEarlierEvents(script,route.event,depth))continue;
+   if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
+   if(opened())return true;
+   if(!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+   const now=session.current().month||0,month=earliestSpecimenEventMonth(script,now);
+   if(month===null||month>now&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
+   const candidate=forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false}).find(c=>c.step.event===route.event&&c.step.script===script.script);
+   if(candidate&&append(candidate.step)&&drain(preferred)&&opened())return true;
+  }
+  rollback(mark);
+  if(rule.cost===0&&runCompletionTrigger(target,preferred,opened,{sourceIds:[source]}))return true;
+  rollback(mark);return false;
  }
  // Reopening a topic is not sufficient: the same recovery branch must
  // also leave an executable route to its completion (or desired payout).
@@ -1472,11 +1496,19 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Explore actual gate/supply ordering, never grant the research directly.
    const needsSupply=o.kind==="auto"&&(rules[id].needItem||arr(rules[id].requiresBaseFunc).length);
    const plans=orders.map(deps=>({deps,at:needsSupply?0:-1}));
+   const scripted=o.kind==='event'||o.kind==='mission';
+   // Establish item gates before, between or after research prerequisites.
+   // A fixed research-first order can exhaust a finite item source or cause
+   // an exclusive choice before the needed specimen has been recovered.
+   if(scripted&&missingScriptItems(o.script,o.kind==='mission').length){
+    const extra=orders.slice(0,3).flatMap(deps=>[...new Set([0,Math.max(0,deps.length-1)])].filter(at=>at<deps.length).map(at=>({deps,at,scriptItems:true})));
+    plans.splice(1,0,...extra.slice(0,6));
+   }
    if(needsSupply){
     const alternatives=orders.slice(0,3).flatMap(deps=>[...new Set([Math.max(1,deps.length-1),deps.length,1])].filter(at=>at<=deps.length).map(at=>({deps,at})));
     plans.splice(1,0,...alternatives.slice(0,8));
    }
-   const planKey=p=>needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
+   const planKey=p=>p.scriptItems?JSON.stringify(['script-items',p.deps,p.at]):needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
    const orderIds=plans.map(planKey);
    for(const plan of rankResearchChoices(plans,orderKey,choiceBias,planKey)){
     if(!budget)probeChoice(orderKey,planKey(plan),orderIds);
@@ -1506,11 +1538,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     try{
      for(const [i,dep] of deps.entries()){
       if(active(id)&&!preferred)break;
-      if(i===at&&!supplies(rules[id],id)){ok=false;break;}
+      if(i===at&&!(plan.scriptItems?ensureScriptItems(o.script,depth,o.kind==='mission'):supplies(rules[id],id))){ok=false;break;}
       const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
       if(!ensure(dep,depth+1,want)){ok=false;break;}
      }
-     if(ok&&at===deps.length&&!active(id)&&!supplies(rules[id],id))ok=false;
+     if(ok&&at===deps.length&&!active(id)&&!(plan.scriptItems?ensureScriptItems(o.script,depth,o.kind==='mission'):supplies(rules[id],id)))ok=false;
     }finally{leaveDemand(deps);}
     if(!ok)continue;
     if(active(id)&&!preferred)return accepted();
