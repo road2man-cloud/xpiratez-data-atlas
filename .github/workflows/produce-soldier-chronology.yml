@@ -54,9 +54,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Recover unpublished ALT4 checkpoints from completed production attempts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          recovered="$RUNNER_TEMP/alt4-recovered"
+          mkdir -p "$recovered"
+          while IFS= read -r run; do
+            [ -n "$run" ] && [ "$run" != "$GITHUB_RUN_ID" ] || continue
+            workflow=$(gh run view "$run" --json workflowName,headBranch --jq 'select(.headBranch == "main") | .workflowName' || true)
+            [ "$workflow" = 'Produce Soldier career chronology' ] || continue
+            gh run download "$run" --name alt4-campaign-checkpoint --dir "$recovered/$run" || true
+          done < <({ printf '%s\n' 47003160352; gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=alt4-campaign-checkpoint -F per_page=30 --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id) | .workflow_run.id' || true; } | awk '!seen[$0]++ && ++count<=5')
       - name: Continue ALT4 campaign ledger from its existing checkpoint
         env:
           NODE_OPTIONS: '--max-old-space-size=6144'
+          ALT4_RECOVERY_DIR: ${{ runner.temp }}/alt4-recovered
         run: |
           set -euo pipefail
           file=public/data/soldier-career-normalized-v1-direct.js
@@ -64,7 +78,7 @@ jobs:
           # Use the existing forward engine and planner, not the independent
           # research-seed index or a second campaign simulator.
           if ! timeout 450s node --input-type=module - "$out" <<'JS'
-          import {readFile,writeFile,rename} from 'node:fs/promises';
+          import {readFile,writeFile,rename,readdir} from 'node:fs/promises';
           import {resolve,sep} from 'node:path';
           import {pathToFileURL,fileURLToPath} from 'node:url';
           const root=pathToFileURL(resolve('public')+sep),page=new URL('soldiers/modern/',root);
@@ -88,20 +102,65 @@ jobs:
           const metadata=modern.meta.source.metadataSha256;
           if(metadata!==directCareerMetadata||metadata!==registry.sourceMetadataSha256)throw Error('ALT4 source mismatch');
           const data={...prepareForwardData(modern,catalog),careerReplayPolicies:registry.populationMissingOriginCareer?.summary};
-          const [key,row]=Object.entries(directCareerRows).filter(([k,r])=>k.startsWith('alternating:ALT4:')&&r.extensionReplay?.incrementalCheckpoint).sort((a,b)=>b[1].actions.length-a[1].actions.length)[0]||[];
-          if(!row)throw Error('No existing ALT4 checkpoint');
-          const checkpoint=row.extensionReplay.incrementalCheckpoint;
+          const [key,baseRow]=Object.entries(directCareerRows).filter(([k,r])=>k.startsWith('alternating:ALT4:')&&r.extensionReplay?.incrementalCheckpoint).sort((a,b)=>b[1].actions.length-a[1].actions.length)[0]||[];
+          if(!baseRow)throw Error('No existing ALT4 checkpoint');
+          let row=baseRow,checkpoint=row.extensionReplay.incrementalCheckpoint;
           if(checkpoint.actionCount!==row.actions.length||checkpoint.sourceMetadataSha256!==metadata)throw Error('ALT4 checkpoint identity mismatch');
           const session=newForwardSession(data,{contextual:true});
           for(const [i,action] of row.actions.entries()){
             const result=session.append(action);
             if(!result.ok)throw Error('ALT4 replay stopped at '+(i+1)+': '+result.reason);
           }
+          // Merge only a strict extension of the current canonical ALT4 row.
+          // The artifact is data, never executable source. Replay just its suffix.
+          const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
+          const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
+          const mapStep=step=>step?.type==='externalInputs'&&!!step.mapLootEvidence&&step.assumption===true&&!(step.functions||[]).length&&Number(step.funds||0)===0&&Object.keys(step.items||{}).length===1;
+          const mapEvidenceKey=step=>JSON.stringify(['item','terrain','block','deployment','mission','script','month'].map(k=>step.mapLootEvidence?.[k]));
+          const canonicalCount=session.actionCount(),canonicalWorld=session.current();
+          const canonicalActive=[...canonicalWorld.researched].filter(id=>active(canonicalWorld,id));
+          const canonicalGoals=(checkpoint.goalResearch||[]).map(x=>x.id);
+          const protectedIds=[...new Set([...canonicalGoals,'STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'])].filter(id=>active(canonicalWorld,id));
+          const candidates=[];
+          for(const run of await readdir(process.env.ALT4_RECOVERY_DIR).catch(()=>[])){
+            try{
+              const source=await readFile(resolve(process.env.ALT4_RECOVERY_DIR,run,'alt4-direct-next.js'),'utf8');
+              const marker='export const directCareerRows = ';
+              const at=source.indexOf(marker),meta=source.match(/export const directCareerMetadata = "([a-f0-9]+)";/);
+              if(at<0||meta?.[1]!==metadata)continue;
+              const candidate=JSON.parse(source.slice(at+marker.length).trim().replace(/;$/,''))[key];
+              const cp=candidate?.extensionReplay?.incrementalCheckpoint;
+              if(!cp||cp.sourceMetadataSha256!==metadata||cp.schema!==checkpoint.schema||cp.origin!==checkpoint.origin||cp.actionCount!==candidate.actions?.length||candidate.actions.length<=canonicalCount)continue;
+              if(JSON.stringify((cp.goalResearch||[]).map(x=>x.id))!==JSON.stringify(canonicalGoals))continue;
+              if(!row.actions.every((step,i)=>JSON.stringify(step)===JSON.stringify(candidate.actions[i])))continue;
+              candidates.push({run,candidate});
+            }catch(e){console.log('ALT4 artifact parse skipped: '+run+' '+String(e?.message||e));}
+          }
+          for(const {run,candidate} of candidates.sort((a,b)=>b.candidate.actions.length-a.candidate.actions.length)){
+            try{
+              const claimed=new Set(session.history().map(x=>x.step).filter(mapStep).map(mapEvidenceKey));
+              for(const step of candidate.actions.slice(canonicalCount)){
+                if(!allowed.has(step?.type)){
+                  if(!mapStep(step)||indexedFiniteSupply(data,step.mapLootEvidence.item)||claimed.has(mapEvidenceKey(step))||!checkMapSpecimenAssumption(session.current(),step,data).ok)throw Error('unadmitted recovery action');
+                  claimed.add(mapEvidenceKey(step));
+                }
+                const result=session.append(step);if(!result.ok)throw Error(result.reason);
+              }
+              const w=session.current(),history=session.chronologicalHistory();
+              const closed=new Set(session.history().slice(canonicalCount).flatMap(x=>x.trace?.closed||[]));
+              if(w.pendingFree||protectedIds.some(id=>!active(w,id))||canonicalActive.some(id=>!active(w,id)&&!closed.has(id)))throw Error('unsettled or unsafe recovered suffix');
+              const goalResearch=canonicalGoals.map(id=>({id,active:active(w,id)}));
+              const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return r?{id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})}:{id,missingRule:true};});
+              checkpoint={...candidate.extensionReplay.incrementalCheckpoint,actionCount:session.actionCount(),goalResearch,unresolvedGoals,state:w,chronologicalHistory:history,actualGameCertified:false};
+              row={...candidate,actions:history.map(x=>x.step),actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...candidate.extensionReplay,replayedActions:session.actionCount(),discoveredResearchCount:w.researched.size,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,incrementalCheckpoint:checkpoint,recoveredArtifact:{run,baseActions:canonicalCount,addedActions:session.actionCount()-canonicalCount}}};
+              console.log(JSON.stringify({ALT4:session.actionCount(),recoveredRun:run,recoveredActions:session.actionCount()-canonicalCount,discovered:w.researched.size,actualGameCertified:false}));
+              break;
+            }catch(e){while(session.actionCount()>canonicalCount)session.undo();console.log('ALT4 artifact replay rejected: '+run+' '+String(e?.message||e));}
+          }
           // Process up to 100 distinct blockers, but retain the hard runner
           // deadline. Every successful extension is saved before another trial.
           const maxTargets=100,maxBatchMs=390000,maxAppend=64,started=Date.now();
           let currentRow=row,successes=0,processed=0;
-          const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
           const goals=[...new Set((checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>typeof id==='string'&&id))];
           if(!goals.length)throw Error('ALT4 goal list missing');
           const nominal=[...researchLookaheadTopics(data,goals,[],{includeInbound:false,maxNodes:512})];
@@ -116,13 +175,13 @@ jobs:
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Map(),batchTries=new Map(),resolvedTargets=new Set();
           const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
-          const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
           const save=async next=>{
             const content='// Compact incremental records for the existing normalized career replay. All entries must pass the same current replay and original-action admission checks; no final certification is stored here.\nexport const directCareerMetadata = '+JSON.stringify(directCareerMetadata)+';\nexport const directCareerRows = '+JSON.stringify({...directCareerRows,[key]:next},serialize,2)+';\n';
             await writeFile(process.argv[2]+'.tmp',content);await rename(process.argv[2]+'.tmp',process.argv[2]);
           };
+          if(row!==baseRow)await save(row);
           // One explicit supply or research task can remove a blocker shared
           // by many targets. Failure text is a hint, never admission evidence.
           const blockerGroups=w=>{
@@ -233,8 +292,6 @@ jobs:
             // A map placement is a conditional, source-backed recovery, not
             // an unrestricted external grant. The original replay checks all
             // indexed mission, item and month gates again on each append.
-            const mapStep=step=>step?.type==='externalInputs'&&!!step.mapLootEvidence&&step.assumption===true&&!(step.functions||[]).length&&Number(step.funds||0)===0&&Object.keys(step.items||{}).length===1;
-            const mapEvidenceKey=step=>JSON.stringify(['item','terrain','block','deployment','mission','script','month'].map(k=>step.mapLootEvidence?.[k]));
             const guard=(step,{salvage=false}={})=>{
               if(!allowed.has(step?.type)){
                 if(!mapStep(step))return 'forbidden-new-action:'+String(step?.type||'missing');
