@@ -24,7 +24,9 @@ async function completeModernSpecimenIndex(url,data){
   ];
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
-  if(!missing.length)return data;
+  const fruitIds=['STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
+  const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
+  if(!missing.length&&!missingFruit.length)return data;
   const hash=data.meta.source?.metadataSha256;
   if(typeof hash!=='string'||!hash)return data;
   try{
@@ -51,6 +53,48 @@ async function completeModernSpecimenIndex(url,data){
       const old=data.itemSupply[id]||{};
       data.itemSupply[id]={...old,exists:true,manufacture:[...(old.manufacture||[]),{id,quantity:1,implicit:true,requires:f.requires,
         requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
+    }
+    // The v.o2 career projection omits these food specimens although the
+    // full manufacture rules contain actual positive-weight outcomes.
+    // Verify the independent item IDs too; never create a stock balance.
+    if(missingFruit.length){
+      const response=await fetch(url.replace(/soldiers-modern-index\.json(?:\?.*)?$/,'items-v2-index.json'));
+      if(!response.ok)return data;
+      const items=await response.json();
+      if(items.meta?.sourceVersion!=='v.o2'||!items.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)||!Array.isArray(items.items))return data;
+      const itemIndex=new Map(items.items.map(x=>[x.id,x]));
+      const sources=[
+        ['STR_SPIN_THE_WHEEL',['STR_GAMBLING'],['GAMB'],{STR_CREDIT_CHIP_M:1,STR_TROPHY_CREDIT_JACK:1}],
+        ['STR_LOOTBOX_EXPEDITION_EX',['STR_EXPEDITIONS'],[],{STR_LOOTBOX_EXPEDITION:1}],
+        ['STR_LOOTBOX_SUPPLIES_EX',['STR_LOOTBOX_SUPPLIES'],[],{STR_LOOTBOX_SUPPLIES:1}]
+      ];
+      const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+      const sameIds=(a,b)=>Array.isArray(a||[])&&JSON.stringify([...(a||[])].sort())===JSON.stringify([...b].sort());
+      const sameMaterials=(a,b)=>Object.keys(a||{}).length===Object.keys(b).length&&Object.entries(b).every(([id,n])=>a?.[id]===n);
+      for(const id of missingFruit){
+        const item=itemIndex.get(id),fields=item?.fields;
+        if(!fields||!item.sourceFiles?.includes('Piratez.rul'))continue;
+        const randomManufacture=[];
+        for(const [recipe,requires,functions,materials] of sources){
+          const row=index.entries?.find(x=>x.id===recipe),f=row?.fields,links=row?.links,pool=f?.randomProducedItems;
+          if(!f||f.cost!==0||f.spawnedPersonType!=null||f.spawnedPerson!=null||
+             !sameIds(f.requires,requires)||!sameIds(f.requiresBaseFunc,functions)||!sameMaterials(f.requiredItems,materials)||
+             !sameIds(links?.requiredItems,Object.keys(materials))||!Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length||
+             !Object.keys(materials).every(k=>itemIndex.has(k)&&data.itemSupply[k]?.exists)||
+             !Array.isArray(pool)||!pool.length||!pool.every(x=>Array.isArray(x)&&Number.isSafeInteger(x[0])&&x[0]>=0&&x[1]&&typeof x[1]==='object'))continue;
+          const weightTotal=pool.reduce((n,x)=>n+x[0],0);
+          if(!valid(weightTotal))continue;
+          // Replay identifies a random recipe by its ID, using the first
+          // indexed outcome. Select one real positive-weight outcome only.
+          const selected=pool.filter(([weight,output])=>valid(weight)&&valid(output[id])).sort((a,b)=>b[1][id]-a[1][id]||b[0]-a[0])[0];
+          if(selected)randomManufacture.push({id:recipe,quantity:selected[1][id],weight:selected[0],weightTotal,requires,requiredItems:materials,requiresBaseFunc:functions,cost:f.cost});
+        }
+        // Only the independently verified shop route for red pepper.
+        const buy=id==='STR_RED_PEPPER'&&fields.costBuy===400&&sameIds(fields.requiresBuy,['STR_CUISINE'])&&
+          !fields.requires?.length&&!fields.requiresBuyBaseFunc?.length&&!fields.requiresBuyCountry&&!fields.buyRequirements;
+        if(!randomManufacture.length&&!buy)continue;
+        data.itemSupply[id]={...data.itemSupply[id],exists:true,randomManufacture,...(buy?{buyCost:400,buyRequires:['STR_CUISINE'],buyRequirements:[],buyRequiresBaseFunc:[],generalRequires:[]}:{} )};
+      }
     }
   }catch{/* No source-backed repair if the independent index is unavailable. */}
   return data;

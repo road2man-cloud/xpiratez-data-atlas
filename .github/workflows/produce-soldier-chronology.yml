@@ -14,6 +14,7 @@ on:
       - public/research-methods-v173.js
       - public/db-runtime.js
       - public/data/manufacture-v2-index.json
+      - public/data/items-v2-index.json
       - public/data/soldiers-modern-index.json
       - public/branch-soldier-atlas-career.js
       - public/data/soldier-career-normalized-v1-direct.js
@@ -171,7 +172,9 @@ jobs:
           }
           // Process up to 100 distinct blockers, but retain the hard runner
           // deadline. Every successful extension is saved before another trial.
-          const maxTargets=100,maxBatchMs=390000,maxAppend=64,started=Date.now();
+          const maxTargets=100,maxNewResearch=100,maxBatchMs=390000,maxAppend=64,started=Date.now();
+          const baselineResearch=new Set(session.current().researched);
+          const newResearchCount=w=>[...w.researched].filter(id=>!baselineResearch.has(id)).length;
           let currentRow=row,successes=0,processed=0;
           const goals=[...new Set((checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>typeof id==='string'&&id))];
           if(!goals.length)throw Error('ALT4 goal list missing');
@@ -204,7 +207,7 @@ jobs:
           // runs when the actual replay state and acquisition rules are unchanged.
           const engineHash=createHash('sha256');
           engineHash.update(await readFile('.github/workflows/produce-soldier-chronology.yml'));
-          for(const file of ['public/db-runtime.js','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
+          for(const file of ['public/db-runtime.js','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/data/items-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
           const acquisitionVersion=engineHash.update(metadata).digest('hex');
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
           const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);
@@ -418,7 +421,7 @@ jobs:
             {maxAttempts:300,maxVisits:1000,maxDepth:32,maxMethods:18,maxChoiceRetries:2,maxDependencyOrders:10},
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
-          while(batchTries.size<maxTargets&&processed<maxTargets*2&&Date.now()-started<maxBatchMs){
+          while(batchTries.size<maxTargets&&processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
             const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature),beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
@@ -485,6 +488,7 @@ jobs:
               const w=session.current(),suffix=session.history().slice(base);
               if(!suffix.length||suffix.length>maxAppend||suffix.some(x=>!allowed.has(x.step.type)&&!mapStep(x.step)))return 'unsafe-or-empty-extension';
               if(w.pendingFree)return 'unsettled-free-award';
+              if(newResearchCount(w)>maxNewResearch)return 'new-research-batch-limit';
               if(protectedGoals.some(id=>!active(w,id)))return 'tracked-goal-lost';
               // Legitimate game-rule closures are not arbitrary research
               // deletion. Permit only recorded closures of non-goal research.

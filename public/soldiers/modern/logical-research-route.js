@@ -968,24 +968,26 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const materialStates=new Set();
     for(let pass=0;ok&&stock()<count;pass++){
      const remainingBatches=Math.ceil((count-stock())/recipe.quantity);
-     const needed=random?remainingBatches:Math.min(100,remainingBatches);
-     if(budget||needed>100||random&&needed>1||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
+     // Random results are individual conditional draws. Repeated production
+     // is legal only as separately paid/consumed/replayed one-unit actions.
+     const needed=random?1:Math.min(100,remainingBatches);
+     if(budget||needed>100||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
      const inventory=session.current().items;
      const missing=materials.filter(([id,q])=>Number(inventory[id]||0)<q*needed);
      if(!missing.length){
-      if(remainingBatches<=100)break;
-      // Large fixed-output orders (e.g. bounty credits) are legal in
-      // multiple bounded batches. Pay and consume each batch in replay.
+      if(remainingBatches<=needed)break;
+      // Large fixed orders and repeated random draws use bounded batches.
+      // Each random draw remains a separate explicit conditional outcome.
       const w=session.current(),before=stock();
       if(pass>=64||!arr(recipe.requires).every(active)||
         arr(recipe.requiresBaseFunc).some(id=>!w.baseFunctions.has(id))||
         recipe.cost*needed>Number(w.funds||0)||
-        !append({type:"manufacture",item,recipe:recipe.id,count:needed})||
+        !append({type:"manufacture",item,recipe:recipe.id,count:needed,...(random?{assumeOutcome:true}:{})})||
         stock()<=before){ok=false;break;}
       if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
       continue;
      }
-     const state=JSON.stringify([needed,materials.map(([id])=>Number(inventory[id]||0))]);
+     const state=JSON.stringify([needed,stock(),materials.map(([id])=>Number(inventory[id]||0))]);
      if(pass>=Math.min(64,Math.max(8,materials.length*4))||materialStates.has(state)){ok=false;break;}
      materialStates.add(state);
      // Material order matters when acquisition consumes another ingredient
