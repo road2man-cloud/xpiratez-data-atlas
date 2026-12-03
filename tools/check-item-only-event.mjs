@@ -82,3 +82,16 @@ assert.equal(new Set(gatePlans.map(p=>JSON.stringify(p))).size,gatePlans.length)
 assert.deepEqual(specimenGatePlans([gateOrder],false),[{deps:gateOrder,at:3}]);
 assert.deepEqual(specimenGatePlans([[]],true),[{deps:[],at:0}]);
 console.log('PASS bounded event gate-item interleavings');
+
+// Regression: a source-indexed positive recycling outcome is not a free
+// specimen. The current inventory limits each batch and net yield sizes it.
+import {specimenManufactureBatch} from '../public/soldiers/modern/logical-research-route.js';
+const recycling={id:'STR_NECROPLANE_PARTS_RECYCLING',quantity:3,weight:23,requiredItems:{STR_NECROPLANE_PARTS:1}};
+assert.equal(specimenManufactureBatch(recycling,'STR_NECROPLANE_PARTS',0,3),null);
+assert.deepEqual(specimenManufactureBatch(recycling,'STR_NECROPLANE_PARTS',1,10),{net:2,remaining:5,needed:1});
+assert.deepEqual(specimenManufactureBatch(recycling,'STR_NECROPLANE_PARTS',3,10),{net:2,remaining:4,needed:1});
+assert.deepEqual(specimenManufactureBatch({...recycling,weight:undefined},'STR_NECROPLANE_PARTS',3,10),{net:2,remaining:4,needed:3});
+assert.equal(specimenManufactureBatch({...recycling,quantity:1},'STR_NECROPLANE_PARTS',1,3),null);
+assert.equal(specimenManufactureBatch({...recycling,quantity:0},'STR_NECROPLANE_PARTS',1,3),null);
+assert.deepEqual(specimenManufactureBatch({quantity:5},'A',0,601),{net:5,remaining:121,needed:100});
+console.log('PASS seeded net-positive specimen manufacturing');

@@ -523,6 +523,19 @@ export function indexedRandomManufactureOptions(supply,item,definitions=null){
  return result;
 }
 
+// Plan production from live stock. A self-consuming recipe is a legal
+// acquisition route only with a real seed and strictly positive net yield.
+// Batch limits use the pre-batch inventory, just like campaign-proof replay.
+export function specimenManufactureBatch(recipe,item,stock,goal){
+ const gross=recipe.quantity??recipe.count,self=recipe.requiredItems?.[item]??0;
+ if(!Number.isSafeInteger(gross)||gross<1||!Number.isSafeInteger(self)||self<0||
+    !Number.isSafeInteger(stock)||stock<0||!Number.isSafeInteger(goal)||goal<=stock||
+    gross<=self||stock<self)return null;
+ const net=gross-self,remaining=Math.ceil((goal-stock)/net);
+ const cap=recipe.weight!==undefined?1:Math.min(100,self?Math.floor(stock/self):100);
+ return {net,remaining,needed:Math.min(cap,remaining)};
+}
+
 function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[],partialRank=null,allowIndexedRandomManufacture=false,randomManufactureRules=null,deadlineMs=Infinity}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
@@ -961,7 +974,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     ...fixedRoutes.map(r=>supplyScriptCost(r.script)),
     ...(allowMapSource?[6]:[])
    ];
-   const eligibleRecipe=recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id===item||acquiring.has(id)&&Number(session.current().items[id]||0)<q);
+   const eligibleRecipe=recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!!specimenManufactureBatch(recipe,item,stock(),count)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id!==item&&acquiring.has(id)&&Number(session.current().items[id]||0)<q);
    const productionRecipes=()=>[...arr(supply.manufacture),...indexedRandomRecipes(supply,item)].filter(eligibleRecipe);
    const productionCost=r=>supplyRecipeCost(r)+(r.weight!==undefined?6+Math.log2(r.weightTotal/r.weight):0);
    const eligiblePurchase=()=>{const p=specimenPurchase(data,item,Math.max(1,count-stock()));return p&&!arr(p.research).some(permanentlyClosed)?p:null;};
@@ -1072,7 +1085,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
     const n=sessionActionCount(session);
     const materials=Object.entries(recipe.requiredItems||{});
-    if(materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1))continue;
+    if(materials.some(([,q])=>!Number.isSafeInteger(q)||q<1))continue;
     let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1))&&ensureBaseFunctions(recipe.requiresBaseFunc,depth+1);
     collect(()=>true);
     // Prerequisite research and intermediate production can already supply
@@ -1083,10 +1096,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     // Re-evaluate the whole bill of materials against the live ledger.
     const materialStates=new Set();
     for(let pass=0;ok&&stock()<count;pass++){
-     const remainingBatches=Math.ceil((count-stock())/recipe.quantity);
-     // Random results are individual conditional draws. Repeated production
-     // is legal only as separately paid/consumed/replayed one-unit actions.
-     const needed=random?1:Math.min(100,remainingBatches);
+     const plan=specimenManufactureBatch(recipe,item,stock(),count);
+     if(!plan||plan.needed<1){ok=false;break;}
+     const {remaining:remainingBatches,needed}=plan;
+     // Each random draw remains an explicit conditional outcome. For a
+     // recycling recipe, never spend stock that has not yet been produced.
      if(budget||needed>100||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
      const inventory=session.current().items;
      const missing=materials.filter(([id,q])=>Number(inventory[id]||0)<q*needed);
@@ -1119,6 +1133,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      let supplied=false;
      for(const [id,q] of ordered){
       if(budget)break;
+      // A recycling recipe must retain its real seed; never recursively
+      // manufacture the very input it is currently trying to acquire.
+      if(id===item)continue;
       const mark=sessionActionCount(session);
       probeChoice(materialKey,id,alternatives);
       const acquired=acquireIndexedSample(id,q*needed,depth+1);
@@ -1131,8 +1148,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(!supplied){ok=false;break;}
     }
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
-    const units=Math.ceil((count-stock())/recipe.quantity);
-    if(units<1||units>100||random&&units>1||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
+    const finalPlan=specimenManufactureBatch(recipe,item,stock(),count);
+    const units=finalPlan?.remaining??0;
+    if(!finalPlan||units<1||units>finalPlan.needed||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
