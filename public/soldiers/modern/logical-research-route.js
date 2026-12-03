@@ -1141,6 +1141,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(!arr(route.script.researchPositive).every(id=>active(id)||ensure(id,visiting.size+1))||
         !arr(route.script.researchPositive).every(active)||arr(route.script.researchNegative).some(active))continue;
      if(active(preferred)&&changed()){ran=true;break;}
+     // Repeat event payouts must establish the same positive item gates as
+     // the initial event path. Acquire only through the indexed planner;
+     // item acquisition itself may fulfill the outstanding award.
+     const supplied=ensureScriptItems(route.script,visiting.size);
+     if(active(preferred)&&changed()){ran=true;break;}
+     if(!supplied||!arr(route.script.researchPositive).every(active)||arr(route.script.researchNegative).some(active))continue;
      const current=session.current().month||0;
      // The current month is tried first; a later legal month can enable
      // a repeated occurrence whose current-month trigger is unavailable.
@@ -1215,7 +1221,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);
   }
   if(!distinct.size&&blocked.size)record('현 캠페인에서 복구 불가능한 선행 연구: '+[...blocked].sort().join(' / '));
-  return [...distinct.values()].sort((a,b)=>score(a)-score(b)).slice(0,maxMethods);
+  return [...distinct.values()].sort((a,b)=>score(a)-score(b));
  }
  // The live explorer and target search consume the same laboratory candidates.
  // A real completion can requeue a discovered zero-cost protected unlocker.
@@ -1297,7 +1303,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    if(active(id)&&finishPreferred(id,preferred))return true;
    const branch=sessionActionCount(session);
    const methods=options(id),key=choiceKey('method',id,preferred),keys=methods.map(methodKey);
-   for(const o of rankResearchChoices(methods,key,choiceBias,methodKey)){
+   // Apply the persisted alternative before the bounded method shortlist.
+   // Otherwise a valid but lower-ranked acquisition can never be retried.
+   for(const o of rankResearchChoices(methods,key,choiceBias,methodKey).slice(0,maxMethods)){
    if(!budget)probeChoice(key,methodKey(o),keys);
    // Dependency order can alter closures and mandatory payouts even when
    // the acquisition method is identical. Retain it as a retry choice.
