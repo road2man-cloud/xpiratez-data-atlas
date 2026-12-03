@@ -77,7 +77,7 @@ jobs:
           const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
-          const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics}=await import('./public/soldiers/modern/logical-research-route.js');
+          const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply}=await import('./public/soldiers/modern/specimen-supply.js');
           const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
           const modern=await loadRuntime('../../data/soldiers-modern-index.json');
@@ -108,7 +108,9 @@ jobs:
           const future=[...researchLookaheadTopics(data,goals,[],{includeInbound:true,maxNodes:768})];
           const nominalSet=new Set(nominal),goalSet=new Set(goals);
           const relevantItems=new Set(future.filter(id=>data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id));
-          const sharedResearch=new Set();
+          const sharedResearch=new Set(),relevantEvents=new Set(),eventSources=new Map();
+          const generated=(w,id)=>Number(w.generatedEvents?.[id]||0)>0;
+          const eventExists=id=>{if(!eventSources.has(id))eventSources.set(id,indexedOccurrenceRoutes(data,id).some(x=>x.script.executionOdds!==0));return eventSources.get(id);};
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
@@ -127,16 +129,19 @@ jobs:
             const groups=new Map();
             const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
             const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id));
-            const add=(owner,id,stock,count=1)=>{
-              if(stock){
+            const add=(owner,id,stock,count=1,event=false)=>{
+              if(event){
+                if(generated(w,id)||!eventExists(id))return;
+                relevantEvents.add(id);
+              }else if(stock){
                 if(!data.itemSupply?.[id]?.exists||Number(w.items?.[id]||0)>=count)return;
                 relevantItems.add(id);
               }else{
                 if(!data.researchRules[id]||active(w,id)||closed(id))return;
                 sharedResearch.add(id);
               }
-              const k=stock?'stock:'+id:id;
-              if(!groups.has(k))groups.set(k,{key:k,id,stock,count,affected:[]});
+              const k=event?'event:'+id:stock?'stock:'+id:id;
+              if(!groups.has(k))groups.set(k,{key:k,id,stock,event,count,affected:[]});
               const g=groups.get(k);
               g.count=Math.max(g.count,count);
               if(!g.affected.includes(owner))g.affected.push(owner);
@@ -152,6 +157,7 @@ jobs:
             }
             for(const [owner,record] of Object.entries(attempts)){
               if(!owner.startsWith('stock:')&&active(w,owner))continue;
+              if(owner.startsWith('event:')&&generated(w,owner.slice(6)))continue;
               // A salvaged partial history is not a completed target.
               if(owner.startsWith('stock:')&&record.targetResolved&&Number(w.items?.[owner.slice(6)]||0)>=(record.targetCount||1))continue;
               const reasons=[record.reason,...(Array.isArray(record.errors)?record.errors:[])];
@@ -160,6 +166,10 @@ jobs:
                 const match=reason.match(/([A-Z][A-Z0-9_]+)\s*(?:×\s*(\d+))?\s*$/);
                 if(!match)continue;
                 const id=match[1],stock=/표본|실물|재고|아이템 필요/.test(reason);
+                // Occurrence failures are independent goals, not research IDs.
+                if(/^선행 이벤트(?: 순환 또는 탐색 한도|의 실행 가능한 색인 경로 미해결):/.test(reason)){
+                  add(owner,id,false,1,true);continue;
+                }
                 if(stock){
                   const deficit=match[2]?Number(match[2]):1;
                   // A stale deficit from a rolled-back trial is not additive to current stock.
@@ -181,6 +191,7 @@ jobs:
             nominal.filter(id=>active(w,id)).length,
             future.filter(id=>active(w,id)).length,
             [...sharedResearch].filter(id=>active(w,id)).length,
+            [...relevantEvents].filter(id=>generated(w,id)).length,
             [...relevantItems].filter(id=>Number(w.items?.[id]||0)>0).length,
             [...relevantItems].reduce((n,id)=>n+Math.min(100,Math.max(0,Number(w.items?.[id]||0))),0)
           ];
@@ -199,7 +210,7 @@ jobs:
             const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             const direct=pending.filter(id=>nominalSet.has(id)).sort(fair);
             const general=pending.sort(fair);
-            const common=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.affected.length>=2))
+            const common=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.event||g.affected.length>=2))
               .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
             // acquisition routes instead of spending every slot on easy topics.
@@ -267,14 +278,15 @@ jobs:
               for(const step of steps){if(guard(step,{salvage:true})||!session.append(step).ok){rollback();return false;}}
               return steps.length>0&&!issue()&&improves(score(session.current()),beforeScore);
             };
-            const targetDone=w=>task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
+            const targetDone=w=>task.event?generated(w,target):task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
             let result,reason='no-safe-progress',accepted=false;const candidateHistories=[],trialErrors=[];
             try{
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
-              const tier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier),retryTiers.length-1)];
+              const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
+              const tier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue};
-              const plan=opts=>task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
+              const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               result=plan({...options,requireAcquiredSpecimens:true});
               candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
               // Only a specimen-blocked strict trial may enter the conditional
@@ -289,7 +301,7 @@ jobs:
                 result=fallback;
               }
               const issueNow=issue();
-              accepted=result.kind==='conditional-replayed'&&(task.stock?Number(session.current().items?.[target]||0)>Number(initial.items?.[target]||0)&&Number(session.current().items?.[target]||0)>=(task.count||1):active(session.current(),target))&&!issueNow&&improves(score(session.current()),beforeScore);
+              accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
               reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
               // Salvage the best settled, strictly improving prefix rather
               // than the longest failed history or an unsettled award.
@@ -318,7 +330,7 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,targetCount:task.count||1,taskType:task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
@@ -329,7 +341,7 @@ jobs:
             const w=session.current(),history=session.chronologicalHistory(),actions=history.map(x=>x.step);
             // Actual distinct blockers cleared, including collateral progress.
             if(targetResolved)resolvedTargets.add(targetKey);
-            for(const g of groups.values())if(g.stock?Number(w.items?.[g.id]||0)>=g.count:active(w,g.id))resolvedTargets.add(g.key);
+            for(const g of groups.values())if(g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=g.count:active(w,g.id))resolvedTargets.add(g.key);
             for(const id of pending)if(active(w,id))resolvedTargets.add(id);
             const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
             const goalResearch=goals.map(id=>({id,active:active(w,id)}));
@@ -349,8 +361,9 @@ jobs:
             echo "ALT4 search stopped; any completed attempt output is retained."
           fi
           if [ ! -s "$out" ] || cmp -s "$file" "$out"; then exit 0; fi
-          # Publish only against the same ledger and rule inputs. Keep the
-          # original on concurrent edits, and preserve the result as artifact.
+          # Publish only against the same ledger, admission engine and rule inputs.
+          # Search-heuristic edits do not invalidate an already engine-replayed
+          # ledger; retain its recorded source commit for provenance.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           index=$(mktemp)
@@ -359,7 +372,7 @@ jobs:
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js ':(exclude)public/soldiers/modern/precomputed-research-seeds-v10.js' ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js ':(exclude)public/soldiers/modern/precomputed-research-seeds-v10.js' ':(exclude)public/soldiers/modern/logical-research-route.js' ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
               echo "ALT4 input changed; preserving candidate artifact."
               exit 0
             fi
