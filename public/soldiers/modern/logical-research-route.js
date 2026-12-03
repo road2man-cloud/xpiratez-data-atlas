@@ -517,6 +517,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  const rollback=n=>{while(sessionActionCount(session)>n)session.undo();choiceTrail=choiceTrail.filter(p=>p.at<=n);};
  const choiceKey=(kind,id,preferred)=>JSON.stringify([choiceScope,kind,id,preferred??null,[...visiting]]);
  const methodKey=o=>JSON.stringify([o.kind,typeof o.source==='string'?o.source:o.source?.event??o.source?.deployment??null,o.guard??null,o.script?.script??null,o.deps]);
+ const failedChoices=new Map();
+ const probeChoice=(key,selected,alternatives)=>{
+  const ids=[...new Set(alternatives)];if(ids.length<2)return;
+  if(failedChoices.size>=32&&!failedChoices.has(key))failedChoices.delete(failedChoices.keys().next().value);
+  if(!failedChoices.has(key))failedChoices.set(key,{key,selected,alternatives:ids,at:sessionActionCount(session)});
+ };
  const noteChoice=(key,selected,alternatives,start)=>{
   const at=sessionActionCount(session);
   if(at>start&&new Set(alternatives).size>1)choiceTrail.push({key,selected,alternatives:[...new Set(alternatives)],at});
@@ -1102,6 +1108,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const branch=sessionActionCount(session);
    const methods=options(id),key=choiceKey('method',id,preferred),keys=methods.map(methodKey);
    for(const o of rankResearchChoices(methods,key,choiceBias,methodKey)){
+   if(!budget)probeChoice(key,methodKey(o),keys);
    // Dependency order can alter closures and mandatory payouts even when
    // the acquisition method is identical. Retain it as a retry choice.
    const orderKey=choiceKey('dependency-order',id,methodKey(o));
@@ -1118,6 +1125,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const planKey=p=>needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
    const orderIds=plans.map(planKey);
    for(const plan of rankResearchChoices(plans,orderKey,choiceBias,planKey)){
+    if(!budget)probeChoice(orderKey,planKey(plan),orderIds);
     const {deps,at}=plan;
     const accepted=()=>{
      noteChoice(key,methodKey(o),keys,branch);
@@ -1305,7 +1313,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  };
  const complete=(!session.current().pendingFree||drain(target))&&(labSupplyGoal?prepareLabSupplies():eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?settleStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
- return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:bestChoices,reserveStopped};
+ return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:[...new Map([...failedChoices,...bestChoices.map(p=>[p.key,p])]).values()].slice(-24),reserveStopped};
 }
 
 // Each milestone must be satisfied in one continuous research session.
