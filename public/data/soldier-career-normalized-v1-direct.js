@@ -119725,9 +119725,9 @@ export const directCareerRows = {
         "baseActions": 804,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 31,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 32,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -119758,9 +119758,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_ZAN_01": {
-            "tries": 30,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 31,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -121769,9 +121769,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_BOOK_OF_SERMONS": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -121892,15 +121892,19 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CAPTAINS_RANK_03": {
-            "tries": 17,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 18,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -121908,12 +121912,15 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+              "부분 목표 진행",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -121921,11 +121928,15 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
             ],
             "accepted": false,
@@ -121969,15 +121980,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -122043,15 +122214,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -124126,15 +124457,35 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHURCH_PRIEST": {
-            "tries": 9,
-            "lastBase": 698,
-            "stateSignature": "1df089a47c69099fe63d39f08931fa36f5ffce85a397e61a289fb99a8c0b18ae",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "실행 가능한 획득 대안 미해결: STR_CHURCH_PRIEST",
+            "strictErrors": [
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_JACKDUMB_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_YESGREEN_NORED",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CHURCH_PRIEST"
+            ],
             "reason": "실행 가능한 획득 대안 미해결: STR_CHURCH_PRIEST",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CHURCH_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_JACKDUMB_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_YESGREEN_NORED",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_PRIEST",
               "지도 근거 없는 표본 확보 제외: STR_CHURCH_PRIEST"
             ],
@@ -124142,17 +124493,55 @@ export const directCareerRows = {
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
-                "points": [],
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_CHURCH_PRIEST\",\"[1,0,0,0,[\\\"STR_CHURCH_PRIEST\\\"]]\",[\"STR_CHURCH_PRIEST\"]]",
+                    "selected": "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS\"]",
+                      "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS_PRIEST\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_YESGREEN_NORED\",null,[\"STR_CHURCH_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_JACKDUMB_UP\",null,null,[\"STR_CAPTAIN_JACKDUMB_UP\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                    ]
+                  }
+                ],
                 "tried": []
               },
               "map": {
-                "points": [],
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_CHURCH_PRIEST\",\"[1,0,0,0,[\\\"STR_CHURCH_PRIEST\\\"]]\",[\"STR_CHURCH_PRIEST\"]]",
+                    "selected": "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS\"]",
+                      "[\"eventResearch\",\"STR_JACKSTOWN_SCOUTING\",\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\",\"STR_NORED_YESGREEN_EVENTS_PRIEST\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_YESGREEN_NORED\",null,[\"STR_CHURCH_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_JACKDUMB_UP\",null,null,[\"STR_CAPTAIN_JACKDUMB_UP\"]]"
+                    ]
+                  }
+                ],
                 "tried": []
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 90
+            "affectedCount": 0
           },
           "STR_CHURCH_SOLDIER": {
             "tries": 14,
@@ -124394,14 +124783,14 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_053": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TEC_168",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
@@ -124414,6 +124803,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -124422,15 +124815,11 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X",
-              "실행 가능한 획득 대안 미해결: STR_TEC_172"
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TEC_168",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
@@ -124442,6 +124831,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -124449,50 +124842,13 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X"
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_053\",null,[\"STR_GDX_053\"]]",
-                    "selected": "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                    "alternatives": [
-                      "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X_DUEL\",[\"STR_TEC_100\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X\",[\"STR_TEC_100\",\"STR_GDX_015\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_GDX_018\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_TEC_168\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\"]]",
-                    "selected": "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                      "[\"STR_TEC_168\",\"STR_GDX_011\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_GDX_011\"]]",
-                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                    "alternatives": [
-                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\"]]",
-                    "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_TEC_100X\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_100X\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_081\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\"]]",
                     "selected": "[\"STR_TEC_081\",\"STR_TEC_100\"]",
@@ -124673,37 +125029,140 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -124711,31 +125170,6 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_053\",null,[\"STR_GDX_053\"]]",
-                    "selected": "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                    "alternatives": [
-                      "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X_DUEL\",[\"STR_TEC_100\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X\",[\"STR_TEC_100\",\"STR_GDX_015\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_GDX_018\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_TEC_168\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\"]]",
-                    "selected": "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                      "[\"STR_TEC_168\",\"STR_GDX_011\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_GDX_011\"]]",
-                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                    "alternatives": [
-                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\"]]",
                     "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
@@ -124924,37 +125358,124 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                    "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
                   }
                 ],
@@ -125760,9 +126281,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GUILD_ENGINEER": {
-            "tries": 19,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 20,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -126498,9 +127019,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_EXTERMINATOR": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -126533,9 +127054,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_GUARD": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -126575,9 +127096,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -126717,9 +127238,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -128288,12 +128809,18 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_TEAM_LEADER": {
-            "tries": 9,
-            "lastBase": 698,
-            "stateSignature": "1df089a47c69099fe63d39f08931fa36f5ffce85a397e61a289fb99a8c0b18ae",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "실행 가능한 획득 대안 미해결: STR_GUILD_TEAM_LEADER",
+            "strictErrors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_GUILD_TEAM_LEADER",
+              "실행 가능한 획득 대안 미해결: STR_GUILD_TEAM_LEADER"
+            ],
             "reason": "실행 가능한 획득 대안 미해결: STR_GUILD_TEAM_LEADER",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_GUILD_TEAM_LEADER",
@@ -128314,7 +128841,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 90
+            "affectedCount": 0
           },
           "STR_HARPOON": {
             "tries": 2,
@@ -129867,9 +130394,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -130212,9 +130739,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -131818,9 +132345,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_SECURITY": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -137208,9 +137735,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_RET_COMMANDO": {
-            "tries": 15,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 16,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -139075,9 +139602,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_SECTOID_ENGINEER": {
-            "tries": 18,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 19,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -139813,9 +140340,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SECTOID_EXPLORER": {
-            "tries": 17,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 18,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -140539,9 +141066,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SECTOID_NAVIGATOR": {
-            "tries": 17,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 18,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -141376,9 +141903,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SIDEWINDER_MISSILES": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -142971,9 +143498,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_TINKERING": {
-            "tries": 15,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 16,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -143126,9 +143653,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -143921,9 +144448,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CHURCH_COMMANDER": {
-            "tries": 19,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 20,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -144641,9 +145168,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CONTACT_SHIP_JUNKYARD": {
-            "tries": 33,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 34,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -145073,15 +145600,19 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "STR_CONTACT_SMUGGLERS": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -145092,9 +145623,13 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
+              "부분 목표 진행",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -145103,10 +145638,15 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
             ],
             "accepted": false,
@@ -145172,15 +145712,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -145268,15 +145968,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -145307,16 +146167,16 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 4
           },
           "STR_CRAFT_MISSILES_BASIC": {
-            "tries": 28,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 29,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
             "strictErrors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
@@ -147516,9 +148376,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_GUILD_COMMANDER": {
-            "tries": 15,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 16,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -147581,6 +148441,93 @@ export const directCareerRows = {
             "choiceFrontiers": {
               "strict": {
                 "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCHOOLING_2_B\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_ANALYTICS\\\",\\\"STR_OPTRONICS\\\",\\\"STR_POWER_SOURCE_TWEAKING\\\",\\\"STR_CHEMISTRY\\\",\\\"STR_QUANTUM_MECHANICS\\\",\\\"STR_SC_WIRE_USE\\\",\\\"STR_MUTANT_PHYSIOLOGY\\\",\\\"STR_HYPERWAVES\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_WINE\\\",\\\"STR_CHOCOLATE\\\",\\\"STR_MAGNETOHARMONICS\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_EXOSUITS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                      "[\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_ADVANCED_WEAPONS\",\"STR_EXOSUITS\",\"STR_DIPLOMACY\",\"STR_MAGNETOHARMONICS\",\"STR_CHOCOLATE\",\"STR_WINE\",\"STR_ENGINEER_PLUS\",\"STR_HYPERWAVES\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_SC_WIRE_USE\",\"STR_QUANTUM_MECHANICS\",\"STR_CHEMISTRY\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_OPTRONICS\",\"STR_ANALYTICS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\"]",
+                      "[\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\"]",
+                      "[\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\"]",
+                      "[\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\"]",
+                      "[\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\"]",
+                      "[\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\"]",
+                      "[\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\"]",
+                      "[\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\"]",
+                      "[\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_SCHOOLING_2\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_POWER_SOURCE_TWEAKING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BASIC_INTERCEPTOR\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_TINKERING\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_BTX_DODGER\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\"]]",
+                    "selected": "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                    "alternatives": [
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BASIC_INTERCEPTOR\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BASIC_INTERCEPTOR\",\"[\\\"lab\\\",null,null,null,[\\\"STR_PIRATE_AIRFORCE\\\",\\\"STR_CRAFT_MISSILES_BASIC\\\",\\\"STR_UFO_NAVIGATION\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\"]]",
+                    "selected": "[\"STR_PIRATE_AIRFORCE\",\"STR_CRAFT_MISSILES_BASIC\",\"STR_UFO_NAVIGATION\"]",
+                    "alternatives": [
+                      "[\"STR_PIRATE_AIRFORCE\",\"STR_CRAFT_MISSILES_BASIC\",\"STR_UFO_NAVIGATION\"]",
+                      "[\"STR_UFO_NAVIGATION\",\"STR_CRAFT_MISSILES_BASIC\",\"STR_PIRATE_AIRFORCE\"]",
+                      "[\"STR_PIRATE_AIRFORCE\",\"STR_UFO_NAVIGATION\",\"STR_CRAFT_MISSILES_BASIC\"]",
+                      "[\"STR_CRAFT_MISSILES_BASIC\",\"STR_PIRATE_AIRFORCE\",\"STR_UFO_NAVIGATION\"]",
+                      "[\"STR_CRAFT_MISSILES_BASIC\",\"STR_UFO_NAVIGATION\",\"STR_PIRATE_AIRFORCE\"]",
+                      "[\"STR_UFO_NAVIGATION\",\"STR_PIRATE_AIRFORCE\",\"STR_CRAFT_MISSILES_BASIC\"]"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_PIRATE_AIRFORCE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TIGERSHARK_INTERCEPTOR\\\",\\\"STR_ARC_WELDER\\\",\\\"STR_PIRATE_AIRFORCE_PREQ\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\"]]",
                     "selected": "[\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_ARC_WELDER\",\"STR_PIRATE_AIRFORCE_PREQ\"]",
@@ -147806,94 +148753,6 @@ export const directCareerRows = {
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
                       "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_INTERROGATION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_PERSUASION\\\",\\\"STR_CONTACT_SMUGGLERS\\\",\\\"STR_CONTACT_DEALERS\\\",\\\"STR_PLOTTING\\\",\\\"STR_BEASTMEN\\\",\\\"STR_HUMANS\\\",\\\"STR_PHARMACOLOGY\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\"]]",
-                    "selected": "[\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                    "alternatives": [
-                      "[\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_PHARMACOLOGY\",\"STR_HUMANS\",\"STR_BEASTMEN\",\"STR_PLOTTING\",\"STR_CONTACT_DEALERS\",\"STR_CONTACT_SMUGGLERS\",\"STR_PERSUASION\"]",
-                      "[\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\",\"STR_PERSUASION\"]",
-                      "[\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\",\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\"]",
-                      "[\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\",\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\"]",
-                      "[\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\",\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\"]",
-                      "[\"STR_HUMANS\",\"STR_PHARMACOLOGY\",\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\"]",
-                      "[\"STR_PHARMACOLOGY\",\"STR_PERSUASION\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\"]",
-                      "[\"STR_CONTACT_SMUGGLERS\",\"STR_PERSUASION\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_CONTACT_DEALERS\",\"STR_CONTACT_SMUGGLERS\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_PLOTTING\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PERSUASION\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_BEASTMEN\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_PERSUASION\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_HUMANS\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_PERSUASION\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_PHARMACOLOGY\",\"STR_CONTACT_SMUGGLERS\",\"STR_CONTACT_DEALERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PERSUASION\"]",
-                      "[\"STR_PERSUASION\",\"STR_CONTACT_DEALERS\",\"STR_CONTACT_SMUGGLERS\",\"STR_PLOTTING\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]",
-                      "[\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_CONTACT_DEALERS\",\"STR_CONTACT_SMUGGLERS\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PHARMACOLOGY\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_PERSUASION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SALVAGE\\\",\\\"STR_CEREMONY_DEP\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_COMMUNICATIONS\\\",\\\"STR_NEPOTISM\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_BOOK_OF_SERMONS\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\"]]",
-                    "selected": "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                    "alternatives": [
-                      "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SOCIALIZING\",\"STR_NEPOTISM\",\"STR_COMMUNICATIONS\",\"STR_WENCH_OUTFIT\",\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\"]",
-                      "[\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\"]",
-                      "[\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\"]",
-                      "[\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_WENCH_OUTFIT\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_SALVAGE\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_COMMUNICATIONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_NEPOTISM\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_SALVAGE\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SALVAGE\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_SALVAGE\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\"]]",
-                    "selected": "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                    "alternatives": [
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_RIBBON\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\"]",
-                      "[\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\"]",
-                      "[\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\"]",
-                      "[\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\"]",
-                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\"]",
-                      "[\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\"]",
-                      "[\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\"]",
-                      "[\"STR_RIBBON\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_OLD_EARTH_VOODOO\"]",
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_RIBBON\"]",
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
-                    "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
-                    "alternatives": [
-                      "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\",\"STR_SURVIVAL\"]",
-                      "[\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\"]",
-                      "[\"STR_GLAMOUR\",\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\",\"STR_GLAMOUR\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
                     ]
                   }
                 ],
@@ -148544,9 +149403,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -148862,9 +149721,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MOST_COMMON_POWER": {
-            "tries": 16,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 17,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -150239,9 +151098,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_COMMANDER": {
-            "tries": 15,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 16,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -150609,9 +151468,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_ENGINEER": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -151349,13 +152208,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NECROPLANE_PARTS_RECYCLING": {
-            "tries": 21,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 22,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
@@ -151379,6 +152238,66 @@ export const directCareerRows = {
             "choiceFrontiers": {
               "strict": {
                 "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_SCHOOLING_1\\\",\\\"STR_PRIMITIVE_WEAPONS_2\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\"]]",
                     "selected": "[\"STR_NECROPLANE_PARTS\",\"STR_SCHOOLING_1\",\"STR_PRIMITIVE_WEAPONS_2\"]",
@@ -151482,66 +152401,6 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
                     "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
@@ -151927,13 +152786,13 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PIRATE_AIRFORCE_PREQ": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE_PREQ",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
@@ -152431,13 +153290,13 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_PLOTTING": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 804,
-            "stateSignature": "c60f80c93f2fbd7a35c9c4ad667c045f444d2a8d70e5343dff1e1468d5fd3c19",
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
@@ -153168,9 +154027,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_RIBBON": {
-            "tries": 7,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 8,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153870,9 +154729,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_SECTOID_COMMANDER": {
-            "tries": 14,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 15,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -157567,9 +158426,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_BASIC_INTERCEPTOR": {
-            "tries": 31,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 32,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -158125,9 +158984,9 @@ export const directCareerRows = {
             "affectedCount": 83
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 31,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 32,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -158434,14 +159293,14 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TEC_190": {
-            "tries": 30,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 31,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TEC_172",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
@@ -158454,6 +159313,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -158461,16 +159324,12 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X"
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TEC_172",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
@@ -158482,6 +159341,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -158489,109 +159352,13 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100"
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_190\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_053\\\",\\\"STR_TEC_177\\\",\\\"STR_WIZ_081\\\",\\\"STR_TEC_183_DEP\\\",\\\"STR_FAMILY_TIES_AURORA\\\"]]\",[\"STR_TEC_190\"]]",
-                    "selected": "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_GDX_053\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_177\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_177\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_TEC_177\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_053\",null,[\"STR_TEC_190\",\"STR_GDX_053\"]]",
-                    "selected": "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                    "alternatives": [
-                      "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X_DUEL\",[\"STR_TEC_100\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X\",[\"STR_TEC_100\",\"STR_GDX_015\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_GDX_018\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_TEC_168\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\"]]",
-                    "selected": "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                      "[\"STR_TEC_168\",\"STR_GDX_011\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_GDX_011\"]]",
-                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                    "alternatives": [
-                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\"]]",
-                    "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_TEC_100X\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_100X\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_081\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\"]]",
-                    "selected": "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                      "[\"STR_TEC_100\",\"STR_TEC_081\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_TEC_041\",null,[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                      "[\"auto\",\"STR_TEC_001\",null,null,[\"STR_TEC_001\"]]",
-                      "[\"auto\",null,null,null,[\"STR_TEC_001\",\"STR_TEC_040\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_051\",\"[\\\"event\\\",\\\"STR_ALERT_COMMS_DISRUPTION\\\",null,\\\"STR_ALERT_COMMS_DISRUPTION\\\",[\\\"STR_SHADOWTECH\\\",\\\"STR_WASTELAND_SORCERESS\\\",\\\"STR_TEC_036\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\",\"STR_TEC_040\",\"STR_TEC_051\"]]",
-                    "selected": "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                    "alternatives": [
-                      "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                      "[\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_SHADOWTECH\",\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\",\"STR_TEC_036\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_TEC_036\",\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_041\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_040\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                      "[\"STR_TEC_040\",\"STR_TEC_001\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_100\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_003\\\",\\\"STR_TEC_080\\\",\\\"STR_VIP_002\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\"]]",
                     "selected": "[\"STR_TEC_001\",\"STR_TEC_003\",\"STR_TEC_080\",\"STR_VIP_002\"]",
@@ -158735,15 +159502,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -158773,53 +159700,6 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_190\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_053\\\",\\\"STR_TEC_177\\\",\\\"STR_WIZ_081\\\",\\\"STR_TEC_183_DEP\\\",\\\"STR_FAMILY_TIES_AURORA\\\"]]\",[\"STR_TEC_190\"]]",
-                    "selected": "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_GDX_053\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_TEC_183_DEP\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_177\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_177\",\"STR_TEC_183_DEP\"]",
-                      "[\"STR_GDX_053\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\",\"STR_TEC_183_DEP\",\"STR_TEC_177\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_WIZ_081\",\"STR_FAMILY_TIES_AURORA\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\",\"STR_WIZ_081\"]",
-                      "[\"STR_GDX_053\",\"STR_TEC_183_DEP\",\"STR_WIZ_081\",\"STR_TEC_177\",\"STR_FAMILY_TIES_AURORA\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_053\",null,[\"STR_TEC_190\",\"STR_GDX_053\"]]",
-                    "selected": "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                    "alternatives": [
-                      "[\"lookup\",\"STR_GDX_018\",null,null,[\"STR_GDX_018\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X_DUEL\",[\"STR_TEC_100\"]]",
-                      "[\"event\",\"STR_TEC_EVENT_I_HAVE_DR_X\",null,\"STR_TEC_EVENT_I_HAVE_DR_X\",[\"STR_TEC_100\",\"STR_GDX_015\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_GDX_018\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_TEC_168\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\"]]",
-                    "selected": "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                    "alternatives": [
-                      "[\"STR_GDX_011\",\"STR_TEC_168\"]",
-                      "[\"STR_TEC_168\",\"STR_GDX_011\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_GDX_011\"]]",
-                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                    "alternatives": [
-                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\"]]",
                     "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
@@ -159008,37 +159888,124 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_TEC_190\",\"STR_GDX_053\",\"STR_GDX_018\",\"STR_TEC_168\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                    "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
                   }
                 ],
@@ -159050,9 +160017,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 30,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 31,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -159416,9 +160383,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_RET_SECTOGRE": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -159428,6 +160395,9 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
               "실행 가능한 획득 대안 미해결: STR_LFS_002",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
@@ -159445,10 +160415,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
               "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS"
             ],
             "reason": "부분 목표 진행",
             "errors": [
@@ -159456,6 +160423,9 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
               "실행 가능한 획득 대안 미해결: STR_LFS_002",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
@@ -159472,10 +160442,7 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
-              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS"
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -159483,151 +160450,102 @@ export const directCareerRows = {
               "strict": {
                 "points": [
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
-                    "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\",\"STR_RAIDER\",\"STR_RAIDER_THUG\",\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
                     "alternatives": [
-                      "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\",\"STR_SURVIVAL\"]",
-                      "[\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\"]",
-                      "[\"STR_GLAMOUR\",\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\",\"STR_GLAMOUR\"]"
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\",\"STR_RAIDER\",\"STR_RAIDER_THUG\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_MUTANT_BLESSINGS\",\"[1,0,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_CASINO_KUPON_6\\\",\\\"STR_CASINO_KUPON_5\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "finish",
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
                     "alternatives": [
-                      "finish",
-                      "[\"eventResearch\",\"STR_GODS_E2\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_GODS_E2\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_GODS_E2\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_MYTH_003\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_MYTH_003\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_MYTH_003\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_MYTH_011\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_MYTH_011\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_MYTH_011\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_PINUP_131\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_PINUP_131\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_PINUP_131\",\"STR_GREEN_PRAYERS\",\"STR_CAPTAIN_GREEN_EVENTS_3\"]"
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_MUTANT_BLESSINGS\",\"[1,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_CASINO_KUPON_6\\\",\\\"STR_CASINO_KUPON_5\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"manufacture\",\"STR_CIVILIAN_TRIBAL_BOUNTY\"]",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "[\"manufacture\",\"STR_CIVILIAN_TRIBAL_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_LIZARDMAN_STATUE_EX\"]",
-                      "[\"manufacture\",\"STR_FARMHOUSE\"]",
-                      "[\"manufacture\",\"STR_EMANCIPATION_SLAVE_SKILLED\"]"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_FARMHOUSE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FEUDALISM\\\",\\\"STR_RETICULAN_POWER_SYSTEMS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\"]]",
-                    "selected": "[\"STR_FEUDALISM\",\"STR_RETICULAN_POWER_SYSTEMS\"]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
                     "alternatives": [
-                      "[\"STR_FEUDALISM\",\"STR_RETICULAN_POWER_SYSTEMS\"]",
-                      "[\"STR_RETICULAN_POWER_SYSTEMS\",\"STR_FEUDALISM\"]"
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_FEUDALISM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_EMANCIPATION\\\",\\\"STR_PIMPCRAFT\\\",\\\"STR_YEOMAN_TRAINING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\"]]",
-                    "selected": "[\"STR_EMANCIPATION\",\"STR_PIMPCRAFT\",\"STR_YEOMAN_TRAINING\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
                     "alternatives": [
-                      "[\"STR_EMANCIPATION\",\"STR_PIMPCRAFT\",\"STR_YEOMAN_TRAINING\"]",
-                      "[\"STR_YEOMAN_TRAINING\",\"STR_PIMPCRAFT\",\"STR_EMANCIPATION\"]",
-                      "[\"STR_EMANCIPATION\",\"STR_YEOMAN_TRAINING\",\"STR_PIMPCRAFT\"]",
-                      "[\"STR_PIMPCRAFT\",\"STR_EMANCIPATION\",\"STR_YEOMAN_TRAINING\"]",
-                      "[\"STR_PIMPCRAFT\",\"STR_YEOMAN_TRAINING\",\"STR_EMANCIPATION\"]",
-                      "[\"STR_YEOMAN_TRAINING\",\"STR_EMANCIPATION\",\"STR_PIMPCRAFT\"]"
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_EMANCIPATION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CIVILIZATION\\\",\\\"STR_SLAVE_SKILLED_TRAINING\\\",\\\"STR_CROWNING_UC\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\"]]",
-                    "selected": "[\"STR_CIVILIZATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_CROWNING_UC\"]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
                     "alternatives": [
-                      "[\"STR_CIVILIZATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_CROWNING_UC\"]",
-                      "[\"STR_CROWNING_UC\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_CIVILIZATION\"]",
-                      "[\"STR_CIVILIZATION\",\"STR_CROWNING_UC\",\"STR_SLAVE_SKILLED_TRAINING\"]",
-                      "[\"STR_SLAVE_SKILLED_TRAINING\",\"STR_CIVILIZATION\",\"STR_CROWNING_UC\"]",
-                      "[\"STR_SLAVE_SKILLED_TRAINING\",\"STR_CROWNING_UC\",\"STR_CIVILIZATION\"]",
-                      "[\"STR_CROWNING_UC\",\"STR_CIVILIZATION\",\"STR_SLAVE_SKILLED_TRAINING\"]"
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_SKILLED_TRAINING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SOLDIER_TYPE_SS\\\",\\\"STR_SLAVE_SKILLED\\\",\\\"STR_INDUSTRIAL_TOOLS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\"]]",
-                    "selected": "[\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
                     "alternatives": [
-                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\"]",
-                      "[\"STR_INDUSTRIAL_TOOLS\",\"STR_SLAVE_SKILLED\",\"STR_SOLDIER_TYPE_SS\"]",
-                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_INDUSTRIAL_TOOLS\",\"STR_SLAVE_SKILLED\"]",
-                      "[\"STR_SLAVE_SKILLED\",\"STR_SOLDIER_TYPE_SS\",\"STR_INDUSTRIAL_TOOLS\"]",
-                      "[\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\",\"STR_SOLDIER_TYPE_SS\"]",
-                      "[\"STR_INDUSTRIAL_TOOLS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\"]"
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_SLAVE_SKILLED\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_SLAVE_SKILLED\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_NOBLEWOMAN\",null,null,[\"STR_HUMAN_NOBLEWOMAN\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "[\"free\",\"STR_HUMAN_NOBLEWOMAN\",null,null,[\"STR_HUMAN_NOBLEWOMAN\"]]",
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SMUGGLER_CATGIRL\",null,null,[\"STR_SMUGGLER_CATGIRL\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CAPTAIN\",null,null,[\"STR_SMUGGLER_CAPTAIN\"]]",
-                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
-                      "[\"free\",\"STR_SECTOID_LEADER\",null,null,[\"STR_SECTOID_LEADER\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_NOBLEWOMAN\",\"STR_SLAVE_SKILLED\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_SLAVE_SKILLED\",\"STR_HUMAN_NOBLEWOMAN\"]]",
-                    "selected": "STR_SLAVE_SKILLED",
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "STR_SLAVE_SKILLED",
-                      "STR_SLAVE_MAID",
-                      "STR_INDIA",
-                      "STR_USA",
-                      "STR_SWORD_MDV",
-                      "STR_SPORTS_RIFLE",
-                      "STR_ALIEN_ENTERTAINMENT",
-                      "STR_MIND_PROBE",
-                      "STR_VAMPIRE_BLOOD",
-                      "STR_NIGHTGOWN_UC",
-                      "STR_MEDALLION",
-                      "STR_RING",
-                      "STR_CROWN",
-                      "STR_GOLDEN_CROSS",
-                      "STR_GOLDEN_CUP",
-                      "STR_ANKH",
-                      "STR_CRYSTAL_SKULL",
-                      "STR_TREASURE_BAG",
-                      "STR_TREASURE_CHEST",
-                      "STR_BLUE_GEM",
-                      "STR_YELLOW_GEM",
-                      "STR_RED_GEM",
-                      "STR_GREEN_GEM",
-                      "STR_DIAMOND",
-                      "STR_SAKE",
-                      "STR_LONGEVITY_SERUM",
-                      "STR_LASER_PISTOL_MINI",
-                      "STR_NINJA",
-                      "STR_APOCALYPSE_CULT",
-                      "GHOST_0_ARMOR",
-                      "STR_LOOTBOX_ARCANE",
-                      "STR_SENSOSPHERE"
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   },
                   {
@@ -159820,40 +160738,35 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
-                    "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   }
                 ],
@@ -159862,191 +160775,150 @@ export const directCareerRows = {
               "map": {
                 "points": [
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_SKILLED_TRAINING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SOLDIER_TYPE_SS\\\",\\\"STR_SLAVE_SKILLED\\\",\\\"STR_INDUSTRIAL_TOOLS\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\"]]",
-                    "selected": "[\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\"]",
-                      "[\"STR_INDUSTRIAL_TOOLS\",\"STR_SLAVE_SKILLED\",\"STR_SOLDIER_TYPE_SS\"]",
-                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_INDUSTRIAL_TOOLS\",\"STR_SLAVE_SKILLED\"]",
-                      "[\"STR_SLAVE_SKILLED\",\"STR_SOLDIER_TYPE_SS\",\"STR_INDUSTRIAL_TOOLS\"]",
-                      "[\"STR_SLAVE_SKILLED\",\"STR_INDUSTRIAL_TOOLS\",\"STR_SOLDIER_TYPE_SS\"]",
-                      "[\"STR_INDUSTRIAL_TOOLS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SLAVE_SKILLED\"]"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_SLAVE_SKILLED\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_SLAVE_SKILLED\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_NOBLEWOMAN\",null,null,[\"STR_HUMAN_NOBLEWOMAN\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TROPHY_TARGET_50_JACK\",\"[6,2,0,1,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"research\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"free\",\"STR_HUMAN_NOBLEWOMAN\",null,null,[\"STR_HUMAN_NOBLEWOMAN\"]]",
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SMUGGLER_CATGIRL\",null,null,[\"STR_SMUGGLER_CATGIRL\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CAPTAIN\",null,null,[\"STR_SMUGGLER_CAPTAIN\"]]",
-                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
-                      "[\"free\",\"STR_SECTOID_LEADER\",null,null,[\"STR_SECTOID_LEADER\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]"
+                      "[\"research\",\"STR_GAMBLING\"]",
+                      "[\"research\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_00\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_10\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_01\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_11\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_2\"]",
+                      "[\"eventResearch\",\"STR_JACKS_DUNGEON\",\"STR_JACKS_DUNGEON_EVENT\",\"STR_JACKS_DUNGEON_EVENT\"]",
+                      "finish",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\"]",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_WIN\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_CHANCE\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_NOBLEWOMAN\",\"STR_SLAVE_SKILLED\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_SLAVE_SKILLED\",\"STR_HUMAN_NOBLEWOMAN\"]]",
-                    "selected": "STR_SLAVE_SKILLED",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "STR_MELON",
                     "alternatives": [
-                      "STR_SLAVE_SKILLED",
-                      "STR_SLAVE_MAID",
-                      "STR_INDIA",
-                      "STR_USA",
-                      "STR_SWORD_MDV",
-                      "STR_SPORTS_RIFLE",
-                      "STR_ALIEN_ENTERTAINMENT",
-                      "STR_MIND_PROBE",
-                      "STR_VAMPIRE_BLOOD",
-                      "STR_NIGHTGOWN_UC",
-                      "STR_MEDALLION",
-                      "STR_RING",
-                      "STR_CROWN",
-                      "STR_GOLDEN_CROSS",
-                      "STR_GOLDEN_CUP",
-                      "STR_ANKH",
-                      "STR_CRYSTAL_SKULL",
-                      "STR_TREASURE_BAG",
-                      "STR_TREASURE_CHEST",
-                      "STR_BLUE_GEM",
-                      "STR_YELLOW_GEM",
-                      "STR_RED_GEM",
-                      "STR_GREEN_GEM",
-                      "STR_DIAMOND",
-                      "STR_SAKE",
-                      "STR_LONGEVITY_SERUM",
-                      "STR_LASER_PISTOL_MINI",
-                      "STR_NINJA",
-                      "STR_APOCALYPSE_CULT",
-                      "GHOST_0_ARMOR",
-                      "STR_LOOTBOX_ARCANE",
-                      "STR_SENSOSPHERE"
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_RED_PEPPER",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_INDUSTRIAL_TOOLS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_POWER_TOOLS\\\",\\\"STR_PLATE_MAIL\\\",\\\"STR_UFO_POWER_SOURCE\\\",\\\"STR_UFO_POWER_SOURCE_SMALL\\\",\\\"STR_ELERIUM_115\\\",\\\"STR_CANNONS_ASSEMBLY_2\\\",\\\"STR_LIFTER\\\",\\\"STR_STEAM_HAMMER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\"]]",
-                    "selected": "[\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "purchase",
                     "alternatives": [
-                      "[\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_STEAM_HAMMER\",\"STR_LIFTER\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_ELERIUM_115\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_UFO_POWER_SOURCE\",\"STR_PLATE_MAIL\",\"STR_POWER_TOOLS\"]",
-                      "[\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\"]",
-                      "[\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\"]",
-                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\"]",
-                      "[\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\"]",
-                      "[\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\"]",
-                      "[\"STR_LIFTER\",\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\"]",
-                      "[\"STR_STEAM_HAMMER\",\"STR_POWER_TOOLS\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\"]",
-                      "[\"STR_PLATE_MAIL\",\"STR_POWER_TOOLS\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_UFO_POWER_SOURCE\",\"STR_PLATE_MAIL\",\"STR_POWER_TOOLS\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_POWER_TOOLS\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_ELERIUM_115\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_POWER_TOOLS\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_CANNONS_ASSEMBLY_2\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_POWER_TOOLS\",\"STR_LIFTER\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_LIFTER\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_POWER_TOOLS\",\"STR_STEAM_HAMMER\"]",
-                      "[\"STR_STEAM_HAMMER\",\"STR_PLATE_MAIL\",\"STR_UFO_POWER_SOURCE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ELERIUM_115\",\"STR_CANNONS_ASSEMBLY_2\",\"STR_LIFTER\",\"STR_POWER_TOOLS\"]"
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_POWER_TOOLS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_POWER_TOOLS_PREQ\\\",\\\"STR_AMMO_MANUFACTURING_1\\\",\\\"STR_ARC_WELDER\\\",\\\"STR_TINKERING\\\",\\\"STR_SCHOOLING_2\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\"]]",
-                    "selected": "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "STR_MELON",
                     "alternatives": [
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_POWER_TOOLS_PREQ\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]"
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_POWER_TOOLS_PREQ\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\"]]",
-                    "selected": "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
-                      "[\"auto\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]",
-                      "[\"auto\",\"STR_RETICULAN_POWER_SYSTEMS\",null,null,[\"STR_RETICULAN_POWER_SYSTEMS\"]]",
-                      "[\"auto\",null,null,null,[\"STR_CHAINSAW_GOOD\",\"STR_RETICULAN_POWER_SYSTEMS\",\"STR_SKYFORGE_BOOK\"]]"
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CHAINSAW_GOOD\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FLOATER\\\",\\\"STR_RAIDER\\\",\\\"STR_RAIDER_CORPSE\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\"]]",
-                    "selected": "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\"]"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_RAIDER\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\",\"STR_RAIDER\"]]",
-                    "selected": "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
                     "alternatives": [
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"auto\",\"STR_RAIDER_SCOUT\",null,null,[\"STR_RAIDER_SCOUT\"]]",
-                      "[\"auto\",\"STR_RAIDER_THUG\",null,null,[\"STR_RAIDER_THUG\"]]",
-                      "[\"auto\",\"STR_RAIDER_MUDDER\",null,null,[\"STR_RAIDER_MUDDER\"]]",
-                      "[\"auto\",\"STR_RAIDER_SLUDGER\",null,null,[\"STR_RAIDER_SLUDGER\"]]",
-                      "[\"auto\",\"STR_RAIDER_SLUDGEBRINGER\",null,null,[\"STR_RAIDER_SLUDGEBRINGER\"]]",
-                      "[\"auto\",\"STR_RAIDER_FLAME_GUARD\",null,null,[\"STR_RAIDER_FLAME_GUARD\"]]",
-                      "[\"auto\",\"STR_RAIDER_BOSS\",null,null,[\"STR_RAIDER_BOSS\"]]",
-                      "[\"auto\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
-                      "[\"auto\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
-                      "[\"auto\",\"STR_RAIDER_HUMONGOUS\",null,null,[\"STR_RAIDER_HUMONGOUS\"]]",
-                      "[\"auto\",\"STR_RAIDER_BUZZARD\",null,null,[\"STR_RAIDER_BUZZARD\"]]",
-                      "[\"free\",\"STR_EXPERIMENT_VICTIM\",null,null,[\"STR_EXPERIMENT_VICTIM\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_PERSONAL\",null,null,[\"STR_CODE_GOVT_PERSONAL\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"auto\",null,null,null,[\"STR_RAIDER_SCOUT\",\"STR_RAIDER_THUG\",\"STR_RAIDER_BUZZARD\",\"STR_RAIDER_MUDDER\",\"STR_RAIDER_SLUDGER\",\"STR_RAIDER_SLUDGEBRINGER\",\"STR_RAIDER_FLAME_GUARD\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_RAIDER_HUMONGOUS\",\"STR_RAIDER_FIREBAT\"]]"
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_SCOUT\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\",\"STR_RAIDER\",\"STR_RAIDER_SCOUT\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
-                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
-                      "[\"free\",\"STR_MARSEC_BODYGUARD\",null,null,[\"STR_MARSEC_BODYGUARD\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DOUBLEGOLD_FACES_AND_MASKS\",null,\"STR_CAPTAIN_DOUBLEGOLD_EVENTS\",[\"STR_CAPTAIN_DOUBLEGOLD\"]]"
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_SCOUT\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_WIZ_128\",\"STR_WIZ_127\",\"STR_GDX_017\",\"STR_WIZ_102\",\"STR_LUXURY_SPA\",\"STR_ONSEN\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_SLAVE_SKILLED_TRAINING\",\"STR_INDUSTRIAL_TOOLS\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\",\"STR_RAIDER\",\"STR_RAIDER_SCOUT\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                    "alternatives": [
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   },
                   {
@@ -160203,77 +161075,6 @@ export const directCareerRows = {
                       "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
                       "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]"
                     ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
-                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_TROPHY_TARGET_50_JACK\",\"[6,2,0,1,[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "[\"research\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"research\",\"STR_GAMBLING\"]",
-                      "[\"research\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_00\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_10\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_01\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_11\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_2\"]",
-                      "[\"eventResearch\",\"STR_JACKS_DUNGEON\",\"STR_JACKS_DUNGEON_EVENT\",\"STR_JACKS_DUNGEON_EVENT\"]",
-                      "finish",
-                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\"]",
-                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_WIN\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_CHANCE\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "STR_MELON",
-                    "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RET_SECTOGRE\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
-                    "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_DAMSEL_VICTIM\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
-                    ]
                   }
                 ],
                 "tried": []
@@ -160281,7 +161082,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_BUCKAROO_INTERCEPTOR": {
             "tries": 3,
@@ -160474,9 +161275,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NECROPLANE_PARTS": {
-            "tries": 21,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 22,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -160880,16 +161681,20 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_CONTACT_DEALERS": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_CONTACT_DEALERS",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -160900,10 +161705,14 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_DEALERS"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CONTACT_DEALERS",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_DEALERS",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -160912,12 +161721,16 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_DEALERS",
               "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -160982,15 +161795,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -161078,15 +162051,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_DEALERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -161898,9 +163031,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -162297,9 +163430,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -162633,9 +163766,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -163026,13 +164159,13 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PERSUASION": {
-            "tries": 17,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 18,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
@@ -163756,9 +164889,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_PIRATE_AIRFORCE": {
-            "tries": 28,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 29,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -164278,9 +165411,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT": {
-            "tries": 26,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 27,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -165070,9 +166203,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT_LOKNAR": {
-            "tries": 25,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 26,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -166205,14 +167338,14 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_TEC_177": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TEC_177",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_TEC_036",
@@ -166223,6 +167356,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -166233,14 +167370,11 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
               "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X",
-              "실행 가능한 획득 대안 미해결: STR_TEC_173",
-              "실행 가능한 획득 대안 미해결: STR_TEC_177"
+              "실행 가능한 획득 대안 미해결: STR_TEC_100"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_TEC_100",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TEC_177",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_TEC_036",
               "실행 가능한 획득 대안 미해결: STR_TEC_051",
@@ -166250,6 +167384,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -166259,70 +167397,13 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X",
-              "실행 가능한 획득 대안 미해결: STR_TEC_173",
-              "지도 근거 없는 표본 확보 제외: STR_TEC_001"
+              "실행 가능한 획득 대안 미해결: STR_TEC_003"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_177\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TEC_173\\\",\\\"STR_DREAM_SEED\\\"]]\",[\"STR_TEC_177\"]]",
-                    "selected": "[\"STR_TEC_173\",\"STR_DREAM_SEED\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_173\",\"STR_DREAM_SEED\"]",
-                      "[\"STR_DREAM_SEED\",\"STR_TEC_173\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_173\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\"]]",
-                    "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_TEC_100X\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_100X\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_081\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\"]]",
-                    "selected": "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                      "[\"STR_TEC_100\",\"STR_TEC_081\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_TEC_041\",null,[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                      "[\"auto\",\"STR_TEC_001\",null,null,[\"STR_TEC_001\"]]",
-                      "[\"auto\",null,null,null,[\"STR_TEC_001\",\"STR_TEC_040\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_051\",\"[\\\"event\\\",\\\"STR_ALERT_COMMS_DISRUPTION\\\",null,\\\"STR_ALERT_COMMS_DISRUPTION\\\",[\\\"STR_SHADOWTECH\\\",\\\"STR_WASTELAND_SORCERESS\\\",\\\"STR_TEC_036\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\",\"STR_TEC_040\",\"STR_TEC_051\"]]",
-                    "selected": "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                    "alternatives": [
-                      "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                      "[\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_SHADOWTECH\",\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\",\"STR_TEC_036\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_TEC_036\",\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_041\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_040\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                      "[\"STR_TEC_040\",\"STR_TEC_001\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_100\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_003\\\",\\\"STR_TEC_080\\\",\\\"STR_VIP_002\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\"]]",
                     "selected": "[\"STR_TEC_001\",\"STR_TEC_003\",\"STR_TEC_080\",\"STR_VIP_002\"]",
@@ -166466,15 +167547,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -166504,14 +167745,6 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_177\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TEC_173\\\",\\\"STR_DREAM_SEED\\\"]]\",[\"STR_TEC_177\"]]",
-                    "selected": "[\"STR_TEC_173\",\"STR_DREAM_SEED\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_173\",\"STR_DREAM_SEED\"]",
-                      "[\"STR_DREAM_SEED\",\"STR_TEC_173\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_173\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\"]]",
                     "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
@@ -166700,37 +167933,124 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_TEC_177\",\"STR_TEC_173\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                    "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
                   }
                 ],
@@ -166751,14 +168071,14 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TEC_178",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_TEC_036",
@@ -166769,6 +168089,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -166779,15 +168103,11 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
               "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X",
-              "실행 가능한 획득 대안 미해결: STR_TEC_172",
-              "실행 가능한 획득 대안 미해결: STR_TEC_176_PREQ",
-              "실행 가능한 획득 대안 미해결: STR_TEC_176"
+              "실행 가능한 획득 대안 미해결: STR_TEC_100"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_TEC_100",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TEC_178",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_TEC_036",
               "실행 가능한 획득 대안 미해결: STR_TEC_051",
@@ -166797,6 +168117,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TEC_080",
               "실행 가능한 획득 대안 미해결: STR_TEC_081",
               "실행 가능한 획득 대안 미해결: STR_TEC_002",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -166806,82 +168130,13 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SMUGGLERS",
-              "실행 가능한 획득 대안 미해결: STR_TEC_003",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100",
-              "실행 가능한 획득 대안 미해결: STR_TEC_100X",
-              "실행 가능한 획득 대안 미해결: STR_TEC_172",
-              "실행 가능한 획득 대안 미해결: STR_TEC_176_PREQ"
+              "실행 가능한 획득 대안 미해결: STR_TEC_003"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_183_DEP\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_178\\\",\\\"STR_TEC_183\\\"]]\",[\"STR_TEC_183_DEP\"]]",
-                    "selected": "[\"STR_TEC_178\",\"STR_TEC_183\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_178\",\"STR_TEC_183\"]",
-                      "[\"STR_TEC_183\",\"STR_TEC_178\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_176_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_172\\\",\\\"STR_TEC_173\\\",\\\"STR_TEC_174\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\"]]",
-                    "selected": "[\"STR_TEC_172\",\"STR_TEC_173\",\"STR_TEC_174\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_172\",\"STR_TEC_173\",\"STR_TEC_174\"]",
-                      "[\"STR_TEC_174\",\"STR_TEC_173\",\"STR_TEC_172\"]",
-                      "[\"STR_TEC_172\",\"STR_TEC_174\",\"STR_TEC_173\"]",
-                      "[\"STR_TEC_173\",\"STR_TEC_172\",\"STR_TEC_174\"]",
-                      "[\"STR_TEC_173\",\"STR_TEC_174\",\"STR_TEC_172\"]",
-                      "[\"STR_TEC_174\",\"STR_TEC_172\",\"STR_TEC_173\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\"]]",
-                    "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_TEC_100X\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_100X\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_081\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\"]]",
-                    "selected": "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_081\",\"STR_TEC_100\"]",
-                      "[\"STR_TEC_100\",\"STR_TEC_081\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_TEC_041\",null,[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_TEC_040\",null,null,[\"STR_TEC_040\"]]",
-                      "[\"auto\",\"STR_TEC_001\",null,null,[\"STR_TEC_001\"]]",
-                      "[\"auto\",null,null,null,[\"STR_TEC_001\",\"STR_TEC_040\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_051\",\"[\\\"event\\\",\\\"STR_ALERT_COMMS_DISRUPTION\\\",null,\\\"STR_ALERT_COMMS_DISRUPTION\\\",[\\\"STR_SHADOWTECH\\\",\\\"STR_WASTELAND_SORCERESS\\\",\\\"STR_TEC_036\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\",\"STR_TEC_040\",\"STR_TEC_051\"]]",
-                    "selected": "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                    "alternatives": [
-                      "[\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\"]",
-                      "[\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_SHADOWTECH\",\"STR_TEC_036\",\"STR_WASTELAND_SORCERESS\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_SHADOWTECH\",\"STR_TEC_036\"]",
-                      "[\"STR_WASTELAND_SORCERESS\",\"STR_TEC_036\",\"STR_SHADOWTECH\"]",
-                      "[\"STR_TEC_036\",\"STR_SHADOWTECH\",\"STR_WASTELAND_SORCERESS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_041\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_040\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_081\",\"STR_TEC_080\",\"STR_TEC_041\"]]",
-                    "selected": "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_001\",\"STR_TEC_040\"]",
-                      "[\"STR_TEC_040\",\"STR_TEC_001\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_100\",\"[\\\"lab\\\",null,null,null,[\\\"STR_TEC_001\\\",\\\"STR_TEC_003\\\",\\\"STR_TEC_080\\\",\\\"STR_VIP_002\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\"]]",
                     "selected": "[\"STR_TEC_001\",\"STR_TEC_003\",\"STR_TEC_080\",\"STR_VIP_002\"]",
@@ -167025,15 +168280,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -167063,26 +168478,6 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_183_DEP\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_178\\\",\\\"STR_TEC_183\\\"]]\",[\"STR_TEC_183_DEP\"]]",
-                    "selected": "[\"STR_TEC_178\",\"STR_TEC_183\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_178\",\"STR_TEC_183\"]",
-                      "[\"STR_TEC_183\",\"STR_TEC_178\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_TEC_176_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TEC_172\\\",\\\"STR_TEC_173\\\",\\\"STR_TEC_174\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\"]]",
-                    "selected": "[\"STR_TEC_172\",\"STR_TEC_173\",\"STR_TEC_174\"]",
-                    "alternatives": [
-                      "[\"STR_TEC_172\",\"STR_TEC_173\",\"STR_TEC_174\"]",
-                      "[\"STR_TEC_174\",\"STR_TEC_173\",\"STR_TEC_172\"]",
-                      "[\"STR_TEC_172\",\"STR_TEC_174\",\"STR_TEC_173\"]",
-                      "[\"STR_TEC_173\",\"STR_TEC_172\",\"STR_TEC_174\"]",
-                      "[\"STR_TEC_173\",\"STR_TEC_174\",\"STR_TEC_172\"]",
-                      "[\"STR_TEC_174\",\"STR_TEC_172\",\"STR_TEC_173\"]"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_TEC_172\",\"[\\\"free-protected\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_TEC_100X\\\",null,[\\\"STR_TEC_100X\\\",\\\"STR_SOCIALIZING\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\"]]",
                     "selected": "[\"STR_TEC_100X\",\"STR_SOCIALIZING\"]",
@@ -167271,37 +168666,124 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_TEC_183_DEP\",\"STR_TEC_178\",\"STR_TEC_176\",\"STR_TEC_176_PREQ\",\"STR_TEC_172\",\"STR_TEC_100X\",\"STR_TEC_100\",\"STR_TEC_003\",\"STR_CONTACT_SMUGGLERS\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                    "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
                   }
                 ],
@@ -167313,9 +168795,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_THE_MARTIAN_SOLUTION": {
-            "tries": 27,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 28,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -168141,9 +169623,9 @@ export const directCareerRows = {
             "affectedCount": 9
           },
           "STR_EXOSUITS": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -169182,9 +170664,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT_HUMAN": {
-            "tries": 25,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 26,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -169983,9 +171465,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACESHIP_COOLING": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -170989,13 +172471,13 @@ export const directCareerRows = {
             "affectedCount": 9
           },
           "STR_TIGERSHARK_INTERCEPTOR": {
-            "tries": 18,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 19,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
@@ -171464,7 +172946,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 8
+            "affectedCount": 7
           },
           "STR_CLICKOR_SOLDIER": {
             "tries": 1,
@@ -172076,9 +173558,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -172127,9 +173609,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 27,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 28,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -173006,17 +174488,21 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_FAMILY_TIES_AURORA",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -173031,11 +174517,15 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_ZERO_ZERO",
               "실행 가능한 획득 대안 미해결: STR_FAMILY_TIES_AURORA"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_FAMILY_TIES_AURORA",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_FAMILY_TIES_AURORA",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -173048,18 +174538,102 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CONTACT_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ZERO_ZERO_PREQ",
               "실행 가능한 획득 대안 미해결: STR_ZERO_ZERO",
+              "실행 가능한 획득 대안 미해결: STR_FAMILY_TIES_AURORA",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
+                    "alternatives": [
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
+                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "alternatives": [
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_FAMILY_TIES_AURORA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ZERO_ZERO\\\",\\\"STR_ACTIVITIES_POLITICAL\\\",\\\"STR_GOVT_AGENT\\\",\\\"STR_GOVT_GENERAL\\\",\\\"STR_TEC_178\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_FAMILY_TIES_AURORA\"]]",
                     "selected": "[\"STR_ZERO_ZERO\",\"STR_ACTIVITIES_POLITICAL\",\"STR_GOVT_AGENT\",\"STR_GOVT_GENERAL\",\"STR_TEC_178\",\"STR_TEC_100\"]",
@@ -173192,17 +174766,119 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
+                    "selected": "STR_RED_PEPPER",
                     "alternatives": [
+                      "STR_RED_PEPPER",
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
                     "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
@@ -173224,12 +174900,7 @@ export const directCareerRows = {
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
+                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_FAMILY_TIES_AURORA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ZERO_ZERO\\\",\\\"STR_ACTIVITIES_POLITICAL\\\",\\\"STR_GOVT_AGENT\\\",\\\"STR_GOVT_GENERAL\\\",\\\"STR_TEC_178\\\",\\\"STR_TEC_100\\\"]]\",[\"STR_FAMILY_TIES_AURORA\"]]",
                     "selected": "[\"STR_ZERO_ZERO\",\"STR_ACTIVITIES_POLITICAL\",\"STR_GOVT_AGENT\",\"STR_GOVT_GENERAL\",\"STR_TEC_178\",\"STR_TEC_100\"]",
@@ -173362,37 +175033,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_FAMILY_TIES_AURORA\",\"STR_ZERO_ZERO\",\"STR_ZERO_ZERO_PREQ\",\"STR_CONTACT_MUTANT_ALLIANCE\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -173413,9 +175222,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -174087,16 +175896,20 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CRAFT_MISSILES": {
-            "tries": 22,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 23,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_CRAFT_MISSILES",
+            "deadlineStopped": true,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -174104,7 +175917,6 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
@@ -174114,10 +175926,14 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_UNGUIDED_LAUNCHER",
               "실행 가능한 획득 대안 미해결: STR_CRAFT_MISSILES"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CRAFT_MISSILES",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_CRAFT_MISSILES",
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -174125,7 +175941,6 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
-              "미해결/순환/탐색 한도: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
@@ -174133,12 +175948,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_EXPLOSIVE_AMMO_PREQ2",
               "실행 가능한 획득 대안 미해결: STR_EXPLOSIVE_AMMO",
               "실행 가능한 획득 대안 미해결: STR_UNGUIDED_LAUNCHER",
+              "실행 가능한 획득 대안 미해결: STR_CRAFT_MISSILES",
               "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -174298,15 +176111,175 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -174336,6 +176309,54 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
+                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "alternatives": [
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_CRAFT_MISSILES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_UNGUIDED_LAUNCHER\\\",\\\"STR_GECKO_SAM\\\",\\\"STR_GOBLIN_ROKKITZ\\\",\\\"STR_CRAFT_MISSILES_BASIC\\\",\\\"STR_EXPLOSIVE_AMMO\\\",\\\"STR_OPTRONICS\\\",\\\"STR_PARTS_WEAPON_ADV\\\",\\\"STR_PARTS_LASER_LENS\\\",\\\"STR_CRAFT_COMBAT_RADAR\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_CRAFT_MISSILES\"]]",
                     "selected": "[\"STR_UNGUIDED_LAUNCHER\",\"STR_GECKO_SAM\",\"STR_GOBLIN_ROKKITZ\",\"STR_CRAFT_MISSILES_BASIC\",\"STR_EXPLOSIVE_AMMO\",\"STR_OPTRONICS\",\"STR_PARTS_WEAPON_ADV\",\"STR_PARTS_LASER_LENS\",\"STR_CRAFT_COMBAT_RADAR\",\"STR_TINKERING\"]",
@@ -174489,37 +176510,149 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
                     ]
                   }
                 ],
@@ -174540,9 +176673,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_INTERROGATION": {
-            "tries": 27,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 28,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -175879,9 +178012,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_NECROPLANE_PARTS": {
-            "tries": 26,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 27,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -176541,9 +178674,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL": {
-            "tries": 23,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 24,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -176635,9 +178768,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_TROPHY_TARGET_75_MUTANT_ALLIANCE": {
-            "tries": 16,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 17,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -176749,9 +178882,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_TROPHY_TARGET_150_JACK": {
-            "tries": 14,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 15,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -179312,9 +181445,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_TROPHY_TARGET_200_JACK": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -179341,7 +181474,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_HEAVY_CANNON": {
             "tries": 1,
@@ -179354,9 +181487,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -179383,7 +181516,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 5
+            "affectedCount": 6
           },
           "STR_HEAVY_GAUSS": {
             "tries": 5,
@@ -179789,34 +181922,49 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ANY_BASIC_TROPHY_UNLOCKED": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
+              "부분 목표 진행",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
             ],
             "accepted": false,
@@ -179826,14 +181974,187 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"method\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",null,[\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"auto\",\"STR_TROPHY_TARGET_150_JACK\",null,null,[\"STR_TROPHY_TARGET_150_JACK\"]]",
+                    "selected": "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
                     "alternatives": [
+                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
                       "[\"auto\",\"STR_TROPHY_TARGET_150_JACK\",null,null,[\"STR_TROPHY_TARGET_150_JACK\"]]",
                       "[\"auto\",\"STR_TROPHY_TARGET_200_JACK\",null,null,[\"STR_TROPHY_TARGET_200_JACK\"]]",
                       "[\"auto\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]]",
                       "[\"auto\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]",
-                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
                       "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
+                    "alternatives": [
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
@@ -179841,8 +182162,8 @@ export const directCareerRows = {
                     "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
                     "alternatives": [
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
                       "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
                       "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
@@ -179876,6 +182197,179 @@ export const directCareerRows = {
                     ]
                   },
                   {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
+                    "alternatives": [
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
                     "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
                     "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
                     "alternatives": [
@@ -179903,7 +182397,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 13
+            "affectedCount": 12
           },
           "STR_HEAVY_LASER_PIR": {
             "tries": 1,
@@ -179925,22 +182419,35 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TROPHY_GAMBLER": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "부분 목표 진행",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES",
               "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
             ],
             "accepted": false,
@@ -179950,15 +182457,175 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
-                      "STR_PUMPKIN",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
-                      "STR_RED_PEPPER",
+                      "STR_PUMPKIN",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -179968,15 +182635,175 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -179998,9 +182825,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TROPHY_TARGET_200_JACK": {
-            "tries": 7,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 8,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -180028,7 +182855,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 11
+            "affectedCount": 12
           },
           "STR_HIGHWAYMEN_ORGANIZATION": {
             "tries": 1,
@@ -180054,9 +182881,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": {
-            "tries": 7,
-            "lastBase": 802,
-            "stateSignature": "27821616efa5c47f6a6ffd30ebe523877776fb5385c56eac315e933f9c34f9d9",
+            "tries": 8,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -186114,13 +188941,13 @@ export const directCareerRows = {
             "affectedCount": 17
           },
           "STR_MUTANT_BLESSINGS": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
@@ -196044,9 +198871,9 @@ export const directCareerRows = {
             "affectedCount": 41
           },
           "stock:STR_MUTANT_BLESSINGS": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": false,
             "mapTried": true,
@@ -196742,9 +199569,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_SPARTAN_TRIUMVIR": {
-            "tries": 6,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 7,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -197465,12 +200292,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "stock:STR_LIZARDMAN_STATUE": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -197569,9 +200396,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_CHURCH_COMMANDER": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -198307,9 +201134,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_RAIDER_MISTRESS": {
-            "tries": 6,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 7,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -198336,7 +201163,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "stock:STR_RET_ELDER": {
             "tries": 4,
@@ -198442,9 +201269,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_GUILD_COMMANDER": {
-            "tries": 8,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 9,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -199180,9 +202007,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MUTON_COMMANDER": {
-            "tries": 8,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 9,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -199212,9 +202039,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_SECTOID_COMMANDER": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -199950,13 +202777,13 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_POWER_SOURCE_TWEAKING": {
-            "tries": 13,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 14,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
@@ -200526,9 +203353,9 @@ export const directCareerRows = {
             "affectedCount": 11
           },
           "stock:STR_RET_COMMANDO": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 804,
-            "stateSignature": "c60f80c93f2fbd7a35c9c4ad667c045f444d2a8d70e5343dff1e1468d5fd3c19",
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -201296,9 +204123,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_SECTOID_ENGINEER": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 804,
-            "stateSignature": "c60f80c93f2fbd7a35c9c4ad667c045f444d2a8d70e5343dff1e1468d5fd3c19",
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -203654,9 +206481,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CIVILIZATION": {
-            "tries": 11,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 12,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -205007,9 +207834,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SCHOOLING_2_B": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 13,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -205860,9 +208687,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_EMANCIPATION": {
-            "tries": 10,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 11,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -206549,9 +209376,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "STR_FEUDALISM": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -207628,156 +210455,72 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_RAIDER_BOSS": {
-            "tries": 4,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 5,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+            "deadlineStopped": true,
+            "strictReason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
             "strictErrors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
               "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
-              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_JACK",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
-              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_BANK",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS_PREQ",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_C_PASS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+              "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
+              "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT",
+              "실행 가능한 획득 대안 미해결: STR_DUMBASS_CBT_CHAMPION",
+              "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT_CHALLENGER_NINJA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_ENDURING",
+              "실행 가능한 획득 대안 미해결: STR_NINJA_ENDURING",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_WARRIOR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_BOSS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_BOSS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS_PREQ",
+            "reason": "지도 근거 없는 표본 확보 제외: STR_RAIDER_MISTRESS",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
               "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
-              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_JACK",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
-              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_BANK",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS_PREQ",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_C_PASS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK"
+              "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
+              "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT",
+              "실행 가능한 획득 대안 미해결: STR_DUMBASS_CBT_CHAMPION",
+              "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT_CHALLENGER_NINJA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_ENDURING",
+              "실행 가능한 획득 대안 미해결: STR_NINJA_ENDURING",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_WARRIOR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_BOSS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_BOSS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_MERCENARIES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_CONTACT_EUROSYNDICATE\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_LEADER_PLUS\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_SNAKEMAN\\\",\\\"STR_CAPTAINS_RANK_08\\\"]]\",[\"STR_CONTACT_MERCENARIES\"]]",
-                    "selected": "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_SNAKEMAN\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_LEADER_PLUS\",\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
-                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CONTACT_MERCENARIES_PREQ\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\"]]",
-                    "selected": "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
-                      "[\"auto\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",null,null,[\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]",
-                      "[\"auto\",null,null,null,[\"STR_MUTON\",\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTON\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\"]]",
-                    "selected": "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"auto\",\"STR_MUTON_SOLDIER\",null,null,[\"STR_MUTON_SOLDIER\"]]",
-                      "[\"free\",\"STR_RAIDER_HUMONGOUS\",null,null,[\"STR_RAIDER_HUMONGOUS\"]]",
-                      "[\"free\",\"STR_ETHEREAL_NOVICE\",null,null,[\"STR_ETHEREAL_NOVICE\"]]",
-                      "[\"auto\",\"STR_MUTON_NAVIGATOR\",null,null,[\"STR_MUTON_NAVIGATOR\"]]",
-                      "[\"auto\",\"STR_MUTON_HEAVY\",null,null,[\"STR_MUTON_HEAVY\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"auto\",\"STR_MUTON_ENGINEER\",null,null,[\"STR_MUTON_ENGINEER\"]]",
-                      "[\"auto\",\"STR_CONTACT_MERCENARIES_ZZZ\",null,null,[\"STR_CONTACT_MERCENARIES_ZZZ\"]]",
-                      "[\"free\",\"STR_ETHEREAL_LEADER\",null,null,[\"STR_ETHEREAL_LEADER\"]]",
-                      "[\"auto\",\"STR_MUTON_COMMANDER\",null,null,[\"STR_MUTON_COMMANDER\"]]",
-                      "[\"auto\",\"STR_MUTON_LEADER\",null,null,[\"STR_MUTON_LEADER\"]]",
-                      "[\"free\",\"STR_ERIDIAN_SOLDIER\",null,null,[\"STR_ERIDIAN_SOLDIER\"]]",
-                      "[\"free\",\"STR_ERIDIAN_BEASTMASTER\",null,null,[\"STR_ERIDIAN_BEASTMASTER\"]]",
-                      "[\"free\",\"STR_ERIDIAN_LEADER\",null,null,[\"STR_ERIDIAN_LEADER\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_PERSONAL\",null,null,[\"STR_CODE_GOVT_PERSONAL\"]]",
-                      "[\"auto\",null,null,null,[\"STR_MUTON_COMMANDER\",\"STR_MUTON_LEADER\",\"STR_MUTON_ENGINEER\",\"STR_MUTON_NAVIGATOR\",\"STR_MUTON_HEAVY\",\"STR_MUTON_SOLDIER\",\"STR_CONTACT_MERCENARIES_ZZZ\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTON_SOLDIER\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"free\",\"STR_MARSEC_BODYGUARD\",null,null,[\"STR_MARSEC_BODYGUARD\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\",\"[600,1,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
-                    "selected": "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_ORGAN_CARRIER_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_EXPERIMENT_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_WANDERER_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_BUGEYE_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_REBEL_FEMALE_TRAITOR_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_REBEL_BUGEYE_TRAITOR_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_RAYNERD_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE_DA\"]",
-                      "[\"manufacture\",\"STR_OFFERING_TO_PURPLE_BLOOM\"]",
-                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_MUTANT_ALLIANCE\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_DAMSEL_VICTIM\",\"[6,2,0,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
-                    "selected": "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
-                    "alternatives": [
-                      "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
-                      "finish"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_DIVERGING_PATHS\\\",\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\"]]",
                     "selected": "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
@@ -207791,7 +210534,13 @@ export const directCareerRows = {
                       "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\"]",
                       "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
                       "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
-                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
                     ]
                   },
                   {
@@ -207807,7 +210556,13 @@ export const directCareerRows = {
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\"]",
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
-                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
                     ]
                   },
                   {
@@ -207822,111 +210577,277 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_JACK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TROPHY_TARGET_50_JACK\",\"[6,2,0,1,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"research\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]"
+                      "[\"research\",\"STR_GAMBLING\"]",
+                      "[\"research\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_00\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_10\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_01\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_11\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_2\"]",
+                      "[\"eventResearch\",\"STR_JACKS_DUNGEON\",\"STR_JACKS_DUNGEON_EVENT\",\"STR_JACKS_DUNGEON_EVENT\"]",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\"]",
+                      "finish",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_WIN\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_CHANCE\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_BANK\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
-                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]]",
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]",
-                      "[\"auto\",null,null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]"
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_BANK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
-                    "selected": "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\\\",\\\"STR_DUMBASS_CBT_CHAMPION\\\",\\\"STR_GLAMOUR_USE\\\",\\\"STR_MUTANT_SHIELDS\\\",\\\"STR_CHRYSSALID_LEGACY\\\",\\\"AUX_SEDUCTION\\\",\\\"STR_NINJA_ENDURANCE_TRAINING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\"]]",
+                    "selected": "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
                     "alternatives": [
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]"
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"AUX_SEDUCTION\",\"STR_CHRYSSALID_LEGACY\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]",
+                      "[\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\"]",
+                      "[\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\"]",
+                      "[\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\"]",
+                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_MUTANT_SHIELDS\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_CHRYSSALID_LEGACY\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"AUX_SEDUCTION\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_03\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_03\\\",null,\\\"STR_CAPTAINS_RANK_03\\\",[\\\"STR_ANY_BASIC_TROPHY_UNLOCKED\\\",\\\"STR_SURVIVAL\\\",\\\"STR_VIOLENCE\\\",\\\"STR_WEIRDNESS\\\",\\\"STR_CUNNING\\\",\\\"STR_CAPTAINS_RANK_02\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\"]]",
-                    "selected": "[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
+                    "key": "[\"\",\"method\",\"STR_DUMBASS_CBT_CHAMPION\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]]",
+                    "selected": "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
                     "alternatives": [
-                      "[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
-                      "[\"STR_CAPTAINS_RANK_02\",\"STR_CUNNING\",\"STR_WEIRDNESS\",\"STR_VIOLENCE\",\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]",
-                      "[\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]",
-                      "[\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\"]",
-                      "[\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\"]",
-                      "[\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\"]",
-                      "[\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\"]",
-                      "[\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
-                      "[\"STR_VIOLENCE\",\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
-                      "[\"STR_WEIRDNESS\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]"
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_10\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_01\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_11\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_2\",[\"STR_CBT_TOURNAMENT\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
-                      "[\"auto\",\"STR_TROPHY_TARGET_150_JACK\",null,null,[\"STR_TROPHY_TARGET_150_JACK\"]]",
-                      "[\"auto\",\"STR_TROPHY_TARGET_200_JACK\",null,null,[\"STR_TROPHY_TARGET_200_JACK\"]]",
-                      "[\"auto\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]]",
-                      "[\"auto\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]",
-                      "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]"
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
+                    "key": "[\"\",\"method\",\"STR_NINJA_ENDURANCE_TRAINING\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\"]]",
+                    "selected": "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
                     "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
+                      "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
+                      "[\"free\",\"STR_NINJA_WARRIOR\",null,null,[\"STR_NINJA_WARRIOR\"]]",
+                      "[\"free\",\"STR_NINJA_ASSAULT\",null,null,[\"STR_NINJA_ASSAULT\"]]",
+                      "[\"free\",\"STR_NINJA_ASSASSIN\",null,null,[\"STR_NINJA_ASSASSIN\"]]",
+                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
+                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "key": "[\"\",\"method\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_ENDURANCE_TRAINING\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
+                      "[\"free\",\"STR_RAIDER_BOSS\",null,null,[\"STR_RAIDER_BOSS\"]]",
+                      "[\"free\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
+                      "[\"free\",\"STR_NINJA_SCROLL\",null,null,[\"STR_NINJA_SCROLL\"]]",
+                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]",
+                      "[\"free-protected\",\"STR_NARLOCK_LEADER\",\"STR_NINJA\",null,[\"STR_NINJA\",\"STR_NARLOCK_LEADER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_NINJA_WARRIOR\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RET_SECTOGRE\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RAIDER_BOSS\",\"STR_NINJA_WARRIOR\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
+                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
+                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"free\",\"STR_SMUGGLER_NEGOTIATOR\",null,null,[\"STR_SMUGGLER_NEGOTIATOR\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",\"STR_RAIDER_BOSS\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
+                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_RAIDER_BOSS\",\"[\\\"free-protected\\\",\\\"STR_GUILD_LEADER\\\",\\\"STR_PERSUASION\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_GUILD_LEADER\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\"]]",
+                    "selected": "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
+                    "alternatives": [
+                      "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
+                      "[\"STR_GUILD_LEADER\",\"STR_PERSUASION\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_PERSUASION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SALVAGE\\\",\\\"STR_CEREMONY_DEP\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_COMMUNICATIONS\\\",\\\"STR_NEPOTISM\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_BOOK_OF_SERMONS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\"]]",
+                    "selected": "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                    "alternatives": [
+                      "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SOCIALIZING\",\"STR_NEPOTISM\",\"STR_COMMUNICATIONS\",\"STR_WENCH_OUTFIT\",\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\"]",
+                      "[\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\"]",
+                      "[\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\"]",
+                      "[\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\"]",
+                      "[\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\"]",
+                      "[\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_WENCH_OUTFIT\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_SALVAGE\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_NEPOTISM\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_SALVAGE\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_SOCIALIZING\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SALVAGE\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_SALVAGE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\"]]",
+                    "selected": "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                    "alternatives": [
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_RIBBON\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\"]",
+                      "[\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\"]",
+                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\"]",
+                      "[\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\"]",
+                      "[\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\"]",
+                      "[\"STR_RIBBON\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
+                    "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
+                    "alternatives": [
+                      "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
+                      "[\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\",\"STR_SURVIVAL\"]",
+                      "[\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\"]",
+                      "[\"STR_GLAMOUR\",\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\"]",
+                      "[\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\"]",
+                      "[\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\",\"STR_GLAMOUR\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_GREEN_UP\",null,null,[\"STR_CAPTAIN_GREEN_UP\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY\",null,null,[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_LAZYSORE\",null,null,[\"STR_CAPTAIN_LAZYSORE\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB\",null,null,[\"STR_CAPTAIN_SOREDUMB\"]]",
+                      "[\"auto\",\"STR_CODEX_GREEN_AWAKENED\",null,null,[\"STR_CODEX_GREEN_AWAKENED\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
                     ]
                   }
                 ],
@@ -207935,98 +210856,6 @@ export const directCareerRows = {
               "map": {
                 "points": [
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_MERCENARIES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_CONTACT_EUROSYNDICATE\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_LEADER_PLUS\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_SNAKEMAN\\\",\\\"STR_CAPTAINS_RANK_08\\\"]]\",[\"STR_CONTACT_MERCENARIES\"]]",
-                    "selected": "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_SNAKEMAN\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_LEADER_PLUS\",\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
-                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CONTACT_MERCENARIES_PREQ\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\"]]",
-                    "selected": "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
-                      "[\"auto\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",null,null,[\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]",
-                      "[\"auto\",null,null,null,[\"STR_MUTON\",\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTON\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\"]]",
-                    "selected": "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"auto\",\"STR_MUTON_NAVIGATOR\",null,null,[\"STR_MUTON_NAVIGATOR\"]]",
-                      "[\"auto\",\"STR_MUTON_SOLDIER\",null,null,[\"STR_MUTON_SOLDIER\"]]",
-                      "[\"auto\",\"STR_MUTON_HEAVY\",null,null,[\"STR_MUTON_HEAVY\"]]",
-                      "[\"auto\",\"STR_MUTON_COMMANDER\",null,null,[\"STR_MUTON_COMMANDER\"]]",
-                      "[\"auto\",\"STR_MUTON_ENGINEER\",null,null,[\"STR_MUTON_ENGINEER\"]]",
-                      "[\"auto\",\"STR_MUTON_LEADER\",null,null,[\"STR_MUTON_LEADER\"]]",
-                      "[\"free\",\"STR_RAIDER_HUMONGOUS\",null,null,[\"STR_RAIDER_HUMONGOUS\"]]",
-                      "[\"free\",\"STR_ERIDIAN_SOLDIER\",null,null,[\"STR_ERIDIAN_SOLDIER\"]]",
-                      "[\"free\",\"STR_ERIDIAN_BEASTMASTER\",null,null,[\"STR_ERIDIAN_BEASTMASTER\"]]",
-                      "[\"free\",\"STR_ERIDIAN_LEADER\",null,null,[\"STR_ERIDIAN_LEADER\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_PERSONAL\",null,null,[\"STR_CODE_GOVT_PERSONAL\"]]",
-                      "[\"free\",\"STR_ETHEREAL_NOVICE\",null,null,[\"STR_ETHEREAL_NOVICE\"]]",
-                      "[\"free\",\"STR_ETHEREAL_LEADER\",null,null,[\"STR_ETHEREAL_LEADER\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
-                      "[\"auto\",\"STR_CONTACT_MERCENARIES_ZZZ\",null,null,[\"STR_CONTACT_MERCENARIES_ZZZ\"]]",
-                      "[\"auto\",null,null,null,[\"STR_MUTON_COMMANDER\",\"STR_MUTON_LEADER\",\"STR_MUTON_ENGINEER\",\"STR_MUTON_NAVIGATOR\",\"STR_MUTON_HEAVY\",\"STR_MUTON_SOLDIER\",\"STR_CONTACT_MERCENARIES_ZZZ\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTON_NAVIGATOR\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_NAVIGATOR\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTON_SOLDIER\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"free\",\"STR_MARSEC_BODYGUARD\",null,null,[\"STR_MARSEC_BODYGUARD\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\",\"[600,1,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
-                    "selected": "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_ORGAN_CARRIER_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_EXPERIMENT_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_WANDERER_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_BUGEYE_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_REBEL_FEMALE_TRAITOR_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_REBEL_BUGEYE_TRAITOR_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_RAYNERD_VICTIM_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE_DA\"]",
-                      "[\"manufacture\",\"STR_OFFERING_TO_PURPLE_BLOOM\"]",
-                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_MUTANT_ALLIANCE\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_DAMSEL_VICTIM\",\"[6,2,0,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
-                    "selected": "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
-                    "alternatives": [
-                      "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
-                      "finish"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_DIVERGING_PATHS\\\",\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\"]]",
                     "selected": "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
                     "alternatives": [
@@ -208039,7 +210868,13 @@ export const directCareerRows = {
                       "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\"]",
                       "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
                       "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
-                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
                     ]
                   },
                   {
@@ -208055,7 +210890,13 @@ export const directCareerRows = {
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\"]",
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
                       "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
-                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
                     ]
                   },
                   {
@@ -208070,54 +210911,277 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_JACK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
-                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TROPHY_TARGET_50_JACK\",\"[6,2,0,1,[\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"research\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]"
+                      "[\"research\",\"STR_GAMBLING\"]",
+                      "[\"research\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_00\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_10\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_01\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_11\"]",
+                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_2\"]",
+                      "[\"eventResearch\",\"STR_JACKS_DUNGEON\",\"STR_JACKS_DUNGEON_EVENT\",\"STR_JACKS_DUNGEON_EVENT\"]",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\"]",
+                      "finish",
+                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_WIN\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_CHANCE\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_BANK\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
-                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]]",
-                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]",
-                      "[\"auto\",null,null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]"
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_BANK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
-                    "selected": "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\\\",\\\"STR_DUMBASS_CBT_CHAMPION\\\",\\\"STR_GLAMOUR_USE\\\",\\\"STR_MUTANT_SHIELDS\\\",\\\"STR_CHRYSSALID_LEGACY\\\",\\\"AUX_SEDUCTION\\\",\\\"STR_NINJA_ENDURANCE_TRAINING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\"]]",
+                    "selected": "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
                     "alternatives": [
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
-                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]"
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"AUX_SEDUCTION\",\"STR_CHRYSSALID_LEGACY\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]",
+                      "[\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\"]",
+                      "[\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\"]",
+                      "[\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\"]",
+                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_MUTANT_SHIELDS\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_CHRYSSALID_LEGACY\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"AUX_SEDUCTION\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_DUMBASS_CBT_CHAMPION\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]]",
+                    "selected": "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
+                    "alternatives": [
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_10\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_01\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_11\",[\"STR_CBT_TOURNAMENT\"]]",
+                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_2\",[\"STR_CBT_TOURNAMENT\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                    "alternatives": [
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_NINJA_ENDURANCE_TRAINING\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\"]]",
+                    "selected": "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
+                      "[\"free\",\"STR_NINJA_WARRIOR\",null,null,[\"STR_NINJA_WARRIOR\"]]",
+                      "[\"free\",\"STR_NINJA_ASSAULT\",null,null,[\"STR_NINJA_ASSAULT\"]]",
+                      "[\"free\",\"STR_NINJA_ASSASSIN\",null,null,[\"STR_NINJA_ASSASSIN\"]]",
+                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
+                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_ENDURANCE_TRAINING\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
+                      "[\"free\",\"STR_RAIDER_BOSS\",null,null,[\"STR_RAIDER_BOSS\"]]",
+                      "[\"free\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
+                      "[\"free\",\"STR_NINJA_SCROLL\",null,null,[\"STR_NINJA_SCROLL\"]]",
+                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]",
+                      "[\"free-protected\",\"STR_NARLOCK_LEADER\",\"STR_NINJA\",null,[\"STR_NINJA\",\"STR_NARLOCK_LEADER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_NINJA_WARRIOR\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RET_SECTOGRE\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RAIDER_BOSS\",\"STR_NINJA_WARRIOR\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
+                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
+                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]",
+                      "[\"free\",\"STR_SMUGGLER_NEGOTIATOR\",null,null,[\"STR_SMUGGLER_NEGOTIATOR\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",\"STR_RAIDER_BOSS\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
+                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_RAIDER_BOSS\",\"[\\\"free-protected\\\",\\\"STR_GUILD_LEADER\\\",\\\"STR_PERSUASION\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_GUILD_LEADER\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\"]]",
+                    "selected": "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
+                    "alternatives": [
+                      "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
+                      "[\"STR_GUILD_LEADER\",\"STR_PERSUASION\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_PERSUASION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SALVAGE\\\",\\\"STR_CEREMONY_DEP\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_COMMUNICATIONS\\\",\\\"STR_NEPOTISM\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_BOOK_OF_SERMONS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\"]]",
+                    "selected": "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                    "alternatives": [
+                      "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SOCIALIZING\",\"STR_NEPOTISM\",\"STR_COMMUNICATIONS\",\"STR_WENCH_OUTFIT\",\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\"]",
+                      "[\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\"]",
+                      "[\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\"]",
+                      "[\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\"]",
+                      "[\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\"]",
+                      "[\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_WENCH_OUTFIT\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_SALVAGE\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_NEPOTISM\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_SALVAGE\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_SOCIALIZING\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SALVAGE\",\"STR_BOOK_OF_SERMONS\"]",
+                      "[\"STR_BOOK_OF_SERMONS\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_SALVAGE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\"]]",
+                    "selected": "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                    "alternatives": [
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_RIBBON\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\"]",
+                      "[\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\"]",
+                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\"]",
+                      "[\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\"]",
+                      "[\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\"]",
+                      "[\"STR_RIBBON\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
+                    "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
+                    "alternatives": [
+                      "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
+                      "[\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\",\"STR_SURVIVAL\"]",
+                      "[\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\"]",
+                      "[\"STR_GLAMOUR\",\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\"]",
+                      "[\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\"]",
+                      "[\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\",\"STR_GLAMOUR\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
+                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_GREEN_UP\",null,null,[\"STR_CAPTAIN_GREEN_UP\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY\",null,null,[\"STR_CAPTAIN_DUMBLAZY\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_LAZYSORE\",null,null,[\"STR_CAPTAIN_LAZYSORE\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB\",null,null,[\"STR_CAPTAIN_SOREDUMB\"]]",
+                      "[\"auto\",\"STR_CODEX_GREEN_AWAKENED\",null,null,[\"STR_CODEX_GREEN_AWAKENED\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_WARRIOR\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
+                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
+                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
                     ]
                   }
                 ],
@@ -209762,9 +212826,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FARMHOUSE": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -212325,9 +215389,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_LIZARDMAN_STATUE": {
-            "tries": 9,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 10,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -216920,132 +219984,72 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_NINJA_ENDURING": {
-            "tries": 2,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 3,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "부분 목표 진행",
+            "strictReason": "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
             "strictErrors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_GAL",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
               "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
-              "실행 가능한 획득 대안 미해결: STR_ORGAN_CARRIER",
-              "실행 가능한 획득 대안 미해결: STR_EXPERIMENT_VICTIM",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_WANDERER_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_WANDERER_VICTIM",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BUGEYE_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_BUGEYE",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_BUGEYE_TRAITOR",
-              "실행 가능한 획득 대안 미해결: STR_BUGEYE_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_FEMALE_TRAITOR",
-              "실행 가능한 획득 대안 미해결: STR_RAYNERD_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_JACK",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
+              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_BANK",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS_PREQ",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_C_PASS",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK"
             ],
-            "reason": "replayed-partial-goal-progress",
+            "reason": "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_BANK",
             "errors": [
-              "부분 목표 진행",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_GAL",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
               "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
-              "실행 가능한 획득 대안 미해결: STR_ORGAN_CARRIER",
-              "실행 가능한 획득 대안 미해결: STR_EXPERIMENT_VICTIM",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_WANDERER_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_WANDERER_VICTIM",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BUGEYE_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_BUGEYE",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_BUGEYE_TRAITOR",
-              "실행 가능한 획득 대안 미해결: STR_BUGEYE_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_REBEL_FEMALE_TRAITOR",
-              "실행 가능한 획득 대안 미해결: STR_RAYNERD_VICTIM",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
-              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_EAGLE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_PIRANHA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_JACK",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE",
+              "실행 가능한 획득 대안 미해결: STR_ONE_TROPHY_BANK",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS_PREQ",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_C_PASS",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_C_PASS",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK"
             ],
-            "accepted": true,
+            "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_HUMANIST_ORIGINS\",\"STR_NAZI_LEADER\",\"STR_HUMAN_SOLDIER_COMMANDO\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"specimen-finish\",\"STR_NINJA_ENDURING\",\"[1,0,0,[\\\"STR_NINJA_ENDURING\\\"]]\",[]]",
                     "selected": "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
@@ -217067,7 +220071,11 @@ export const directCareerRows = {
                       "[\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\"]",
                       "[\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\"]",
                       "[\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\"]",
-                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]"
+                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]",
+                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\"]",
+                      "[\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
+                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_GAL\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]"
                     ]
                   },
                   {
@@ -217104,7 +220112,11 @@ export const directCareerRows = {
                       "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
                       "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
                       "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]"
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
+                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
+                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
+                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]"
                     ]
                   },
                   {
@@ -217168,107 +220180,149 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_BUGEYE_VICTIM\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BUGEYE_VICTIM\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_DAMSEL_VICTIM\",\"[6,2,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
+                    "selected": "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_REBEL_BUGEYE\",null,null,[\"STR_REBEL_BUGEYE\"]]",
-                      "[\"free\",\"STR_REBEL_BUGEYE_TRAITOR\",null,null,[\"STR_REBEL_BUGEYE_TRAITOR\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_GREEN_UP\",null,null,[\"STR_CAPTAIN_GREEN_UP\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY\",null,null,[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_LAZYSORE\",null,null,[\"STR_CAPTAIN_LAZYSORE\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB\",null,null,[\"STR_CAPTAIN_SOREDUMB\"]]",
-                      "[\"auto\",\"STR_CODEX_GREEN_AWAKENED\",null,null,[\"STR_CODEX_GREEN_AWAKENED\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_HUMONGOUS\",\"STR_MUTON\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_RAIDER_HUMONGOUS\",\"[1,0,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_LADY\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_LADY\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_LADY\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_LADY\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_1\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_2\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_3\"]",
-                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_4\"]",
+                      "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
                       "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_030\",\"STR_GDX_013\"]]",
-                    "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_DIVERGING_PATHS\\\",\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\"]]",
+                    "selected": "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
                     "alternatives": [
-                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
-                      "[\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\"]",
-                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
-                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
-                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
-                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\",\"STR_LFS_002\"]"
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_030\",\"STR_GDX_013\",\"STR_GDX_011\"]]",
-                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHIES\\\",\\\"STR_ONE_TROPHY_JACK\\\",\\\"STR_ONE_TROPHY_MA\\\",\\\"STR_ONE_TROPHY_BANK\\\",\\\"STR_GLAMOUR\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\"]]",
+                    "selected": "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
                     "alternatives": [
-                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
-                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_TROPHIES\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_JACK\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
+                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]]",
+                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                      "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_JACK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
+                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                    "alternatives": [
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_BANK\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
+                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]",
+                      "[\"auto\",null,null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_BANK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
+                    "selected": "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                    "alternatives": [
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_03\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_03\\\",null,\\\"STR_CAPTAINS_RANK_03\\\",[\\\"STR_ANY_BASIC_TROPHY_UNLOCKED\\\",\\\"STR_SURVIVAL\\\",\\\"STR_VIOLENCE\\\",\\\"STR_WEIRDNESS\\\",\\\"STR_CUNNING\\\",\\\"STR_CAPTAINS_RANK_02\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\"]]",
+                    "selected": "[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
+                    "alternatives": [
+                      "[\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
+                      "[\"STR_CAPTAINS_RANK_02\",\"STR_CUNNING\",\"STR_WEIRDNESS\",\"STR_VIOLENCE\",\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]",
+                      "[\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]",
+                      "[\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\"]",
+                      "[\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\"]",
+                      "[\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\"]",
+                      "[\"STR_CAPTAINS_RANK_02\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\"]",
+                      "[\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_VIOLENCE\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
+                      "[\"STR_VIOLENCE\",\"STR_SURVIVAL\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_WEIRDNESS\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]",
+                      "[\"STR_WEIRDNESS\",\"STR_SURVIVAL\",\"STR_VIOLENCE\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_CUNNING\",\"STR_CAPTAINS_RANK_02\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
+                    "selected": "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                      "[\"auto\",\"STR_TROPHY_TARGET_150_JACK\",null,null,[\"STR_TROPHY_TARGET_150_JACK\"]]",
+                      "[\"auto\",\"STR_TROPHY_TARGET_200_JACK\",null,null,[\"STR_TROPHY_TARGET_200_JACK\"]]",
+                      "[\"auto\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]]",
+                      "[\"auto\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",null,null,[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]",
+                      "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
+                    "alternatives": [
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_RED_PEPPER",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_TROPHY_TARGET_150_JACK\\\",\\\"STR_TROPHY_TARGET_200_JACK\\\",\\\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\\\",\\\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_CAPTAINS_RANK_03\",\"STR_ANY_BASIC_TROPHY_UNLOCKED\"]]",
+                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                    "alternatives": [
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_200_JACK\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_TROPHY_TARGET_200_JACK\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\",\"STR_TROPHY_TARGET_150_JACK\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE\"]"
                     ]
                   }
                 ],
@@ -217276,96 +220330,6 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
                   {
                     "key": "[\"\",\"specimen-finish\",\"STR_NINJA_ENDURING\",\"[1,0,0,[\\\"STR_NINJA_ENDURING\\\"]]\",[]]",
                     "selected": "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
@@ -217387,7 +220351,11 @@ export const directCareerRows = {
                       "[\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\"]",
                       "[\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\"]",
                       "[\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\"]",
-                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]"
+                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]",
+                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\"]",
+                      "[\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
+                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_GAL\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]"
                     ]
                   },
                   {
@@ -217424,7 +220392,11 @@ export const directCareerRows = {
                       "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
                       "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
                       "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]"
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
+                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
+                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
+                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]"
                     ]
                   },
                   {
@@ -217496,54 +220468,92 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_BUGEYE_VICTIM\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BUGEYE_VICTIM\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_DAMSEL_VICTIM\",\"[6,2,0,0,[\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_MUTON_SOLDIER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_SAYA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\"]]",
+                    "selected": "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_REBEL_BUGEYE\",null,null,[\"STR_REBEL_BUGEYE\"]]",
-                      "[\"free\",\"STR_REBEL_BUGEYE_TRAITOR\",null,null,[\"STR_REBEL_BUGEYE_TRAITOR\"]]"
+                      "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_DIVERGING_PATHS\\\",\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\"]]",
+                    "selected": "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHIES\\\",\\\"STR_ONE_TROPHY_JACK\\\",\\\"STR_ONE_TROPHY_MA\\\",\\\"STR_ONE_TROPHY_BANK\\\",\\\"STR_GLAMOUR\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\"]]",
+                    "selected": "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_GREEN_UP\",null,null,[\"STR_CAPTAIN_GREEN_UP\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY\",null,null,[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_LAZYSORE\",null,null,[\"STR_CAPTAIN_LAZYSORE\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB\",null,null,[\"STR_CAPTAIN_SOREDUMB\"]]",
-                      "[\"auto\",\"STR_CODEX_GREEN_AWAKENED\",null,null,[\"STR_CODEX_GREEN_AWAKENED\"]]"
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_TROPHIES\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_JACK\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
+                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
                     "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]]",
+                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                      "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_JACK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
+                    "selected": "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_BANK\",null,[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
+                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]",
+                      "[\"auto\",null,null,null,[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ONE_TROPHY_BANK\",\"[\\\"auto\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\\\"]]\",[\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA\",\"STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\",\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_BANK\"]]",
+                    "selected": "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                    "alternatives": [
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\",\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\"]",
+                      "[\"STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE\",\"STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER\",\"STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN\"]"
                     ]
                   }
                 ],
@@ -223898,9 +226908,9 @@ export const directCareerRows = {
             "affectedCount": 90
           },
           "stock:STR_LOOTBOX_BIG": {
-            "tries": 4,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 5,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -223930,9 +226940,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "STR_LOOTBOX_BIG": {
-            "tries": 4,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 5,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -223960,18 +226970,21 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 9
+            "affectedCount": 7
           },
           "stock:STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS": {
-            "tries": 4,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 5,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
@@ -223979,27 +226992,27 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_CBT_CHAMPION",
               "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT_CHALLENGER_NINJA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_GAL",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_BOSS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_BOSS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
-              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY"
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MUTON_SOLDIER",
+              "이벤트·임무 필수 표본 확보 미해결: STR_DOCTOR_X_A40"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS",
+              "부분 목표 진행",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
@@ -224007,22 +227020,19 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_DUMBASS_CBT_CHAMPION",
               "실행 가능한 획득 대안 미해결: STR_CBT_TOURNAMENT_CHALLENGER_NINJA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_GAL",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_BOSS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_BOSS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
-              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP"
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MUTON_SOLDIER"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -224030,236 +227040,252 @@ export const directCareerRows = {
               "strict": {
                 "points": [
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_MERCENARIES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_CONTACT_EUROSYNDICATE\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_LEADER_PLUS\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_SNAKEMAN\\\",\\\"STR_CAPTAINS_RANK_08\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\"]]",
+                    "selected": "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
                     "alternatives": [
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
-                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
-                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                      "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_CAPTAINS_RANK_08\",\"STR_SNAKEMAN\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_LEADER_PLUS\",\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
+                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
+                      "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
+                      "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
+                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
+                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
+                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_LEADER_PLUS\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_SECTOID\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_FLOATER\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_SNAKEMAN\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CAPTAINS_RANK_08\"]",
+                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CONTACT_MERCENARIES_PREQ\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TROPHY_TARGET_50_JACK\",\"[6,2,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "[\"research\",\"STR_GAMBLING\"]",
+                    "key": "[\"\",\"method\",\"STR_CONTACT_MERCENARIES_PREQ\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\"]]",
+                    "selected": "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
                     "alternatives": [
-                      "[\"research\",\"STR_GAMBLING\"]",
-                      "[\"research\",\"STR_TROPHY_GAMBLER\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_00\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_10\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_01\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_11\"]",
-                      "[\"eventResearch\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_WIN\",\"STR_CBT_TOURNAMENT_2\"]",
-                      "[\"eventResearch\",\"STR_JACKS_DUNGEON\",\"STR_JACKS_DUNGEON_EVENT\",\"STR_JACKS_DUNGEON_EVENT\"]",
-                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA_DEFEAT\"]",
-                      "finish",
-                      "[\"eventResearch\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_DEFEAT\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_WIN\",\"STR_CBT_TOURNAMENT_CHALLENGER_OGRESS_CHANCE\"]"
+                      "[\"auto\",\"STR_MUTON\",null,null,[\"STR_MUTON\"]]",
+                      "[\"auto\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",null,null,[\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]",
+                      "[\"auto\",null,null,null,[\"STR_MUTON\",\"STR_MISSION_MERCENARY_ASSIGNMENT\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
-                    "selected": "STR_MELON",
+                    "key": "[\"\",\"method\",\"STR_MUTON\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\"]]",
+                    "selected": "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
                     "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
+                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
+                      "[\"auto\",\"STR_MUTON_SOLDIER\",null,null,[\"STR_MUTON_SOLDIER\"]]",
+                      "[\"free\",\"STR_RAIDER_HUMONGOUS\",null,null,[\"STR_RAIDER_HUMONGOUS\"]]",
+                      "[\"free\",\"STR_ETHEREAL_NOVICE\",null,null,[\"STR_ETHEREAL_NOVICE\"]]",
+                      "[\"auto\",\"STR_MUTON_NAVIGATOR\",null,null,[\"STR_MUTON_NAVIGATOR\"]]",
+                      "[\"auto\",\"STR_MUTON_HEAVY\",null,null,[\"STR_MUTON_HEAVY\"]]",
+                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]",
+                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS_OCCULTIST\",[\"STR_CAPTAIN_MAGE\",\"STR_CAPTAIN_YESGRAY_NORED\"]]",
+                      "[\"auto\",\"STR_MUTON_ENGINEER\",null,null,[\"STR_MUTON_ENGINEER\"]]",
+                      "[\"auto\",\"STR_CONTACT_MERCENARIES_ZZZ\",null,null,[\"STR_CONTACT_MERCENARIES_ZZZ\"]]",
+                      "[\"free\",\"STR_ETHEREAL_LEADER\",null,null,[\"STR_ETHEREAL_LEADER\"]]",
+                      "[\"auto\",\"STR_MUTON_COMMANDER\",null,null,[\"STR_MUTON_COMMANDER\"]]",
+                      "[\"auto\",\"STR_MUTON_LEADER\",null,null,[\"STR_MUTON_LEADER\"]]",
+                      "[\"free\",\"STR_ERIDIAN_SOLDIER\",null,null,[\"STR_ERIDIAN_SOLDIER\"]]",
+                      "[\"free\",\"STR_ERIDIAN_BEASTMASTER\",null,null,[\"STR_ERIDIAN_BEASTMASTER\"]]",
+                      "[\"free\",\"STR_ERIDIAN_LEADER\",null,null,[\"STR_ERIDIAN_LEADER\"]]",
+                      "[\"free\",\"STR_CODE_GOVT_PERSONAL\",null,null,[\"STR_CODE_GOVT_PERSONAL\"]]",
+                      "[\"auto\",null,null,null,[\"STR_MUTON_COMMANDER\",\"STR_MUTON_LEADER\",\"STR_MUTON_ENGINEER\",\"STR_MUTON_NAVIGATOR\",\"STR_MUTON_HEAVY\",\"STR_MUTON_SOLDIER\",\"STR_CONTACT_MERCENARIES_ZZZ\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
-                    "selected": "STR_MELON",
-                    "alternatives": [
-                      "STR_MELON",
-                      "STR_EGGPLANT",
-                      "STR_BANANAS",
-                      "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
-                      "STR_GRAPES",
-                      "STR_ORANGE"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\\\",\\\"STR_DUMBASS_CBT_CHAMPION\\\",\\\"STR_GLAMOUR_USE\\\",\\\"STR_MUTANT_SHIELDS\\\",\\\"STR_CHRYSSALID_LEGACY\\\",\\\"AUX_SEDUCTION\\\",\\\"STR_NINJA_ENDURANCE_TRAINING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\"]]",
-                    "selected": "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
-                    "alternatives": [
-                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
-                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"AUX_SEDUCTION\",\"STR_CHRYSSALID_LEGACY\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
-                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
-                      "[\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]",
-                      "[\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\"]",
-                      "[\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\"]",
-                      "[\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\"]",
-                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\"]",
-                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
-                      "[\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_DUMBASS_CBT_CHAMPION\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]]",
-                    "selected": "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
-                    "alternatives": [
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_10\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_01\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_11\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_2\",[\"STR_CBT_TOURNAMENT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_NINJA_ENDURANCE_TRAINING\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\"]]",
-                    "selected": "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
-                      "[\"free\",\"STR_NINJA_WARRIOR\",null,null,[\"STR_NINJA_WARRIOR\"]]",
-                      "[\"free\",\"STR_NINJA_ASSAULT\",null,null,[\"STR_NINJA_ASSAULT\"]]",
-                      "[\"free\",\"STR_NINJA_ASSASSIN\",null,null,[\"STR_NINJA_ASSASSIN\"]]",
-                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
-                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_NINJA_ENDURING\",\"[1,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_NINJA_ENDURING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\"]]",
-                    "selected": "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_GAL\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_ASSASSIN\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_CLONE\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_ASSAULT\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_MEDIC\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_NINJA_PORN\",\"[\\\"lab\\\",null,null,null,[\\\"STR_NINJA_GAL\\\",\\\"STR_NINJA_WARRIOR\\\",\\\"STR_HIDDEN_DESIRES\\\",\\\"STR_GODS_SUMMARY\\\",\\\"STR_NINJA_CLONING\\\",\\\"STR_CAPTAIN_GOLD\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\"]]",
-                    "selected": "[\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                    "alternatives": [
-                      "[\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_CLONING\",\"STR_GODS_SUMMARY\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\"]",
-                      "[\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\"]",
-                      "[\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\"]",
-                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\"]",
-                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]",
-                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\"]",
-                      "[\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_GAL\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_NINJA_GAL\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\"]]",
+                    "key": "[\"\",\"method\",\"STR_MUTON_SOLDIER\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_SOLDIER\"]]",
                     "selected": "[\"lab\",null,null,null,[]]",
                     "alternatives": [
                       "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_RAIDER_BOSS\",null,null,[\"STR_RAIDER_BOSS\"]]",
-                      "[\"free\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
-                      "[\"free\",\"STR_NINJA_SCROLL\",null,null,[\"STR_NINJA_SCROLL\"]]",
-                      "[\"free-protected\",\"STR_NARLOCK_LEADER\",\"STR_NINJA\",null,[\"STR_NINJA\",\"STR_NARLOCK_LEADER\"]]"
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_MARSEC_BODYGUARD\",null,null,[\"STR_MARSEC_BODYGUARD\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_BOSS\",\"STR_NINJA_GAL\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\"]]",
+                    "key": "[\"\",\"method\",\"STR_RAIDER_HUMONGOUS\",\"STR_MUTON\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\"]]",
                     "selected": "[\"lab\",null,null,null,[]]",
                     "alternatives": [
                       "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
-                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"free\",\"STR_SMUGGLER_NEGOTIATOR\",null,null,[\"STR_SMUGGLER_NEGOTIATOR\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",\"STR_RAIDER_BOSS\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
                       "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
                       "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
                       "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_RAIDER_HUMONGOUS\",\"[1,0,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_NINJA_ENDURING\\\",\\\"STR_RAIDER_BOSS\\\",\\\"STR_RAIDER_HUMONGOUS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_1\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_2\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_3\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_4\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_067\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_064\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\"]]",
+                    "selected": "[\"STR_GDX_064\",\"STR_DOCTOR_X_VAMPIRE\"]",
                     "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                      "[\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_RAIDER_BOSS\",\"[\\\"free-protected\\\",\\\"STR_GUILD_LEADER\\\",\\\"STR_PERSUASION\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_GUILD_LEADER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\"]]",
-                    "selected": "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
+                    "key": "[\"\",\"method\",\"STR_GDX_064\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\"]]",
+                    "selected": "[\"free-protected\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]]",
                     "alternatives": [
-                      "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
-                      "[\"STR_GUILD_LEADER\",\"STR_PERSUASION\"]"
+                      "[\"free-protected\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_PERSUASION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SALVAGE\\\",\\\"STR_CEREMONY_DEP\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_COMMUNICATIONS\\\",\\\"STR_NEPOTISM\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_BOOK_OF_SERMONS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\"]]",
-                    "selected": "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064\",\"[\\\"free-protected\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_GDX_064_PREQ\\\",null,[\\\"STR_GDX_064_PREQ\\\",\\\"STR_DOCTOR_X_A40\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\"]]",
+                    "selected": "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]",
                     "alternatives": [
-                      "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SOCIALIZING\",\"STR_NEPOTISM\",\"STR_COMMUNICATIONS\",\"STR_WENCH_OUTFIT\",\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\"]",
-                      "[\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\"]",
-                      "[\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\"]",
-                      "[\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]"
+                      "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_CROWNING_UC\\\",\\\"STR_LOC_GDX_HOUSE_DONE\\\",\\\"STR_BOOK_OF_SORCERY\\\",\\\"STR_FOWLER_SWORD\\\",\\\"STR_HUMANIST_ORIGINS\\\",\\\"STR_BLACK_SUN_CULT\\\",\\\"STR_OCCULAR\\\",\\\"STR_GDX_102\\\",\\\"STR_GDX_103\\\",\\\"STR_GDX_105\\\",\\\"STR_GDX_107\\\",\\\"STR_GDX_108\\\",\\\"STR_GDX_109\\\",\\\"STR_GDX_110\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\"]]",
+                    "selected": "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                    "alternatives": [
+                      "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                      "[\"STR_GDX_110\",\"STR_GDX_109\",\"STR_GDX_108\",\"STR_GDX_107\",\"STR_GDX_105\",\"STR_GDX_103\",\"STR_GDX_102\",\"STR_OCCULAR\",\"STR_BLACK_SUN_CULT\",\"STR_HUMANIST_ORIGINS\",\"STR_FOWLER_SWORD\",\"STR_BOOK_OF_SORCERY\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
+                      "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]",
+                      "[\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\"]",
+                      "[\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\"]",
+                      "[\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\"]",
+                      "[\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\"]",
+                      "[\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\"]",
+                      "[\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\"]",
+                      "[\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\"]",
+                      "[\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\"]",
+                      "[\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_110\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\"]]",
+                    "selected": "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_C65\",\"STR_GDX_071\",null,[\"STR_GDX_071\",\"STR_DOCTOR_X_C65\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_HIRE\",null,null,[\"STR_DOCTOR_X_HIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\"]]",
+                    "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                      "[\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\"]",
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\",\"STR_LFS_002\"]",
+                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_GDX_011\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_GDX_011\",\"STR_LFS_002\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_GDX_011\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_GDX_011\"]]",
+                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                    "alternatives": [
+                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_LINGERIE_SET\",\"[\\\"lab\\\",null,null,null,[\\\"AUX_SEDUCTION\\\",\\\"STR_PARTY_DRESS\\\",\\\"STR_WINE\\\",\\\"STR_GOVT_CORPSE\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_MEIDO_OUTFIT\\\",\\\"STR_BIKINI\\\",\\\"STR_BIKINI_PRODUCTION\\\",\\\"STR_BEASTMEN_TAMING\\\",\\\"STR_BARBED_STOCKINGS\\\",\\\"STR_SENSOVISION\\\",\\\"STR_HIDDEN_DESIRES\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\"]]",
+                    "selected": "[\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]",
+                    "alternatives": [
+                      "[\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"STR_SENSOVISION\",\"STR_BARBED_STOCKINGS\",\"STR_BEASTMEN_TAMING\",\"STR_BIKINI_PRODUCTION\",\"STR_BIKINI\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\",\"STR_SCHOOLING_2\",\"STR_GOVT_CORPSE\",\"STR_WINE\",\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\"]",
+                      "[\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\"]",
+                      "[\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\"]",
+                      "[\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\"]",
+                      "[\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\"]",
+                      "[\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
+                      "[\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\"]",
+                      "[\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\"]",
+                      "[\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\"]",
+                      "[\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\"]",
+                      "[\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]",
+                      "[\"STR_WINE\",\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"AUX_SEDUCTION\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\"]]",
+                    "selected": "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
+                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
+                      "[\"free\",\"STR_ACADEMY_THRALL\",null,null,[\"STR_ACADEMY_THRALL\"]]",
+                      "[\"free\",\"STR_PILLOW_BOOK\",null,null,[\"STR_PILLOW_BOOK\"]]",
+                      "[\"lab\",null,null,null,[\"STR_MOST_COMMON_POWER\",\"STR_LINGERIE\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_CAPTAIN_LAZYSORE_EVENTS_1\",[\"STR_CAPTAIN_LAZYSORE\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_CAPTAIN_LAZYSORE_EVENTS_2\",[\"STR_CAPTAIN_LAZYSORE\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_CAPTAIN_LAZYSORE_EVENTS_3\",[\"STR_CAPTAIN_LAZYSORE\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_BOOKWORM_2\",[\"STR_CAPTAIN_LAZYSORE\",\"STR_CAPTAINS_LOG_01\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_BOOKWORM_3\",[\"STR_CAPTAIN_LAZYSORE\",\"STR_CAPTAINS_LOG_01\"]]",
+                      "[\"free-protected\",\"STR_SOCIALIZING\",\"STR_JACKS_DUNGEON\",null,[\"STR_JACKS_DUNGEON\",\"STR_SOCIALIZING\"]]",
+                      "[\"event\",\"STR_BOOKWORM_WISDOM\",null,\"STR_BOOKWORM_4\",[\"STR_CAPTAIN_LAZYSORE\",\"STR_CAPTAINS_LOG_02\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"AUX_SEDUCTION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_LINGERIE\\\",\\\"STR_SLAVE_MAID\\\",\\\"STR_SLAVE_MANAGER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\"]]",
+                    "selected": "[\"STR_MOST_COMMON_POWER\",\"STR_LINGERIE\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\"]",
+                    "alternatives": [
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_LINGERIE\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\"]",
+                      "[\"STR_SLAVE_MANAGER\",\"STR_SLAVE_MAID\",\"STR_LINGERIE\",\"STR_MOST_COMMON_POWER\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_LINGERIE\",\"STR_SLAVE_MANAGER\",\"STR_SLAVE_MAID\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MAID\",\"STR_LINGERIE\",\"STR_SLAVE_MANAGER\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\",\"STR_LINGERIE\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\",\"STR_LINGERIE\",\"STR_SLAVE_MAID\"]",
+                      "[\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\",\"STR_SLAVE_MAID\",\"STR_LINGERIE\"]",
+                      "[\"STR_LINGERIE\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\"]",
+                      "[\"STR_LINGERIE\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\",\"STR_SLAVE_MAID\"]",
+                      "[\"STR_LINGERIE\",\"STR_SLAVE_MAID\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\"]",
+                      "[\"STR_LINGERIE\",\"STR_SLAVE_MAID\",\"STR_SLAVE_MANAGER\",\"STR_MOST_COMMON_POWER\"]",
+                      "[\"STR_LINGERIE\",\"STR_SLAVE_MANAGER\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MAID\"]",
+                      "[\"STR_LINGERIE\",\"STR_SLAVE_MANAGER\",\"STR_SLAVE_MAID\",\"STR_MOST_COMMON_POWER\"]",
+                      "[\"STR_SLAVE_MAID\",\"STR_MOST_COMMON_POWER\",\"STR_LINGERIE\",\"STR_SLAVE_MANAGER\"]",
+                      "[\"STR_SLAVE_MAID\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\",\"STR_LINGERIE\"]",
+                      "[\"STR_SLAVE_MAID\",\"STR_LINGERIE\",\"STR_MOST_COMMON_POWER\",\"STR_SLAVE_MANAGER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\"]]",
                     "selected": "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
                     "alternatives": [
                       "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
@@ -224271,11 +227297,17 @@ export const directCareerRows = {
                       "[\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\"]",
                       "[\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
                       "[\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]"
+                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\"]",
+                      "[\"STR_RIBBON\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_OLD_EARTH_VOODOO\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_RIBBON\"]",
+                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_RIBBON\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_MUTANT_ABILITIES\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
                     "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
                     "alternatives": [
                       "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
@@ -224287,7 +227319,7 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
+                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
                     "selected": "[\"lab\",null,null,null,[]]",
                     "alternatives": [
                       "[\"lab\",null,null,null,[]]",
@@ -224297,7 +227329,7 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
                     "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
                     "alternatives": [
                       "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
@@ -224311,7 +227343,7 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
                     "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
                     "alternatives": [
                       "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
@@ -224320,12 +227352,33 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
+                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_RAIDER_HUMONGOUS\",\"STR_GDX_067\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_A40\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"AUX_SEDUCTION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
                     "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
                     "alternatives": [
                       "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
                       "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
                       "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   }
                 ],
@@ -224334,6 +227387,137 @@ export const directCareerRows = {
               "map": {
                 "points": [
                   {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_MELON",
+                    "alternatives": [
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
+                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                    "alternatives": [
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
+                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
+                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\",\"[600,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_DAMSEL_VICTIM_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_ORGAN_CARRIER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_EXPERIMENT_VICTIM_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_WANDERER_VICTIM_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_BUGEYE_VICTIM_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_REBEL_FEMALE_TRAITOR_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_REBEL_BUGEYE_TRAITOR_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_RAYNERD_VICTIM_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_MUTANT_ALLIANCE_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_75_MUTANT_ALLIANCE_DA\"]",
+                      "[\"manufacture\",\"STR_OFFERING_TO_PURPLE_BLOOM\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_MUTANT_ALLIANCE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DAMSEL_VICTIM\",\"[6,2,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\"]]\",[]]",
+                    "selected": "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_BOUNTY_HUNTING_CHALLENGE_MA\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_DIVERGING_PATHS\\\",\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\"]]",
+                    "selected": "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                    "alternatives": [
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_ALIEN_ORIGINS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\",\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_DIVERGING_PATHS\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\",\"STR_DIVERGING_PATHS\"]",
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_DIVERGING_PATHS\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_CAPTAINS_RANK_03\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_TROPHIES\\\",\\\"STR_ONE_TROPHY_JACK\\\",\\\"STR_ONE_TROPHY_MA\\\",\\\"STR_ONE_TROPHY_BANK\\\",\\\"STR_GLAMOUR\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\"]]",
+                    "selected": "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                    "alternatives": [
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_TROPHIES\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_BANK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_BANK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_ONE_TROPHY_MA\",\"STR_GLAMOUR\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\",\"STR_ONE_TROPHY_MA\"]",
+                      "[\"STR_TROPHIES\",\"STR_ONE_TROPHY_BANK\",\"STR_ONE_TROPHY_MA\",\"STR_ONE_TROPHY_JACK\",\"STR_GLAMOUR\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ONE_TROPHY_JACK\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\"]]",
+                    "selected": "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]",
+                      "[\"auto\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",null,null,[\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\"]]",
+                      "[\"auto\",\"STR_TROPHY_GAMBLER\",null,null,[\"STR_TROPHY_GAMBLER\"]]",
+                      "[\"auto\",null,null,null,[\"STR_TROPHY_GAMBLER\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_BOUNTY_HUNTING_PRIZE_PIRANHA\",\"STR_BOUNTY_HUNTING_PRIZE_EAGLE\"]]"
+                    ]
+                  },
+                  {
                     "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[300,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
                     "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
                     "alternatives": [
@@ -224371,265 +227555,63 @@ export const directCareerRows = {
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
+                      "STR_RED_PEPPER",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
                     "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\\\",\\\"STR_DUMBASS_CBT_CHAMPION\\\",\\\"STR_GLAMOUR_USE\\\",\\\"STR_MUTANT_SHIELDS\\\",\\\"STR_CHRYSSALID_LEGACY\\\",\\\"AUX_SEDUCTION\\\",\\\"STR_NINJA_ENDURANCE_TRAINING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\"]]",
-                    "selected": "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "[\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
-                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"AUX_SEDUCTION\",\"STR_CHRYSSALID_LEGACY\",\"STR_MUTANT_SHIELDS\",\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
-                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\"]",
-                      "[\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]",
-                      "[\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\"]",
-                      "[\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\"]",
-                      "[\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\"]",
-                      "[\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\"]",
-                      "[\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_GLAMOUR_USE\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]",
-                      "[\"STR_GLAMOUR_USE\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_MUTANT_SHIELDS\",\"STR_CHRYSSALID_LEGACY\",\"AUX_SEDUCTION\",\"STR_NINJA_ENDURANCE_TRAINING\"]"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_DUMBASS_CBT_CHAMPION\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\"]]",
-                    "selected": "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_TROPHY_GAMBLER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_TROPHY_GAMBLER\"]]",
+                    "selected": "STR_RED_PEPPER",
                     "alternatives": [
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_00\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_10\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_01\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_11\",[\"STR_CBT_TOURNAMENT\"]]",
-                      "[\"event\",\"STR_CBT_TOURNAMENT_WIN\",null,\"STR_CBT_TOURNAMENT_2\",[\"STR_CBT_TOURNAMENT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CBT_TOURNAMENT\",\"[\\\"event\\\",\\\"STR_CBT_TOURNAMENT\\\",null,\\\"STR_CBT_TOURNAMENT\\\",[\\\"STR_DUMBASS_MINOTAUR_DEFEATED\\\",\\\"STR_CAPTAINS_LOG_01\\\",\\\"STR_GAMBLING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_CBT_TOURNAMENT_CHALLENGER_NINJA\",\"STR_DUMBASS_CBT_CHAMPION\",\"STR_CBT_TOURNAMENT\"]]",
-                    "selected": "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                    "alternatives": [
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\"]",
-                      "[\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\",\"STR_CAPTAINS_LOG_01\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_GAMBLING\"]",
-                      "[\"STR_CAPTAINS_LOG_01\",\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\"]",
-                      "[\"STR_GAMBLING\",\"STR_DUMBASS_MINOTAUR_DEFEATED\",\"STR_CAPTAINS_LOG_01\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_NINJA_ENDURANCE_TRAINING\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\"]]",
-                    "selected": "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_NINJA_ENDURING\",null,null,[\"STR_NINJA_ENDURING\"]]",
-                      "[\"free\",\"STR_NINJA_WARRIOR\",null,null,[\"STR_NINJA_WARRIOR\"]]",
-                      "[\"free\",\"STR_NINJA_ASSAULT\",null,null,[\"STR_NINJA_ASSAULT\"]]",
-                      "[\"free\",\"STR_NINJA_ASSASSIN\",null,null,[\"STR_NINJA_ASSASSIN\"]]",
-                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
-                      "[\"event\",\"STR_DATING_SAYA\",null,\"STR_DATING_SAYA\",[\"STR_DATING_SAYA\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_NINJA_ENDURING\",\"[1,0,0,[\\\"STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS\\\",\\\"STR_TROPHY_CREDIT_MUTANT_ALLIANCE\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_BOUNTY_HUNTING_C_PASS\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\\\",\\\"STR_TROPHY_CREDIT_JACK\\\",\\\"STR_TROPHY_TARGET_50_JACK\\\",\\\"STR_NINJA_ENDURING\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\"]]",
-                    "selected": "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_NINJA_PORN_WARRIOR\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_GAL\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_ASSASSIN\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_CLONE\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_ASSAULT\"]",
-                      "[\"manufacture\",\"STR_NINJA_PORN_MEDIC\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_NINJA_PORN\",\"[\\\"lab\\\",null,null,null,[\\\"STR_NINJA_GAL\\\",\\\"STR_NINJA_WARRIOR\\\",\\\"STR_HIDDEN_DESIRES\\\",\\\"STR_GODS_SUMMARY\\\",\\\"STR_NINJA_CLONING\\\",\\\"STR_CAPTAIN_GOLD\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\"]]",
-                    "selected": "[\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                    "alternatives": [
-                      "[\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_CLONING\",\"STR_GODS_SUMMARY\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\"]",
-                      "[\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\"]",
-                      "[\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\"]",
-                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\"]",
-                      "[\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\"]",
-                      "[\"STR_CAPTAIN_GOLD\",\"STR_NINJA_GAL\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\"]",
-                      "[\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_HIDDEN_DESIRES\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_HIDDEN_DESIRES\",\"STR_NINJA_WARRIOR\",\"STR_NINJA_GAL\",\"STR_GODS_SUMMARY\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]",
-                      "[\"STR_GODS_SUMMARY\",\"STR_NINJA_WARRIOR\",\"STR_HIDDEN_DESIRES\",\"STR_NINJA_GAL\",\"STR_NINJA_CLONING\",\"STR_CAPTAIN_GOLD\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_NINJA_GAL\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_RAIDER_BOSS\",null,null,[\"STR_RAIDER_BOSS\"]]",
-                      "[\"free\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
-                      "[\"free\",\"STR_NINJA_SCROLL\",null,null,[\"STR_NINJA_SCROLL\"]]",
-                      "[\"free-protected\",\"STR_NARLOCK_LEADER\",\"STR_NINJA\",null,[\"STR_NINJA\",\"STR_NARLOCK_LEADER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_BOSS\",\"STR_NINJA_GAL\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
-                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]",
-                      "[\"free\",\"STR_SMUGGLER_NEGOTIATOR\",null,null,[\"STR_SMUGGLER_NEGOTIATOR\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",\"STR_RAIDER_BOSS\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_RAIDER_BOSS\",\"[\\\"free-protected\\\",\\\"STR_GUILD_LEADER\\\",\\\"STR_PERSUASION\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_GUILD_LEADER\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\"]]",
-                    "selected": "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
-                    "alternatives": [
-                      "[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]",
-                      "[\"STR_GUILD_LEADER\",\"STR_PERSUASION\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_PERSUASION\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SALVAGE\\\",\\\"STR_CEREMONY_DEP\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_COMMUNICATIONS\\\",\\\"STR_NEPOTISM\\\",\\\"STR_SOCIALIZING\\\",\\\"STR_BOOK_OF_SERMONS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\"]]",
-                    "selected": "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                    "alternatives": [
-                      "[\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SOCIALIZING\",\"STR_NEPOTISM\",\"STR_COMMUNICATIONS\",\"STR_WENCH_OUTFIT\",\"STR_MOST_COMMON_POWER\",\"STR_CEREMONY_DEP\",\"STR_SALVAGE\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\"]",
-                      "[\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\"]",
-                      "[\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\"]",
-                      "[\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\"]",
-                      "[\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\"]",
-                      "[\"STR_BOOK_OF_SERMONS\",\"STR_SALVAGE\",\"STR_CEREMONY_DEP\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\"]",
-                      "[\"STR_CEREMONY_DEP\",\"STR_SALVAGE\",\"STR_MOST_COMMON_POWER\",\"STR_WENCH_OUTFIT\",\"STR_COMMUNICATIONS\",\"STR_NEPOTISM\",\"STR_SOCIALIZING\",\"STR_BOOK_OF_SERMONS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_MOST_COMMON_POWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_OLD_EARTH_VOODOO\\\",\\\"STR_MUTANT_ABILITIES\\\",\\\"STR_HUMANS\\\",\\\"STR_PARTY_DEP\\\",\\\"STR_YOUNG_UBER_RECRUITMENT\\\",\\\"STR_RIBBON\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\"]]",
-                    "selected": "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                    "alternatives": [
-                      "[\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_RIBBON\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_PARTY_DEP\",\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\"]",
-                      "[\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\"]",
-                      "[\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\"]",
-                      "[\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\"]",
-                      "[\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\"]",
-                      "[\"STR_RIBBON\",\"STR_OLD_EARTH_VOODOO\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\"]",
-                      "[\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_HUMANS\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_HUMANS\",\"STR_MUTANT_ABILITIES\",\"STR_OLD_EARTH_VOODOO\",\"STR_PARTY_DEP\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]",
-                      "[\"STR_PARTY_DEP\",\"STR_MUTANT_ABILITIES\",\"STR_HUMANS\",\"STR_OLD_EARTH_VOODOO\",\"STR_YOUNG_UBER_RECRUITMENT\",\"STR_RIBBON\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_RIBBON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SURVIVAL\\\",\\\"STR_GLAMOUR\\\",\\\"STR_MUTANT_BLESSINGS\\\"]]\",[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\"]]",
-                    "selected": "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
-                    "alternatives": [
-                      "[\"STR_SURVIVAL\",\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\",\"STR_SURVIVAL\"]",
-                      "[\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\",\"STR_GLAMOUR\"]",
-                      "[\"STR_GLAMOUR\",\"STR_SURVIVAL\",\"STR_MUTANT_BLESSINGS\"]",
-                      "[\"STR_GLAMOUR\",\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\"]",
-                      "[\"STR_MUTANT_BLESSINGS\",\"STR_SURVIVAL\",\"STR_GLAMOUR\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_MUTANT_BLESSINGS\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_1\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_2\",[\"STR_CAPTAIN_GREEN\"]]",
-                      "[\"event\",\"STR_GREEN_PRAYERS\",null,\"STR_CAPTAIN_GREEN_EVENTS_3\",[\"STR_CAPTAIN_GREEN\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_GREEN\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_GREEN_UP\",null,null,[\"STR_CAPTAIN_GREEN_UP\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY\",null,null,[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_LAZYSORE\",null,null,[\"STR_CAPTAIN_LAZYSORE\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB\",null,null,[\"STR_CAPTAIN_SOREDUMB\"]]",
-                      "[\"auto\",\"STR_CODEX_GREEN_AWAKENED\",null,null,[\"STR_CODEX_GREEN_AWAKENED\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_SOREDUMB\",null,[\"STR_BOUNTY_HUNTING_CHALLENGE_MA\",\"STR_BOUNTY_HUNTING_CHALLENGE\",\"STR_BOUNTY_HUNTING_C_PASS\",\"STR_BOUNTY_HUNTING_C_PASS_PREQ\",\"STR_ONE_TROPHY_JACK\",\"STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER\",\"STR_SUPER_SEXY_MARTIAL_DANCE\",\"STR_NINJA_ENDURANCE_TRAINING\",\"STR_NINJA_ENDURING\",\"STR_NINJA_PORN\",\"STR_NINJA_GAL\",\"STR_RAIDER_BOSS\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_CAPTAIN_GREEN\",\"STR_CAPTAIN_SOREDUMB\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_RULER\",null,null,[\"STR_CAPTAIN_RULER\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_SOREDUMB_UP\",null,null,[\"STR_CAPTAIN_SOREDUMB_UP\"]]"
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
                     ]
                   }
                 ],
@@ -225293,20 +228275,33 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_TROPHY_GAMBLER": {
-            "tries": 1,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 2,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "필요 실물 확보 미해결: STR_TROPHY_GAMBLER ×1",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
               "필요 실물 확보 미해결: STR_TROPHY_GAMBLER ×1"
             ],
-            "reason": "필요 실물 확보 미해결: STR_TROPHY_GAMBLER ×1",
+            "reason": "부분 목표 진행",
             "errors": [
-              "필요 실물 확보 미해결: STR_TROPHY_GAMBLER ×1"
+              "부분 목표 진행",
+              "externalInputs: forbidden-new-action:externalInputs",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_LOOTBOX_SUPPLIES",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_SUPPLIES",
+              "필요 실물 확보 미해결: STR_TROPHY_GAMBLER ×1",
+              "자금 확보 미해결: 25000",
+              "자금 확보 미해결: 27800",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_SUPPLIES"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -225315,15 +228310,175 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -225333,15 +228488,175 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",0],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[]]",
+                    "selected": "STR_RED_PEPPER",
+                    "alternatives": [
+                      "STR_RED_PEPPER",
+                      "STR_MELON",
+                      "STR_EGGPLANT",
+                      "STR_BANANAS",
+                      "STR_PUMPKIN",
+                      "STR_GRAPES",
+                      "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_MELON\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_MELON\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_EGGPLANT\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_BANANAS\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_BANANAS\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PUMPKIN\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_PUMPKIN\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_RED_PEPPER\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_RED_PEPPER\\\"]]\",[]]",
+                    "selected": "purchase",
+                    "alternatives": [
+                      "purchase",
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-material\",\"STR_TROPHY_GAMBLER\",\"[\\\"STR_TROPHY_GAMBLER\\\",1,0,[[\\\"STR_GLAMOUR\\\",37],[\\\"STR_MELON\\\",0],[\\\"STR_EGGPLANT\\\",0],[\\\"STR_BANANAS\\\",0],[\\\"STR_PUMPKIN\\\",0],[\\\"STR_RED_PEPPER\\\",7],[\\\"STR_GRAPES\\\",0],[\\\"STR_ORANGE\\\",0]],[\\\"STR_TROPHY_GAMBLER\\\"]]\",[]]",
                     "selected": "STR_MELON",
                     "alternatives": [
                       "STR_MELON",
                       "STR_EGGPLANT",
                       "STR_BANANAS",
                       "STR_PUMPKIN",
-                      "STR_RED_PEPPER",
                       "STR_GRAPES",
                       "STR_ORANGE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_GRAPES\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_ORANGE\",\"[7,1,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SUPPLIES_EX\"]",
+                      "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[\"STR_LOOTBOX_SUPPLIES\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_TROPHY_CREDIT_JACK\",\"[1,2,0,[\\\"STR_TROPHY_GAMBLER\\\",\\\"STR_ORANGE\\\",\\\"STR_TROPHY_CREDIT_JACK\\\"]]\",[]]",
+                    "selected": "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_50_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_HITAYATE_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_GOLDEN_CREDIT_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_SPY_PISTOL_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_NARLOCK_SCEPTER_BOUNTY\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_150_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_200_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_TROPHY_TARGET_800_JACK_DA\"]",
+                      "[\"manufacture\",\"STR_SELL_DR_X_TO_JACK\"]",
+                      "[\"manufacture\",\"STR_BOUNTY_HUNTING_DONATION_JACK\"]"
                     ]
                   }
                 ],
@@ -225353,9 +228668,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_NINJA_GAL": {
-            "tries": 1,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 2,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -225385,9 +228700,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_NINJA_WARRIOR": {
-            "tries": 1,
-            "lastBase": 802,
-            "stateSignature": "c5551ef233cc9469a82e197bf80c5f191b5f0ee6900268d590410c1e42ff650e",
+            "tries": 2,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -225751,33 +229066,87 @@ export const directCareerRows = {
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
+          },
+          "stock:STR_LOOTBOX_SUPPLIES": {
+            "tries": 1,
+            "lastBase": 804,
+            "stateSignature": "0ed6641f8d1e9995d52358009df31671c23f001f0e537acf6402f9508a0feffd",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SUPPLIES ×1",
+            "strictErrors": [
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "필요 실물 확보 미해결: STR_LOOTBOX_SUPPLIES ×1"
+            ],
+            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SUPPLIES ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_LOOTBOX_SUPPLIES ×1",
+              "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "finish"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SUPPLIES\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SUPPLIES\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "finish"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 4
           }
         },
         "rootAnalysis": [
           {
-            "target": "STR_PERSUASION",
-            "affectedCount": 9,
+            "target": "stock:STR_LOOTBOX_BIG",
+            "affectedCount": 29,
             "rootCandidates": [
-              "stock:STR_BOOK_OF_SERMONS",
-              "stock:STR_MUTANT_BLESSINGS",
-              "event:STR_JACKLAZY_MAN_OF_THE_CLOTH",
-              "event:STR_BLESSINGS",
-              "stock:STR_CIVILIAN_TRIBAL",
-              "stock:STR_LIZARDMAN_STATUE",
-              "stock:STR_SLAVE_SKILLED"
+              "stock:STR_LOOTBOX_BIG"
             ],
-            "closedGates": [
-              "STR_CAPTAIN_DUMBASS",
-              "STR_CAPTAIN_LAZYASS",
-              "STR_CAPTAIN_SOREASS"
+            "closedGates": [],
+            "unindexed": []
+          },
+          {
+            "target": "STR_LOOTBOX_BIG",
+            "affectedCount": 29,
+            "rootCandidates": [
+              "stock:STR_LOOTBOX_BIG"
             ],
-            "unindexed": [
-              "STR_BOOK_OF_SERMONS"
-            ]
+            "closedGates": [],
+            "unindexed": []
           },
           {
             "target": "STR_CONTACT_SHIP_JUNKYARD",
-            "affectedCount": 6,
+            "affectedCount": 21,
             "rootCandidates": [
               "stock:STR_NECROPLANE_PARTS",
               "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
@@ -225790,7 +229159,7 @@ export const directCareerRows = {
           },
           {
             "target": "STR_NECROPLANE_PARTS",
-            "affectedCount": 6,
+            "affectedCount": 21,
             "rootCandidates": [
               "stock:STR_NECROPLANE_PARTS",
               "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
@@ -225803,7 +229172,7 @@ export const directCareerRows = {
           },
           {
             "target": "STR_NECROPLANE_PARTS_RECYCLING",
-            "affectedCount": 6,
+            "affectedCount": 21,
             "rootCandidates": [
               "stock:STR_NECROPLANE_PARTS",
               "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
@@ -225815,8 +229184,67 @@ export const directCareerRows = {
             "unindexed": []
           },
           {
+            "target": "stock:STR_NECROPLANE_PARTS",
+            "affectedCount": 20,
+            "rootCandidates": [
+              "stock:STR_NECROPLANE_PARTS",
+              "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
+              "stock:STR_LOOTBOX_SCAVENGING_ANTARCTICA",
+              "stock:STR_LOOTBOX_SCAVENGING_SIBERIA",
+              "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE"
+            ],
+            "closedGates": [],
+            "unindexed": []
+          },
+          {
+            "target": "stock:STR_TROPHY_GAMBLER",
+            "affectedCount": 19,
+            "rootCandidates": [
+              "stock:STR_TROPHY_GAMBLER",
+              "stock:STR_MELON",
+              "stock:STR_EGGPLANT",
+              "stock:STR_BANANAS",
+              "stock:STR_PUMPKIN",
+              "stock:STR_RED_PEPPER",
+              "stock:STR_GRAPES",
+              "stock:STR_ORANGE",
+              "stock:STR_TROPHY_CREDIT_JACK",
+              "stock:STR_LOOTBOX_EXPEDITION",
+              "stock:STR_LOOTBOX_SUPPLIES",
+              "event:STR_DUMBASS_SPONSORS"
+            ],
+            "closedGates": [
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_LAZYASS"
+            ],
+            "unindexed": []
+          },
+          {
+            "target": "STR_TROPHY_GAMBLER",
+            "affectedCount": 19,
+            "rootCandidates": [
+              "stock:STR_TROPHY_GAMBLER",
+              "stock:STR_MELON",
+              "stock:STR_EGGPLANT",
+              "stock:STR_BANANAS",
+              "stock:STR_PUMPKIN",
+              "stock:STR_RED_PEPPER",
+              "stock:STR_GRAPES",
+              "stock:STR_ORANGE",
+              "stock:STR_TROPHY_CREDIT_JACK",
+              "stock:STR_LOOTBOX_EXPEDITION",
+              "stock:STR_LOOTBOX_SUPPLIES",
+              "event:STR_DUMBASS_SPONSORS"
+            ],
+            "closedGates": [
+              "STR_CAPTAIN_DUMBASS",
+              "STR_CAPTAIN_LAZYASS"
+            ],
+            "unindexed": []
+          },
+          {
             "target": "STR_PIRATE_AIRFORCE",
-            "affectedCount": 6,
+            "affectedCount": 17,
             "rootCandidates": [
               "stock:STR_NECROPLANE_PARTS",
               "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
@@ -225827,27 +229255,8 @@ export const directCareerRows = {
             "unindexed": []
           },
           {
-            "target": "STR_TINKERING",
-            "affectedCount": 6,
-            "rootCandidates": [
-              "STR_TINKERING"
-            ],
-            "closedGates": [],
-            "unindexed": []
-          },
-          {
-            "target": "STR_EXOSUITS",
-            "affectedCount": 5,
-            "rootCandidates": [
-              "STR_PBA_TRAINING",
-              "STR_TINKERING"
-            ],
-            "closedGates": [],
-            "unindexed": []
-          },
-          {
             "target": "STR_TIGERSHARK_INTERCEPTOR",
-            "affectedCount": 5,
+            "affectedCount": 17,
             "rootCandidates": [
               "stock:STR_NECROPLANE_PARTS",
               "stock:STR_LOOTBOX_SCAVENGING_ARCTIC",
@@ -225856,33 +229265,6 @@ export const directCareerRows = {
               "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE"
             ],
             "closedGates": [],
-            "unindexed": []
-          },
-          {
-            "target": "stock:STR_LOOTBOX_BIG",
-            "affectedCount": 4,
-            "rootCandidates": [
-              "stock:STR_LOOTBOX_BIG"
-            ],
-            "closedGates": [],
-            "unindexed": []
-          },
-          {
-            "target": "stock:STR_MUTANT_BLESSINGS",
-            "affectedCount": 4,
-            "rootCandidates": [
-              "stock:STR_MUTANT_BLESSINGS",
-              "event:STR_JACKLAZY_MAN_OF_THE_CLOTH",
-              "event:STR_BLESSINGS",
-              "stock:STR_CIVILIAN_TRIBAL",
-              "stock:STR_LIZARDMAN_STATUE",
-              "stock:STR_SLAVE_SKILLED"
-            ],
-            "closedGates": [
-              "STR_CAPTAIN_DUMBASS",
-              "STR_CAPTAIN_LAZYASS",
-              "STR_CAPTAIN_SOREASS"
-            ],
             "unindexed": []
           }
         ]
