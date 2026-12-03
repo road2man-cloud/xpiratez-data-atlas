@@ -1,0 +1,526 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_STITCH.glb",
+      "sha": "1f4f090a60239db2cdfda4f47a4de3e39b948e44",
+      "sourceSha": "7eaf4ef44bb398326a38a56ec0bd9519f7c41cd5",
+      "bytes": 54372,
+      "triangles": 276,
+      "firstPrimitiveVertices": 282
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_STITCH_CLOTHED.glb",
+      "sha": "970f41ca14c2e7a300b9538b6d600f8b0f3ec479",
+      "sourceSha": "86eb1e23ccb2d35f46d9f95bc55af23585dd59b7",
+      "bytes": 203744,
+      "triangles": 2116,
+      "firstPrimitiveVertices": 328
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2114_HAIR_ROOT_STITCH_CLOTHED.glb",
+      "sha": "aef907f246df3d7fbd75d4757ceb0cf33e0eb300",
+      "sourceSha": "9c9b42fe92c50c29d083f850f8214d57c0dbfe5b",
+      "bytes": 201096,
+      "triangles": 2114,
+      "firstPrimitiveVertices": 328
+    }
+  ],
+  "sourceCommit": "c64f6999709c28cc72de8323b1f97c0764f989b3",
+  "method": "Identify two closed five-edge trimmed hair boundary loops on scalp triangles. Reconstruct scalp annuli by constrained ear triangulation; remove scalp beneath the roots. Split adjacent face 193 where the first loop touches the shared edge. Create scalp attribute records at exact hair vertex coordinates, interpolate scalp UV/color/normal and preserve rigid Head weights. Preserve all previous vertex records, hair faces, hands and garments. Geometric adjacency measured with position tolerance 1e-7; keep separate vertex records for UV and hard-normal seams.",
+  "loops": [
+    {
+      "sourceScalpFace": 192,
+      "hairVertices": [
+        255,
+        256,
+        265,
+        266,
+        257
+      ],
+      "newScalpVertices": [
+        272,
+        273,
+        274,
+        275,
+        276
+      ],
+      "removedScalpAreaFraction": 0.10262367531990524,
+      "adjacentFaceSplit": 193
+    },
+    {
+      "sourceScalpFace": 202,
+      "hairVertices": [
+        252,
+        253,
+        259,
+        260,
+        254
+      ],
+      "newScalpVertices": [
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "removedScalpAreaFraction": 0.02077607919179307
+    }
+  ],
+  "stitchedGeometricEdges": 10,
+  "stitchedLoops": 2,
+  "loopEdgeIncidenceBefore": 1,
+  "loopEdgeIncidenceAfter": 2,
+  "oppositeWindingEdges": 10,
+  "loopEdges": [
+    {
+      "a": 255,
+      "b": 256,
+      "scalpSourceFace": 192,
+      "hairSourceFace": 218,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 256,
+      "b": 265,
+      "scalpSourceFace": 192,
+      "hairSourceFace": 246,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 265,
+      "b": 266,
+      "scalpSourceFace": 192,
+      "hairSourceFace": 244,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 266,
+      "b": 257,
+      "scalpSourceFace": 192,
+      "hairSourceFace": 249,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 257,
+      "b": 255,
+      "scalpSourceFace": 192,
+      "hairSourceFace": 222,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 252,
+      "b": 253,
+      "scalpSourceFace": 202,
+      "hairSourceFace": 208,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 253,
+      "b": 259,
+      "scalpSourceFace": 202,
+      "hairSourceFace": 226,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 259,
+      "b": 260,
+      "scalpSourceFace": 202,
+      "hairSourceFace": 223,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 260,
+      "b": 254,
+      "scalpSourceFace": 202,
+      "hairSourceFace": 228,
+      "incidence": 2,
+      "oppositeWinding": true
+    },
+    {
+      "a": 254,
+      "b": 252,
+      "scalpSourceFace": 202,
+      "hairSourceFace": 212,
+      "incidence": 2,
+      "oppositeWinding": true
+    }
+  ],
+  "initialCrossings": 0,
+  "remainingCrossings": 0,
+  "remainingPairs": [],
+  "minimumTriangleArea": 0.00002966005468173119,
+  "addedTriangles": 14,
+  "addedAttributeSeamVertices": 10,
+  "replacementTriangles": {
+    "192": [
+      [
+        152,
+        275,
+        274
+      ],
+      [
+        151,
+        152,
+        274
+      ],
+      [
+        151,
+        274,
+        273
+      ],
+      [
+        151,
+        273,
+        272
+      ],
+      [
+        151,
+        272,
+        276
+      ],
+      [
+        276,
+        275,
+        168
+      ],
+      [
+        276,
+        168,
+        151
+      ]
+    ],
+    "193": [
+      [
+        152,
+        135,
+        275
+      ],
+      [
+        275,
+        135,
+        168
+      ]
+    ],
+    "202": [
+      [
+        167,
+        151,
+        278
+      ],
+      [
+        167,
+        278,
+        277
+      ],
+      [
+        167,
+        277,
+        281
+      ],
+      [
+        279,
+        278,
+        151
+      ],
+      [
+        280,
+        279,
+        151
+      ],
+      [
+        280,
+        151,
+        174
+      ],
+      [
+        281,
+        280,
+        174
+      ],
+      [
+        281,
+        174,
+        167
+      ]
+    ]
+  },
+  "newVertices": [
+    {
+      "index": 272,
+      "hairVertex": 255,
+      "sourceFace": 192,
+      "sourceVertices": [
+        152,
+        168,
+        151
+      ],
+      "barycentric": [
+        0.1910694512921659,
+        0.4309201101373111,
+        0.3780104385705231
+      ]
+    },
+    {
+      "index": 273,
+      "hairVertex": 256,
+      "sourceFace": 192,
+      "sourceVertices": [
+        152,
+        168,
+        151
+      ],
+      "barycentric": [
+        0.1928250658507149,
+        0.30841848603614774,
+        0.49875644811313735
+      ]
+    },
+    {
+      "index": 274,
+      "hairVertex": 265,
+      "sourceFace": 192,
+      "sourceVertices": [
+        152,
+        168,
+        151
+      ],
+      "barycentric": [
+        0.2964299808564917,
+        0.25484064585014315,
+        0.4487293732933652
+      ]
+    },
+    {
+      "index": 275,
+      "hairVertex": 266,
+      "sourceFace": 192,
+      "sourceVertices": [
+        152,
+        168,
+        151
+      ],
+      "barycentric": [
+        0.386882741396537,
+        0.613117258603463,
+        0
+      ]
+    },
+    {
+      "index": 276,
+      "hairVertex": 257,
+      "sourceFace": 192,
+      "sourceVertices": [
+        152,
+        168,
+        151
+      ],
+      "barycentric": [
+        0.2811738128498149,
+        0.7003994567420914,
+        0.01842673040809373
+      ]
+    },
+    {
+      "index": 277,
+      "hairVertex": 252,
+      "sourceFace": 202,
+      "sourceVertices": [
+        167,
+        151,
+        174
+      ],
+      "barycentric": [
+        0.31128411924703303,
+        0.3030373616238073,
+        0.3856785191291596
+      ]
+    },
+    {
+      "index": 278,
+      "hairVertex": 253,
+      "sourceFace": 202,
+      "sourceVertices": [
+        167,
+        151,
+        174
+      ],
+      "barycentric": [
+        0.31618756115249014,
+        0.36663723285608524,
+        0.3171752059914247
+      ]
+    },
+    {
+      "index": 279,
+      "hairVertex": 259,
+      "sourceFace": 202,
+      "sourceVertices": [
+        167,
+        151,
+        174
+      ],
+      "barycentric": [
+        0.2534950682588764,
+        0.40567691005588336,
+        0.34082802168524023
+      ]
+    },
+    {
+      "index": 280,
+      "hairVertex": 260,
+      "sourceFace": 202,
+      "sourceVertices": [
+        167,
+        151,
+        174
+      ],
+      "barycentric": [
+        0.2114835509541424,
+        0.26404557210550733,
+        0.5244708769403503
+      ]
+    },
+    {
+      "index": 281,
+      "hairVertex": 254,
+      "sourceFace": 202,
+      "sourceVertices": [
+        167,
+        151,
+        174
+      ],
+      "barycentric": [
+        0.2654562789943948,
+        0.2440442942109746,
+        0.4904994267946307
+      ]
+    }
+  ],
+  "projectionReference": "HAIR_ROOT_SURFACE",
+  "projectionGrid": [
+    256,
+    256
+  ],
+  "projectionPixelsPerModelUnit": 400,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "faceOwnerPixelsLost": 0,
+      "depthChangedPixelsAbove1e6Inverse": 0,
+      "maxRecordedDepthDelta": 0
+    }
+  ],
+  "depthComparisonTolerance": 0.000001,
+  "minimumIoUAgainstSurface": 1,
+  "skinJointCount": 63,
+  "skinAnalysis": {
+    "sourceHead": "7eaf4ef44bb398326a38a56ec0bd9519f7c41cd5",
+    "sourceV27": "9c9b42fe92c50c29d083f850f8214d57c0dbfe5b",
+    "headWeightGroups": {
+      "Head:1": 246,
+      "Neck:1": 17,
+      "Neck:0.65,Head:0.35": 9
+    },
+    "sourceHeadCoincidentGroups": 186,
+    "sourceHeadCoincidentWeightMismatches": 0,
+    "sourceV27PrimitiveCoincidentWeightMismatches": [
+      0,
+      0
+    ],
+    "hairAndScalpRigidJoint": 12,
+    "hairAndScalpRigidJointName": "Head",
+    "newScalpVertexWeight": 1,
+    "sourceV27ExactNeckToGarmentVertexPairs": 19,
+    "sourceV27ExactNeckPairJoint": 7,
+    "sourceV27ExactNeckPairWeightMismatches": 0,
+    "conclusion": "Identical position and identical single-joint weight imply identical transformed position under the same joint skinning matrix; no weight correction necessary on targeted root seams. The 19 exact neck pairs also share the Neck joint. No actual animation clip or pose test."
+  },
+  "matchedHeadSourceVertexRecordsInEachBody": 272,
+  "unchangedHandTrianglesEach": 80,
+  "unchangedGarmentTriangles": {
+    "V25": 1760,
+    "V27": 1758
+  },
+  "retainedSourceVertexRecordsUnchanged": true,
+  "sharedPositionTopology": true,
+  "attributeIndexWelded": false,
+  "preferredReplacement": false,
+  "preferredModel": "HAIR_PATCH_BALANCED",
+  "fullBodyCrossingsTested": false,
+  "animationTested": false,
+  "texturedRenderTestedForThisVariant": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Two targeted hair root loops are connected in position-welded topology; stored indices are deliberately split for scalp/hair UV and normal attributes. This is not a complete head watertight or manifold certificate.",
+    "Other boundary components, including the pre-existing scalp/hair overlap and eye geometry, were not modified.",
+    "Proper noncoplanar crossings are zero under existing epsilon; coplanar overlaps and arbitrary boundary contacts are outside this metric.",
+    "Projection is static untextured; depth comparison threshold 1e-6. No new textured, full-body, native S2 or animated rendering.",
+    "V27 is 2114 triangles, 14 over preferred budget; keep this experimental and preserve 2100-triangle SURFACE and BALANCED."
+  ]
+}
