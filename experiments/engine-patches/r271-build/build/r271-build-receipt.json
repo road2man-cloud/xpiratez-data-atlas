@@ -1,0 +1,18 @@
+﻿{
+    "version":  "R271",
+    "parentExeSHA256":  "AF49A462AD75DEE7EC8322BC96340AB317CD8455CB5B90F48975F6A72CD1B7F8",
+    "parentArchiveSHA256":  "3EAA45FE509A60467F096A1E52503C2397EE83A9273C02A6B095FF449D3C2778",
+    "archiveSHA256":  "E8B0C65E44AC54D0666E8174D1201310ABFE22E2B48939007FA0DE0AF4D1DF6A",
+    "exeSHA256":  "08ED0BF5826409D802A68180A012ABA489260C3064CCF338E96CC024C09B8B25",
+    "exeBytes":  28233851,
+    "members":  413,
+    "unchangedMembers":  409,
+    "changedMembers":  [
+                           "main.cpp.obj",
+                           "PurchaseState.cpp.obj",
+                           "SellState.cpp.obj",
+                           "TransferItemsState.cpp.obj"
+                       ],
+    "build":  "PASS",
+    "runtimeUI":  "NOT_TESTED"
+}
