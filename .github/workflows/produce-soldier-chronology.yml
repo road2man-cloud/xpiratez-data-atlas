@@ -112,8 +112,8 @@ jobs:
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
-          const visited=new Map();
-          const seenAt=(key,base)=>visited.get(key)===base;
+          const visited=new Map(),batchTries=new Map();
+          const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
           const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
@@ -189,13 +189,13 @@ jobs:
             {maxAttempts:300,maxVisits:1000,maxDepth:32,maxMethods:18,maxChoiceRetries:2,maxDependencyOrders:10},
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
-          while(processed<maxTargets&&Date.now()-started<maxBatchMs){
+          while(batchTries.size<maxTargets&&processed<maxTargets*2&&Date.now()-started<maxBatchMs){
             const base=session.actionCount(),initial=session.current(),groups=blockerGroups(initial),beforeScore=score(initial);
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
             const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
             const stateTries=k=>attempts[k]?.lastBase===base?(attempts[k]?.stateTries||0):0;
-            const fair=(a,b)=>stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
+            const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             const direct=pending.filter(id=>nominalSet.has(id)).sort(fair);
             const general=pending.sort(fair);
             const common=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.affected.length>=2))
@@ -206,13 +206,13 @@ jobs:
             // Prefer a prerequisite shared by actual unresolved endgame goals.
             const urgent=new Set(unresolved.flatMap(id=>missing(initial,id)));
             const urgency=g=>g.affected.filter(id=>goalSet.has(id)).length;
-            common.sort((a,b)=>stateTries(a.key)-stateTries(b.key)||urgency(b)-urgency(a)||Number(urgent.has(b.id))-Number(urgent.has(a.id))||b.affected.length-a.affected.length);
-            direct.sort((a,b)=>stateTries(a)-stateTries(b)||Number(urgent.has(b))-Number(urgent.has(a))||fair(a,b));
+            common.sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||urgency(b)-urgency(a)||Number(urgent.has(b.id))-Number(urgent.has(a.id))||b.affected.length-a.affected.length);
+            direct.sort((a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(urgent.has(b))-Number(urgent.has(a))||fair(a,b));
             const researchTask=id=>id?{key:id,id,stock:false,affected:groups.get(id)?.affected||[]}:null;
             const task=(lane===0?common[0]:lane===1?researchTask(direct[0]):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
-            visited.set(targetKey,base);processed++;
+            visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
             const previous=attempts[targetKey]||{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
@@ -221,7 +221,7 @@ jobs:
             // indexed mission, item and month gates again on each append.
             const mapStep=step=>step?.type==='externalInputs'&&!!step.mapLootEvidence&&step.assumption===true&&!(step.functions||[]).length&&Number(step.funds||0)===0&&Object.keys(step.items||{}).length===1;
             const mapEvidenceKey=step=>JSON.stringify(['item','terrain','block','deployment','mission','script','month'].map(k=>step.mapLootEvidence?.[k]));
-            const guard=step=>{
+            const guard=(step,{salvage=false}={})=>{
               if(!allowed.has(step?.type)){
                 if(!mapStep(step))return 'forbidden-new-action:'+String(step?.type||'missing');
                 if(indexedFiniteSupply(data,step.mapLootEvidence.item))return 'finite-supply-map-recovery-forbidden';
@@ -229,7 +229,7 @@ jobs:
                 if(session.history().some(x=>mapStep(x.step)&&mapEvidenceKey(x.step)===mapEvidenceKey(step)))return 'same-map-placement-month-already-claimed';
               }
               if(session.actionCount()-base>=maxAppend)return 'extension-action-limit';
-              if(Date.now()-started>=maxBatchMs)return 'batch-deadline';
+              if(!salvage&&Date.now()-started>=maxBatchMs)return 'batch-deadline';
               return null;
             };
             // Reject unsupported specimen/funds/function injections at the
@@ -250,20 +250,23 @@ jobs:
               if(lost(w).some(id=>!closed.has(id)))return 'unexplained-active-research-loss';
               return null;
             };
-            let result,reason='no-safe-progress',accepted=false;
+            let result,reason='no-safe-progress',accepted=false;const candidateHistories=[];
             try{
               const tier=retryTiers[Math.min(stateTries(targetKey),retryTiers.length-1)];
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:future,preferOpen:nominal,completionIssue:issue};
               const plan=opts=>task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               result=plan({...options,requireAcquiredSpecimens:true});
+              candidateHistories.push(result.history||[]);
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
               // rejected by the append guard in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test(String(result.reason||'')))){
+              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))){
                 rollback();
                 const fallback=plan({...options,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,180),maxVisits:Math.min(tier.maxVisits,600),maxChoiceRetries:1});
-                if(fallback.kind==='conditional-replayed'||(fallback.history?.length||0)>(result.history?.length||0))result=fallback;
-                else rollback();
+                candidateHistories.push(fallback.history||[]);
+                // Keep the live session paired with the fallback result. Both
+                // candidates are independently replayed below if it fails.
+                result=fallback;
               }
               const issueNow=issue();
               accepted=result.kind==='conditional-replayed'&&(task.stock?Number(session.current().items?.[target]||0)>Number(initial.items?.[target]||0)&&Number(session.current().items?.[target]||0)>=(task.count||1):active(session.current(),target))&&!issueNow&&improves(score(session.current()),beforeScore);
@@ -272,17 +275,25 @@ jobs:
               // than the longest failed history or an unsettled award.
               if(!accepted){
                 rollback();
-                let best=base,bestScore=beforeScore;
-                const partial=(result.history||[]).slice(base,base+maxAppend);
-                for(const entry of partial){
-                  if(guard(entry.step)||!session.append(entry.step).ok)break;
-                  if(!issue()){
-                    const s=score(session.current());
-                    if(improves(s,bestScore)){best=session.actionCount();bestScore=s;}
+                let best=[],bestScore=beforeScore;
+                for(const candidate of candidateHistories){
+                  rollback();
+                  const partial=candidate.slice(base,base+maxAppend);
+                  for(const [i,entry] of partial.entries()){
+                    if(guard(entry.step,{salvage:true})||!session.append(entry.step).ok)break;
+                    if(!issue()){
+                      const s=score(session.current());
+                      if(improves(s,bestScore)){best=partial.slice(0,i+1).map(x=>x.step);bestScore=s;}
+                    }
                   }
                 }
-                rollback(best);
-                accepted=best>base&&!issue();
+                rollback();
+                // Bounded settlement of already produced candidates remains
+                // possible after the exploration deadline; all original guards
+                // and engine admission still apply.
+                let restored=true;
+                for(const step of best){if(guard(step,{salvage:true})||!session.append(step).ok){restored=false;break;}}
+                accepted=restored&&best.length>0&&!issue()&&improves(score(session.current()),beforeScore);
                 if(accepted)reason='replayed-partial-goal-progress';
               }
             }catch(e){reason=String(e?.message||e);rollback();}
@@ -307,7 +318,7 @@ jobs:
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
-          console.log(JSON.stringify({ALT4:session.actionCount(),processed,successfulExtensions:successes,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
+          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,successfulExtensions:successes,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
             echo "ALT4 search stopped; any completed attempt output is retained."
