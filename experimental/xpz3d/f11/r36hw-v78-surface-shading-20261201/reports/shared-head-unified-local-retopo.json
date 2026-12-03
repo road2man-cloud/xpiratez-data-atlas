@@ -1,0 +1,310 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_LOCAL_RETOPO.glb",
+      "sha": "0bf846ff3fa2c0451a0ab7ec4a89d7fc16a1f7e7",
+      "source": "F11_SHARED_HEAD_V78_UNIFIED_ROOT_CLEARANCE2.glb",
+      "sourceSha": "c9294ca5c9bfaba9c997c5624c4db6953ed6d316",
+      "bytes": 50824,
+      "triangles": 262
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_LOCAL_RETOPO_CLOTHED.glb",
+      "sha": "2cec64c46a414922dcbc3652f572fbac64e9132f",
+      "source": "F11_V25_V78_UNIFIED_ROOT_CLEARANCE2_CLOTHED.glb",
+      "sourceSha": "e8b06a831c200f931acd37ef778582682ad6e4ef",
+      "bytes": 199936,
+      "triangles": 2102
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_LOCAL_RETOPO_CLOTHED.glb",
+      "sha": "39a29d0a3ee5849f6eb76fd9e1aadf6ca23396f7",
+      "source": "F11_V27_V78_UNIFIED_LOD2100_ROOT_CLEARANCE2_CLOTHED.glb",
+      "sourceSha": "6f2230cd66360e71e4ce5d2efaa255b15e11ab72",
+      "bytes": 197264,
+      "triangles": 2100
+    }
+  ],
+  "initialCrossings": 33,
+  "remainingCrossings": 31,
+  "netRemovedCrossings": 2,
+  "newPairIds": [],
+  "remainingPairs": [
+    [
+      10,
+      104
+    ],
+    [
+      12,
+      104
+    ],
+    [
+      16,
+      104
+    ],
+    [
+      40,
+      104
+    ],
+    [
+      192,
+      218
+    ],
+    [
+      192,
+      240
+    ],
+    [
+      192,
+      241
+    ],
+    [
+      192,
+      242
+    ],
+    [
+      192,
+      243
+    ],
+    [
+      193,
+      218
+    ],
+    [
+      193,
+      241
+    ],
+    [
+      193,
+      248
+    ],
+    [
+      193,
+      249
+    ],
+    [
+      199,
+      212
+    ],
+    [
+      199,
+      215
+    ],
+    [
+      199,
+      230
+    ],
+    [
+      199,
+      232
+    ],
+    [
+      199,
+      233
+    ],
+    [
+      199,
+      234
+    ],
+    [
+      199,
+      235
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      202,
+      211
+    ],
+    [
+      202,
+      220
+    ],
+    [
+      202,
+      222
+    ],
+    [
+      202,
+      223
+    ],
+    [
+      202,
+      224
+    ],
+    [
+      202,
+      225
+    ],
+    [
+      203,
+      216
+    ],
+    [
+      203,
+      218
+    ],
+    [
+      203,
+      219
+    ],
+    [
+      203,
+      242
+    ]
+  ],
+  "changedTriangles": [
+    10,
+    12,
+    37,
+    39
+  ],
+  "changes": [
+    {
+      "triangles": [
+        10,
+        37
+      ],
+      "before": [
+        [
+          11,
+          3,
+          7
+        ],
+        [
+          11,
+          7,
+          14
+        ]
+      ],
+      "after": [
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          14,
+          3,
+          7
+        ]
+      ],
+      "removedPairs": [
+        [
+          37,
+          104
+        ]
+      ],
+      "addedPairs": []
+    },
+    {
+      "triangles": [
+        12,
+        39
+      ],
+      "before": [
+        [
+          13,
+          11,
+          14
+        ],
+        [
+          19,
+          11,
+          13
+        ]
+      ],
+      "after": [
+        [
+          14,
+          19,
+          11
+        ],
+        [
+          19,
+          14,
+          13
+        ]
+      ],
+      "removedPairs": [
+        [
+          39,
+          104
+        ]
+      ],
+      "addedPairs": []
+    }
+  ],
+  "trialCount": 31,
+  "rawBoundaryPreserved": true,
+  "weldedBoundaryPreserved": true,
+  "topologyDefectCountsPreserved": true,
+  "allVertexAttributesTexturesBodyRigUnchanged": true,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 291,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 204,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 204,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 18,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 23,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 207,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 277,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 0,
+      "eyePixelsLost": 0
+    }
+  ],
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Triangle IDs change connectivity; net crossing count is comparable but individual pair IDs are not identical surfaces.",
+    "Unskinned orthographic masks only.",
+    "No whole body or native engine validation."
+  ]
+}
