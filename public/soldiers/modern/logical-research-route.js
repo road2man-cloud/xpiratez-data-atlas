@@ -44,6 +44,9 @@ import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIn
 import {repairResearchPrefix} from './research-prefix-repair.js';
 import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=20261201-coproduct-1';
 import {researchMethodIndex} from '../../research-methods-v173.js';
+import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261130-item-event-1';
+// Immutable forward snapshots let retry passes reuse the same base context.
+const routeDifficultyMemo=new WeakMap();
 import {indexedFixedProduction} from './campaign-proof.js?v=20261201-coproduct-1';
 // A checkpoint is a count, not a request to allocate the entire action ledger.
 const sessionActionCount=session=>typeof session.actionCount==='function'?session.actionCount():session.history().length;
@@ -453,7 +456,20 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // conflicts; do not confuse an ordinary missing prerequisite with closure.
  const permanentlyClosed=id=>session.current().disabled.has(id)&&!(reverse.get(id)||[]).some(x=>x.kind==='reenable'&&x.source!==id);
  const permanentlyActive=id=>active(id)&&!(reverse.get(id)||[]).some(x=>x.kind==='disable'&&x.source!==id);
- const impossibleEvent=script=>earliestSpecimenEventMonth(script,session.current().month||0)===null||arr(script.researchPositive).some(permanentlyClosed)||arr(script.researchNegative).some(permanentlyActive);
+ const initialWorld=session.current();
+ let allowedDifficulties=routeDifficultyMemo.get(initialWorld);
+ if(!allowedDifficulties){
+  const audit=auditOriginCampaignContext(session.history().map(x=>x.step),data);
+  allowedDifficulties=audit.kind==='compatible'?audit.allowedDifficulties:[0,1,2,3,4];
+  routeDifficultyMemo.set(initialWorld,allowedDifficulties);
+ }
+ // Future actions can narrow this range, never expand it. The existing
+ // append audit still checks the complete candidate and its exact context.
+ const difficultyImpossible=script=>{
+  const c=script?.otherConditions||{},min=c.minDifficulty==null?0:Number(c.minDifficulty),max=c.maxDifficulty==null?4:Number(c.maxDifficulty);
+  return Number.isInteger(min)&&Number.isInteger(max)&&!allowedDifficulties.some(n=>n>=min&&n<=max);
+ };
+ const impossibleEvent=script=>difficultyImpossible(script)||earliestSpecimenEventMonth(script,session.current().month||0)===null||arr(script.researchPositive).some(permanentlyClosed)||arr(script.researchNegative).some(permanentlyActive);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
  // This checks the indexed supply model, not in-game impossibility.
  const externalLimit=requireAcquiredSpecimens?0:Number.isFinite(maxExternalUnits)?Math.max(0,Math.floor(maxExternalUnits)):Infinity;
@@ -517,7 +533,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(visits>=maxVisits){budget=true;return false;}visits++;
   const start=sessionActionCount(session);
   if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
-  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!arr(x.script.researchPositive).some(permanentlyClosed)&&!arr(x.script.researchNegative).some(permanentlyActive)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
+  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!difficultyImpossible(x.script)&&!arr(x.script.researchPositive).some(permanentlyClosed)&&!arr(x.script.researchNegative).some(permanentlyActive)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
   const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
   if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
   const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
@@ -634,9 +650,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Existing retry tiers widen the supply shortlist, within the same
    // action and visit budgets, instead of retrying identical candidates.
    const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(limit,Math.min(limit*3,Math.ceil(limit*maxMethods/12)))).map(v=>v.x);
-   const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),4);
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),8);
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),8);
+   const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),Math.max(4,Math.min(16,Math.ceil(maxMethods/2))));
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
