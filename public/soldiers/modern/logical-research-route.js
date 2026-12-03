@@ -825,11 +825,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const productionRecipes=()=>[...arr(supply.manufacture),...indexedRandomRecipes(supply,item)].filter(eligibleRecipe);
    const productionCost=r=>supplyRecipeCost(r)+(r.weight!==undefined?6+Math.log2(r.weightTotal/r.weight):0);
    const eligiblePurchase=()=>{const p=specimenPurchase(data,item,Math.max(1,count-stock()));return p&&!arr(p.research).some(permanentlyClosed)?p:null;};
-   const finishRank=()=>{
-    const p=eligiblePurchase(),w=session.current();
-    const purchaseCost=p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100+(Number(p.cost||0)>Number(w.funds||0)?100:0):10000;
-    return Math.min(purchaseCost,...productionRecipes().map(productionCost));
+   const purchaseCost=p=>{
+    const w=session.current();
+    return p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100+(Number(p.cost||0)>Number(w.funds||0)?100:0):10000;
    };
+   const finishRank=()=>Math.min(purchaseCost(eligiblePurchase()),...productionRecipes().map(productionCost));
    const sourceKeys=[
     ...grants.map(x=>JSON.stringify(['research',x.research])),
     ...itemRoutes.map(x=>JSON.stringify(['eventItem',x.event,x.script.script])),
@@ -896,10 +896,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    ];
    const finish=()=>{
    if(stock()>=count)return true;
-   const available=productionRecipes();
-   const recipes=[...rankSources(available.filter(r=>r.weight===undefined),productionCost,6),...rankSources(available.filter(r=>r.weight!==undefined),productionCost,8)].sort((a,b)=>productionCost(a)-productionCost(b));
+   // Purchase and manufacture are alternatives for the same stock goal.
+   // Rank all eligible sources before applying retry preferences. Do not
+   // discard valid later recipes merely because a cheaper route exists.
+   // Existing append/visit/depth budgets still bound actual exploration.
    const purchase=eligiblePurchase();
-   const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
+   const finishOptions=[...productionRecipes().map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id]),cost:productionCost(recipe)})),...(purchase?[{kind:'purchase',key:'purchase',cost:purchaseCost(purchase)}]:[])].sort((a,b)=>a.cost-b.cost);
    const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
    for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
     if(!budget)probeChoice(finishKey,option.key,finishOptions.map(x=>x.key));

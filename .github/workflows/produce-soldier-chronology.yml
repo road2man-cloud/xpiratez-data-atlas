@@ -239,7 +239,7 @@ jobs:
           if(row!==baseRow)await save(row);
           // One explicit supply or research task can remove a blocker shared
           // by many targets. Failure text is a hint, never admission evidence.
-          const blockerGroups=w=>{
+          const blockerGroups=(w,signature)=>{
             const groups=new Map();
             const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
             const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id));
@@ -270,6 +270,8 @@ jobs:
               if(r.needItem)add(id,r.neededItem||id,true);
             }
             for(const [owner,record] of Object.entries(attempts)){
+              // Historical failures and optional source tasks are not live goal dependencies.
+              if(record.stateSignature!==signature||!nominalSet.has(owner)&&!goalSet.has(owner))continue;
               if(!owner.startsWith('stock:')&&!owner.startsWith('event:')&&(active(w,owner)||closed(owner)))continue;
               if(owner.startsWith('event:')&&generated(w,owner.slice(6)))continue;
               // A salvaged partial history is not a completed target.
@@ -311,10 +313,10 @@ jobs:
                 const n=q[i],k=n.event?'event:'+n.id:n.stock?'stock:'+n.id:n.id;
                 if(seen.has(k)||n.depth>6)continue;seen.add(k);
                 if(!n.stock&&!n.event&&closed(n.id)){closedGates.add(n.id);continue;}
-                if(n.depth){
-                  for(const owner of parent.affected)add(owner,n.id,n.stock,n.count||1,n.event);
-                  const g=groups.get(k);if(g)g.rootDepth=Math.max(g.rootDepth||0,n.depth);
-                }
+                // Supply sources and grant methods are OR alternatives. Never
+                // assign all parent owners to an individual candidate gate.
+                // Trace them for diagnostics only; the shared planner chooses
+                // a replay-valid alternative while solving the parent task.
                 const research=id=>{if(typeof id==='string'&&!active(w,id))q.push({id,depth:n.depth+1});};
                 const specimen=(id,count=1)=>{if(typeof id==='string'&&Number(w.items?.[id]||0)<count)q.push({id,stock:true,count,depth:n.depth+1});};
                 if(n.stock){
@@ -399,7 +401,7 @@ jobs:
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
           while(batchTries.size<maxTargets&&processed<maxTargets*2&&Date.now()-started<maxBatchMs){
-            const base=session.actionCount(),initial=session.current(),groups=blockerGroups(initial),beforeScore=score(initial),signature=stateKey(initial);
+            const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature),beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict').signature&&r.mapTried===true&&!nextBias(r,'map').signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
@@ -431,8 +433,7 @@ jobs:
             // stored alternative-choice frontier rather than abandoning it.
             const stalledProbe=processed===8?allCommon.filter(g=>stalled(g.key)&&!batchTries.has(g.key)).sort((a,b)=>b.affected.length-a.affected.length||urgency(b)-urgency(a))[0]:null;
             const cascadeTarget=pending.filter(id=>cascade.has(id)&&!batchTries.has(id)).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||fair(a,b))[0];
-            const rootTask=allCommon.filter(g=>g.rootDepth>0&&!batchTries.has(g.key)).sort((a,b)=>b.rootDepth-a.rootDepth||b.affected.length-a.affected.length||urgency(b)-urgency(a))[0];
-            const task=researchTask(cascadeTarget)||stalledProbe||(lane===0?(rootTask||leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
+            const task=researchTask(cascadeTarget)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
