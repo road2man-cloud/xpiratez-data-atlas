@@ -71,7 +71,7 @@ const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unreso
 // item receipts and soldier lifecycle). A prefix is shared only by byte-equal
 // serialized action sequences, never by a similar research set or final stats.
 const prefixSessions=[];
-const maxPrefixSessions=3;
+const maxPrefixSessions=1;
 summary.prefixReusedActions=0;summary.forwardAppends=0;summary.prefixHits=0;
 function replayWithPrefix(actions,data,{contextual=true}={}){
  if(data!==prepared||!contextual||!Array.isArray(actions))return replayLogicalResearchRoute(actions,data,{contextual});
@@ -167,7 +167,9 @@ function candidatesFor(r){
    if(seen.has(key))continue;seen.add(key);out.push(v);
   }
  }
- candidateCache.set(r.key,out);return out;
+ candidateCache.set(r.key,out);
+ while(candidateCache.size>256)candidateCache.delete(candidateCache.keys().next().value);
+ return out;
 }
 const candidateFor=r=>candidatesFor(r)[0]||null;
 summary.archivedAlternativesTried=0;summary.archivedAlternativesAccepted=0;
@@ -283,7 +285,7 @@ async function input(r){
  const full=await readCanonicalCareerActions(registry,r,metadata);
  if(full){summary.recoveredOriginal=(summary.recoveredOriginal||0)+1;summary.originalBySource??={};summary.originalBySource[r.source]=(summary.originalBySource[r.source]||0)+1;return full;}
  if(!src.index)return null;
- if(!cache.has(src.index)){const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
+ if(!cache.has(src.index)){cache.clear();const res=await fetch(new URL('data/'+src.index+'.json.gz',publicRoot));if(!res.ok)throw Error('Index '+src.index+' unavailable');cache.set(src.index,await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json());}
  return readResearchWitness(cache.get(src.index),r,metadata).fullActions;
 }
 // Keep successful cheap forward replays from being starved by the first
