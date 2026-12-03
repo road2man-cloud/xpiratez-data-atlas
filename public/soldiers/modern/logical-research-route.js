@@ -887,8 +887,25 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      const state=JSON.stringify([needed,materials.map(([id])=>Number(inventory[id]||0))]);
      if(pass>=Math.min(64,Math.max(8,materials.length*4))||materialStates.has(state)){ok=false;break;}
      materialStates.add(state);
-     const [id,q]=missing[0];
-     if(!acquireIndexedSample(id,q*needed,depth+1)){ok=false;break;}
+     // Material order matters when acquisition consumes another ingredient
+     // or changes the availability of a later research/event gate. Try the
+     // other missing inputs before abandoning this indexed recipe, and retain
+     // the accepted order in the same bounded research-choice frontier.
+     const materialKey=choiceKey('specimen-material',item,JSON.stringify([recipe.id,needed,depth,materials.map(([id])=>[id,Number(inventory[id]||0)]),[...acquiring]]));
+     const materialId=([id])=>id;
+     const ordered=rankResearchChoices(missing,materialKey,choiceBias,materialId);
+     const alternatives=ordered.map(materialId);
+     let supplied=false;
+     for(const [id,q] of ordered){
+      if(budget)break;
+      const mark=sessionActionCount(session);
+      probeChoice(materialKey,id,alternatives);
+      if(acquireIndexedSample(id,q*needed,depth+1)&&Number(session.current().items[id]||0)>=q*needed){
+       noteChoice(materialKey,id,alternatives,mark);supplied=true;break;
+      }
+      rollback(mark);
+     }
+     if(!supplied){ok=false;break;}
     }
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     const units=Math.ceil((count-stock())/recipe.quantity);
