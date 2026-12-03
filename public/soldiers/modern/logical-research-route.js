@@ -196,6 +196,20 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
  const signature=bias=>JSON.stringify([...bias].sort(([a],[b])=>a.localeCompare(b,'en')));
  const initial=new Map(initialChoiceBias),queue=[initial],seen=new Set([signature(initial)]);
  let attempts=0,visits=0,passes=0,best=null,bestPoints=[],initialReason=null,reserved=0;
+ // Failed passes may expose alternatives absent from the best partial route.
+ // Bound evidence without changing the exact successful replay's choice trail.
+ const failedFrontier=new Map();
+ const rememberFailedPoints=points=>{
+  for(const point of points){
+   if(typeof point?.key!=='string'||point.key.length>1600||typeof point.selected!=='string'||point.selected.length>1000||!Array.isArray(point.alternatives))continue;
+   const prior=failedFrontier.get(point.key);
+   const alternatives=[...new Set([point.selected,...point.alternatives,...(prior?[prior.selected,...prior.alternatives]:[])])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,12);
+   if(alternatives.length<2)continue;
+   failedFrontier.delete(point.key);
+   failedFrontier.set(point.key,{...point,alternatives});
+   if(failedFrontier.size>24)failedFrontier.delete(failedFrontier.keys().next().value);
+  }
+ };
  while(queue.length&&passes<=retries){
   if(passes&&(attempts>=maxAttempts||visits>=maxVisits))break;
   const bias=queue.shift();
@@ -204,6 +218,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
   if(passes===1)initialReason=result.reason;
   if(!best||result.kind==='conditional-replayed'||comparePartialProgress(result,best)>0){best=result;bestPoints=choicePoints;}
   if(result.kind==='conditional-replayed')break;
+  if(retainChoicePoints)rememberFailedPoints(choicePoints);
   // Prefer recent choices, but diversify points before trying a second
   // alternative at the same point; preserve the shared budget.
   const points=choicePoints.slice().reverse(),width=points.reduce((n,p)=>Math.max(n,p.alternatives.length),0);
@@ -214,7 +229,14 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
    if(!seen.has(key)&&queue.length<64){seen.add(key);queue.push(next);}
   }
  }
- return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:bestPoints}:{}),
+ // Preserve the best failed prefix's selections for shared keys, while
+ // returning alternatives from the other failed passes as retry evidence.
+ const retained=best.kind==='conditional-replayed'?bestPoints:[...failedFrontier.values()].map(point=>{
+  const baseline=bestPoints.find(p=>p.key===point.key);
+  if(!baseline)return point;
+  return {...baseline,alternatives:[...new Set([baseline.selected,...point.alternatives,...baseline.alternatives])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,12)};
+ });
+ return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained}:{}),
   ...(passes>1||reserved?{choiceRetry:{passes,initialReason,selectedAlternative:best.kind==='conditional-replayed'&&passes>1,reservedPasses:reserved}}:{})};
 }
 

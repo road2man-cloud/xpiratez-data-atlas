@@ -190,7 +190,7 @@ jobs:
           // Keep a bounded frontier of alternative source/order choices across
           // cloud batches. An unchanged checkpoint must not restart every
           // expensive blocker from the same successful-but-dead-end prefix.
-          const choiceFrontier=points=>Array.isArray(points)?points.filter(p=>typeof p?.key==='string'&&p.key.length<=1600&&typeof p.selected==='string'&&p.selected.length<=1000&&Array.isArray(p.alternatives)&&p.alternatives.length>1).slice(-10).map(p=>({key:p.key,selected:p.selected,alternatives:[...new Set(p.alternatives.filter(a=>typeof a==='string'&&a.length<=1000))].slice(0,12)})):[];
+          const choiceFrontier=points=>Array.isArray(points)?points.filter(p=>typeof p?.key==='string'&&p.key.length<=1600&&typeof p.selected==='string'&&p.selected.length<=1000&&Array.isArray(p.alternatives)&&p.alternatives.length>1).slice(-24).map(p=>({key:p.key,selected:p.selected,alternatives:[...new Set([p.selected,...p.alternatives.filter(a=>typeof a==='string'&&a.length<=1000)])].slice(0,12)})):[];
           const nextBias=(record,lane)=>{
             const saved=record.choiceFrontiers?.[lane],points=choiceFrontier(saved?.points),tried=new Set(saved?.tried||[]);
             const candidates=[];
@@ -202,12 +202,16 @@ jobs:
           };
           const rememberChoices=(record,lane,result,chosen)=>{
             const prior=record.choiceFrontiers?.[lane]||{},fresh=choiceFrontier(result?.choicePoints);
-            const tried=[...new Set([...(prior.tried||[]),...(chosen.signature?[chosen.signature]:[])])].slice(-32);
+            const tried=[...new Set([...(prior.tried||[]),...(chosen.signature?[chosen.signature]:[])])].slice(-96);
             // Preserve alternatives from earlier failures as well as the
             // latest route, and keep the result compact in the unified ledger.
             const merged=new Map(choiceFrontier(prior.points).map(p=>[p.key,p]));
-            for(const p of fresh)merged.set(p.key,p);
-            return {points:[...merged.values()].slice(-10),tried};
+            for(const p of fresh){
+              const old=merged.get(p.key);
+              const alternatives=[...new Set([p.selected,...p.alternatives,...(old?[old.selected,...old.alternatives]:[])])].slice(0,12);
+              merged.delete(p.key);merged.set(p.key,{...p,alternatives});
+            }
+            return {points:[...merged.values()].slice(-24),tried};
           };
           const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
