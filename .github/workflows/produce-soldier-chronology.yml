@@ -93,7 +93,7 @@ jobs:
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
           const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions}=await import('./public/soldiers/modern/logical-research-route.js');
-          const {checkMapSpecimenAssumption,indexedFiniteSupply}=await import('./public/soldiers/modern/specimen-supply.js');
+          const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes}=await import('./public/soldiers/modern/specimen-supply.js');
           const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
           const modern=await loadRuntime('../../data/soldiers-modern-index.json');
           const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
@@ -299,6 +299,9 @@ jobs:
             // Trace at most ten high-fanout blockers. A source's missing
             // gate is a candidate root, not proof that all other routes fail.
             const focus=[...groups.values()].sort((a,b)=>b.affected.length-a.affected.length||a.key.localeCompare(b.key,'en')).slice(0,10).map(g=>({...g,affected:[...g.affected]}));
+            const held=id=>Number(w.items?.[id]||0)>0||Number(w.otherItems?.[id]||0)>0;
+            const claimedMap=new Set(session.history().map(x=>x.step).filter(mapStep).map(mapEvidenceKey));
+            const mapRouteCost=r=>(r.researchPositive||[]).filter(id=>!active(w,id)).length*4+(r.itemPositive||[]).filter(id=>!held(id)).length*3+(r.researchNegative||[]).filter(id=>active(w,id)).length*20+(r.itemNegative||[]).filter(held).length*20+Math.min(24,Math.max(0,r.evidence.month-w.month));
             rootAnalysis=[];
             for(const parent of focus){
               const q=[{id:parent.id,stock:parent.stock,event:parent.event,count:parent.count,depth:0}],seen=new Set(),roots=new Set(),closedGates=new Set(),unindexed=new Set();
@@ -315,6 +318,11 @@ jobs:
                 if(n.stock){
                   const supply=data.itemSupply?.[n.id];if(Number(w.items?.[n.id]||0)>=(n.count||1))continue;
                   roots.add(k);if(!supply?.exists){unindexed.add(n.id);continue;}
+                  // A store specimen can be blocked by purchase-specific research,
+                  // not just by its own lab topic. Trace only a validated indexed
+                  // purchase; missing funds/functions still require real replay.
+                  const purchase=specimenPurchase(data,n.id,Math.max(1,(n.count||1)-Number(w.items?.[n.id]||0)));
+                  if(purchase&&!(purchase.research||[]).some(closed))for(const dep of purchase.research)research(dep);
                   for(const grant of supply.researchGrants||[])research(grant.research);
                   for(const grant of supply.eventGrants||[]){
                     if(typeof grant.event==='string'&&!generated(w,grant.event)&&eventExists(grant.event))
@@ -327,10 +335,15 @@ jobs:
                     for(const dep of recipe.requires||[])research(dep);
                     for(const [id,count] of Object.entries(recipe.requiredItems||{}))specimen(id,count);
                   }
-                  for(const source of (supply.mapLoot?.sources||[]).slice(0,3))for(const path of (source.missionPaths||[]).slice(0,3)){
-                    if(path.executionOdds===0||(path.researchPositive||[]).some(closed))continue;
-                    for(const dep of path.researchPositive||[])research(dep);
-                    for(const id of path.itemPositive||[])specimen(id);
+                  // Rank source-backed viable placements BEFORE bounding the
+                  // root trace. Raw first-three rows can all be expired, too
+                  // small or closed and hide an available alternative.
+                  const deficit=Math.max(1,(n.count||1)-Number(w.items?.[n.id]||0));
+                  const paths=mapSpecimenRoutes(data,n.id,deficit,w.month||0,{excludeEvidence:e=>claimedMap.has(mapEvidenceKey({mapLootEvidence:e}))})
+                    .filter(p=>!p.researchPositive.some(closed)).sort((a,b)=>mapRouteCost(a)-mapRouteCost(b)).slice(0,9);
+                  for(const path of paths){
+                    for(const dep of path.researchPositive)research(dep);
+                    for(const id of path.itemPositive)if(!held(id))specimen(id);
                   }
                   continue;
                 }
@@ -341,7 +354,7 @@ jobs:
                   for(const {script} of routes){
                     if((script.researchPositive||[]).some(closed)){for(const id of script.researchPositive||[])if(closed(id))closedGates.add(id);continue;}
                     for(const dep of script.researchPositive||[])research(dep);
-                    for(const id of script.itemPositive||[])specimen(id);
+                    for(const id of script.itemPositive||[])if(!held(id))specimen(id);
                   }
                   if(q.length===before)roots.add(k);
                   continue;
