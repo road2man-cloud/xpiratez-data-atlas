@@ -6,13 +6,41 @@ const fallbacks={
   "trainings-runtime":"trainings-index","training-raw-rules":"trainings-index",
   "manufacture-search":"manufacture-index","manufacture-runtime":"manufacture-index","soldier-research-labels":"progression-research"
 };
+// The career index covers a narrower subset than the full manufacture index.
+// Repair this known missing, source-backed item recipe for both the browser
+// and cloud replay. Do not synthesize outputs for soldier/craft manufactures.
+async function completeModernSpecimenIndex(url,data){
+  const id='STR_BOUNTY_HUNTING_PRIZE_SAYA';
+  if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||
+     !data.itemSupply||data.itemSupply[id]?.exists||data.researchRules?.[id]?.needItem!==true)return data;
+  const hash=data.meta.source?.metadataSha256;
+  if(typeof hash!=='string'||!hash)return data;
+  try{
+    const response=await fetch(url.replace(/soldiers-modern-index\.json(?:\?.*)?$/,'manufacture-v2-index.json'));
+    if(!response.ok)return data;
+    const index=await response.json();
+    if(index.meta?.sourceVersion!=='v.o2'||!index.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash))return data;
+    const row=index.entries?.find(x=>x.id===id),f=row?.fields,links=row?.links;
+    // OXCE's implicit product is the recipe ID; require the independent
+    // resolved item link and the exact expected material/research evidence.
+    if(!f||f.producedItems!=null||f.randomProducedItems!=null||f.spawnedPersonType!=null||
+       !Array.isArray(links?.producedItems)||links.producedItems.length!==1||links.producedItems[0]!==id||
+       !Array.isArray(links.unresolvedItemRefs)||links.unresolvedItemRefs.length||
+       !Array.isArray(f.requires)||f.requires.length!==1||f.requires[0]!=='STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ'||
+       Object.keys(f.requiredItems||{}).length!==1||f.requiredItems.STR_TROPHY_CREDIT_MUTANT_ALLIANCE!==3750||
+       !data.itemSupply.STR_TROPHY_CREDIT_MUTANT_ALLIANCE?.exists||f.cost!==0)return data;
+    data.itemSupply[id]={exists:true,manufacture:[{id,quantity:1,implicit:true,requires:f.requires,
+      requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
+  }catch{/* No source-backed repair if the independent index is unavailable. */}
+  return data;
+}
 export function loadRuntime(url){
   if(!requests.has(url))requests.set(url,(async()=>{
     if(typeof DecompressionStream!=='undefined'){
       const gzUrl=url.replace(/\.json(?=\?|$)/,'.json.gz');
       try{
         const compressed=await fetch(gzUrl);
-        if(compressed.ok)return await new Response(compressed.body.pipeThrough(new DecompressionStream('gzip'))).json();
+        if(compressed.ok)return await completeModernSpecimenIndex(url,await new Response(compressed.body.pipeThrough(new DecompressionStream('gzip'))).json());
       }catch{ /* Use canonical source if gzip is unavailable or damaged. */ }
     }
     const rawUrl=url.replace(/([^/]+)\.json(?=\?|$)/,(match,name)=>(fallbacks[name]||name)+'.json');
@@ -21,7 +49,7 @@ export function loadRuntime(url){
     const body=await response.json();
     if(url.includes('/manufacture-search.json'))return {search:Object.fromEntries(body.index.map(row=>[row.id,row.searchText]))};
     if(url.includes('/training-raw-rules.json'))return {rawRules:Object.fromEntries(body.transformations.map(t=>[t.id,t.rawRule]))};
-    return body;
+    return completeModernSpecimenIndex(url,body);
   })().catch(error=>{requests.delete(url);throw error;}));
   return requests.get(url);
 }
