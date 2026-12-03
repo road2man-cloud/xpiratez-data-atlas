@@ -434,7 +434,8 @@ jobs:
             const markLeaf=k=>{const c=sourceCandidates.get(k);if(c)c.sourceLeaf=true;};
             for(const parent of focus){
               const q=[{id:parent.id,stock:parent.stock,event:parent.event,count:parent.count,depth:0}],seen=new Set(),roots=new Set(),closedGates=new Set(),unindexed=new Set();
-              for(let i=0;i<q.length&&i<48;i++){
+              // Duplicate enqueues from converging OR paths must not use the distinct-node budget.
+              for(let i=0;i<q.length&&seen.size<48;i++){
                 const n=q[i],k=n.event?'event:'+n.id:n.stock?'stock:'+n.id:n.id;
                 if(seen.has(k)||n.depth>6)continue;seen.add(k);
                 if(!n.stock&&!n.event&&closed(n.id)){closedGates.add(n.id);continue;}
@@ -456,13 +457,25 @@ jobs:
                   if(purchase&&!(purchase.research||[]).some(closed))for(const dep of purchase.research)research(dep);
                   for(const grant of supply.researchGrants||[])research(grant.research);
                   for(const grant of supply.eventGrants||[]){
-                    if(typeof grant.event==='string'&&!generated(w,grant.event)&&eventExists(w,grant.event))
-                      q.push({id:grant.event,event:true,depth:n.depth+1});
+                    if(typeof grant.event!=='string'||generated(w,grant.event)||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
+                    const routes=eventRoutes(grant.event).filter(x=>x.script?.executionOdds!==0&&!incompatibleEventStart(w,x.script,grant.event)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
+                    // Keep a viable alternative; never prioritise an event
+                    // whose only known occurrence needs a permanently closed role.
+                    if(routes.length&&!routes.some(({script})=>!(script.researchPositive||[]).some(closed))){
+                      for(const {script} of routes)for(const id of script.researchPositive||[])if(closed(id))closedGates.add(id);
+                      continue;
+                    }
+                    q.push({id:grant.event,event:true,depth:n.depth+1});
                   }
                   const recipes=[...(supply.manufacture||[]),...indexedRandomManufactureOptions(supply,n.id,randomManufactureRules)]
                     .filter(r=>!Object.hasOwn(r.requiredItems||{},n.id)&&!(r.requires||[]).some(closed))
                     .sort((a,b)=>((a.requires||[]).filter(id=>!active(w,id)).length+Object.entries(a.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length)-((b.requires||[]).filter(id=>!active(w,id)).length+Object.entries(b.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length));
-                  for(const recipe of recipes.slice(0,3)){
+                  // Random outcomes of the same loot-box recipe share their
+                  // prerequisites. Count distinct recipes, not duplicate draws.
+                  // Include additional regions before the bounded BFS cuts off.
+                  const distinctRecipes=new Map();
+                  for(const recipe of recipes)if(!distinctRecipes.has(recipe.id))distinctRecipes.set(recipe.id,recipe);
+                  for(const recipe of [...distinctRecipes.values()].slice(0,12)){
                     for(const dep of recipe.requires||[])research(dep);
                     for(const [id,count] of Object.entries(recipe.requiredItems||{}))specimen(id,count);
                   }

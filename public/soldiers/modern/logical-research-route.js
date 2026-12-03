@@ -916,7 +916,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const eligiblePurchase=()=>{const p=specimenPurchase(data,item,Math.max(1,count-stock()));return p&&!arr(p.research).some(permanentlyClosed)?p:null;};
    const purchaseCost=p=>{
     const w=session.current();
-    return p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100+(Number(p.cost||0)>Number(w.funds||0)?100:0):10000;
+    // Abstract funding is permitted by the replay guard; do not rank an otherwise valid purchase behind a circular source merely for lack of cash.
+    return p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100:10000;
    };
    const finishRank=()=>Math.min(purchaseCost(eligiblePurchase()),...productionRecipes().map(productionCost));
    const sourceKeys=[
@@ -1044,8 +1045,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       // Each random draw remains a separate explicit conditional outcome.
       const w=session.current(),before=stock();
       if(pass>=64||!arr(recipe.requires).every(active)||
-        arr(recipe.requiresBaseFunc).some(id=>!w.baseFunctions.has(id))||
-        recipe.cost*needed>Number(w.funds||0)||
+        arr(recipe.requiresBaseFunc).some(id=>!w.baseFunctions.has(id))){ok=false;break;}
+      const batchFunds=Math.max(0,recipe.cost*needed-Number(w.funds||0));
+      if(!Number.isSafeInteger(batchFunds)||batchFunds>1000000000||
+        batchFunds>0&&!append({type:"externalInputs",items:{},functions:[],funds:batchFunds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id})||
         !append({type:"manufacture",item,recipe:recipe.id,count:needed,...(random?{assumeOutcome:true}:{})})||
         stock()<=before){ok=false;break;}
       if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
