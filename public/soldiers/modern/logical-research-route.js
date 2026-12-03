@@ -1010,7 +1010,15 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       if(active(grant.research)||!ensure(grant.research,depth+1))return false;
      }
      collect(()=>true);
-     if(stock()<count&&active(grant.research)&&runGrant())collect(()=>true);
+     // Repeatable research may award fewer specimens than a downstream
+     // recipe needs. Each extra completion must be available in the live
+     // research frontier and must earn a distinct, stock-increasing receipt.
+     for(let run=0;run<16&&stock()<count&&active(grant.research)&&!stopRequested();run++){
+      const mark=sessionActionCount(session),prior=stock();
+      if(!runGrant()){rollback(mark);break;}
+      collect(()=>true);
+      if(stock()<=prior){rollback(mark);break;}
+     }
      return true;
     }),
     ...itemRoutes.map(route=>()=>{
