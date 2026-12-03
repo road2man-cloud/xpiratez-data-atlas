@@ -966,11 +966,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Match the cloud admission rule before spending search budget on a
    // placement/month already claimed in the accepted or trial ledger.
    const claimedKey=e=>JSON.stringify([e.item,e.terrain,e.block,e.deployment,e.mission,e.script,e.month]);
-   const isClaimed=e=>session.history().some(({step})=>step?.type==='externalInputs'&&step.mapLootEvidence&&claimedKey(step.mapLootEvidence)===claimedKey(e));
+   const unclaimedMapRoutes=(n,month)=>{
+    const claimed=new Set(session.history().filter(({step})=>step?.type==='externalInputs'&&step.mapLootEvidence).map(({step})=>claimedKey(step.mapLootEvidence)));
+    return mapSpecimenRoutes(data,item,n,month,{excludeEvidence:e=>claimed.has(claimedKey(e))});
+   };
    const hasInitially=id=>Number(initial.items?.[id]||0)>0||Number(initial.otherItems?.[id]||0)>0;
-   const mapRoutes=mapSpecimenRoutes(data,item,remaining(),initial.month||0)
+   const mapRoutes=unclaimedMapRoutes(remaining(),initial.month||0)
     .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive)&&!circularGates(route.researchPositive)&&!arr(route.itemPositive).some(id=>acquiring.has(id)&&!hasInitially(id)))
-    .filter(route=>!isClaimed(route.evidence))
     .filter(route=>!readyOnly||(route.evidence.month===initial.month&&arr(route.researchPositive).every(active)&&!arr(route.researchNegative).some(active)&&arr(route.itemPositive).every(hasInitially)&&!arr(route.itemNegative).some(hasInitially)))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
     .filter(x=>!lowCostOnly||x.score<40&&arr(x.route.itemPositive).every(hasInitially))
@@ -993,7 +995,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(!remaining())return noteChoice(key,sourceKey(route),alternatives,start);
     const deficit=remaining();
     if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
-    const w=session.current(),next=mapSpecimenRoutes(data,item,deficit,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&!isClaimed(x.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has)));
+    const w=session.current(),next=unclaimedMapRoutes(deficit,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has)));
     if(!next)continue;
     if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
     if(append({type:'externalInputs',items:{[item]:deficit},functions:[],funds:0,assumption:true,

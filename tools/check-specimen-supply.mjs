@@ -28,3 +28,13 @@ assert(!checkMapSpecimenAssumption({...mapWorld,disabled:new Set(['A'])},action,
 assert(!checkMapSpecimenAssumption(mapWorld,{...action,items:{I:3}},mapData).ok);
 assert(!checkMapSpecimenAssumption(mapWorld,{...action,mapLootEvidence:{...route.evidence,block:'OTHER'}},mapData).ok);
 console.log('PASS map specimen assumptions remain bounded by exact indexed mission conditions');
+
+// A previously claimed source-month cannot hide another indexed positive month.
+const later=mapSpecimenRoutes(mapData,'I',2,0,{excludeEvidence:e=>e.month===2})[0];
+assert.equal(later.evidence.month,4);
+assert.equal(mapSpecimenRoutes(mapData,'I',2,0,{excludeEvidence:e=>e.month===2||e.month===4}).length,0);
+assert.equal(mapSpecimenRoutes(mapData,'I',3,0,{excludeEvidence:e=>e.month===2}).length,0);
+assert.equal(mapSpecimenRoutes(mapData,'I',2,0)[0].evidence.month,2);
+assert(checkMapSpecimenAssumption({...mapWorld,month:4},{...action,mapLootEvidence:later.evidence},mapData).ok);
+assert(!checkMapSpecimenAssumption({...mapWorld,month:3},{...action,mapLootEvidence:{...later.evidence,month:3}},mapData).ok);
+console.log('PASS claimed map source-month does not hide later explicit positive months');

@@ -64,7 +64,7 @@ export function indexedFiniteSupply(data,item){
 // not an executed mission or a reward. Old indexes omit zero-weight buckets,
 // so only explicitly recorded positive months are used, never extrapolated.
 const mapKeys=['item','terrain','block','deployment','mission','script'];
-export function mapSpecimenRoutes(data,item,count,currentMonth=0){
+export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidence=()=>false}={}){
  if(!valid(count)||!Number.isSafeInteger(currentMonth)||currentMonth<0)return [];
  const out=[],seen=new Set(),s=data.itemSupply?.[item];
  if(!s?.exists)return out;
@@ -76,7 +76,9 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0){
    if(!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)continue;
    const first=path.firstMonth??0,last=path.lastMonth??-1;
    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))continue;
-   const month=list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b)[0];
+   const month=list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b).find(month=>!excludeEvidence({...evidence,month}));
+   // A claimed eligible month must not hide a later explicitly indexed month.
+   // The default (replay validation) still checks the earliest positive month.
    if(month===undefined)continue;
    const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
    if(fields.some(k=>path[k]!=null&&(!Array.isArray(path[k])||path[k].some(id=>typeof id!=='string'||!id))))continue;
