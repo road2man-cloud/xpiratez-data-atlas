@@ -7,12 +7,17 @@ const fallbacks={
   "manufacture-search":"manufacture-index","manufacture-runtime":"manufacture-index","soldier-research-labels":"progression-research"
 };
 // The career index covers a narrower subset than the full manufacture index.
-// Repair this known missing, source-backed item recipe for both the browser
-// and cloud replay. Do not synthesize outputs for soldier/craft manufactures.
+// Admit only independently resolved, source-matched trophy item recipes.
+// These are ordinary paid/consuming manufactures, not external item grants.
 async function completeModernSpecimenIndex(url,data){
-  const id='STR_BOUNTY_HUNTING_PRIZE_SAYA';
-  if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||
-     !data.itemSupply||data.itemSupply[id]?.exists||data.researchRules?.[id]?.needItem!==true)return data;
+  const recipes=[
+    ['STR_BOUNTY_HUNTING_PRIZE_SAYA','STR_TROPHY_CREDIT_MUTANT_ALLIANCE',3750],
+    ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS','STR_TROPHY_CREDIT_MUTANT_ALLIANCE',600],
+    ['STR_BOUNTY_HUNTING_C_PASS','STR_GLAMOUR',200]
+  ];
+  if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
+  const missing=recipes.filter(([id,material])=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.itemSupply[material]?.exists);
+  if(!missing.length)return data;
   const hash=data.meta.source?.metadataSha256;
   if(typeof hash!=='string'||!hash)return data;
   try{
@@ -20,17 +25,18 @@ async function completeModernSpecimenIndex(url,data){
     if(!response.ok)return data;
     const index=await response.json();
     if(index.meta?.sourceVersion!=='v.o2'||!index.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash))return data;
-    const row=index.entries?.find(x=>x.id===id),f=row?.fields,links=row?.links;
-    // OXCE's implicit product is the recipe ID; require the independent
-    // resolved item link and the exact expected material/research evidence.
-    if(!f||f.producedItems!=null||f.randomProducedItems!=null||f.spawnedPersonType!=null||
-       !Array.isArray(links?.producedItems)||links.producedItems.length!==1||links.producedItems[0]!==id||
-       !Array.isArray(links.unresolvedItemRefs)||links.unresolvedItemRefs.length||
-       !Array.isArray(f.requires)||f.requires.length!==1||f.requires[0]!=='STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ'||
-       Object.keys(f.requiredItems||{}).length!==1||f.requiredItems.STR_TROPHY_CREDIT_MUTANT_ALLIANCE!==3750||
-       !data.itemSupply.STR_TROPHY_CREDIT_MUTANT_ALLIANCE?.exists||f.cost!==0)return data;
-    data.itemSupply[id]={exists:true,manufacture:[{id,quantity:1,implicit:true,requires:f.requires,
-      requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
+    for(const [id,material,quantity] of missing){
+      const row=index.entries?.find(x=>x.id===id),f=row?.fields,links=row?.links;
+      // OXCE's implicit product is the recipe ID. Require a resolved item
+      // link, exact material and research evidence and a non-person output.
+      if(!f||f.category!=='STR_TROPHIES'||f.producedItems!=null||f.randomProducedItems!=null||f.spawnedPersonType!=null||f.spawnedPerson!=null||
+         !Array.isArray(links?.producedItems)||links.producedItems.length!==1||links.producedItems[0]!==id||
+         !Array.isArray(links.unresolvedItemRefs)||links.unresolvedItemRefs.length||
+         !Array.isArray(f.requires)||f.requires.length!==1||f.requires[0]!==id+'_PREQ'||
+         Object.keys(f.requiredItems||{}).length!==1||f.requiredItems[material]!==quantity||f.cost!==0)continue;
+      data.itemSupply[id]={...data.itemSupply[id],exists:true,manufacture:[{id,quantity:1,implicit:true,requires:f.requires,
+        requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
+    }
   }catch{/* No source-backed repair if the independent index is unavailable. */}
   return data;
 }
