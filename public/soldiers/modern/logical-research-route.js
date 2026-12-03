@@ -1106,51 +1106,74 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    for(const route of ranked.slice(0,limit)){
     rollback(start);if(budget)break;
     probeChoice(key,sourceKey(route),alternatives);
-    // A gate may earn a receipt for the target itself, even if its own
-    // research ultimately remains blocked. Resolve the stock goal from
-    // replayed receipts before attempting a speculative map recovery.
-    let gatesReady=true;
-    for(const id of route.researchPositive){
-     const ok=active(id)||ensure(id,1);
-     if(collectEarnedStock(item,count))return noteChoice(key,sourceKey(route),alternatives,start);
-     if(!ok){gatesReady=false;break;}
-    }
-    if(!gatesReady||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
+    // Research and item gates are conjunctive, not chronological.
+    // A research gate can require one of the indexed mission gate items,
+    // and item acquisition can consume stock or change research state.
+    // Explore both gate orders on the existing replay before rejecting a
+    // map source; all placement and live trigger checks remain mandatory.
     const has=id=>Number(session.current().items?.[id]||0)>0||Number(session.current().otherItems?.[id]||0)>0;
-    // Try alternate indexed gate-item orders, since acquiring one item
-    // can consume another. The live gates below remain authoritative.
-    const gateStates=new Set();
-    for(let pass=0;pass<Math.min(32,Math.max(4,route.itemPositive.length*3));pass++){
-     const missing=[...new Set(route.itemPositive.filter(id=>!has(id)))];
-     if(!missing.length)break;
-     const state=JSON.stringify(missing);
-     if(budget||gateStates.has(state)){gatesReady=false;break;}
-     gateStates.add(state);
-     const gateKey=choiceKey('specimen-map-gate-item',item,JSON.stringify([sourceKey(route),missing]));
-     const ordered=rankResearchChoices(missing,gateKey,choiceBias);
-     let progressed=false;
-     for(const id of ordered){
-      if(budget)break;
-      const mark=sessionActionCount(session);
-      probeChoice(gateKey,id,ordered);
-      const ok=acquireIndexedSample(id,1,1);
-      if(collectEarnedStock(item,count))return noteChoice(key,sourceKey(route),alternatives,start);
-      if(ok&&has(id)){noteChoice(gateKey,id,ordered,mark);progressed=true;break;}
-      rollback(mark);
+    const required=[...new Set(route.itemPositive)];
+    const prepareItems=()=>{
+     const gateStates=new Set();
+     for(let pass=0;pass<Math.min(32,Math.max(4,required.length*3));pass++){
+      const missing=required.filter(id=>!has(id));
+      if(!missing.length)return 'ready';
+      const w=session.current();
+      const state=JSON.stringify([required.map(id=>[id,Number(w.items?.[id]||0),Number(w.otherItems?.[id]||0)]),route.researchPositive.map(active)]);
+      if(budget||gateStates.has(state))return 'blocked';
+      gateStates.add(state);
+      const gateKey=choiceKey('specimen-map-gate-item',item,JSON.stringify([sourceKey(route),missing]));
+      const ordered=rankResearchChoices(missing,gateKey,choiceBias);
+      let progressed=false;
+      for(const id of ordered){
+       if(budget)break;
+       const mark=sessionActionCount(session);
+       probeChoice(gateKey,id,ordered);
+       const ok=acquireIndexedSample(id,1,1);
+       if(collectEarnedStock(item,count))return 'supplied';
+       if(ok&&has(id)){noteChoice(gateKey,id,ordered,mark);progressed=true;break;}
+       rollback(mark);
+      }
+      if(!progressed)return 'blocked';
      }
-     if(!progressed){gatesReady=false;break;}
+     return required.every(has)?'ready':'blocked';
+    };
+    const gateMark=sessionActionCount(session);
+    const orders=researchOrderVariants(route.researchPositive,readyOnly?1:Math.max(1,Math.min(4,maxDependencyOrders)));
+    const plans=orders.map(deps=>({deps,itemsFirst:false}));
+    if(!readyOnly&&required.some(id=>!has(id)))plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
+    const gateOrderKey=choiceKey('specimen-map-gate-order',item,sourceKey(route));
+    const planId=p=>JSON.stringify([p.deps,p.itemsFirst]),planIds=plans.map(planId);
+    for(const plan of rankResearchChoices(plans,gateOrderKey,choiceBias,planId)){
+     rollback(gateMark);if(budget)break;
+     probeChoice(gateOrderKey,planId(plan),planIds);
+     const accept=()=>{noteChoice(gateOrderKey,planId(plan),planIds,gateMark);return noteChoice(key,sourceKey(route),alternatives,start);};
+     if(plan.itemsFirst){
+      const result=prepareItems();
+      if(result==='supplied')return accept();
+      if(result!=='ready')continue;
+     }
+     let gatesReady=true;
+     for(const id of plan.deps){
+      const ok=active(id)||ensure(id,1);
+      if(collectEarnedStock(item,count))return accept();
+      if(!ok){gatesReady=false;break;}
+     }
+     if(!gatesReady||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
+     const result=prepareItems();
+     if(result==='supplied')return accept();
+     if(result!=='ready'||!required.every(has))continue;
+     if(!remaining())return accept();
+     const deficit=recoverable();
+     if(deficit<1||(!partialSource&&deficit<remaining())||!route.researchPositive.every(active)||route.researchNegative.some(active)||!required.every(has)||route.itemNegative.some(has))continue;
+     const w=session.current(),next=unclaimedMapRoutes(deficit,w.month||0).filter(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has))).sort((a,b)=>(b.quantity||0)-(a.quantity||0)||a.evidence.month-b.evidence.month)[0];
+     if(!next)continue;
+     const quantity=partialSource?next.quantity:deficit;
+     if(!Number.isSafeInteger(quantity)||quantity<1||quantity>deficit)continue;
+     if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
+     if(append({type:'externalInputs',items:{[item]:quantity},functions:[],funds:0,assumption:true,
+      reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return accept();
     }
-    if(!gatesReady||!route.itemPositive.every(has))continue;
-    if(!remaining())return noteChoice(key,sourceKey(route),alternatives,start);
-    const deficit=recoverable();
-    if(deficit<1||(!partialSource&&deficit<remaining())||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
-    const w=session.current(),next=unclaimedMapRoutes(deficit,w.month||0).filter(x=>sameMapSpecimenSource(x.evidence,route.evidence)&&x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||w.otherItems!=null&&!x.itemNegative.some(has))).sort((a,b)=>(b.quantity||0)-(a.quantity||0)||a.evidence.month-b.evidence.month)[0];
-    if(!next)continue;
-    const quantity=partialSource?next.quantity:deficit;
-    if(!Number.isSafeInteger(quantity)||quantity<1||quantity>deficit)continue;
-    if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
-    if(append({type:'externalInputs',items:{[item]:quantity},functions:[],funds:0,assumption:true,
-     reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return noteChoice(key,sourceKey(route),alternatives,start);
    }
    rollback(start);return false;
   }finally{if(!ownedByCaller)acquiring.delete(item);}
