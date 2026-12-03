@@ -916,27 +916,56 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function finishPreferred(source,preferred){
   if(!preferred||active(preferred))return true;
   while(!budget&&active(source)&&!active(preferred)){
-   const before=session.current();
-   const known=new Set(before.researched),closed=new Set(before.disabled);
+   const before=session.current(),known=new Set(before.researched),closed=new Set(before.disabled);
    const mark=sessionActionCount(session);
-   let ran=manual(source,preferred,true);
+   const changed=()=>{
+    const after=session.current();
+    return !after.pendingFree&&(active(preferred)||known.size!==after.researched.size||closed.size!==after.disabled.size||
+     [...known].some(x=>!after.researched.has(x))||[...closed].some(x=>!after.disabled.has(x)));
+   };
+   // A lab rerun that produces no useful award must not hide other
+   // acquisition methods for the same already discovered source.
+   let ran=manual(source,preferred,true)&&changed();
    if(!ran){
     rollback(mark);
-    // Some already discovered event-only topics can award more free research.
-    // Only retry a currently eligible indexed event; the same replay checks
-    // one-time limits, campaign geography, difficulty and payout order.
     for(const c of forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})){
      if(budget)break;
-     if(append(c.step)&&drain(preferred)){ran=true;break;}
+     if(append(c.step)&&drain(preferred)&&changed()){ran=true;break;}
      rollback(mark);
     }
    }
-   if(!ran)return false;
-   if(active(preferred))return true;
-   const after=session.current();
-   const changed=known.size!==after.researched.size||closed.size!==after.disabled.size||
-     [...known].some(x=>!after.researched.has(x))||[...closed].some(x=>!after.disabled.has(x));
-   if(!changed){record("반복 무료 지급에서 연구 상태 변화 없음: "+source);return false;}
+   if(!ran&&!budget){
+    // A repeat payout may be locked behind a later event window or another
+    // indexed occurrence. Derive candidates only from the source's own
+    // event scripts and submit the actual eligible action to the engine.
+    const sources=arr((data.eventResearchSources||data.researchEventSources)?.[source]);
+    const now=session.current().month||0;
+    const routes=sources.flatMap(s=>arr(s.scripts).filter(script=>script.script&&!impossibleEvent(script)&&!circularGates(script.researchPositive)).map(script=>({
+     event:s.event,script,month:earliestSpecimenEventMonth(script,now),
+     cost:arr(script.researchPositive).filter(id=>!active(id)).length*10+arr(script.researchNegative).filter(active).length*100
+    }))).filter(x=>x.month!==null).sort((a,b)=>a.cost-b.cost||a.month-b.month).slice(0,Math.max(4,Math.min(24,maxMethods)));
+    for(const route of routes){
+     rollback(mark);if(budget)break;
+     if(!ensureEarlierEvents(route.script,route.event,visiting.size))continue;
+     if(!arr(route.script.researchPositive).every(id=>active(id)||ensure(id,visiting.size+1))||
+        !arr(route.script.researchPositive).every(active)||arr(route.script.researchNegative).some(active))continue;
+     if(active(preferred)&&changed()){ran=true;break;}
+     const current=session.current().month||0;
+     // The current month is tried first; a later legal month can enable
+     // a repeated occurrence whose current-month trigger is unavailable.
+     const months=[...new Set([earliestSpecimenEventMonth(route.script,current),earliestSpecimenEventMonth(route.script,current+1)])].filter(m=>m!==null);
+     const gateMark=sessionActionCount(session);
+     for(const month of months){
+      rollback(gateMark);if(budget)break;
+      if(month>session.current().month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
+      const c=forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})
+       .find(x=>x.step.event===route.event&&x.step.script===route.script.script);
+      if(c&&append(c.step)&&drain(preferred)&&changed()){ran=true;break;}
+     }
+     if(ran)break;
+    }
+   }
+   if(!ran){rollback(mark);record("반복 무료 지급의 실행 가능한 원천 미해결: "+source+" / "+preferred);return false;}
   }
   if(!active(preferred))record("순차 무료 지급 목표 미해결: "+preferred);
   return active(preferred);
