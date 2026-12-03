@@ -86,9 +86,16 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA','random'],
     ['STR_SIDEWINDER_MISSILES','STR_LOOTBOX_SUPPLIES_EX','random']
   ];
-  const missingRoots=rootSpecimenRecipes.filter(([item,recipe,kind])=>data.researchRules?.[item]?.needItem===true&&data.researchRules[item].neededItem===item&&
-    !data.itemSupply[item]?.[kind==='fixed'?'manufacture':'randomManufacture']?.some(r=>r.id===recipe));
-  if(!missing.length&&!missingFruit.length&&!missingRoots.length)return data;
+  // The latest ALT4 checkpoint identifies these shared acquisition roots.
+  // A material need not be a research topic to be a legitimate specimen source.
+  const priorityRoots=[
+    'STR_NEWSPAPER','STR_DOCTOR_X_A70','STR_DOCTOR_X_A40','STR_NECROPLANE_PARTS',
+    'STR_LOOTBOX_BIG','STR_TROPHY_CREDIT_GOBLIN_ZAXX','STR_GOLD_MYSTERIOUS_CAVE_STORAGE',
+    'STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS','STR_GUILD_ENGINEER','STR_CHURCH_COMMANDER',
+    'STR_MUTON_COMMANDER','STR_SECTOID_COMMANDER','STR_DOCTOR_X_A60','STR_GUILD_COMMANDER'
+  ];
+  const missingRecipe=([item,recipe,kind])=>!data.itemSupply[item]?.[kind==='fixed'?'manufacture':'randomManufacture']?.some(r=>r.id===recipe);
+  const missingRoots=rootSpecimenRecipes.filter(missingRecipe);
   const hash=data.meta.source?.metadataSha256;
   if(typeof hash!=='string'||!hash)return data;
   try{
@@ -119,7 +126,7 @@ async function completeModernSpecimenIndex(url,data){
     // Reconnect only the inspected missing recipes. Both the item and
     // manufacture projections must match the same source metadata. No
     // implicit drops, free items or unconditional random results are added.
-    if(missingRoots.length){
+    if(missingRoots.length||priorityRoots.length){
       const response=await fetch(url.replace(/soldiers-modern-index\.json(?:\?.*)?$/,'items-v2-index.json'));
       if(response.ok){
         const items=await response.json();
@@ -130,11 +137,56 @@ async function completeModernSpecimenIndex(url,data){
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
           const same=(a,b)=>a!==null&&b!==null&&JSON.stringify(a)===JSON.stringify(b);
           const materialSignature=x=>Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b));
+          // Discover additional positive output witnesses for the bounded
+          // blocker frontier and its actual material dependencies. This is
+          // a supply index repair only; the existing replay still decides
+          // whether a recipe is reachable, including mutually exclusive gates.
+          const byOutput=new Map();
+          const rows=new Map(index.entries.map(row=>[row.id,row]));
+          const addWitness=(item,row,kind)=>{
+            if(!itemIndex.has(item))return;
+            const list=byOutput.get(item)||[];
+            list.push([item,row.id,kind]);byOutput.set(item,list);
+          };
+          for(const row of index.entries){
+            const f=row.fields,links=row.links;
+            if(!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
+               !Number.isSafeInteger(f.cost)||f.cost<0||
+               !Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length)continue;
+            const requires=ids(f.requires),functions=ids(f.requiresBaseFunc),materials=quantities(f.requiredItems??{});
+            if(requires===null||functions===null||!materials||requires.some(k=>!data.researchRules[k])||
+               !same(ids(links.requiredItems),Object.keys(materials).sort()))continue;
+            if(f.randomProducedItems!=null){
+              const pool=f.randomProducedItems;
+              if(f.producedItems!=null||!Array.isArray(pool)||!pool.length||
+                 !pool.every(x=>Array.isArray(x)&&x.length===2&&Number.isSafeInteger(x[0])&&x[0]>=0&&quantities(x[1])!==null)||
+                 !valid(pool.reduce((n,x)=>n+x[0],0)))continue;
+              const outputs=new Set(pool.filter(([weight])=>valid(weight)).flatMap(([,out])=>Object.keys(out)));
+              for(const item of outputs)if(!materials[item])addWitness(item,row,'random');
+            }else{
+              const implicit=f.producedItems==null;
+              const outputs=implicit?(itemIndex.has(row.id)?{[row.id]:1}:null):quantities(f.producedItems);
+              if(!outputs||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
+              for(const item of Object.keys(outputs))if(!materials[item])addWitness(item,row,'fixed');
+            }
+          }
+          const frontier=[...new Set(priorityRoots)],seen=new Set(frontier),known=new Set(missingRoots.map(x=>x.join('|')));
+          for(let i=0;i<frontier.length;i++){
+            const item=frontier[i];
+            for(const witness of byOutput.get(item)||[]){
+              const key=witness.join('|');
+              if(!known.has(key)&&missingRecipe(witness)){known.add(key);missingRoots.push(witness);}
+              for(const material of Object.keys(rows.get(witness[1]).fields.requiredItems||{})){
+                if(seen.size>=100||seen.has(material))continue;
+                seen.add(material);frontier.push(material);
+              }
+            }
+          }
           for(const [item,recipe,kind] of missingRoots){
-            const row=index.entries?.find(x=>x.id===recipe),f=row?.fields,links=row?.links;
+            const row=rows.get(recipe),f=row?.fields,links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
                !Number.isSafeInteger(f.cost)||f.cost<0||!Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length)continue;
-            const requires=ids(f.requires),functions=ids(f.requiresBaseFunc),materials=quantities(f.requiredItems);
+            const requires=ids(f.requires),functions=ids(f.requiresBaseFunc),materials=quantities(f.requiredItems??{});
             if(requires===null||functions===null||!materials||requires.some(k=>!data.researchRules[k])||
                !same(ids(links.requiredItems),Object.keys(materials).sort()))continue;
             const common={id:recipe,requires,requiredItems:materials,requiresBaseFunc:functions,cost:f.cost};
@@ -147,7 +199,8 @@ async function completeModernSpecimenIndex(url,data){
               const old=data.itemSupply[item]||{};
               data.itemSupply[item]={...old,exists:true,randomManufacture:[...(old.randomManufacture||[]),{...common,quantity:selected[1][item],weight:selected[0],weightTotal:total}]};
             }else{
-              const outputs=quantities(f.producedItems);
+              const implicit=f.producedItems==null;
+              const outputs=implicit?(itemIndex.has(recipe)?{[recipe]:1}:null):quantities(f.producedItems);
               if(f.randomProducedItems!=null||!outputs||!valid(outputs[item])||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
               // A single normal manufacture credits every fixed coproduct
               // in the common replay. Reject conflicts with existing rows.
@@ -159,7 +212,7 @@ async function completeModernSpecimenIndex(url,data){
               for(const [out,quantity] of Object.entries(outputs)){
                 const old=data.itemSupply[out]||{};
                 if((old.manufacture||[]).some(r=>r.id===recipe))continue;
-                data.itemSupply[out]={...old,exists:true,manufacture:[...(old.manufacture||[]),{...common,quantity}]};
+                data.itemSupply[out]={...old,exists:true,manufacture:[...(old.manufacture||[]),{...common,quantity,...(implicit?{implicit:true}:{})}]};
               }
             }
           }
