@@ -330,7 +330,7 @@ jobs:
             currentRow=row;
             console.log(JSON.stringify({ALT4:exactActions.length,recoveredAttempts,actualGameCertified:false}));
           }
-          const seenAt=(key,base)=>visited.get(key)===base||(batchTries.get(key)||0)>=2;
+          const seenAt=(key,signature)=>visited.get(key)===signature||(batchTries.get(key)||0)>=2;
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
           const save=async next=>{
@@ -536,6 +536,28 @@ jobs:
             }
             return groups;
           };
+          // Compare the same live demand vector throughout one trial. Excess
+          // inventory of an already satisfied specimen must not be a new
+          // goal-progress reward. Later consuming research reopens its demand.
+          let scoreStockLimits=new Map();
+          const targetSatisfied=(w,g)=>g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=(g.count||1):active(w,g.id);
+          const liveStockLimits=(w,groups)=>{
+            const limits=new Map();
+            const require=(id,count=1)=>{
+              if(typeof id!=='string'||!Number.isSafeInteger(count)||count<1||!data.itemSupply?.[id]?.exists)return;
+              limits.set(id,Math.max(limits.get(id)||0,count));
+            };
+            for(const id of [...new Set([...goals,...future,...sharedResearch])]){
+              if(active(w,id)||closedVirtual(w,id))continue;
+              const rule=data.researchRules[id];
+              if(rule?.needItem)require(rule.neededItem||id);
+            }
+            // Indexed recipe quantities and repeat payout samples are carried
+            // by current root tasks, not by stale failure strings or a cap of 100.
+            for(const g of [...groups.values(),...sourceCandidates.values()])if(g.stock)require(g.id,g.count||1);
+            return limits;
+          };
+          const cappedStock=w=>[...scoreStockLimits].reduce((n,[id,count])=>n+Math.min(count,Math.max(0,Number(w.items?.[id]||0))),0);
           const score=w=>[
             goals.filter(id=>active(w,id)).length,
             directGoalGates.filter(id=>active(w,id)).length,
@@ -546,8 +568,8 @@ jobs:
             future.filter(id=>active(w,id)).length,
             [...sharedResearch].filter(id=>active(w,id)).length,
             [...relevantEvents].filter(id=>generated(w,id)).length,
-            [...relevantItems].filter(id=>Number(w.items?.[id]||0)>0).length,
-            [...relevantItems].reduce((n,id)=>n+Math.min(100,Math.max(0,Number(w.items?.[id]||0))),0),
+            [...scoreStockLimits].filter(([id,count])=>Number(w.items?.[id]||0)>=count).length,
+            cappedStock(w),
             // Preserve a replay-valid step toward an indexed source even when
             // the original research is not yet complete. Never count it as
             // a resolved parent; the higher-priority goal scores stay first.
@@ -562,11 +584,13 @@ jobs:
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
           while(batchTries.size<maxTargets&&processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
-            const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature),beforeScore=score(initial);
+            const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature);
+            scoreStockLimits=liveStockLimits(initial,groups);
+            const beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
-            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&!closedVirtual(initial,id)&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
+            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,signature)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&!closedVirtual(initial,id)&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
             const stateTries=k=>attempts[k]?.stateSignature===signature?(attempts[k]?.stateTries||0):0;
             const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             // Repeated failures at the identical ledger prefix must not consume
@@ -575,7 +599,7 @@ jobs:
             const preferFresh=(xs,key)=>{const fresh=xs.filter(x=>!stalled(key(x)));return fresh.length?fresh:xs;};
             const direct=preferFresh(pending.filter(id=>nominalSet.has(id)),id=>id).sort(fair);
             const general=preferFresh(pending,id=>id).sort(fair);
-            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,base)&&!exhaustedState(g.key)&&(g.stock||g.event||g.affected.length>=2));
+            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock||g.event||g.affected.length>=2));
             const common=preferFresh(allCommon,g=>g.key)
               .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
@@ -593,16 +617,24 @@ jobs:
             // Preserve a high-impact retry after eight other probes, using the
             // stored alternative-choice frontier rather than abandoning it.
             const stalledProbe=processed===8?allCommon.filter(g=>stalled(g.key)&&!batchTries.has(g.key)).sort((a,b)=>b.affected.length-a.affected.length||urgency(b)-urgency(a))[0]:null;
-            const cascadeTarget=pending.filter(id=>cascade.has(id)&&!batchTries.has(id)).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||fair(a,b))[0];
-            const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,base)&&!exhaustedState(c.key)),c=>c.key)
+            // The old cascade excluded every previously attempted target and
+            // every stock/event parent. A newly acquired source is precisely
+            // when those parents should be tried again, but only in a changed
+            // state and within the existing per-target and batch limits.
+            const pendingSet=new Set(pending);
+            const cascadeTask=[...cascade].map(k=>groups.get(k)||sourceCandidates.get(k)||(pendingSet.has(k)?researchTask(k):null))
+              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key))
+              .sort((a,b)=>Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
+                b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
+            const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
                 Number(b.sourceLeaf)-Number(a.sourceLeaf)||b.sourceParents.length-a.sourceParents.length||b.sourceImpact-a.sourceImpact||
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
-            const task=researchTask(cascadeTarget)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
+            const task=cascadeTask||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             if(task.sourceCandidate)sourceCandidateAttempts++;
-            visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
+            visited.set(targetKey,signature);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
             const fromCascade=cascade.delete(targetKey);if(fromCascade)cascadeAttempts++;
             const previous=attempts[targetKey]||{},nextChoiceFrontiers=previous.stateSignature===signature?{...(previous.choiceFrontiers||{})}:{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
@@ -645,7 +677,9 @@ jobs:
             let retainedSteps=[],retainedScore=beforeScore;
             const captureProgress=()=>{
               const nextScore=score(session.current());
-              if(improves(nextScore,retainedScore)&&!issue()){
+              const length=session.actionCount()-base;
+              const shorterTie=retainedSteps.length>length&&!improves(retainedScore,nextScore)&&!improves(nextScore,retainedScore);
+              if((improves(nextScore,retainedScore)||shorterTie)&&!issue()){
                 retainedScore=nextScore;retainedSteps=session.history().slice(base).map(x=>x.step);
               }
             };
@@ -738,7 +772,9 @@ jobs:
                     if(guard(entry.step,{salvage:true})||!session.append(entry.step).ok)break;
                     if(!issue()){
                       const s=score(session.current());
-                      if(improves(s,bestScore)){best=partial.slice(0,i+1).map(x=>x.step);bestScore=s;}
+                      if(improves(s,bestScore)||best.length>i+1&&!improves(bestScore,s)&&!improves(s,bestScore)){
+                        best=partial.slice(0,i+1).map(x=>x.step);bestScore=s;
+                      }
                     }
                   }
                 }
@@ -767,13 +803,20 @@ jobs:
               if(task.sourceCandidate)resolvedSourceCandidates.add(targetKey);
               else resolvedTargets.add(targetKey);
             }
-            for(const g of groups.values())if(g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=g.count:active(w,g.id))resolvedTargets.add(g.key);
+            const newlyResolvedGroups=[...groups.values()].filter(g=>!targetSatisfied(initial,g)&&targetSatisfied(w,g));
+            const newlyResolvedSources=[...sourceCandidates.values()].filter(g=>!targetSatisfied(initial,g)&&targetSatisfied(w,g));
+            for(const g of newlyResolvedGroups)resolvedTargets.add(g.key);
             for(const id of pending)if(active(w,id))resolvedTargets.add(id);
-            // Stay on the newly opened dependency cone before moving to another
-            // independent blocker. All extensions still use the same replay guard.
-            for(const g of groups.values())if(resolvedTargets.has(g.key))for(const id of g.affected)if(data.researchRules[id]&&!active(w,id)&&cascade.size<100)cascade.add(id);
-            if(targetResolved&&task.sourceCandidate)for(const parent of task.sourceParents||[]){
-              if(data.researchRules[parent]&&!active(w,parent)&&cascade.size<100)cascade.add(parent);
+            // Chain only on a newly fulfilled requirement, not every
+            // previously resolved group. The parent can itself be a recipe
+            // stock goal or a prerequisite event, not just research.
+            for(const g of newlyResolvedGroups)for(const id of g.affected)if(data.researchRules[id]&&!active(w,id)&&cascade.size<100)cascade.add(id);
+            for(const c of newlyResolvedSources){
+              resolvedSourceCandidates.add(c.key);
+              for(const parent of c.sourceParents||[]){
+                const task=groups.get(parent)||sourceCandidates.get(parent)||(data.researchRules[parent]?researchTask(parent):null);
+                if(task&&!targetSatisfied(w,task)&&cascade.size<100)cascade.add(parent);
+              }
             }
             for(const id of pending)if(!active(w,id)&&missing(w,id).length<missing(initial,id).length&&cascade.size<100)cascade.add(id);
             const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
@@ -789,7 +832,7 @@ jobs:
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
-          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],rootAnalysis,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
+          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
             echo "ALT4 search stopped; any completed attempt output is retained."
