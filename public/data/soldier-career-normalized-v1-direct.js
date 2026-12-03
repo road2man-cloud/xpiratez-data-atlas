@@ -112752,9 +112752,9 @@ export const directCareerRows = {
         "baseActions": 691,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X_KNIGHT_60",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_KNIGHT_60",
@@ -113043,8 +113043,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_BEASTMASTER_TERRORIST": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
@@ -113059,6 +113059,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 2
@@ -113141,9 +113151,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CAPTAINS_RANK_03": {
-            "tries": 6,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 7,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -113173,7 +113183,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 21
+            "affectedCount": 22
           },
           "STR_CAPTAINS_RANK_04": {
             "tries": 3,
@@ -113273,8 +113283,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CHURCH_ELITE": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_CHURCH_ELITE",
             "errors": [
@@ -113294,18 +113304,29 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_CHURCH_LEADER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -113325,19 +113346,84 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CHURCH_LEADER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CHURCH_LEADER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CHURCH_LEADER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CHURCH_LEADER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 0
           },
           "STR_CHURCH_MAIDEN": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_CHURCH_MAIDEN",
             "errors": [
@@ -113358,13 +113444,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
           },
           "STR_CHURCH_MATRON": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_CHURCH_MATRON",
             "errors": [
@@ -113384,19 +113480,30 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 2
           },
           "STR_CHURCH_NAVIGATOR": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_CHURCH_NAVIGATOR",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -113413,21 +113520,86 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
+              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
-              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS"
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 0
           },
           "STR_CHURCH_PRIEST": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_CHURCH_PRIEST",
             "errors": [
@@ -113437,13 +113609,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
           },
           "STR_CHURCH_SOLDIER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_CHURCH_SOLDIER",
             "errors": [
@@ -113466,6 +113648,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -113588,9 +113780,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_053": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
@@ -113695,9 +113887,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GUILD_ENGINEER": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -113723,7 +113915,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -113732,7 +113924,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -113759,14 +113951,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -113793,7 +113986,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -113828,8 +114022,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GUILD_GUARD": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_GUILD_GUARD",
             "errors": [
@@ -113839,6 +114033,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -113851,8 +114055,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_GUILD_NAVIGATOR",
             "errors": [
@@ -113861,14 +114065,24 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
           },
           "STR_GUILD_PILOT": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -113903,7 +114117,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_PILOT\",\"STR_GOVT_PILOT\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -113930,14 +114144,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_PILOT\",\"STR_GOVT_PILOT\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -113964,7 +114179,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_PILOT\\\",\\\"STR_GOVT_PILOT\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -113973,8 +114189,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_GUILD_SHIP_OFFICER",
             "errors": [
@@ -113983,18 +114199,29 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
           },
           "STR_GUILD_SPACE_TECH": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -114014,24 +114241,90 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 0
           },
           "STR_GUILD_SPACEMAN": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -114051,19 +114344,84 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 0
           },
           "STR_GUILD_TEAM_LEADER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_GUILD_TEAM_LEADER",
             "errors": [
@@ -114073,6 +114431,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -114239,9 +114607,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_KEYCARD_YELLOW",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -114281,8 +114649,8 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MAIDEN_VICTIM",
             "errors": [
@@ -114291,6 +114659,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -114306,13 +114684,14 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_BODYGUARD": {
-            "tries": 10,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 11,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -114330,11 +114709,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
-              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS"
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -114369,7 +114747,9 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               },
               "map": {
                 "points": [
@@ -114401,12 +114781,14 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 43
+            "affectedCount": 45
           },
           "STR_MARSEC_MARINE": {
             "tries": 3,
@@ -114559,8 +114941,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MARSEC_TROOPER",
             "errors": [
@@ -114569,6 +114951,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -114599,8 +114991,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MEGAPOL_DETECTIVE": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MEGAPOL_DETECTIVE",
             "errors": [
@@ -114610,6 +115002,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -114726,9 +115128,9 @@ export const directCareerRows = {
             "affectedCount": 16
           },
           "STR_MUTON_SOLDIER": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -114750,11 +115152,11 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS"
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
+              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -114763,7 +115165,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_MUTON_SOLDIER\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -114790,14 +115192,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_MUTON_SOLDIER\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -114824,7 +115227,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_MUTON_SOLDIER\\\",\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -115024,8 +115428,8 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_NAZI_STORMTROOPER": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_NAZI_STORMTROOPER",
             "errors": [
@@ -115042,6 +115446,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 2
@@ -115118,8 +115532,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_OSIRON_LAD": {
-            "tries": 4,
-            "lastBase": 688,
+            "tries": 5,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_OSIRON_LAD",
             "errors": [
@@ -115138,6 +115552,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -115380,9 +115804,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_RAIDER_HUMONGOUS": {
-            "tries": 4,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 5,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_RAIDER_HUMONGOUS",
             "errors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_HUMONGOUS",
@@ -115416,7 +115840,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 32
+            "affectedCount": 34
           },
           "STR_RAIDER_MISTRESS": {
             "tries": 3,
@@ -115750,9 +116174,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_RET_COMMANDO": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_HYBRID_PATH",
@@ -115791,7 +116215,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_RET_ELDER\",\"STR_SMUGGLER_NEGOTIATOR\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -115818,7 +116242,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_RET_COMMANDO\\\",\\\"STR_CONTACT_RETICULANS\\\",\\\"STR_CONTACT_RETICULANS_PREQ\\\",\\\"STR_RET_ELDER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_RET_COMMANDO\\\",\\\"STR_CONTACT_RETICULANS\\\",\\\"STR_CONTACT_RETICULANS_PREQ\\\",\\\"STR_RET_ELDER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_RET_COMMANDO\\\",\\\"STR_CONTACT_RETICULANS\\\",\\\"STR_CONTACT_RETICULANS_PREQ\\\",\\\"STR_RET_ELDER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -116105,9 +116530,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SECTOID_ENGINEER": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -116133,7 +116558,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -116142,7 +116567,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -116169,14 +116594,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -116203,7 +116629,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SECTOID_ENGINEER\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -116395,9 +116822,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SIDEWINDER_MISSILES": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SIDEWINDER_MISSILES",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
@@ -116425,8 +116852,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_SKYFORGE_BOOK": {
-            "tries": 3,
-            "lastBase": 688,
+            "tries": 4,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SKYFORGE_BOOK",
             "errors": [
@@ -116435,6 +116862,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -116634,8 +117071,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_TECHNOCRACY_MEK_LEADER": {
-            "tries": 3,
-            "lastBase": 688,
+            "tries": 4,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TECHNOCRACY_MEK_LEADER",
             "errors": [
@@ -116644,6 +117081,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
@@ -116756,9 +117203,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_WIZ_081",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_WIZ_081",
@@ -116856,9 +117303,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_AERODYNAMICS": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -116883,7 +117330,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 35
+            "affectedCount": 33
           },
           "STR_ALCHEMY": {
             "tries": 1,
@@ -116925,13 +117372,16 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CHURCH_COMMANDER": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -116950,10 +117400,7 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_RIBBON",
-              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER",
-              "실행 가능한 획득 대안 미해결: STR_PERSUASION",
-              "실행 가능한 획득 대안 미해결: STR_CHURCH_COMMANDER",
-              "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE"
+              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -116988,7 +117435,9 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_CHURCH_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               },
               "map": {
                 "points": [
@@ -117020,7 +117469,9 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_CHURCH_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               }
             },
             "targetCount": 1,
@@ -117042,9 +117493,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CONTACT_SHIP_JUNKYARD": {
-            "tries": 19,
+            "tries": 20,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -117231,16 +117682,13 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_COMMANDER": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -117259,7 +117707,10 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_RIBBON",
-              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER"
+              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER",
+              "실행 가능한 획득 대안 미해결: STR_PERSUASION",
+              "실행 가능한 획득 대안 미해결: STR_INTERROGATION",
+              "실행 가능한 획득 대안 미해결: STR_GUILD_COMMANDER"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -117268,7 +117719,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -117295,14 +117746,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -117329,13 +117781,14 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_GUILD_COMMANDER\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_HELLERIUM_FLIGHT_BASICS": {
             "tries": 2,
@@ -117369,9 +117822,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_HULL_REINFORCEMENT": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -117397,7 +117850,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 29
+            "affectedCount": 28
           },
           "STR_KEVLAR_ARMOR": {
             "tries": 1,
@@ -117414,9 +117867,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -117568,18 +118021,15 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MUTON_COMMANDER": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_MUTON_COMMANDER",
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -117609,7 +118059,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -117636,7 +118086,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -118045,108 +118496,7 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_RIBBON": {
-            "tries": 2,
-            "lastBase": 688,
-            "stateTries": 1,
-            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
-            "errors": [
-              "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
-              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
-              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS",
-              "실행 가능한 획득 대안 미해결: STR_HULL_REINFORCEMENT",
-              "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
-              "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
-              "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
-              "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
-              "실행 가능한 획득 대안 미해결: STR_SCHOOLING_2_B",
-              "실행 가능한 획득 대안 미해결: STR_CIVILIZATION",
-              "실행 가능한 획득 대안 미해결: STR_EMANCIPATION",
-              "실행 가능한 획득 대안 미해결: STR_FEUDALISM",
-              "실행 가능한 획득 대안 미해결: STR_FARMHOUSE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
-              "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
-              "실행 가능한 획득 대안 미해결: STR_RIBBON",
-              "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
-              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                    "alternatives": [
-                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
-                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
-                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
-                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
-                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
-                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
-                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
-                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
-                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                    "alternatives": [
-                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
-                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
-                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
-                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
-                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
-                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
-                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
-                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
-                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
-                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
-                    ]
-                  }
-                ],
-                "tried": []
-              }
-            },
-            "targetCount": 1,
-            "taskType": "research",
-            "affectedCount": 16
-          },
-          "STR_SECTOID_COMMANDER": {
-            "tries": 5,
+            "tries": 3,
             "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -118174,7 +118524,114 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_RIBBON",
-              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER"
+              "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
+              }
+            },
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 18
+          },
+          "STR_SECTOID_COMMANDER": {
+            "tries": 6,
+            "lastBase": 691,
+            "stateTries": 2,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+              "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
+              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS",
+              "실행 가능한 획득 대안 미해결: STR_HULL_REINFORCEMENT",
+              "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
+              "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
+              "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
+              "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
+              "실행 가능한 획득 대안 미해결: STR_SCHOOLING_2_B",
+              "실행 가능한 획득 대안 미해결: STR_CIVILIZATION",
+              "실행 가능한 획득 대안 미해결: STR_EMANCIPATION",
+              "실행 가능한 획득 대안 미해결: STR_FEUDALISM",
+              "실행 가능한 획득 대안 미해결: STR_FARMHOUSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
+              "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
+              "실행 가능한 획득 대안 미해결: STR_RIBBON",
+              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER",
+              "실행 가능한 획득 대안 미해결: STR_PERSUASION",
+              "실행 가능한 획득 대안 미해결: STR_SECTOID_COMMANDER",
+              "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -118183,7 +118640,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SECTOID_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -118210,14 +118667,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SECTOID_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -118244,13 +118702,14 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SECTOID_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_SECTOID_LEADER": {
             "tries": 4,
@@ -118981,9 +119440,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_ETHEREAL_COMMANDER",
@@ -118993,9 +119452,6 @@ export const directCareerRows = {
               "지도 근거 없는 표본 확보 제외: STR_STAR_GOD_PUBLIC_ENEMY",
               "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -119009,7 +119465,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_EMANCIPATION",
               "실행 가능한 획득 대안 미해결: STR_FEUDALISM",
               "실행 가능한 획득 대안 미해결: STR_FARMHOUSE",
-              "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS"
+              "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
+              "실행 가능한 획득 대안 미해결: STR_RIBBON",
+              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER",
+              "실행 가능한 획득 대안 미해결: STR_PERSUASION"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -119022,7 +119481,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_KEYCARD_BLUE\",\"STR_ETHEREAL_COMMANDER\",\"STR_ETHEREAL_LEADER\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119049,7 +119508,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_KEYCARD_BLUE\\\",\\\"STR_ETHEREAL_COMMANDER\\\",\\\"STR_ETHEREAL_LEADER\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_KEYCARD_BLUE\\\",\\\"STR_ETHEREAL_COMMANDER\\\",\\\"STR_ETHEREAL_LEADER\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_KEYCARD_BLUE\\\",\\\"STR_ETHEREAL_COMMANDER\\\",\\\"STR_ETHEREAL_LEADER\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -119067,9 +119527,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -119109,9 +119569,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -119185,16 +119645,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_PERSUASION": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -119213,7 +119670,10 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_MUTANT_BLESSINGS",
               "실행 가능한 획득 대안 미해결: STR_RIBBON",
-              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER"
+              "실행 가능한 획득 대안 미해결: STR_MOST_COMMON_POWER",
+              "실행 가능한 획득 대안 미해결: STR_PERSUASION",
+              "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
+              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -119222,7 +119682,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119249,14 +119709,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119283,13 +119744,14 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 12
+            "affectedCount": 11
           },
           "STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS": {
             "tries": 1,
@@ -119353,9 +119815,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
@@ -119381,7 +119843,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING"
+              "externalInputs: forbidden-new-action:externalInputs"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -119390,7 +119852,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119417,14 +119879,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119451,7 +119914,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SPACE_SUIT\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -119643,9 +120107,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TEC_001",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
@@ -119792,8 +120256,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_EXOSUITS": {
-            "tries": 5,
-            "lastBase": 688,
+            "tries": 6,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
@@ -119808,6 +120272,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 12
@@ -119840,9 +120314,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SUIT_HUMAN": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
@@ -119868,7 +120342,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING"
+              "externalInputs: forbidden-new-action:externalInputs"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -119877,7 +120351,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119904,14 +120378,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_ETHEREAL_NOVICE\\\",\\\"STR_INTERROGATION\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -119938,7 +120413,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SPACE_SUIT_HUMAN\\\",\\\"STR_GRAV_ARMOR\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_CONTACT_MERCENARIES\\\",\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_MUTON\\\",\\\"STR_MUTON_COMMANDER\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -119956,9 +120432,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACESHIP_COOLING": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -120277,9 +120753,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
@@ -120330,9 +120806,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_GDX_LAB_BLUEPRINT",
@@ -120358,7 +120834,7 @@ export const directCareerRows = {
               "지도 근거 없는 표본 확보 제외: STR_UBER_BELTER",
               "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING"
+              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -120371,7 +120847,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_SURVIVAL_PREQ\",\"STR_UBER_BELTER\",\"STR_SMUGGLER_NEGOTIATOR\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -120398,7 +120874,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SURVIVAL\\\",\\\"STR_SPACE_SURVIVAL_PREQ\\\",\\\"STR_UBER_BELTER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SPACE_SURVIVAL\\\",\\\"STR_SPACE_SURVIVAL_PREQ\\\",\\\"STR_UBER_BELTER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SPACE_SURVIVAL\\\",\\\"STR_SPACE_SURVIVAL_PREQ\\\",\\\"STR_UBER_BELTER\\\",\\\"STR_SMUGGLER_NEGOTIATOR\\\",\\\"STR_PERSUASION\\\",\\\"STR_MOST_COMMON_POWER\\\",\\\"STR_RIBBON\\\",\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -120407,9 +120884,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CRAFT_MISSILES": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
@@ -120571,8 +121048,8 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_SPACE_MISSIONS_PREQ": {
-            "tries": 3,
-            "lastBase": 688,
+            "tries": 4,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -120592,6 +121069,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 5
@@ -120700,9 +121187,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_PUSSY_UP": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP"
@@ -120724,9 +121211,9 @@ export const directCareerRows = {
             "affectedCount": 64
           },
           "STR_CAPTAIN_UNCLASSED": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -120858,9 +121345,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 691,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SAKURA_BLUEPRINTS",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
@@ -121036,9 +121523,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_UNCLASSED_UP": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -121326,9 +121813,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_THIEF": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -122149,16 +122636,13 @@ export const directCareerRows = {
             "affectedCount": 17
           },
           "STR_MUTANT_BLESSINGS": {
-            "tries": 3,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 4,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -122186,7 +122670,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -122213,14 +122697,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -122247,13 +122732,14 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_MUTANT_BLESSINGS\\\",\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 17
+            "affectedCount": 19
           },
           "STR_NAZI_BLACK_KNIGHT": {
             "tries": 1,
@@ -123380,9 +123866,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CAPTAIN_PRIEST": {
-            "tries": 9,
+            "tries": 10,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -123759,9 +124245,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CAPTAIN_DUMBLAZY_UP": {
-            "tries": 8,
+            "tries": 9,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -123893,9 +124379,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_DUMBLAZY": {
-            "tries": 8,
+            "tries": 9,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -124015,9 +124501,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_RAIDER_HUMONGOUS": {
-            "tries": 4,
+            "tries": 5,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "필요 실물 확보 미해결: STR_RAIDER_HUMONGOUS ×1",
             "errors": [
               "필요 실물 확보 미해결: STR_RAIDER_HUMONGOUS ×1"
@@ -124039,16 +124525,13 @@ export const directCareerRows = {
             "affectedCount": 40
           },
           "stock:STR_MUTANT_BLESSINGS": {
-            "tries": 4,
+            "tries": 5,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -124075,7 +124558,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -124102,14 +124585,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -124136,7 +124620,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -124171,9 +124656,9 @@ export const directCareerRows = {
             "affectedCount": 9
           },
           "stock:STR_LIZARDMAN_STATUE": {
-            "tries": 4,
+            "tries": 5,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "필요 실물 확보 미해결: STR_LIZARDMAN_STATUE ×1",
             "errors": [
               "필요 실물 확보 미해결: STR_LIZARDMAN_STATUE ×1"
@@ -124192,7 +124677,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 22
+            "affectedCount": 29
           },
           "stock:STR_SMUGGLER_NEGOTIATOR": {
             "tries": 3,
@@ -124703,9 +125188,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_POWER_SOURCE_TWEAKING": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -125033,8 +125518,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_SECTOID_EXPLORER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
@@ -125044,13 +125529,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_SECTOID_NAVIGATOR": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_SECTOID_NAVIGATOR ×1",
             "errors": [
@@ -125058,13 +125553,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_ACADEMY_NURSE": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_ACADEMY_NURSE ×1",
             "errors": [
@@ -125072,13 +125577,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_ACADEMY_PIONEER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_ACADEMY_PIONEER ×1",
             "errors": [
@@ -125086,13 +125601,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_BEASTMASTER_TERRORIST": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
@@ -125108,18 +125633,29 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_CHURCH_LEADER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -125140,18 +125676,79 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 1
           },
           "stock:STR_CHURCH_MAIDEN": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_CHURCH_MAIDEN ×1",
             "errors": [
@@ -125159,13 +125756,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_CHURCH_NAVIGATOR": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_CHURCH_NAVIGATOR ×1",
             "errors": [
@@ -125173,13 +125780,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_CHURCH_PRIEST": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_CHURCH_PRIEST ×1",
             "errors": [
@@ -125187,13 +125804,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_CHURCH_SOLDIER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_CHURCH_SOLDIER ×1",
             "errors": [
@@ -125201,13 +125828,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_GUARD": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_GUARD ×1",
             "errors": [
@@ -125215,13 +125852,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_NAVIGATOR": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_NAVIGATOR ×1",
             "errors": [
@@ -125229,13 +125876,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_SHIP_OFFICER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SHIP_OFFICER ×1",
             "errors": [
@@ -125243,13 +125900,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_SPACE_TECH": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SPACE_TECH ×1",
             "errors": [
@@ -125257,13 +125924,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_SPACEMAN": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SPACEMAN ×1",
             "errors": [
@@ -125271,13 +125948,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GUILD_TEAM_LEADER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_TEAM_LEADER ×1",
             "errors": [
@@ -125285,13 +125972,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_MARSEC_TROOPER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MARSEC_TROOPER ×1",
             "errors": [
@@ -125299,13 +125996,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_MUTON_LEADER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MUTON_LEADER ×1",
             "errors": [
@@ -125313,13 +126020,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_OSIRON_LAD": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_OSIRON_LAD ×1",
             "errors": [
@@ -125327,14 +126044,24 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "STR_CIVILIZATION": {
-            "tries": 4,
-            "lastBase": 688,
-            "stateTries": 3,
+            "tries": 5,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -125354,18 +126081,85 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 20
+            "affectedCount": 25
           },
           "stock:STR_SECTOID_LEADER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "반복 무료 지급의 실행 가능한 원천 미해결: STR_BRIEFCASE / STR_MUTON",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -125386,25 +126180,83 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_MUTON\",\"STR_MUTON_COMMANDER\",\"STR_PERSUASION\",\"STR_MOST_COMMON_POWER\",\"STR_RIBBON\",\"STR_MUTANT_BLESSINGS\",\"STR_FARMHOUSE\",\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 1
           },
           "STR_SCHOOLING_2_B": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
-              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -125425,7 +126277,7 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -125452,14 +126304,15 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               },
               "map": {
                 "points": [
                   {
                     "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
-                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "selected": "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
                     "alternatives": [
                       "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
                       "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
@@ -125486,7 +126339,8 @@ export const directCareerRows = {
                   }
                 ],
                 "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]",
+                  "[\"[\\\"\\\",\\\"dependency-order\\\",\\\"STR_STUDY_ROOM\\\",\\\"[\\\\\\\"lab\\\\\\\",null,null,null,[\\\\\\\"STR_SCHOOLING_2\\\\\\\",\\\\\\\"STR_DATA_MINING\\\\\\\",\\\\\\\"STR_STEAM_POWER\\\\\\\",\\\\\\\"STR_ALCHEMY\\\\\\\",\\\\\\\"STR_ENGINEER_PLUS\\\\\\\",\\\\\\\"STR_HEALER_PLUS\\\\\\\",\\\\\\\"STR_PERSONAL_LABS\\\\\\\"]]\\\",[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\",\\\"STR_STUDY_ROOM\\\"]]\",\"[\\\"STR_PERSONAL_LABS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_ALCHEMY\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_DATA_MINING\\\",\\\"STR_SCHOOLING_2\\\"]\"]"
                 ]
               }
             },
@@ -125495,8 +126349,8 @@ export const directCareerRows = {
             "affectedCount": 26
           },
           "stock:STR_SECTOID_SOLDIER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_SECTOID_SOLDIER ×1",
             "errors": [
@@ -125504,13 +126358,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_MEGAPOL_DETECTIVE": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MEGAPOL_DETECTIVE ×1",
             "errors": [
@@ -125518,13 +126382,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_NAZI_STORMTROOPER": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_NAZI_STORMTROOPER ×1",
             "errors": [
@@ -125532,13 +126406,23 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 2
           },
           "stock:STR_GOVT_ROGUE_COLONEL": {
-            "tries": 2,
-            "lastBase": 688,
+            "tries": 3,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GOVT_ROGUE_COLONEL ×1",
             "errors": [
@@ -125546,6 +126430,16 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
             "affectedCount": 3
@@ -125593,9 +126487,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_EMANCIPATION": {
-            "tries": 2,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 3,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -125616,14 +126510,80 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 19
+            "affectedCount": 23
           },
           "STR_FEUDALISM": {
-            "tries": 2,
-            "lastBase": 688,
-            "stateTries": 2,
+            "tries": 3,
+            "lastBase": 691,
+            "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -125645,9 +126605,75 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_STUDY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_DATA_MINING\\\",\\\"STR_STEAM_POWER\\\",\\\"STR_ALCHEMY\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PERSONAL_LABS\\\"]]\",[\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\",\"STR_STUDY_ROOM\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALCHEMY\",\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\"]",
+                      "[\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PERSONAL_LABS\",\"STR_SCHOOLING_2\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_STEAM_POWER\",\"STR_DATA_MINING\",\"STR_SCHOOLING_2\",\"STR_ALCHEMY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ALCHEMY\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_SCHOOLING_2\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_DATA_MINING\",\"STR_STEAM_POWER\",\"STR_ALCHEMY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_PERSONAL_LABS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ANALYTICS\",null,[\"STR_FEUDALISM\",\"STR_EMANCIPATION\",\"STR_CIVILIZATION\",\"STR_SCHOOLING_2_B\",\"STR_ANALYTICS\"]]",
+                    "selected": "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_STUDY_ROOM\",null,null,[\"STR_STUDY_ROOM\"]]",
+                      "[\"auto\",\"STR_VIP_CLUB_FAC\",null,null,[\"STR_VIP_CLUB_FAC\"]]",
+                      "[\"auto\",null,null,null,[\"STR_STUDY_ROOM\",\"STR_VIP_CLUB_FAC\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 17
+            "affectedCount": 22
           },
           "stock:STR_NAZI_SS": {
             "tries": 1,
@@ -125764,8 +126790,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_RET_SIREN_BANDIT": {
-            "tries": 1,
-            "lastBase": 688,
+            "tries": 2,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_RET_SIREN_BANDIT ×1",
             "errors": [
@@ -125773,9 +126799,19 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [],
+                "tried": []
+              },
+              "map": {
+                "points": [],
+                "tried": []
+              }
+            },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "stock:STR_MARSEC_MARINE": {
             "tries": 1,
@@ -126717,12 +127753,15 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FARMHOUSE": {
-            "tries": 1,
-            "lastBase": 688,
+            "tries": 2,
+            "lastBase": 691,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_CAPTAIN_DUMBASS / STR_SCAMMING",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB",
+              "실행 가능한 획득 대안 미해결: STR_VIP_CLUB_FAC",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -126773,7 +127812,9 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               },
               "map": {
                 "points": [
@@ -126805,12 +127846,14 @@ export const directCareerRows = {
                     ]
                   }
                 ],
-                "tried": []
+                "tried": [
+                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_ANALYTICS\\\",null,[\\\"STR_FARMHOUSE\\\",\\\"STR_FEUDALISM\\\",\\\"STR_EMANCIPATION\\\",\\\"STR_CIVILIZATION\\\",\\\"STR_SCHOOLING_2_B\\\",\\\"STR_ANALYTICS\\\"]]\",\"[\\\"auto\\\",\\\"STR_VIP_CLUB_FAC\\\",null,null,[\\\"STR_VIP_CLUB_FAC\\\"]]\"]"
+                ]
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 17
+            "affectedCount": 21
           },
           "stock:STR_ETHEREAL_LEADER": {
             "tries": 1,
@@ -127276,9 +128319,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_LIZARDMAN_STATUE": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 691,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_LIZARDMAN_STATUE",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
@@ -127298,7 +128341,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 26
+            "affectedCount": 28
           },
           "stock:STR_SPIDER_SILK": {
             "tries": 1,
