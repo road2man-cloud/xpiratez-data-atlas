@@ -37,18 +37,25 @@ export function itemOnlyEventScript(data,event,script){
  return itemOnlyEventIndex(data).find(r=>r.event===event&&r.script.script===script)?.script||null;
 }
 
+// Only explicitly weighted scripts can recur; shared chronology still checks gates.
+export function canReplayItemOnlyEvent(world,event,script){
+ const n=Number(world.generatedEvents?.[event]||0);
+ return world.generatedEvents!=null&&Number.isSafeInteger(n)&&n>=0&&
+  n<1000000&&(n===0||script?.mode==='weighted');
+}
+
 export function applyItemOnlyEvent(world,step,data,verdict=eventScriptVerdict,clone=structuredClone){
  const fail=reason=>({ok:false,world,reason});
  if(world.pendingFree)return fail('무료 지급 처리 전 이벤트 발생 불가');
  const script=itemOnlyEventScript(data,step.event,step.script);
  if(!script||step.assumeOutcome!==true)return fail('연구 지급 없는 색인 아이템 이벤트의 원본 근거 또는 발생 가정 없음');
  if(world.generatedEvents==null)return fail('이벤트 발생 이력 미확인');
- if(Number(world.generatedEvents[step.event]||0)>0)return fail('동일 아이템 이벤트 중복 발생 차단');
+ if(!canReplayItemOnlyEvent(world,step.event,script))return fail('일회성 또는 반복 근거 없는 아이템 이벤트 중복 발생 차단');
  const triggerItems=world.otherItems==null?null:{...world.otherItems};
  if(triggerItems)for(const [id,count] of Object.entries(world.items||{}))triggerItems[id]=Number(triggerItems[id]||0)+Number(count||0);
  const judgment=verdict({...script,eventId:step.event},{...world,triggerItems,triggerFacilities:world.globalFacilities??null},{mode:'current'});
  if(judgment.kind==='blocked')return fail(judgment.blocked.join('; '));
  if(!['eligible','conditional'].includes(judgment.kind))return fail('이벤트 조건 미확인');
- const next=clone(world);next.generatedEvents[step.event]=1;
+ const next=clone(world);next.generatedEvents[step.event]=Number(world.generatedEvents[step.event]||0)+1;
  return {ok:true,world:next,assumed:true,notes:['연구 지급 없는 원본 아이템 이벤트 발생 가정: '+step.event,...(judgment.pending||[]),...(judgment.unknown||[]),'아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증']};
 }

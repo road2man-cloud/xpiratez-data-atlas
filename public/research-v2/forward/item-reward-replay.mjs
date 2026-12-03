@@ -1,6 +1,7 @@
 // Explicit receipt of indexed deterministic item rewards. Legacy witness traces
 // are unchanged unless a receipt step is selected. Not a calendar simulation:
 // research spawned items require a transfer; receipt assumes delivery occurred.
+import {itemOnlyEventScript} from '../../soldiers/modern/item-only-event.js?v=20261204-weighted-repeat';
 const arr=x=>Array.isArray(x)?x:[];
 const cache=new WeakMap();
 const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
@@ -111,14 +112,19 @@ export function availableItemRewards(data,history,world,randomItem=null){
  // Preserve the legacy first receipt key, but a separately replayed
  // research event occurrence also transfers its fixed items (OXCE
  // GeoscapeEventState). The replay, not a guessed repeat count, proves
- // that the occurrence was accepted. Legacy traces and item-only routes
- // retain the old one-credit restriction.
+ // that the occurrence was accepted. Weighted item-only scripts also need a
+ // distinct replayed occurrence before any additional receipt is credited.
  const occurrences=new Map();
  for(let i=0;i<history.length;i++){
   const r=eventReceiptFor(data,history,i);if(!r)continue;
   const n=(occurrences.get(r.source)||0)+1;
   const row=history[i];
-  if(n>1&&(row.step.type!=='eventResearch'||!donePreviousEvent(row,row.step.research)))continue;
+  if(n>1){
+   const researchRepeat=row.step.type==='eventResearch'&&donePreviousEvent(row,row.step.research);
+   const itemRepeat=row.step.type==='eventItem'&&itemOnlyEventScript(data,r.source,r.script)?.mode==='weighted'&&
+    Number(world.generatedEvents?.[r.source]||0)>=n;
+   if(!researchRepeat&&!itemRepeat)continue;
+  }
   occurrences.set(r.source,n);
   const selected=typeof randomItem==='string'&&r.randomItems.includes(randomItem);
   if(!selected&&!Object.keys(r.items).length)continue;

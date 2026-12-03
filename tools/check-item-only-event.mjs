@@ -95,3 +95,23 @@ assert.equal(specimenManufactureBatch({...recycling,quantity:1},'STR_NECROPLANE_
 assert.equal(specimenManufactureBatch({...recycling,quantity:0},'STR_NECROPLANE_PARTS',1,3),null);
 assert.deepEqual(specimenManufactureBatch({quantity:5},'A',0,601),{net:5,remaining:121,needed:100});
 console.log('PASS seeded net-positive specimen manufacturing');
+
+const weightedGrant={event:'REPEAT',scriptIds:['WS'],scriptRoutes:[{script:'WS',mode:'weighted',executionOdds:23,monthWeights:[{month:0,weight:100,totalWeight:100}],researchPositive:['R']}],directResearchAwards:[],grants:[{mode:'randomOneOf',choices:2}]};
+const weightedData={itemSupply:{X:{exists:true,eventGrants:[weightedGrant]},Y:{exists:true,eventGrants:[weightedGrant]}}};
+const repeatStep={type:'eventItem',event:'REPEAT',script:'WS',assumeOutcome:true};
+const firstEvent=applyItemOnlyEvent(w,repeatStep,weightedData);assert(firstEvent.ok,firstEvent.reason);
+const firstHistory=[{step:repeatStep}];
+const firstReceipt=availableItemRewards(weightedData,firstHistory,firstEvent.world,'X')[0];
+assert.equal(firstReceipt.receiptKey,'event:REPEAT');
+const firstStock=applyItemReward(weightedData,firstHistory,firstEvent.world,firstReceipt.step,structuredClone);assert(firstStock.ok,firstStock.reason);
+const secondEvent=applyItemOnlyEvent(firstStock.world,repeatStep,weightedData);assert(secondEvent.ok,secondEvent.reason);
+assert.equal(secondEvent.world.generatedEvents.REPEAT,2);
+assert(!applyItemOnlyEvent({...firstStock.world,researched:new Set()},repeatStep,weightedData).ok);
+const secondHistory=[...firstHistory,{step:firstReceipt.step},{step:repeatStep}];
+const secondReceipt=availableItemRewards(weightedData,secondHistory,secondEvent.world,'Y')[0];
+assert.equal(secondReceipt.receiptKey,'event:REPEAT:run:2');
+assert.equal(availableItemRewards(weightedData,secondHistory,firstStock.world,'Y').length,0);
+const secondStock=applyItemReward(weightedData,secondHistory,secondEvent.world,secondReceipt.step,structuredClone);assert(secondStock.ok,secondStock.reason);
+assert.deepEqual(secondStock.world.items,{X:1,Y:1});
+assert.equal(availableItemRewards(weightedData,[...secondHistory,{step:secondReceipt.step}],secondStock.world,'X').length,0);
+console.log('PASS weighted item-only event repeat with distinct conditional receipts');

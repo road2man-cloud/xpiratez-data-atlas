@@ -1,6 +1,6 @@
 import {facilityProviders,facilityMaterials,facilityCapabilityStep,isFacilityCapabilityStep,readyFacilityCapabilityRoute} from './facility-capability.js';
 import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
-import {itemOnlyEventIndex} from './item-only-event.js?v=20261204-random-one';
+import {itemOnlyEventIndex,canReplayItemOnlyEvent} from './item-only-event.js?v=20261204-weighted-repeat';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth,specimenGatePlans} from './specimen-event-route.js?v=20261204-gate-order-2';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
@@ -963,7 +963,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Precutting each source class makes later indexed alternatives unreachable.
    const rankSources=(xs,cost)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research));
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>(route.items[item]>0||route.randomItems?.includes(item))&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>(route.items[item]>0||route.randomItems?.includes(item))&&canReplayItemOnlyEvent(session.current(),route.event,route.script)&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
    const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item,{allowRandomOneOf:true}).filter(r=>!visiting.has(r.research)&&!permanentlyClosed(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
    // A placement can supply only part of a bill of materials. Keep it in
    // the existing bounded supply combination alongside actual receipts.
@@ -1017,9 +1017,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(budget)return false;
      const before=stock(),script=route.script;
      collect(()=>true);
-     if(stock()>=count||session.current().generatedEvents?.[route.event])return stock()>before;
+     if(stock()>=count||!canReplayItemOnlyEvent(session.current(),route.event,script))return stock()>before;
      const prep=prepareSpecimenEvent(route);
-     if(prep!=='ready'||session.current().generatedEvents?.[route.event])return stock()>before;
+     if(prep!=='ready'||!canReplayItemOnlyEvent(session.current(),route.event,script))return stock()>before;
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
      if(!append({type:"eventItem",event:route.event,script:script.script,assumeOutcome:true}))return false;
