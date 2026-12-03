@@ -216,6 +216,30 @@ jobs:
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const acquisitionMethods=researchMethodIndex(data.researchRules);
+          // Only prune virtual event-awarded topics with no physical supply and
+          // no alternate grant when every indexed event has a permanently closed gate.
+          const closedVirtualMemo=new Map();
+          const closedVirtual=(w,id,trail=new Set())=>{
+            if(active(w,id)||trail.has(id))return false;
+            if(w.disabled.has(id)&&!reenablers.has(id))return true;
+            if(closedVirtualMemo.has(id))return true;
+            const r=data.researchRules[id],sample=r?.neededItem||id;
+            if(!r||reenablers.has(id))return false;
+            const next=new Set([...trail,id]),blocked=k=>closedVirtual(w,k,next);
+            const incoming=(acquisitionMethods.get(id)||[]).filter(m=>['unlock','free','free-protected','lookup'].includes(m.kind));
+            const event=(data.eventResearchSources||data.researchEventSources)?.[id]||[];
+            const mission=data.missionResearchSources?.[id]||[];
+            // Do not infer impossibility from missing item supply alone.
+            const virtual=r.cost===0&&r.needItem&&!data.itemSupply?.[sample]?.exists&&!Number(w.items?.[sample]||0)&&event.length>0;
+            const routes=[];
+            if(!virtual)routes.push(r.dependencies||[]);
+            for(const m of incoming)routes.push([m.source,...(m.guard?[m.guard]:[]),...(m.kind==='unlock'?r.requires||[]:[])]);
+            for(const source of [...event,...mission])for(const script of source.scripts||[])
+              if(script.script&&script.executionOdds!==0)routes.push(script.researchPositive||[]);
+            const result=routes.length>0&&routes.every(g=>g.some(blocked));
+            if(result)closedVirtualMemo.set(id,true);
+            return result;
+          };
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Map(),batchTries=new Map(),resolvedTargets=new Set();
           // A ledger length is not a game-state identity. Retain failures across
@@ -317,9 +341,10 @@ jobs:
           // One explicit supply or research task can remove a blocker shared
           // by many targets. Failure text is a hint, never admission evidence.
           const blockerGroups=(w,signature)=>{
+            closedVirtualMemo.clear();
             const groups=new Map();
             const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
-            const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id));
+            const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id))||closedVirtual(w,id);
             const add=(owner,id,stock,count=1,event=false)=>{
               if(event){
                 if(generated(w,id)||!eventExists(w,id))return;
@@ -541,7 +566,7 @@ jobs:
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
-            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
+            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&!closedVirtual(initial,id)&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
             const stateTries=k=>attempts[k]?.stateSignature===signature?(attempts[k]?.stateTries||0):0;
             const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             // Repeated failures at the identical ledger prefix must not consume
