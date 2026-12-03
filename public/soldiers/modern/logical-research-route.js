@@ -203,7 +203,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
   for(const point of points){
    if(typeof point?.key!=='string'||point.key.length>1600||typeof point.selected!=='string'||point.selected.length>1000||!Array.isArray(point.alternatives))continue;
    const prior=failedFrontier.get(point.key);
-   const alternatives=[...new Set([point.selected,...point.alternatives,...(prior?[prior.selected,...prior.alternatives]:[])])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,12);
+   const alternatives=[...new Set([point.selected,...point.alternatives,...(prior?[prior.selected,...prior.alternatives]:[])])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,32);
    if(alternatives.length<2)continue;
    failedFrontier.delete(point.key);
    failedFrontier.set(point.key,{...point,alternatives});
@@ -234,7 +234,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
  const retained=best.kind==='conditional-replayed'?bestPoints:[...failedFrontier.values()].map(point=>{
   const baseline=bestPoints.find(p=>p.key===point.key);
   if(!baseline)return point;
-  return {...baseline,alternatives:[...new Set([baseline.selected,...point.alternatives,...baseline.alternatives])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,12)};
+  return {...baseline,alternatives:[...new Set([baseline.selected,...point.alternatives,...baseline.alternatives])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,32)};
  });
  return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained}:{}),
   ...(passes>1||reserved?{choiceRetry:{passes,initialReason,selectedAlternative:best.kind==='conditional-replayed'&&passes>1,reservedPasses:reserved}}:{})};
@@ -638,7 +638,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const eligible=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!impossibleEvent(x.script,event)).map((route,i)=>({route,i,cost:supplyScriptCost(route.script)+missingScriptItems(route.script).length*4})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(x=>x.route);
   const ranked=rankResearchChoices(eligible,key,choiceBias,idOf);
   const routes=ranked.slice(0,Math.max(24,Math.min(72,maxMethods*2)));
-  const alternatives=[...new Set(ranked.map(idOf))].slice(0,12);
+  const alternatives=[...new Set(ranked.map(idOf))].slice(0,32);
   if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
   const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
   const seedKey=choiceKey('event-occurrence-seed',event,null),seedOptions=['seed','search'];
@@ -810,12 +810,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(stock()>=count)return 'supplied';
     return ok&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active)?'ready':'blocked';
    };
-   // Existing retry tiers widen the supply shortlist, within the same
-   // action and visit budgets, instead of retrying identical candidates.
-   const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(limit,Math.min(limit*3,Math.ceil(limit*maxMethods/12)))).map(v=>v.x);
-   const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),Math.max(4,Math.min(16,Math.ceil(maxMethods/2))));
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
+   // Rank the full compatible source set before applying saved biases.
+   // The replay visit/action limits and combination-depth limit bound work.
+   // Precutting each source class makes later indexed alternatives unreachable.
+   const rankSources=(xs,cost)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(v=>v.x);
+   const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research));
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
@@ -1042,7 +1043,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative]);
    const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,[...acquiring]]));
    const ranked=rankResearchChoices(mapRoutes,key,choiceBias,sourceKey);
-   const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,12);
+   const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,32);
    const limit=lowCostOnly?3:Math.max(8,Math.min(24,maxMethods));
    for(const route of ranked.slice(0,limit)){
     rollback(start);if(budget)break;
