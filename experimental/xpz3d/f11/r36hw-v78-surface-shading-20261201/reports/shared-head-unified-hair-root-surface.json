@@ -1,0 +1,265 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_SURFACE.glb",
+      "sha": "7eaf4ef44bb398326a38a56ec0bd9519f7c41cd5",
+      "sourceSha": "aee20a08ef004380fbf2e7f10dd351557c3d1f9a",
+      "bytes": 53316,
+      "triangles": 262,
+      "firstPrimitiveVertices": 272
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_SURFACE_CLOTHED.glb",
+      "sha": "86eb1e23ccb2d35f46d9f95bc55af23585dd59b7",
+      "sourceSha": "1620ece18159187246bbecdb0bb16d7b77a78597",
+      "bytes": 202624,
+      "triangles": 2102,
+      "firstPrimitiveVertices": 318
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_SURFACE_CLOTHED.glb",
+      "sha": "9c9b42fe92c50c29d083f850f8214d57c0dbfe5b",
+      "sourceSha": "53078142532c451d9d92a6203931b20c9a270e70",
+      "bytes": 199980,
+      "triangles": 2100,
+      "firstPrimitiveVertices": 318
+    }
+  ],
+  "preview": {
+    "name": "shared-head-hair-root-surface-textured-comparison.png",
+    "sha": "777295f4f08247853b612e74a3485f07c7448813",
+    "bytes": 518983,
+    "width": 360,
+    "height": 480,
+    "layout": "Rows 1/2 before/after: yaw 0,-45,45; rows 3/4 before/after: yaw 90,-90,180. Original 240x240 software render per view, downsampled 2x for the contact sheet."
+  },
+  "sourceCommit": "e269800672c275b10ebdb1942a84c2790cf0b22f",
+  "method": "Transport affected hair vertex normals using rotation of angle-weighted incident face normals from TRIM to COMPACT, accepting only local normal/face dot residual reductions with no reversed normal corners. Align only isolated coincident-position UV pairs with UV area and gradient guards; reject multi-way UV edits that worsen any measured seam pair.",
+  "normalVertices": 16,
+  "uvVertices": 3,
+  "normalChanges": {
+    "175": [
+      -0.5946880578994751,
+      -0.2993219196796417,
+      0.7461584806442261
+    ],
+    "182": [
+      -0.5762802362442017,
+      -0.48195549845695496,
+      0.6600151658058167
+    ],
+    "185": [
+      0.4974886476993561,
+      0.27196332812309265,
+      -0.8237360119819641
+    ],
+    "219": [
+      0.48445478081703186,
+      -0.000011626390914898366,
+      -0.8748162984848022
+    ],
+    "220": [
+      0.4141429364681244,
+      0.30104130506515503,
+      -0.8589876294136047
+    ],
+    "226": [
+      0.1731959879398346,
+      0.9705318808555603,
+      0.16754396259784698
+    ],
+    "247": [
+      -0.5861601829528809,
+      -0.08041436225175858,
+      0.8061946630477905
+    ],
+    "249": [
+      -0.5670815110206604,
+      -0.22867561876773834,
+      0.7912812829017639
+    ],
+    "252": [
+      -0.7470020055770874,
+      -0.1972728818655014,
+      0.6348790526390076
+    ],
+    "255": [
+      -0.6965943574905396,
+      -0.26578253507614136,
+      0.6664202213287354
+    ],
+    "259": [
+      0.6031838059425354,
+      0.019463740289211273,
+      -0.7973647117614746
+    ],
+    "265": [
+      0.4953411817550659,
+      0.04684341326355934,
+      -0.8674346208572388
+    ],
+    "266": [
+      0.48108792304992676,
+      0.35849490761756897,
+      -0.8000223636627197
+    ],
+    "267": [
+      0.5439646244049072,
+      0.40655747056007385,
+      -0.7340391278266907
+    ],
+    "270": [
+      0.020538002252578735,
+      0.8542768955230713,
+      0.5194122791290283
+    ],
+    "271": [
+      0.23740613460540771,
+      0.9532532691955566,
+      0.1869400292634964
+    ]
+  },
+  "uvChanges": {
+    "253": [
+      0.11611740291118622,
+      0.5853642821311951
+    ],
+    "256": [
+      0.1423361599445343,
+      0.6024875044822693
+    ],
+    "260": [
+      0.12032338231801987,
+      0.5780764818191528
+    ]
+  },
+  "normalFaces": [
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    244,
+    245,
+    249
+  ],
+  "uvFaces": [
+    208,
+    209,
+    218,
+    219,
+    223,
+    224
+  ],
+  "normalResidualBefore": 0.023962684787442578,
+  "normalResidualAfter": 0.010405404464083768,
+  "normalResidualMetric": "Sum of squared differences between current normal dot current incident face normal and original stored normal dot corresponding pre-collapse face normal, over 16 accepted vertices. Not a perceptual quality metric.",
+  "uvCoincidentPairsResolved": 3,
+  "uvCoincidentPairDistanceSumBeforeTexels": 1.6446929409473012,
+  "uvCoincidentPairDistanceSumAfterTexels": 1.263971580040095,
+  "uvPairMetric": "Sum over 14 near-coincident UV pairs involving vertices moved in COMPACT, measured in 256x256 atlas texels.",
+  "uvPairRegressions": 0,
+  "uvAreaRatios": [
+    1.0308242352268704,
+    0.9587407150529299,
+    1.0101038898943295,
+    0.9799244036435818,
+    0.9848078250071984,
+    1.0588100843233428
+  ],
+  "negativeChangedNormalCorners": 0,
+  "positionAndTopologyUnchanged": true,
+  "initialCrossings": 0,
+  "remainingCrossings": 0,
+  "crossingMetricReusedFromCompact": true,
+  "minimumForegroundIoU": 0.9800814281240213,
+  "frontForegroundIoU": 0.9924861514835738,
+  "projectionMetricReusedFromCompact": true,
+  "skinJointCount": 63,
+  "matchedHeadSourceVertexRecordsInEachBody": 272,
+  "textureRender": {
+    "performed": true,
+    "method": "Independent CPU software rasterization of head geometry with actual embedded PNG base color (zlib/PNG decoded and checksum verified), bilinear clamped UV sampling, interpolated vertex color and normal, sRGB transfer and simple double-sided ambient/diffuse lighting. No metallic/roughness BRDF, skinning, garment or native S2 rendering.",
+    "textureDimensions": [
+      256,
+      256
+    ],
+    "perViewDimensions": [
+      240,
+      240
+    ],
+    "metrics": [
+      {
+        "yaw": 0,
+        "foregroundPixels": 18228,
+        "changedPixels": 46,
+        "maxChannelDelta": 3,
+        "meanAbsChannelDelta": 0.0014446638870602004,
+        "nonHairChangedPixels": 0
+      },
+      {
+        "yaw": -45,
+        "foregroundPixels": 15647,
+        "changedPixels": 210,
+        "maxChannelDelta": 2,
+        "meanAbsChannelDelta": 0.006220574764065529,
+        "nonHairChangedPixels": 0
+      },
+      {
+        "yaw": 45,
+        "foregroundPixels": 16574,
+        "changedPixels": 23,
+        "maxChannelDelta": 1,
+        "meanAbsChannelDelta": 0.0006636901170508024,
+        "nonHairChangedPixels": 0
+      },
+      {
+        "yaw": 90,
+        "foregroundPixels": 13239,
+        "changedPixels": 172,
+        "maxChannelDelta": 2,
+        "meanAbsChannelDelta": 0.00704987788604376,
+        "nonHairChangedPixels": 0
+      },
+      {
+        "yaw": -90,
+        "foregroundPixels": 13239,
+        "changedPixels": 87,
+        "maxChannelDelta": 1,
+        "meanAbsChannelDelta": 0.00264370420726641,
+        "nonHairChangedPixels": 0
+      },
+      {
+        "yaw": 180,
+        "foregroundPixels": 18228,
+        "changedPixels": 0,
+        "maxChannelDelta": 0,
+        "meanAbsChannelDelta": 0,
+        "nonHairChangedPixels": 0
+      }
+    ],
+    "foregroundAndDepthOwnerUnchanged": true,
+    "visuallyInspectedContactSheet": true
+  },
+  "preferredReplacement": false,
+  "preferredModel": "HAIR_PATCH_BALANCED",
+  "seamWelded": false,
+  "fullBodyCrossingsTested": false,
+  "fullPBRRenderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Shape metrics are inherited from COMPACT because position and indices are unchanged.",
+    "Normal residual reduction is local and not proof of better visual quality; rendered RGB differences are small (max 3/255).",
+    "The software preview shows the actual base-color texture, but is not a full glTF PBR renderer or native game rendering. The head remains low-poly with faceted hair and low-detail facial features.",
+    "Hair/scalp topological stitching, deformation, full-body and S2 tests remain outstanding. Preserve BALANCED as preferred."
+  ]
+}
