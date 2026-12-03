@@ -35,3 +35,21 @@ const researchDraw={...randomData,eventResearchSources:{R:[{event:'DRAW',scripts
 assert.equal(fixedSpecimenEventRoutes(researchDraw,'X').length,0);
 assert.equal(fixedSpecimenEventRoutes(researchDraw,'X',{allowRandomOneOf:true})[0].quantity,1);
 console.log('PASS source-indexed single random item outcome and shared occurrence receipt');
+
+const fixedReceived=applyItemReward(randomData,history,eventResult.world,fixed[0].step,structuredClone);
+assert(fixedReceived.ok,fixedReceived.reason);
+const fixedHistory=[...history,{step:fixed[0].step}];
+const delayed=availableItemRewards(randomData,fixedHistory,fixedReceived.world,'X');
+assert.equal(delayed.length,1);
+assert.equal(delayed[0].receiptKey,'event:DRAW:randomOneOf');
+assert.deepEqual(delayed[0].items,{X:1});
+assert(!applyItemReward(randomData,fixedHistory,fixedReceived.world,{...delayed[0].step,assumeOutcome:false},structuredClone).ok);
+const delayedReceived=applyItemReward(randomData,fixedHistory,fixedReceived.world,delayed[0].step,structuredClone);
+assert(delayedReceived.ok,delayedReceived.reason);
+assert.deepEqual(delayedReceived.world.items,{F:2,X:1});
+const settled=[...fixedHistory,{step:delayed[0].step}];
+assert.equal(availableItemRewards(randomData,settled,delayedReceived.world,'Y').length,0);
+assert.equal(availableItemRewards(randomData,settled,delayedReceived.world).length,0);
+assert(!applyItemReward(randomData,settled,delayedReceived.world,delayed[0].step,structuredClone).ok);
+assert(!applyItemReward(randomData,[...history,{step:picked[0].step}],received.world,delayed[0].step,structuredClone).ok);
+console.log('PASS separate conditional draw after fixed receipt without duplicate grants');

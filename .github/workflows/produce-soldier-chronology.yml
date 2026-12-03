@@ -54,6 +54,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check indexed event receipt changes
+        run: node tools/check-item-only-event.mjs
       - name: Recover unpublished ALT4 checkpoints from completed production attempts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -202,7 +204,8 @@ jobs:
           for(const file of ['public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
           const acquisitionVersion=engineHash.update(metadata).digest('hex');
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
-          const stateKey=w=>createHash('sha256').update(acquisitionVersion).update(JSON.stringify(stable({researched:w.researched,disabled:w.disabled,activeResearch:w.activeResearch,items:w.items,otherItems:w.otherItems,generatedEvents:w.generatedEvents,completedMissions:w.completedMissions,month:w.month,difficulty:w.difficulty,baseFunctions:w.baseFunctions,facilities:w.facilities,globalFacilities:w.globalFacilities,funds:w.funds,pendingFree:w.pendingFree,factions:w.factions,pacts:w.pacts,soldiers:w.soldiers,regions:w.regions,countries:w.countries}))).digest('hex');
+          const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);
+          const stateKey=w=>createHash('sha256').update(acquisitionVersion).update(JSON.stringify(stable({receiptEvidence:receiptState(),researched:w.researched,disabled:w.disabled,activeResearch:w.activeResearch,items:w.items,otherItems:w.otherItems,generatedEvents:w.generatedEvents,completedMissions:w.completedMissions,month:w.month,difficulty:w.difficulty,baseFunctions:w.baseFunctions,facilities:w.facilities,globalFacilities:w.globalFacilities,funds:w.funds,pendingFree:w.pendingFree,factions:w.factions,pacts:w.pacts,soldiers:w.soldiers,regions:w.regions,countries:w.countries}))).digest('hex');
           const cascade=new Set();let rootAnalysis=[],cascadeAttempts=0,cascadeResearch=0;
           // Keep a bounded frontier of alternative source/order choices across
           // cloud batches. An unchanged checkpoint must not restart every

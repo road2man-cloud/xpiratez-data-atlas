@@ -105,7 +105,8 @@ function eventReceiptFor(data,history,index){
 }
 export function availableItemRewards(data,history,world,randomItem=null){
  if(world.pendingFree)return [];
- const seen=new Set(history.filter(h=>h.step?.type==='collectItemReward').map(h=>h.step.receiptKey));
+ const claimed=new Map(history.filter(h=>h.step?.type==='collectItemReward').map(h=>[h.step.receiptKey,h.step]));
+ const seen=new Set(claimed.keys());
  const candidates=researchReceiptRows(data,history);
  // Preserve the legacy first receipt key, but a separately replayed
  // research event occurrence also transfers its fixed items (OXCE
@@ -122,7 +123,18 @@ export function availableItemRewards(data,history,world,randomItem=null){
   const selected=typeof randomItem==='string'&&r.randomItems.includes(randomItem);
   if(!selected&&!Object.keys(r.items).length)continue;
   const {randomItems,...receipt}=r;
-  candidates.push({...receipt,...(selected?{randomItem,items:{...r.items,[randomItem]:own(r.items,randomItem)+1}}:{}),receiptKey:'event:'+r.source+(n===1?'':':run:'+n)});
+  const baseKey='event:'+r.source+(n===1?'':':run:'+n);
+  const baseClaim=claimed.get(baseKey);
+  if(baseClaim){
+   // Fixed-only receipts have not selected an indexed random outcome.
+   // Record the conditional outstanding draw separately, never re-credit
+   // deterministic items or replace an already specified random outcome.
+   if(selected&&baseClaim.randomItem===undefined&&baseClaim.sourceType==='event'&&
+      baseClaim.source===r.source&&baseClaim.script===r.script&&baseClaim.sourceIndex===i)
+    candidates.push({...receipt,randomItem,items:{[randomItem]:1},receiptKey:baseKey+':randomOneOf'});
+   continue;
+  }
+  candidates.push({...receipt,...(selected?{randomItem,items:{...r.items,[randomItem]:own(r.items,randomItem)+1}}:{}),receiptKey:baseKey});
  }
  candidates.sort((a,b)=>a.sourceIndex-b.sourceIndex);
  const result=[];
@@ -150,7 +162,7 @@ export function applyItemReward(data,history,world,step,clone){
     next.items[id]=total;
   }
   return {ok:true,world:next,assumed:true,notes:[
-    '원천 '+r.source+'의 색인된 고정 아이템 보상: '+Object.entries(r.items).map(([id,n])=>id+' ×'+n).join(', '),
+    '원천 '+r.source+'의 색인된 아이템 보상: '+Object.entries(r.items).map(([id,n])=>id+' ×'+n).join(', '),
     ...(r.randomItem?['색인 randomItemList 중 한 항목의 조건부 결과 가정: '+r.randomItem]:[]),
     '보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함'
   ]};
