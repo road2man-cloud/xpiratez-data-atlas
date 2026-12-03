@@ -62,6 +62,7 @@ jobs:
         run: |
           set -e
           node tools/check-item-only-event.mjs
+          node --test tools/test-logical-facility-capability.mjs
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {isAbstractFundsStep} from './public/soldiers/modern/specimen-supply.js';
@@ -104,6 +105,7 @@ jobs:
             if(u.protocol!=='file:'||!u.pathname.startsWith(root.pathname))throw Error('Unsupported source '+u);
             try{return new Response(await readFile(fileURLToPath(u)),{status:200});}catch{return new Response(null,{status:404});}
           };
+          const {isFacilityCapabilityStep,readyFacilityCapabilityRoute}=await import('./public/soldiers/modern/facility-capability.js');
           const {loadRuntime}=await import('./public/db-runtime.js');
           const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
@@ -165,7 +167,7 @@ jobs:
             try{
               const claimed=new Set(session.history().map(x=>x.step).filter(mapStep).map(mapEvidenceKey));
               for(const step of candidate.actions.slice(canonicalCount)){
-                if(!allowed.has(step?.type)&&!isAbstractFundsStep(step)){
+                if(!allowed.has(step?.type)&&!isAbstractFundsStep(step)&&!isFacilityCapabilityStep(step)){
                   if(!mapStep(step)||indexedFiniteSupply(data,step.mapLootEvidence.item)||claimed.has(mapEvidenceKey(step))||!checkMapSpecimenAssumption(session.current(),step,data).ok)throw Error('unadmitted recovery action');
                   claimed.add(mapEvidenceKey(step));
                 }
@@ -220,7 +222,7 @@ jobs:
           // runs when the actual replay state and acquisition rules are unchanged.
           const engineHash=createHash('sha256');
           engineHash.update(await readFile('.github/workflows/produce-soldier-chronology.yml'));
-          for(const file of ['public/db-runtime.js','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/data/items-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
+          for(const file of ['public/db-runtime.js','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/facility-capability.js','public/soldiers/modern/origin-witness.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/data/items-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
           const acquisitionVersion=engineHash.update(metadata).digest('hex');
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
           const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);
@@ -480,7 +482,8 @@ jobs:
             // the original research is not yet complete. Never count it as
             // a resolved parent; the higher-priority goal scores stay first.
             [...sourceCandidates.values()].reduce((n,c)=>n+(c.event?Number(generated(w,c.id)):c.stock?Number(Number(w.items?.[c.id]||0)>=c.count):Number(active(w,c.id))),0),
-            [...sourceCandidates.values()].filter(c=>c.stock).reduce((n,c)=>n+Math.min(c.count,Math.max(0,Number(w.items?.[c.id]||0))),0)
+            [...sourceCandidates.values()].filter(c=>c.stock).reduce((n,c)=>n+Math.min(c.count,Math.max(0,Number(w.items?.[c.id]||0))),0),
+            w.baseFunctions.size
           ];
           const improves=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;};
           const retryTiers=[
@@ -538,7 +541,7 @@ jobs:
             // an unrestricted external grant. The original replay checks all
             // indexed mission, item and month gates again on each append.
             const guard=(step,{salvage=false}={})=>{
-              if(!allowed.has(step?.type)&&!isAbstractFundsStep(step)){
+              if(!allowed.has(step?.type)&&!isAbstractFundsStep(step)&&!isFacilityCapabilityStep(step)){
                 if(!mapStep(step))return 'forbidden-new-action:'+String(step?.type||'missing');
                 if(indexedFiniteSupply(data,step.mapLootEvidence.item))return 'finite-supply-map-recovery-forbidden';
                 if(!checkMapSpecimenAssumption(session.current(),step,data).ok)return 'indexed-map-recovery-gates-unmet';
@@ -558,7 +561,7 @@ jobs:
             const lost=w=>initialActive.filter(id=>!active(w,id));
             const issue=()=>{
               const w=session.current(),suffix=session.history().slice(base);
-              if(!suffix.length||suffix.length>maxAppend||suffix.some(x=>!allowed.has(x.step.type)&&!mapStep(x.step)&&!isAbstractFundsStep(x.step)))return 'unsafe-or-empty-extension';
+              if(!suffix.length||suffix.length>maxAppend||suffix.some(x=>!allowed.has(x.step.type)&&!mapStep(x.step)&&!isFacilityCapabilityStep(x.step)&&!isAbstractFundsStep(x.step)))return 'unsafe-or-empty-extension';
               if(w.pendingFree)return 'unsettled-free-award';
               if(newResearchCount(w)>maxNewResearch)return 'new-research-batch-limit';
               if(protectedGoals.some(id=>!active(w,id)))return 'tracked-goal-lost';
@@ -584,6 +587,24 @@ jobs:
             const targetDone=w=>task.event?generated(w,target):task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
             let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false,strictReason='',strictErrors=[],deadlineStopped=false;const candidateHistories=[],trialErrors=[];
             try{
+              // Settle currently research-ready capabilities for real goal-cone
+              // consumers before spending the search budget on blocked recipes.
+              if(processed===1){
+                const requested=new Set(future.flatMap(id=>data.researchRules[id]?.requiresBaseFunc||[]));
+                for(const item of relevantItems){
+                  const supply=data.itemSupply?.[item];
+                  for(const f of supply?.buyRequiresBaseFunc||[])requested.add(f);
+                  for(const recipe of [...(supply?.manufacture||[]),...(supply?.randomManufacture||[])])
+                    for(const f of recipe.requiresBaseFunc||[])requested.add(f);
+                }
+                for(const func of requested){
+                  if(session.actionCount()-base>=8)break;
+                  const route=readyFacilityCapabilityRoute(data,session.current(),func);
+                  if(!route?.length||route.length>8-(session.actionCount()-base))continue;
+                  const mark=session.actionCount();
+                  if(!route.every(step=>guardedSession.append(step).ok))rollback(mark);
+                }
+              }
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
               const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
@@ -691,7 +712,7 @@ jobs:
             const closures=lost(w).sort();
             const mapRecoveries=actions.slice(base).filter(mapStep).map(a=>({evidence:a.mapLootEvidence,items:a.items}));
             const mapUnits=mapRecoveries.reduce((n,r)=>n+Object.values(r.items).reduce((s,v)=>s+Number(v),0),0);
-            const latest={resolvedBlockerKeys:[...resolvedTargets],baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:mapUnits,unbackedExternalItemGrants:0,conditionalMapRecoveries:mapRecoveries,conditionalRandomManufactures:actions.slice(base).filter(a=>a.type==='manufacture'&&a.assumeOutcome===true).map(a=>({item:a.item,recipe:a.recipe,count:a.count})),cascadeResearch,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
+            const latest={resolvedBlockerKeys:[...resolvedTargets],baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:mapUnits,unbackedExternalItemGrants:0,conditionalMapRecoveries:mapRecoveries,logicalFacilityCapabilities:actions.slice(base).filter(isFacilityCapabilityStep).map(a=>({facility:a.facilityEvidence.facility,functions:a.functions})),conditionalRandomManufactures:actions.slice(base).filter(a=>a.type==='manufacture'&&a.assumeOutcome===true).map(a=>({item:a.item,recipe:a.recipe,count:a.count})),cascadeResearch,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
             const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return r?{id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})}:{id,missingRule:true};});
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
             currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts,rootAnalysis}}};

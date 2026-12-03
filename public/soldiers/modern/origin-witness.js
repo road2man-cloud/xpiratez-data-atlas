@@ -1,3 +1,4 @@
+import {applyFacilityCapability} from './facility-capability.js';
 import {applySpecimenPurchase,checkMapSpecimenAssumption} from './specimen-supply.js?v=20261201-map-condition-1';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
@@ -86,6 +87,7 @@ export function applyOriginWitnessStep(input,step,data){
       return {ok:true,world,assumed:true,notes:['게임 시작 난이도 '+step.difficulty+'로 고정한 조건부 시나리오']};
     }
     if(step.type==='externalInputs'){
+      if(Object.hasOwn(step,'facilityEvidence'))return applyFacilityCapability(input,step,data);
       if(step.assumption!==true||!step.reason)throw Error('미확보 자원 가정을 명시해야 함');
       const mapCheck=Object.hasOwn(step,'mapLootEvidence')?checkMapSpecimenAssumption(world,step,data):null;
       if(mapCheck&&!mapCheck.ok)throw Error(mapCheck.reason);

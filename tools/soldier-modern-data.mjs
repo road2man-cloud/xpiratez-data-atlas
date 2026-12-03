@@ -463,7 +463,11 @@ export function buildSoldierData({effectiveMerged,sourceHistory,tr}){
     .map(x=>[x.type,{
       provides:Array.isArray(x.provideBaseFunc)?x.provideBaseFunc:[],
       requires:Array.isArray(x.requiresBaseFunc)?x.requiresBaseFunc:[],
-      research:Array.isArray(x.requires)?x.requires:[]
+      research:Array.isArray(x.requires)?x.requires:[],
+      construction:{buildCost:x.buildCost??null,buildCostItems:x.buildCostItems||{},
+        forbiddenBaseFunc:Array.isArray(x.forbiddenBaseFunc)?x.forbiddenBaseFunc:[],
+        buildOverFacilities:Array.isArray(x.buildOverFacilities)?x.buildOverFacilities:[],
+        upgradeOnly:x.upgradeOnly===true,fakeUnderwaterOnly:x.fakeUnderwaterOnly===true}
     }]));
   const mapLootByItem=buildMapLootSources(effectiveMerged,neededItems);
   const itemSupply={};

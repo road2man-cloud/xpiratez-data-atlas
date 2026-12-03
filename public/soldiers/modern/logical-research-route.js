@@ -1,3 +1,4 @@
+import {facilityProviders,facilityMaterials,facilityCapabilityStep,isFacilityCapabilityStep,readyFacilityCapabilityRoute} from './facility-capability.js';
 import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261204-random-one';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261204-random-one';
@@ -619,7 +620,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(stopRequested()||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence&&!isAbstractFundsStep(step)){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
+ function append(step){if(stopRequested()||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence&&!isFacilityCapabilityStep(step)&&!isAbstractFundsStep(step)){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
  const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();
@@ -762,6 +763,41 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   return Math.min(1000,best);
  }
  const supplyGatesCost=ids=>arr(ids).reduce((n,id)=>n+supplyGateCost(id),0);
+ const facilityVisiting=new Set();
+ function functionCost(func,seen=new Set()){
+  if(session.current().baseFunctions.has(func))return 0;
+  if(seen.has(func)||seen.size>=8)return 10000;
+  const next=new Set([...seen,func]);
+  return Math.min(10000,...facilityProviders(data,func).map(([,r])=>1+supplyGatesCost(r.research)+arr(r.requires).reduce((n,k)=>n+functionCost(k,next),0)));
+ }
+ function ensureBaseFunctions(functions,depth=0){
+  for(const func of arr(functions)){
+   if(session.current().baseFunctions.has(func))continue;
+   if(depth>maxDepth||facilityVisiting.has(func)||!visitSupply())return false;
+   const start=sessionActionCount(session);facilityVisiting.add(func);
+   let ok=false;
+   try{
+    const ready=readyFacilityCapabilityRoute(data,session.current(),func);
+    if(ready?.length&&ready.every(append)&&session.current().baseFunctions.has(func)){ok=true;continue;}
+    rollback(start);
+    const candidates=facilityProviders(data,func).map(([id,r])=>({id,r,cost:1+supplyGatesCost(r.research)+arr(r.requires).reduce((n,k)=>n+functionCost(k,new Set([func])),0)})).sort((a,b)=>a.cost-b.cost||a.id.localeCompare(b.id));
+    const key=choiceKey('facility-provider',func,depth),ids=candidates.map(c=>c.id);
+    for(const {id,r} of rankResearchChoices(candidates,key,choiceBias,c=>c.id)){
+     rollback(start);
+     if(!visitSupply())break;
+     probeChoice(key,id,ids);
+     if(!arr(r.research).every(k=>active(k)||ensure(k,depth+1)))continue;
+     if(!ensureBaseFunctions(r.requires,depth+1))continue;
+     if(session.current().baseFunctions.has(func)){ok=true;noteChoice(key,id,ids,start);break;}
+     const materials=facilityMaterials(r);
+     if(!materials||!Object.entries(materials).every(([k,n])=>Number(session.current().items[k]||0)>=n||acquireIndexedSample(k,n,depth+1)))continue;
+     if(append(facilityCapabilityStep(id,r))&&session.current().baseFunctions.has(func)){ok=true;noteChoice(key,id,ids,start);break;}
+    }
+   }finally{facilityVisiting.delete(func);if(!ok)rollback(start);}
+   if(!ok){record('시설 제공 경로 미해결: '+func);return false;}
+  }
+  return arr(functions).every(k=>session.current().baseFunctions.has(k));
+ }
  const supplyScriptCost=script=>impossibleEvent(script)?10000:supplyGatesCost(script.researchPositive)+arr(script.researchNegative).filter(active).length*40+Math.min(20,Math.max(0,(earliestSpecimenEventMonth(script,session.current().month||0)??1000)-(session.current().month||0)));
  const supplyRecipeCost=recipe=>supplyGatesCost(recipe.requires)+Object.entries(recipe.requiredItems||{}).reduce((n,[id,count])=>n+(Number(session.current().items[id]||0)>=count?0:acquiring.has(id)?200:4),0)+arr(recipe.requiresBaseFunc).filter(id=>!session.current().baseFunctions.has(id)).length*100+(Number(recipe.cost||0)>Number(session.current().funds||0)?100:0);
  function collectEarnedStock(item,count){
@@ -948,6 +984,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
      collect(()=>true);
      if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     const facilityReady=ok&&ensureBaseFunctions(purchase.functions,depth+1);
+     collect(()=>true);
+     if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     ok=facilityReady;
      const remainingPurchase=specimenPurchase(data,item,count-stock());
      const w=session.current(),functions=(remainingPurchase?.functions||[]).filter(id=>!w.baseFunctions.has(id));
      const funds=Math.max(0,(remainingPurchase?.cost||0)-Number(w.funds||0));
@@ -963,7 +1003,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const n=sessionActionCount(session);
     const materials=Object.entries(recipe.requiredItems||{});
     if(materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1))continue;
-    let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1));
+    let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1))&&ensureBaseFunctions(recipe.requiresBaseFunc,depth+1);
     collect(()=>true);
     // Prerequisite research and intermediate production can already supply
     // the target as a fixed coproduct. Size every remaining batch from
@@ -1183,7 +1223,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(sample&&!(Number(session.current().items[sample])>=1)){
    acquireIndexedSample(sample,1);
   }
-  const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
+  if(!ensureBaseFunctions(rule.requiresBaseFunc))return false;
+  const w=session.current(),items={},functions=[];
   if(sample&&!(Number(w.items[sample])>=1)){if(requireAcquiredSpecimens){record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);return false;}if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
   if(!Object.keys(items).length&&!functions.length)return true;
   return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
