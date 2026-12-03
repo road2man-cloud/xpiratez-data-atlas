@@ -1,0 +1,13 @@
+﻿{
+    "version":  "R271",
+    "deployedExecutable":  "C:\\Dioxine_XPiratez_o2.1\\Dioxine_XPiratez\\openxcom_R271_COMPLETE_RUNTIME_ALLPATCH.exe",
+    "exeSHA256":  "08ED0BF5826409D802A68180A012ABA489260C3064CCF338E96CC024C09B8B25",
+    "latestLauncher":  "C:\\Dioxine_XPiratez_o2.1\\Dioxine_XPiratez\\XPZ_LATEST_INTEGRATED_START.cmd",
+    "normalLauncher":  "C:\\Dioxine_XPiratez_o2.1\\Dioxine_XPiratez\\XPZ_R271_COMPLETE_RUNTIME_START.cmd",
+    "diagnosticLauncher":  "C:\\Dioxine_XPiratez_o2.1\\Dioxine_XPiratez\\XPZ_R271_AUTOALL_TRACE_START.cmd",
+    "previousLauncher":  "C:\\Dioxine_XPiratez_o2.1\\Dioxine_XPiratez\\XPZ_LATEST_INTEGRATED_START.before_R271.cmd",
+    "previousExeSHA256":  "AF49A462AD75DEE7EC8322BC96340AB317CD8455CB5B90F48975F6A72CD1B7F8",
+    "runtimeUI":  "NOT_TESTED",
+    "runningGameStopped":  false,
+    "saveEdited":  false
+}
