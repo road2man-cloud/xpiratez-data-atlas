@@ -770,11 +770,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // the same external-unit budget. Only add it after the indexed mission
  // gates have been established in this continuous campaign.
  function assumeMapSample(item,count){
-  if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+count>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
+  const remaining=()=>Math.max(0,count-Number(session.current().items[item]||0));
+  if(!remaining())return true;
+  if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
   const start=sessionActionCount(session);
   acquiring.add(item);
   try{
-   const mapRoutes=mapSpecimenRoutes(data,item,count,session.current().month||0)
+   const mapRoutes=mapSpecimenRoutes(data,item,remaining(),session.current().month||0)
     .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
     .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
@@ -782,10 +784,15 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     rollback(start);if(budget)break;
     if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
     if(Number(session.current().items[item]||0)>=count)return true;
-    const w=session.current(),next=mapSpecimenRoutes(data,item,count,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence));
+    const has=id=>Number(session.current().items?.[id]||0)>0||Number(session.current().otherItems?.[id]||0)>0;
+    if(!route.itemPositive.every(id=>has(id)||acquireSample(id,1,1)))continue;
+    if(!remaining())return true;
+    const deficit=remaining();
+    if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
+    const w=session.current(),next=mapSpecimenRoutes(data,item,deficit,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence));
     if(!next)continue;
     if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
-    if(append({type:'externalInputs',items:{[item]:count},functions:[],funds:0,assumption:true,
+    if(append({type:'externalInputs',items:{[item]:deficit},functions:[],funds:0,assumption:true,
      reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return true;
    }
    rollback(start);return false;
@@ -1131,7 +1138,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   visits++;
   // Reuse indexed rewards, purchases, recipes and map-backed assumptions.
   // No arbitrary external item injection for the new birth stock gate.
-  if(!acquireSample(item,count)&&stock()===0)assumeMapSample(item,count);
+  if(!acquireSample(item,count)&&stock()<count)assumeMapSample(item,count);
   if(stock()>=count)return true;
   record('필요 실물 확보 미해결: '+item+' ×'+(count-stock()));return false;
  };
