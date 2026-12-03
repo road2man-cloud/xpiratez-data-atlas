@@ -1081,7 +1081,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Keep map-source choices in the existing retry frontier. Apply a
    // saved preference before truncation so a different source can enter
    // the bounded shortlist on a subsequent cloud pass.
-   const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative]);
+   const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative,...(route.evidence.placement==='randomOnBlock'?['randomOnBlock']:[])]);
    const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,[...acquiring]]));
    const ranked=rankResearchChoices(mapRoutes,key,choiceBias,sourceKey);
    const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,32);
@@ -1089,10 +1089,41 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    for(const route of ranked.slice(0,limit)){
     rollback(start);if(budget)break;
     probeChoice(key,sourceKey(route),alternatives);
-    if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
-    if(Number(session.current().items[item]||0)>=count)return noteChoice(key,sourceKey(route),alternatives,start);
+    // A gate may earn a receipt for the target itself, even if its own
+    // research ultimately remains blocked. Resolve the stock goal from
+    // replayed receipts before attempting a speculative map recovery.
+    let gatesReady=true;
+    for(const id of route.researchPositive){
+     const ok=active(id)||ensure(id,1);
+     if(collectEarnedStock(item,count))return noteChoice(key,sourceKey(route),alternatives,start);
+     if(!ok){gatesReady=false;break;}
+    }
+    if(!gatesReady||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
     const has=id=>Number(session.current().items?.[id]||0)>0||Number(session.current().otherItems?.[id]||0)>0;
-    if(!route.itemPositive.every(id=>has(id)||acquireIndexedSample(id,1,1)))continue;
+    // Try alternate indexed gate-item orders, since acquiring one item
+    // can consume another. The live gates below remain authoritative.
+    const gateStates=new Set();
+    for(let pass=0;pass<Math.min(32,Math.max(4,route.itemPositive.length*3));pass++){
+     const missing=[...new Set(route.itemPositive.filter(id=>!has(id)))];
+     if(!missing.length)break;
+     const state=JSON.stringify(missing);
+     if(budget||gateStates.has(state)){gatesReady=false;break;}
+     gateStates.add(state);
+     const gateKey=choiceKey('specimen-map-gate-item',item,JSON.stringify([sourceKey(route),missing]));
+     const ordered=rankResearchChoices(missing,gateKey,choiceBias);
+     let progressed=false;
+     for(const id of ordered){
+      if(budget)break;
+      const mark=sessionActionCount(session);
+      probeChoice(gateKey,id,ordered);
+      const ok=acquireIndexedSample(id,1,1);
+      if(collectEarnedStock(item,count))return noteChoice(key,sourceKey(route),alternatives,start);
+      if(ok&&has(id)){noteChoice(gateKey,id,ordered,mark);progressed=true;break;}
+      rollback(mark);
+     }
+     if(!progressed){gatesReady=false;break;}
+    }
+    if(!gatesReady||!route.itemPositive.every(has))continue;
     if(!remaining())return noteChoice(key,sourceKey(route),alternatives,start);
     const deficit=remaining();
     if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
