@@ -736,7 +736,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(pass>=Math.min(64,Math.max(8,materials.length*4))||materialStates.has(state)){ok=false;break;}
      materialStates.add(state);
      const [id,q]=missing[0];
-     if(!acquireSample(id,q*needed,depth+1)){ok=false;break;}
+     if(!acquireIndexedSample(id,q*needed,depth+1)){ok=false;break;}
     }
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     const units=Math.ceil((count-stock())/recipe.quantity);
@@ -769,15 +769,28 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // A map-supported route remains an external item assumption and spends
  // the same external-unit budget. Only add it after the indexed mission
  // gates have been established in this continuous campaign.
- function assumeMapSample(item,count){
+ // The conditional-map lane must not exhaust its search on a cyclic
+ // manufacture/research source before trying an already eligible placement.
+ // Strict replay still uses only recorded receipts, purchases and recipes.
+ function acquireIndexedSample(item,count,depth=0){
+  if(Number(session.current().items[item]||0)>=count)return true;
+  if(budget||depth>maxDepth||acquiring.has(item))return false;
+  if(preferMapLootEvidence&&!requireAcquiredSpecimens&&assumeMapSample(item,count,true))return true;
+  if(acquireSample(item,count,depth))return true;
+  return !budget&&assumeMapSample(item,count);
+ }
+ function assumeMapSample(item,count,readyOnly=false){
   const remaining=()=>Math.max(0,count-Number(session.current().items[item]||0));
   if(!remaining())return true;
   if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
   const start=sessionActionCount(session);
   acquiring.add(item);
   try{
-   const mapRoutes=mapSpecimenRoutes(data,item,remaining(),session.current().month||0)
+   const initial=session.current();
+   const hasInitially=id=>Number(initial.items?.[id]||0)>0||Number(initial.otherItems?.[id]||0)>0;
+   const mapRoutes=mapSpecimenRoutes(data,item,remaining(),initial.month||0)
     .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive))
+    .filter(route=>!readyOnly||(route.evidence.month===initial.month&&arr(route.researchPositive).every(active)&&!arr(route.researchNegative).some(active)&&arr(route.itemPositive).every(hasInitially)&&!arr(route.itemNegative).some(hasInitially)))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
     .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
    for(const route of mapRoutes){
@@ -785,7 +798,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
     if(Number(session.current().items[item]||0)>=count)return true;
     const has=id=>Number(session.current().items?.[id]||0)>0||Number(session.current().otherItems?.[id]||0)>0;
-    if(!route.itemPositive.every(id=>has(id)||acquireSample(id,1,1)))continue;
+    if(!route.itemPositive.every(id=>has(id)||acquireIndexedSample(id,1,1)))continue;
     if(!remaining())return true;
     const deficit=remaining();
     if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
@@ -801,7 +814,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function supplies(rule,id){
   const sample=rule.needItem?(rule.neededItem||id):null;
   if(sample&&!(Number(session.current().items[sample])>=1)){
-   if(!acquireSample(sample,1)&&Number(session.current().items[sample]||0)<1)assumeMapSample(sample,1);
+   acquireIndexedSample(sample,1);
   }
   const w=session.current(),items={},functions=arr(rule.requiresBaseFunc).filter(x=>!w.baseFunctions.has(x));
   if(sample&&!(Number(w.items[sample])>=1)){if(requireAcquiredSpecimens){record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);return false;}if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
@@ -1138,7 +1151,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   visits++;
   // Reuse indexed rewards, purchases, recipes and map-backed assumptions.
   // No arbitrary external item injection for the new birth stock gate.
-  if(!acquireSample(item,count)&&stock()<count)assumeMapSample(item,count);
+  acquireIndexedSample(item,count);
   if(stock()>=count)return true;
   record('필요 실물 확보 미해결: '+item+' ×'+(count-stock()));return false;
  };
