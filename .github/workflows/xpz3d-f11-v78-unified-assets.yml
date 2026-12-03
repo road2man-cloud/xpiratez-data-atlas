@@ -20,6 +20,7 @@ on:
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_*_HAIR_ROOT_STITCH*.glb'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch.json'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-lod.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -114,4 +115,14 @@ jobs:
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V25_V78_UNIFIED_HAIR_ROOT_STITCH_LOD_CLOTHED.glb
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2112_HAIR_ROOT_STITCH_LOD_CLOTHED.glb
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-lod.json
+          if-no-files-found: error
+      - name: Preserve experimental stitched runtime copies
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-unified-hair-root-stitch-runtime
+          path: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_STITCH_RUNTIME.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V25_V78_UNIFIED_HAIR_ROOT_STITCH_RUNTIME_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2112_HAIR_ROOT_STITCH_RUNTIME_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime.json
           if-no-files-found: error
