@@ -1,6 +1,6 @@
 import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
-import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
-import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
+import {itemOnlyEventIndex} from './item-only-event.js?v=20261204-random-one';
+import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261204-random-one';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
@@ -553,7 +553,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const s=data.itemSupply?.[item];
   return !!(s?.exists&&(specimenPurchase(data,item,1)||arr(s.manufacture).length||
    arr(s.researchGrants).length||arr(s.eventGrants).length||indexedRandomRecipes(s,item).length))||
-   (session.itemRewards?.()||[]).some(x=>Number(x.items?.[item])>0);
+   (session.itemRewards?.(item)||[]).some(x=>Number(x.items?.[item])>0);
  };
  const samplePossible=(r,id)=>{
   if(!r?.needItem)return true;
@@ -750,7 +750,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(budget||depth>maxDepth||acquiring.size>=Math.min(12,Math.max(4,Math.ceil(maxDepth/4)))||acquiring.has(item)||session.current().pendingFree)return false;
   acquiring.add(item);
   try{
-   for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
+   for(const reward of (session.itemRewards?.(item)||[]).filter(x=>Number(x.items?.[item])>0)){
     if(budget)break;
     const n=sessionActionCount(session);
     if(!append(reward.step))rollback(n);
@@ -785,7 +785,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    if(!searchFirst&&tryStockSeed())return true;
    const collect=predicate=>{
     if(stock()>=count||budget||session.current().pendingFree)return;
-    for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0&&predicate(x))){
+    for(const reward of (session.itemRewards?.(item)||[]).filter(x=>Number(x.items?.[item])>0&&predicate(x))){
      if(budget||stock()>=count)break;
      // A rejected receipt must not hide another independently earned receipt.
      append(reward.step);
@@ -815,8 +815,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Precutting each source class makes later indexed alternatives unreachable.
    const rankSources=(xs,cost)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research));
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>(route.items[item]>0||route.randomItems?.includes(item))&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item,{allowRandomOneOf:true}).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),

@@ -7,7 +7,7 @@ const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
 const own=(o,k)=>Object.hasOwn(o,k)?Number(o[k]):0;
 function rewardIndex(data){
   if(cache.has(data))return cache.get(data);
-  const research=new Map(),event=new Map();
+  const research=new Map(),event=new Map(),randomOne=new Map();
   for(const [item,supply] of Object.entries(data.itemSupply||{})){
     if(!supply?.exists)continue;
     for(const g of arr(supply.researchGrants)){
@@ -19,6 +19,12 @@ function rewardIndex(data){
     }
     for(const g of arr(supply.eventGrants)){
       if(!g.event)continue;
+      // A randomItemList chooses one indexed member, not every member.
+      // Preserve deterministic legacy receipts unless an explicit outcome is selected.
+      if(arr(g.grants).some(x=>x.mode==='randomOneOf'&&valid(x.choices))&&arr(g.scriptIds).length){
+        const items=randomOne.get(g.event)||new Map();
+        items.set(item,[...new Set([...arr(items.get(item)),...arr(g.scriptIds)])]);randomOne.set(g.event,items);
+      }
       const fixed=arr(g.grants).filter(x=>['every','everyMulti'].includes(x.mode));
       if(!fixed.length||fixed.some(x=>!valid(x.count)))continue;
       const n=fixed.reduce((a,x)=>a+x.count,0);if(!valid(n))continue;
@@ -28,7 +34,7 @@ function rewardIndex(data){
       event.set(g.event,entry);
     }
   }
-  const result={research,event};cache.set(data,result);return result;
+  const result={research,event,randomOne};cache.set(data,result);return result;
 }
 // GeoscapeState::time1Day schedules primary research side effects after
 // processing both the lab topic and its directly drawn free topic. A
@@ -88,15 +94,16 @@ function researchReceiptRows(data,history){
 function eventReceiptFor(data,history,index){
  const s=history[index]?.step;if(!s)return null;
  const ix=rewardIndex(data);
- if((s.type==='eventResearch'||s.type==='eventItem')&&ix.event.has(s.event)){
+ if((s.type==='eventResearch'||s.type==='eventItem')&&(ix.event.has(s.event)||ix.randomOne.has(s.event))){
   const items={};
-  for(const [id,g] of ix.event.get(s.event))if(g.scriptIds.includes(s.script))items[id]=g.count;
-  if(Object.keys(items).length)return {sourceType:'event',source:s.event,script:s.script,items,
+  for(const [id,g] of ix.event.get(s.event)||[])if(g.scriptIds.includes(s.script))items[id]=g.count;
+  const randomItems=[...(ix.randomOne.get(s.event)||[])].filter(([,scripts])=>scripts.includes(s.script)).map(([id])=>id);
+  if(Object.keys(items).length||randomItems.length)return {sourceType:'event',source:s.event,script:s.script,items,randomItems,
    sourceIndex:index};
  }
  return null;
 }
-export function availableItemRewards(data,history,world){
+export function availableItemRewards(data,history,world,randomItem=null){
  if(world.pendingFree)return [];
  const seen=new Set(history.filter(h=>h.step?.type==='collectItemReward').map(h=>h.step.receiptKey));
  const candidates=researchReceiptRows(data,history);
@@ -112,7 +119,10 @@ export function availableItemRewards(data,history,world){
   const row=history[i];
   if(n>1&&(row.step.type!=='eventResearch'||!donePreviousEvent(row,row.step.research)))continue;
   occurrences.set(r.source,n);
-  candidates.push({...r,receiptKey:'event:'+r.source+(n===1?'':':run:'+n)});
+  const selected=typeof randomItem==='string'&&r.randomItems.includes(randomItem);
+  if(!selected&&!Object.keys(r.items).length)continue;
+  const {randomItems,...receipt}=r;
+  candidates.push({...receipt,...(selected?{randomItem,items:{...r.items,[randomItem]:own(r.items,randomItem)+1}}:{}),receiptKey:'event:'+r.source+(n===1?'':':run:'+n)});
  }
  candidates.sort((a,b)=>a.sourceIndex-b.sourceIndex);
  const result=[];
@@ -120,7 +130,7 @@ export function availableItemRewards(data,history,world){
   if(seen.has(r.receiptKey))continue;
   seen.add(r.receiptKey);
   result.push({...r,step:{type:'collectItemReward',sourceType:r.sourceType,source:r.source,sourceIndex:r.sourceIndex,
-   ...(r.script?{script:r.script}:{}),receiptKey:r.receiptKey,assumeDelivery:true}});
+   ...(r.script?{script:r.script}:{}),...(r.randomItem?{randomItem:r.randomItem,assumeOutcome:true}:{}),receiptKey:r.receiptKey,assumeDelivery:true}});
  }
  return result;
 }
@@ -128,7 +138,9 @@ export function applyItemReward(data,history,world,step,clone){
   if(world.pendingFree)return {ok:false,reason:'무료 연구 지급 처리 전 보상 수령 불가'};
   if(step.assumeDelivery!==true||!Number.isSafeInteger(step.sourceIndex)||step.sourceIndex<0)
     return {ok:false,reason:'보상 수령/운송 완료 가정과 출처 단계 필요'};
-  const r=availableItemRewards(data,history,world).find(x=>x.receiptKey===step.receiptKey&&x.sourceIndex===step.sourceIndex);
+  if(step.randomItem!==undefined&&(typeof step.randomItem!=='string'||step.assumeOutcome!==true))
+    return {ok:false,reason:'확률 이벤트 보상에는 명시적 결과 가정 필요'};
+  const r=availableItemRewards(data,history,world,step.randomItem).find(x=>x.receiptKey===step.receiptKey&&x.sourceIndex===step.sourceIndex&&x.randomItem===step.randomItem);
   if(!r||r.source!==step.source||r.sourceType!==step.sourceType||r.script!==step.script)
     return {ok:false,reason:'원천 연구·이벤트 지급 근거 없음 또는 이미 수령'};
   const next=clone(world);
@@ -139,6 +151,7 @@ export function applyItemReward(data,history,world,step,clone){
   }
   return {ok:true,world:next,assumed:true,notes:[
     '원천 '+r.source+'의 색인된 고정 아이템 보상: '+Object.entries(r.items).map(([id,n])=>id+' ×'+n).join(', '),
-    '보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함'
+    ...(r.randomItem?['색인 randomItemList 중 한 항목의 조건부 결과 가정: '+r.randomItem]:[]),
+    '보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함'
   ]};
 }

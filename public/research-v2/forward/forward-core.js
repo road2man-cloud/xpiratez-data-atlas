@@ -1,9 +1,9 @@
-import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261130-item-event-1';
+import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261204-random-one';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
-import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261201-event-receipt-2';
+import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261204-random-one';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs?v=20261130-item-event-1';
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
@@ -106,7 +106,7 @@ export function newForwardSession(data,{contextual=false}={}){
     return {ok:true,trace};
   }
   function undo(){if(snapshots.length>1)snapshots.pop();}
-  function itemRewards(){return availableItemRewards(data,snapshots.slice(1),current());}
+  function itemRewards(randomItem=null){return availableItemRewards(data,snapshots.slice(1),current(),randomItem);}
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),
     ...(contextual?{contextual:true}:{}),actualGameCertified:false};}

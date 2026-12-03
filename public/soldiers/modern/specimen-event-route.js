@@ -1,7 +1,7 @@
 // Source-backed fixed specimen event candidates. No event-only or random award is invented.
 // Reuse existing eventResearch replay, including campaign/geography and free-award checks.
 const routeCache=new WeakMap();
-export function fixedSpecimenEventRoutes(data,item){
+export function fixedSpecimenEventRoutes(data,item,{allowRandomOneOf=false}={}){
  const arr=x=>Array.isArray(x)?x:[];
  if(!data?.itemSupply?.[item]?.exists)return [];
  let ix=routeCache.get(data);
@@ -23,8 +23,9 @@ export function fixedSpecimenEventRoutes(data,item){
  const result=[],seen=new Set();
  for(const grant of arr(data.itemSupply[item].eventGrants)){
   const fixed=arr(grant.grants).filter(x=>['every','everyMulti'].includes(x.mode));
-  if(!fixed.length||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<=0))continue;
-  const quantity=fixed.reduce((n,x)=>n+x.count,0);
+  const random=allowRandomOneOf&&arr(grant.grants).some(x=>x.mode==='randomOneOf'&&Number.isSafeInteger(x.choices)&&x.choices>0&&x.choices<=1000000);
+  if((!fixed.length&&!random)||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<=0))continue;
+  const quantity=fixed.reduce((n,x)=>n+x.count,0)+(random?1:0);
   if(!Number.isSafeInteger(quantity)||quantity>1000000)continue;
   const scripts=new Set(arr(grant.scriptIds));
   for(const route of ix.get(grant.event)||[]){
