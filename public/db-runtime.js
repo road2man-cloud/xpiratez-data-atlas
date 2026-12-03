@@ -141,7 +141,11 @@ async function completeModernSpecimenIndex(url,data){
   // The latest ALT4 checkpoint identifies these shared acquisition roots.
   // A material need not be a research topic to be a legitimate specimen source.
   const priorityRoots=[
-    'STR_NEWSPAPER','STR_DOCTOR_X_A70','STR_DOCTOR_X_A40','STR_NECROPLANE_PARTS',
+    // First unresolved specimen roots of ALT4 checkpoint 1377 (1018 research).
+    'STR_NEWSPAPER','STR_DOCTOR_X','STR_DOCTOR_X_A70','STR_DOCTOR_X_A40',
+    'STR_DOCTOR_X_A35','STR_DOCTOR_X_VAMPIRE','STR_CODE_GOVT_RET','STR_OCCULAR',
+    'STR_NECROPLANE_PARTS','STR_RET_SECTOGRE','STR_OFFERING_TO_PURPLE_BLOOM','STR_MUTANT_BLESSINGS',
+    ...['ARCTIC','ANTARCTICA','SIBERIA','NORTH_ATLANTIC','EUROPE','NORTH_AMERICA','SOUTH_AMERICA','NORTH_AFRICA','SOUTHERN_AFRICA','CENTRAL_ASIA','SOUTH_EAST_ASIA','AUSTRALASIA','PACIFIC'].map(region=>'STR_LOOTBOX_SCAVENGING_'+region),
     'STR_LOOTBOX_BIG','STR_TROPHY_CREDIT_GOBLIN_ZAXX','STR_GOLD_MYSTERIOUS_CAVE_STORAGE',
     'STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS','STR_GUILD_ENGINEER','STR_CHURCH_COMMANDER',
     'STR_MUTON_COMMANDER','STR_SECTOID_COMMANDER','STR_DOCTOR_X_A60','STR_GUILD_COMMANDER'
@@ -223,16 +227,26 @@ async function completeModernSpecimenIndex(url,data){
               for(const item of Object.keys(outputs))if(outputs[item]>(materials[item]||0))addWitness(item,row,'fixed');
             }
           }
-          const frontier=[...new Set(priorityRoots)],seen=new Set(frontier),known=new Set(missingRoots.map(x=>x.join('|')));
+          const frontier=[...new Set(priorityRoots.filter(id=>itemIndex.has(id)))],seen=new Set(frontier),known=new Set(missingRoots.map(x=>x.join('|')));
+          const enqueue=material=>{
+            if(seen.size>=100||seen.has(material)||!itemIndex.has(material))return;
+            seen.add(material);frontier.push(material);
+          };
           for(let i=0;i<frontier.length;i++){
             const item=frontier[i];
+            // Existing projected recipes can be valid even if their input
+            // acquisition routes are absent. Follow only actual source-matched
+            // recipe rows; never create inventory from an unresolved link.
+            const supply=data.itemSupply[item];
+            for(const existing of [...(supply?.manufacture||[]),...(supply?.randomManufacture||[])]){
+              const f=rows.get(existing.id)?.fields;
+              if(!f||!same(materialSignature(existing.requiredItems),materialSignature(f.requiredItems)))continue;
+              for(const material of Object.keys(f.requiredItems||{}))enqueue(material);
+            }
             for(const witness of byOutput.get(item)||[]){
               const key=witness.join('|');
               if(!known.has(key)&&missingRecipe(witness)){known.add(key);missingRoots.push(witness);}
-              for(const material of Object.keys(rows.get(witness[1]).fields.requiredItems||{})){
-                if(seen.size>=100||seen.has(material))continue;
-                seen.add(material);frontier.push(material);
-              }
+              for(const material of Object.keys(rows.get(witness[1]).fields.requiredItems||{}))enqueue(material);
             }
           }
           for(const [item,recipe,kind] of missingRoots){
