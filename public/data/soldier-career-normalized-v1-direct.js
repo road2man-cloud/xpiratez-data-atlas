@@ -7762,6 +7762,17 @@ export const directCareerRows = {
         "recipe": "STR_SPIN_THE_WHEEL",
         "count": 1,
         "assumeOutcome": true
+      },
+      {
+        "type": "repeatResearch",
+        "id": "STR_SPARTAN_TRIUMVIR",
+        "assumeAvailability": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SPARTAN_TRIUMVIR",
+        "research": "STR_RAIDER_MISTRESS",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -12426,6 +12437,16 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "manufacture",
         "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SPARTAN_TRIUMVIR",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RAIDER_MISTRESS",
+        "reason": "cloud-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -12455,9 +12476,9 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 1225,
+      "replayedActions": 1227,
       "conditionalReplay": true,
-      "discoveredResearchCount": 913,
+      "discoveredResearchCount": 915,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -12825,16 +12846,17 @@ export const directCareerRows = {
       },
       "latestForwardExtension": {
         "resolvedBlockerKeys": [
-          "STR_INDONESIA",
-          "STR_AREAS_SOUTH",
-          "STR_SOUTH_AFRICA"
+          "STR_RAIDER_MISTRESS"
         ],
-        "baseActions": 1223,
+        "baseActions": 1225,
         "addedActions": 2,
-        "replayedActions": 1225,
+        "replayedActions": 1227,
         "priorDiscovered": 913,
-        "discoveredResearchCount": 913,
-        "newResearch": [],
+        "discoveredResearchCount": 915,
+        "newResearch": [
+          "RAIDER_ARMOR_P8",
+          "STR_RAIDER_MISTRESS"
+        ],
         "goalResearch": [
           {
             "id": "STR_CYDONIA_OR_BUST",
@@ -12865,13 +12887,7 @@ export const directCareerRows = {
         "unbackedExternalItemGrants": 0,
         "conditionalMapRecoveries": [],
         "logicalFacilityCapabilities": [],
-        "conditionalRandomManufactures": [
-          {
-            "item": "STR_CASINO_KUPON_3",
-            "recipe": "STR_SPIN_THE_WHEEL",
-            "count": 1
-          }
-        ],
+        "conditionalRandomManufactures": [],
         "cascadeResearch": 0,
         "originalActiveResearchLost": 0,
         "ruleClosedResearch": [],
@@ -12880,7 +12896,7 @@ export const directCareerRows = {
         "finalAdmission": false,
         "originalLedgerAdmissionVerified": false,
         "selection": "bounded fair goal and source search; exact current ledger replay",
-        "sourceCommit": "19550e0dd0c6cc4e6f7516f4aa65ec5dbc28c401"
+        "sourceCommit": "2d9b5f955f29823535b58cd3b7e22ec9e70f9b95"
       },
       "forwardExtensionHistory": [
         {
@@ -22640,12 +22656,66 @@ export const directCareerRows = {
           "originalLedgerAdmissionVerified": false,
           "selection": "bounded fair goal and source search; exact current ledger replay",
           "sourceCommit": "19550e0dd0c6cc4e6f7516f4aa65ec5dbc28c401"
+        },
+        {
+          "resolvedBlockerKeys": [
+            "STR_RAIDER_MISTRESS"
+          ],
+          "baseActions": 1225,
+          "addedActions": 2,
+          "replayedActions": 1227,
+          "priorDiscovered": 913,
+          "discoveredResearchCount": 915,
+          "newResearch": [
+            "RAIDER_ARMOR_P8",
+            "STR_RAIDER_MISTRESS"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "logicalFacilityCapabilities": [],
+          "conditionalRandomManufactures": [],
+          "cascadeResearch": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "2d9b5f955f29823535b58cd3b7e22ec9e70f9b95"
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "19550e0dd0c6cc4e6f7516f4aa65ec5dbc28c401",
-        "actionCount": 1225,
+        "baseCommit": "2d9b5f955f29823535b58cd3b7e22ec9e70f9b95",
+        "actionCount": 1227,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -22737,15 +22807,9 @@ export const directCareerRows = {
         "lastDelta": [
           {
             "step": {
-              "type": "collectItemReward",
-              "sourceType": "event",
-              "source": "STR_JACKDUMB_PIRATEZ",
-              "sourceIndex": 1220,
-              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
-              "randomItem": "STR_TREASURE_BAG",
-              "assumeOutcome": true,
-              "receiptKey": "event:STR_JACKDUMB_PIRATEZ",
-              "assumeDelivery": true
+              "type": "repeatResearch",
+              "id": "STR_SPARTAN_TRIUMVIR",
+              "assumeAvailability": true
             },
             "trace": {
               "added": [],
@@ -22754,32 +22818,346 @@ export const directCareerRows = {
               "reopened": [],
               "conditional": true,
               "notes": [
-                "원천 STR_JACKDUMB_PIRATEZ의 색인된 아이템 보상: STR_TREASURE_BAG ×1",
-                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_TREASURE_BAG",
-                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+                "무료 지급·자동 연구 처리 전 표본 소모: STR_SPARTAN_TRIUMVIR ×1 (시체 반환 옵션 별도 미모델링)",
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_ALIEN_RETALIATION, STR_JILLSVILLE, STR_BANDIT_HITMAN, STR_HUMAN_SOLDIER_COMMANDO, STR_SECTOID_LEADER, STR_CHURCH_LEADER, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_RAIDER_SLUDGEBRINGER, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_PARTS_WEAPON_MC, STR_SPARTAN_CORPSE, STR_TANK_CORPSE, STR_RAIDER_SUBCONTRACTING, STR_APOCALYPSE_CULT, STR_SPARTAN_MG, STR_MACHINEGUN_BT3, STR_HUNTING_LASER, STR_INFANTRY_LASER, STR_HYDRA_LASER, STR_WYVERN_PLASMA_GUN, STR_AVALANCHE_MISSILES, STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT, STR_VESSEL_GUNBOAT_BLUEPRINT, STR_PINUP_116, STR_PINUP_122, STR_PINUP_133, STR_PINUP_136, STR_PINUP_140, STR_PINUP_142, STR_PINUP_143, STR_PINUP_145, STR_PINUP_146, STR_PINUP_149, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_009",
+                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
               ]
             },
-            "chronology": []
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_SPARTAN_TRIUMVIR",
+                "phase": "before-source",
+                "choices": [
+                  "STR_ALIEN_RETALIATION",
+                  "STR_JILLSVILLE",
+                  "STR_BANDIT_HITMAN",
+                  "STR_HUMAN_SOLDIER_COMMANDO",
+                  "STR_SECTOID_LEADER",
+                  "STR_CHURCH_LEADER",
+                  "STR_RAIDER_BOSS",
+                  "STR_RAIDER_MISTRESS",
+                  "STR_RAIDER_SLUDGEBRINGER",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_PARTS_WEAPON_MC",
+                  "STR_SPARTAN_CORPSE",
+                  "STR_TANK_CORPSE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_APOCALYPSE_CULT",
+                  "STR_SPARTAN_MG",
+                  "STR_MACHINEGUN_BT3",
+                  "STR_HUNTING_LASER",
+                  "STR_INFANTRY_LASER",
+                  "STR_HYDRA_LASER",
+                  "STR_WYVERN_PLASMA_GUN",
+                  "STR_AVALANCHE_MISSILES",
+                  "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                  "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                  "STR_PINUP_116",
+                  "STR_PINUP_122",
+                  "STR_PINUP_133",
+                  "STR_PINUP_136",
+                  "STR_PINUP_140",
+                  "STR_PINUP_142",
+                  "STR_PINUP_143",
+                  "STR_PINUP_145",
+                  "STR_PINUP_146",
+                  "STR_PINUP_149",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_156",
+                  "STR_PINUP_164",
+                  "STR_VIP_006",
+                  "STR_VIP_009"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BANDIT_HITMAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUMAN_SOLDIER_COMMANDO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SECTOID_LEADER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHURCH_LEADER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_BOSS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_MISTRESS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SLUDGEBRINGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_WEAPON_MC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPARTAN_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TANK_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_APOCALYPSE_CULT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPARTAN_MG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MACHINEGUN_BT3",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INFANTRY_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HYDRA_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_WYVERN_PLASMA_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AVALANCHE_MISSILES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_116",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_133",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_140",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_142",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_145",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_146",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_149",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_156",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
           },
           {
             "step": {
-              "type": "manufacture",
-              "item": "STR_CASINO_KUPON_3",
-              "recipe": "STR_SPIN_THE_WHEEL",
-              "count": 1,
+              "type": "freeResearch",
+              "source": "STR_SPARTAN_TRIUMVIR",
+              "research": "STR_RAIDER_MISTRESS",
               "assumeOutcome": true
             },
             "trace": {
-              "added": [],
+              "added": [
+                "RAIDER_ARMOR_P8",
+                "STR_RAIDER_MISTRESS"
+              ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "확률 제조 결과를 가정: STR_CASINO_KUPON_3"
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): RAIDER_ARMOR_P8 ← STR_RAIDER_MISTRESS",
+                "무료 연구 무작위 선택 STR_RAIDER_MISTRESS을 가정 · 추첨권 1/45"
               ]
             },
-            "chronology": []
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_RAIDER_MISTRESS",
+                "method": "free",
+                "source": "STR_SPARTAN_TRIUMVIR",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_ALIEN_ORIGINS",
+                  "STR_RAIDER",
+                  "STR_SOLDIER_TYPE_BASIC_PREQ_B",
+                  "STR_MISSION_RAIDER_ARMS_FACTORY_PREQ"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_RAIDER_MISTRESS",
+                  "ticketCount": 1,
+                  "totalTickets": 45,
+                  "probability": 0.022222222222222223,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "RAIDER_ARMOR_P8",
+                "method": "auto-zero",
+                "source": "STR_RAIDER_MISTRESS",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_RAIDER_MISTRESS"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_RAIDER_MISTRESS"
+                }
+              },
+              {
+                "kind": "repeat",
+                "id": "STR_SPARTAN_TRIUMVIR",
+                "method": "lab-after-free",
+                "source": "STR_RAIDER_MISTRESS",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              }
+            ]
           }
         ],
         "state": {
@@ -23696,7 +24074,9 @@ export const directCareerRows = {
             "STR_BRAZIL",
             "STR_AUSTRALIA",
             "STR_INDONESIA",
-            "STR_AREAS_SOUTH"
+            "STR_AREAS_SOUTH",
+            "STR_RAIDER_MISTRESS",
+            "RAIDER_ARMOR_P8"
           ],
           "disabled": [
             "STR_CAPTAIN_DUMBASS",
@@ -23841,7 +24221,7 @@ export const directCareerRows = {
             "STR_BOUNTY_HUNTING_C_PASS": 0,
             "CIVILIAN_YOUNG_UBER": 1,
             "STR_BOUNTY_HUNTING_PRIZE_SAYA": 0,
-            "STR_SPARTAN_TRIUMVIR": 1,
+            "STR_SPARTAN_TRIUMVIR": 0,
             "STR_NINJA_WARRIOR": 1,
             "STR_SMUGGLER_CAPTAIN": 1,
             "STR_SECTOID_EXPLORER": 0,
@@ -145981,18 +146361,372 @@ export const directCareerRows = {
               ]
             },
             "chronology": []
+          },
+          {
+            "step": {
+              "type": "repeatResearch",
+              "id": "STR_SPARTAN_TRIUMVIR",
+              "assumeAvailability": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 지급·자동 연구 처리 전 표본 소모: STR_SPARTAN_TRIUMVIR ×1 (시체 반환 옵션 별도 미모델링)",
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_ALIEN_RETALIATION, STR_JILLSVILLE, STR_BANDIT_HITMAN, STR_HUMAN_SOLDIER_COMMANDO, STR_SECTOID_LEADER, STR_CHURCH_LEADER, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_RAIDER_SLUDGEBRINGER, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_PARTS_WEAPON_MC, STR_SPARTAN_CORPSE, STR_TANK_CORPSE, STR_RAIDER_SUBCONTRACTING, STR_APOCALYPSE_CULT, STR_SPARTAN_MG, STR_MACHINEGUN_BT3, STR_HUNTING_LASER, STR_INFANTRY_LASER, STR_HYDRA_LASER, STR_WYVERN_PLASMA_GUN, STR_AVALANCHE_MISSILES, STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT, STR_VESSEL_GUNBOAT_BLUEPRINT, STR_PINUP_116, STR_PINUP_122, STR_PINUP_133, STR_PINUP_136, STR_PINUP_140, STR_PINUP_142, STR_PINUP_143, STR_PINUP_145, STR_PINUP_146, STR_PINUP_149, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_009",
+                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_SPARTAN_TRIUMVIR",
+                "phase": "before-source",
+                "choices": [
+                  "STR_ALIEN_RETALIATION",
+                  "STR_JILLSVILLE",
+                  "STR_BANDIT_HITMAN",
+                  "STR_HUMAN_SOLDIER_COMMANDO",
+                  "STR_SECTOID_LEADER",
+                  "STR_CHURCH_LEADER",
+                  "STR_RAIDER_BOSS",
+                  "STR_RAIDER_MISTRESS",
+                  "STR_RAIDER_SLUDGEBRINGER",
+                  "STR_NUBIRAN",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_PARTS_WEAPON_MC",
+                  "STR_SPARTAN_CORPSE",
+                  "STR_TANK_CORPSE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_APOCALYPSE_CULT",
+                  "STR_SPARTAN_MG",
+                  "STR_MACHINEGUN_BT3",
+                  "STR_HUNTING_LASER",
+                  "STR_INFANTRY_LASER",
+                  "STR_HYDRA_LASER",
+                  "STR_WYVERN_PLASMA_GUN",
+                  "STR_AVALANCHE_MISSILES",
+                  "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                  "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                  "STR_PINUP_116",
+                  "STR_PINUP_122",
+                  "STR_PINUP_133",
+                  "STR_PINUP_136",
+                  "STR_PINUP_140",
+                  "STR_PINUP_142",
+                  "STR_PINUP_143",
+                  "STR_PINUP_145",
+                  "STR_PINUP_146",
+                  "STR_PINUP_149",
+                  "STR_PINUP_151",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_156",
+                  "STR_PINUP_164",
+                  "STR_VIP_006",
+                  "STR_VIP_009"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_ALIEN_RETALIATION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_JILLSVILLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BANDIT_HITMAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUMAN_SOLDIER_COMMANDO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SECTOID_LEADER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CHURCH_LEADER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_BOSS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_MISTRESS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SLUDGEBRINGER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_NUBIRAN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PARTS_WEAPON_MC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPARTAN_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TANK_CORPSE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_APOCALYPSE_CULT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPARTAN_MG",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MACHINEGUN_BT3",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INFANTRY_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HYDRA_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_WYVERN_PLASMA_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AVALANCHE_MISSILES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_GUNBOAT_BLUEPRINT",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_116",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_133",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_140",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_142",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_145",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_146",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_149",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_151",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_156",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_009",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_SPARTAN_TRIUMVIR",
+              "research": "STR_RAIDER_MISTRESS",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "RAIDER_ARMOR_P8",
+                "STR_RAIDER_MISTRESS"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): RAIDER_ARMOR_P8 ← STR_RAIDER_MISTRESS",
+                "무료 연구 무작위 선택 STR_RAIDER_MISTRESS을 가정 · 추첨권 1/45"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_RAIDER_MISTRESS",
+                "method": "free",
+                "source": "STR_SPARTAN_TRIUMVIR",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_ALIEN_ORIGINS",
+                  "STR_RAIDER",
+                  "STR_SOLDIER_TYPE_BASIC_PREQ_B",
+                  "STR_MISSION_RAIDER_ARMS_FACTORY_PREQ"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_RAIDER_MISTRESS",
+                  "ticketCount": 1,
+                  "totalTickets": 45,
+                  "probability": 0.022222222222222223,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "RAIDER_ARMOR_P8",
+                "method": "auto-zero",
+                "source": "STR_RAIDER_MISTRESS",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_RAIDER_MISTRESS"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_RAIDER_MISTRESS"
+                }
+              },
+              {
+                "kind": "repeat",
+                "id": "STR_SPARTAN_TRIUMVIR",
+                "method": "lab-after-free",
+                "source": "STR_RAIDER_MISTRESS",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              }
+            ]
           }
         ],
         "restoreMode": "replay exact ledger with current engine; snapshot is diagnostic only",
         "actualGameCertified": false
       },
       "cloudAttempts": {
-        "baseActions": 1225,
+        "baseActions": 1227,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 43,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 44,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -146023,9 +146757,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_ZAN_01": {
-            "tries": 42,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 43,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -147953,9 +148687,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CAPTAINS_RANK_04": {
-            "tries": 12,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 13,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -148003,7 +148737,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_CAPTAINS_RANK_06": {
             "tries": 2,
@@ -149469,9 +150203,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHURCH_MATRON": {
-            "tries": 16,
-            "lastBase": 1206,
-            "stateSignature": "ca1ba6d108c12242a772f91f44987c3524eb512c8b031a8aff09da4819c50014",
+            "tries": 17,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -149546,14 +150280,6 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_RET_SECTOGRE\",\"[\\\"STR_GDX_EVENT_MONSTER_IN_MY_BED\\\",\\\"STR_GDX_EVENT_ROMANCE_1\\\",\\\"STR_GDX_070\\\"]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[[],false]",
-                    "alternatives": [
-                      "[[],false]",
-                      "[[],true]"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\"]]",
                     "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
                     "alternatives": [
@@ -149625,28 +150351,6 @@ export const directCareerRows = {
                       "[\"STR_HUMANS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_PERSUASION\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
                       "[\"STR_WASTELAND_SORCERESS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PERSUASION\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
                       "[\"STR_SLAVE_MAID_SUPER\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_PERSUASION\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_MAID_SUPER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SISTER_VICTIM_RECRUITMENT\\\",\\\"STR_SALVAGE\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_SLAVE_MAID\\\",\\\"STR_MEIDO_OUTFIT\\\"]]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"STR_HIDDEN_DESIRES\",\"STR_SLAVE_MAID_SUPER\"]]",
-                    "selected": "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                    "alternatives": [
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SISTER_VICTIM_RECRUITMENT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]"
                     ]
                   },
                   {
@@ -149702,14 +150406,6 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_RET_SECTOGRE\",\"[\\\"STR_GDX_EVENT_MONSTER_IN_MY_BED\\\",\\\"STR_GDX_EVENT_ROMANCE_1\\\",\\\"STR_GDX_070\\\"]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[[],false]",
-                    "alternatives": [
-                      "[[],false]",
-                      "[[],true]"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\"]]",
                     "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
                     "alternatives": [
@@ -149790,28 +150486,6 @@ export const directCareerRows = {
                       "[\"STR_PSI_LAB\",\"STR_MUTANT_ABILITIES\"]",
                       "[\"STR_MUTANT_ABILITIES\",\"STR_PSI_LAB\"]"
                     ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_MAID_SUPER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SISTER_VICTIM_RECRUITMENT\\\",\\\"STR_SALVAGE\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_SLAVE_MAID\\\",\\\"STR_MEIDO_OUTFIT\\\"]]\",[\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"STR_HIDDEN_DESIRES\",\"STR_SLAVE_MAID_SUPER\"]]",
-                    "selected": "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                    "alternatives": [
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SISTER_VICTIM_RECRUITMENT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]"
-                    ]
                   }
                 ],
                 "tried": []
@@ -149822,9 +150496,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHURCH_NAVIGATOR": {
-            "tries": 16,
-            "lastBase": 1206,
-            "stateSignature": "ca1ba6d108c12242a772f91f44987c3524eb512c8b031a8aff09da4819c50014",
+            "tries": 17,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -149976,6 +150650,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -149987,12 +150662,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -150003,34 +150677,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -150330,6 +151004,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -150341,12 +151016,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -150358,34 +151032,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_MARSEC_BODYGUARD\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CHURCH_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -150584,9 +151258,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHURCH_PRIEST": {
-            "tries": 16,
-            "lastBase": 1206,
-            "stateSignature": "ca1ba6d108c12242a772f91f44987c3524eb512c8b031a8aff09da4819c50014",
+            "tries": 17,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -150632,10 +151306,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_CHURCH_PRIEST\",\"[\\\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\\\",\\\"STR_NORED_YESGREEN_EVENTS_PRIEST\\\",\\\"STR_JACKSTOWN_SCOUTING\\\"]\",[\"STR_CHURCH_PRIEST\"]]",
-                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
+                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
-                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],false]"
+                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
+                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],2]"
                     ]
                   },
                   {
@@ -150672,10 +151346,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_CHURCH_PRIEST\",\"[\\\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\\\",\\\"STR_NORED_YESGREEN_EVENTS_PRIEST\\\",\\\"STR_JACKSTOWN_SCOUTING\\\"]\",[\"STR_CHURCH_PRIEST\"]]",
-                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
+                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
-                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],false]"
+                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
+                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],2]"
                     ]
                   }
                 ],
@@ -150687,9 +151361,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHURCH_SOLDIER": {
-            "tries": 16,
-            "lastBase": 1206,
-            "stateSignature": "ca1ba6d108c12242a772f91f44987c3524eb512c8b031a8aff09da4819c50014",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -150778,10 +151452,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_CHURCH_SOLDIER\",\"[\\\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\\\",\\\"STR_NORED_YESGREEN_EVENTS_PRIEST\\\",\\\"STR_JACKSTOWN_SCOUTING\\\"]\",[\"STR_CHURCH_SOLDIER\"]]",
-                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
+                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
-                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],false]"
+                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
+                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],2]"
                     ]
                   },
                   {
@@ -150813,14 +151487,6 @@ export const directCareerRows = {
                       "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_3\"]",
                       "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_4\"]",
                       "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_RET_SECTOGRE\",\"[\\\"STR_GDX_EVENT_MONSTER_IN_MY_BED\\\",\\\"STR_GDX_EVENT_ROMANCE_1\\\",\\\"STR_GDX_070\\\"]\",[\"STR_CHURCH_SOLDIER\",\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[[],false]",
-                    "alternatives": [
-                      "[[],false]",
-                      "[[],true]"
                     ]
                   },
                   {
@@ -150895,28 +151561,6 @@ export const directCareerRows = {
                       "[\"STR_HUMANS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_PERSUASION\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
                       "[\"STR_WASTELAND_SORCERESS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PERSUASION\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
                       "[\"STR_SLAVE_MAID_SUPER\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_PERSUASION\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_MAID_SUPER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SISTER_VICTIM_RECRUITMENT\\\",\\\"STR_SALVAGE\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_SLAVE_MAID\\\",\\\"STR_MEIDO_OUTFIT\\\"]]\",[\"STR_CHURCH_SOLDIER\",\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"STR_HIDDEN_DESIRES\",\"STR_SLAVE_MAID_SUPER\"]]",
-                    "selected": "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                    "alternatives": [
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SISTER_VICTIM_RECRUITMENT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]"
                     ]
                   },
                   {
@@ -150960,10 +151604,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_CHURCH_SOLDIER\",\"[\\\"STR_CAPTAIN_YESGREEN_NORED_AMONG_US\\\",\\\"STR_NORED_YESGREEN_EVENTS_PRIEST\\\",\\\"STR_JACKSTOWN_SCOUTING\\\"]\",[\"STR_CHURCH_SOLDIER\"]]",
-                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
+                    "selected": "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],false]",
-                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],false]"
+                      "[[\"STR_CAPTAIN_PRIEST\",\"STR_CAPTAIN_YESGREEN_NORED\"],2]",
+                      "[[\"STR_CAPTAIN_YESGREEN_NORED\",\"STR_CAPTAIN_PRIEST\"],2]"
                     ]
                   },
                   {
@@ -151003,14 +151647,6 @@ export const directCareerRows = {
                       "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_3\"]",
                       "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_4\"]",
                       "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_RET_SECTOGRE\",\"[\\\"STR_GDX_EVENT_MONSTER_IN_MY_BED\\\",\\\"STR_GDX_EVENT_ROMANCE_1\\\",\\\"STR_GDX_070\\\"]\",[\"STR_CHURCH_SOLDIER\",\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[[],false]",
-                    "alternatives": [
-                      "[[],false]",
-                      "[[],true]"
                     ]
                   },
                   {
@@ -151093,28 +151729,6 @@ export const directCareerRows = {
                     "alternatives": [
                       "[\"STR_PSI_LAB\",\"STR_MUTANT_ABILITIES\"]",
                       "[\"STR_MUTANT_ABILITIES\",\"STR_PSI_LAB\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SLAVE_MAID_SUPER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SISTER_VICTIM_RECRUITMENT\\\",\\\"STR_SALVAGE\\\",\\\"STR_WENCH_OUTFIT\\\",\\\"STR_SLAVE_MAID\\\",\\\"STR_MEIDO_OUTFIT\\\"]]\",[\"STR_CHURCH_SOLDIER\",\"STR_CHURCH_MATRON\",\"STR_RET_SECTOGRE\",\"STR_GDX_030\",\"STR_GDX_013\",\"STR_LINGERIE_SET\",\"STR_HIDDEN_DESIRES\",\"STR_SLAVE_MAID_SUPER\"]]",
-                    "selected": "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                    "alternatives": [
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SISTER_VICTIM_RECRUITMENT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SALVAGE\",\"STR_SLAVE_MAID\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\",\"STR_WENCH_OUTFIT\"]",
-                      "[\"STR_SISTER_VICTIM_RECRUITMENT\",\"STR_SLAVE_MAID\",\"STR_WENCH_OUTFIT\",\"STR_SALVAGE\",\"STR_MEIDO_OUTFIT\"]"
                     ]
                   }
                 ],
@@ -151261,9 +151875,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_053": {
-            "tries": 35,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -152458,9 +153072,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GUILD_ENGINEER": {
-            "tries": 31,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 33,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -152601,6 +153215,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -152612,8 +153227,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -152628,30 +153242,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -152933,6 +153547,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -152944,8 +153559,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -152961,30 +153575,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -153176,12 +153790,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_GUILD_EXTERMINATOR": {
-            "tries": 24,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 25,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153214,9 +153828,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_GUARD": {
-            "tries": 16,
-            "lastBase": 1206,
-            "stateSignature": "ca1ba6d108c12242a772f91f44987c3524eb512c8b031a8aff09da4819c50014",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153256,9 +153870,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 16,
-            "lastBase": 1207,
-            "stateSignature": "e3bf2c2a1a4a6aa8f7ed0ab72628f650a257a8e16113dadf1437a02ec4d412a0",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153398,9 +154012,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 16,
-            "lastBase": 1207,
-            "stateSignature": "e3bf2c2a1a4a6aa8f7ed0ab72628f650a257a8e16113dadf1437a02ec4d412a0",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153431,9 +154045,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SPACE_TECH": {
-            "tries": 16,
-            "lastBase": 1207,
-            "stateSignature": "e3bf2c2a1a4a6aa8f7ed0ab72628f650a257a8e16113dadf1437a02ec4d412a0",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -153574,6 +154188,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -153585,12 +154200,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -153601,34 +154215,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -153906,6 +154520,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -153917,12 +154532,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -153934,34 +154548,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_GUILD_ENGINEER\\\",\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_GUILD_SPACE_TECH\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -154168,9 +154782,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SPACEMAN": {
-            "tries": 16,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -154311,6 +154925,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -154322,8 +154937,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -154338,30 +154952,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -154643,6 +155257,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -154654,8 +155269,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -154671,30 +155285,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_SPACEMAN\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -154905,9 +155519,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_TEAM_LEADER": {
-            "tries": 16,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -156490,9 +157104,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 35,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -156634,6 +157248,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -156645,8 +157260,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -156661,30 +157275,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -156955,6 +157569,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -156966,8 +157581,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -156983,30 +157597,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_YELLOW\",\"STR_KEYCARD_YELLOW_DISCOVERY\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -157255,9 +157869,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 16,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -158861,9 +159475,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_SECURITY": {
-            "tries": 24,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 25,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -158896,9 +159510,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 16,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 17,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -162187,156 +162801,20 @@ export const directCareerRows = {
             "affectedCount": 23
           },
           "STR_RAIDER_MISTRESS": {
-            "tries": 12,
-            "lastBase": 802,
-            "stateSignature": "af80795a97d077307982f9068169bd5e7831decdc92ffbc36d9f2a2b255270e2",
+            "tries": 13,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS",
-            "strictErrors": [
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
-              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
-              "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS"
-            ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS",
-            "errors": [
-              "실행 가능한 획득 대안 미해결: STR_RAIDER_MISTRESS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_MISTRESS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
-              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_SPARTAN_TRIUMVIR / STR_RAIDER_MISTRESS",
-              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
-              "지도 근거 없는 표본 확보 제외: STR_RAIDER_MISTRESS",
-              "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",null,[\"STR_RAIDER_MISTRESS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]",
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  }
-                ],
-                "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_PRIEST\\\",null,null,[\\\"STR_CAPTAIN_PRIEST\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_THIEF\\\",null,null,[\\\"STR_CAPTAIN_THIEF\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"free\\\",\\\"STR_MAGICAL_GIRL\\\",null,null,[\\\"STR_MAGICAL_GIRL\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_MISTRESS\\\",null,[\\\"STR_RAIDER_MISTRESS\\\"]]\",\"[\\\"free\\\",\\\"STR_SPARTAN_TRIUMVIR\\\",null,null,[\\\"STR_SPARTAN_TRIUMVIR\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_MISTRESS\\\",null,[\\\"STR_RAIDER_MISTRESS\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_DUMBLAZY_UP\\\",null,null,[\\\"STR_CAPTAIN_DUMBLAZY_UP\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"free\\\",\\\"STR_CODE_GOVT_RET\\\",null,null,[\\\"STR_CODE_GOVT_RET\\\"]]\"]"
-                ]
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_MISTRESS\",null,[\"STR_RAIDER_MISTRESS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SPARTAN_TRIUMVIR\",null,null,[\"STR_SPARTAN_TRIUMVIR\"]]",
-                      "[\"free\",\"STR_RET_SECTOGRE\",null,null,[\"STR_RET_SECTOGRE\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_RET_SECTOGRE\",\"STR_RAIDER_MISTRESS\",[\"STR_RAIDER_MISTRESS\",\"STR_RET_SECTOGRE\"]]",
-                    "selected": "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_CODE_GOVT_RET\",null,null,[\"STR_CODE_GOVT_RET\"]]",
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_RAIDER_MISTRESS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  }
-                ],
-                "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_PRIEST\\\",null,null,[\\\"STR_CAPTAIN_PRIEST\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_THIEF\\\",null,null,[\\\"STR_CAPTAIN_THIEF\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"free\\\",\\\"STR_MAGICAL_GIRL\\\",null,null,[\\\"STR_MAGICAL_GIRL\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_MISTRESS\\\",null,[\\\"STR_RAIDER_MISTRESS\\\"]]\",\"[\\\"free\\\",\\\"STR_SPARTAN_TRIUMVIR\\\",null,null,[\\\"STR_SPARTAN_TRIUMVIR\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_MISTRESS\\\",null,[\\\"STR_RAIDER_MISTRESS\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_DUMBLAZY_UP\\\",null,null,[\\\"STR_CAPTAIN_DUMBLAZY_UP\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RET_SECTOGRE\\\",\\\"STR_RAIDER_MISTRESS\\\",[\\\"STR_RAIDER_MISTRESS\\\",\\\"STR_RET_SECTOGRE\\\"]]\",\"[\\\"free\\\",\\\"STR_CODE_GOVT_RET\\\",null,null,[\\\"STR_CODE_GOVT_RET\\\"]]\"]"
-                ]
-              }
-            },
+            "deadlineStopped": false,
+            "strictReason": "",
+            "strictErrors": [],
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "targetResolved": true,
+            "choiceFrontiers": {},
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 3
@@ -163926,9 +164404,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_RET_COMMANDO": {
-            "tries": 27,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 28,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -164080,6 +164558,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -164091,8 +164570,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -164107,30 +164585,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -164411,6 +164889,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -164422,8 +164901,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -164439,30 +164917,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_RET_COMMANDO\",\"STR_CONTACT_RETICULANS\",\"STR_CONTACT_RETICULANS_PREQ\",\"STR_DIPLOMACY\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -166112,9 +166590,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_SECTOID_ENGINEER": {
-            "tries": 30,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 31,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -166266,6 +166744,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -166277,8 +166756,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -166293,30 +166771,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -166620,6 +167098,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -166631,8 +167110,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -166648,30 +167126,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -166885,9 +167363,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SECTOID_NAVIGATOR": {
-            "tries": 29,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 30,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -167039,6 +167517,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -167050,8 +167529,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -167066,30 +167544,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -167393,6 +167871,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -167404,8 +167883,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -167421,30 +167899,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_NAVIGATOR\",\"STR_MARSEC_BODYGUARD\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -169093,9 +169571,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 35,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -169876,9 +170354,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CHURCH_COMMANDER": {
-            "tries": 31,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 32,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -170030,6 +170508,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -170041,8 +170520,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -170057,30 +170535,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -170384,6 +170862,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -170395,8 +170874,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -170412,30 +170890,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CHURCH_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -170652,9 +171130,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CLOAKING_DEVICE_INVESTIGATION": {
-            "tries": 6,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 7,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -170701,7 +171179,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 6
           },
           "STR_CONTACT_NEKOMIMI": {
             "tries": 1,
@@ -170711,13 +171189,13 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CONTACT_SHIP_JUNKYARD": {
-            "tries": 45,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 46,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
-            "mapTried": true,
-            "deadlineStopped": false,
+            "strictTried": false,
+            "mapTried": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
@@ -170727,7 +171205,6 @@ export const directCareerRows = {
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "미해결/순환/탐색 한도: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD"
             ],
@@ -170741,7 +171218,6 @@ export const directCareerRows = {
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "미해결/순환/탐색 한도: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
               "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
@@ -170766,10 +171242,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170787,10 +171263,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170808,10 +171284,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170829,10 +171305,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170850,10 +171326,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170871,10 +171347,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170892,10 +171368,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170913,10 +171389,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170934,10 +171410,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170955,10 +171431,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170976,10 +171452,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -170997,10 +171473,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -171023,10 +171499,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171044,10 +171520,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171065,10 +171541,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171086,10 +171562,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171107,10 +171583,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171128,10 +171604,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171149,10 +171625,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171170,10 +171646,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171191,10 +171667,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171212,10 +171688,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171233,10 +171709,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -171254,10 +171730,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -171266,7 +171742,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_CONTACT_SMUGGLERS": {
             "tries": 15,
@@ -173167,9 +173643,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GRAV_ARMOR": {
-            "tries": 17,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 18,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -173321,6 +173797,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -173332,8 +173809,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -173348,30 +173824,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -173630,6 +174106,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -173641,8 +174118,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -173658,30 +174134,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -173955,9 +174431,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_GUILD_COMMANDER": {
-            "tries": 27,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 28,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -174087,6 +174563,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -174098,8 +174575,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -174114,30 +174590,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -174396,6 +174872,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -174407,8 +174884,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -174424,30 +174900,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -175009,9 +175485,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 35,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -175153,6 +175629,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -175164,8 +175641,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -175180,30 +175656,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -175474,6 +175950,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -175485,8 +175962,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -175502,30 +175978,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -177151,9 +177627,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_COMMANDER": {
-            "tries": 27,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 28,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -177184,9 +177660,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_ENGINEER": {
-            "tries": 23,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 24,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -177250,13 +177726,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NECROPLANE_PARTS_RECYCLING": {
-            "tries": 32,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 33,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
-            "mapTried": true,
-            "deadlineStopped": false,
+            "strictTried": false,
+            "mapTried": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
@@ -177279,8 +177755,7 @@ export const directCareerRows = {
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
-              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS",
-              "미해결/순환/탐색 한도: STR_CONTACT_SCAVENGERS"
+              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -177302,10 +177777,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177323,10 +177798,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177344,10 +177819,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177365,10 +177840,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177386,10 +177861,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177407,10 +177882,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177428,10 +177903,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177449,10 +177924,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177470,10 +177945,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177491,10 +177966,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177512,10 +177987,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177533,10 +178008,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -177559,10 +178034,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177580,10 +178055,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177601,10 +178076,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177622,10 +178097,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177643,10 +178118,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177664,10 +178139,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177685,10 +178160,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177706,10 +178181,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177727,10 +178202,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177748,10 +178223,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177769,10 +178244,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -177790,10 +178265,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -177802,7 +178277,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_NEKOMIMI_NETWORK": {
             "tries": 1,
@@ -177997,13 +178472,13 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PIRATE_AIRFORCE_PREQ": {
-            "tries": 23,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 24,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE_PREQ",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
@@ -178054,10 +178529,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178075,10 +178550,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178096,10 +178571,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178117,10 +178592,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178138,10 +178613,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178159,10 +178634,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178180,10 +178655,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178201,10 +178676,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178222,10 +178697,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178243,10 +178718,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178264,10 +178739,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178285,10 +178760,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -178311,10 +178786,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178332,10 +178807,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178353,10 +178828,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178374,10 +178849,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178395,10 +178870,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178416,10 +178891,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178437,10 +178912,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178458,10 +178933,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178479,10 +178954,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178500,10 +178975,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178521,10 +178996,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -178542,10 +179017,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE_PREQ\",\"STR_HELLERIUM_FLIGHT_BASICS\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -179996,9 +180471,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_SECTOID_COMMANDER": {
-            "tries": 26,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 27,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -180150,6 +180625,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -180161,8 +180637,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -180177,30 +180652,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -180492,6 +180967,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -180503,8 +180979,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -180520,30 +180995,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SECTOID_COMMANDER\",\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -183250,9 +183725,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_TEC_002": {
-            "tries": 6,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 7,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -183311,7 +183786,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 6
           },
           "STR_TEC_178": {
             "tries": 2,
@@ -183853,27 +184328,21 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_BASIC_INTERCEPTOR": {
-            "tries": 43,
-            "lastBase": 1207,
-            "stateSignature": "ae3e6153ea39a84af11cf897d41f6fd90c4edda878602a70f2f971c7e8209619",
+            "tries": 44,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
-            "mapTried": true,
-            "deadlineStopped": false,
-            "strictReason": "부분 목표 진행",
+            "strictTried": false,
+            "mapTried": false,
+            "deadlineStopped": true,
+            "strictReason": "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_HUMAN_MALE_3",
-              "STR_SOUTH_AFRICA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_SOUTH_AFRICA_EVENT",
-              "STR_AUSTRALIA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_AUSTRALIA_EVENT",
-              "STR_INDONESIA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_INDONESIA_EVENT",
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_INDONESIA",
-              "실행 가능한 획득 대안 미해결: STR_AREAS_SOUTH",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
@@ -183881,509 +184350,29 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
               "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR"
             ],
-            "reason": "replayed-partial-goal-progress",
+            "reason": "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
             "errors": [
-              "부분 목표 진행",
+              "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_HUMAN_MALE_3",
-              "STR_SOUTH_AFRICA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_SOUTH_AFRICA_EVENT",
-              "STR_AUSTRALIA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_AUSTRALIA_EVENT",
-              "STR_INDONESIA: 이벤트 종료: 0개월, 현재 20개월; 게임 시작 국가는 하나만 선택 가능: 기존 STR_START_COUNTRY_NIGERIA_EVENT, 신규 STR_START_COUNTRY_INDONESIA_EVENT",
               "실행 가능한 획득 대안 미해결: STR_LOOTBOX_BIG",
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_INDONESIA",
-              "실행 가능한 획득 대안 미해결: STR_AREAS_SOUTH",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
               "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
-              "실행 가능한 획득 대안 미해결: STR_BASIC_INTERCEPTOR",
-              "지도 근거 없는 표본 확보 제외: STR_HUMAN_MALE_3",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_HUMAN_MALE_3 / STR_SOUTH_AFRICA",
-              "실행 가능한 획득 대안 미해결: STR_SOUTH_AFRICA"
+              "지도 근거 없는 표본 확보 제외: STR_LOOTBOX_BIG",
+              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
             ],
-            "accepted": true,
+            "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_NECROPLANE_PARTS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_TIGER_TRANSPORT\\\",\\\"STR_INSPECT_MACHINERY\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"STR_CONTACT_TIGER_TRANSPORT\",\"STR_INSPECT_MACHINERY\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_TIGER_TRANSPORT\",\"STR_INSPECT_MACHINERY\"]",
-                      "[\"STR_INSPECT_MACHINERY\",\"STR_CONTACT_TIGER_TRANSPORT\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_NECROPLANE_PARTS\",\"[1,0,0,[\\\"STR_NECROPLANE_PARTS\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_EUROPE\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
-                      "[\"manufacture\",\"STR_LOOTBOX_BIG_EX\"]",
-                      "purchase"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_AREAS_SOUTH\",\"[\\\"lab\\\",null,null,null,[\\\"STR_NIGERIA\\\",\\\"STR_SOUTH_AFRICA\\\",\\\"STR_CHILE\\\",\\\"STR_BRAZIL\\\",\\\"STR_AUSTRALIA\\\",\\\"STR_INDONESIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\"]]",
-                    "selected": "[\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                    "alternatives": [
-                      "[\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_INDONESIA\",\"STR_AUSTRALIA\",\"STR_BRAZIL\",\"STR_CHILE\",\"STR_SOUTH_AFRICA\",\"STR_NIGERIA\"]",
-                      "[\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\",\"STR_NIGERIA\"]",
-                      "[\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\",\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\"]",
-                      "[\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\",\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\"]",
-                      "[\"STR_AUSTRALIA\",\"STR_INDONESIA\",\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\"]",
-                      "[\"STR_INDONESIA\",\"STR_NIGERIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\"]",
-                      "[\"STR_SOUTH_AFRICA\",\"STR_NIGERIA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_CHILE\",\"STR_SOUTH_AFRICA\",\"STR_NIGERIA\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_BRAZIL\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_NIGERIA\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_AUSTRALIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_NIGERIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_INDONESIA\",\"STR_SOUTH_AFRICA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_NIGERIA\"]",
-                      "[\"STR_NIGERIA\",\"STR_CHILE\",\"STR_SOUTH_AFRICA\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_NIGERIA\",\"STR_BRAZIL\",\"STR_CHILE\",\"STR_SOUTH_AFRICA\",\"STR_AUSTRALIA\",\"STR_INDONESIA\"]",
-                      "[\"STR_NIGERIA\",\"STR_AUSTRALIA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_SOUTH_AFRICA\",\"STR_INDONESIA\"]",
-                      "[\"STR_NIGERIA\",\"STR_INDONESIA\",\"STR_CHILE\",\"STR_BRAZIL\",\"STR_AUSTRALIA\",\"STR_SOUTH_AFRICA\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_NIGERIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_NIGERIA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GUY\",null,null,[\"STR_HUMAN_SHARP_GUY\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_CHURCH_MAIDEN\",null,null,[\"STR_CHURCH_MAIDEN\"]]",
-                      "[\"free\",\"STR_EXPANSE_CHEMTROOPER\",null,null,[\"STR_EXPANSE_CHEMTROOPER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_NIGERIA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_NIGERIA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_NIGERIA",
-                    "alternatives": [
-                      "STR_NIGERIA",
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_SOUTH_AFRICA",
-                      "STR_CHILE",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_SOUTH_AFRICA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_EXPEDITION_REPORTS\",null,null,[\"STR_EXPEDITION_REPORTS\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_SOUTH_AFRICA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_SOUTH_AFRICA",
-                    "alternatives": [
-                      "STR_SOUTH_AFRICA",
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_CHILE",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CHILE\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_CHILE\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GUY\",null,null,[\"STR_HUMAN_SHARP_GUY\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_CHURCH_MAIDEN\",null,null,[\"STR_CHURCH_MAIDEN\"]]",
-                      "[\"free\",\"STR_STEEL_SOLDIER\",null,null,[\"STR_STEEL_SOLDIER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_CHILE\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_CHILE\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_CHILE",
-                    "alternatives": [
-                      "STR_CHILE",
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_BRAZIL\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_CHURCH_MAIDEN\",null,null,[\"STR_CHURCH_MAIDEN\"]]",
-                      "[\"free\",\"STR_DARK_TROOPER\",null,null,[\"STR_DARK_TROOPER\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_BRAZIL\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_BRAZIL",
-                    "alternatives": [
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_AUSTRALIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GUY\",null,null,[\"STR_HUMAN_SHARP_GUY\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GIRL\",null,null,[\"STR_HUMAN_SHARP_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_MASTER\",null,null,[\"STR_HUMAN_MASTER\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_AUSTRALIA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_AUSTRALIA",
-                    "alternatives": [
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_INDONESIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_HOE\",null,null,[\"STR_HUMAN_HOE\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_CHURCH_MAIDEN\",null,null,[\"STR_CHURCH_MAIDEN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_INDONESIA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_INDONESIA",
-                    "alternatives": [
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_EUROPE\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
                     "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
@@ -184398,392 +184387,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"research-seed\",\"STR_SOUTH_AFRICA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\"]]",
-                    "selected": "search",
-                    "alternatives": [
-                      "search",
-                      "seed"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"research-seed\",\"STR_BRAZIL\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\"]]",
-                    "selected": "search",
-                    "alternatives": [
-                      "search",
-                      "seed"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"research-seed\",\"STR_AUSTRALIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\"]]",
-                    "selected": "search",
-                    "alternatives": [
-                      "search",
-                      "seed"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"research-seed\",\"STR_INDONESIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\"]]",
-                    "selected": "search",
-                    "alternatives": [
-                      "search",
-                      "seed"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_SOUTH_AFRICA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_EXPEDITION_REPORTS\",null,null,[\"STR_EXPEDITION_REPORTS\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_SOUTH_AFRICA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_SOUTH_AFRICA",
-                    "alternatives": [
-                      "STR_SOUTH_AFRICA",
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_CHILE",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CHILE\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_CHILE\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GUY\",null,null,[\"STR_HUMAN_SHARP_GUY\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_CHILE\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_CHILE\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_CHILE",
-                    "alternatives": [
-                      "STR_CHILE",
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_BRAZIL\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]",
-                      "[\"free\",\"STR_CHURCH_MAIDEN\",null,null,[\"STR_CHURCH_MAIDEN\"]]",
-                      "[\"free\",\"STR_DARK_TROOPER\",null,null,[\"STR_DARK_TROOPER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_BRAZIL\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_BRAZIL",
-                    "alternatives": [
-                      "STR_BRAZIL",
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_AUSTRALIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GUY\",null,null,[\"STR_HUMAN_SHARP_GUY\"]]",
-                      "[\"free\",\"STR_HUMAN_SHARP_GIRL\",null,null,[\"STR_HUMAN_SHARP_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_MASTER\",null,null,[\"STR_HUMAN_MASTER\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_AUSTRALIA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_AUSTRALIA",
-                    "alternatives": [
-                      "STR_AUSTRALIA",
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_INDONESIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\"]]",
-                    "selected": "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                    "alternatives": [
-                      "[\"free\",\"STR_HUMAN_MALE_3\",null,null,[\"STR_HUMAN_MALE_3\"]]",
-                      "[\"free\",\"STR_HUMAN_FEMALE_4\",null,null,[\"STR_HUMAN_FEMALE_4\"]]",
-                      "[\"free\",\"STR_HUMAN_FATMAN\",null,null,[\"STR_HUMAN_FATMAN\"]]",
-                      "[\"free\",\"STR_HUMAN_CITY_GIRL\",null,null,[\"STR_HUMAN_CITY_GIRL\"]]",
-                      "[\"free\",\"STR_HUMAN_HOE\",null,null,[\"STR_HUMAN_HOE\"]]",
-                      "[\"free\",\"STR_OGRE_KONVIKT\",null,null,[\"STR_OGRE_KONVIKT\"]]",
-                      "[\"free\",\"STR_DAMSEL_VICTIM\",null,null,[\"STR_DAMSEL_VICTIM\"]]",
-                      "[\"free\",\"STR_GUILD_ATTENDANT\",null,null,[\"STR_GUILD_ATTENDANT\"]]",
-                      "[\"free\",\"STR_ACADEMY_STUDENT\",null,null,[\"STR_ACADEMY_STUDENT\"]]",
-                      "[\"free\",\"STR_SECTOID_EXPLORER\",null,null,[\"STR_SECTOID_EXPLORER\"]]",
-                      "[\"free\",\"STR_CHURCH_HANDMAID\",null,null,[\"STR_CHURCH_HANDMAID\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_OFFICER\",null,null,[\"STR_GOVT_ROGUE_OFFICER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
-                      "[\"free\",\"STR_BRIEFCASE\",null,null,[\"STR_BRIEFCASE\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ARCTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SIBERIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_ATLANTIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_EUROPE_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_AMERICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_NORTH_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTHERN_AFRICA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_CENTRAL_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_SOUTH_EAST_ASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_AUSTRALASIA_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"event\",\"STR_DOUBLEGRAY_SEE_THE_WORLD\",null,\"STR_DOUBLEGRAY_SEE_THE_WORLD_PACIFIC_EVENT\",[\"STR_CAPTAIN_DOUBLEGRAY\"]]",
-                      "[\"free\",\"STR_RET_SIREN\",null,null,[\"STR_RET_SIREN\"]]",
-                      "[\"free\",\"STR_RET_SIREN_BANDIT\",null,null,[\"STR_RET_SIREN_BANDIT\"]]",
-                      "[\"free\",\"STR_WANDERER_VICTIM\",null,null,[\"STR_WANDERER_VICTIM\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"free\",\"STR_HUMAN_MALE_3\",\"STR_INDONESIA\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\",\"STR_HUMAN_MALE_3\"]]",
-                    "selected": "STR_INDONESIA",
-                    "alternatives": [
-                      "STR_INDONESIA",
-                      "STR_NCR",
-                      "STR_CHINA",
-                      "STR_USA",
-                      "STR_JAPAN",
-                      "STR_INDIA",
-                      "STR_LATIN_EMPIRE",
-                      "STR_VENEZUELA",
-                      "STR_TURAN",
-                      "STR_GARLIC",
-                      "STR_LOOTBOX_PREPPER",
-                      "STR_EVIL_GRASS",
-                      "STR_MAGNUM",
-                      "STR_VARMINT_RIFLE",
-                      "STR_DEEP_ONE",
-                      "STR_VESSEL_POL_PATROL",
-                      "STR_GRAVBALL_LEAGUE",
-                      "STR_PINUP_068",
-                      "STR_PINUP_072"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_EUROPE\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -184801,10 +184408,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -184822,10 +184429,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -184843,58 +184450,435 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_NIGERIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_NIGERIA\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_SOUTH_AFRICA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_SOUTH_AFRICA\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_CHILE\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_CHILE\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_BRAZIL\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_BRAZIL\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_AUSTRALIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_AUSTRALIA\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
                     ]
                   },
                   {
-                    "key": "[\"\",\"research-seed\",\"STR_INDONESIA\",null,[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\",\"STR_AREAS_SOUTH\",\"STR_INDONESIA\"]]",
-                    "selected": "search",
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "search",
-                      "seed"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_EUROPE\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_BASIC_INTERCEPTOR\",\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -185514,13 +185498,13 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 43,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 44,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -185544,7 +185528,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_PUSSY_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
@@ -185572,7 +185556,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_PUSSY_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
             "accepted": false,
@@ -185658,6 +185642,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -185669,12 +185654,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -185685,34 +185669,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -185979,6 +185963,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -185990,12 +185975,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -186007,34 +185991,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -186272,9 +186256,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TEC_190": {
-            "tries": 42,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 43,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -186720,13 +186704,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 42,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 43,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -186750,7 +186734,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_PUSSY_UP",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_LAZYSORE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
@@ -186778,7 +186762,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_PUSSY_UP",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_LAZYSORE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
             "accepted": false,
@@ -186864,6 +186848,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -186875,8 +186860,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -186891,30 +186875,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -187185,6 +187169,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -187196,8 +187181,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -187213,30 +187197,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_MARS_CAPSULE\",\"STR_MARS_CAPSULE_PROJECT\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -187955,13 +187939,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NECROPLANE_PARTS": {
-            "tries": 32,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 33,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
@@ -187992,213 +187976,11 @@ export const directCareerRows = {
               "strict": {
                 "points": [
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_EUROPE\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -188216,10 +187998,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -188237,183 +188019,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -188490,10 +188099,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -188511,10 +188120,402 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SIBERIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_PACIFIC\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_SHIP_JUNKYARD\",\"[\\\"lab\\\",null,null,null,[\\\"STR_COMMUNICATIONS\\\",\\\"STR_WORKSHOP\\\",\\\"STR_NECROPLANE_PARTS_RECYCLING\\\",\\\"STR_CRAFT_AUXILARY_SYSTEMS\\\",\\\"STR_HUEY\\\",\\\"STR_VESSEL_RUSTFIGHTER3\\\"]]\",[\"STR_NECROPLANE_PARTS\",\"STR_CONTACT_SHIP_JUNKYARD\"]]",
+                    "selected": "[\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                    "alternatives": [
+                      "[\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_VESSEL_RUSTFIGHTER3\",\"STR_HUEY\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_WORKSHOP\",\"STR_COMMUNICATIONS\"]",
+                      "[\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\",\"STR_COMMUNICATIONS\"]",
+                      "[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\",\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\"]",
+                      "[\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\",\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\"]",
+                      "[\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\",\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\"]",
+                      "[\"STR_VESSEL_RUSTFIGHTER3\",\"STR_COMMUNICATIONS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\"]",
+                      "[\"STR_WORKSHOP\",\"STR_COMMUNICATIONS\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_WORKSHOP\",\"STR_COMMUNICATIONS\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_COMMUNICATIONS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_HUEY\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_COMMUNICATIONS\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_VESSEL_RUSTFIGHTER3\",\"STR_WORKSHOP\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_COMMUNICATIONS\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_WORKSHOP\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_WORKSHOP\",\"STR_HUEY\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_HUEY\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_WORKSHOP\",\"STR_VESSEL_RUSTFIGHTER3\"]",
+                      "[\"STR_COMMUNICATIONS\",\"STR_VESSEL_RUSTFIGHTER3\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_CRAFT_AUXILARY_SYSTEMS\",\"STR_HUEY\",\"STR_WORKSHOP\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_NECROPLANE_PARTS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_TIGER_TRANSPORT\\\",\\\"STR_INSPECT_MACHINERY\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"STR_CONTACT_TIGER_TRANSPORT\",\"STR_INSPECT_MACHINERY\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_TIGER_TRANSPORT\",\"STR_INSPECT_MACHINERY\"]",
+                      "[\"STR_INSPECT_MACHINERY\",\"STR_CONTACT_TIGER_TRANSPORT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_NECROPLANE_PARTS\",\"[1,0,0,[\\\"STR_NECROPLANE_PARTS\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_EUROPE\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
+                      "[\"manufacture\",\"STR_LOOTBOX_BIG_EX\"]",
+                      "purchase"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_NECROPLANE_PARTS\",\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[1,1,0,0,[\\\"STR_NECROPLANE_PARTS\\\",\\\"STR_LOOTBOX_SCAVENGING_EUROPE\\\"]]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_NECROPLANE_PARTS\"]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -188523,12 +188524,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_CONTACT_DEALERS": {
-            "tries": 23,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 24,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -188636,6 +188637,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -188647,8 +188649,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -188663,30 +188664,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -188923,6 +188924,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -188934,8 +188936,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -188951,30 +188952,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -189225,9 +189226,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NEWSPAPER": {
-            "tries": 10,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 11,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189255,7 +189256,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 7
           },
           "STR_DIVEBOMBS": {
             "tries": 2,
@@ -190304,9 +190305,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_DOCTOR_X": {
-            "tries": 5,
-            "lastBase": 1204,
-            "stateSignature": "fbbb208ac05574bcacebf4a9cc09d362f402766697076f0882b58b19c8d4638b",
+            "tries": 6,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -190897,9 +190898,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 35,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191046,6 +191047,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -191057,8 +191059,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -191074,30 +191075,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_BLUE\",\"STR_ETHEREAL_COMMANDER\",\"STR_ETHEREAL_LEADER\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_BLUE\",\"STR_ETHEREAL_COMMANDER\",\"STR_ETHEREAL_LEADER\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_BLUE\",\"STR_ETHEREAL_COMMANDER\",\"STR_ETHEREAL_LEADER\",\"STR_ETHEREAL_NOVICE\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -191348,9 +191349,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 35,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191492,6 +191493,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -191503,8 +191505,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -191519,30 +191520,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -191813,6 +191814,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -191824,8 +191826,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -191841,30 +191842,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_GREEN\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -192115,9 +192116,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 35,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 36,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -192259,6 +192260,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -192270,8 +192272,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -192286,30 +192287,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -192580,6 +192581,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -192591,8 +192593,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -192608,30 +192609,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_KEYCARD_RED\",\"STR_CYDONIA_OR_BUST\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -192983,13 +192984,13 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_PIRATE_AIRFORCE": {
-            "tries": 41,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 42,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": false,
+            "strictTried": true,
             "mapTried": true,
-            "deadlineStopped": true,
+            "deadlineStopped": false,
             "strictReason": "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
             "strictErrors": [
               "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
@@ -192999,7 +193000,6 @@ export const directCareerRows = {
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "미해결/순환/탐색 한도: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
@@ -193015,7 +193015,6 @@ export const directCareerRows = {
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "미해결/순환/탐색 한도: STR_CONTACT_SCAVENGERS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
               "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
@@ -193042,10 +193041,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193063,10 +193062,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193084,10 +193083,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193105,10 +193104,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193126,10 +193125,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193147,10 +193146,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193168,10 +193167,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193189,10 +193188,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193210,10 +193209,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193231,10 +193230,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193252,10 +193251,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193273,10 +193272,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -193299,10 +193298,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193320,10 +193319,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193341,10 +193340,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193362,10 +193361,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193383,10 +193382,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193404,10 +193403,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193425,10 +193424,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193446,10 +193445,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193467,10 +193466,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193488,10 +193487,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193509,10 +193508,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -193530,10 +193529,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_PIRATE_AIRFORCE\",\"STR_TIGERSHARK_INTERCEPTOR\",\"STR_CONTACT_SHIP_JUNKYARD\",\"STR_NECROPLANE_PARTS_RECYCLING\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -193563,9 +193562,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT": {
-            "tries": 38,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 39,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -193717,6 +193716,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -193728,8 +193728,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -193744,30 +193743,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -194004,6 +194003,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -194015,8 +194015,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -194032,30 +194031,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -194351,9 +194350,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT_LOKNAR": {
-            "tries": 37,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 38,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -194505,6 +194504,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -194516,8 +194516,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -194532,30 +194531,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -194792,6 +194791,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -194803,8 +194803,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -194820,30 +194819,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_LOKNAR\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -195482,9 +195481,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_TEC_177": {
-            "tries": 34,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195851,9 +195850,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 34,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196241,13 +196240,13 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_THE_MARTIAN_SOLUTION": {
-            "tries": 39,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 40,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -196271,7 +196270,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_DUMBLAZY",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
@@ -196299,7 +196298,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_DUMBLAZY",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
             "accepted": false,
@@ -196385,6 +196384,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -196396,12 +196396,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -196412,34 +196411,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -196706,6 +196705,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -196717,12 +196717,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -196734,34 +196733,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_THE_MARTIAN_SOLUTION\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -197677,9 +197676,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT_HUMAN": {
-            "tries": 37,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 38,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -197831,6 +197830,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -197842,8 +197842,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -197858,30 +197857,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -198118,6 +198117,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -198129,8 +198129,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -198146,30 +198145,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SUIT_HUMAN\",\"STR_GRAV_ARMOR\",\"STR_FLYING_ARMORS\",\"STR_GRAV_CORPSE\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -198474,13 +198473,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACESHIP_COOLING": {
-            "tries": 34,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -198504,7 +198503,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
@@ -198532,7 +198531,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_GREEN_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
             "accepted": false,
@@ -198618,6 +198617,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -198629,12 +198629,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -198645,34 +198644,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -198939,6 +198938,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -198950,12 +198950,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -198967,34 +198966,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACESHIP_COOLING\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -199359,9 +199358,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_100": {
-            "tries": 7,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 8,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -199600,7 +199599,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 5
           },
           "STR_TIGERSHARK_INTERCEPTOR": {
             "tries": 24,
@@ -201122,9 +201121,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 39,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 40,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -201756,9 +201755,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 34,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -202301,13 +202300,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 34,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_GDX_LAB_BLUEPRINT",
@@ -202431,6 +202430,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -202442,8 +202442,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -202458,30 +202457,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -202738,6 +202737,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -202749,8 +202749,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -202766,30 +202765,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_SURVIVAL\",\"STR_SPACE_MISSIONS\",\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -203031,9 +203030,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CRAFT_MISSILES": {
-            "tries": 34,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 35,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -203090,10 +203089,10 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203111,10 +203110,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203132,10 +203131,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203153,10 +203152,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203174,10 +203173,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203195,10 +203194,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203216,10 +203215,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203237,10 +203236,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203258,10 +203257,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203279,10 +203278,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203300,10 +203299,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203321,10 +203320,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[\"STR_CRAFT_MISSILES\",\"STR_UNGUIDED_LAUNCHER\",\"STR_EXPLOSIVE_AMMO\",\"STR_EXPLOSIVE_AMMO_PREQ2\",\"STR_EXPLOSIVE_AMMO_PREQ2A\",\"STR_DIVEBOMBS\",\"STR_AERODYNAMICS\",\"STR_NECROPLANE_PARTS\"]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -203489,13 +203488,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_INTERROGATION": {
-            "tries": 40,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 41,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
-            "strictTried": true,
+            "strictTried": false,
             "mapTried": true,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -203519,7 +203518,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_PRIEST",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_DUMBLAZY_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
@@ -203547,7 +203546,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CODEX_GREEN_AWAKENED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_SAINT",
-              "미해결/순환/탐색 한도: STR_CAPTAIN_PRIEST",
+              "미해결/순환/탐색 한도: STR_CAPTAIN_DUMBLAZY_UP",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS"
             ],
             "accepted": false,
@@ -203621,6 +203620,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -203632,8 +203632,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -203648,30 +203647,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -203930,6 +203929,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -203941,8 +203941,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -203958,30 +203957,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -204223,9 +204222,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_SPACE_MISSIONS_PREQ": {
-            "tries": 17,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 18,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -204345,6 +204344,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -204356,12 +204356,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -204372,34 +204371,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-finish\",\"STR_TREASURE_BAG\",\"[23,3,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                     "alternatives": [
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
@@ -204644,6 +204643,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -204655,12 +204655,11 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,1,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-source\",\"STR_TREASURE_BAG\",\"[23,3,0,2,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_ARISTOCRACY\",\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\",\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\"]",
@@ -204672,34 +204671,34 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,22,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
+                    "key": "[\"\",\"specimen-map\",\"STR_TREASURE_BAG\",\"[23,false,false,true,21,[\\\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\\\",\\\"STR_TROPHY_CREDIT_GOBLIN_ZAXX\\\",\\\"STR_COINS\\\",\\\"STR_TREASURE_BAG\\\"]]\",[\"STR_SPACE_MISSIONS_PREQ\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
                     "selected": "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
                     "alternatives": [
                       "[\"COMRCURBAN\",\"COMRCURBAN52\",\"STR_LOC_DEMON_BAIT\",\"STR_LOC_DEMON_BAIT\",\"demonBaiting\",[\"STR_MISSION_DEMON_BAIT\"],[],[],[]]",
@@ -204994,9 +204993,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_NECROPLANE_PARTS": {
-            "tries": 38,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 39,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -205034,10 +205033,10 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205055,10 +205054,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205076,10 +205075,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205097,10 +205096,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205118,10 +205117,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205139,10 +205138,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205160,10 +205159,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205181,10 +205180,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205202,10 +205201,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205223,10 +205222,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205244,10 +205243,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205299,10 +205298,10 @@ export const directCareerRows = {
                 "points": [
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205320,10 +205319,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205341,10 +205340,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205362,10 +205361,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205383,10 +205382,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205404,10 +205403,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ANTARCTICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205425,10 +205424,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205446,10 +205445,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_AUSTRALASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205467,10 +205466,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205488,10 +205487,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205509,10 +205508,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   },
                   {
@@ -205563,7 +205562,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_CAPTAIN_PURE": {
             "tries": 4,
@@ -210019,9 +210018,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CONTACT_MERCENARIES": {
-            "tries": 19,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 21,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -210173,6 +210172,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -210184,8 +210184,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -210200,30 +210199,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -210527,6 +210526,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -210538,8 +210538,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -210555,30 +210554,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -210770,7 +210769,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 3
           },
           "STR_HURICANE_INTERCEPTOR": {
             "tries": 1,
@@ -213245,9 +213244,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_LFS_001": {
-            "tries": 4,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 5,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -213274,7 +213273,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 6
           },
           "STR_LFS_002": {
             "tries": 3,
@@ -220235,9 +220234,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_WASTELAND_SORCERESS": {
-            "tries": 8,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 9,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -220264,7 +220263,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 7
+            "affectedCount": 5
           },
           "STR_OLD_RIFLE": {
             "tries": 1,
@@ -220287,9 +220286,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GDX_011": {
-            "tries": 4,
-            "lastBase": 1204,
-            "stateSignature": "fbbb208ac05574bcacebf4a9cc09d362f402766697076f0882b58b19c8d4638b",
+            "tries": 5,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -226515,9 +226514,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "event:STR_TEC_EVENT_FIRST_CONTACT": {
-            "tries": 4,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 5,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -226540,12 +226539,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "event",
-            "affectedCount": 7
+            "affectedCount": 3
           },
           "stock:STR_CHURCH_MATRON": {
-            "tries": 6,
-            "lastBase": 1164,
-            "stateSignature": "258e6d063e70cf48340406f9915fc725e2fdb41694738724aac8c3215683fd8c",
+            "tries": 7,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -226575,9 +226574,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_CHURCH_COMMANDER": {
-            "tries": 20,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 21,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -226729,6 +226728,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -226740,8 +226740,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -226756,30 +226755,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -227083,6 +227082,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -227094,8 +227094,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -227111,30 +227110,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_VIP_KIDNAPPING\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -227351,9 +227350,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_RAIDER_MISTRESS": {
-            "tries": 10,
-            "lastBase": 812,
-            "stateSignature": "bd1246422c85ad15a735964c697aea902f2d0432d21866f2701495fff4a97daa",
+            "tries": 11,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -227380,7 +227379,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 5
+            "affectedCount": 3
           },
           "stock:STR_RET_ELDER": {
             "tries": 4,
@@ -229678,9 +229677,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_ENGINEER": {
-            "tries": 17,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 19,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -229832,6 +229831,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -229843,8 +229843,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -229859,30 +229858,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -230186,6 +230185,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -230197,8 +230197,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -230214,30 +230213,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -230429,7 +230428,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "stock:STR_SECTOID_ENGINEER": {
             "tries": 15,
@@ -238457,9 +238456,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_RAIDER_FIREBAT": {
-            "tries": 6,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 7,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -239202,9 +239201,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "stock:STR_SMUGGLER_GOON": {
-            "tries": 4,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 5,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -239231,7 +239230,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "stock:STR_TEC_110": {
             "tries": 3,
@@ -244693,9 +244692,9 @@ export const directCareerRows = {
             "affectedCount": 11
           },
           "stock:STR_HUMAN_SHARP_GUY": {
-            "tries": 6,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 7,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -248953,20 +248952,26 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_LOOTBOX_SCAVENGING_SIBERIA": {
-            "tries": 13,
-            "lastBase": 1204,
-            "stateSignature": "fbbb208ac05574bcacebf4a9cc09d362f402766697076f0882b58b19c8d4638b",
+            "tries": 14,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
             "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SIBERIA ×1",
             "strictErrors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
               "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SIBERIA ×1"
             ],
             "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SIBERIA ×1",
             "errors": [
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SIBERIA ×1"
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SIBERIA ×1",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -248978,9 +248983,28 @@ export const directCareerRows = {
                     "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                     "alternatives": [
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "finish",
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]"
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -248995,7 +249019,26 @@ export const directCareerRows = {
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
                       "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
                       "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SIBERIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -249004,7 +249047,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 5
+            "affectedCount": 4
           },
           "stock:STR_ACADEMY_COUNSELLOR": {
             "tries": 2,
@@ -249807,9 +249850,9 @@ export const directCareerRows = {
             "affectedCount": 89
           },
           "stock:STR_GUILD_MEDIC": {
-            "tries": 3,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 4,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249836,7 +249879,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "stock:STR_VOLUNTEER_SOLDIER": {
             "tries": 5,
@@ -250658,9 +250701,9 @@ export const directCareerRows = {
             "affectedCount": 91
           },
           "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE": {
-            "tries": 16,
-            "lastBase": 1207,
-            "stateSignature": "ae3e6153ea39a84af11cf897d41f6fd90c4edda878602a70f2f971c7e8209619",
+            "tries": 17,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -254557,9 +254600,9 @@ export const directCareerRows = {
             "affectedCount": 90
           },
           "stock:STR_LOOTBOX_BIG": {
-            "tries": 14,
-            "lastBase": 1204,
-            "stateSignature": "fbbb208ac05574bcacebf4a9cc09d362f402766697076f0882b58b19c8d4638b",
+            "tries": 15,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -254589,9 +254632,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_LOOTBOX_BIG": {
-            "tries": 13,
-            "lastBase": 1204,
-            "stateSignature": "fbbb208ac05574bcacebf4a9cc09d362f402766697076f0882b58b19c8d4638b",
+            "tries": 14,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -260046,9 +260089,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_HELLERIUM_REVITALIZER": {
-            "tries": 3,
-            "lastBase": 955,
-            "stateSignature": "661b5f899558e3119637f9e0c1ec91883ac0fa94fd34c6ef05f827813d7f4670",
+            "tries": 4,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -260078,9 +260121,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_NINJA_ASSAULT": {
-            "tries": 5,
-            "lastBase": 1168,
-            "stateSignature": "b8b3d1477b28220606b33ada57105ae9f7ddbbf57d9c16e2110bc0623f720211",
+            "tries": 6,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -262831,9 +262874,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_GOVT_EXTERMINATOR": {
-            "tries": 5,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 6,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -262860,12 +262903,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 2
           },
           "stock:STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS": {
-            "tries": 6,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 8,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -262950,6 +262993,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -262961,8 +263005,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -262977,30 +263020,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -263215,6 +263258,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -263226,8 +263270,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -263243,30 +263286,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -263505,7 +263548,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "event:STR_CAPTAIN_YESRED_NOGRAY_AMONG_US": {
             "tries": 1,
@@ -265953,9 +265996,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_OCCULAR": {
-            "tries": 3,
-            "lastBase": 1223,
-            "stateSignature": "5f0f5b3f21bb4254db23132e62abef695d52a2763267ba076eeee57e67e89fab",
+            "tries": 4,
+            "lastBase": 1227,
+            "stateSignature": "245e83bbb5f507ebb94eec91e5c646f1e804e0862ac1f80b83ab8fd88af9c2c1",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -265982,7 +266025,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "event:STR_RANDOM_THIEVERY": {
             "tries": 1,
@@ -266687,9 +266730,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ACTIVITIES_ENTERPRISE": {
-            "tries": 3,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 4,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -266771,12 +266814,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_GUILD_ALARMED": {
-            "tries": 3,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 4,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -267024,6 +267067,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -267035,8 +267079,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -267051,30 +267094,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -267162,6 +267205,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_TREASURE_BAG_XXX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_4_RECLAIM\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_2_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]",
                       "[\"manufacture\",\"STR_SPIN_THE_WHEEL\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_PACIFIC\"]",
                       "[\"manufacture\",\"STR_LOOTBOX_EXPEDITION_EX\"]",
@@ -267173,8 +267217,7 @@ export const directCareerRows = {
                       "[\"manufacture\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\"]",
                       "[\"manufacture\",\"STR_JUNK_PILE_EX\"]",
                       "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
-                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
-                      "[\"manufacture\",\"STR_CASINO_KUPON_3_RECLAIM\"]"
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
                     ]
                   },
                   {
@@ -267190,30 +267233,30 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_DANCER\\\",\\\"STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],false]",
-                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_JACKDUMB\"],2]",
+                      "[[\"STR_CAPTAIN_JACKDUMB\",\"STR_CAPTAINS_RANK_02\"],2]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],false]",
-                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_RED\"],3]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],3]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\"],3]",
+                      "[[\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_RED\"],3]"
                     ]
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_TREASURE_BAG\",\"[\\\"STR_LATIN_EMPIRE_DUELS_EVENT_WARRIOR\\\",\\\"STR_LATIN_EMPIRE_DUELS_WARRIOR_UNCLASSED\\\",\\\"STR_ARISTOCRACY\\\"]\",[\"STR_GUILD_ALARMED\",\"STR_GUILD_ENGINEER\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_GUILD_ANGRY\",\"STR_GUILD_COMMANDER\",\"STR_INTERROGATION\",\"STR_CONTACT_DEALERS\",\"STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS\"]]",
-                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
+                    "selected": "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
                     "alternatives": [
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],false]",
-                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],false]",
-                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],false]"
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_RED\"],5]",
+                      "[[\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAINS_RANK_02\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\",\"STR_CAPTAIN_GOLD\"],5]",
+                      "[[\"STR_CAPTAINS_RANK_02\",\"STR_CAPTAIN_PERSONALITY_TEST_FINISHED\",\"STR_CAPTAIN_GOLD\",\"STR_CAPTAIN_UNCLASSED_UP\",\"STR_CAPTAIN_RED\"],5]"
                     ]
                   },
                   {
@@ -267460,12 +267503,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "stock:STR_GOVT_AGENT": {
-            "tries": 2,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 3,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -267492,7 +267535,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "event:STR_CAPTAIN_YESGREEN_NORED_AMONG_US": {
             "tries": 1,
@@ -267853,9 +267896,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_GNOME_BLUEPRINTS": {
-            "tries": 1,
-            "lastBase": 1220,
-            "stateSignature": "700b24f6cb8212fc5d6d61cacae796d3edbfcd81260ba3fa96506ed11ef80eae",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -267904,9 +267947,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_HUMAN_GOLDEN_BOY": {
-            "tries": 1,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -267933,7 +267976,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "stock:STR_LOOTBOX_SCAVENGING_AUSTRALASIA": {
             "tries": 1,
@@ -268132,9 +268175,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_LOOTBOX_SCAVENGING_EUROPE": {
-            "tries": 1,
-            "lastBase": 1221,
-            "stateSignature": "f3f29ff75db8588830cfbe78a08aeed5fe61b324f65ba2c3669aaa964456ed04",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -268181,10 +268224,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -268215,10 +268258,10 @@ export const directCareerRows = {
                   },
                   {
                     "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_EUROPE\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
                     "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],false]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],false]"
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
                     ]
                   }
                 ],
@@ -268227,7 +268270,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 4
           },
           "event:STR_ARCTIC_FROZEN_SHIP_EVENT": {
             "tries": 1,
@@ -268249,9 +268292,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GNOME_ARMORED": {
-            "tries": 1,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -268281,9 +268324,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_TROPHY_TARGET_1250_GOBLIN_ZAXX": {
-            "tries": 1,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -268313,9 +268356,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_TROPHY_TARGET_500_GOBLIN_ZAXX": {
-            "tries": 1,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -268763,9 +268806,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_BANDIT_TOMB_RUNNER": {
-            "tries": 1,
-            "lastBase": 1222,
-            "stateSignature": "6f0c1681a99d3561d0a56aad1a445ac270833684aee4eb1a596c458a81c0a478",
+            "tries": 2,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -269413,9 +269456,434 @@ export const directCareerRows = {
             "targetCount": 1,
             "taskType": "event",
             "affectedCount": 1
+          },
+          "stock:STR_LOOTBOX_SCAVENGING_NORTH_AFRICA": {
+            "tries": 1,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AFRICA ×1",
+            "strictErrors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AFRICA ×1"
+            ],
+            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AFRICA ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AFRICA ×1",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AFRICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 3
+          },
+          "stock:STR_LOOTBOX_SCAVENGING_NORTH_AMERICA": {
+            "tries": 1,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AMERICA ×1",
+            "strictErrors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AMERICA ×1"
+            ],
+            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AMERICA ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_AMERICA ×1",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 3
+          },
+          "stock:STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC": {
+            "tries": 1,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
+            "strictErrors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1"
+            ],
+            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 3
+          },
+          "stock:STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA": {
+            "tries": 1,
+            "lastBase": 1225,
+            "stateSignature": "c8ae3822b84bc332cd16d88e52a0dbe8b89330f3630f56ff139348f323f249a7",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA ×1",
+            "strictErrors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA ×1"
+            ],
+            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA ×1",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
+              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
+                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
+                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
+                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
+                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
+                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                    "alternatives": [
+                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
+                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 3
           }
         },
         "rootAnalysis": [
+          {
+            "target": "STR_ACTIVITIES_ENTERPRISE",
+            "affectedCount": 4,
+            "rootCandidates": [
+              "stock:STR_NEWSPAPER"
+            ],
+            "closedGates": [],
+            "unindexed": [
+              "STR_NEWSPAPER"
+            ]
+          },
+          {
+            "target": "STR_CAPTAINS_RANK_04",
+            "affectedCount": 4,
+            "rootCandidates": [
+              "stock:STR_NEWSPAPER"
+            ],
+            "closedGates": [],
+            "unindexed": [
+              "STR_NEWSPAPER"
+            ]
+          },
+          {
+            "target": "STR_NEWSPAPER",
+            "affectedCount": 4,
+            "rootCandidates": [
+              "stock:STR_NEWSPAPER"
+            ],
+            "closedGates": [],
+            "unindexed": [
+              "STR_NEWSPAPER"
+            ]
+          },
           {
             "target": "STR_AERODYNAMICS",
             "affectedCount": 3,
@@ -269552,57 +270020,6 @@ export const directCareerRows = {
           {
             "target": "STR_SPACE_MISSIONS_PREQ",
             "affectedCount": 3,
-            "rootCandidates": [
-              "stock:STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
-              "stock:STR_TROPHY_CREDIT_GOBLIN_ZAXX",
-              "stock:STR_GOVT_EXTERMINATOR",
-              "stock:STR_DOLLAR_BRIEFCASE",
-              "stock:STR_COIN_CHEST",
-              "stock:STR_GNOME_BLUEPRINTS",
-              "stock:STR_GNOME_ARMORED",
-              "stock:STR_TROPHY_TARGET_500_GOBLIN_ZAXX",
-              "stock:STR_TROPHY_TARGET_1250_GOBLIN_ZAXX",
-              "stock:STR_HUMAN_GOLDEN_BOY",
-              "stock:STR_HUMAN_SHARP_GUY",
-              "stock:STR_SMUGGLER_GOON"
-            ],
-            "closedGates": [
-              "STR_CAPTAIN_DUMBASS"
-            ],
-            "unindexed": []
-          },
-          {
-            "target": "STR_CAPTAINS_RANK_05",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_CHURCH_COMMANDER",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "stock:STR_CHURCH_COMMANDER",
-              "stock:STR_MUTON_COMMANDER",
-              "stock:STR_SECTOID_COMMANDER",
-              "stock:STR_DOCTOR_X_A60",
-              "stock:STR_DOCTOR_X_A70",
-              "stock:STR_GUILD_COMMANDER",
-              "stock:STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
-              "stock:STR_DOCTOR_X_A40"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_DOCTOR_X_A70"
-            ]
-          },
-          {
-            "target": "STR_CONTACT_DEALERS",
-            "affectedCount": 2,
             "rootCandidates": [
               "stock:STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
               "stock:STR_TROPHY_CREDIT_GOBLIN_ZAXX",
