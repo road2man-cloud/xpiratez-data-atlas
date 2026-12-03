@@ -760,6 +760,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  const supplyGatesCost=ids=>arr(ids).reduce((n,id)=>n+supplyGateCost(id),0);
  const supplyScriptCost=script=>impossibleEvent(script)?10000:supplyGatesCost(script.researchPositive)+arr(script.researchNegative).filter(active).length*40+Math.min(20,Math.max(0,(earliestSpecimenEventMonth(script,session.current().month||0)??1000)-(session.current().month||0)));
  const supplyRecipeCost=recipe=>supplyGatesCost(recipe.requires)+Object.entries(recipe.requiredItems||{}).reduce((n,[id,count])=>n+(Number(session.current().items[id]||0)>=count?0:acquiring.has(id)?200:4),0)+arr(recipe.requiresBaseFunc).filter(id=>!session.current().baseFunctions.has(id)).length*100+(Number(recipe.cost||0)>Number(session.current().funds||0)?100:0);
+ function collectEarnedStock(item,count){
+  if(!session.current().pendingFree)for(const reward of (session.itemRewards?.(item)||[]).filter(x=>Number(x.items?.[item])>0)){
+   if(budget||Number(session.current().items[item]||0)>=count)break;
+   const mark=sessionActionCount(session);
+   if(!append(reward.step))rollback(mark);
+  }
+  return Number(session.current().items[item]||0)>=count;
+ }
  function acquireSample(item,count,depth=0){
   const stock=()=>Number(session.current().items[item]||0);
   if(stock()>=count)return true;
@@ -834,7 +842,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const rankSources=(xs,cost)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research));
    const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>(route.items[item]>0||route.randomItems?.includes(item))&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script));
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item,{allowRandomOneOf:true}).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item,{allowRandomOneOf:true}).filter(r=>!visiting.has(r.research)&&!permanentlyClosed(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script));
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
@@ -891,10 +899,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      return true;
     }),
     ...fixedRoutes.map(route=>()=>{
-     if(budget||visiting.has(route.research)||session.current().disabled.has(route.research))return false;
+     if(budget||visiting.has(route.research)||permanentlyClosed(route.research))return false;
      const before=stock(),script=route.script;
      const prep=prepareSpecimenEvent(route);
-     if(prep!=='ready')return stock()>before;
+     if(prep!=='ready'||session.current().disabled.has(route.research))return stock()>before;
      // A previously discovered event topic can still be selected while
      // it has an available getOneFree award. Use the common live frontier,
      // never bypass one-time, closure, month or event trigger checks.
@@ -1037,6 +1045,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function acquireIndexedSample(item,count,depth=0){
   if(Number(session.current().items[item]||0)>=count)return true;
   if(budget||depth>maxDepth||acquiring.has(item))return false;
+  // Prefer already earned receipts over a new conditional recovery.
+  if(collectEarnedStock(item,count))return true;
   if(preferMapLootEvidence&&!requireAcquiredSpecimens){
    if(assumeMapSample(item,count,true))return true;
    // Try a small shortlist of noncyclic, low-cost indexed placements before
