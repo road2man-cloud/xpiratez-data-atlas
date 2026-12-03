@@ -408,7 +408,7 @@ export function indexedEventOccurrencePrefixes(pack,event,metadata,{maxActions=5
 // Locate actual inventory-producing actions in the existing seed ledger.
 // The index only proposes prefixes: stock, receipts and recipes are checked
 // again by the live forward session, including consumption of materials.
-export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidates=6}={}){
+export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidates=6,acceptCandidate=null,diverse=false}={}){
  const metadata=data.meta?.source?.metadataSha256,supply=data.itemSupply?.[item];
  if(!metadata||pack?.sourceMetadataSha256!==metadata||!supply?.exists)return [];
  const research=new Set((supply.researchGrants||[]).map(g=>g.research));
@@ -427,7 +427,22 @@ export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidate
    candidates.push({source,steps:prefix});
   }
  }
- return candidates.sort((a,b)=>a.steps.length-b.steps.length||a.source.localeCompare(b.source,'en')).slice(0,maxCandidates);
+ const ordered=candidates.sort((a,b)=>a.steps.length-b.steps.length||a.source.localeCompare(b.source,'en'));
+ if(!acceptCandidate&&!diverse)return ordered.slice(0,maxCandidates);
+ // Apply the caller's campaign/assumption filter BEFORE consuming slots.
+ // Keep distinct terminal acquisitions ahead of near-identical prefixes.
+ const selected=[],extra=[],mechanisms=new Set();
+ for(const row of ordered){
+  if(acceptCandidate&&!acceptCandidate(row))continue;
+  if(!diverse){selected.push(row);if(selected.length>=maxCandidates)break;continue;}
+  const step=row.steps.at(-1);
+  const key=JSON.stringify([step.type,step.recipe||step.source||step.item,step.sourceType||null]);
+  if(!mechanisms.has(key)){
+   mechanisms.add(key);selected.push(row);
+   if(selected.length>=maxCandidates)break;
+  }else if(extra.length<maxCandidates)extra.push(row);
+ }
+ return [...selected,...extra].slice(0,maxCandidates);
 }
 
 // Restore joint stock and research requirements through the same replay.
@@ -624,9 +639,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // Reuse a complete recorded acquisition before searching for new supply.
    // Never inject external items; the same receipt and stock replay rules apply.
    const seedMark=sessionActionCount(session);
-   if(!stockSeedCache.has(item))stockSeedCache.set(item,indexedStockPrefixes(seedPack,data,item));
+   const seedAllowed=x=>initialGroupSeedAllowed(x,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence});
+   if(!stockSeedCache.has(item))stockSeedCache.set(item,indexedStockPrefixes(seedPack,data,item,{
+    maxActions:Math.min(1024,Math.max(512,initialLength+64)),
+    maxCandidates:Math.min(12,Math.max(6,Math.ceil(maxMethods/2))),
+    acceptCandidate:seedAllowed,diverse:true
+   }));
    const seedOptions=['seed','search'],seedKey=choiceKey('specimen-seed',item,JSON.stringify([count,depth,[...acquiring]]));
-   const candidates=stockSeedCache.get(item).filter(x=>initialGroupSeedAllowed(x,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
+   const candidates=stockSeedCache.get(item);
    const tryStockSeed=()=>{
     const before=new Set([...avoid].filter(active));
     for(const candidate of candidates){
@@ -1125,7 +1145,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const metadata=data.meta?.source?.metadataSha256;
    const seedTarget=preferred||id;
    const seed=metadata&&seedPack?.sourceMetadataSha256===metadata?seedPack.rows?.[seedTarget]:null;
-   const seedCandidates=[seed,...indexedResearchPrefixes(seedPack,seedTarget,metadata,{maxActions:512,maxCandidates:3,maxTotalActions:768})].filter(Boolean);
+   const seedAllowed=candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence})&&
+    (!preferred||candidate.steps.some(s=>s?.type==='freeResearch'&&s.source===id&&s.research===preferred));
+   const seedActions=Math.min(1024,Math.max(512,initialLength+64));
+   const seedCandidates=[seed,...indexedResearchPrefixes(seedPack,seedTarget,metadata,{
+    maxActions:seedActions,maxCandidates:Math.min(6,Math.max(3,Math.ceil(maxMethods/6))),maxTotalActions:seedActions*3,acceptCandidate:seedAllowed
+   })].filter(Boolean);
    const uniqueSeeds=new Set();
    const usableSeeds=seedCandidates.filter(candidate=>{
     if(!initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}))return false;
@@ -1828,7 +1853,7 @@ function medicalBranchPrefixes(pack,id,metadata){
 }
 // Reuse immutable prefixes from the canonical seed pack only after current
 // forward replay. The index is a hint, not proof of a completed research.
-export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCandidates=3,maxTotalActions=1024}={}){
+export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCandidates=3,maxTotalActions=1024,acceptCandidate=null}={}){
  const index=pack?.prefixIndex;
  if(!metadata||pack?.sourceMetadataSha256!==metadata||index?.sourceMetadataSha256!==metadata||
     index.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||index.sourceVersion!==pack.sourceVersion)return [];
@@ -1842,13 +1867,15 @@ export function indexedResearchPrefixes(pack,id,metadata,{maxActions=512,maxCand
   const steps=pack.rows?.[entry.source]?.steps;
   if(!Array.isArray(steps)||!Number.isSafeInteger(entry.end)||entry.end<1||entry.end>steps.length||entry.end>maxActions)continue;
   if(total+entry.end>maxTotalActions)continue;
+  const candidate={source:entry.source,steps:steps.slice(0,entry.end)};
+  if(acceptCandidate&&!acceptCandidate(candidate))continue;
   total+=entry.end;
-  result.push({source:entry.source,steps:steps.slice(0,entry.end)});
+  result.push(candidate);
  }
  // Keep persisted witnesses ahead of optional, not-yet-replayed candidates.
  for(const medical of medicalCandidates){
   if(result.length>=maxCandidates)break;
-  if(medical.steps.length>maxActions||total+medical.steps.length>maxTotalActions)continue;
+  if(medical.steps.length>maxActions||total+medical.steps.length>maxTotalActions||acceptCandidate&&!acceptCandidate(medical))continue;
   result.push(medical);total+=medical.steps.length;
  }
  return result;
