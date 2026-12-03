@@ -503,14 +503,21 @@ jobs:
               return steps.length>0&&!issue()&&improves(score(session.current()),beforeScore);
             };
             const targetDone=w=>task.event?generated(w,target):task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
-            let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false,strictReason='',strictErrors=[];const candidateHistories=[],trialErrors=[];
+            let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false,strictReason='',strictErrors=[],deadlineStopped=false;const candidateHistories=[],trialErrors=[];
             try{
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
               const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
               const fullTier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
               const tier=stalled(targetKey)?{...fullTier,maxAttempts:Math.min(fullTier.maxAttempts,260),maxVisits:Math.min(fullTier.maxVisits,850),maxChoiceRetries:1}:fullTier;
-              const options={newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,randomManufactureRules,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
+              const remainingMs=Math.max(0,maxBatchMs-(Date.now()-started));
+              const remainingTargets=Math.max(1,maxTargets-batchTries.size+1);
+              // Reserve time for remaining targets; escalate only a bounded
+              // share for a high-impact or previously time-limited route.
+              const fairMs=Math.max(1200,Math.floor(remainingMs/remainingTargets));
+              const deadlineMs=Math.min(started+maxBatchMs,Date.now()+Math.min(14000,fairMs*(task.affected.length>=8?3:1)*(previous.deadlineStopped?2:1)));
+              const strictDeadline=Math.min(deadlineMs,Date.now()+Math.max(600,Math.floor((deadlineMs-Date.now())*0.6)));
+              const options={newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,randomManufactureRules,...tier,deadlineMs,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               const sameState=previous.stateSignature===signature;
               const strictChoice=nextBias(previous,'strict',signature);
@@ -521,7 +528,8 @@ jobs:
               if(skipStrict){
                 result={kind:'blocked',reason:previous.strictReason||previous.reason,errors:previous.strictErrors||previous.errors||[],history:[]};
               }else{
-                result=plan({...options,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
+                result=plan({...options,deadlineMs:strictDeadline,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
+                if(result.deadlineStopped){strictTried=false;deadlineStopped=true;}
                 nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice,signature);
                 candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
               }
@@ -530,11 +538,12 @@ jobs:
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
               // rejected by the append guard in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&previous.mapTried===true&&!nextBias(previous,'map',signature).signature)){
+              if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&previous.mapTried===true&&!nextBias(previous,'map',signature).signature)){
                 rollback();
                 const mapChoice=nextBias(previous,'map',signature);
                 mapTried=true;
                 const fallback=plan({...options,initialChoiceBias:mapChoice.bias,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
+                if(fallback.deadlineStopped){mapTried=false;deadlineStopped=true;}
                 nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice,signature);
                 candidateHistories.push(fallback.history||[]);trialErrors.push(fallback.reason,...(fallback.errors||[]));
                 // Keep the live session paired with the fallback result. Both
@@ -542,8 +551,8 @@ jobs:
                 result=fallback;
               }
               // A non-specimen failure has no admissible map fallback.
-              if(sameState&&previous.mapTried===true)mapTried=true;
-              if(!mapTried&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
+              if(sameState&&previous.mapTried===true&&!deadlineStopped)mapTried=true;
+              if(!mapTried&&!deadlineStopped&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
               const issueNow=issue();
               accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
               reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
@@ -574,12 +583,12 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,strictReason,strictErrors,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,deadlineStopped,strictReason,strictErrors,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts,rootAnalysis}}};
               await save(currentRow);
-              console.log(JSON.stringify({ALT4:base,target:targetKey,affectedCount:task.affected.length,status:'blocked',reason:attempts[targetKey].reason}));
+              console.log(JSON.stringify({ALT4:base,target:targetKey,affectedCount:task.affected.length,status:'blocked',deadlineStopped,reason:attempts[targetKey].reason}));
               continue;
             }
             const w=session.current(),history=session.chronologicalHistory(),actions=history.map(x=>x.step);

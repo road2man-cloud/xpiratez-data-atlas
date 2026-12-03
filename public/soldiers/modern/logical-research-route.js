@@ -191,7 +191,7 @@ function comparePartialProgress(a,b){
  }
  return (a?.history?.length||0)-(b?.history?.length||0);
 }
-export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoiceRetries=3,initialChoiceBias=new Map(),retainChoicePoints=false}={}){
+export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoiceRetries=3,initialChoiceBias=new Map(),retainChoicePoints=false,deadlineMs=Infinity}={}){
  const retries=Math.max(0,Math.min(6,Number.isFinite(maxChoiceRetries)?Math.floor(maxChoiceRetries):3));
  const signature=bias=>JSON.stringify([...bias].sort(([a],[b])=>a.localeCompare(b,'en')));
  const initial=new Map(initialChoiceBias),queue=[initial],seen=new Set([signature(initial)]);
@@ -211,7 +211,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
   }
  };
  while(queue.length&&passes<=retries){
-  if(passes&&(attempts>=maxAttempts||visits>=maxVisits))break;
+  if(passes&&(attempts>=maxAttempts||visits>=maxVisits||Date.now()>=deadlineMs))break;
   const bias=queue.shift();
   const {choicePoints=[],reserveStopped=false,...result}=run({choiceBias:bias,reserveChoices:passes<retries,maxAttempts:Math.max(0,maxAttempts-attempts),maxVisits:Math.max(0,maxVisits-visits)});
   passes++;attempts+=result.attempts||0;visits+=result.visits||0;if(reserveStopped)reserved++;
@@ -236,7 +236,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
   if(!baseline)return point;
   return {...baseline,alternatives:[...new Set([baseline.selected,...point.alternatives,...baseline.alternatives])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,32)};
  });
- return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained}:{}),
+ return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained}:{}),deadlineStopped:best.kind!=='conditional-replayed'&&Date.now()>=deadlineMs,
   ...(passes>1||reserved?{choiceRetry:{passes,initialReason,selectedAlternative:best.kind==='conditional-replayed'&&passes>1,reservedPasses:reserved}}:{})};
 }
 
@@ -522,7 +522,7 @@ export function indexedRandomManufactureOptions(supply,item,definitions=null){
  return result;
 }
 
-function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[],partialRank=null,allowIndexedRandomManufacture=false,randomManufactureRules=null}={}){
+function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[],partialRank=null,allowIndexedRandomManufacture=false,randomManufactureRules=null,deadlineMs=Infinity}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  // A closed branch without an indexed reenabler cannot be activated by
@@ -574,6 +574,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  };
  let attempts=0,visits=0,best=[],bestReason="",budget=false,bestChoices=[],choiceTrail=[],reserveStopped=false;
  const initialLength=sessionActionCount(session);
+ // Charge non-append search work and stop even when a failed source never
+ // reaches replay. The caller may reserve part of its batch for other targets.
+ const stopRequested=()=>{if(Date.now()>=deadlineMs||visits>=maxVisits)budget=true;return budget;};
+ const visitSupply=()=>{if(stopRequested())return false;visits++;return true;};
  const rankedPartial=typeof partialRank==='function';
  let bestProgress=rankedPartial?partialRank(session.current()):null;
  function rememberPartial(reason,h=null){
@@ -615,7 +619,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
+ function append(step){if(stopRequested()||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
  const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();
@@ -628,7 +632,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(generated(event))return true;
   // Do not spend any replay/seed budget on a different starting selection.
   if(incompatibleStartEvent(session.current(),event)){record('캠페인 시작 선택과 양립 불가: '+event);return false;}
-  if(!event||budget||depth>maxDepth||eventVisiting.size>=Math.min(24,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
+  if(!event||stopRequested()||depth>maxDepth||eventVisiting.size>=Math.min(24,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
    record('선행 이벤트 순환 또는 탐색 한도: '+event);return false;
   }
   if(visits>=maxVisits){budget=true;return false;}visits++;
@@ -773,7 +777,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(stock()>=count)return true;
   // Bound stock nesting separately from research dependency depth. A late
   // research prerequisite may request its first specimen at depth > 4.
-  if(budget||depth>maxDepth||acquiring.size>=Math.min(12,Math.max(4,Math.ceil(maxDepth/4)))||acquiring.has(item)||session.current().pendingFree)return false;
+  if(!visitSupply()||depth>maxDepth||acquiring.size>=Math.min(12,Math.max(4,Math.ceil(maxDepth/4)))||acquiring.has(item)||session.current().pendingFree)return false;
   acquiring.add(item);
   try{
    for(const reward of (session.itemRewards?.(item)||[]).filter(x=>Number(x.items?.[item])>0)){
@@ -1022,7 +1026,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    };
    const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
    const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
-   const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:()=>budget,
+   const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:stopRequested,
     rankChoices:(choices,level,before)=>{
      const finishCost=finishRank();
      const cost=c=>c.kind==='finish'?finishCost:(sourceRanks[c.index]??10000);
@@ -1044,7 +1048,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // Strict replay still uses only recorded receipts, purchases and recipes.
  function acquireIndexedSample(item,count,depth=0){
   if(Number(session.current().items[item]||0)>=count)return true;
-  if(budget||depth>maxDepth||acquiring.has(item))return false;
+  if(stopRequested()||depth>maxDepth||acquiring.has(item))return false;
   // Prefer already earned receipts over a new conditional recovery.
   if(collectEarnedStock(item,count))return true;
   if(preferMapLootEvidence&&!requireAcquiredSpecimens){
@@ -1059,7 +1063,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function assumeMapSample(item,count,readyOnly=false,lowCostOnly=false){
   const remaining=()=>Math.max(0,count-Number(session.current().items[item]||0));
   if(!remaining())return true;
-  if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
+  if(!preferMapLootEvidence||requireAcquiredSpecimens||!visitSupply()||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
   const start=sessionActionCount(session);
   acquiring.add(item);
   try{
@@ -1452,7 +1456,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    record("실행 가능한 획득 대안 미해결: "+id);return false;
  }
  function ensure(id,depth=0,preferred=null){
-  if(visits>=maxVisits)budget=true;else visits++;
+  if(!stopRequested())visits++;
   if(preferred&&active(preferred))return true;
   if(active(id)&&!preferred)return true;
   if(id==="STR_UNAVAILABLE"||!rules[id]||budget||depth>maxDepth||visiting.has(id)){record("미해결/순환/탐색 한도: "+id);return false;}
