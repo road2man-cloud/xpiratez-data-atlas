@@ -471,7 +471,7 @@ jobs:
               return steps.length>0&&!issue()&&improves(score(session.current()),beforeScore);
             };
             const targetDone=w=>task.event?generated(w,target):task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
-            let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false;const candidateHistories=[],trialErrors=[];
+            let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false,strictReason='',strictErrors=[];const candidateHistories=[],trialErrors=[];
             try{
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
@@ -480,15 +480,25 @@ jobs:
               const tier=stalled(targetKey)?{...fullTier,maxAttempts:Math.min(fullTier.maxAttempts,260),maxVisits:Math.min(fullTier.maxVisits,850),maxChoiceRetries:1}:fullTier;
               const options={newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,randomManufactureRules,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
+              const sameState=previous.stateSignature===signature;
               const strictChoice=nextBias(previous,'strict');
               strictTried=true;
-              result=plan({...options,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
-              nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice);
-              candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
+              // Do not replay an exhausted strict lane merely because the map
+              // lane still has an untried alternative at the identical state.
+              const skipStrict=sameState&&previous.strictTried===true&&!strictChoice.signature;
+              if(skipStrict){
+                result={kind:'blocked',reason:previous.strictReason||previous.reason,errors:previous.strictErrors||previous.errors||[],history:[]};
+              }else{
+                result=plan({...options,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
+                nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice);
+                candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
+              }
+              strictReason=String(result.reason||'').slice(0,240);
+              strictErrors=(result.errors||[]).map(x=>String(x).slice(0,240)).slice(0,24);
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
               // rejected by the append guard in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))){
+              if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&previous.mapTried===true&&!nextBias(previous,'map').signature)){
                 rollback();
                 const mapChoice=nextBias(previous,'map');
                 mapTried=true;
@@ -500,6 +510,7 @@ jobs:
                 result=fallback;
               }
               // A non-specimen failure has no admissible map fallback.
+              if(sameState&&previous.mapTried===true)mapTried=true;
               if(!mapTried&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
               const issueNow=issue();
               accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
@@ -531,7 +542,7 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,strictReason,strictErrors,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts,rootAnalysis}}};
