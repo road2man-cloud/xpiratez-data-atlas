@@ -1,0 +1,739 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_TRIM.glb",
+      "sha": "9a4ae794fd5d54f1555014eb3367bb3fc075d740",
+      "sourceSha": "91205d63158f9ada9fd2453aa0f4d978760f2de4",
+      "bytes": 54736,
+      "triangles": 272,
+      "firstPrimitiveVertices": 298
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_TRIM_CLOTHED.glb",
+      "sha": "3ea4066a15a9f2db24f24e6de0b4093834cd08e9",
+      "sourceSha": "177b10c26b7c844be4910f45a8b4ebab4cd725a0",
+      "bytes": 203920,
+      "triangles": 2112,
+      "firstPrimitiveVertices": 344
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2110_HAIR_ROOT_TRIM_CLOTHED.glb",
+      "sha": "d35fcbc47bf1bbaa184eb565df21b4c94c3f530f",
+      "sourceSha": "07183dcf777a241d30eaf99b8abf60be0954add1",
+      "bytes": 201272,
+      "triangles": 2110,
+      "firstPrimitiveVertices": 344
+    }
+  ],
+  "sourceCommit": "063df647d311d72b8fc4fc3da56e1a011f99d697",
+  "method": "Split intersecting hair triangles at actual scalp crossing segments; reconstruct planar polygons, triangulate, discard interior-class cells (signed generalized winding number > 0.5), interpolate attributes. Two wholly interior hair triangles removed. Preserve all original vertex records and unmodified faces.",
+  "initialCrossings": 18,
+  "remainingCrossings": 0,
+  "netRemovedCrossings": 18,
+  "initialIntersectionLength": 0.18212380016435825,
+  "remainingIntersectionLength": 0,
+  "newPairs": [],
+  "remainingPairs": [],
+  "initialPairs": [
+    [
+      192,
+      216
+    ],
+    [
+      192,
+      218
+    ],
+    [
+      192,
+      219
+    ],
+    [
+      192,
+      240
+    ],
+    [
+      192,
+      241
+    ],
+    [
+      192,
+      242
+    ],
+    [
+      192,
+      243
+    ],
+    [
+      193,
+      218
+    ],
+    [
+      193,
+      241
+    ],
+    [
+      193,
+      248
+    ],
+    [
+      193,
+      249
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      202,
+      211
+    ],
+    [
+      202,
+      220
+    ],
+    [
+      202,
+      222
+    ],
+    [
+      202,
+      223
+    ],
+    [
+      202,
+      224
+    ],
+    [
+      202,
+      225
+    ]
+  ],
+  "modifiedHairFaces": 18,
+  "fullyRemovedHairFaces": [
+    244,
+    245
+  ],
+  "newStoredVertices": 26,
+  "netAddedTriangles": 10,
+  "removedHiddenArea": 0.00766563398172755,
+  "keptSplitArea": 0.008680020979188335,
+  "minimumNewFaceArea": 8.729740190494424e-8,
+  "newNegativeNormalCorners": 0,
+  "newVertices": [
+    {
+      "index": 272,
+      "sourceVertices": [
+        175,
+        176,
+        267
+      ],
+      "barycentric": [
+        0.36608028396937475,
+        0,
+        0.6339197160306286
+      ]
+    },
+    {
+      "index": 273,
+      "sourceVertices": [
+        175,
+        176,
+        267
+      ],
+      "barycentric": [
+        0.42730880504218727,
+        0.5726911949578127,
+        0
+      ]
+    },
+    {
+      "index": 274,
+      "sourceVertices": [
+        177,
+        175,
+        267
+      ],
+      "barycentric": [
+        0.7145396895954976,
+        0.2854603104045035,
+        0
+      ]
+    },
+    {
+      "index": 275,
+      "sourceVertices": [
+        183,
+        184,
+        269
+      ],
+      "barycentric": [
+        0.25367585074900145,
+        0,
+        0.7463241492509946
+      ]
+    },
+    {
+      "index": 276,
+      "sourceVertices": [
+        183,
+        184,
+        269
+      ],
+      "barycentric": [
+        0.335287429848929,
+        0.664712570151075,
+        0
+      ]
+    },
+    {
+      "index": 277,
+      "sourceVertices": [
+        186,
+        185,
+        269
+      ],
+      "barycentric": [
+        0.014865107479937504,
+        0.9807236274246997,
+        0.004411265095362845
+      ]
+    },
+    {
+      "index": 278,
+      "sourceVertices": [
+        186,
+        185,
+        269
+      ],
+      "barycentric": [
+        0,
+        0.9734423062658927,
+        0.026557693734106436
+      ]
+    },
+    {
+      "index": 279,
+      "sourceVertices": [
+        186,
+        185,
+        269
+      ],
+      "barycentric": [
+        0.014996142272873048,
+        0.985003857727127,
+        0
+      ]
+    },
+    {
+      "index": 280,
+      "sourceVertices": [
+        189,
+        188,
+        187
+      ],
+      "barycentric": [
+        0,
+        0.6277341833184542,
+        0.37226581668154557
+      ]
+    },
+    {
+      "index": 281,
+      "sourceVertices": [
+        189,
+        188,
+        187
+      ],
+      "barycentric": [
+        0.7946753413267329,
+        0,
+        0.20532465867326777
+      ]
+    },
+    {
+      "index": 282,
+      "sourceVertices": [
+        191,
+        192,
+        193
+      ],
+      "barycentric": [
+        0.5726911949578205,
+        0.42730880504220403,
+        0
+      ]
+    },
+    {
+      "index": 283,
+      "sourceVertices": [
+        191,
+        192,
+        193
+      ],
+      "barycentric": [
+        0.5903220872984215,
+        0,
+        0.4096779127015663
+      ]
+    },
+    {
+      "index": 284,
+      "sourceVertices": [
+        191,
+        193,
+        194
+      ],
+      "barycentric": [
+        0,
+        0.3722658166815456,
+        0.6277341833184527
+      ]
+    },
+    {
+      "index": 285,
+      "sourceVertices": [
+        195,
+        196,
+        197
+      ],
+      "barycentric": [
+        0.21739980216673327,
+        0,
+        0.7826001978333147
+      ]
+    },
+    {
+      "index": 286,
+      "sourceVertices": [
+        195,
+        196,
+        197
+      ],
+      "barycentric": [
+        0.2854603104044973,
+        0.7145396895955506,
+        0
+      ]
+    },
+    {
+      "index": 287,
+      "sourceVertices": [
+        195,
+        197,
+        198
+      ],
+      "barycentric": [
+        0,
+        0.794675341326732,
+        0.2053246586732612
+      ]
+    },
+    {
+      "index": 288,
+      "sourceVertices": [
+        229,
+        228,
+        227
+      ],
+      "barycentric": [
+        0,
+        0.7078950325162054,
+        0.29210496748379305
+      ]
+    },
+    {
+      "index": 289,
+      "sourceVertices": [
+        229,
+        228,
+        227
+      ],
+      "barycentric": [
+        0.9282201908254923,
+        0.07177980917450827,
+        0
+      ]
+    },
+    {
+      "index": 290,
+      "sourceVertices": [
+        229,
+        230,
+        228
+      ],
+      "barycentric": [
+        0.9342966770153415,
+        0.04783437906758042,
+        0.017868943917078127
+      ]
+    },
+    {
+      "index": 291,
+      "sourceVertices": [
+        229,
+        230,
+        228
+      ],
+      "barycentric": [
+        0.9514096523964647,
+        0.04859034760353565,
+        0
+      ]
+    },
+    {
+      "index": 292,
+      "sourceVertices": [
+        231,
+        232,
+        233
+      ],
+      "barycentric": [
+        0.6647125701510834,
+        0.335287429848902,
+        0
+      ]
+    },
+    {
+      "index": 293,
+      "sourceVertices": [
+        231,
+        232,
+        233
+      ],
+      "barycentric": [
+        0.6714443312489347,
+        0,
+        0.32855566875107994
+      ]
+    },
+    {
+      "index": 294,
+      "sourceVertices": [
+        231,
+        233,
+        234
+      ],
+      "barycentric": [
+        0,
+        0.2921049674837935,
+        0.7078950325162024
+      ]
+    },
+    {
+      "index": 295,
+      "sourceVertices": [
+        243,
+        244,
+        245
+      ],
+      "barycentric": [
+        0.9849744832249427,
+        0,
+        0.015025516775072308
+      ]
+    },
+    {
+      "index": 296,
+      "sourceVertices": [
+        243,
+        244,
+        245
+      ],
+      "barycentric": [
+        0.9850038577271287,
+        0.014996142272852814,
+        0
+      ]
+    },
+    {
+      "index": 297,
+      "sourceVertices": [
+        243,
+        245,
+        246
+      ],
+      "barycentric": [
+        0,
+        0.048590347603535644,
+        0.9514096523964606
+      ]
+    }
+  ],
+  "replacementTriangles": {
+    "208": [
+      [
+        267,
+        272,
+        273
+      ],
+      [
+        273,
+        176,
+        267
+      ]
+    ],
+    "211": [
+      [
+        177,
+        274,
+        272
+      ],
+      [
+        272,
+        267,
+        177
+      ]
+    ],
+    "216": [
+      [
+        269,
+        275,
+        276
+      ],
+      [
+        276,
+        184,
+        269
+      ]
+    ],
+    "218": [
+      [
+        277,
+        278,
+        269
+      ],
+      [
+        279,
+        277,
+        269
+      ],
+      [
+        269,
+        186,
+        279
+      ]
+    ],
+    "219": [
+      [
+        278,
+        275,
+        269
+      ]
+    ],
+    "220": [
+      [
+        188,
+        280,
+        281
+      ],
+      [
+        281,
+        189,
+        188
+      ]
+    ],
+    "222": [
+      [
+        282,
+        283,
+        191
+      ]
+    ],
+    "223": [
+      [
+        191,
+        283,
+        284
+      ],
+      [
+        284,
+        194,
+        191
+      ]
+    ],
+    "224": [
+      [
+        197,
+        285,
+        286
+      ],
+      [
+        286,
+        196,
+        197
+      ]
+    ],
+    "225": [
+      [
+        287,
+        285,
+        197
+      ]
+    ],
+    "240": [
+      [
+        288,
+        289,
+        228
+      ]
+    ],
+    "241": [
+      [
+        228,
+        289,
+        290
+      ],
+      [
+        290,
+        291,
+        230
+      ],
+      [
+        290,
+        230,
+        228
+      ]
+    ],
+    "242": [
+      [
+        292,
+        293,
+        231
+      ]
+    ],
+    "243": [
+      [
+        231,
+        293,
+        294
+      ],
+      [
+        294,
+        234,
+        231
+      ]
+    ],
+    "244": [],
+    "245": [],
+    "248": [
+      [
+        245,
+        295,
+        296
+      ],
+      [
+        296,
+        244,
+        245
+      ]
+    ],
+    "249": [
+      [
+        297,
+        295,
+        245
+      ]
+    ]
+  },
+  "projectionReference": "HAIR_CONTACT_FIT",
+  "projectionReferenceSha": "84023d14ddc9da246d4c69102cda439a69fdb6f1",
+  "projectionPixelsPerModelUnit": 400,
+  "projectionGrid": [
+    256,
+    256
+  ],
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "referenceIoU": 0.9924861514835738,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 5513,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "referenceIoU": 0.9807077983088005,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 4725,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "referenceIoU": 0.9983134562100952,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 4201,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "referenceIoU": 0.9804197878810353,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 1599,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "referenceIoU": 0.9804197878810353,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 2094,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "referenceIoU": 0.9920753775115437,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 4236,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "referenceIoU": 0.9823926279414185,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 5892,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "referenceIoU": 0.9924861514835738,
+      "refinedIoU": 1,
+      "visibleFacePixelsBefore": 897,
+      "visibleFaceTriangleOwnerPixelsLost": 0
+    }
+  ],
+  "minimumForegroundIoU": 0.9804197878810353,
+  "frontForegroundIoU": 0.9924861514835738,
+  "minimumIoUAgainstRefined": 1,
+  "facePixelLossAgainstRefined": 0,
+  "projectionMethodNote": "Independent unskinned orthographic depth rasterization at 400 pixels per model unit; pixel sampling may differ from earlier reports. All pixels owned by original face triangles 0..160 in REFINED retain owner in TRIM. Not separate eye-class segmentation or textured rendering.",
+  "oldHeadVertexAttributeBytesMatchedInV25": 272,
+  "oldHeadVertexAttributeBytesMatchedInV27": 272,
+  "unchangedHandTrianglesEach": 80,
+  "unchangedGarmentTriangles": {
+    "V25": 1760,
+    "V27": 1758
+  },
+  "skinJointCount": 63,
+  "allOriginalVertexRecordsPreserved": true,
+  "originalUVsWeightsNormalsTexturesPreserved": true,
+  "newAttributesBarycentricallyInterpolated": true,
+  "preferredReplacement": false,
+  "preferredModel": "HAIR_PATCH_BALANCED",
+  "seamWelded": false,
+  "fullBodyCrossingsTested": false,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Head-only proper noncoplanar interior crossing test on generated candidate geometry; excludes shared-position adjacency and boundary contacts (epsilon 1e-7).",
+    "Hair is trimmed against existing scalp, not Boolean welded; contact boundaries and potential T-junctions remain. Zero proper crossings is not a watertight/manifold certificate.",
+    "V27 exceeds 2100-triangle budget by 10; experimental only.",
+    "Original stored vertices retained, including unused interior vertices. No skinned seam motion, textured rendering, full-body intersections or native S2 test yet."
+  ]
+}
