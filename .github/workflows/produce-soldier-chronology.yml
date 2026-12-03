@@ -315,6 +315,11 @@ jobs:
                 if(n.stock){
                   const supply=data.itemSupply?.[n.id];if(Number(w.items?.[n.id]||0)>=(n.count||1))continue;
                   roots.add(k);if(!supply?.exists){unindexed.add(n.id);continue;}
+                  for(const grant of supply.researchGrants||[])research(grant.research);
+                  for(const grant of supply.eventGrants||[]){
+                    if(typeof grant.event==='string'&&!generated(w,grant.event)&&eventExists(grant.event))
+                      q.push({id:grant.event,event:true,depth:n.depth+1});
+                  }
                   const recipes=[...(supply.manufacture||[]),...indexedRandomManufactureOptions(supply,n.id,randomManufactureRules)]
                     .filter(r=>!Object.hasOwn(r.requiredItems||{},n.id)&&!(r.requires||[]).some(closed))
                     .sort((a,b)=>((a.requires||[]).filter(id=>!active(w,id)).length+Object.entries(a.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length)-((b.requires||[]).filter(id=>!active(w,id)).length+Object.entries(b.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length));
@@ -329,7 +334,18 @@ jobs:
                   }
                   continue;
                 }
-                if(n.event){roots.add(k);continue;}
+                if(n.event){
+                  const routes=indexedOccurrenceRoutes(data,n.id).filter(x=>x.script?.executionOdds!==0);
+                  if(!routes.length){roots.add(k);unindexed.add(n.id);continue;}
+                  const before=q.length;
+                  for(const {script} of routes){
+                    if((script.researchPositive||[]).some(closed)){for(const id of script.researchPositive||[])if(closed(id))closedGates.add(id);continue;}
+                    for(const dep of script.researchPositive||[])research(dep);
+                    for(const id of script.itemPositive||[])specimen(id);
+                  }
+                  if(q.length===before)roots.add(k);
+                  continue;
+                }
                 if(active(w,n.id))continue;
                 const rule=data.researchRules[n.id];if(!rule){unindexed.add(n.id);continue;}
                 const before=q.length;
