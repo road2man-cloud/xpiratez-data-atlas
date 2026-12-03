@@ -1,0 +1,32 @@
+name: XPZ3D F11 V78 unified assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/xpz3d-f11-v78-unified-assets.yml'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_*_ROOT_CLEARANCE*.glb'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-root-clearance.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports
+          persist-credentials: false
+      - name: Preserve unified static model release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-unified-root-clearance
+          path: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_SHARED_HEAD_V78_UNIFIED_ROOT_CLEARANCE.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V25_V78_UNIFIED_ROOT_CLEARANCE_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_ROOT_CLEARANCE_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-root-clearance.json
+          if-no-files-found: error

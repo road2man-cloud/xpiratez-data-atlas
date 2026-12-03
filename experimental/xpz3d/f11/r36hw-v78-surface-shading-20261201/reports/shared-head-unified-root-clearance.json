@@ -1,0 +1,438 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_ROOT_CLEARANCE.glb",
+      "sha": "179faa7bdee96856db005968273903f243b04d71",
+      "source": "F11_SHARED_HEAD_V78_UNIFIED_SOFT_SHADING.glb",
+      "sourceSha": "f623047f220bf33a46f788c7ef0d9b5934dc49fe",
+      "bytes": 50344,
+      "triangles": 262
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_ROOT_CLEARANCE_CLOTHED.glb",
+      "sha": "ccc24926979df42ff134ce88322a7e5f11d0ea9f",
+      "source": "F11_V25_V78_UNIFIED_SOFT_SHADING_CLOTHED.glb",
+      "sourceSha": "c162295b7a9a37f74d60351fb7d8dcf10e791c7f",
+      "bytes": 199456,
+      "triangles": 2102
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2100_ROOT_CLEARANCE_CLOTHED.glb",
+      "sha": "084dfc6be68d9630cf18c13fc680bbf5d83c69b1",
+      "source": "F11_V27_V78_UNIFIED_LOD2100_SOFT_SHADING_CLOTHED.glb",
+      "sourceSha": "f462a256848c55c56a6a0857c026e8833269f5fc",
+      "bytes": 196788,
+      "triangles": 2100
+    }
+  ],
+  "initialCrossings": 58,
+  "remainingCrossings": 34,
+  "removedCrossings": 24,
+  "newCrossings": 0,
+  "remainingPairs": [
+    [
+      10,
+      104
+    ],
+    [
+      12,
+      104
+    ],
+    [
+      16,
+      104
+    ],
+    [
+      37,
+      104
+    ],
+    [
+      39,
+      104
+    ],
+    [
+      39,
+      252
+    ],
+    [
+      40,
+      104
+    ],
+    [
+      192,
+      218
+    ],
+    [
+      192,
+      240
+    ],
+    [
+      192,
+      241
+    ],
+    [
+      192,
+      242
+    ],
+    [
+      192,
+      243
+    ],
+    [
+      193,
+      218
+    ],
+    [
+      193,
+      241
+    ],
+    [
+      193,
+      248
+    ],
+    [
+      193,
+      249
+    ],
+    [
+      199,
+      212
+    ],
+    [
+      199,
+      215
+    ],
+    [
+      199,
+      230
+    ],
+    [
+      199,
+      232
+    ],
+    [
+      199,
+      233
+    ],
+    [
+      199,
+      234
+    ],
+    [
+      199,
+      235
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      202,
+      211
+    ],
+    [
+      202,
+      220
+    ],
+    [
+      202,
+      222
+    ],
+    [
+      202,
+      223
+    ],
+    [
+      202,
+      224
+    ],
+    [
+      202,
+      225
+    ],
+    [
+      203,
+      216
+    ],
+    [
+      203,
+      218
+    ],
+    [
+      203,
+      219
+    ],
+    [
+      203,
+      242
+    ]
+  ],
+  "movedVertices": 6,
+  "normalVerticesChanged": 0,
+  "changes": [
+    {
+      "vertices": [
+        41
+      ],
+      "positions": [
+        [
+          -0.02850000001490116,
+          -0.057409174740314484,
+          1.7324999570846558
+        ]
+      ],
+      "removed": [
+        [
+          49,
+          114
+        ],
+        [
+          49,
+          121
+        ],
+        [
+          55,
+          115
+        ],
+        [
+          55,
+          116
+        ],
+        [
+          55,
+          117
+        ],
+        [
+          55,
+          120
+        ],
+        [
+          55,
+          121
+        ],
+        [
+          83,
+          121
+        ]
+      ],
+      "minFaceNormalDot": 0.9591016755015438,
+      "minAreaRatio": 0.758876934635517
+    },
+    {
+      "vertices": [
+        87
+      ],
+      "positions": [
+        [
+          0.061500001698732376,
+          -0.04866998270153999,
+          1.7430000305175781
+        ]
+      ],
+      "removed": [
+        [
+          29,
+          104
+        ],
+        [
+          29,
+          105
+        ],
+        [
+          35,
+          106
+        ],
+        [
+          12,
+          110
+        ],
+        [
+          35,
+          110
+        ],
+        [
+          29,
+          113
+        ],
+        [
+          35,
+          113
+        ]
+      ],
+      "minFaceNormalDot": 0.9487735260514808,
+      "minAreaRatio": 0.8198291226555382
+    },
+    {
+      "vertices": [
+        270
+      ],
+      "positions": [
+        [
+          0.07507474720478058,
+          -0.05784540995955467,
+          1.764186143875122
+        ]
+      ],
+      "removed": [
+        [
+          18,
+          176
+        ],
+        [
+          20,
+          176
+        ],
+        [
+          34,
+          176
+        ],
+        [
+          59,
+          176
+        ]
+      ],
+      "minFaceNormalDot": 0.9858899394332153,
+      "minAreaRatio": 0.9022179465474873
+    },
+    {
+      "vertices": [
+        11
+      ],
+      "positions": [
+        [
+          0.03212131932377815,
+          -0.050133612006902695,
+          1.7324999570846558
+        ]
+      ],
+      "removed": [
+        [
+          16,
+          110
+        ],
+        [
+          39,
+          110
+        ]
+      ],
+      "minFaceNormalDot": 0.9971367835216973,
+      "minAreaRatio": 0.9283754957269029
+    },
+    {
+      "vertices": [
+        95
+      ],
+      "positions": [
+        [
+          -0.02187868021428585,
+          -0.05885463207960129,
+          1.7445000410079956
+        ]
+      ],
+      "removed": [
+        [
+          80,
+          114
+        ],
+        [
+          80,
+          115
+        ]
+      ],
+      "minFaceNormalDot": 0.9969819098184217,
+      "minAreaRatio": 0.9330349372465655
+    },
+    {
+      "vertices": [
+        13
+      ],
+      "positions": [
+        [
+          0.06300000101327896,
+          -0.07402165979146957,
+          1.753499984741211
+        ]
+      ],
+      "removed": [
+        [
+          39,
+          256
+        ]
+      ],
+      "minFaceNormalDot": 0.9878338652484713,
+      "minAreaRatio": 0.7821467477041113
+    }
+  ],
+  "protectedVertices": 37,
+  "maxDisplacement": 0.009000019591788977,
+  "minimumFaceNormalDot": 0.9487735260514808,
+  "minimumAreaRatio": 0.758876934635517,
+  "negativeNormalCornersAfter": 0,
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 280,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 189,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 201,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "foregroundIoU": 0.9992163448082844,
+      "eyePixelsBefore": 14,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "foregroundIoU": 0.9992163886712191,
+      "eyePixelsBefore": 28,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "foregroundIoU": 0.9999762097349765,
+      "eyePixelsBefore": 201,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 267,
+      "eyePixelsLost": 0
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "foregroundIoU": 1,
+      "eyePixelsBefore": 0,
+      "eyePixelsLost": 0
+    }
+  ],
+  "trialCount": 13201,
+  "allIndicesNormalsUVWeightsTexturesBodyAndRigUnchanged": true,
+  "renderTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Proper noncoplanar interior crossing pairs, shared-position neighbors and boundary contacts excluded.",
+    "Unskinned orthographic class masks; no actual textured render.",
+    "No whole-body self-intersection or S2 parity claim."
+  ]
+}
