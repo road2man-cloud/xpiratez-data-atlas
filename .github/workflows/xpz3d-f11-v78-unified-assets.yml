@@ -22,6 +22,7 @@ on:
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-lod.json'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime.json'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-garment.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-weighted-fan.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -134,4 +135,12 @@ jobs:
           path: |
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2104_HAIR_ROOT_STITCH_RUNTIME_GARMENT_CLOTHED.glb
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-garment.json
+          if-no-files-found: error
+      - name: Preserve stitched weighted fan LOD2100 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-unified-hair-root-stitch-runtime-weighted-fan-lod2100
+          path: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-weighted-fan.json
           if-no-files-found: error

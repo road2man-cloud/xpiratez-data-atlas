@@ -1,0 +1,149 @@
+{
+  "output": "F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb",
+  "sourceGitBlob": "a715016884860c8047881706ebfbc0e014f8e071",
+  "trianglesBefore": 2104,
+  "trianglesAfter": 2100,
+  "remainingOverBudget": 0,
+  "sourceBytes": 197740,
+  "outputBytes": 197952,
+  "garmentTriangles": 1746,
+  "headHandTriangles": 354,
+  "evaluated": 44,
+  "rejected": {
+    "nonconvex_or_folded": 18,
+    "attribute": 3,
+    "skin_bound": 18,
+    "shape": 3
+  },
+  "accepted": [
+    {
+      "center": 1139,
+      "ring": [
+        1137,
+        913,
+        1142,
+        535
+      ],
+      "removedFaces": [
+        [
+          913,
+          1139,
+          1137
+        ],
+        [
+          1139,
+          535,
+          1137
+        ],
+        [
+          535,
+          1139,
+          1142
+        ],
+        [
+          1139,
+          913,
+          1142
+        ]
+      ],
+      "addedFaces": [
+        [
+          1137,
+          913,
+          1142
+        ],
+        [
+          1137,
+          1142,
+          535
+        ]
+      ],
+      "maxPos": 0.0000015610616402407892,
+      "maxUV": 0.00001579072615571374,
+      "maxCol": 0.00006195235982475733,
+      "minNorm": 0.9998505770094337,
+      "minTan": 0.9999791709254758,
+      "maxSkinBound": 0.00048821382787922094,
+      "maxWeightL1": 0.0001247746867426014,
+      "overlaySamples": 6
+    },
+    {
+      "center": 1135,
+      "ring": [
+        1118,
+        900,
+        1117,
+        902
+      ],
+      "removedFaces": [
+        [
+          900,
+          1135,
+          1118
+        ],
+        [
+          1135,
+          902,
+          1118
+        ],
+        [
+          902,
+          1135,
+          1117
+        ],
+        [
+          1135,
+          900,
+          1117
+        ]
+      ],
+      "addedFaces": [
+        [
+          900,
+          1117,
+          902
+        ],
+        [
+          900,
+          902,
+          1118
+        ]
+      ],
+      "maxPos": 0.00003479818634155746,
+      "maxUV": 0.000009929058556306384,
+      "maxCol": 1.1102230246251565e-16,
+      "minNorm": 0.9963478637939963,
+      "minTan": 0.9964187775984551,
+      "maxSkinBound": 0.0017798817874650908,
+      "maxWeightL1": 0.0000660737178809212,
+      "overlaySamples": 6
+    }
+  ],
+  "boundaryEdgesPreserved": 520,
+  "protectedVertices": 520,
+  "skinJoints": 63,
+  "allRetainedVertexBytesUnchanged": true,
+  "headHandIndicesUnchanged": true,
+  "textureInverseBindBytesUnchanged": true,
+  "removedIndexBytes": 24,
+  "priorUniformSkinSearch": {
+    "evaluated": 93,
+    "rejected": 93
+  },
+  "gates": {
+    "maxPositionError": 0.001,
+    "maxUVError": 0.002,
+    "maxColorError": 0.02,
+    "minInterpolatedNormalTangentDot": 0.99,
+    "minPatchFaceNormalDot": 0.98,
+    "maxConditionalSkinError": 0.005,
+    "translationNormLimit": 3
+  },
+  "limits": [
+    "Conditional bound for affine skin matrices with rotation operator norm <=1 and translation norm <=3 model units; not a native S2 or animation test.",
+    "Checks piecewise linear triangle interpolation of per-vertex skinned positions at overlay vertices; no claim for other skinning algorithms or larger transforms.",
+    "New patch checked for strict noncoplanar intersections, not full-body collision or coplanar overlap.",
+    "No textured rendering; keep earlier candidate and preferred BALANCED."
+  ],
+  "source": "F11_V27_V78_UNIFIED_LOD2104_HAIR_ROOT_STITCH_RUNTIME_GARMENT_CLOTHED.glb"
+}
