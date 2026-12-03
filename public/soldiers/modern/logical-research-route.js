@@ -573,7 +573,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function acquireSample(item,count,depth=0){
   const stock=()=>Number(session.current().items[item]||0);
   if(stock()>=count)return true;
-  if(budget||depth>4||acquiring.has(item)||session.current().pendingFree)return false;
+  // Bound stock nesting separately from research dependency depth. A late
+  // research prerequisite may request its first specimen at depth > 4.
+  if(budget||depth>maxDepth||acquiring.size>=Math.min(12,Math.max(4,Math.ceil(maxDepth/4)))||acquiring.has(item)||session.current().pendingFree)return false;
   acquiring.add(item);
   try{
    for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0)){
@@ -610,7 +612,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(stock()>=count)break;
     }
    };
-   const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,limit).map(v=>v.x);
+   // Existing retry tiers widen the supply shortlist, within the same
+   // action and visit budgets, instead of retrying identical candidates.
+   const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(limit,Math.min(limit*3,Math.ceil(limit*maxMethods/12)))).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),4);
    const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)),r=>supplyScriptCost(r.script),8);
    const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)),r=>supplyScriptCost(r.script),8);
@@ -769,7 +773,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const start=sessionActionCount(session);
   acquiring.add(item);
   try{
-   for(const route of mapSpecimenRoutes(data,item,count,session.current().month||0).slice(0,8)){
+   const mapRoutes=mapSpecimenRoutes(data,item,count,session.current().month||0)
+    .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive))
+    .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
+    .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
+   for(const route of mapRoutes){
     rollback(start);if(budget)break;
     if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
     if(Number(session.current().items[item]||0)>=count)return true;
