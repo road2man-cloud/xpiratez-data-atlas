@@ -865,16 +865,34 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     collect(()=>true);
     if(stock()>=count)return 'supplied';
     if(!earlier)return 'blocked';
-    for(const id of arr(script.researchPositive)){
-     const ok=active(id)||ensure(id,depth+1);
+    // Conjunctive event triggers do not impose an acquisition order.
+    // Use the same bounded choice frontier as ensureEvent and map supply.
+    const mark=sessionActionCount(session);
+    const orders=[...researchOrderVariants(arr(script.researchPositive),Math.max(1,Math.min(4,maxDependencyOrders)))];
+    const plans=orders.map(deps=>({deps,itemsFirst:false}));
+    if(missingScriptItems(script).length)plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
+    const key=choiceKey('specimen-event-gate-order',item,JSON.stringify([route.event,script.script,route.research??null]));
+    const planId=p=>JSON.stringify([p.deps,p.itemsFirst]),ids=plans.map(planId);
+    for(const plan of rankResearchChoices(plans,key,choiceBias,planId)){
+     rollback(mark);if(budget)break;
+     probeChoice(key,planId(plan),ids);
+     const accept=status=>{noteChoice(key,planId(plan),ids,mark);return status;};
+     let ok=!plan.itemsFirst||ensureScriptItems(script,depth);
      collect(()=>true);
-     if(stock()>=count)return 'supplied';
-     if(!ok)return 'blocked';
+     if(stock()>=count)return accept('supplied');
+     for(const id of plan.deps){
+      if(!ok)break;
+      ok=active(id)||ensure(id,depth+1);
+      collect(()=>true);
+      if(stock()>=count)return accept('supplied');
+     }
+     if(!ok)continue;
+     const supplied=ensureScriptItems(script,depth);
+     collect(()=>true);
+     if(stock()>=count)return accept('supplied');
+     if(supplied&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active))return accept('ready');
     }
-    const ok=ensureScriptItems(script,depth);
-    collect(()=>true);
-    if(stock()>=count)return 'supplied';
-    return ok&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active)?'ready':'blocked';
+    rollback(mark);return 'blocked';
    };
    // Rank the full compatible source set before applying saved biases.
    // The replay visit/action limits and combination-depth limit bound work.
