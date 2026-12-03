@@ -494,7 +494,7 @@ export function settleStockResearch({required,active,stockReady,restore,acquireS
  return false;
 }
 
-function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[],partialRank=null}={}){
+function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PACK,newSession=newForwardSession,methodIndex=researchMethodIndex,maxAttempts=700,maxDepth=36,maxMethods=20,maxVisits=2400,maxDependencyOrders=12,preferOpen=[],priorityGoals=[],choiceBias=new Map(),choiceScope='',reserveChoices=false,actionFailureMemo=null,requireAcquiredSpecimens=false,maxExternalUnits=Infinity,avoidActive=[],preferMapLootEvidence=false,stockGoal=null,eventGoals=null,labSupplyGoal=null,preserveStockResearch=[],seedProtectedResearch=[],partialRank=null,allowIndexedRandomManufacture=false}={}){
  const rules=data.researchRules,reverse=methodIndex(rules),session=newSession(data),forwardIndex=makeForwardIndex(data);
  const arr=x=>Array.isArray(x)?x:[],active=id=>session.current().researched.has(id)&&!session.current().disabled.has(id);
  // A closed branch without an indexed reenabler cannot be activated by
@@ -520,10 +520,19 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // This checks the indexed supply model, not in-game impossibility.
  const externalLimit=requireAcquiredSpecimens?0:Number.isFinite(maxExternalUnits)?Math.max(0,Math.floor(maxExternalUnits)):Infinity;
  const externalUsed=()=>externalSpecimenAssumptions(session.history()).reduce((n,x)=>n+x.count,0);
+ const indexedRandomRecipes=supply=>{
+  if(!allowIndexedRandomManufacture)return [];
+  const seen=new Set(arr(supply?.manufacture).map(r=>r.id));
+  return arr(supply?.randomManufacture).filter(r=>{
+   // Match the existing verifier's first recipe for the requested item.
+   if(!r?.id||seen.has(r.id))return false;seen.add(r.id);
+   return Number.isFinite(r.weight)&&r.weight>0&&Number.isFinite(r.weightTotal)&&r.weightTotal>=r.weight&&Number.isSafeInteger(r.quantity)&&r.quantity>0;
+  });
+ };
  const indexedAcquisition=item=>{
   const s=data.itemSupply?.[item];
   return !!(s?.exists&&(specimenPurchase(data,item,1)||arr(s.manufacture).length||
-   arr(s.researchGrants).length||arr(s.eventGrants).length))||
+   arr(s.researchGrants).length||arr(s.eventGrants).length||indexedRandomRecipes(s).length))||
    (session.itemRewards?.()||[]).some(x=>Number(x.items?.[item])>0);
  };
  const samplePossible=(r,id)=>{
@@ -742,11 +751,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     ...fixedRoutes.map(r=>supplyScriptCost(r.script))
    ];
    const eligibleRecipe=recipe=>!arr(recipe.requires).some(permanentlyClosed)&&!Object.entries(recipe.requiredItems||{}).some(([id,q])=>id===item||acquiring.has(id)&&Number(session.current().items[id]||0)<q);
+   const productionRecipes=()=>[...arr(supply.manufacture),...indexedRandomRecipes(supply)].filter(eligibleRecipe);
+   const productionCost=r=>supplyRecipeCost(r)+(r.weight!==undefined?6:0);
    const eligiblePurchase=()=>{const p=specimenPurchase(data,item,Math.max(1,count-stock()));return p&&!arr(p.research).some(permanentlyClosed)?p:null;};
    const finishRank=()=>{
     const p=eligiblePurchase(),w=session.current();
     const purchaseCost=p?supplyGatesCost(p.research)+arr(p.functions).filter(id=>!w.baseFunctions.has(id)).length*100+(Number(p.cost||0)>Number(w.funds||0)?100:0):10000;
-    return Math.min(purchaseCost,...arr(supply.manufacture).filter(eligibleRecipe).map(supplyRecipeCost));
+    return Math.min(purchaseCost,...productionRecipes().map(productionCost));
    };
    const sourceKeys=[
     ...grants.map(x=>JSON.stringify(['research',x.research])),
@@ -812,7 +823,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    ];
    const finish=()=>{
    if(stock()>=count)return true;
-   const recipes=rankSources(arr(supply.manufacture).filter(eligibleRecipe),supplyRecipeCost,6);
+   const recipes=rankSources(productionRecipes(),productionCost,6);
    const purchase=eligiblePurchase();
    const finishOptions=[...recipes.map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id])})),...(purchase?[{kind:'purchase',key:'purchase'}]:[])];
    const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
@@ -832,7 +843,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      }
      rollback(n);continue;
     }
-    const recipe=option.recipe;
+    const recipe=option.recipe,random=recipe.weight!==undefined;
     if(budget||!recipe.id||!Number.isSafeInteger(recipe.quantity)||recipe.quantity<1||
       !Number.isSafeInteger(recipe.cost)||recipe.cost<0)continue;
     const n=sessionActionCount(session);
@@ -848,7 +859,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const materialStates=new Set();
     for(let pass=0;ok&&stock()<count;pass++){
      const needed=Math.ceil((count-stock())/recipe.quantity);
-     if(budget||needed>100||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
+     if(budget||needed>100||random&&needed>1||materials.some(([,q])=>q*needed>1000000)){ok=false;break;}
      const inventory=session.current().items;
      const missing=materials.filter(([id,q])=>Number(inventory[id]||0)<q*needed);
      if(!missing.length)break;
@@ -860,13 +871,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     }
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     const units=Math.ceil((count-stock())/recipe.quantity);
-    if(units<1||units>100||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
+    if(units<1||units>100||random&&units>1||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
     if(ok&&materials.every(([id,q])=>Number(w.items[id]||0)>=q*units)&&arr(recipe.requires).every(active)&&funds<=1000000000){
      if(functions.length||funds)ok=append({type:"externalInputs",items:{},functions,funds,assumption:true,reason:"표본 제조의 기지 기능·자금 가정: "+recipe.id});
-     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units,...(random?{assumeOutcome:true}:{})})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     }
     rollback(n);
    }
