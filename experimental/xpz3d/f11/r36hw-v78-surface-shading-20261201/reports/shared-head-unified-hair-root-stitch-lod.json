@@ -1,0 +1,226 @@
+{
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_STITCH_LOD.glb",
+      "sha": "3b6a2e7ba4710895a25d3712b5542d62ef68ce26",
+      "sourceSha": "1f4f090a60239db2cdfda4f47a4de3e39b948e44",
+      "bytes": 54504,
+      "triangles": 274,
+      "firstPrimitiveVertices": 281
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_STITCH_LOD_CLOTHED.glb",
+      "sha": "305629593451d3439e0e69c7a8bedf58ee497a60",
+      "sourceSha": "970f41ca14c2e7a300b9538b6d600f8b0f3ec479",
+      "bytes": 203936,
+      "triangles": 2114,
+      "firstPrimitiveVertices": 327
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2112_HAIR_ROOT_STITCH_LOD_CLOTHED.glb",
+      "sha": "a141cab8597499403f0965c713f5bcdfa9eb75c4",
+      "sourceSha": "aef907f246df3d7fbd75d4757ceb0cf33e0eb300",
+      "bytes": 201292,
+      "triangles": 2112,
+      "firstPrimitiveVertices": 327
+    }
+  ],
+  "sourceCommit": "6f5003efd9e54165b501c7c804b3a76af138ce13",
+  "method": "Constrained endpoint edge collapse on geometric position groups. Protect both stitched loops, all new scalp patch vertices, face triangles 0..160 and eye triangles 264..275. Require link condition, compatible boundary behavior, no duplicate triangles, face area ratio 0.25..4, original face normal dot >=0.80, no negative normal corners, no new proper crossings and all ten stitched edges incident to two oppositely directed faces. Require eight-view reference IoU >=0.98 (front >=0.99), source IoU >=0.997, zero face-owner loss, max depth delta <=0.035 and <=60 pixels/view with depth delta >0.004. Greedy shortest-edge selection.",
+  "evaluatedDirections": 69,
+  "acceptedCollapses": 1,
+  "rejections": {
+    "projection": 40,
+    "shape": 25,
+    "crossing": 1,
+    "boundary": 2
+  },
+  "removedTriangles": 2,
+  "removedUnusedVertices": 1,
+  "sourceTriangleIndicesRemoved": [
+    223,
+    224
+  ],
+  "sourceVertexMoved": 247,
+  "sourceVertexTarget": 175,
+  "sourceVertexRemoved": 175,
+  "sourcePosition": [
+    -0.006169438362121582,
+    -0.04853157699108124,
+    1.9458129405975342
+  ],
+  "targetPosition": [
+    -0.004815179854631424,
+    -0.06777981668710709,
+    1.9445006847381592
+  ],
+  "displacement": 0.019340392005883406,
+  "sourceFacesChanged": [
+    222,
+    225,
+    227
+  ],
+  "retainedSourceUV": [
+    0.12637582421302795,
+    0.5710932016372681
+  ],
+  "rejectedTargetUV": [
+    0.12693127989768982,
+    0.5716314315795898
+  ],
+  "rejectedTargetUVAreaRatios": [
+    1.2017433547565062,
+    2,
+    2
+  ],
+  "retainedNormalFaceDots": [
+    0.8329277252556959,
+    0.9369894012229587,
+    0.9456579858125844
+  ],
+  "retainedNonPositionAttributesUnchanged": true,
+  "sourceAndTargetWeightsIdentical": true,
+  "retainedStitchedGeometricEdges": 10,
+  "retainedStitchedLoops": 2,
+  "sourceLoopVertexIndices": [
+    [
+      255,
+      256,
+      265,
+      266,
+      257
+    ],
+    [
+      252,
+      253,
+      259,
+      260,
+      254
+    ]
+  ],
+  "resultLoopVertexIndices": [
+    [
+      254,
+      255,
+      264,
+      265,
+      256
+    ],
+    [
+      251,
+      252,
+      258,
+      259,
+      253
+    ]
+  ],
+  "initialCrossings": 0,
+  "remainingCrossings": 0,
+  "crossingMethod": "Incremental proper noncoplanar intersection checks on changed surviving faces against all surviving faces, with shared-position adjacency and boundary/coplanar contacts excluded; unchanged pairs inherit source result.",
+  "projectionReference": "HAIR_CONTACT_FIT",
+  "projectionReferenceSha": "84023d14ddc9da246d4c69102cda439a69fdb6f1",
+  "projectionSource": "HAIR_ROOT_STITCH",
+  "projectionPixelsPerModelUnit": 400,
+  "projectionGrid": [
+    256,
+    256
+  ],
+  "projection": [
+    {
+      "yaw": 0,
+      "elevation": 0,
+      "referenceIoU": 0.9924861514835738,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0.009254706180279015,
+      "depthChanged": 7
+    },
+    {
+      "yaw": -45,
+      "elevation": 0,
+      "referenceIoU": 0.9800814281240213,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0.0024230926929629804,
+      "depthChanged": 0
+    },
+    {
+      "yaw": 45,
+      "elevation": 0,
+      "referenceIoU": 0.9983134562100952,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0,
+      "depthChanged": 0
+    },
+    {
+      "yaw": 90,
+      "elevation": 0,
+      "referenceIoU": 0.9804197878810353,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0,
+      "depthChanged": 0
+    },
+    {
+      "yaw": -90,
+      "elevation": 0,
+      "referenceIoU": 0.9804197878810353,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0.0019909914919138717,
+      "depthChanged": 0
+    },
+    {
+      "yaw": 0,
+      "elevation": 30,
+      "referenceIoU": 0.9920753775115437,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0.004181830141485543,
+      "depthChanged": 1
+    },
+    {
+      "yaw": 0,
+      "elevation": -30,
+      "referenceIoU": 0.9812407437880534,
+      "stitchIoU": 0.9998330736701536,
+      "faceLost": 0,
+      "depthMax": 0.00648115800077087,
+      "depthChanged": 1
+    },
+    {
+      "yaw": 180,
+      "elevation": 0,
+      "referenceIoU": 0.9924861514835738,
+      "stitchIoU": 1,
+      "faceLost": 0,
+      "depthMax": 0,
+      "depthChanged": 0
+    }
+  ],
+  "minimumReferenceIoU": 0.9800814281240213,
+  "minimumStitchIoU": 0.9998330736701536,
+  "skinJointCount": 63,
+  "matchedSourceHeadRecordsInEachBody": 282,
+  "unchangedHandTrianglesEach": 80,
+  "unchangedGarmentTriangles": {
+    "V25": 1760,
+    "V27": 1758
+  },
+  "binaryBytesReducedEach": 80,
+  "preferredReplacement": false,
+  "preferredModel": "HAIR_PATCH_BALANCED",
+  "remainingV27TrianglesOverBudget": 12,
+  "fullBodyCrossingsTested": false,
+  "texturedRenderTestedForThisVariant": false,
+  "animationTested": false,
+  "nativeS2Tested": false,
+  "limitations": [
+    "Only one accepted collapse removes two triangles; the remaining twelve excess triangles are unresolved. The greedy search does not prove no further valid simplification exists.",
+    "Geometric stitching retains separate attribute records. Whole-head watertightness is not demonstrated.",
+    "The GLB container grows slightly due to provenance JSON despite the 80-byte smaller binary payload. No file-size reduction claim.",
+    "The moved hair vertex retains UV and normal attributes; localized appearance/stretch needs actual textured render. Face geometry and visible face owners are unchanged in eight projections.",
+    "No native S2, animation or full-body test. Experimental only."
+  ]
+}
