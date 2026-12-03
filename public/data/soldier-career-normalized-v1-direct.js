@@ -108344,9 +108344,9 @@ export const directCareerRows = {
         "baseActions": 688,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X_KNIGHT_60",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_KNIGHT_60",
@@ -108359,9 +108359,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ZAN_01": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_ZAN_01",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_ZAN_01",
@@ -108615,8 +108615,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
             "errors": [
@@ -108652,9 +108652,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CAPTAINS_RANK_03": {
-            "tries": 4,
-            "lastBase": 687,
-            "stateTries": 2,
+            "tries": 5,
+            "lastBase": 688,
+            "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -108677,10 +108677,10 @@ export const directCareerRows = {
             "affectedCount": 18
           },
           "STR_CAPTAINS_RANK_04": {
-            "tries": 2,
-            "lastBase": 575,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+            "reason": "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
@@ -108690,11 +108690,19 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
               "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04"
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_150_JACK",
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_200_JACK",
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "지도 근거 없는 표본 확보 제외: STR_TROPHY_GAMBLER"
             ],
             "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 5
           },
           "STR_CAPTAINS_RANK_06": {
             "tries": 2,
@@ -109010,8 +109018,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DUMBASS_MINOTAUR_DEFEATED": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_DUMBASS_MINOTAUR_DEFEATED",
             "errors": [
@@ -109055,9 +109063,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_053": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
@@ -109470,9 +109478,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_KEYCARD_YELLOW",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -109502,8 +109510,8 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MAIDEN_VICTIM",
             "errors": [
@@ -109527,8 +109535,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_BODYGUARD": {
-            "tries": 8,
-            "lastBase": 687,
+            "tries": 9,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -109550,18 +109558,18 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS\",\"research\":\"STR_WASTELAND_PRIESTESS\"",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS_ACCEL\",\"research\":\"STR_WASTELAND_PRIE",
               "실행 가능한 획득 대안 미해결: STR_LIZARDMAN_STATUE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
-              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
+              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS"
             ],
             "accepted": false,
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 33
+            "affectedCount": 40
           },
           "STR_MARSEC_MARINE": {
             "tries": 2,
@@ -109617,8 +109625,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MARSEC_TROOPER",
             "errors": [
@@ -109646,8 +109654,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MEGAPOL_DETECTIVE": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MEGAPOL_DETECTIVE",
             "errors": [
@@ -109744,9 +109752,9 @@ export const directCareerRows = {
             "affectedCount": 22
           },
           "STR_MUTON_SOLDIER": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -109872,8 +109880,8 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_NAZI_STORMTROOPER": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_NAZI_STORMTROOPER",
             "errors": [
@@ -109946,8 +109954,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_OSIRON_LAD": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_OSIRON_LAD",
             "errors": [
@@ -110420,11 +110428,21 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_RET_PEON": {
-            "tries": 1,
-            "lastBase": 527,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_HYBRID_PATH",
-            "accepted": false
+            "reason": "지도 근거 없는 표본 확보 제외: STR_RET_PEON",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_PEON",
+              "지도 근거 없는 표본 확보 제외: STR_RET_PEON",
+              "지도 근거 없는 표본 확보 제외: STR_CODE_GOVT_RET"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 2
           },
           "STR_RET_SECTOGRE": {
             "tries": 2,
@@ -110446,18 +110464,58 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_RET_SIREN": {
-            "tries": 1,
-            "lastBase": 527,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
-            "accepted": false
+            "reason": "지도 근거 없는 표본 확보 제외: STR_RET_SIREN",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "실행 가능한 획득 대안 미해결: STR_RET_SIREN_BANDIT",
+              "실행 가능한 획득 대안 미해결: STR_RET_SIREN",
+              "지도 근거 없는 표본 확보 제외: STR_RET_SIREN",
+              "지도 근거 없는 표본 확보 제외: STR_RET_SIREN_BANDIT",
+              "지도 근거 없는 표본 확보 제외: STR_RET_SECTOGRE",
+              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
+              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL",
+              "지도 근거 없는 표본 확보 제외: STR_CODE_GOVT_RET"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_RET_SIREN_BANDIT": {
-            "tries": 1,
-            "lastBase": 527,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
-            "accepted": false
+            "reason": "지도 근거 없는 표본 확보 제외: STR_RET_SIREN_BANDIT",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "실행 가능한 획득 대안 미해결: STR_RET_SIREN_BANDIT",
+              "지도 근거 없는 표본 확보 제외: STR_RET_SIREN_BANDIT",
+              "지도 근거 없는 표본 확보 제외: STR_RET_SECTOGRE",
+              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
+              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL",
+              "지도 근거 없는 표본 확보 제외: STR_CODE_GOVT_RET"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_SECTOID_ENGINEER": {
             "tries": 3,
@@ -110609,8 +110667,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_SKYFORGE_BOOK": {
-            "tries": 2,
-            "lastBase": 687,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SKYFORGE_BOOK",
             "errors": [
@@ -110730,8 +110788,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_TECHNOCRACY_MEK_LEADER": {
-            "tries": 2,
-            "lastBase": 687,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TECHNOCRACY_MEK_LEADER",
             "errors": [
@@ -110752,8 +110810,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_TINKERING": {
-            "tries": 5,
-            "lastBase": 687,
+            "tries": 6,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
@@ -110817,9 +110875,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_WIZ_081",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_WIZ_081",
@@ -110871,9 +110929,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_AERODYNAMICS": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -110888,7 +110946,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 30
+            "affectedCount": 32
           },
           "STR_ALCHEMY": {
             "tries": 1,
@@ -110962,9 +111020,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CONTACT_SHIP_JUNKYARD": {
-            "tries": 15,
+            "tries": 16,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -111008,9 +111066,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "STR_CRAFT_MISSILES_BASIC": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SIDEWINDER_MISSILES",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
@@ -111070,11 +111128,19 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_FIREFOX_TRANSPORT": {
-            "tries": 1,
-            "lastBase": 541,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "폐쇄 연구 재활성화·획득 경로 미해결: STR_NEKOMIMI_NETWORK",
-            "accepted": false
+            "reason": "현 캠페인에서 복구 불가능한 선행 연구: STR_NEKOMIMI_NETWORK",
+            "errors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_NEKOMIMI_NETWORK",
+              "실행 가능한 획득 대안 미해결: STR_FIREFOX_TRANSPORT"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_FLYING_ARMORS": {
             "tries": 1,
@@ -111156,9 +111222,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_HULL_REINFORCEMENT": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -111174,7 +111240,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 26
+            "affectedCount": 27
           },
           "STR_KEVLAR_ARMOR": {
             "tries": 1,
@@ -111191,9 +111257,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -111362,9 +111428,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_NECROPLANE_PARTS_RECYCLING": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
@@ -111377,7 +111443,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 43
+            "affectedCount": 50
           },
           "STR_NEKOMIMI_NETWORK": {
             "tries": 1,
@@ -111401,31 +111467,37 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_PBA_TRAINING": {
-            "tries": 2,
-            "lastBase": 640,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "externalInputs: forbidden-new-action:externalInputs",
+            "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
-              "실행 가능한 획득 대안 미해결: STR_PBA_TRAINING"
+              "실행 가능한 획득 대안 미해결: STR_PBA_TRAINING",
+              "기지 기능 확보 미해결: WORKS"
             ],
             "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 8
+            "affectedCount": 12
           },
           "STR_PERSONAL_ARMOR_STUDY": {
-            "tries": 2,
-            "lastBase": 641,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
-            "reason": "externalInputs: forbidden-new-action:externalInputs",
+            "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
               "실행 가능한 획득 대안 미해결: STR_TINKERING",
-              "실행 가능한 획득 대안 미해결: STR_PERSONAL_ARMOR_STUDY"
+              "실행 가능한 획득 대안 미해결: STR_PERSONAL_ARMOR_STUDY",
+              "기지 기능 확보 미해결: WORKS"
             ],
             "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 8
+            "affectedCount": 9
           },
           "STR_PHARMACOLOGY": {
             "tries": 2,
@@ -111618,8 +111690,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_SPACE_MISSIONS": {
-            "tries": 2,
-            "lastBase": 687,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -111636,20 +111708,39 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_SWORDFISH_INTERCEPTOR",
               "실행 가능한 획득 대안 미해결: STR_SPACE_MISSIONS_PREQ",
               "실행 가능한 획득 대안 미해결: STR_SPACE_MISSIONS",
+              "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS",
+              "미해결/순환/탐색 한도: STR_NECROPLANE_PARTS"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "research",
+            "affectedCount": 2
+          },
+          "STR_SWORDFISH_INTERCEPTOR": {
+            "tries": 2,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
+              "미해결/순환/탐색 한도: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS",
+              "실행 가능한 획득 대안 미해결: STR_HULL_REINFORCEMENT",
+              "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
+              "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE",
+              "실행 가능한 획득 대안 미해결: STR_SWORDFISH_INTERCEPTOR",
               "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS"
             ],
             "accepted": false,
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 1
-          },
-          "STR_SWORDFISH_INTERCEPTOR": {
-            "tries": 1,
-            "lastBase": 547,
-            "stateTries": 1,
-            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
-            "accepted": false
+            "affectedCount": 4
           },
           "STR_TEC_002": {
             "tries": 1,
@@ -111696,9 +111787,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_BASIC_INTERCEPTOR": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -111721,9 +111812,9 @@ export const directCareerRows = {
             "affectedCount": 24
           },
           "STR_BOUNTY_HUNTING_PRIZE_SAYA": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
@@ -111736,9 +111827,9 @@ export const directCareerRows = {
             "affectedCount": 72
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -111795,9 +111886,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -111860,9 +111951,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NECROPLANE_PARTS": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
@@ -111875,7 +111966,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 47
+            "affectedCount": 54
           },
           "STR_CONTACT_DEALERS": {
             "tries": 3,
@@ -112070,13 +112161,19 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_FORTUNA": {
-            "tries": 1,
-            "lastBase": 555,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "현 캠페인에서 복구 불가능한 선행 연구: STR_CODEX_GRAY",
+            "errors": [
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_CODEX_GRAY",
+              "실행 가능한 획득 대안 미해결: STR_FORTUNA"
+            ],
             "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_BATTLE_RIFLE": {
             "tries": 1,
@@ -112115,9 +112212,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_ETHEREAL_COMMANDER",
@@ -112161,9 +112258,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -112193,9 +112290,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -112289,9 +112386,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_PIRATE_AIRFORCE": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -112331,9 +112428,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
@@ -112368,9 +112465,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT_LOKNAR": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
@@ -112423,9 +112520,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_177": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TEC_001",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
@@ -112457,7 +112554,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "STR_BOUNTY_HUNTING_PRIZE_SILENCED_PISTOL": {
             "tries": 1,
@@ -112469,9 +112566,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TEC_001",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
@@ -112506,9 +112603,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_THE_MARTIAN_SOLUTION": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -112563,8 +112660,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CHILLER_ARMOR": {
-            "tries": 3,
-            "lastBase": 687,
+            "tries": 4,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
@@ -112598,8 +112695,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_EXOSUITS": {
-            "tries": 4,
-            "lastBase": 687,
+            "tries": 5,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
@@ -112607,6 +112704,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_PBA_TRAINING",
               "실행 가능한 획득 대안 미해결: STR_TINKERING",
               "실행 가능한 획득 대안 미해결: STR_CHILLER_ARMOR",
+              "미해결/순환/탐색 한도: STR_TINKERING",
               "실행 가능한 획득 대안 미해결: STR_PERSONAL_ARMOR_STUDY",
               "실행 가능한 획득 대안 미해결: STR_EXOSUITS",
               "기지 기능 확보 미해결: WORKS"
@@ -112645,9 +112743,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SUIT_HUMAN": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_POWER_SOURCE_TWEAKING",
@@ -112691,9 +112789,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACESHIP_COOLING": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "기지 기능 확보 미해결: WORKS",
             "errors": [
               "externalInputs: forbidden-new-action:externalInputs",
@@ -112745,9 +112843,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TIGERSHARK_INTERCEPTOR": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -112855,9 +112953,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -112889,7 +112987,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "STR_DREAM_SEED": {
             "tries": 1,
@@ -112910,9 +113008,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
@@ -112953,9 +113051,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_GDX_LAB_BLUEPRINT",
@@ -112990,9 +113088,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CRAFT_MISSILES": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
@@ -113035,9 +113133,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_INTERROGATION": {
-            "tries": 10,
+            "tries": 11,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -113069,11 +113167,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_SPACE_MISSIONS_PREQ": {
-            "tries": 2,
-            "lastBase": 687,
+            "tries": 3,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -113095,7 +113193,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_DOOM_IMP_TERRORIST": {
             "tries": 1,
@@ -113155,9 +113253,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_NECROPLANE_PARTS": {
-            "tries": 9,
+            "tries": 10,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_NECROPLANE_PARTS",
             "errors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
@@ -113191,9 +113289,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_PUSSY_UP": {
-            "tries": 8,
+            "tries": 9,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP"
@@ -113205,9 +113303,9 @@ export const directCareerRows = {
             "affectedCount": 59
           },
           "STR_CAPTAIN_UNCLASSED": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -113280,9 +113378,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
             "errors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -113309,9 +113407,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SAKURA_BLUEPRINTS",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
@@ -113365,9 +113463,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_SAKURA_BLUEPRINTS",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
@@ -113447,9 +113545,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_UNCLASSED_UP": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -113472,9 +113570,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MAGICAL_GIRL": {
-            "tries": 13,
+            "tries": 14,
             "lastBase": 688,
-            "stateTries": 1,
+            "stateTries": 2,
             "reason": "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
             "errors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -113609,9 +113707,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_MUTON_SOLDIER": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
@@ -113637,9 +113735,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_THIEF": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -115401,9 +115499,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CAPTAIN_PRIEST": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -115770,9 +115868,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CAPTAIN_DUMBLAZY_UP": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -115894,9 +115992,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAIN_DUMBLAZY": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
@@ -116325,9 +116423,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_POWER_SOURCE_TWEAKING": {
-            "tries": 4,
+            "tries": 5,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -116561,8 +116659,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_CHURCH_LEADER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -116587,9 +116685,9 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS\",\"research\":\"STR_WASTELAND_PRIESTESS\"",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS_ACCEL\",\"research\":\"STR_WASTELAND_PRIE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -116682,8 +116780,8 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_GUILD_SHIP_OFFICER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SHIP_OFFICER ×1",
             "errors": [
@@ -116693,11 +116791,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_GUILD_SPACE_TECH": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SPACE_TECH ×1",
             "errors": [
@@ -116707,11 +116805,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_GUILD_SPACEMAN": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_SPACEMAN ×1",
             "errors": [
@@ -116721,11 +116819,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_GUILD_TEAM_LEADER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GUILD_TEAM_LEADER ×1",
             "errors": [
@@ -116735,11 +116833,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_MARSEC_TROOPER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MARSEC_TROOPER ×1",
             "errors": [
@@ -116749,11 +116847,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_MUTON_LEADER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MUTON_LEADER ×1",
             "errors": [
@@ -116763,11 +116861,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_OSIRON_LAD": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_OSIRON_LAD ×1",
             "errors": [
@@ -116777,12 +116875,12 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "STR_CIVILIZATION": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -116807,8 +116905,8 @@ export const directCareerRows = {
             "affectedCount": 20
           },
           "stock:STR_SECTOID_LEADER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -116833,9 +116931,9 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
               "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
               "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS\",\"research\":\"STR_WASTELAND_PRIESTESS\"",
-              "STR_WASTELAND_PRIESTESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":687,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":687,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS_ACCEL\",\"research\":\"STR_WASTELAND_PRIE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS"
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -116844,9 +116942,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SCHOOLING_2_B": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 688,
-            "stateTries": 2,
+            "stateTries": 3,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
@@ -116870,8 +116968,8 @@ export const directCareerRows = {
             "affectedCount": 21
           },
           "stock:STR_SECTOID_SOLDIER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_SECTOID_SOLDIER ×1",
             "errors": [
@@ -116881,11 +116979,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_MEGAPOL_DETECTIVE": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_MEGAPOL_DETECTIVE ×1",
             "errors": [
@@ -116895,11 +116993,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_NAZI_STORMTROOPER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_NAZI_STORMTROOPER ×1",
             "errors": [
@@ -116909,11 +117007,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "stock:STR_GOVT_ROGUE_COLONEL": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_GOVT_ROGUE_COLONEL ×1",
             "errors": [
@@ -116923,11 +117021,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "stock:STR_SPARTAN_CAPTAIN": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_SPARTAN_CAPTAIN ×1",
             "errors": [
@@ -116937,11 +117035,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "stock:STR_ETHEREAL_COMMANDER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_ETHEREAL_COMMANDER ×1",
             "errors": [
@@ -116951,11 +117049,11 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "stock:STR_NAZI_SOLDIER": {
-            "tries": 1,
-            "lastBase": 687,
+            "tries": 2,
+            "lastBase": 688,
             "stateTries": 1,
             "reason": "필요 실물 확보 미해결: STR_NAZI_SOLDIER ×1",
             "errors": [
@@ -116965,7 +117063,7 @@ export const directCareerRows = {
             "targetResolved": false,
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_EMANCIPATION": {
             "tries": 2,
@@ -117023,6 +117121,134 @@ export const directCareerRows = {
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 17
+          },
+          "stock:STR_NAZI_SS": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "필요 실물 확보 미해결: STR_NAZI_SS ×1",
+              "지도 근거 없는 표본 확보 제외: STR_BOUNTY_HUNTING_PRIZE_SAYA"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 3
+          },
+          "stock:STR_BANDIT_PMC": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_BANDIT_PMC ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_BANDIT_PMC ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
+          },
+          "stock:STR_SPARTAN_RIFLEMAN": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_SPARTAN_RIFLEMAN ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_SPARTAN_RIFLEMAN ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
+          },
+          "stock:STR_SPARTAN_SCOUT": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_SPARTAN_SCOUT ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_SPARTAN_SCOUT ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
+          },
+          "stock:STR_HUMAN_SOLDIER_COMMANDO": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_HUMAN_SOLDIER_COMMANDO ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_HUMAN_SOLDIER_COMMANDO ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
+          },
+          "stock:STR_UBER_BELTER": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_UBER_BELTER ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_UBER_BELTER ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
+          },
+          "stock:STR_BUGEYE_VICTIM": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_BUGEYE_VICTIM ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_BUGEYE_VICTIM ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 1
+          },
+          "stock:STR_EXPERIMENT_VICTIM": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_EXPERIMENT_VICTIM ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_EXPERIMENT_VICTIM ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 1
+          },
+          "stock:STR_RET_SIREN_BANDIT": {
+            "tries": 1,
+            "lastBase": 688,
+            "stateTries": 1,
+            "reason": "필요 실물 확보 미해결: STR_RET_SIREN_BANDIT ×1",
+            "errors": [
+              "필요 실물 확보 미해결: STR_RET_SIREN_BANDIT ×1"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 2
           }
         }
       }
