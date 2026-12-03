@@ -1,0 +1,173 @@
+{
+  "sourceCommit": "cc7433c2ddd2bc3d2280ff88e32feb703c7e89af",
+  "outputs": [
+    {
+      "name": "F11_SHARED_HEAD_V78_UNIFIED_HAIR_ROOT_STITCH_RUNTIME.glb",
+      "sha": "5715434520353f5ba076ea180e77d86e6f82af27",
+      "sourceSha": "3b6a2e7ba4710895a25d3712b5542d62ef68ce26",
+      "sourceBytes": 54504,
+      "bytes": 50924,
+      "triangles": 274,
+      "exactPairs": 132,
+      "crossPrimitivePairs": 0
+    },
+    {
+      "name": "F11_V25_V78_UNIFIED_HAIR_ROOT_STITCH_RUNTIME_CLOTHED.glb",
+      "sha": "61b2ac303d9faa904d8cbda0146aa7a4c3648280",
+      "sourceSha": "305629593451d3439e0e69c7a8bedf58ee497a60",
+      "sourceBytes": 203936,
+      "bytes": 197784,
+      "triangles": 2114,
+      "exactPairs": 468,
+      "crossPrimitivePairs": 44
+    },
+    {
+      "name": "F11_V27_V78_UNIFIED_LOD2112_HAIR_ROOT_STITCH_RUNTIME_CLOTHED.glb",
+      "sha": "5848d914bb30bf71a61a6a74bc942960ab313f17",
+      "sourceSha": "a141cab8597499403f0965c713f5bcdfa9eb75c4",
+      "sourceBytes": 201292,
+      "bytes": 197508,
+      "triangles": 2112,
+      "exactPairs": 468,
+      "crossPrimitivePairs": 44
+    }
+  ],
+  "bytesSaved": 13516,
+  "method": "Preserve source STITCH_LOD GLBs and their historical extras; runtime copies prune only selected archival top-level extras, retaining standard glTF data and BIN chunks. No geometry change.",
+  "binaryChunksIdentical": true,
+  "geometryChanged": false,
+  "remainingV27TrianglesOverBudget": 12,
+  "properHeadCrossings": 0,
+  "crossingsInheritedFromSource": true,
+  "retainedStitchedEdges": 10,
+  "retainedLoops": 2,
+  "skinJoints": 63,
+  "retopology": {
+    "evaluated": 30,
+    "accepted": 0,
+    "rejected": {
+      "shape": 27,
+      "projection": 2,
+      "cross": 1
+    }
+  },
+  "poseTest": {
+    "method": "Prior CPU linear blend skinning with actual node hierarchy and inverse bind matrices, synthetic local rotations and exact-position vertex pair comparisons.",
+    "poses": [
+      [
+        "default",
+        []
+      ],
+      [
+        "head_yaw_left_45",
+        [
+          [
+            12,
+            2,
+            45
+          ]
+        ]
+      ],
+      [
+        "head_yaw_right_45",
+        [
+          [
+            12,
+            2,
+            -45
+          ]
+        ]
+      ],
+      [
+        "head_pitch_30",
+        [
+          [
+            12,
+            0,
+            30
+          ]
+        ]
+      ],
+      [
+        "head_pitch_minus30",
+        [
+          [
+            12,
+            0,
+            -30
+          ]
+        ]
+      ],
+      [
+        "neck_roll_25",
+        [
+          [
+            7,
+            1,
+            25
+          ]
+        ]
+      ],
+      [
+        "neck_head_combined",
+        [
+          [
+            7,
+            0,
+            20
+          ],
+          [
+            12,
+            2,
+            35
+          ]
+        ]
+      ],
+      [
+        "chest_neck_head_combined",
+        [
+          [
+            4,
+            1,
+            20
+          ],
+          [
+            7,
+            2,
+            -25
+          ],
+          [
+            12,
+            0,
+            30
+          ]
+        ]
+      ]
+    ],
+    "maxGap": 0,
+    "openedPairs": 0,
+    "threshold": 0.000001,
+    "v25DefaultDisplacement": 0.5904646959618781,
+    "v25DifferingJointRotations": [
+      2,
+      3,
+      10,
+      11,
+      13,
+      14,
+      18,
+      20,
+      24,
+      26
+    ],
+    "inverseBindMatricesMatchV27": true
+  },
+  "preferredModel": "HAIR_PATCH_BALANCED",
+  "limitations": [
+    "Measurements from prior production session; not repeated.",
+    "12 excess triangles remain.",
+    "Exact-position pair tests do not establish full-body collision, visual deformation or native S2 compatibility.",
+    "Custom extras consumer compatibility untested; originals retained.",
+    "No new textured rendering."
+  ]
+}
