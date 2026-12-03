@@ -1,4 +1,4 @@
-import {pendingFreeOutcomes,eventTriggerState} from './event-chronology.js';
+import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
@@ -543,7 +543,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const c=script?.otherConditions||{},min=c.minDifficulty==null?0:Number(c.minDifficulty),max=c.maxDifficulty==null?4:Number(c.maxDifficulty);
   return Number.isInteger(min)&&Number.isInteger(max)&&!allowedDifficulties.some(n=>n>=min&&n<=max);
  };
- const impossibleEvent=script=>difficultyImpossible(script)||earliestSpecimenEventMonth(script,session.current().month||0)===null||arr(script.researchPositive).some(permanentlyClosed)||arr(script.researchNegative).some(permanentlyActive);
+ const impossibleEvent=(script,event)=>incompatibleEventStart(session.current(),script,event)||difficultyImpossible(script)||earliestSpecimenEventMonth(script,session.current().month||0)===null||arr(script.researchPositive).some(permanentlyClosed)||arr(script.researchNegative).some(permanentlyActive);
  const visiting=new Set(),errors=[],future=new Set(preferOpen),demand=new Map(),laterGoals=new Set(arr(priorityGoals));
  // This checks the indexed supply model, not in-game impossibility.
  const externalLimit=requireAcquiredSpecimens?0:Number.isFinite(maxExternalUnits)?Math.max(0,Math.floor(maxExternalUnits)):Infinity;
@@ -626,13 +626,15 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  }
  function ensureEvent(event,depth=0){
   if(generated(event))return true;
+  // Do not spend any replay/seed budget on a different starting selection.
+  if(incompatibleStartEvent(session.current(),event)){record('캠페인 시작 선택과 양립 불가: '+event);return false;}
   if(!event||budget||depth>maxDepth||eventVisiting.size>=Math.min(24,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
    record('선행 이벤트 순환 또는 탐색 한도: '+event);return false;
   }
   if(visits>=maxVisits){budget=true;return false;}visits++;
   const start=sessionActionCount(session);
   if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
-  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!difficultyImpossible(x.script)&&!arr(x.script.researchPositive).some(permanentlyClosed)&&!arr(x.script.researchNegative).some(permanentlyActive)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
+  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!impossibleEvent(x.script,event)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
   const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
   if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
   const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
@@ -704,7 +706,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])
    for(const source of arr(map?.[id]))for(const script of arr(source.scripts)){
-    if(script.executionOdds===0||impossibleEvent(script)||circularGates(script.researchPositive))continue;
+    if(script.executionOdds===0||impossibleEvent(script,source.event)||circularGates(script.researchPositive))continue;
     best=Math.min(best,4+cost(script.researchPositive)+arr(script.researchNegative).filter(active).length*40);
    }
   return Math.min(1000,best);
@@ -784,8 +786,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // action and visit budgets, instead of retrying identical candidates.
    const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(limit,Math.min(limit*3,Math.ceil(limit*maxMethods/12)))).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),Math.max(4,Math.min(16,Math.ceil(maxMethods/2))));
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),Math.max(8,Math.min(24,maxMethods)));
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
@@ -1099,7 +1101,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     // event scripts and submit the actual eligible action to the engine.
     const sources=arr((data.eventResearchSources||data.researchEventSources)?.[source]);
     const now=session.current().month||0;
-    const routes=sources.flatMap(s=>arr(s.scripts).filter(script=>script.script&&!impossibleEvent(script)&&!circularGates(script.researchPositive)).map(script=>({
+    const routes=sources.flatMap(s=>arr(s.scripts).filter(script=>script.script&&!impossibleEvent(script,s.event)&&!circularGates(script.researchPositive)).map(script=>({
      event:s.event,script,month:earliestSpecimenEventMonth(script,now),
      cost:arr(script.researchPositive).filter(id=>!active(id)).length*10+arr(script.researchNegative).filter(active).length*100
     }))).filter(x=>x.month!==null).sort((a,b)=>a.cost-b.cost||a.month-b.month).slice(0,Math.max(4,Math.min(24,maxMethods)));
@@ -1141,7 +1143,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,guard:m.guard,rank:m.kind==="lookup"?2:4});
   for(const [kind,map] of [["event",data.eventResearchSources||data.researchEventSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
-   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success"||impossibleEvent(script)||circularGates(script.researchPositive))continue;
+   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success"||impossibleEvent(script,s.event)||circularGates(script.researchPositive))continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
   const estimates=new Map();
@@ -1162,7 +1164,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     score=Math.min(score,sourceCost+(m.guard&&!active(m.guard)?3:0)+(m.kind==="lookup"?1:3));
    }
    for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])for(const source of arr(map?.[topic]))for(const script of arr(source.scripts)){
-    if(script.executionOdds===0||impossibleEvent(script)||arr(script.researchNegative).some(active))continue;
+    if(script.executionOdds===0||impossibleEvent(script,source.event)||arr(script.researchNegative).some(active))continue;
     score=Math.min(score,4+missing(script.researchPositive)+Math.min(5,Math.max(0,(Number(script.firstMonth)||0)-(w.month||0))));
    }
    if(w.disabled.has(topic))score+=incoming.some(x=>x.kind==="reenable")?6:30;

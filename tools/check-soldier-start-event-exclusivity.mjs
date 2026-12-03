@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {decodeOriginReport} from './origin-report-codec.mjs';
 import {replayOriginWitness} from '../public/soldiers/modern/origin-witness.js';
-import {eventScriptVerdict} from '../public/soldiers/modern/event-chronology.js';
+import {eventScriptVerdict,incompatibleStartEvent,incompatibleEventStart} from '../public/soldiers/modern/event-chronology.js';
 import {createFoundationResearchPlanner} from '../public/soldiers/modern/foundation-research-planner.js';
 const data=JSON.parse(fs.readFileSync('public/data/soldiers-modern-index.json'));
 const catalog=JSON.parse(fs.readFileSync('public/data/soldier-source-catalog.json'));
@@ -39,6 +39,13 @@ const unknown=eventScriptVerdict({eventId:egypt.event,firstMonth:0,lastMonth:0,
   mode:'weighted',monthWeights:[{month:0,weight:1,totalWeight:1}]},
   {researched:new Set(),disabled:new Set(),month:0,generatedEvents:null});
 assert(unknown.kind==='conditional'&&unknown.unknown.some(x=>x.includes('시작 선택 이력 미확인')));
+const nigeria={generatedEvents:{STR_START_COUNTRY_NIGERIA_EVENT:1}};
+assert(incompatibleStartEvent(nigeria,'STR_START_COUNTRY_UK_EVENT'));
+assert(!incompatibleStartEvent(nigeria,'STR_START_COUNTRY_NIGERIA_EVENT'));
+assert(!incompatibleStartEvent(nigeria,'STR_START_LOCATION_ARCTIC_EVENT'));
+assert(!incompatibleStartEvent({generatedEvents:null},'STR_START_COUNTRY_UK_EVENT'));
+assert(incompatibleEventStart(nigeria,{mode:'oneTimeSequential',oneTimeEarlier:['STR_START_COUNTRY_UK_EVENT']},'E'));
+assert(!incompatibleEventStart(nigeria,{mode:'oneTimeSequential',oneTimeEarlier:['STR_START_COUNTRY_NIGERIA_EVENT']},'E'));
 const planner=createFoundationResearchPlanner(data,{maxAttempts:260,maxDepth:38,maxSteps:430,collectFailures:true});
 const trial=planner.ensure(['STR_PSI_COMMUNION']);
 assert(!trial.ok);

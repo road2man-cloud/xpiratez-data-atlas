@@ -94,6 +94,7 @@ jobs:
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
           const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes}=await import('./public/soldiers/modern/specimen-supply.js');
+          const {incompatibleStartEvent,incompatibleEventStart}=await import('./public/soldiers/modern/event-chronology.js');
           const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
           const modern=await loadRuntime('../../data/soldiers-modern-index.json');
           const catalog=await (await fetch('../../data/soldier-source-catalog.json')).json();
@@ -188,7 +189,8 @@ jobs:
           const relevantItems=new Set(future.filter(id=>data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id));
           const sharedResearch=new Set(),relevantEvents=new Set(),eventSources=new Map();
           const generated=(w,id)=>Number(w.generatedEvents?.[id]||0)>0;
-          const eventExists=id=>{if(!eventSources.has(id))eventSources.set(id,indexedOccurrenceRoutes(data,id).some(x=>x.script.executionOdds!==0));return eventSources.get(id);};
+          const eventRoutes=id=>{if(!eventSources.has(id))eventSources.set(id,indexedOccurrenceRoutes(data,id));return eventSources.get(id);};
+          const eventExists=(w,id)=>!incompatibleStartEvent(w,id)&&eventRoutes(id).some(x=>x.script.executionOdds!==0&&!incompatibleEventStart(w,x.script,id));
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
@@ -243,7 +245,7 @@ jobs:
             const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id));
             const add=(owner,id,stock,count=1,event=false)=>{
               if(event){
-                if(generated(w,id)||!eventExists(id))return;
+                if(generated(w,id)||!eventExists(w,id))return;
                 relevantEvents.add(id);
               }else if(stock){
                 if(!data.itemSupply?.[id]?.exists||Number(w.items?.[id]||0)>=count)return;
@@ -325,7 +327,7 @@ jobs:
                   if(purchase&&!(purchase.research||[]).some(closed))for(const dep of purchase.research)research(dep);
                   for(const grant of supply.researchGrants||[])research(grant.research);
                   for(const grant of supply.eventGrants||[]){
-                    if(typeof grant.event==='string'&&!generated(w,grant.event)&&eventExists(grant.event))
+                    if(typeof grant.event==='string'&&!generated(w,grant.event)&&eventExists(w,grant.event))
                       q.push({id:grant.event,event:true,depth:n.depth+1});
                   }
                   const recipes=[...(supply.manufacture||[]),...indexedRandomManufactureOptions(supply,n.id,randomManufactureRules)]
@@ -348,7 +350,8 @@ jobs:
                   continue;
                 }
                 if(n.event){
-                  const routes=indexedOccurrenceRoutes(data,n.id).filter(x=>x.script?.executionOdds!==0);
+                  if(incompatibleStartEvent(w,n.id)){closedGates.add(k);continue;}
+                  const routes=eventRoutes(n.id).filter(x=>x.script?.executionOdds!==0&&!incompatibleEventStart(w,x.script,n.id));
                   if(!routes.length){roots.add(k);unindexed.add(n.id);continue;}
                   const before=q.length;
                   for(const {script} of routes){

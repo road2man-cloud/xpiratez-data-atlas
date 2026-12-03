@@ -30,6 +30,18 @@ export function eventTriggerState(state){
   triggerItems[id]=(Number(triggerItems[id])||0)+Number(count||0);
  return {...state,triggerItems,triggerFacilities:state.globalFacilities??null};
 }
+// Permanent conflict for future occurrence planning. A previously generated
+// prerequisite is satisfied, while an unchosen alternative start is impossible.
+export function incompatibleStartEvent(state,event){
+ const id=String(event||'');
+ const prefix=id.startsWith('STR_START_COUNTRY_')?'STR_START_COUNTRY_':id.startsWith('STR_START_LOCATION_')?'STR_START_LOCATION_':null;
+ if(!prefix||state?.generatedEvents==null||present(state.generatedEvents,id)===true)return false;
+ const keys=state.generatedEvents instanceof Map||state.generatedEvents instanceof Set?[...state.generatedEvents.keys()]:Array.isArray(state.generatedEvents)?state.generatedEvents:Object.keys(state.generatedEvents);
+ return keys.some(k=>typeof k==='string'&&k.startsWith(prefix)&&k!==id&&present(state.generatedEvents,k)===true);
+}
+export function incompatibleEventStart(state,script,event=script?.eventId||script?.event){
+ return incompatibleStartEvent(state,event)||script?.mode==='oneTimeSequential'&&arr(script.oneTimeEarlier).some(id=>incompatibleStartEvent(state,id));
+}
 export function eventScriptVerdict(script,state={},options={}){
   const mode=options.mode||"future";
   const blocked=[],pending=[],unknown=[];
