@@ -484,7 +484,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){record('지도 근거 없는 외부 확보 제외: '+Object.keys(step.items||{}).join(', '));return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
+ function append(step){if(budget||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
  const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();
@@ -543,6 +543,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // Prefer already-earned fixed rewards and executable deterministic recipes.
  // A failed supply branch is rolled back before trying another source.
  const acquiring=new Set(),stockSeedCache=new Map();
+ // A source with a mandatory unresolved ancestor cannot close that ancestor.
+ // Do not confuse this branch-local condition with permanent impossibility.
+ const circularGates=ids=>arr(ids).some(id=>visiting.has(id)&&!active(id));
  // Rank specimen routes using the LIVE campaign and current dependency
  // stack, before truncating candidate lists. This is a search hint only:
  // alternate grants remain eligible and every action still uses replay.
@@ -550,7 +553,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   if(active(id))return 0;
   if(permanentlyClosed(id)||visiting.has(id)||seen.has(id))return 200;
   const r=rules[id];if(!r)return 80;
-  if(depth>=2)return 3;
+  if(depth>=Math.min(5,Math.max(2,Math.floor(maxDepth/10))))return 3;
   const next=new Set([...seen,id]);
   const cost=ids=>arr(ids).reduce((n,k)=>n+supplyGateCost(k,depth+1,next),0);
   const sample=r.needItem?(r.neededItem||id):null;
@@ -562,7 +565,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])
    for(const source of arr(map?.[id]))for(const script of arr(source.scripts)){
-    if(script.executionOdds===0||impossibleEvent(script))continue;
+    if(script.executionOdds===0||impossibleEvent(script)||circularGates(script.researchPositive))continue;
     best=Math.min(best,4+cost(script.researchPositive)+arr(script.researchNegative).filter(active).length*40);
    }
   return Math.min(1000,best);
@@ -616,8 +619,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // action and visit budgets, instead of retrying identical candidates.
    const rankSources=(xs,cost,limit)=>xs.map((x,i)=>({x,i,cost:cost(x)})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(limit,Math.min(limit*3,Math.ceil(limit*maxMethods/12)))).map(v=>v.x);
    const grants=rankSources(arr(supply.researchGrants).filter(g=>!visiting.has(g.research)&&!permanentlyClosed(g.research)),g=>supplyGateCost(g.research),4);
-   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)),r=>supplyScriptCost(r.script),8);
-   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)),r=>supplyScriptCost(r.script),8);
+   const itemRoutes=rankSources(itemOnlyEventIndex(data).filter(route=>route.items[item]>0&&!session.current().generatedEvents?.[route.event]&&!impossibleEvent(route.script)&&!circularGates(route.script.researchPositive)),r=>supplyScriptCost(r.script),8);
+   const fixedRoutes=rankSources(fixedSpecimenEventRoutes(data,item).filter(r=>!visiting.has(r.research)&&!session.current().disabled.has(r.research)&&!impossibleEvent(r.script)&&!circularGates(r.script.researchPositive)),r=>supplyScriptCost(r.script),8);
    const sourceRanks=[
     ...grants.map(g=>supplyGateCost(g.research)),
     ...itemRoutes.map(r=>supplyScriptCost(r.script)),
@@ -775,11 +778,16 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  function acquireIndexedSample(item,count,depth=0){
   if(Number(session.current().items[item]||0)>=count)return true;
   if(budget||depth>maxDepth||acquiring.has(item))return false;
-  if(preferMapLootEvidence&&!requireAcquiredSpecimens&&assumeMapSample(item,count,true))return true;
+  if(preferMapLootEvidence&&!requireAcquiredSpecimens){
+   if(assumeMapSample(item,count,true))return true;
+   // Try a small shortlist of noncyclic, low-cost indexed placements before
+   // recursively exploring a supply chain that may require this same topic.
+   if(!budget&&assumeMapSample(item,count,false,true))return true;
+  }
   if(acquireSample(item,count,depth))return true;
   return !budget&&assumeMapSample(item,count);
  }
- function assumeMapSample(item,count,readyOnly=false){
+ function assumeMapSample(item,count,readyOnly=false,lowCostOnly=false){
   const remaining=()=>Math.max(0,count-Number(session.current().items[item]||0));
   if(!remaining())return true;
   if(!preferMapLootEvidence||requireAcquiredSpecimens||budget||externalUsed()+remaining()>externalLimit||acquiring.has(item)||indexedFiniteSupply(data,item))return false;
@@ -789,10 +797,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const initial=session.current();
    const hasInitially=id=>Number(initial.items?.[id]||0)>0||Number(initial.otherItems?.[id]||0)>0;
    const mapRoutes=mapSpecimenRoutes(data,item,remaining(),initial.month||0)
-    .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive))
+    .filter(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive)&&!circularGates(route.researchPositive)&&!arr(route.itemPositive).some(id=>acquiring.has(id)&&!hasInitially(id)))
     .filter(route=>!readyOnly||(route.evidence.month===initial.month&&arr(route.researchPositive).every(active)&&!arr(route.researchNegative).some(active)&&arr(route.itemPositive).every(hasInitially)&&!arr(route.itemNegative).some(hasInitially)))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
-    .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
+    .filter(x=>!lowCostOnly||x.score<40&&arr(x.route.itemPositive).every(hasInitially))
+    .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,lowCostOnly?3:Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
    for(const route of mapRoutes){
     rollback(start);if(budget)break;
     if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
@@ -891,7 +900,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   }
   for(const m of inbound.filter(x=>["free","free-protected","lookup"].includes(x.kind)))out.push({kind:m.kind,deps:[...(m.guard?[m.guard]:[]),m.source],source:m.source,guard:m.guard,rank:m.kind==="lookup"?2:4});
   for(const [kind,map] of [["event",data.eventResearchSources||data.researchEventSources],["mission",data.missionResearchSources]])for(const s of arr(map?.[id]))for(const script of arr(s.scripts)){
-   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success"||impossibleEvent(script))continue;
+   if(script.executionOdds===0||kind==="mission"&&s.reward!=="mission-success"||impossibleEvent(script)||circularGates(script.researchPositive))continue;
    out.push({kind,deps:arr(script.researchPositive),rank:kind==="event"?5:8,source:s,script});
   }
   const estimates=new Map();
