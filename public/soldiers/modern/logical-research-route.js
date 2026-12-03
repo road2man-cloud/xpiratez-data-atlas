@@ -495,13 +495,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  }
  function ensureEvent(event,depth=0){
   if(generated(event))return true;
-  if(!event||budget||depth>Math.min(12,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
+  if(!event||budget||depth>maxDepth||eventVisiting.size>=Math.min(24,maxDepth)||eventVisiting.has(event)||session.current().pendingFree){
    record('선행 이벤트 순환 또는 탐색 한도: '+event);return false;
   }
   if(visits>=maxVisits){budget=true;return false;}visits++;
   const start=sessionActionCount(session);
   if(!occurrenceCache.has(event))occurrenceCache.set(event,indexedOccurrenceRoutes(data,event));
-  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0).slice(0,24);
+  const routes=occurrenceCache.get(event).filter(x=>x.script.executionOdds!==0&&!arr(x.script.researchPositive).some(permanentlyClosed)&&!arr(x.script.researchNegative).some(permanentlyActive)).map((route,i)=>({route,i,cost:arr(route.script.researchPositive).filter(id=>!active(id)).length+arr(route.script.researchNegative).filter(active).length*100})).sort((a,b)=>a.cost-b.cost||a.i-b.i).slice(0,Math.max(24,Math.min(72,maxMethods*2))).map(x=>x.route);
   const key=choiceKey('event-occurrence',event,null),idOf=x=>JSON.stringify(x.step);
   if(!eventSeedCache.has(event))eventSeedCache.set(event,indexedEventOccurrencePrefixes(seedPack,event,data.meta?.source?.metadataSha256));
   const seeds=eventSeedCache.get(event).filter(candidate=>initialGroupSeedAllowed(candidate,data,{requireAcquiredSpecimens,maxExternalUnits:externalLimit,preferMapLootEvidence}));
@@ -925,7 +925,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    for(let i=0;i<q.length&&i<128;i++){
     const [topic,depth]=q[i];
     if(topic===id||sourceSet.has(topic))return depth+1;
-    if(depth>=4)continue;
+    if(depth>=Math.min(10,Math.max(4,Math.ceil(maxDepth/8))))continue;
     for(const next of graph.get(topic)||[])if(!seen.has(next)){seen.add(next);q.push([next,depth+1]);}
    }
    return 20;
@@ -943,7 +943,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    candidates.push({c,score});
   }
   candidates.sort((a,b)=>a.score-b.score||a.c.id.localeCompare(b.c.id,'en'));
-  const shortlist=candidates.slice(0,12),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(x=>x.c.id);
+  const shortlist=candidates.slice(0,Math.max(12,Math.min(48,maxMethods))),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(x=>x.c.id);
   for(const {c} of rankResearchChoices(shortlist,key,choiceBias,x=>x.c.id)){
    const n=sessionActionCount(session);
    if(manual(c.id,preferred,c.kind==='repeat')&&accept())return noteChoice(key,c.id,alternatives,n);
