@@ -1,12 +1,518 @@
-Subject: [PATCH R271] Full-canvas shared trade categories from R270
+Subject: [PATCH R271] Full-canvas purchase, sell and transfer browsers
 
-Baseline archive 3EAA45FE509A60467F096A1E52503C2397EE83A9273C02A6B095FF449D3C2778. R148 purchase/sell and R241 transfer lineage. Incremental work; not compiled or deployed. Shared master-mod settings; new filters preserve pending trade quantities.
+Parent: R270 archive 3EAA45FE509A60467F096A1E52503C2397EE83A9273C02A6B095FF449D3C2778. Purchase/Sell baseline R148; Transfer baseline R241. All three compile receipts exist; final link/deployment not yet confirmed. Preserve R241 prison sale and transaction semantics.
 
+diff --git a/src/Basescape/PurchaseState.cpp b/src/Basescape/PurchaseState.cpp
+index e54e183..3361c91 100644
+--- a/src/Basescape/PurchaseState.cpp
++++ b/src/Basescape/PurchaseState.cpp
+@@ -17,6 +17,7 @@
+  * along with OpenXcom.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ #include "PurchaseState.h"
++#include "R271TradeBrowser.h"
+ #include "R148SearchView.h"
+ #include "R145QuickSearch.h"
+ #include "ItemLocationsState.h"
+@@ -118,6 +119,8 @@ PurchaseState::PurchaseState(Base *base, CannotReequipState *parent) : _base(bas
+  TextButton *r147Clear = new TextButton(22, 10, 110, 22);
+  Text *r147Count = new Text(75, 9, 136, 22);
+  r147SearchCounters[this] = r147Count;
++    auto &r271 = R271Trade::views()[this];
++    r271.clear = r147Clear; r271.count = r147Count;
+ 	_btnOk = new TextButton(148, 16, 8, 176);
+ 	_btnCancel = new TextButton(148, 16, 164, 176);
+ 	_txtTitle = new Text(310, 17, 5, 2);
+@@ -149,11 +152,9 @@ PurchaseState::PurchaseState(Base *base, CannotReequipState *parent) : _base(bas
+ 	add(_txtCost, "text", "buyMenu");
+ 	add(_txtQuantity, "text", "buyMenu");
+ 	add(_lstItems, "list", "buyMenu");
+-	add(_cbxCategory, "text", "buyMenu");
+-
+ 	touchComponentsAdd("button2", "buyMenu", _window);
+-
+-	centerAllSurfaces();
++    r271.create(this, "buyMenu", (ActionHandler)&PurchaseState::r271CategoryClick);
++    add(_cbxCategory, "text", "buyMenu");
+ 
+ 	// Set up objects
+ 	setWindowBackground(_window, "buyMenu");
+@@ -379,6 +380,7 @@ PurchaseState::PurchaseState(Base *base, CannotReequipState *parent) : _base(bas
+ 
+ 	_btnOk->onKeyboardRelease((ActionHandler)&PurchaseState::btnQuickSearchToggle, Options::keyToggleQuickSearch);
+ 
++    r271Layout();
+ 	updateList();
+ 
+ 	_autoBuyDone = true;
+@@ -409,6 +411,7 @@ PurchaseState::PurchaseState(Base *base, CannotReequipState *parent) : _base(bas
+  */
+ PurchaseState::~PurchaseState()
+ {
++    R271Trade::views().erase(this);
+  r147SearchCounters.erase(this);
+  r148SearchState.erase(this);
+ 	delete _timerInc;
+@@ -421,6 +424,10 @@ PurchaseState::~PurchaseState()
+ void PurchaseState::init()
+ {
+ 	State::init();
++    if (R271Trade::views().at(this).revision != R271Trade::prefs().revision)
++    {
++        r271Layout(); updateList();
++    }
+ 
+ 	touchComponentsRefresh();
+ }
+@@ -659,6 +666,65 @@ void PurchaseState::btnQuickSearchApply(Action *)
+ /**
+  * Filters the current list of items.
+  */
++void PurchaseState::r271Layout()
++{
++    using R271Trade::place;
++    auto &ui = R271Trade::views().at(this);
++    const int w = std::max(320, Options::baseXResolution), h = std::max(200, Options::baseYResolution);
++    const int dx = w-320;
++    const bool wide = w >= 360, touch = Options::oxceBaseTouchButtons;
++    const auto &bgName = _game->getMod()->getInterface("buyMenu")->getBackgroundImage(_game->getMod(), _game->getSavedGame());
++    R271Trade::background(_window, _game->getMod()->getSurface(bgName), w, h);
++    place(_txtTitle, 5, 2, touch ? w-60 : w-10, 17);
++    if (touch)
++    {
++        _btnTouch->setX(w-47); _btnTouch->setY(5);
++        _btn1->setX(61+dx/2); _btn1->setY(5);
++        _btn10->setX(87+dx/2); _btn10->setY(5);
++        _btn100->setX(113+dx/2); _btn100->setY(5);
++        _btnLMB->setX(143+dx/2); _btnLMB->setY(5);
++        _btnRMB->setX(169+dx/2); _btnRMB->setY(5);
++        _btnMMB->setX(195+dx/2); _btnMMB->setY(5);
++        _btnCtrl->setX(225+dx/2); _btnCtrl->setY(5);
++        _btnAlt->setX(253+dx/2); _btnAlt->setY(5);
++        _btnShift->setX(281+dx/2); _btnShift->setY(5);
++    }
++    _btnQuickSearch->setX(10); _btnQuickSearch->setY(22);
++    ui.clear->setX(110); ui.clear->setY(22);
++    place(ui.count,136,22,75,9);
++    place(_txtFunds,10,34,w/2-12,9);
++    place(_txtPurchases,w/2,34,w/2-10,9);
++    place(_txtSpaceUsed,w/2,44,w/2-10,9);
++    _cbxCategory->setX(wide?w-130:10); _cbxCategory->setY(wide?20:46);
++    const int header=ui.layout(w,wide?55:64)+2, listY=header+10, footer=h-24;
++    place(_txtCost,152+dx,header,102,9);
++    place(_txtQuantity,256+dx,header,60,9);
++    place(_lstItems,8,listY,287+dx,std::max(16,footer-listY-2));
++    _lstItems->setColumns(4,150+dx,55,50,32);
++    _lstItems->setArrowColumn(227+dx,ARROW_VERTICAL);
++    _lstItems->setSmall();
++    place(_btnOk,8,footer,(w-24)/2,16);
++    place(_btnCancel,w/2+4,footer,(w-24)/2,16);
++    ui.paint(this);
++}
++
++void PurchaseState::r271CategoryClick(Action *action)
++{
++    if (!action) return;
++    const int change=R271Trade::views().at(this).click(this,action->getSender());
++    if (!change) return;
++    _timerInc->stop(); _timerDec->stop();
++    if (change==2) r271Layout();
++    updateList();
++}
++
++void PurchaseState::resize(int &dX,int &dY)
++{
++    (void)dX; (void)dY;
++    _timerInc->stop(); _timerDec->stop();
++    r271Layout(); updateList();
++}
++
+ void PurchaseState::updateList()
+ {
+  const size_t r148OldScroll = _lstItems->getScroll();
+@@ -702,6 +768,7 @@ void PurchaseState::updateList()
+ 		}
+ 		return getCategory(static_cast<int>(index));
+ 	};
++    R271Trade::views().at(this).refresh(this, _cats, _items.size(), r7GroupKey);
+ 	std::vector<size_t> r7Order;
+ 	r7Order.reserve(_items.size());
+ 	for (size_t i = 0; i < _items.size(); ++i) r7Order.push_back(i);
+@@ -808,6 +875,8 @@ void PurchaseState::updateList()
+ 			}
+ 		}
+ 
++        if (!R271Trade::visible(r7GroupKey(i), _items[i].amount)) continue;
++
+ 		// R148: re-use uppercase searchable text until identity/name changes.
+ 		if (r145Search.active() &&
+             !r148Cache.matches(i, _items[i], r145Search, [&]() -> std::string
+diff --git a/src/Basescape/PurchaseState.h b/src/Basescape/PurchaseState.h
+index 55eb47d..011f10a 100644
+--- a/src/Basescape/PurchaseState.h
++++ b/src/Basescape/PurchaseState.h
+@@ -43,6 +43,8 @@ class RuleItem;
+ class PurchaseState : public TouchState
+ {
+ private:
++	void r271Layout();
++	void r271CategoryClick(Action *action);
+ 	Base *_base;
+ 	CannotReequipState *_parent;
+ 	bool _autoBuyDone;
+@@ -83,6 +85,7 @@ public:
+ 	~PurchaseState();
+ 	/// Resets state.
+ 	void init() override;
++	void resize(int &dX, int &dY) override;
+ 	/// Runs the timers.
+ 	void think() override;
+ 	/// Updates the item list.
+diff --git a/src/Basescape/SellState.cpp b/src/Basescape/SellState.cpp
+index 81cb093..e91cf0a 100644
+--- a/src/Basescape/SellState.cpp
++++ b/src/Basescape/SellState.cpp
+@@ -17,6 +17,7 @@
+  * along with OpenXcom.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ #include "SellState.h"
++#include "R271TradeBrowser.h"
+ #include "R148SearchView.h"
+ #include "R145QuickSearch.h"
+ #include "ItemLocationsState.h"
+@@ -114,6 +115,7 @@ void SellState::delayedInit()
+  TextButton *r147Clear = new TextButton(22, 10, 110, 22);
+  Text *r147Count = new Text(75, 9, 136, 22);
+  r147SearchCounters[this] = r147Count;
++    auto &r271=R271Trade::views()[this]; r271.clear=r147Clear; r271.count=r147Count;
+ 	//_btnOk = new TextButton(overfull? 288:148, 16, overfull? 16:8, 176);
+ 	_btnOk = new TextButton(148, 16, 8, 176);
+ 	_btnCancel = new TextButton(148, 16, 164, 176);
+@@ -150,11 +152,9 @@ void SellState::delayedInit()
+ 	add(_txtSell, "text", "sellMenu");
+ 	add(_txtValue, "text", "sellMenu");
+ 	add(_lstItems, "list", "sellMenu");
+-	add(_cbxCategory, "text", "sellMenu");
+-
+ 	touchComponentsAdd("button2", "sellMenu", _window);
+-
+-	centerAllSurfaces();
++    r271.create(this,"sellMenu",(ActionHandler)&SellState::r271CategoryClick);
++    add(_cbxCategory,"text","sellMenu");
+ 
+ 	// Set up objects
+ 	setWindowBackground(_window, "sellMenu");
+@@ -385,6 +385,7 @@ void SellState::delayedInit()
+ 	// OK button is not always visible, so bind it here
+ 	_cbxCategory->onKeyboardRelease((ActionHandler)&SellState::btnQuickSearchToggle, Options::keyToggleQuickSearch);
+ 
++    r271Layout();
+ 	updateList();
+ }
+ 
+@@ -393,6 +394,7 @@ void SellState::delayedInit()
+  */
+ SellState::~SellState()
+ {
++    R271Trade::views().erase(this);
+  r147SearchCounters.erase(this);
+  r148SearchState.erase(this);
+ 	delete _timerInc;
+@@ -407,6 +409,7 @@ void SellState::init()
+ 	delayedInit();
+ 
+ 	State::init();
++    if(R271Trade::views().at(this).revision!=R271Trade::prefs().revision){r271Layout();updateList();}
+ 
+ 	if (_reset)
+ 	{
+@@ -568,6 +571,67 @@ void SellState::btnQuickSearchApply(Action *)
+ /**
+  * Filters the current list of items.
+  */
++void SellState::r271Layout()
++{
++    using R271Trade::place;
++    auto &ui = R271Trade::views().at(this);
++    const int w = std::max(320, Options::baseXResolution), h = std::max(200, Options::baseYResolution);
++    const int dx = w-320;
++    const bool wide = w >= 360, touch = Options::oxceBaseTouchButtons;
++    const auto &bgName = _game->getMod()->getInterface("sellMenu")->getBackgroundImage(_game->getMod(), _game->getSavedGame());
++    R271Trade::background(_window, _game->getMod()->getSurface(bgName), w, h);
++    place(_txtTitle, 5, 2, touch ? w-60 : w-10, 17);
++    if (touch)
++    {
++        _btnTouch->setX(w-47); _btnTouch->setY(5);
++        _btn1->setX(61+dx/2); _btn1->setY(5);
++        _btn10->setX(87+dx/2); _btn10->setY(5);
++        _btn100->setX(113+dx/2); _btn100->setY(5);
++        _btnLMB->setX(143+dx/2); _btnLMB->setY(5);
++        _btnRMB->setX(169+dx/2); _btnRMB->setY(5);
++        _btnMMB->setX(195+dx/2); _btnMMB->setY(5);
++        _btnCtrl->setX(225+dx/2); _btnCtrl->setY(5);
++        _btnAlt->setX(253+dx/2); _btnAlt->setY(5);
++        _btnShift->setX(281+dx/2); _btnShift->setY(5);
++    }
++    _btnQuickSearch->setX(10); _btnQuickSearch->setY(22);
++    ui.clear->setX(110); ui.clear->setY(22);
++    place(ui.count,136,22,75,9);
++    place(_txtSales,10,34,w/2-12,9);
++    place(_txtFunds,w/2,34,w/2-10,9);
++    place(_txtSpaceUsed,w/2,44,w/2-10,9);
++    _cbxCategory->setX(wide?w-130:10); _cbxCategory->setY(wide?20:46);
++    const int header=ui.layout(w,wide?55:64)+2, listY=header+10, footer=h-24;
++    place(_txtQuantity,136+dx,header,54,9);
++    place(_txtSell,190+dx,header,96,9);
++    place(_txtValue,270+dx,header,40,9);
++    place(_lstItems,8,listY,287+dx,std::max(16,footer-listY-2));
++    _lstItems->setColumns(4,156+dx,54,24,53);
++    _lstItems->setArrowColumn(182+dx,ARROW_VERTICAL);
++    _lstItems->setSmall();
++    place(_btnOk,8,footer,(w-24)/2,16);
++    place(_btnCancel,w/2+4,footer,(w-24)/2,16);
++    place(_btnTransfer,w/2+4,footer,(w-24)/2,16);
++    ui.paint(this);
++}
++
++void SellState::r271CategoryClick(Action *action)
++{
++    if (!action) return;
++    const int change=R271Trade::views().at(this).click(this,action->getSender());
++    if (!change) return;
++    _timerInc->stop(); _timerDec->stop();
++    if (change==2) r271Layout();
++    updateList();
++}
++
++void SellState::resize(int &dX,int &dY)
++{
++    if (!_delayedInitDone) { State::resize(dX,dY); return; }
++    _timerInc->stop(); _timerDec->stop();
++    r271Layout(); updateList();
++}
++
+ void SellState::updateList()
+ {
+  const size_t r148OldScroll = _lstItems->getScroll();
+@@ -627,6 +691,7 @@ void SellState::updateList()
+ 		}
+ 		return getCategory(static_cast<int>(index));
+ 	};
++    R271Trade::views().at(this).refresh(this,_cats,_items.size(),r7GroupKey);
+ 	std::vector<std::string> r7Keys(_items.size());
+ 	std::vector<size_t> r7Ranks(_items.size(), _cats.size());
+ 	if(r7GroupSales)
+@@ -706,6 +771,8 @@ void SellState::updateList()
+ 			}
+ 		}
+ 
++        if(!R271Trade::visible(r7GroupKey(i),_items[i].amount)) continue;
++
+ 		// R148: re-use uppercase searchable text until identity/name changes.
+ 		if (r145Search.active() &&
+             !r148Cache.matches(i, _items[i], r145Search, [&]() -> std::string
+diff --git a/src/Basescape/SellState.h b/src/Basescape/SellState.h
+index 6b1947b..67ee1be 100644
+--- a/src/Basescape/SellState.h
++++ b/src/Basescape/SellState.h
+@@ -44,6 +44,8 @@ class RuleItem;
+ class SellState : public TouchState
+ {
+ private:
++	void r271Layout();
++	void r271CategoryClick(Action *action);
+ 	Base *_base;
+ 	DebriefingState *_debriefingState;
+ 	TextButton *_btnOk, *_btnCancel, *_btnTransfer;
+@@ -83,6 +85,7 @@ public:
+ 	~SellState();
+ 	/// Resets state.
+ 	void init() override;
++	void resize(int &dX,int &dY) override;
+ 	/// Runs the timers.
+ 	void think() override;
+ 	/// Updates the item list.
+diff --git a/src/Basescape/TransferItemsState.cpp b/src/Basescape/TransferItemsState.cpp
+index 6f3e3f2..fc04fb0 100644
+--- a/src/Basescape/TransferItemsState.cpp
++++ b/src/Basescape/TransferItemsState.cpp
+@@ -17,6 +17,7 @@
+  * along with OpenXcom.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ #include "TransferItemsState.h"
++#include "R271TradeBrowser.h"
+ #include "ManageAlienContainmentState.h"
+ #include "GlobalAlienContainmentState.h"
+ #include "R148SearchView.h"
+@@ -395,7 +396,9 @@ TransferItemsState::TransferItemsState(Base *baseFrom, Base *baseTo, DebriefingS
+  TextButton *r147Clear = new TextButton(22, 10, 110, 22);
+  Text *r147Count = new Text(75, 9, 136, 22);
+  r147SearchCounters[this] = r147Count;
++    auto &r271=R271Trade::views()[this]; r271.clear=r147Clear; r271.count=r147Count;
+ 	TextButton *r241PrisonSale = new TextButton(96, 10, 216, 22);
++    r271.extra=r241PrisonSale;
+ 	_btnOk = new TextButton(148, 16, 8, 176);
+ 	_btnCancel = new TextButton(148, 16, 164, 176);
+ 	_txtTitle = new Text(310, 17, 5, 2);
+@@ -424,11 +427,9 @@ TransferItemsState::TransferItemsState(Base *baseFrom, Base *baseTo, DebriefingS
+ 	add(_txtAmountTransfer, "text", "transferMenu");
+ 	add(_txtAmountDestination, "text", "transferMenu");
+ 	add(_lstItems, "list", "transferMenu");
+-	add(_cbxCategory, "text", "transferMenu");
+-
+ 	touchComponentsAdd("button2", "transferMenu", _window);
+-
+-	centerAllSurfaces();
++    r271.create(this,"transferMenu",(ActionHandler)&TransferItemsState::r271CategoryClick);
++    add(_cbxCategory,"text","transferMenu");
+ 
+ 	// Set up objects
+ 	setWindowBackground(_window, "transferMenu");
+@@ -620,6 +621,7 @@ TransferItemsState::TransferItemsState(Base *baseFrom, Base *baseTo, DebriefingS
+ 
+ 	_btnOk->onKeyboardRelease((ActionHandler)&TransferItemsState::btnQuickSearchToggle, Options::keyToggleQuickSearch);
+ 
++    r271Layout();
+ 	updateList();
+ 
+ 	_timerInc = new Timer(250);
+@@ -638,6 +640,7 @@ TransferItemsState::~TransferItemsState()
+     r227GlobeCraft.erase(this);
+     r214ShortageAcknowledged.erase(this);
+     exchangeMap.erase(this);
++    R271Trade::views().erase(this);
+  r147SearchCounters.erase(this);
+  r148SearchState.erase(this);
+ 	r138TransferColumnSort.erase(this);
+@@ -692,6 +695,7 @@ void TransferItemsState::r211ChooseCraftContents(Craft *craft, bool carryContent
+ void TransferItemsState::init()
+ {
+ 	State::init();
++    if(R271Trade::views().at(this).revision!=R271Trade::prefs().revision){r271Layout();updateList();}
+ 	// R241: destination sales alter stock only, not the pending transfer.
+ 	bool changed = false;
+ 	for (auto &row : _items)
+@@ -822,6 +826,64 @@ void TransferItemsState::btnQuickSearchApply(Action *)
+ /**
+ * Filters the current list of items.
+ */
++void TransferItemsState::r271Layout()
++{
++    using R271Trade::place;
++    auto &ui=R271Trade::views().at(this);
++    const int w=std::max(320,Options::baseXResolution),h=std::max(200,Options::baseYResolution);
++    const int dx=w-320;
++    const bool touch=Options::oxceBaseTouchButtons;
++    const auto &bgName=_game->getMod()->getInterface("transferMenu")->getBackgroundImage(_game->getMod(),_game->getSavedGame());
++    R271Trade::background(_window,_game->getMod()->getSurface(bgName),w,h);
++    place(_txtTitle,5,2,touch?w-60:w-10,17);
++    if(touch)
++    {
++        _btnTouch->setX(w-47); _btnTouch->setY(5);
++        _btn1->setX(61+dx/2); _btn1->setY(5);
++        _btn10->setX(87+dx/2); _btn10->setY(5);
++        _btn100->setX(113+dx/2); _btn100->setY(5);
++        _btnLMB->setX(143+dx/2); _btnLMB->setY(5);
++        _btnRMB->setX(169+dx/2); _btnRMB->setY(5);
++        _btnMMB->setX(195+dx/2); _btnMMB->setY(5);
++        _btnCtrl->setX(225+dx/2); _btnCtrl->setY(5);
++        _btnAlt->setX(253+dx/2); _btnAlt->setY(5);
++        _btnShift->setX(281+dx/2); _btnShift->setY(5);
++    }
++    _btnQuickSearch->setX(10); _btnQuickSearch->setY(22);
++    ui.clear->setX(110); ui.clear->setY(22);
++    place(ui.count,136,22,75,9);
++    _cbxCategory->setX(10); _cbxCategory->setY(35);
++    ui.extra->setX(w-104); ui.extra->setY(22);
++    const int header=ui.layout(w,54)+2,listY=header+19,footer=h-24;
++    place(_txtQuantity,150+dx,header,50,9);
++    place(_txtAmountTransfer,200+dx,header,60,17);
++    place(_txtAmountDestination,258+dx,header,60,17);
++    place(_lstItems,8,listY,287+dx,std::max(16,footer-listY-2));
++    _lstItems->setColumns(4,162+dx,58,40,27);
++    _lstItems->setArrowColumn(193+dx,ARROW_VERTICAL);
++    _lstItems->setSmall();
++    place(_btnOk,8,footer,(w-24)/2,16);
++    place(_btnCancel,w/2+4,footer,(w-24)/2,16);
++    ui.paint(this);
++}
++
++void TransferItemsState::r271CategoryClick(Action *action)
++{
++    if(!action)return;
++    const int change=R271Trade::views().at(this).click(this,action->getSender());
++    if(!change)return;
++    _timerInc->stop(); _timerDec->stop();
++    if(change==2)r271Layout();
++    updateList();
++}
++
++void TransferItemsState::resize(int &dX,int &dY)
++{
++    (void)dX;(void)dY;
++    _timerInc->stop();_timerDec->stop();
++    r271Layout();updateList();
++}
++
+ void TransferItemsState::updateList()
+ {
+  const size_t r148OldScroll = _lstItems->getScroll();
+@@ -884,6 +946,7 @@ void TransferItemsState::updateList()
+ 		}
+ 		return getCategory(static_cast<int>(index));
+ 	};
++    R271Trade::views().at(this).refresh(this,_cats,_items.size(),r11tGroupKey);
+ 	if (r11tGrouped || r138Sort.column != 0)
+ 	{
+ 		std::vector<std::string> keys(_items.size());
+@@ -967,6 +1030,8 @@ void TransferItemsState::updateList()
+ 			continue;
+ 		}
+ 
++        if(!R271Trade::visible(r11tGroupKey(i),_items[i].amount)) continue;
++
+ 		// R148: re-use uppercase searchable text until identity/name changes.
+ 		if (r145Search.active() &&
+             !r148Cache.matches(i, _items[i], r145Search, [&]() -> std::string
+diff --git a/src/Basescape/TransferItemsState.h b/src/Basescape/TransferItemsState.h
+index a39eddf..088e56c 100644
+--- a/src/Basescape/TransferItemsState.h
++++ b/src/Basescape/TransferItemsState.h
+@@ -45,6 +45,8 @@ class Craft;
+ class TransferItemsState : public TouchState
+ {
+ private:
++	void r271Layout();
++	void r271CategoryClick(Action *action);
+ 	Base *_baseFrom, *_baseTo;
+ 	DebriefingState *_debriefingState;
+ 	TextButton *_btnOk, *_btnCancel;
+@@ -95,6 +97,7 @@ public:
+ 	~TransferItemsState();
+ 	/// Resets state.
+ 	void init() override;
++	void resize(int &dX,int &dY) override;
+ 	/// Runs the timers.
+ 	void think() override;
+ 	/// Updates the item list.
+diff --git a/src/main.cpp b/src/main.cpp
+index 04bab5b..9d4a847 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -121,7 +121,7 @@ int main(int argc, char *argv[])
+ 		return EXIT_SUCCESS;
+ 	std::ostringstream title;
+ 	// R46: expose the single release identifier; old RC labels are obsolete.
+-	title << "OpenXcom " << OPENXCOM_VERSION_SHORT << " (v2026-11-19 R270-COMPLETE-RUNTIME-ALLPATCH)";
++	title << "OpenXcom " << OPENXCOM_VERSION_SHORT << " (v2026-11-19 R271-COMPLETE-RUNTIME-ALLPATCH)";
+ 	Options::baseXResolution = Options::displayWidth;
+ 	Options::baseYResolution = Options::displayHeight;
+ 
 diff --git a/src/Basescape/R271TradeBrowser.h b/src/Basescape/R271TradeBrowser.h
 new file mode 100644
 --- /dev/null
 +++ b/src/Basescape/R271TradeBrowser.h
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,154 @@
 +#pragma once
 +// R271 shared trade browser: no existing class data members changed.
 +#include <algorithm>
@@ -20,6 +526,7 @@ new file mode 100644
 +#include "../Engine/CrossPlatform.h"
 +#include "../Interface/Window.h"
 +#include "../Interface/TextButton.h"
++#include "../Interface/ToggleTextButton.h"
 +#include "../Interface/Text.h"
 +#include "../Interface/TextList.h"
 +namespace OpenXcom { namespace R271Trade {
@@ -160,167 +667,3 @@ new file mode 100644
 +};
 +inline std::map<const State*,Browser> &views(){static std::map<const State*,Browser> v;return v;}
 +} }
-diff --git a/src/Basescape/PurchaseState.cpp b/src/Basescape/PurchaseState.cpp
---- a/src/Basescape/PurchaseState.cpp
-+++ b/src/Basescape/PurchaseState.cpp
-@@ -17,6 +17,7 @@
-  * along with OpenXcom.  If not, see <http://www.gnu.org/licenses/>.
-  */
- #include "PurchaseState.h"
-+#include "R271TradeBrowser.h"
- #include "R148SearchView.h"
- #include "R145QuickSearch.h"
- #include "ItemLocationsState.h"
-@@ -118,6 +119,8 @@
-  TextButton *r147Clear = new TextButton(22, 10, 110, 22);
-  Text *r147Count = new Text(75, 9, 136, 22);
-  r147SearchCounters[this] = r147Count;
-+    auto &r271 = R271Trade::views()[this];
-+    r271.clear = r147Clear; r271.count = r147Count;
- 	_btnOk = new TextButton(148, 16, 8, 176);
- 	_btnCancel = new TextButton(148, 16, 164, 176);
- 	_txtTitle = new Text(310, 17, 5, 2);
-@@ -149,11 +152,9 @@
- 	add(_txtCost, "text", "buyMenu");
- 	add(_txtQuantity, "text", "buyMenu");
- 	add(_lstItems, "list", "buyMenu");
--	add(_cbxCategory, "text", "buyMenu");
--
- 	touchComponentsAdd("button2", "buyMenu", _window);
--
--	centerAllSurfaces();
-+    r271.create(this, "buyMenu", (ActionHandler)&PurchaseState::r271CategoryClick);
-+    add(_cbxCategory, "text", "buyMenu");
- 
- 	// Set up objects
- 	setWindowBackground(_window, "buyMenu");
-@@ -379,6 +380,7 @@
- 
- 	_btnOk->onKeyboardRelease((ActionHandler)&PurchaseState::btnQuickSearchToggle, Options::keyToggleQuickSearch);
- 
-+    r271Layout();
- 	updateList();
- 
- 	_autoBuyDone = true;
-@@ -409,6 +411,7 @@
-  */
- PurchaseState::~PurchaseState()
- {
-+    R271Trade::views().erase(this);
-  r147SearchCounters.erase(this);
-  r148SearchState.erase(this);
- 	delete _timerInc;
-@@ -421,6 +424,10 @@
- void PurchaseState::init()
- {
- 	State::init();
-+    if (R271Trade::views().at(this).revision != R271Trade::prefs().revision)
-+    {
-+        r271Layout(); updateList();
-+    }
- 
- 	touchComponentsRefresh();
- }
-@@ -659,6 +666,65 @@
- /**
-  * Filters the current list of items.
-  */
-+void PurchaseState::r271Layout()
-+{
-+    using R271Trade::place;
-+    auto &ui = R271Trade::views().at(this);
-+    const int w = std::max(320, Options::baseXResolution), h = std::max(200, Options::baseYResolution);
-+    const int dx = w-320;
-+    const bool wide = w >= 360, touch = Options::oxceBaseTouchButtons;
-+    const auto &bgName = _game->getMod()->getInterface("buyMenu")->getBackgroundImage(_game->getMod(), _game->getSavedGame());
-+    R271Trade::background(_window, _game->getMod()->getSurface(bgName), w, h);
-+    place(_txtTitle, 5, 2, touch ? w-60 : w-10, 17);
-+    if (touch)
-+    {
-+        _btnTouch->setX(w-47); _btnTouch->setY(5);
-+        _btn1->setX(61+dx/2); _btn1->setY(5);
-+        _btn10->setX(87+dx/2); _btn10->setY(5);
-+        _btn100->setX(113+dx/2); _btn100->setY(5);
-+        _btnLMB->setX(143+dx/2); _btnLMB->setY(5);
-+        _btnRMB->setX(169+dx/2); _btnRMB->setY(5);
-+        _btnMMB->setX(195+dx/2); _btnMMB->setY(5);
-+        _btnCtrl->setX(225+dx/2); _btnCtrl->setY(5);
-+        _btnAlt->setX(253+dx/2); _btnAlt->setY(5);
-+        _btnShift->setX(281+dx/2); _btnShift->setY(5);
-+    }
-+    _btnQuickSearch->setX(10); _btnQuickSearch->setY(22);
-+    ui.clear->setX(110); ui.clear->setY(22);
-+    place(ui.count,136,22,75,9);
-+    place(_txtFunds,10,34,w/2-12,9);
-+    place(_txtPurchases,w/2,34,w/2-10,9);
-+    place(_txtSpaceUsed,w/2,44,w/2-10,9);
-+    _cbxCategory->setX(wide?w-130:10); _cbxCategory->setY(wide?20:46);
-+    const int header=ui.layout(w,wide?55:64)+2, listY=header+10, footer=h-24;
-+    place(_txtCost,152+dx,header,102,9);
-+    place(_txtQuantity,256+dx,header,60,9);
-+    place(_lstItems,8,listY,287+dx,std::max(16,footer-listY-2));
-+    _lstItems->setColumns(4,150+dx,55,50,32);
-+    _lstItems->setArrowColumn(227+dx,ARROW_VERTICAL);
-+    _lstItems->setSmall();
-+    place(_btnOk,8,footer,(w-24)/2,16);
-+    place(_btnCancel,w/2+4,footer,(w-24)/2,16);
-+    ui.paint(this);
-+}
-+
-+void PurchaseState::r271CategoryClick(Action *action)
-+{
-+    if (!action) return;
-+    const int change=R271Trade::views().at(this).click(this,action->getSender());
-+    if (!change) return;
-+    _timerInc->stop(); _timerDec->stop();
-+    if (change==2) r271Layout();
-+    updateList();
-+}
-+
-+void PurchaseState::resize(int &dX,int &dY)
-+{
-+    (void)dX; (void)dY;
-+    _timerInc->stop(); _timerDec->stop();
-+    r271Layout(); updateList();
-+}
-+
- void PurchaseState::updateList()
- {
-  const size_t r148OldScroll = _lstItems->getScroll();
-@@ -702,6 +768,7 @@
- 		}
- 		return getCategory(static_cast<int>(index));
- 	};
-+    R271Trade::views().at(this).refresh(this, _cats, _items.size(), r7GroupKey);
- 	std::vector<size_t> r7Order;
- 	r7Order.reserve(_items.size());
- 	for (size_t i = 0; i < _items.size(); ++i) r7Order.push_back(i);
-@@ -808,6 +875,8 @@
- 			}
- 		}
- 
-+        if (!R271Trade::visible(r7GroupKey(i), _items[i].amount)) continue;
-+
- 		// R148: re-use uppercase searchable text until identity/name changes.
- 		if (r145Search.active() &&
-             !r148Cache.matches(i, _items[i], r145Search, [&]() -> std::string
-diff --git a/src/Basescape/PurchaseState.h b/src/Basescape/PurchaseState.h
---- a/src/Basescape/PurchaseState.h
-+++ b/src/Basescape/PurchaseState.h
-@@ -43,6 +43,8 @@
- class PurchaseState : public TouchState
- {
- private:
-+	void r271Layout();
-+	void r271CategoryClick(Action *action);
- 	Base *_base;
- 	CannotReequipState *_parent;
- 	bool _autoBuyDone;
-@@ -83,6 +85,7 @@
- 	~PurchaseState();
- 	/// Resets state.
- 	void init() override;
-+	void resize(int &dX, int &dY) override;
- 	/// Runs the timers.
- 	void think() override;
- 	/// Updates the item list.
