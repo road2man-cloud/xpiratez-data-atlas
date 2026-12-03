@@ -79,6 +79,7 @@ jobs:
           # research-seed index or a second campaign simulator.
           if ! timeout 450s node --input-type=module - "$out" <<'JS'
           import {readFile,writeFile,rename,readdir} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
           import {resolve,sep} from 'node:path';
           import {pathToFileURL,fileURLToPath} from 'node:url';
           const root=pathToFileURL(resolve('public')+sep),page=new URL('soldiers/modern/',root);
@@ -187,6 +188,14 @@ jobs:
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Map(),batchTries=new Map(),resolvedTargets=new Set();
+          // A ledger length is not a game-state identity. Retain failures across
+          // runs when the actual replay state and acquisition rules are unchanged.
+          const engineHash=createHash('sha256');
+          for(const file of ['public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js'])engineHash.update(await readFile(file));
+          const acquisitionVersion=engineHash.update(metadata).digest('hex');
+          const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
+          const stateKey=w=>createHash('sha256').update(acquisitionVersion).update(JSON.stringify(stable({researched:w.researched,disabled:w.disabled,activeResearch:w.activeResearch,items:w.items,otherItems:w.otherItems,generatedEvents:w.generatedEvents,completedMissions:w.completedMissions,month:w.month,difficulty:w.difficulty,baseFunctions:w.baseFunctions,facilities:w.facilities,globalFacilities:w.globalFacilities,funds:w.funds,pendingFree:w.pendingFree,factions:w.factions,pacts:w.pacts,soldiers:w.soldiers,regions:w.regions,countries:w.countries}))).digest('hex');
+          const cascade=new Set();
           // Keep a bounded frontier of alternative source/order choices across
           // cloud batches. An unchanged checkpoint must not restart every
           // expensive blocker from the same successful-but-dead-end prefix.
@@ -304,11 +313,12 @@ jobs:
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
           while(batchTries.size<maxTargets&&processed<maxTargets*2&&Date.now()-started<maxBatchMs){
-            const base=session.actionCount(),initial=session.current(),groups=blockerGroups(initial),beforeScore=score(initial);
+            const base=session.actionCount(),initial=session.current(),groups=blockerGroups(initial),beforeScore=score(initial),signature=stateKey(initial);
+            const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict').signature&&r.mapTried===true&&!nextBias(r,'map').signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
-            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
-            const stateTries=k=>attempts[k]?.lastBase===base?(attempts[k]?.stateTries||0):0;
+            const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,base)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
+            const stateTries=k=>attempts[k]?.stateSignature===signature?(attempts[k]?.stateTries||0):0;
             const fair=(a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             // Repeated failures at the identical ledger prefix must not consume
             // every run's first slots. Retain a bounded probe for them below.
@@ -316,7 +326,7 @@ jobs:
             const preferFresh=(xs,key)=>{const fresh=xs.filter(x=>!stalled(key(x)));return fresh.length?fresh:xs;};
             const direct=preferFresh(pending.filter(id=>nominalSet.has(id)),id=>id).sort(fair);
             const general=preferFresh(pending,id=>id).sort(fair);
-            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,base)&&(g.stock||g.event||g.affected.length>=2));
+            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,base)&&!exhaustedState(g.key)&&(g.stock||g.event||g.affected.length>=2));
             const common=preferFresh(allCommon,g=>g.key)
               .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
@@ -334,10 +344,12 @@ jobs:
             // Preserve a high-impact retry after eight other probes, using the
             // stored alternative-choice frontier rather than abandoning it.
             const stalledProbe=processed===8?allCommon.filter(g=>stalled(g.key)&&!batchTries.has(g.key)).sort((a,b)=>b.affected.length-a.affected.length||urgency(b)-urgency(a))[0]:null;
-            const task=stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
+            const cascadeTarget=pending.filter(id=>cascade.has(id)&&!batchTries.has(id)).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||fair(a,b))[0];
+            const task=researchTask(cascadeTarget)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             visited.set(targetKey,base);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
+            cascade.delete(targetKey);
             const previous=attempts[targetKey]||{},nextChoiceFrontiers={...(previous.choiceFrontiers||{})},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
@@ -388,16 +400,17 @@ jobs:
               return steps.length>0&&!issue()&&improves(score(session.current()),beforeScore);
             };
             const targetDone=w=>task.event?generated(w,target):task.stock?Number(w.items?.[target]||0)>=(task.count||1):active(w,target);
-            let result,reason='no-safe-progress',accepted=false;const candidateHistories=[],trialErrors=[];
+            let result,reason='no-safe-progress',accepted=false,strictTried=false,mapTried=false;const candidateHistories=[],trialErrors=[];
             try{
               // Shared blockers need deeper alternatives even after an unrelated state advance.
               const sharedTier=task.affected.length>=16?2:task.affected.length>=4?1:0;
               const historicalTier=previous.targetResolved?0:Math.min(2,Math.floor((previous.tries||0)/2));
               const fullTier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
               const tier=stalled(targetKey)?{...fullTier,maxAttempts:Math.min(fullTier.maxAttempts,260),maxVisits:Math.min(fullTier.maxVisits,850),maxChoiceRetries:1}:fullTier;
-              const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
+              const options={newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,...tier,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               const strictChoice=nextBias(previous,'strict');
+              strictTried=true;
               result=plan({...options,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
               nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice);
               candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
@@ -407,6 +420,7 @@ jobs:
               if(result.kind!=='conditional-replayed'&&Date.now()-started<maxBatchMs&&(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))){
                 rollback();
                 const mapChoice=nextBias(previous,'map');
+                mapTried=true;
                 const fallback=plan({...options,initialChoiceBias:mapChoice.bias,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
                 nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice);
                 candidateHistories.push(fallback.history||[]);trialErrors.push(fallback.reason,...(fallback.errors||[]));
@@ -414,6 +428,8 @@ jobs:
                 // candidates are independently replayed below if it fails.
                 result=fallback;
               }
+              // A non-specimen failure has no admissible map fallback.
+              if(!mapTried&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
               const issueNow=issue();
               accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
               reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
@@ -444,7 +460,7 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
@@ -457,6 +473,10 @@ jobs:
             if(targetResolved)resolvedTargets.add(targetKey);
             for(const g of groups.values())if(g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=g.count:active(w,g.id))resolvedTargets.add(g.key);
             for(const id of pending)if(active(w,id))resolvedTargets.add(id);
+            // Stay on the newly opened dependency cone before moving to another
+            // independent blocker. All extensions still use the same replay guard.
+            for(const g of groups.values())if(resolvedTargets.has(g.key))for(const id of g.affected)if(data.researchRules[id]&&!active(w,id)&&cascade.size<100)cascade.add(id);
+            for(const id of pending)if(!active(w,id)&&missing(w,id).length<missing(initial,id).length&&cascade.size<100)cascade.add(id);
             const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
             const goalResearch=goals.map(id=>({id,active:active(w,id)}));
             const closures=lost(w).sort();
