@@ -1,7 +1,7 @@
 import {facilityProviders,facilityMaterials,facilityCapabilityStep,isFacilityCapabilityStep,readyFacilityCapabilityRoute} from './facility-capability.js';
 import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261204-random-one';
-import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261204-random-one';
+import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth,specimenGatePlans} from './specimen-event-route.js?v=20261204-gate-order-2';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
@@ -670,30 +670,36 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const script=route.script;
     const obtained=()=>generated(event)&&!session.current().pendingFree;
     const acceptOccurrence=()=>{success=true;noteChoice(key,idOf(route),alternatives,start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;};
-    if(!ensureEarlierEvents(script,event,depth))continue;
+    const earlierReady=ensureEarlierEvents(script,event,depth);
     if(obtained())return acceptOccurrence();
+    if(!earlierReady)continue;
     // The original event gates are conjunctive, but acquiring them in
     // one fixed order can consume a required specimen or close a later gate.
     // Explore a bounded set of orders on the same replay, not new grants.
     const gateMark=sessionActionCount(session);
     const orders=[...researchOrderVariants(arr(script.researchPositive),Math.min(4,maxDependencyOrders))];
-    const plans=orders.map(deps=>({deps,itemsFirst:false}));
-    if(missingScriptItems(script).length)plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
-    const gateKey=choiceKey('event-gate-order',event,idOf(route)),planId=p=>JSON.stringify([p.deps,p.itemsFirst]),planIds=plans.map(planId);
+    const plans=specimenGatePlans(orders,missingScriptItems(script).length>0);
+    const gateKey=choiceKey('event-gate-order',event,idOf(route)),planId=p=>JSON.stringify([p.deps,p.at]),planIds=plans.map(planId);
     for(const plan of rankResearchChoices(plans,gateKey,choiceBias,planId)){
      rollback(gateMark);if(budget)break;
      probeChoice(gateKey,planId(plan),planIds);
-     let ok=!plan.itemsFirst||ensureScriptItems(script,depth);
-     if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
-     for(const id of plan.deps){
+     let ok=true;
+     for(const [i,id] of plan.deps.entries()){
+      if(i===plan.at)ok=ensureScriptItems(script,depth);
+      if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
       if(!ok)break;
       ok=active(id)||ensure(id,depth+1);
       if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
+      if(!ok)break;
      }
      if(!ok)continue;
      const supplied=ensureScriptItems(script,depth);
      if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
-     if(!supplied||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+     if(!supplied)continue;
+     const negativesReady=ensureScriptNegatives(script,depth);
+     if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
+     if(!negativesReady||!arr(script.researchPositive).every(active)||!ensureScriptItems(script,depth)||arr(script.researchNegative).some(active))continue;
+     if(obtained()){noteChoice(gateKey,planId(plan),planIds,gateMark);return acceptOccurrence();}
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
      if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
      if(!append(route.step)||!drain(null)||!generated(event))continue;
@@ -737,6 +743,46 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const missing=missingScriptItems(script,mission),stock=scriptStock(mission);
   if(missing.length)record('이벤트·임무 필수 표본 확보 미해결: '+missing.join(', '));
   return stock==null||(!missing.length&&!arr(script.itemNegative).some(id=>Number(stock[id]||0)>0));
+ }
+ // Negative research gates may be reversible in the current campaign.
+ // Only an actual indexed disabler completion is tried; never delete a flag,
+ // replay an already completed one-shot source, or alter the canonical prefix.
+ const negativeVisiting=new Set();
+ function ensureScriptNegatives(script,depth){
+  const forbidden=[...new Set(arr(script.researchNegative))];
+  const required=arr(script.researchPositive);
+  const seen=new Set();
+  for(let pass=0;pass<Math.min(12,Math.max(1,forbidden.length*3));pass++){
+   const missing=forbidden.filter(active);
+   if(!missing.length)return required.every(active);
+   const state=JSON.stringify(missing);
+   if(stopRequested()||depth>maxDepth||seen.has(state))return false;
+   seen.add(state);
+   let progress=false;
+   for(const id of missing){
+    if(negativeVisiting.has(id))continue;
+    const sources=[...new Set((reverse.get(id)||[]).filter(x=>x.kind==='disable').map(x=>x.source))]
+     .filter(src=>rules[src]&&!active(src)&&!visiting.has(src)&&!permanentlyClosed(src)&&
+      !arr(rules[src].disables).some(k=>required.includes(k)||laterGoals.has(k)&&active(k)||demand.has(k)&&active(k)))
+     .sort((a,b)=>supplyGateCost(a)-supplyGateCost(b)||closurePenalty(a)-closurePenalty(b));
+    const key=choiceKey('script-negative',id,script.script||'');
+    negativeVisiting.add(id);
+    try{
+     for(const src of rankResearchChoices(sources,key,choiceBias).slice(0,maxMethods)){
+      if(!visitSupply())break;
+      const mark=sessionActionCount(session);probeChoice(key,src,sources);
+      const ok=ensure(src,depth+1);
+      if(ok&&!active(id)&&required.every(active)&&!session.current().pendingFree){
+       noteChoice(key,src,sources,mark);progress=true;break;
+      }
+      rollback(mark);
+     }
+    }finally{negativeVisiting.delete(id);}
+    if(progress)break;
+   }
+   if(!progress)return false;
+  }
+  return !forbidden.some(active)&&required.every(active);
  }
  // Rank specimen routes using the LIVE campaign and current dependency
  // stack, before truncating candidate lists. This is a search hint only:
@@ -869,28 +915,33 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     // Use the same bounded choice frontier as ensureEvent and map supply.
     const mark=sessionActionCount(session);
     const orders=[...researchOrderVariants(arr(script.researchPositive),Math.max(1,Math.min(4,maxDependencyOrders)))];
-    const plans=orders.map(deps=>({deps,itemsFirst:false}));
-    if(missingScriptItems(script).length)plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
+    const plans=specimenGatePlans(orders,missingScriptItems(script).length>0);
     const key=choiceKey('specimen-event-gate-order',item,JSON.stringify([route.event,script.script,route.research??null]));
-    const planId=p=>JSON.stringify([p.deps,p.itemsFirst]),ids=plans.map(planId);
+    const planId=p=>JSON.stringify([p.deps,p.at]),ids=plans.map(planId);
     for(const plan of rankResearchChoices(plans,key,choiceBias,planId)){
      rollback(mark);if(budget)break;
      probeChoice(key,planId(plan),ids);
      const accept=status=>{noteChoice(key,planId(plan),ids,mark);return status;};
-     let ok=!plan.itemsFirst||ensureScriptItems(script,depth);
-     collect(()=>true);
-     if(stock()>=count)return accept('supplied');
-     for(const id of plan.deps){
+     let ok=true;
+     for(const [i,id] of plan.deps.entries()){
+      if(i===plan.at)ok=ensureScriptItems(script,depth);
+      collect(()=>true);
+      if(stock()>=count)return accept('supplied');
       if(!ok)break;
       ok=active(id)||ensure(id,depth+1);
       collect(()=>true);
       if(stock()>=count)return accept('supplied');
+      if(!ok)break;
      }
      if(!ok)continue;
      const supplied=ensureScriptItems(script,depth);
      collect(()=>true);
      if(stock()>=count)return accept('supplied');
-     if(supplied&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active))return accept('ready');
+     if(!supplied)continue;
+     const negativesReady=ensureScriptNegatives(script,depth);
+     collect(()=>true);
+     if(stock()>=count)return accept('supplied');
+     if(negativesReady&&arr(script.researchPositive).every(active)&&ensureScriptItems(script,depth)&&!arr(script.researchNegative).some(active))return accept('ready');
     }
     rollback(mark);return 'blocked';
    };
@@ -1554,7 +1605,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(active(id)&&finishPreferred(id,preferred))return accepted();
      continue;
     }
-    if(o.kind==='event'&&!ensureEarlierEvents(o.script,o.source.event,depth))continue;
+    if(o.kind==='event'){
+     const earlierReady=ensureEarlierEvents(o.script,o.source.event,depth);
+     if(active(id)&&finishPreferred(id,preferred))return accepted();
+     if(!earlierReady)continue;
+    }
     enterDemand(deps);
     try{
      for(const [i,dep] of deps.entries()){
@@ -1572,8 +1627,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     else if(o.kind==="event"||o.kind==="mission"){
      const script=o.script;
      if(!ensureScriptItems(script,depth,o.kind==='mission')||!arr(script.researchPositive).every(active))continue;
+     if(active(id)&&finishPreferred(id,preferred))return accepted();
+     const negativesReady=ensureScriptNegatives(script,depth);
+     if(active(id)&&finishPreferred(id,preferred))return accepted();
+     if(!negativesReady||!ensureScriptItems(script,depth,o.kind==='mission')||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active)){
+      record("배타 연구 조건 충돌: "+id);continue;
+     }
      const w=session.current();
-     if(arr(script.researchNegative).some(active)){record("배타 연구 조건 충돌: "+id);continue;}
      const month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null){record("이벤트·임무 발생 기간 또는 가중치 미충족: "+id);continue;}
      if(month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))continue;

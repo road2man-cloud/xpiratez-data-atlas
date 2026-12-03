@@ -70,3 +70,15 @@ for(const route of partialMaps){
  assert.equal(later.find(x=>x.evidence.block===route.evidence.block).evidence.month,1);
 }
 console.log('PASS partial indexed map supply without over-credit or gate bypass');
+
+import {specimenGatePlans} from '../public/soldiers/modern/specimen-event-route.js';
+const gateOrder=['R1','R2','R3'];
+const gatePlans=specimenGatePlans([gateOrder],true);
+assert(gatePlans.some(p=>p.at===0));
+assert(gatePlans.some(p=>p.at===1));
+assert(gatePlans.some(p=>p.at===2));
+assert(gatePlans.some(p=>p.at===3));
+assert.equal(new Set(gatePlans.map(p=>JSON.stringify(p))).size,gatePlans.length);
+assert.deepEqual(specimenGatePlans([gateOrder],false),[{deps:gateOrder,at:3}]);
+assert.deepEqual(specimenGatePlans([[]],true),[{deps:[],at:0}]);
+console.log('PASS bounded event gate-item interleavings');

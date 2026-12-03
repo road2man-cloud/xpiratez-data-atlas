@@ -55,3 +55,20 @@ export function earliestSpecimenEventMonth(script,current){
  }
  return last>=0&&month>last?null:month;
 }
+
+// Gate order is a planner choice, not a new acquisition rule. Include
+// intermediate item acquisition boundaries in addition to before/after.
+export function specimenGatePlans(orders,needsItems,{maxExtra=8}={}){
+ const plans=orders.map(deps=>({deps,at:deps.length}));
+ if(!needsItems)return plans;
+ const extra=[],seen=new Set(plans.map(p=>JSON.stringify([p.deps,p.at])));
+ for(const deps of orders.slice(0,3)){
+  for(const at of [0,Math.max(0,deps.length-1),Math.floor(deps.length/2),1]){
+   if(at>=deps.length)continue;
+   const key=JSON.stringify([deps,at]);if(seen.has(key))continue;seen.add(key);
+   extra.push({deps,at});if(extra.length>=maxExtra)break;
+  }
+  if(extra.length>=maxExtra)break;
+ }
+ plans.splice(1,0,...extra);return plans;
+}
