@@ -214,12 +214,13 @@ async function completeModernSpecimenIndex(url,data){
                  !pool.every(x=>Array.isArray(x)&&x.length===2&&Number.isSafeInteger(x[0])&&x[0]>=0&&quantities(x[1])!==null)||
                  !valid(pool.reduce((n,x)=>n+x[0],0)))continue;
               const outputs=new Set(pool.filter(([weight])=>valid(weight)).flatMap(([,out])=>Object.keys(out)));
-              for(const item of outputs)if(!materials[item])addWitness(item,row,'random');
+              // Index positive net output; actual seed inventory is required by replay.
+              for(const item of outputs)if(pool.some(([weight,out])=>valid(weight)&&valid(out[item])&&out[item]>(materials[item]||0)))addWitness(item,row,'random');
             }else{
               const implicit=f.producedItems==null;
               const outputs=implicit?(itemIndex.has(row.id)?{[row.id]:1}:null):quantities(f.producedItems);
               if(!outputs||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
-              for(const item of Object.keys(outputs))if(!materials[item])addWitness(item,row,'fixed');
+              for(const item of Object.keys(outputs))if(outputs[item]>(materials[item]||0))addWitness(item,row,'fixed');
             }
           }
           const frontier=[...new Set(priorityRoots)],seen=new Set(frontier),known=new Set(missingRoots.map(x=>x.join('|')));
@@ -246,14 +247,14 @@ async function completeModernSpecimenIndex(url,data){
               const pool=f.randomProducedItems;
               if(!Array.isArray(pool)||!pool.length||!pool.every(x=>Array.isArray(x)&&Number.isSafeInteger(x[0])&&x[0]>=0&&x[1]&&typeof x[1]==='object'&&!Array.isArray(x[1])))continue;
               const total=pool.reduce((n,x)=>n+x[0],0);
-              const selected=pool.filter(([weight,output])=>valid(weight)&&valid(output[item])).sort((a,b)=>b[1][item]-a[1][item]||b[0]-a[0])[0];
+              const selected=pool.filter(([weight,output])=>valid(weight)&&valid(output[item])&&output[item]>(materials[item]||0)).sort((a,b)=>b[1][item]-a[1][item]||b[0]-a[0])[0];
               if(!valid(total)||!selected)continue;
               const old=data.itemSupply[item]||{};
               data.itemSupply[item]={...old,exists:true,randomManufacture:[...(old.randomManufacture||[]),{...common,quantity:selected[1][item],weight:selected[0],weightTotal:total}]};
             }else{
               const implicit=f.producedItems==null;
               const outputs=implicit?(itemIndex.has(recipe)?{[recipe]:1}:null):quantities(f.producedItems);
-              if(f.randomProducedItems!=null||!outputs||!valid(outputs[item])||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
+              if(f.randomProducedItems!=null||!outputs||!valid(outputs[item])||outputs[item]<=(materials[item]||0)||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
               // A single normal manufacture credits every fixed coproduct
               // in the common replay. Reject conflicts with existing rows.
               const conflicts=Object.entries(data.itemSupply).some(([out,supply])=>(supply.manufacture||[]).some(r=>r.id===recipe&&
