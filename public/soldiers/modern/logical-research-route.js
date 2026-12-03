@@ -1049,15 +1049,26 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // the acquisition method is identical. Retain it as a retry choice.
    const orderKey=choiceKey('dependency-order',id,methodKey(o));
    const orders=[...researchOrderVariants(o.deps,maxDependencyOrders)];
-   const orderIds=orders.map(x=>JSON.stringify(x));
-   for(const deps of rankResearchChoices(orders,orderKey,choiceBias,x=>JSON.stringify(x))){
+   // A specimen can be supplied by an earlier prerequisite, yet must
+   // exist before the completion that triggers automatic research.
+   // Explore actual gate/supply ordering, never grant the research directly.
+   const needsSupply=o.kind==="auto"&&(rules[id].needItem||arr(rules[id].requiresBaseFunc).length);
+   const plans=orders.map(deps=>({deps,at:needsSupply?0:-1}));
+   if(needsSupply){
+    const alternatives=orders.slice(0,3).flatMap(deps=>[...new Set([Math.max(1,deps.length-1),deps.length,1])].filter(at=>at<=deps.length).map(at=>({deps,at})));
+    plans.splice(1,0,...alternatives.slice(0,8));
+   }
+   const planKey=p=>needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
+   const orderIds=plans.map(planKey);
+   for(const plan of rankResearchChoices(plans,orderKey,choiceBias,planKey)){
+    const {deps,at}=plan;
     const accepted=()=>{
      noteChoice(key,methodKey(o),keys,branch);
-     return noteChoice(orderKey,JSON.stringify(deps),orderIds,branch);
+     return noteChoice(orderKey,planKey(plan),orderIds,branch);
     };
     if(budget)break;
     rollback(branch);let ok=true;
-    if(o.kind==="auto"&&!supplies(rules[id],id))continue;
+    // The selected prerequisite boundary determines when supplies are acquired.
     // A protected draw is a separate action from obtaining its source.
     // In particular, guard===source or a guard discovered by the source
     // cannot be satisfied by the initial laboratory payout.
@@ -1074,11 +1085,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(o.kind==='event'&&!ensureEarlierEvents(o.script,o.source.event,depth))continue;
     enterDemand(deps);
     try{
-     for(const dep of deps){
+     for(const [i,dep] of deps.entries()){
       if(active(id)&&!preferred)break;
+      if(i===at&&!supplies(rules[id],id)){ok=false;break;}
       const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
       if(!ensure(dep,depth+1,want)){ok=false;break;}
      }
+     if(ok&&at===deps.length&&!active(id)&&!supplies(rules[id],id))ok=false;
     }finally{leaveDemand(deps);}
     if(!ok)continue;
     if(active(id)&&!preferred)return accepted();
