@@ -9,6 +9,41 @@ const fallbacks={
 // The career index covers a narrower subset than the full manufacture index.
 // Admit only independently resolved, source-matched trophy item recipes.
 // These are ordinary paid/consuming manufactures, not external item grants.
+// v.o2 legacy itemSupply rows contain event IDs but can omit the actual
+// item-only trigger scripts. The three routes below are witnessed by
+// public/data/event-chunks/f.json.gz (STR_SCAVENGING_OPERATIONS).
+// Only enrich matching positive randomOneOf grants; do not add inventory.
+function restoreScavengingEventRoutes(data){
+  const event='STR_SCAVENGING_OPERATIONS';
+  const regionIds=['ARCTIC','ANTARCTICA','SIBERIA','NORTH_ATLANTIC','EUROPE','NORTH_AMERICA','SOUTH_AMERICA','NORTH_AFRICA','SOUTHERN_AFRICA','CENTRAL_ASIA','SOUTH_EAST_ASIA','AUSTRALASIA','PACIFIC'];
+  const verified=[
+    ['STR_SCAVENGING_OPERATIONS_1',23,['STR_CONTACT_SCAVENGERS']],
+    ['STR_SCAVENGING_OPERATIONS_2',23,['STR_SCAVENGING_OPERATIONS']],
+    ['STR_SCAVENGING_OPERATIONS_3',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_SOUTH']]
+  ];
+  if(!data.meta?.source?.rules?.some(x=>x.file==='Piratez_Events.rul'||x.file?.endsWith('/Piratez_Events.rul')||x.file?.endsWith('\\\\Piratez_Events.rul'))||
+     Object.values(data.eventResearchSources||data.researchEventSources||{}).some(xs=>Array.isArray(xs)&&xs.some(x=>x.event===event)))return;
+  const scriptIds=Array.from({length:6},(_,i)=>event+'_'+(i+1));
+  for(const region of regionIds){
+    const supply=data.itemSupply['STR_LOOTBOX_SCAVENGING_'+region];
+    if(!supply?.exists)continue;
+    for(const grant of supply.eventGrants||[]){
+      if(grant.event!==event||!Array.isArray(grant.scriptIds)||grant.scriptIds.length!==6||!scriptIds.every(id=>grant.scriptIds.includes(id))||
+         !Array.isArray(grant.grants)||grant.grants.length!==1||grant.grants[0].mode!=='randomOneOf'||grant.grants[0].choices!==29||
+         grant.directResearchAwards!=null&&(!Array.isArray(grant.directResearchAwards)||grant.directResearchAwards.length))continue;
+      const routes=verified.filter(([id,odds,gates])=>gates.every(k=>data.researchRules?.[k])).map(([script,executionOdds,researchPositive])=>({
+        script,mode:'weighted',monthWeights:[{month:0,weight:100,totalWeight:100}],oneTimeEarlier:[],
+        oneTimeWeight:null,oneTimeTotal:null,firstMonth:0,lastMonth:null,executionOdds,researchPositive,
+        researchNegative:[],itemPositive:[],itemNegative:[],facilityPositive:[],facilityNegative:[],
+        soldierTypePositive:[],soldierTypeNegative:[],regionPositive:[],regionNegative:[],countryPositive:[],countryNegative:[],
+        pactPositive:[],pactNegative:[],otherConditions:{}
+      }));
+      const existing=Array.isArray(grant.scriptRoutes)?grant.scriptRoutes:[];
+      grant.directResearchAwards=[];
+      grant.scriptRoutes=[...existing,...routes.filter(r=>!existing.some(x=>x.script===r.script))];
+    }
+  }
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -25,6 +60,7 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_TROPHY_GAMBLER',{STR_GLAMOUR:36,STR_MELON:7,STR_EGGPLANT:7,STR_BANANAS:7,STR_PUMPKIN:7,STR_RED_PEPPER:7,STR_GRAPES:7,STR_ORANGE:7},['GAMB']]
   ];
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
+  restoreScavengingEventRoutes(data);
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
   const fruitIds=['STR_BOOK_OF_SERMONS','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
   const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
