@@ -12,6 +12,9 @@ on:
       - public/soldiers/modern/**
       - public/research-v2/forward/**
       - public/research-methods-v173.js
+      - public/db-runtime.js
+      - public/data/manufacture-v2-index.json
+      - public/data/soldiers-modern-index.json
       - public/branch-soldier-atlas-career.js
       - public/data/soldier-career-normalized-v1-direct.js
       - public/data/soldier-origin-candidates.json
@@ -201,7 +204,7 @@ jobs:
           // runs when the actual replay state and acquisition rules are unchanged.
           const engineHash=createHash('sha256');
           engineHash.update(await readFile('.github/workflows/produce-soldier-chronology.yml'));
-          for(const file of ['public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
+          for(const file of ['public/db-runtime.js','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/specimen-supply.js','public/soldiers/modern/campaign-proof.js','public/research-v2/forward/forward-core.js','public/research-methods-v173.js','public/data/soldiers-modern-index.json','public/data/manufacture-v2-index.json','public/soldiers/modern/item-only-event.js','public/soldiers/modern/specimen-event-route.js','public/research-v2/forward/item-reward-replay.mjs','public/soldiers/modern/event-chronology.js','public/soldiers/modern/precomputed-research-seeds-v10.js','public/soldiers/modern/research-seed-priority-prefixes.js'])engineHash.update(await readFile(file));
           const acquisitionVersion=engineHash.update(metadata).digest('hex');
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
           const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);

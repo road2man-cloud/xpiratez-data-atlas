@@ -11,12 +11,19 @@ const fallbacks={
 // These are ordinary paid/consuming manufactures, not external item grants.
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
-    ['STR_BOUNTY_HUNTING_PRIZE_SAYA','STR_TROPHY_CREDIT_MUTANT_ALLIANCE',3750],
-    ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS','STR_TROPHY_CREDIT_MUTANT_ALLIANCE',600],
-    ['STR_BOUNTY_HUNTING_C_PASS','STR_GLAMOUR',200]
+    ['STR_BOUNTY_HUNTING_PRIZE_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:3750},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:600},[]],
+    ['STR_BOUNTY_HUNTING_C_PASS',{STR_GLAMOUR:200},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER',{STR_TROPHY_CREDIT_JACK:300},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_EAGLE',{STR_TROPHY_CREDIT_JACK:500},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_PIRANHA',{STR_TROPHY_CREDIT_JACK:550},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:150},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:125},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:300},[]],
+    ['STR_TROPHY_GAMBLER',{STR_GLAMOUR:36,STR_MELON:7,STR_EGGPLANT:7,STR_BANANAS:7,STR_PUMPKIN:7,STR_RED_PEPPER:7,STR_GRAPES:7,STR_ORANGE:7},['GAMB']]
   ];
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
-  const missing=recipes.filter(([id,material])=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.itemSupply[material]?.exists);
+  const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
   if(!missing.length)return data;
   const hash=data.meta.source?.metadataSha256;
   if(typeof hash!=='string'||!hash)return data;
@@ -25,7 +32,7 @@ async function completeModernSpecimenIndex(url,data){
     if(!response.ok)return data;
     const index=await response.json();
     if(index.meta?.sourceVersion!=='v.o2'||!index.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash))return data;
-    for(const [id,material,quantity] of missing){
+    for(const [id,materials,baseFunctions] of missing){
       const row=index.entries?.find(x=>x.id===id),f=row?.fields,links=row?.links;
       // OXCE's implicit product is the recipe ID. Require a resolved item
       // link, exact material and research evidence and a non-person output.
@@ -33,8 +40,16 @@ async function completeModernSpecimenIndex(url,data){
          !Array.isArray(links?.producedItems)||links.producedItems.length!==1||links.producedItems[0]!==id||
          !Array.isArray(links.unresolvedItemRefs)||links.unresolvedItemRefs.length||
          !Array.isArray(f.requires)||f.requires.length!==1||f.requires[0]!==id+'_PREQ'||
-         Object.keys(f.requiredItems||{}).length!==1||f.requiredItems[material]!==quantity||f.cost!==0)continue;
-      data.itemSupply[id]={...data.itemSupply[id],exists:true,manufacture:[{id,quantity:1,implicit:true,requires:f.requires,
+         Object.keys(f.requiredItems||{}).length!==Object.keys(materials).length||
+         Object.entries(materials).some(([material,quantity])=>f.requiredItems?.[material]!==quantity)||
+         !Array.isArray(links.requiredItems)||links.requiredItems.length!==Object.keys(materials).length||
+         Object.keys(materials).some(material=>!links.requiredItems.includes(material))||
+         !Array.isArray(f.requiresBaseFunc||[])||JSON.stringify([...(f.requiresBaseFunc||[])].sort())!==JSON.stringify([...baseFunctions].sort())||
+         f.cost!==0)continue;
+      // Resolved ingredient links establish the recipe, not possession or an
+      // acquisition method. Missing ingredients still block normal replay.
+      const old=data.itemSupply[id]||{};
+      data.itemSupply[id]={...old,exists:true,manufacture:[...(old.manufacture||[]),{id,quantity:1,implicit:true,requires:f.requires,
         requiredItems:f.requiredItems,requiresBaseFunc:f.requiresBaseFunc||[],cost:f.cost}]};
     }
   }catch{/* No source-backed repair if the independent index is unavailable. */}
