@@ -2,7 +2,7 @@ import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibl
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261204-random-one';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261204-random-one';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
-import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource} from './specimen-supply.js?v=20261201-legacy-event-source-2';
+import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=3';
 // Resolve explicit priority routes against canonical steps; native rows always win.
@@ -619,7 +619,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    bestChoices=choiceTrail.slice();reserveStopped=true;budget=true;
   }
  }
- function append(step){if(stopRequested()||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
+ function append(step){if(stopRequested()||attempts>=maxAttempts){budget=true;return false;}if(step.type==='externalInputs'&&preferMapLootEvidence&&!step.mapLootEvidence&&!isAbstractFundsStep(step)){const ids=Object.keys(step.items||{});for(const id of ids)record('지도 근거 없는 표본 확보 제외: '+id);for(const id of arr(step.functions))record('기지 기능 확보 미해결: '+id);if(Number(step.funds||0)>0)record('자금 확보 미해결: '+step.funds);return false;}if(step.type==='externalInputs'&&Number.isFinite(externalLimit)){const units=Object.values(step.items||{}).reduce((n,x)=>n+Number(x||0),0);if(units>0&&externalUsed()+units>externalLimit){record('외부 표본·재료 확보 가정 한도 초과: '+Object.keys(step.items).join(', '));return false;}}const {result,cached}=actionFailureMemo?actionFailureMemo.run(session,step):{result:session.append(step),cached:false};if(!cached)attempts++;if(!result.ok){record((step.id||step.research||step.type)+": "+result.reason);return false;}if(rankedPartial)rememberPartial(null);return true;}
  // Prior occurrence goals share the same ledger, search budget and choice
  // rollback as research. A source-less event is never injected as a flag.
  const eventVisiting=new Set(),occurrenceCache=new Map(),eventSeedCache=new Map();

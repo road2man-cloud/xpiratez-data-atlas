@@ -5,6 +5,14 @@ const list=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];
 const unique=x=>[...new Set(x)];
 const own=(o,id)=>Number(o?.[id]||0);
 const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+// Logical research routes intentionally ignore money, but never infer items
+// or base functions from a cash allowance. Keep this exception narrow.
+export function isAbstractFundsStep(step){
+ return step?.type==='externalInputs'&&step.assumption===true&&typeof step.reason==='string'&&!!step.reason.trim()&&
+   !Object.hasOwn(step,'mapLootEvidence')&&step.items!=null&&typeof step.items==='object'&&!Array.isArray(step.items)&&
+   Object.keys(step.items).length===0&&Array.isArray(step.functions)&&step.functions.length===0&&
+   Number.isSafeInteger(step.funds)&&step.funds>0&&step.funds<=1000000000;
+}
 export function specimenPurchase(data,item,count){
  const s=data.itemSupply?.[item];
  if(!s?.exists||!valid(count)||!Number.isSafeInteger(s.buyCost)||s.buyCost<=0)return null;
