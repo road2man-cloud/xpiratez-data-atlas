@@ -4,10 +4,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/xpz3d-f11-v78-unified-assets.yml'
-      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_*_HAIR_CONTACT_FIT*.glb'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_*_HAIR_PATCH_BALANCED*.glb'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_*_HAIR_PATCH_FIT*.glb'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-patch-fit.json'
-      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-contact-fit.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-patch-balanced.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,12 +25,12 @@ jobs:
       - name: Preserve unified static model release candidate
         uses: actions/upload-artifact@v4
         with:
-          name: f11-v78-unified-hair-contact-fit
+          name: f11-v78-unified-hair-patch-balanced
           path: |
-            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_SHARED_HEAD_V78_UNIFIED_HAIR_CONTACT_FIT.glb
-            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V25_V78_UNIFIED_HAIR_CONTACT_FIT_CLOTHED.glb
-            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_CONTACT_FIT_CLOTHED.glb
-            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-contact-fit.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_SHARED_HEAD_V78_UNIFIED_HAIR_PATCH_BALANCED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V25_V78_UNIFIED_HAIR_PATCH_BALANCED_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_PATCH_BALANCED_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-patch-balanced.json
           if-no-files-found: error
       - name: Preserve experimental hair-patch candidate
         uses: actions/upload-artifact@v4
