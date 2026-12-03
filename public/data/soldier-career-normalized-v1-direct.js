@@ -3358,6 +3358,57 @@ export const directCareerRows = {
         "source": "STR_GNOME",
         "research": "STR_HURICANE_INTERCEPTOR",
         "assumeOutcome": true
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_HYBRID_OF_TWILIGHT_EVENT",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_HYBRID_OF_TWILIGHT_EVENT",
+        "sourceIndex": 583,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "receiptKey": "event:STR_HYBRID_OF_TWILIGHT_EVENT",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_HYBRID_OF_TWILIGHT"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HYBRID_OF_TWILIGHT",
+        "research": "STR_HYBRID_HUMAN_LEGACY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_RET_HYBRID",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_RET_HYBRID",
+        "research": "STR_INFANTRY_RIFLE",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_GOON",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_GOON",
+        "research": "STR_LACC",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -4812,6 +4863,46 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_HURICANE_INTERCEPTOR",
         "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HYBRID_OF_TWILIGHT_EVENT",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HYBRID_OF_TWILIGHT_EVENT",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HYBRID_OF_TWILIGHT",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_HYBRID_HUMAN_LEGACY",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RET_HYBRID",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_INFANTRY_RIFLE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_SMUGGLER_GOON",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_LACC",
+        "reason": "cloud-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -4841,9 +4932,9 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 583,
+      "replayedActions": 591,
       "conditionalReplay": true,
-      "discoveredResearchCount": 672,
+      "discoveredResearchCount": 684,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -5210,13 +5301,14 @@ export const directCareerRows = {
         "finalAdmission": false
       },
       "latestForwardExtension": {
-        "baseActions": 581,
+        "baseActions": 589,
         "addedActions": 2,
-        "replayedActions": 583,
-        "priorDiscovered": 671,
-        "discoveredResearchCount": 672,
+        "replayedActions": 591,
+        "priorDiscovered": 682,
+        "discoveredResearchCount": 684,
         "newResearch": [
-          "STR_HURICANE_INTERCEPTOR"
+          "STR_LACC",
+          "STR_LIGHT_CANNONS"
         ],
         "goalResearch": [
           {
@@ -5254,7 +5346,7 @@ export const directCareerRows = {
         "finalAdmission": false,
         "originalLedgerAdmissionVerified": false,
         "selection": "bounded fair goal and source search; exact current ledger replay",
-        "sourceCommit": "1f20e34ed1f78618fbd90199ffa8a5d14169c1f0"
+        "sourceCommit": "14440dc21e4956474c984a7f8d4d9493b6c9b44c"
       },
       "forwardExtensionHistory": [
         {
@@ -7108,12 +7200,162 @@ export const directCareerRows = {
           "originalLedgerAdmissionVerified": false,
           "selection": "bounded fair goal and source search; exact current ledger replay",
           "sourceCommit": "1f20e34ed1f78618fbd90199ffa8a5d14169c1f0"
+        },
+        {
+          "baseActions": 583,
+          "addedActions": 4,
+          "replayedActions": 587,
+          "priorDiscovered": 672,
+          "discoveredResearchCount": 681,
+          "newResearch": [
+            "STR_HYBRID_ARMOR_JUMPSUIT_UC",
+            "STR_HYBRID_ARMOR_THINMAN_UC",
+            "STR_HYBRID_HUMAN_LEGACY",
+            "STR_HYBRID_NUDE_SEA_UC",
+            "STR_HYBRID_OF_TWILIGHT",
+            "STR_HYBRID_RECRUITMENT_ZZZ",
+            "STR_HYBRID_TAC_VEST_UC",
+            "STR_HYBRID_THONG_SEA_UC",
+            "STR_HYBRID_VOODOO"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "14440dc21e4956474c984a7f8d4d9493b6c9b44c"
+        },
+        {
+          "baseActions": 587,
+          "addedActions": 2,
+          "replayedActions": 589,
+          "priorDiscovered": 681,
+          "discoveredResearchCount": 682,
+          "newResearch": [
+            "STR_INFANTRY_RIFLE"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "14440dc21e4956474c984a7f8d4d9493b6c9b44c"
+        },
+        {
+          "baseActions": 589,
+          "addedActions": 2,
+          "replayedActions": 591,
+          "priorDiscovered": 682,
+          "discoveredResearchCount": 684,
+          "newResearch": [
+            "STR_LACC",
+            "STR_LIGHT_CANNONS"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": false
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "14440dc21e4956474c984a7f8d4d9493b6c9b44c"
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "1f20e34ed1f78618fbd90199ffa8a5d14169c1f0",
-        "actionCount": 583,
+        "baseCommit": "14440dc21e4956474c984a7f8d4d9493b6c9b44c",
+        "actionCount": 591,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -7207,9 +7449,11 @@ export const directCareerRows = {
         "lastDelta": [
           {
             "step": {
-              "type": "repeatResearch",
-              "id": "STR_GNOME",
-              "assumeAvailability": true
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_SMUGGLER_GOON",
+              "assumeOutcome": true
             },
             "trace": {
               "added": [],
@@ -7218,248 +7462,195 @@ export const directCareerRows = {
               "reopened": [],
               "conditional": true,
               "notes": [
-                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_MARSEC, STR_NINJA, STR_HISTORY_001, STR_HISTORY_002, STR_HISTORY_003, STR_HISTORY_004, STR_HISTORY_005, STR_HISTORY_006, STR_HISTORY_007, STR_HISTORY_008, STR_HISTORY_009, STR_HISTORY_010, STR_HISTORY_011, STR_HISTORY_016, STR_HISTORY_019, STR_GNOME_TOME_3, STR_GNOME_TOME_5, STR_GNOME_TOME_6, STR_GNOME_TOME_9, STR_GNOME_TOME_13, STR_PARTS_WEAPON_MC, STR_PARTS_GAUSS_CAPACITOR, STR_PARTS_GAUSS_COIL, STR_PARTS_HEAVY_COUPLINGS, STR_ROBOTIC_SPIDERS, STR_MUTON_CORPSE, STR_YELLOW_GEM, STR_BLUE_GEM, STR_GREEN_GEM, STR_RED_GEM, STR_DIAMOND, STR_LIQUID_METALS, STR_HC_BS_AMMO, PILLBOX_ARMOR, FIELD_GUN_ARMOR, STR_TURRET_MINIGUN_ARMOR, STR_VIPER_LAUNCHER_DAMAGED, STR_PINK_DESERTS, STR_GRAVBALL_LEAGUE, STR_JILLSVILLE, STR_RIMRIDERS, STR_SECRET_SOCIETIES, STR_GNOME_MINING_SUIT, STR_RED_BARON_INTERCEPTOR, STR_HURICANE_INTERCEPTOR, STR_PINUP_113, STR_PINUP_118, STR_PINUP_125, STR_PINUP_133, STR_PINUP_134, STR_PINUP_135, STR_PINUP_138, STR_PINUP_140, STR_PINUP_141, STR_PINUP_144, STR_PINUP_146, STR_PINUP_153, STR_PINUP_156, STR_PINUP_161, STR_VIP_008, STR_VIP_010, STR_POETRY_001, STR_POETRY_002, STR_POETRY_003",
-                "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_NINJA, STR_THROWING_STARS, STR_FUSO_KNIVES, STR_OLD_MAGNUM, STR_MAGNUM, STR_SKORPION, STR_SMG_10MM, STR_SHOTGUN_POLICE, STR_SCOUT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_SAW, STR_SNIPER_RIFLE, STR_UAC_SHOTGUN, STR_LACC, STR_HUNTING_LASER, STR_MISSION_SMUGGLING, STR_ALIEN_ABDUCTION_PIR, STR_LOOTBOX_PREPPER, STR_FLINTLOCK_BALLS_G, STR_DOLLAR_BRIEFCASE, STR_LOOTBOX_SMUGGLER, STR_SPACE_JUNKERS, STR_GOLDEN_GUNS, STR_RIMRIDERS, STR_ANIMATRONS, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_CEREBRALA, STR_TOGUA, STR_RODELHIA, STR_DEEP_ONE, STR_AQUATOID, STR_THE_SILENCE, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_MILCONVOY, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_133, STR_PINUP_135, STR_PINUP_136, STR_PINUP_143, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_007, STR_VIP_021, STR_VIP_022"
               ]
             },
             "chronology": [
               {
+                "kind": "repeat",
+                "id": "STR_SMUGGLER_GOON",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
                 "kind": "free-pending",
-                "id": "STR_GNOME",
-                "phase": "before-source",
+                "id": "STR_SMUGGLER_GOON",
+                "phase": "after-source",
                 "choices": [
-                  "STR_MARSEC",
                   "STR_NINJA",
-                  "STR_HISTORY_001",
-                  "STR_HISTORY_002",
-                  "STR_HISTORY_003",
-                  "STR_HISTORY_004",
-                  "STR_HISTORY_005",
-                  "STR_HISTORY_006",
-                  "STR_HISTORY_007",
-                  "STR_HISTORY_008",
-                  "STR_HISTORY_009",
-                  "STR_HISTORY_010",
-                  "STR_HISTORY_011",
-                  "STR_HISTORY_016",
-                  "STR_HISTORY_019",
-                  "STR_GNOME_TOME_3",
-                  "STR_GNOME_TOME_5",
-                  "STR_GNOME_TOME_6",
-                  "STR_GNOME_TOME_9",
-                  "STR_GNOME_TOME_13",
-                  "STR_PARTS_WEAPON_MC",
-                  "STR_PARTS_GAUSS_CAPACITOR",
-                  "STR_PARTS_GAUSS_COIL",
-                  "STR_PARTS_HEAVY_COUPLINGS",
-                  "STR_ROBOTIC_SPIDERS",
-                  "STR_MUTON_CORPSE",
-                  "STR_YELLOW_GEM",
-                  "STR_BLUE_GEM",
-                  "STR_GREEN_GEM",
-                  "STR_RED_GEM",
-                  "STR_DIAMOND",
-                  "STR_LIQUID_METALS",
-                  "STR_HC_BS_AMMO",
-                  "PILLBOX_ARMOR",
-                  "FIELD_GUN_ARMOR",
-                  "STR_TURRET_MINIGUN_ARMOR",
-                  "STR_VIPER_LAUNCHER_DAMAGED",
-                  "STR_PINK_DESERTS",
-                  "STR_GRAVBALL_LEAGUE",
-                  "STR_JILLSVILLE",
+                  "STR_THROWING_STARS",
+                  "STR_FUSO_KNIVES",
+                  "STR_OLD_MAGNUM",
+                  "STR_MAGNUM",
+                  "STR_SKORPION",
+                  "STR_SMG_10MM",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_RIFLE",
+                  "STR_UAC_RIFLE",
+                  "STR_SAW",
+                  "STR_SNIPER_RIFLE",
+                  "STR_UAC_SHOTGUN",
+                  "STR_LACC",
+                  "STR_HUNTING_LASER",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_LOOTBOX_PREPPER",
+                  "STR_FLINTLOCK_BALLS_G",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_LOOTBOX_SMUGGLER",
+                  "STR_SPACE_JUNKERS",
+                  "STR_GOLDEN_GUNS",
                   "STR_RIMRIDERS",
-                  "STR_SECRET_SOCIETIES",
-                  "STR_GNOME_MINING_SUIT",
-                  "STR_RED_BARON_INTERCEPTOR",
-                  "STR_HURICANE_INTERCEPTOR",
-                  "STR_PINUP_113",
-                  "STR_PINUP_118",
-                  "STR_PINUP_125",
+                  "STR_ANIMATRONS",
+                  "STR_ASTRONAUGHTS",
+                  "STR_BLOBBERS",
+                  "STR_CLICKORS",
+                  "STR_QUIRIANS",
+                  "STR_CEREBRALA",
+                  "STR_TOGUA",
+                  "STR_RODELHIA",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_THE_SILENCE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_POL_CHASER",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_087",
                   "STR_PINUP_133",
-                  "STR_PINUP_134",
                   "STR_PINUP_135",
-                  "STR_PINUP_138",
-                  "STR_PINUP_140",
-                  "STR_PINUP_141",
-                  "STR_PINUP_144",
-                  "STR_PINUP_146",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_152",
                   "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
                   "STR_PINUP_156",
-                  "STR_PINUP_161",
-                  "STR_VIP_008",
-                  "STR_VIP_010",
-                  "STR_POETRY_001",
-                  "STR_POETRY_002",
-                  "STR_POETRY_003"
+                  "STR_PINUP_164",
+                  "STR_VIP_006",
+                  "STR_VIP_007",
+                  "STR_VIP_021",
+                  "STR_VIP_022"
                 ],
                 "sequential": false,
-                "eligibility": {
-                  "kind": "lab",
-                  "dependencies": [],
-                  "dependenciesMet": true,
-                  "unlockSources": [],
-                  "requires": []
-                },
                 "tickets": [
-                  {
-                    "id": "STR_MARSEC",
-                    "guard": null
-                  },
                   {
                     "id": "STR_NINJA",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_001",
+                    "id": "STR_THROWING_STARS",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_002",
+                    "id": "STR_FUSO_KNIVES",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_003",
+                    "id": "STR_OLD_MAGNUM",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_004",
+                    "id": "STR_MAGNUM",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_005",
+                    "id": "STR_SKORPION",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_006",
+                    "id": "STR_SMG_10MM",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_007",
+                    "id": "STR_SHOTGUN_POLICE",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_008",
+                    "id": "STR_SCOUT_RIFLE",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_009",
+                    "id": "STR_RIFLE",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_010",
+                    "id": "STR_UAC_RIFLE",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_011",
+                    "id": "STR_SAW",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_016",
+                    "id": "STR_SNIPER_RIFLE",
                     "guard": null
                   },
                   {
-                    "id": "STR_HISTORY_019",
+                    "id": "STR_UAC_SHOTGUN",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_TOME_3",
+                    "id": "STR_LACC",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_TOME_5",
+                    "id": "STR_HUNTING_LASER",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_TOME_6",
+                    "id": "STR_MISSION_SMUGGLING",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_TOME_9",
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_TOME_13",
+                    "id": "STR_LOOTBOX_PREPPER",
                     "guard": null
                   },
                   {
-                    "id": "STR_PARTS_WEAPON_MC",
+                    "id": "STR_FLINTLOCK_BALLS_G",
                     "guard": null
                   },
                   {
-                    "id": "STR_PARTS_GAUSS_CAPACITOR",
+                    "id": "STR_DOLLAR_BRIEFCASE",
                     "guard": null
                   },
                   {
-                    "id": "STR_PARTS_GAUSS_COIL",
+                    "id": "STR_LOOTBOX_SMUGGLER",
                     "guard": null
                   },
                   {
-                    "id": "STR_PARTS_HEAVY_COUPLINGS",
+                    "id": "STR_SPACE_JUNKERS",
                     "guard": null
                   },
                   {
-                    "id": "STR_ROBOTIC_SPIDERS",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_MUTON_CORPSE",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_YELLOW_GEM",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_BLUE_GEM",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_GREEN_GEM",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_RED_GEM",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_DIAMOND",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_LIQUID_METALS",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_HC_BS_AMMO",
-                    "guard": null
-                  },
-                  {
-                    "id": "PILLBOX_ARMOR",
-                    "guard": null
-                  },
-                  {
-                    "id": "FIELD_GUN_ARMOR",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_TURRET_MINIGUN_ARMOR",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_VIPER_LAUNCHER_DAMAGED",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_PINK_DESERTS",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_GRAVBALL_LEAGUE",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_JILLSVILLE",
+                    "id": "STR_GOLDEN_GUNS",
                     "guard": null
                   },
                   {
@@ -7467,31 +7658,91 @@ export const directCareerRows = {
                     "guard": null
                   },
                   {
-                    "id": "STR_SECRET_SOCIETIES",
+                    "id": "STR_ANIMATRONS",
                     "guard": null
                   },
                   {
-                    "id": "STR_GNOME_MINING_SUIT",
+                    "id": "STR_ASTRONAUGHTS",
                     "guard": null
                   },
                   {
-                    "id": "STR_RED_BARON_INTERCEPTOR",
+                    "id": "STR_BLOBBERS",
                     "guard": null
                   },
                   {
-                    "id": "STR_HURICANE_INTERCEPTOR",
+                    "id": "STR_CLICKORS",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_113",
+                    "id": "STR_QUIRIANS",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_118",
+                    "id": "STR_CEREBRALA",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_125",
+                    "id": "STR_TOGUA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THE_SILENCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CHASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_087",
                     "guard": null
                   },
                   {
@@ -7499,31 +7750,19 @@ export const directCareerRows = {
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_134",
-                    "guard": null
-                  },
-                  {
                     "id": "STR_PINUP_135",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_138",
+                    "id": "STR_PINUP_136",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_140",
+                    "id": "STR_PINUP_143",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_141",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_PINUP_144",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_PINUP_146",
+                    "id": "STR_PINUP_152",
                     "guard": null
                   },
                   {
@@ -7531,31 +7770,35 @@ export const directCareerRows = {
                     "guard": null
                   },
                   {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
                     "id": "STR_PINUP_156",
                     "guard": null
                   },
                   {
-                    "id": "STR_PINUP_161",
+                    "id": "STR_PINUP_164",
                     "guard": null
                   },
                   {
-                    "id": "STR_VIP_008",
+                    "id": "STR_VIP_006",
                     "guard": null
                   },
                   {
-                    "id": "STR_VIP_010",
+                    "id": "STR_VIP_007",
                     "guard": null
                   },
                   {
-                    "id": "STR_POETRY_001",
+                    "id": "STR_VIP_021",
                     "guard": null
                   },
                   {
-                    "id": "STR_POETRY_002",
-                    "guard": null
-                  },
-                  {
-                    "id": "STR_POETRY_003",
+                    "id": "STR_VIP_022",
                     "guard": null
                   }
                 ]
@@ -7565,63 +7808,75 @@ export const directCareerRows = {
           {
             "step": {
               "type": "freeResearch",
-              "source": "STR_GNOME",
-              "research": "STR_HURICANE_INTERCEPTOR",
+              "source": "STR_SMUGGLER_GOON",
+              "research": "STR_LACC",
               "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_HURICANE_INTERCEPTOR"
+                "STR_LACC",
+                "STR_LIGHT_CANNONS"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
               "conditional": true,
               "notes": [
-                "무료 연구 무작위 선택 STR_HURICANE_INTERCEPTOR을 가정 · 추첨권 1/64"
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_LIGHT_CANNONS ← STR_LACC",
+                "무료 연구 무작위 선택 STR_LACC을 가정 · 추첨권 1/61"
               ]
             },
             "chronology": [
               {
                 "kind": "complete",
-                "id": "STR_HURICANE_INTERCEPTOR",
+                "id": "STR_LACC",
                 "method": "free",
-                "source": "STR_GNOME",
+                "source": "STR_SMUGGLER_GOON",
                 "conditional": false,
                 "disables": [],
                 "reenables": [],
                 "unlocks": [
-                  "STR_OLD_AIRCRAFT_REPAIRED"
+                  "STR_LIGHT_CANNONS"
                 ],
                 "eligibility": {
                   "kind": "free",
-                  "id": "STR_HURICANE_INTERCEPTOR",
+                  "id": "STR_LACC",
                   "ticketCount": 1,
-                  "totalTickets": 64,
-                  "probability": 0.015625,
+                  "totalTickets": 61,
+                  "probability": 0.01639344262295082,
                   "conditional": true,
                   "sequential": false,
                   "provenanceKnown": true,
                   "direct": true,
                   "guards": [],
-                  "phase": "before-source"
+                  "phase": "after-source"
                 }
               },
               {
-                "kind": "repeat",
-                "id": "STR_GNOME",
-                "method": "lab-after-free",
-                "source": "STR_HURICANE_INTERCEPTOR",
-                "conditional": false,
+                "kind": "auto-zero",
+                "id": "STR_LIGHT_CANNONS",
+                "method": "auto-zero",
+                "source": "STR_LACC",
+                "conditional": true,
                 "disables": [],
                 "reenables": [],
-                "unlocks": [],
+                "unlocks": [
+                  "STR_EXPLOSIVE_AMMO_PREQ"
+                ],
+                "disabledWhenPopped": false,
                 "eligibility": {
-                  "kind": "lab",
-                  "dependencies": [],
-                  "dependenciesMet": true,
-                  "unlockSources": [],
-                  "requires": []
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_SPARTAN_MG",
+                    "STR_LACC"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_LACC"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_LACC"
                 }
               }
             ]
@@ -8300,7 +8555,19 @@ export const directCareerRows = {
             "STR_GRENADE_LAUNCHER",
             "STR_HEAVY_CANNON",
             "STR_HEAVY_PISTOL",
-            "STR_HURICANE_INTERCEPTOR"
+            "STR_HURICANE_INTERCEPTOR",
+            "STR_HYBRID_HUMAN_LEGACY",
+            "STR_HYBRID_ARMOR_THINMAN_UC",
+            "STR_HYBRID_OF_TWILIGHT",
+            "STR_HYBRID_RECRUITMENT_ZZZ",
+            "STR_HYBRID_ARMOR_JUMPSUIT_UC",
+            "STR_HYBRID_NUDE_SEA_UC",
+            "STR_HYBRID_TAC_VEST_UC",
+            "STR_HYBRID_THONG_SEA_UC",
+            "STR_HYBRID_VOODOO",
+            "STR_INFANTRY_RIFLE",
+            "STR_LACC",
+            "STR_LIGHT_CANNONS"
           ],
           "disabled": [
             "STR_CAPTAIN_DUMBASS",
@@ -8382,7 +8649,8 @@ export const directCareerRows = {
             "STR_LONGEVITY_SERUM": 3,
             "STR_OLD_BOOKS": 1,
             "STR_HUMAN_NOBLEWOMAN": 1,
-            "STR_BLACK_CAT": 1
+            "STR_BLACK_CAT": 1,
+            "STR_HYBRID_OF_TWILIGHT": 1
           },
           "baseFunctions": [
             "CPU",
@@ -8403,7 +8671,7 @@ export const directCareerRows = {
             "STR_CAPTAIN_PERSONALITY_TEST": 1,
             "STR_CAPTAINS_RANK_01": 1,
             "STR_CAPTAINS_RANK_02": 1,
-            "STR_GOLD_AT_SEANS_NEW_FACES": 73,
+            "STR_GOLD_AT_SEANS_NEW_FACES": 75,
             "STR_BLACKMARCH_GNOME_EVENT": 1,
             "STR_COOKING_EVENT_RECIPES": 8,
             "STR_GNOME_TECH_EVENT": 12,
@@ -8416,7 +8684,8 @@ export const directCareerRows = {
             "STR_GAMBLING_NIGHT_WIN": 1,
             "STR_KNOCK_KNOCK_CATGIRL": 1,
             "STR_SCHOOLBUS_EVENT": 1,
-            "STR_GOODSCORE_CAT": 1
+            "STR_GOODSCORE_CAT": 1,
+            "STR_HYBRID_OF_TWILIGHT_EVENT": 1
           },
           "completedMissions": null,
           "funds": 40000,
@@ -79755,17 +80024,1040 @@ export const directCareerRows = {
                 }
               }
             ]
+          },
+          {
+            "step": {
+              "type": "eventItem",
+              "event": "STR_HYBRID_OF_TWILIGHT_EVENT",
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_HYBRID_OF_TWILIGHT_EVENT",
+                "실행 확률 20%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "고정 아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_HYBRID_OF_TWILIGHT_EVENT",
+              "sourceIndex": 583,
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "receiptKey": "event:STR_HYBRID_OF_TWILIGHT_EVENT",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_HYBRID_OF_TWILIGHT_EVENT의 색인된 고정 아이템 보상: STR_HYBRID_OF_TWILIGHT ×1",
+                "보상 배송/수령 시점 가정; 누락된 부수 보상 및 실제 8.7.1 전송 시점 미검증. 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_HYBRID_OF_TWILIGHT"
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_HYBRID_HUMAN_LEGACY"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_HYBRID_OF_TWILIGHT",
+                "phase": "before-source",
+                "choices": [
+                  "STR_HYBRID_HUMAN_LEGACY"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_HYBRID_HUMAN_LEGACY",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_HYBRID_OF_TWILIGHT",
+              "research": "STR_HYBRID_HUMAN_LEGACY",
+              "assumeOutcome": false
+            },
+            "trace": {
+              "added": [
+                "STR_HYBRID_ARMOR_JUMPSUIT_UC",
+                "STR_HYBRID_ARMOR_THINMAN_UC",
+                "STR_HYBRID_HUMAN_LEGACY",
+                "STR_HYBRID_NUDE_SEA_UC",
+                "STR_HYBRID_OF_TWILIGHT",
+                "STR_HYBRID_RECRUITMENT_ZZZ",
+                "STR_HYBRID_TAC_VEST_UC",
+                "STR_HYBRID_THONG_SEA_UC",
+                "STR_HYBRID_VOODOO"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_ARMOR_THINMAN_UC ← STR_HYBRID_HUMAN_LEGACY",
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_RECRUITMENT_ZZZ ← STR_HYBRID_OF_TWILIGHT",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_ARMOR_JUMPSUIT_UC ← STR_HYBRID_RECRUITMENT_ZZZ",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_NUDE_SEA_UC ← STR_HYBRID_RECRUITMENT_ZZZ",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_TAC_VEST_UC ← STR_HYBRID_RECRUITMENT_ZZZ",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_THONG_SEA_UC ← STR_HYBRID_RECRUITMENT_ZZZ",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_HYBRID_VOODOO ← STR_HYBRID_RECRUITMENT_ZZZ"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_HYBRID_HUMAN_LEGACY",
+                "method": "free",
+                "source": "STR_HYBRID_OF_TWILIGHT",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_HYBRID_HUMAN_LEGACY",
+                  "ticketCount": 1,
+                  "totalTickets": 1,
+                  "probability": 1,
+                  "conditional": false,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_ARMOR_THINMAN_UC",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_HUMAN_LEGACY",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_HYBRID_HUMAN_LEGACY"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_HUMAN_LEGACY"
+                }
+              },
+              {
+                "kind": "complete",
+                "id": "STR_HYBRID_OF_TWILIGHT",
+                "method": "lab-after-free",
+                "source": "STR_HYBRID_HUMAN_LEGACY",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_HYBRID_RECRUITMENT_ZZZ"
+                ],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_OF_TWILIGHT",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_TANKP_PREQ"
+                ],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_HYBRID_RECRUITMENT",
+                    "STR_HYBRID_OF_TWILIGHT",
+                    "STR_HYBRID_PATH"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_HYBRID_OF_TWILIGHT"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_OF_TWILIGHT"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_ARMOR_JUMPSUIT_UC",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_RUNT_OUTFIT",
+                    "STR_HYBRID_RECRUITMENT_ZZZ"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_RECRUITMENT_ZZZ"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_NUDE_SEA_UC",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_MISSION_SEA_ADVENTURE",
+                    "STR_HYBRID_RECRUITMENT_ZZZ"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_RECRUITMENT_ZZZ"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_TAC_VEST_UC",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_JACKSTOWN_SCOUTING",
+                    "STR_HYBRID_RECRUITMENT_ZZZ"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_RECRUITMENT_ZZZ"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_THONG_SEA_UC",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_MISSION_SEA_ADVENTURE",
+                    "STR_HYBRID_RECRUITMENT_ZZZ"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_RECRUITMENT_ZZZ"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_HYBRID_VOODOO",
+                "method": "auto-zero",
+                "source": "STR_HYBRID_RECRUITMENT_ZZZ",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_HYBRID_RECRUITMENT_ZZZ"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_HYBRID_RECRUITMENT_ZZZ"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_RET_HYBRID",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_POSTRAPTURE, STR_MAGNUM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_LASER_PISTOL_MINI, STR_TEC9, STR_SHOTGUN, STR_SHOTGUN_POLICE, STR_OLD_RIFLE, STR_SNIPER_RIFLE, STR_VARMINT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_INFANTRY_RIFLE, STR_RIFLE_M16, STR_HUNTING_LASER, STR_SAW, STR_ACID_GRENADE, STR_RETICULAN_ELECTROGUN, STR_RETICULAN_LASER_PISTOL, STR_RETICULAN_LASER_GUN, STR_RETICULAN_PLASMA_GUN, STR_FLINTLOCK_BALLS_G, STR_DEEP_ONE, STR_AQUATOID, STR_VESSEL_POL_PATROL, STR_PEASANT_BONDAGE_GEAR_UC, STR_PINUP_068, STR_PINUP_122, STR_PINUP_135, STR_PINUP_154, STR_PINUP_163, STR_VIP_007"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_RET_HYBRID",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_RET_HYBRID",
+                "phase": "after-source",
+                "choices": [
+                  "STR_POSTRAPTURE",
+                  "STR_MAGNUM",
+                  "STR_REVOLVER",
+                  "STR_REVOLVER_POLICE",
+                  "STR_LASER_PISTOL_MINI",
+                  "STR_TEC9",
+                  "STR_SHOTGUN",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_OLD_RIFLE",
+                  "STR_SNIPER_RIFLE",
+                  "STR_VARMINT_RIFLE",
+                  "STR_RIFLE",
+                  "STR_UAC_RIFLE",
+                  "STR_INFANTRY_RIFLE",
+                  "STR_RIFLE_M16",
+                  "STR_HUNTING_LASER",
+                  "STR_SAW",
+                  "STR_ACID_GRENADE",
+                  "STR_RETICULAN_ELECTROGUN",
+                  "STR_RETICULAN_LASER_PISTOL",
+                  "STR_RETICULAN_LASER_GUN",
+                  "STR_RETICULAN_PLASMA_GUN",
+                  "STR_FLINTLOCK_BALLS_G",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_PEASANT_BONDAGE_GEAR_UC",
+                  "STR_PINUP_068",
+                  "STR_PINUP_122",
+                  "STR_PINUP_135",
+                  "STR_PINUP_154",
+                  "STR_PINUP_163",
+                  "STR_VIP_007"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_POSTRAPTURE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_REVOLVER_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LASER_PISTOL_MINI",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TEC9",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VARMINT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_INFANTRY_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE_M16",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SAW",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ACID_GRENADE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_ELECTROGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_LASER_PISTOL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_LASER_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RETICULAN_PLASMA_GUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FLINTLOCK_BALLS_G",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PEASANT_BONDAGE_GEAR_UC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_122",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_135",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_163",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_RET_HYBRID",
+              "research": "STR_INFANTRY_RIFLE",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_INFANTRY_RIFLE"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_INFANTRY_RIFLE을 가정 · 추첨권 1/33"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_INFANTRY_RIFLE",
+                "method": "free",
+                "source": "STR_RET_HYBRID",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_AMMO_MANUFACTURING_2_PREQ",
+                  "STR_RIFLES_SUMMARY",
+                  "STR_BATTLE_RIFLE_CLIP"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_INFANTRY_RIFLE",
+                  "ticketCount": 1,
+                  "totalTickets": 33,
+                  "probability": 0.030303030303030304,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "eventResearch",
+              "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "research": "STR_SMUGGLER_GOON",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+                "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+                "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_NINJA, STR_THROWING_STARS, STR_FUSO_KNIVES, STR_OLD_MAGNUM, STR_MAGNUM, STR_SKORPION, STR_SMG_10MM, STR_SHOTGUN_POLICE, STR_SCOUT_RIFLE, STR_RIFLE, STR_UAC_RIFLE, STR_SAW, STR_SNIPER_RIFLE, STR_UAC_SHOTGUN, STR_LACC, STR_HUNTING_LASER, STR_MISSION_SMUGGLING, STR_ALIEN_ABDUCTION_PIR, STR_LOOTBOX_PREPPER, STR_FLINTLOCK_BALLS_G, STR_DOLLAR_BRIEFCASE, STR_LOOTBOX_SMUGGLER, STR_SPACE_JUNKERS, STR_GOLDEN_GUNS, STR_RIMRIDERS, STR_ANIMATRONS, STR_ASTRONAUGHTS, STR_BLOBBERS, STR_CLICKORS, STR_QUIRIANS, STR_CEREBRALA, STR_TOGUA, STR_RODELHIA, STR_DEEP_ONE, STR_AQUATOID, STR_THE_SILENCE, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_POL_CHASER, STR_VESSEL_MILCONVOY, STR_GRAVBALL_LEAGUE, STR_PINUP_068, STR_PINUP_072, STR_PINUP_087, STR_PINUP_133, STR_PINUP_135, STR_PINUP_136, STR_PINUP_143, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_PINUP_156, STR_PINUP_164, STR_VIP_006, STR_VIP_007, STR_VIP_021, STR_VIP_022"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "repeat",
+                "id": "STR_SMUGGLER_GOON",
+                "method": "event",
+                "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "event",
+                  "positive": [
+                    "STR_CAPTAIN_GOLD"
+                  ],
+                  "negative": [],
+                  "repeated": true
+                }
+              },
+              {
+                "kind": "free-pending",
+                "id": "STR_SMUGGLER_GOON",
+                "phase": "after-source",
+                "choices": [
+                  "STR_NINJA",
+                  "STR_THROWING_STARS",
+                  "STR_FUSO_KNIVES",
+                  "STR_OLD_MAGNUM",
+                  "STR_MAGNUM",
+                  "STR_SKORPION",
+                  "STR_SMG_10MM",
+                  "STR_SHOTGUN_POLICE",
+                  "STR_SCOUT_RIFLE",
+                  "STR_RIFLE",
+                  "STR_UAC_RIFLE",
+                  "STR_SAW",
+                  "STR_SNIPER_RIFLE",
+                  "STR_UAC_SHOTGUN",
+                  "STR_LACC",
+                  "STR_HUNTING_LASER",
+                  "STR_MISSION_SMUGGLING",
+                  "STR_ALIEN_ABDUCTION_PIR",
+                  "STR_LOOTBOX_PREPPER",
+                  "STR_FLINTLOCK_BALLS_G",
+                  "STR_DOLLAR_BRIEFCASE",
+                  "STR_LOOTBOX_SMUGGLER",
+                  "STR_SPACE_JUNKERS",
+                  "STR_GOLDEN_GUNS",
+                  "STR_RIMRIDERS",
+                  "STR_ANIMATRONS",
+                  "STR_ASTRONAUGHTS",
+                  "STR_BLOBBERS",
+                  "STR_CLICKORS",
+                  "STR_QUIRIANS",
+                  "STR_CEREBRALA",
+                  "STR_TOGUA",
+                  "STR_RODELHIA",
+                  "STR_DEEP_ONE",
+                  "STR_AQUATOID",
+                  "STR_THE_SILENCE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_VESSEL_BANDIT_MOSQUITO",
+                  "STR_VESSEL_BANDIT_WASP",
+                  "STR_VESSEL_BANDIT_COBRA",
+                  "STR_VESSEL_POL_PATROL",
+                  "STR_VESSEL_POL_CHASER",
+                  "STR_VESSEL_MILCONVOY",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_068",
+                  "STR_PINUP_072",
+                  "STR_PINUP_087",
+                  "STR_PINUP_133",
+                  "STR_PINUP_135",
+                  "STR_PINUP_136",
+                  "STR_PINUP_143",
+                  "STR_PINUP_152",
+                  "STR_PINUP_153",
+                  "STR_PINUP_154",
+                  "STR_PINUP_155",
+                  "STR_PINUP_156",
+                  "STR_PINUP_164",
+                  "STR_VIP_006",
+                  "STR_VIP_007",
+                  "STR_VIP_021",
+                  "STR_VIP_022"
+                ],
+                "sequential": false,
+                "tickets": [
+                  {
+                    "id": "STR_NINJA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THROWING_STARS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FUSO_KNIVES",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_OLD_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MAGNUM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SKORPION",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SMG_10MM",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SHOTGUN_POLICE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SCOUT_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SAW",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SNIPER_RIFLE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_UAC_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LACC",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_HUNTING_LASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_MISSION_SMUGGLING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ALIEN_ABDUCTION_PIR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LOOTBOX_PREPPER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_FLINTLOCK_BALLS_G",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DOLLAR_BRIEFCASE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_LOOTBOX_SMUGGLER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_SPACE_JUNKERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GOLDEN_GUNS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RIMRIDERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ANIMATRONS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_ASTRONAUGHTS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_BLOBBERS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CLICKORS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_QUIRIANS",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_CEREBRALA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_TOGUA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RODELHIA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_AQUATOID",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_THE_SILENCE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_MOSQUITO",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_WASP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_BANDIT_COBRA",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_CHASER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_MILCONVOY",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_068",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_072",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_087",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_133",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_135",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_143",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_152",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_153",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_155",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_156",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_164",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_006",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_021",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_022",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_SMUGGLER_GOON",
+              "research": "STR_LACC",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "STR_LACC",
+                "STR_LIGHT_CANNONS"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): STR_LIGHT_CANNONS ← STR_LACC",
+                "무료 연구 무작위 선택 STR_LACC을 가정 · 추첨권 1/61"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_LACC",
+                "method": "free",
+                "source": "STR_SMUGGLER_GOON",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_LIGHT_CANNONS"
+                ],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_LACC",
+                  "ticketCount": 1,
+                  "totalTickets": 61,
+                  "probability": 0.01639344262295082,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "after-source"
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "STR_LIGHT_CANNONS",
+                "method": "auto-zero",
+                "source": "STR_LACC",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_EXPLOSIVE_AMMO_PREQ"
+                ],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_SPARTAN_MG",
+                    "STR_LACC"
+                  ],
+                  "dependenciesMet": false,
+                  "unlockSources": [
+                    "STR_LACC"
+                  ],
+                  "requires": [],
+                  "trigger": "STR_LACC"
+                }
+              }
+            ]
           }
         ],
         "restoreMode": "replay exact ledger with current engine; snapshot is diagnostic only",
         "actualGameCertified": false
       },
       "cloudAttempts": {
-        "baseActions": 583,
+        "baseActions": 591,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_KNIGHT_60",
             "errors": [
@@ -79776,8 +81068,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ZAN_01": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_ZAN_01",
             "errors": [
@@ -80385,11 +81677,27 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_053": {
-            "tries": 1,
-            "lastBase": 519,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
-            "reason": "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
-            "accepted": false
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
+              "실행 가능한 획득 대안 미해결: STR_GDX_011",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS_ACCEL\",\"research\"",
+              "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
+              "STR_PINUP_128: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"script\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"research\":\"STR_PI",
+              "선행 이벤트의 실행 가능한 색인 경로 미해결: STR_TEC_EVENT_FIRST_CONTACT",
+              "실행 가능한 획득 대안 미해결: STR_TEC_036",
+              "실행 가능한 획득 대안 미해결: STR_TEC_051",
+              "실행 가능한 획득 대안 미해결: STR_TEC_040",
+              "실행 가능한 획득 대안 미해결: STR_TEC_001",
+              "실행 가능한 획득 대안 미해결: STR_TEC_041"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_GDX_129": {
             "tries": 1,
@@ -80520,11 +81828,27 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 1,
-            "lastBase": 519,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
-            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
-            "accepted": false
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_LMG": {
             "tries": 1,
@@ -80541,15 +81865,31 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_TUNNELS": {
-            "tries": 1,
-            "lastBase": 521,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
-            "reason": "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
-            "accepted": false
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "STR_DOGE_PROCUREMENT: 이미 완료된 연구의 신규 보상·반복 연구 조건 없음: STR_DOGE_PROCUREMENT",
+              "현 캠페인에서 복구 불가능한 선행 연구: STR_TINY_DRILL_INVESTIGATION",
+              "실행 가능한 획득 대안 미해결: STR_TINY_DRILL_INVESTIGATION_DEP",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_FORTUNA_ANOMALY",
+              "실행 가능한 획득 대안 미해결: STR_FORTUNA_ANOMALY",
+              "미해결/순환/탐색 한도: STR_DATA_DISK_B",
+              "실행 가능한 획득 대안 미해결: STR_CODEX_GRAY_AWAKENED",
+              "현 캠페인에서 복구 불가능한 폐쇄 연구: STR_EMBRACE_THE_POWER",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_POLTERGEIST",
+              "실행 가능한 획득 대안 미해결: STR_POLTERGEIST",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_ARCANE_BOOK",
+              "STR_ZOMBIE_GRUBAS_TERRORIST: 아이템 필요: STR_DOCTOR_X_A40"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_MARSEC_BODYGUARD": {
-            "tries": 2,
-            "lastBase": 575,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -80568,7 +81908,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 18
           },
           "STR_MARSEC_MARINE": {
             "tries": 1,
@@ -80655,8 +81995,8 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MUTON_SOLDIER": {
-            "tries": 2,
-            "lastBase": 575,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -80675,7 +82015,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 7
+            "affectedCount": 17
           },
           "STR_NAZI_KKK": {
             "tries": 1,
@@ -81120,11 +82460,16 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 1,
-            "lastBase": 534,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_WIZ_081",
-            "accepted": false
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_WIZ_081"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 2
           },
           "STR_ACADEMY_PIONEER": {
             "tries": 1,
@@ -81190,8 +82535,8 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_CONTACT_SHIP_JUNKYARD": {
-            "tries": 3,
-            "lastBase": 571,
+            "tries": 7,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -81203,7 +82548,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 39
+            "affectedCount": 68
           },
           "STR_CONTACT_SMUGGLERS": {
             "tries": 1,
@@ -81213,11 +82558,27 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CRAFT_MISSILES_BASIC": {
-            "tries": 1,
-            "lastBase": 539,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
-            "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
-            "accepted": false
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_SPARTAN_TRIUMVIR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 2
           },
           "STR_DIVEBOMB_LAUNCHER_M": {
             "tries": 1,
@@ -81339,11 +82700,27 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 1,
-            "lastBase": 545,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
-            "reason": "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
-            "accepted": false
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
           },
           "STR_MIG_INTERCEPTOR": {
             "tries": 1,
@@ -81574,8 +82951,8 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_BASIC_INTERCEPTOR": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -81594,11 +82971,11 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 1
+            "affectedCount": 2
           },
           "STR_BOUNTY_HUNTING_PRIZE_SAYA": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
@@ -81606,11 +82983,11 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 17
+            "affectedCount": 36
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -81632,17 +83009,17 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TEC_190": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
               "실행 가능한 획득 대안 미해결: STR_GDX_011",
-              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":571,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":571,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
-              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":571,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":571,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS_ACCEL\",\"research\"",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS_ACCEL\",\"research\"",
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
-              "STR_PINUP_128: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":571,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":571,\"source\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"script\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"research\":\"STR_PI",
+              "STR_PINUP_128: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":591,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":591,\"source\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"script\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"research\":\"STR_PI",
               "선행 이벤트의 실행 가능한 색인 경로 미해결: STR_TEC_EVENT_FIRST_CONTACT",
               "실행 가능한 획득 대안 미해결: STR_TEC_036",
               "실행 가능한 획득 대안 미해결: STR_TEC_051",
@@ -81655,8 +83032,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -81781,8 +83158,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SAKURA_BLUEPRINTS": {
-            "tries": 2,
-            "lastBase": 571,
+            "tries": 6,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
             "errors": [
@@ -81790,7 +83167,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 7
+            "affectedCount": 39
           },
           "STR_ETHEREAL_COMMANDER": {
             "tries": 1,
@@ -81940,13 +83317,19 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 1,
-            "lastBase": 557,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_ETHEREAL_COMMANDER",
+            "errors": [
+              "미해결/순환/탐색 한도: STR_ETHEREAL_COMMANDER",
+              "실행 가능한 획득 대안 미해결: STR_ETHEREAL_COMMANDER",
+              "실행 가능한 획득 대안 미해결: STR_STAR_GOD_PUBLIC_ENEMY",
+              "실행 가능한 획득 대안 미해결: STR_KEYCARD_BLUE"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 2
           },
           "STR_BLACK_CAT": {
             "tries": 1,
@@ -81958,13 +83341,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 1,
-            "lastBase": 560,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_BOOK_OF_FIRE": {
             "tries": 1,
@@ -81976,13 +83373,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 1,
-            "lastBase": 560,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_LIGHT_CANNONS": {
             "tries": 1,
@@ -82044,13 +83455,25 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_PIRATE_AIRFORCE": {
-            "tries": 1,
-            "lastBase": 560,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_NECROPLANE_PARTS_RECYCLING",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_SHIP_JUNKYARD",
+              "미해결/순환/탐색 한도: STR_NECROPLANE_PARTS",
+              "실행 가능한 획득 대안 미해결: STR_AERODYNAMICS",
+              "실행 가능한 획득 대안 미해결: STR_HULL_REINFORCEMENT",
+              "실행 가능한 획득 대안 미해결: STR_TIGERSHARK_INTERCEPTOR",
+              "실행 가능한 획득 대안 미해결: STR_PIRATE_AIRFORCE"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 3
           },
           "STR_SHOOTA_PRODUCTION": {
             "tries": 1,
@@ -82071,22 +83494,50 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SPACE_SUIT": {
-            "tries": 1,
-            "lastBase": 563,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_WARRIOR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_SPACE_SUIT_LOKNAR": {
-            "tries": 1,
-            "lastBase": 563,
+            "tries": 2,
+            "lastBase": 587,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_WARRIOR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_BOUNTY_HUNTING_PRIZE_M_LASERS": {
             "tries": 1,
@@ -82107,13 +83558,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_177": {
-            "tries": 1,
-            "lastBase": 563,
+            "tries": 2,
+            "lastBase": 587,
             "stateTries": 1,
-            "reason": "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":563,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":563,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+            "reason": "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+            "errors": [
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS_ACCEL\",\"research\"",
+              "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
+              "STR_PINUP_128: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"script\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"research\":\"STR_PI",
+              "선행 이벤트의 실행 가능한 색인 경로 미해결: STR_TEC_EVENT_FIRST_CONTACT",
+              "실행 가능한 획득 대안 미해결: STR_TEC_036",
+              "실행 가능한 획득 대안 미해결: STR_TEC_051",
+              "실행 가능한 획득 대안 미해결: STR_TEC_040",
+              "실행 가능한 획득 대안 미해결: STR_TEC_001",
+              "실행 가능한 획득 대안 미해결: STR_TEC_041",
+              "실행 가능한 획득 대안 미해결: STR_TEC_080",
+              "실행 가능한 획득 대안 미해결: STR_TEC_081"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_BOUNTY_HUNTING_PRIZE_SILENCED_PISTOL": {
             "tries": 1,
@@ -82125,22 +83590,50 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 1,
-            "lastBase": 563,
+            "tries": 2,
+            "lastBase": 587,
             "stateTries": 1,
-            "reason": "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":563,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":563,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+            "reason": "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+            "errors": [
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_",
+              "STR_WASTELAND_SORCERESS: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS_ACCEL\",\"research\"",
+              "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
+              "STR_PINUP_128: 동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":587,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":587,\"source\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"script\":\"STR_TEC_EVENT_FIRST_CONTACT\",\"research\":\"STR_PI",
+              "선행 이벤트의 실행 가능한 색인 경로 미해결: STR_TEC_EVENT_FIRST_CONTACT",
+              "실행 가능한 획득 대안 미해결: STR_TEC_036",
+              "실행 가능한 획득 대안 미해결: STR_TEC_051",
+              "실행 가능한 획득 대안 미해결: STR_TEC_040",
+              "실행 가능한 획득 대안 미해결: STR_TEC_001",
+              "실행 가능한 획득 대안 미해결: STR_TEC_041",
+              "실행 가능한 획득 대안 미해결: STR_TEC_080",
+              "실행 가능한 획득 대안 미해결: STR_TEC_081"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_THE_MARTIAN_SOLUTION": {
-            "tries": 1,
-            "lastBase": 563,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_CAPTAIN_SAINT": {
             "tries": 1,
@@ -82256,13 +83749,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SUIT_HUMAN": {
-            "tries": 1,
-            "lastBase": 565,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_NINJA_WARRIOR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_RET_SECTOGRE",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_CODE_GOVT_RET",
+              "실행 가능한 획득 대안 미해결: STR_RET_SECTOGRE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_CAWS": {
             "tries": 1,
@@ -82274,13 +83781,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACESHIP_COOLING": {
-            "tries": 1,
-            "lastBase": 567,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "미해결/순환/탐색 한도: STR_HARPOON",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_HARPOON",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_TEC_003": {
             "tries": 1,
@@ -82403,13 +83924,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 1,
-            "lastBase": 569,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_PUSSY: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_PUSSY",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_DUMBASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_DUMBASS"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_DREAM_SEED": {
             "tries": 1,
@@ -82430,13 +83965,27 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 1,
-            "lastBase": 569,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_MUTANT_ALLIANCE",
+              "STR_DOGE_PROCUREMENT: 이미 완료된 연구의 신규 보상·반복 연구 조건 없음: STR_DOGE_PROCUREMENT"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_DOOM_DEMON_TERRORIST": {
             "tries": 1,
@@ -82448,22 +83997,50 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 1,
-            "lastBase": 569,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "externalInputs: forbidden-new-action:externalInputs",
+              "STR_LOOT_DISTRIBUTION: 이미 완료된 연구의 신규 보상·반복 연구 조건 없음: STR_LOOT_DISTRIBUTION",
+              "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_PUSSY: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_PUSSY",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_CRAFT_MISSILES": {
-            "tries": 1,
-            "lastBase": 569,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_150_JACK",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_200_JACK",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+              "실행 가능한 획득 대안 미해결: STR_TROPHY_GAMBLER",
+              "실행 가능한 획득 대안 미해결: STR_ANY_BASIC_TROPHY_UNLOCKED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_03",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "미해결/순환/탐색 한도: STR_TROPHY_TARGET_150_JACK",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 1
           },
           "STR_DOOM_GUNNER": {
             "tries": 1,
@@ -82475,13 +84052,27 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_INTERROGATION": {
-            "tries": 1,
-            "lastBase": 569,
+            "tries": 2,
+            "lastBase": 589,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_PUSSY: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_PUSSY",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_DUMBASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_DUMBASS"
+            ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 0
+            "affectedCount": 3
           },
           "STR_SPACE_MISSIONS_PREQ": {
             "tries": 1,
@@ -82667,8 +84258,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL": {
-            "tries": 1,
-            "lastBase": 571,
+            "tries": 5,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
             "errors": [
@@ -82679,7 +84270,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "stock",
-            "affectedCount": 5
+            "affectedCount": 33
           },
           "STR_CYBERDISC_TERRORIST": {
             "tries": 1,
@@ -82694,8 +84285,8 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 1,
-            "lastBase": 571,
+            "tries": 5,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
             "errors": [
@@ -82704,7 +84295,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "stock",
-            "affectedCount": 6
+            "affectedCount": 35
           },
           "STR_DOOM_SOLDIER": {
             "tries": 1,
@@ -82745,8 +84336,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 1,
-            "lastBase": 573,
+            "tries": 5,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
             "errors": [
@@ -82756,7 +84347,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 34
           },
           "STR_FLAMETHROWER_LR": {
             "tries": 1,
@@ -82845,8 +84436,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MAGICAL_GIRL": {
-            "tries": 1,
-            "lastBase": 575,
+            "tries": 5,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
             "errors": [
@@ -82858,7 +84449,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 32
           },
           "STR_GAUSS_PISTOL": {
             "tries": 1,
@@ -82930,8 +84521,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_MARSEC_BODYGUARD": {
-            "tries": 1,
-            "lastBase": 575,
+            "tries": 2,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -82950,7 +84541,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "stock",
-            "affectedCount": 5
+            "affectedCount": 18
           },
           "STR_GDX_005": {
             "tries": 1,
@@ -82965,8 +84556,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_MUTON_SOLDIER": {
-            "tries": 1,
-            "lastBase": 575,
+            "tries": 3,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
             "errors": [
@@ -82975,7 +84566,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "stock",
-            "affectedCount": 6
+            "affectedCount": 22
           },
           "STR_GDX_LAB_BLUEPRINT": {
             "tries": 1,
@@ -83246,8 +84837,8 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_CONTACT_MERCENARIES": {
-            "tries": 1,
-            "lastBase": 581,
+            "tries": 2,
+            "lastBase": 591,
             "stateTries": 1,
             "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
             "errors": [
@@ -83266,7 +84857,7 @@ export const directCareerRows = {
             ],
             "accepted": false,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 16
           },
           "STR_HURICANE_INTERCEPTOR": {
             "tries": 1,
@@ -83300,6 +84891,163 @@ export const directCareerRows = {
             "accepted": false,
             "taskType": "stock",
             "affectedCount": 4
+          },
+          "STR_HYBRID_OF_TWILIGHT": {
+            "tries": 1,
+            "lastBase": 583,
+            "stateTries": 1,
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "taskType": "research",
+            "affectedCount": 0
+          },
+          "STR_INFANTRY_RIFLE": {
+            "tries": 1,
+            "lastBase": 587,
+            "stateTries": 1,
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "taskType": "research",
+            "affectedCount": 0
+          },
+          "STR_JUNGLE_GAL": {
+            "tries": 1,
+            "lastBase": 589,
+            "stateTries": 1,
+            "reason": "실행 가능한 획득 대안 미해결: STR_JUNGLE_GAL",
+            "errors": [
+              "실행 가능한 획득 대안 미해결: STR_JUNGLE_GAL"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
+          },
+          "STR_LACC": {
+            "tries": 1,
+            "lastBase": 589,
+            "stateTries": 1,
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "taskType": "research",
+            "affectedCount": 1
+          },
+          "STR_LASER_PISTOL_LT": {
+            "tries": 1,
+            "lastBase": 591,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 0
+          },
+          "STR_LASER_PISTOL_PIR": {
+            "tries": 1,
+            "lastBase": 591,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 0
+          },
+          "STR_LASER_RIFLE_PIR": {
+            "tries": 1,
+            "lastBase": 591,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_BRIEFCASE",
+              "실행 가능한 획득 대안 미해결: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MUTON_SOLDIER",
+              "실행 가능한 획득 대안 미해결: STR_SAKURA_BLUEPRINTS",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "미해결/순환/탐색 한도: STR_CONTACT_MERCENARIES",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_MARSEC_BODYGUARD",
+              "실행 가능한 획득 대안 미해결: STR_MARSEC_BODYGUARD",
+              "미해결/순환/탐색 한도: STR_MUTON_SOLDIER"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 0
+          },
+          "STR_LFS_001": {
+            "tries": 1,
+            "lastBase": 591,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_PUSSY: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_PUSSY",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_DUMBASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_DUMBASS"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
+          },
+          "STR_LFS_002": {
+            "tries": 1,
+            "lastBase": 591,
+            "stateTries": 1,
+            "reason": "미해결/순환/탐색 한도: STR_CONTACT_SHIP_JUNKYARD",
+            "errors": [
+              "STR_CAPTAIN_SOREASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_PUSSY: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_PUSSY",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_RULER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE_UP",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PURE",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_GREEN_UP",
+              "STR_CAPTAIN_DUMBASS: 비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_CAPTAIN_DUMBASS"
+            ],
+            "accepted": false,
+            "taskType": "research",
+            "affectedCount": 1
           }
         }
       }
