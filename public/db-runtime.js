@@ -35,7 +35,19 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_BOOK_OF_SERMONS','STR_CASINO_KUPON_3_RECLAIM','random'],
     ['STR_BOOK_OF_SERMONS','STR_LOOTBOX_EXPEDITION_EX','random'],
     ['STR_NINJA_SCROLL','STR_SPY_ON_NINJAS','random'],
-    ['STR_DOCTOR_X_A60','STR_MARRY_DR_X','fixed']
+    ['STR_DOCTOR_X_A60','STR_MARRY_DR_X','fixed'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_BIG_EX','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_AUSTRALASIA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_EUROPE','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_NORTH_AFRICA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_NORTH_AMERICA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_PACIFIC','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA','random'],
+    ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA','random'],
+    ['STR_SIDEWINDER_MISSILES','STR_LOOTBOX_SUPPLIES_EX','random']
   ];
   const missingRoots=rootSpecimenRecipes.filter(([item,recipe,kind])=>data.researchRules?.[item]?.needItem===true&&data.researchRules[item].neededItem===item&&
     !data.itemSupply[item]?.[kind==='fixed'?'manufacture':'randomManufacture']?.some(r=>r.id===recipe));
