@@ -1,4 +1,4 @@
-import {pendingFreeOutcomes} from './event-chronology.js';
+import {pendingFreeOutcomes,eventTriggerState} from './event-chronology.js';
 import {itemOnlyEventIndex} from './item-only-event.js?v=20261130-item-event-1';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth} from './specimen-event-route.js?v=20261130-supply-4';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
@@ -576,7 +576,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(!ensureEarlierEvents(script,event,depth))continue;
     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
     if(generated(event)&&!session.current().pendingFree){success=true;noteChoice(key,idOf(route),routes.map(idOf),start);return seeds.length?noteChoice(seedKey,'search',seedOptions,start):true;}
-    if(!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+    if(!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month);
     if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
     if(!append(route.step)||!drain(null)||!generated(event))continue;
@@ -593,6 +593,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // A source with a mandatory unresolved ancestor cannot close that ancestor.
  // Do not confuse this branch-local condition with permanent impossibility.
  const circularGates=ids=>arr(ids).some(id=>visiting.has(id)&&!active(id));
+ const scriptStock=mission=>mission?session.current().items:eventTriggerState(session.current()).triggerItems;
+ const missingScriptItems=(script,mission=false)=>{const stock=scriptStock(mission);return stock==null?[]:arr(script.itemPositive).filter(id=>Number(stock[id]||0)<=0);};
+ function ensureScriptItems(script,depth,mission=false){
+  for(const id of missingScriptItems(script,mission))if(!acquireIndexedSample(id,1,depth+1)){record('이벤트·임무 필수 표본 확보 미해결: '+id);return false;}
+  const stock=scriptStock(mission);
+  return stock==null||(!missingScriptItems(script,mission).length&&!arr(script.itemNegative).some(id=>Number(stock[id]||0)>0));
+ }
  // Rank specimen routes using the LIVE campaign and current dependency
  // stack, before truncating candidate lists. This is a search hint only:
  // alternate grants remain eligible and every action still uses replay.
@@ -717,7 +724,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(budget||session.current().generatedEvents?.[route.event])return false;
      const script=route.script;
      if(!ensureEarlierEvents(script,route.event,depth))return false;
-     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
+     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
      if(!append({type:"eventItem",event:route.event,script:script.script,assumeOutcome:true}))return false;
@@ -728,7 +735,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(budget||visiting.has(route.research)||session.current().disabled.has(route.research))return false;
      const script=route.script;
      if(!ensureEarlierEvents(script,route.event,depth))return false;
-     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
+     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
      // A previously discovered event topic can still be selected while
      // it has an available getOneFree award. Use the common live frontier,
      // never bypass one-time, closure, month or event trigger checks.
@@ -1148,7 +1155,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(o.kind==="lab")ok=manual(id,preferred);
     else if(o.kind==="auto")ok=activateAutomatic(id,preferred);
     else if(o.kind==="event"||o.kind==="mission"){
-     const script=o.script,w=session.current();
+     const script=o.script;
+     if(!ensureScriptItems(script,depth,o.kind==='mission')||!arr(script.researchPositive).every(active))continue;
+     const w=session.current();
      if(arr(script.researchNegative).some(active)){record("배타 연구 조건 충돌: "+id);continue;}
      const month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null){record("이벤트·임무 발생 기간 또는 가중치 미충족: "+id);continue;}
