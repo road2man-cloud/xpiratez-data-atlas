@@ -754,10 +754,31 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const searchFirst=choiceBias.get(seedKey)==='search';
    if(!searchFirst&&tryStockSeed())return true;
    const collect=predicate=>{
+    if(stock()>=count||budget||session.current().pendingFree)return;
     for(const reward of (session.itemRewards?.()||[]).filter(x=>Number(x.items?.[item])>0&&predicate(x))){
-     if(!append(reward.step))break;
-     if(stock()>=count)break;
+     if(budget||stock()>=count)break;
+     // A rejected receipt must not hide another independently earned receipt.
+     append(reward.step);
     }
+   };
+   // Resolving an event gate may itself produce the requested specimen.
+   // Collect only replay-proven receipts before testing the next gate.
+   const prepareSpecimenEvent=route=>{
+    const script=route.script;
+    const earlier=ensureEarlierEvents(script,route.event,depth);
+    collect(()=>true);
+    if(stock()>=count)return 'supplied';
+    if(!earlier)return 'blocked';
+    for(const id of arr(script.researchPositive)){
+     const ok=active(id)||ensure(id,depth+1);
+     collect(()=>true);
+     if(stock()>=count)return 'supplied';
+     if(!ok)return 'blocked';
+    }
+    const ok=ensureScriptItems(script,depth);
+    collect(()=>true);
+    if(stock()>=count)return 'supplied';
+    return ok&&arr(script.researchPositive).every(active)&&!arr(script.researchNegative).some(active)?'ready':'blocked';
    };
    // Existing retry tiers widen the supply shortlist, within the same
    // action and visit budgets, instead of retrying identical candidates.
@@ -808,10 +829,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      return true;
     }),
     ...itemRoutes.map(route=>()=>{
-     if(budget||session.current().generatedEvents?.[route.event])return false;
-     const script=route.script;
-     if(!ensureEarlierEvents(script,route.event,depth))return false;
-     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
+     if(budget)return false;
+     const before=stock(),script=route.script;
+     collect(()=>true);
+     if(stock()>=count||session.current().generatedEvents?.[route.event])return stock()>before;
+     const prep=prepareSpecimenEvent(route);
+     if(prep!=='ready'||session.current().generatedEvents?.[route.event])return stock()>before;
      const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
      if(!append({type:"eventItem",event:route.event,script:script.script,assumeOutcome:true}))return false;
@@ -820,13 +843,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     }),
     ...fixedRoutes.map(route=>()=>{
      if(budget||visiting.has(route.research)||session.current().disabled.has(route.research))return false;
-     const script=route.script;
-     if(!ensureEarlierEvents(script,route.event,depth))return false;
-     if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1))||!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))return false;
+     const before=stock(),script=route.script;
+     const prep=prepareSpecimenEvent(route);
+     if(prep!=='ready')return stock()>before;
      // A previously discovered event topic can still be selected while
      // it has an available getOneFree award. Use the common live frontier,
      // never bypass one-time, closure, month or event trigger checks.
-     let progressed=false;
+     let progressed=stock()>before;
      for(let run=0;run<16&&!budget&&stock()<count;run++){
       const mark=sessionActionCount(session),before=stock();
       const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
@@ -854,7 +877,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(option.kind==='purchase'){
      const n=sessionActionCount(session);
      let ok=purchase.research.every(id=>active(id)||ensure(id,depth+1));
-     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+     collect(()=>true);
+     if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
      const remainingPurchase=specimenPurchase(data,item,count-stock());
      const w=session.current(),functions=(remainingPurchase?.functions||[]).filter(id=>!w.baseFunctions.has(id));
      const funds=Math.max(0,(remainingPurchase?.cost||0)-Number(w.funds||0));
@@ -871,10 +895,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const materials=Object.entries(recipe.requiredItems||{});
     if(materials.some(([id,q])=>id===item||!Number.isSafeInteger(q)||q<1))continue;
     let ok=arr(recipe.requires).every(id=>active(id)||ensure(id,depth+1));
+    collect(()=>true);
     // Prerequisite research and intermediate production can already supply
     // the target as a fixed coproduct. Size every remaining batch from
     // live inventory rather than the stale pre-prerequisite deficit.
-    if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+    if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     // Intermediate recipes may consume previously acquired ingredients.
     // Re-evaluate the whole bill of materials against the live ledger.
     const materialStates=new Set();
@@ -900,7 +925,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       if(budget)break;
       const mark=sessionActionCount(session);
       probeChoice(materialKey,id,alternatives);
-      if(acquireIndexedSample(id,q*needed,depth+1)&&Number(session.current().items[id]||0)>=q*needed){
+      const acquired=acquireIndexedSample(id,q*needed,depth+1);
+      collect(()=>true);
+      if(stock()>=count||acquired&&Number(session.current().items[id]||0)>=q*needed){
        noteChoice(materialKey,id,alternatives,mark);supplied=true;break;
       }
       rollback(mark);
