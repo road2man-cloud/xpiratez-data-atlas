@@ -44,6 +44,57 @@ function restoreScavengingEventRoutes(data){
     }
   }
 }
+// Restore legacy item-only script links for the actual shared ALT4 specimen
+// roots. Evidence: event-chunks/2.json.gz (STR_TROUBLESEEKING_ENEMY)
+// and event-chunks/d.json.gz (STR_DUMBASS_SPONSORS), v.o2. These are
+// occurrences with conditional item receipts, never inventory grants.
+function restoreBlockerItemEventRoutes(data){
+  if(data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return;
+  const specs=[
+    {event:'STR_TROUBLESEEKING_ENEMY',mode:'randomOneOf',choices:73,routes:[
+      ...[1,2,3].map(n=>['STR_CAPTAIN_JACKDUMB_EVENTS_'+n,0,20,50,1335,['STR_CAPTAIN_JACKDUMB'],[]]),
+      ['STR_TROUBLESEEKING_2',1,23,50,525,['STR_CAPTAINS_LOG_01','STR_CAPTAIN_JACKDUMB'],[]],
+      ['STR_TROUBLESEEKING_3',1,23,50,550,['STR_CAPTAINS_LOG_01','STR_CAPTAIN_JACKDUMB'],[]],
+      ['STR_TROUBLESEEKING_4',1,23,50,675,['STR_CAPTAINS_LOG_01','STR_CAPTAIN_DUMBASS','STR_CAPTAIN_SAINT'],[]]
+    ]},
+    {event:'STR_DUMBASS_SPONSORS',item:'STR_TROPHY_CREDIT_GOBLIN_ZAXX',mode:'everyMulti',count:50,routes:[
+      ['STR_DUMBASS_SPONSORS',1,16,100,100,['STR_CAPTAIN_DUMBASS','STR_BOUNTY_HUNTING'],['STR_MESS_HALL']]
+    ]}
+  ];
+  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+  const equal=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+  for(const spec of specs){
+    if(Object.values(data.eventResearchSources||data.researchEventSources||{}).some(xs=>Array.isArray(xs)&&xs.some(x=>x.event===spec.event)))continue;
+    if(spec.routes.some(([, , , , ,positive])=>positive.some(id=>!data.researchRules?.[id])))continue;
+    const scripts=spec.routes.map(x=>x[0]),all=[];
+    for(const [item,supply] of Object.entries(data.itemSupply||{})){
+      if(!supply?.exists)continue;
+      for(const grant of supply.eventGrants||[])if(grant.event===spec.event)all.push({item,grant});
+    }
+    if(all.some(({grant})=>grant.directResearchAwards!=null&&(!Array.isArray(grant.directResearchAwards)||grant.directResearchAwards.length)))continue;
+    const matches=all.filter(({item,grant})=>(!spec.item||item===spec.item)&&
+      Array.isArray(grant.scriptIds)&&grant.scriptIds.length===scripts.length&&scripts.every(id=>grant.scriptIds.includes(id))&&
+      Array.isArray(grant.grants)&&grant.grants.length===1&&grant.grants[0].mode===spec.mode&&
+      (spec.choices==null||grant.grants[0].choices===spec.choices)&&(spec.count==null||grant.grants[0].count===spec.count));
+    if(!matches.length)continue;
+    for(const [script,firstMonth,executionOdds,weight,totalWeight,researchPositive,facilityPositive] of spec.routes){
+      const expected={script,mode:'weighted',monthWeights:[{month:0,weight,totalWeight}],oneTimeEarlier:[],oneTimeWeight:null,oneTimeTotal:null,
+        firstMonth,lastMonth:null,executionOdds,researchPositive,researchNegative:[],itemPositive:[],itemNegative:[],
+        facilityPositive,facilityNegative:[],soldierTypePositive:[],soldierTypeNegative:[],regionPositive:[],regionNegative:[],
+        countryPositive:[],countryNegative:[],pactPositive:[],pactNegative:[],otherConditions:{}};
+      const existing=all.flatMap(({grant})=>Array.isArray(grant.scriptRoutes)?grant.scriptRoutes.filter(r=>r.script===script):[]);
+      // Preserve independently indexed routes. Inconsistent source records
+      // must not be overwritten or converted into an unconditional reward.
+      if(existing.some(r=>!equal(r,expected)))continue;
+      const canonical=existing[0]||expected;
+      for(const {grant} of matches){
+        grant.directResearchAwards=[];
+        const prior=Array.isArray(grant.scriptRoutes)?grant.scriptRoutes:[];
+        grant.scriptRoutes=[...prior.filter(r=>r.script!==script),canonical];
+      }
+    }
+  }
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -61,6 +112,7 @@ async function completeModernSpecimenIndex(url,data){
   ];
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
   restoreScavengingEventRoutes(data);
+  restoreBlockerItemEventRoutes(data);
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
   const fruitIds=['STR_BOOK_OF_SERMONS','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
   const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
