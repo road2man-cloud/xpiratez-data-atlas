@@ -920,21 +920,30 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     .filter(route=>!readyOnly||(route.evidence.month===initial.month&&arr(route.researchPositive).every(active)&&!arr(route.researchNegative).some(active)&&arr(route.itemPositive).every(hasInitially)&&!arr(route.itemNegative).some(hasInitially)))
     .map((route,i)=>({route,i,score:supplyGatesCost(route.researchPositive)+arr(route.researchNegative).filter(active).length*100+Math.max(0,Number(route.evidence.month||0)-Number(session.current().month||0))}))
     .filter(x=>!lowCostOnly||x.score<40&&arr(x.route.itemPositive).every(hasInitially))
-    .sort((a,b)=>a.score-b.score||a.i-b.i).slice(0,lowCostOnly?3:Math.max(8,Math.min(24,maxMethods))).map(x=>x.route);
-   for(const route of mapRoutes){
+    .sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.route);
+   // Keep map-source choices in the existing retry frontier. Apply a
+   // saved preference before truncation so a different source can enter
+   // the bounded shortlist on a subsequent cloud pass.
+   const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative]);
+   const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,[...acquiring]]));
+   const ranked=rankResearchChoices(mapRoutes,key,choiceBias,sourceKey);
+   const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,12);
+   const limit=lowCostOnly?3:Math.max(8,Math.min(24,maxMethods));
+   for(const route of ranked.slice(0,limit)){
     rollback(start);if(budget)break;
+    probeChoice(key,sourceKey(route),alternatives);
     if(!route.researchPositive.every(id=>active(id)||ensure(id,1))||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
-    if(Number(session.current().items[item]||0)>=count)return true;
+    if(Number(session.current().items[item]||0)>=count)return noteChoice(key,sourceKey(route),alternatives,start);
     const has=id=>Number(session.current().items?.[id]||0)>0||Number(session.current().otherItems?.[id]||0)>0;
     if(!route.itemPositive.every(id=>has(id)||acquireIndexedSample(id,1,1)))continue;
-    if(!remaining())return true;
+    if(!remaining())return noteChoice(key,sourceKey(route),alternatives,start);
     const deficit=remaining();
     if(externalUsed()+deficit>externalLimit||!route.researchPositive.every(active)||route.researchNegative.some(active)||!route.itemPositive.every(has)||route.itemNegative.some(has))continue;
     const w=session.current(),next=mapSpecimenRoutes(data,item,deficit,w.month||0).find(x=>sameMapSpecimenSource(x.evidence,route.evidence));
     if(!next)continue;
     if(next.evidence.month>w.month&&!append({type:'advanceMonth',month:next.evidence.month,assumeContinuity:true}))continue;
     if(append({type:'externalInputs',items:{[item]:deficit},functions:[],funds:0,assumption:true,
-     reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return true;
+     reason:'색인 임무 선행조건 충족 후 지도 표본 회수 가정: '+item,mapLootEvidence:next.evidence}))return noteChoice(key,sourceKey(route),alternatives,start);
    }
    rollback(start);return false;
   }finally{acquiring.delete(item);}
