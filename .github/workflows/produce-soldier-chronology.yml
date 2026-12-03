@@ -63,7 +63,7 @@ jobs:
           out="$RUNNER_TEMP/alt4-direct-next.js"
           # Use the existing forward engine and planner, not the independent
           # research-seed index or a second campaign simulator.
-          if ! timeout 150s node --input-type=module - "$out" <<'JS'
+          if ! timeout 450s node --input-type=module - "$out" <<'JS'
           import {readFile,writeFile,rename} from 'node:fs/promises';
           import {resolve,sep} from 'node:path';
           import {pathToFileURL,fileURLToPath} from 'node:url';
@@ -99,7 +99,7 @@ jobs:
           }
           // Process up to 100 distinct blockers, but retain the hard runner
           // deadline. Every successful extension is saved before another trial.
-          const maxTargets=100,maxBatchMs=100000,maxAppend=64,started=Date.now();
+          const maxTargets=100,maxBatchMs=390000,maxAppend=64,started=Date.now();
           let currentRow=row,successes=0,processed=0;
           const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
           const goals=[...new Set((checkpoint.goalResearch||[]).map(x=>x.id).filter(id=>typeof id==='string'&&id))];
@@ -124,25 +124,52 @@ jobs:
           // by many targets. Failure text is a hint, never admission evidence.
           const blockerGroups=w=>{
             const groups=new Map();
-            for(const [id,record] of Object.entries(attempts)){
-              if(id.startsWith('stock:')||record.accepted||active(w,id))continue;
-              const reason=String(record.reason||'');
-              const match=reason.match(/(STR_[A-Z0-9_]+)\s*$/);
-              if(!match)continue;
-              const blocker=match[1],stock=/표본|실물|재고/.test(reason);
+            const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
+            const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id));
+            const add=(owner,id,stock,count=1)=>{
               if(stock){
-                if(Number(w.items?.[blocker]||0)>0||!data.itemSupply?.[blocker]?.exists)continue;
-                relevantItems.add(blocker);
+                if(!data.itemSupply?.[id]?.exists||Number(w.items?.[id]||0)>=count)return;
+                relevantItems.add(id);
               }else{
-                if(!data.researchRules[blocker]||active(w,blocker))continue;
-                // A closed mutually exclusive origin/role is not a research
-                // target unless a rule actually offers a reactivation path.
-                if(w.disabled.has(blocker)&&(!reenablers.has(blocker)||['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(blocker)))continue;
-                sharedResearch.add(blocker);
+                if(!data.researchRules[id]||active(w,id)||closed(id))return;
+                sharedResearch.add(id);
               }
-              const k=stock?'stock:'+blocker:blocker;
-              if(!groups.has(k))groups.set(k,{key:k,id:blocker,stock,affected:[]});
-              groups.get(k).affected.push(id);
+              const k=stock?'stock:'+id:id;
+              if(!groups.has(k))groups.set(k,{key:k,id,stock,count,affected:[]});
+              const g=groups.get(k);
+              g.count=Math.max(g.count,count);
+              if(!g.affected.includes(owner))g.affected.push(owner);
+            };
+            // Use live prerequisites in addition to stale failure strings.
+            // Preserve alternative research methods: a closed lab dependency
+            // is not proof that the target itself is impossible.
+            for(const id of [...new Set([...goals,...nominal])]){
+              if(active(w,id)||closed(id))continue;
+              const r=data.researchRules[id];if(!r)continue;
+              for(const dep of missing(w,id))add(id,dep,false);
+              if(r.needItem)add(id,r.neededItem||id,true);
+            }
+            for(const [owner,record] of Object.entries(attempts)){
+              if(!owner.startsWith('stock:')&&active(w,owner))continue;
+              // A salvaged partial history is not a completed target.
+              const reasons=[record.reason,...(Array.isArray(record.errors)?record.errors:[])];
+              for(const raw of reasons){
+                const reason=String(raw||'');
+                const match=reason.match(/([A-Z][A-Z0-9_]+)\s*(?:×\s*(\d+))?\s*$/);
+                if(!match)continue;
+                const id=match[1],stock=/표본|실물|재고|아이템 필요/.test(reason);
+                if(stock){
+                  const deficit=match[2]?Number(match[2]):1;
+                  add(owner,id,true,match[2]?Math.max(1,Number(w.items?.[id]||0)+deficit):1);
+                  continue;
+                }
+                add(owner,id,false);
+                // The planner's generic acquisition failure may actually
+                // be an unavailable consumed specimen, including a topic
+                // that has already been discovered in this campaign.
+                const r=data.researchRules[id];
+                if(r?.needItem)add(owner,r.neededItem||id,true);
+              }
             }
             return groups;
           };
@@ -151,7 +178,8 @@ jobs:
             nominal.filter(id=>active(w,id)).length,
             future.filter(id=>active(w,id)).length,
             [...sharedResearch].filter(id=>active(w,id)).length,
-            [...relevantItems].filter(id=>Number(w.items?.[id]||0)>0).length
+            [...relevantItems].filter(id=>Number(w.items?.[id]||0)>0).length,
+            [...relevantItems].reduce((n,id)=>n+Math.min(100,Math.max(0,Number(w.items?.[id]||0))),0)
           ];
           const improves=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;};
           const retryTiers=[
@@ -164,11 +192,12 @@ jobs:
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
             const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!visited.has(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
-            const fair=(a,b)=>(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||Number(goalSet.has(b))-Number(goalSet.has(a))||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
+            const stateTries=k=>attempts[k]?.lastBase===base?(attempts[k]?.stateTries||0):0;
+            const fair=(a,b)=>stateTries(a)-stateTries(b)||Number(goalSet.has(b))-Number(goalSet.has(a))||(attempts[a]?.tries||0)-(attempts[b]?.tries||0)||missing(initial,a).length-missing(initial,b).length||a.localeCompare(b,'en');
             const direct=pending.filter(id=>nominalSet.has(id)).sort(fair);
             const general=pending.sort(fair);
-            const common=[...groups.values()].filter(g=>!visited.has(g.key)&&g.affected.length>=2)
-              .sort((a,b)=>b.affected.length-a.affected.length||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
+            const common=[...groups.values()].filter(g=>!visited.has(g.key)&&(g.stock||g.affected.length>=2))
+              .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
             // acquisition routes instead of spending every slot on easy topics.
             const lane=processed%3;
@@ -216,9 +245,9 @@ jobs:
             };
             let result,reason='no-safe-progress',accepted=false;
             try{
-              const tier=retryTiers[Math.min(previous.tries||0,retryTiers.length-1)];
+              const tier=retryTiers[Math.min(stateTries(targetKey),retryTiers.length-1)];
               const options={newSession:()=>guardedSession,trustedForwardSession:true,...tier,priorityGoals:future,preferOpen:nominal,completionIssue:issue};
-              const plan=opts=>task.stock?produceLogicalStockRoute(target,1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
+              const plan=opts=>task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               result=plan({...options,requireAcquiredSpecimens:true});
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic money, item and function assumptions remain
@@ -230,7 +259,7 @@ jobs:
                 else rollback();
               }
               const issueNow=issue();
-              accepted=result.kind==='conditional-replayed'&&(task.stock?Number(session.current().items?.[target]||0)>Number(initial.items?.[target]||0):active(session.current(),target))&&!issueNow&&improves(score(session.current()),beforeScore);
+              accepted=result.kind==='conditional-replayed'&&(task.stock?Number(session.current().items?.[target]||0)>Number(initial.items?.[target]||0)&&Number(session.current().items?.[target]||0)>=(task.count||1):active(session.current(),target))&&!issueNow&&improves(score(session.current()),beforeScore);
               reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
               // Salvage the best settled, strictly improving prefix rather
               // than the longest failed history or an unsettled award.
@@ -250,7 +279,7 @@ jobs:
                 if(accepted)reason='replayed-partial-goal-progress';
               }
             }catch(e){reason=String(e?.message||e);rollback();}
-            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),accepted,taskType:task.stock?'stock':'research',affectedCount:task.affected.length};
+            attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateTries:previous.lastBase===base?(previous.stateTries||0)+1:1,reason:reason.slice(0,240),errors:[...new Set((result?.errors||[]).map(x=>String(x).slice(0,240)))].slice(0,12),accepted,taskType:task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
               currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts}}};
