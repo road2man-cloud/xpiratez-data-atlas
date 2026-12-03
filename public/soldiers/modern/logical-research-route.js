@@ -1068,7 +1068,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     }),
     ...(allowMapSource?[()=>assumeMapSample(item,count,false,false,true)]:[])
    ];
-   const finish=()=>{
+   const finish=(goal=count)=>{
+   const count=goal;
    if(stock()>=count)return true;
    // Purchase and manufacture are alternatives for the same stock goal.
    // Rank all eligible sources before applying retry preferences. Do not
@@ -1253,13 +1254,37 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    }
    return stock()>=count;
    };
+   // A finite lootbox recipe may produce the initial real stock for a
+   // net-positive recycling recipe, without producing the entire demand.
+   // Preserve that seed as one bounded supply choice and replay its
+   // acquisition; never fabricate a seed or relax the material checks.
+   const seedGoals=()=>[...new Set([...arr(supply.manufacture),...indexedRandomRecipes(supply,item)].flatMap(r=>{
+    const self=r.requiredItems?.[item]??0,gross=r.quantity??r.count;
+    return Number.isSafeInteger(self)&&Number.isSafeInteger(gross)&&self>stock()&&self<count&&gross>self&&
+      !arr(r.requires).some(permanentlyClosed)?[self]:[];
+   }))].sort((a,b)=>a-b);
+   const seedSourceIndex=sources.length;
+   if(seedGoals().length){
+    sourceKeys.push(JSON.stringify(['manufactureSeed',item]));
+    sourceRanks.push(10000);
+    sources.push(()=>{
+     const before=stock();
+     for(const goal of seedGoals()){
+      if(stopRequested())break;
+      const mark=sessionActionCount(session);
+      if(finish(goal)&&stock()>before)return true;
+      rollback(mark);
+     }
+     return false;
+    });
+   }
    const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
    const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
    const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:stopRequested,
     maxDepth:allowMapSource?Math.min(8,Math.max(3,count-stock())):3,maxExtraTrials:allowMapSource?24:16,
     rankChoices:(choices,level,before)=>{
      const finishCost=finishRank();
-     const cost=c=>c.kind==='finish'?finishCost:(sourceRanks[c.index]??10000);
+     const cost=c=>c.kind==='finish'?finishCost:c.index===seedSourceIndex&&seedGoals().length?finishCost-0.5:(sourceRanks[c.index]??10000);
      const ranked=rankResearchChoices(choices.slice().sort((a,b)=>cost(a)-cost(b)),sourceChoiceKey(level,before),choiceBias,keyOf);
      if(ranked.length&&!budget)probeChoice(sourceChoiceKey(level,before),keyOf(ranked[0]),ranked.map(keyOf));
      return ranked;
