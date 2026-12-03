@@ -1020,11 +1020,21 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(stock()>=count||!canReplayItemOnlyEvent(session.current(),route.event,script))return stock()>before;
      const prep=prepareSpecimenEvent(route);
      if(prep!=='ready'||!canReplayItemOnlyEvent(session.current(),route.event,script))return stock()>before;
-     const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
-     if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true}))return false;
-     if(!append({type:"eventItem",event:route.event,script:script.script,assumeOutcome:true}))return false;
-     collect(x=>x.sourceType==='event'&&x.source===route.event);
-     return true;
+     // Repeated weighted receipts are separate replayed occurrences, not
+     // a deeper chain of unrelated sources. Match the bounded research-event
+     // supply lane; stop on a failed gate or a non-increasing stock balance.
+     let progressed=stock()>before;
+     for(let run=0;run<16&&stock()<count&&!stopRequested();run++){
+      const mark=sessionActionCount(session),prior=stock(),w=session.current();
+      if(!canReplayItemOnlyEvent(w,route.event,script))break;
+      const month=earliestSpecimenEventMonth(script,w.month||0);
+      if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true})){rollback(mark);break;}
+      if(!append({type:"eventItem",event:route.event,script:script.script,assumeOutcome:true})){rollback(mark);break;}
+      collect(x=>x.sourceType==='event'&&x.source===route.event);
+      if(stock()<=prior){rollback(mark);break;}
+      progressed=true;
+     }
+     return progressed;
     }),
     ...fixedRoutes.map(route=>()=>{
      if(budget||visiting.has(route.research)||permanentlyClosed(route.research))return false;
