@@ -570,6 +570,79 @@ async function completeModernSpecimenIndex(url,data){
           enqueue('STR_HOSTAGE_LOVER_OF_DR_X');
           enqueueResearch(['STR_HOSTAGE_LOVER_OF_DR_X','STR_GDX_009','STR_GDX_007','STR_GDX_190']);
           processFrontier();
+          // ALT4 1709: a recipe's research gate can require a different
+          // specimen cone from its ingredients. The original frontier only
+          // followed materials and skipped previously visited research nodes
+          // when a prior pass had exhausted its quota. Revisit these current
+          // shared roots ONCE in a separately bounded dependency discovery
+          // pass. Keep every previous ledger witness and the same validators.
+          const gateItems=[],gateResearch=[],gateItemSeen=new Set(),gateResearchSeen=new Set();
+          const addGateItem=id=>{
+            if(typeof id!=='string'||!itemIndex.has(id)||gateItemSeen.has(id)||gateItems.length>=100)return;
+            gateItemSeen.add(id);gateItems.push(id);
+          };
+          const addGateResearch=id=>{
+            if(typeof id!=='string'||!data.researchRules?.[id]||gateResearchSeen.has(id)||gateResearch.length>=100)return;
+            gateResearchSeen.add(id);gateResearch.push(id);
+          };
+          const addScriptGates=script=>{
+            if(!script||Number(script.executionOdds)===0)return;
+            for(const id of ids(script.researchPositive)||[])addGateResearch(id);
+            for(const id of ids(script.itemPositive)||[])addGateItem(id);
+          };
+          // Reverse edges are discovery candidates only: lookup/free/unlock
+          // never become direct grants and protected draws retain their guard.
+          const grantParents=new Map();
+          const addParent=(target,source,guard)=>{
+            if(!data.researchRules[target]||target===source)return;
+            const list=grantParents.get(target)||[];
+            list.push({source,guard});grantParents.set(target,list);
+          };
+          for(const [source,rule] of Object.entries(data.researchRules)){
+            if(typeof rule.lookup==='string')addParent(rule.lookup,source);
+            for(const target of [...(ids(rule.unlocks)||[]),...(ids(rule.getOneFree)||[])])addParent(target,source);
+            for(const [guard,targets] of Object.entries(rule.getOneFreeProtected||{}))
+              for(const target of ids(targets)||[])addParent(target,source,guard);
+          }
+          for(const id of ['STR_DOCTOR_X','STR_DOCTOR_X_A40','STR_DOCTOR_X_A35','STR_DOCTOR_X_A70',
+            'STR_SECTOID_COMMANDER','STR_MUTON_COMMANDER','STR_BOGEYMAN_TERRORIST',
+            'STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE',
+            'STR_DOCTOR_X_KNIGHT_60','STR_OCCULAR','STR_ARCANE_BOOK'])addGateItem(id);
+          for(const id of ['STR_GDX_011','STR_GDX_030','STR_GDX_010','STR_VIP_KIDNAPPING',
+            'STR_GDX_044','STR_DOCTOR_X_KNIGHT_60','STR_TEC_190','STR_MARS_CAPSULE',
+            'STR_ZAN_01','STR_CYDONIA_OR_BUST'])addGateResearch(id);
+          let gi=0,gr=0;
+          while(gi<gateItems.length||gr<gateResearch.length){
+            if(gr<gateResearch.length){
+              const id=gateResearch[gr++],rule=data.researchRules[id];
+              if(rule.needItem)addGateItem(rule.neededItem||id);
+              for(const dep of [...(ids(rule.requires)||[]),...(ids(rule.dependencies)||[])])addGateResearch(dep);
+              for(const {source,guard} of grantParents.get(id)||[]){
+                addGateResearch(source);if(guard)addGateResearch(guard);
+              }
+              for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])
+                for(const row of map?.[id]||[])for(const script of row.scripts||[])addScriptGates(script);
+            }
+            if(gi<gateItems.length){
+              const item=gateItems[gi++],old=data.itemSupply[item]||{};
+              const grants=Array.isArray(old.researchGrants)?old.researchGrants:[];
+              const extra=(rewardByItem.get(item)||[]).filter(g=>!grants.some(x=>x.research===g.research));
+              if(extra.length)data.itemSupply[item]={...old,exists:true,researchGrants:[...grants,...extra]};
+              for(const grant of [...grants,...extra])addGateResearch(grant.research);
+              for(const witness of byOutput.get(item)||[]){
+                const key=witness.join('|');
+                if(!known.has(key)&&missingRecipe(witness)){known.add(key);missingRoots.push(witness);}
+                const f=rows.get(witness[1]).fields;
+                for(const dep of ids(f.requires)||[])addGateResearch(dep);
+                for(const material of Object.keys(f.requiredItems||{}))addGateItem(material);
+              }
+              for(const grant of old.eventGrants||[])
+                for(const script of grant.scriptRoutes||[])addScriptGates(script);
+              for(const source of old.mapLoot?.sources||[])
+                for(const script of source.missionPaths||[])addScriptGates(script);
+              for(const dep of [...(ids(old.generalRequires)||[]),...(ids(old.buyRequires)||[])])addGateResearch(dep);
+            }
+          }
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=row?.fields,links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
