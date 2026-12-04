@@ -336,6 +336,9 @@ jobs:
           const frontierWidth=32,frontierPoints=24;
           const choiceFrontier=points=>Array.isArray(points)?points.filter(p=>typeof p?.key==='string'&&p.key.length<=1600&&typeof p.selected==='string'&&p.selected.length<=1000&&Array.isArray(p.alternatives)&&p.alternatives.length>1).slice(-frontierPoints).map(p=>({key:p.key,selected:p.selected,alternatives:[...new Set([p.selected,...p.alternatives.filter(a=>typeof a==='string'&&a.length<=1000)])].slice(0,frontierWidth)})):[];
           const choiceDigest=(key,alt)=>createHash('sha256').update(JSON.stringify([key,alt])).digest('hex');
+          const combinationDigest=s=>createHash('sha256').update('combination:'+s).digest('hex');
+          const biasSignature=b=>JSON.stringify([...b].sort(([a],[b])=>a.localeCompare(b,'en')));
+          const triedCombinations=(record,lane,state,scope)=>{const saved=record.stateSignature===state?record.choiceFrontiers?.[lane]:null;const tried=new Set(saved?.combinations?.[scope]||[]);return s=>tried.has(combinationDigest(s));};
           // A forced choice is a trial in one exact acquisition state, not
           // permanent evidence against the same alternative in a new state.
           const nextBias=(record,lane,state)=>{
@@ -348,14 +351,17 @@ jobs:
             }
             return {signature:null,bias:new Map()};
           };
-          const rememberChoices=(record,lane,result,chosen,state)=>{
+          const rememberChoices=(record,lane,result,chosen,state,scope)=>{
             const prior=record.stateSignature===state?record.choiceFrontiers?.[lane]||{}:{},fresh=choiceFrontier(result?.choicePoints);
             const tried=new Set((prior.tried||[]).map(s=>{
               if(typeof s!=='string')return null;
               if(/^[a-f0-9]{64}$/.test(s))return s;
               try{const p=JSON.parse(s);return Array.isArray(p)&&p.length===2?choiceDigest(p[0],p[1]):null;}catch{return null;}
             }).filter(Boolean));
-            if(chosen.signature)tried.add(chosen.signature);
+            const combinations={...(prior.combinations||{})};
+            const completed=Array.isArray(result?.executedBiases)?result.executedBiases:[];
+            combinations[scope]=[...new Set([...(combinations[scope]||[]),...completed.map(combinationDigest)])].slice(-2048);
+            if(chosen.signature&&completed.includes(biasSignature(chosen.bias)))tried.add(chosen.signature);
             const merged=new Map(choiceFrontier(prior.points).map(p=>[p.key,p]));
             for(const p of fresh){
               const old=merged.get(p.key);
@@ -365,7 +371,7 @@ jobs:
             const points=[...merged.values()].slice(-frontierPoints);
             // Keep every tried option in the retained frontier; the old 96
             // entry FIFO silently resurrected previously exhausted choices.
-            return {points,tried:[...tried].slice(-2048)};
+            return {points,tried:[...tried].slice(-2048),combinations};
           };
           // Recover failure evidence even if a batch added no action and its
           // main push lost a concurrent update. Require an identical action
@@ -380,7 +386,9 @@ jobs:
               points.delete(p.key);points.set(p.key,{...p,alternatives});
             }
             const tried=[...new Set([...(Array.isArray(a?.tried)?a.tried:[]),...(Array.isArray(b?.tried)?b.tried:[])].filter(s=>typeof s==='string'&&s.length<=2700))].slice(-2048);
-            return {points:[...points.values()].slice(-frontierPoints),tried};
+            const combinations={};
+            for(const scope of new Set([...Object.keys(a?.combinations||{}),...Object.keys(b?.combinations||{})]))combinations[scope]=[...new Set([...(a?.combinations?.[scope]||[]),...(b?.combinations?.[scope]||[])])].filter(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)).slice(-2048);
+            return {points:[...points.values()].slice(-frontierPoints),tried,combinations};
           };
           const mergeAttempt=(old,fresh)=>{
             if(old?.stateSignature!==recoverySignature)return fresh;
@@ -942,6 +950,8 @@ jobs:
               const options={newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,randomManufactureRules,...tier,deadlineMs,retainChoicePoints:true,priorityGoals:[...new Set([...unresolved,...urgent,...protectedGoals])],preferOpen:nominal,completionIssue:issue,partialRank:w=>protectedGoals.every(id=>active(w,id))?score(w):null};
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               const sameState=previous.stateSignature===signature;
+              const strictScope=JSON.stringify([task.count||1,tier]);
+              const mapScope=JSON.stringify([task.count||1,tier,task.affected.length>=16]);
               const strictChoice=nextBias(previous,'strict',signature);
               const mapChoice=nextBias(previous,'map',signature);
               strictTried=true;
@@ -952,9 +962,9 @@ jobs:
                 strictTried=previous.strictTried===true;
                 result={kind:'blocked',reason:previous.strictReason||previous.reason,errors:previous.strictErrors||previous.errors||[],history:[]};
               }else{
-                result=plan({...options,deadlineMs:strictDeadline,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
+                result=plan({...options,deadlineMs:strictDeadline,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias,previouslyTriedBiases:triedCombinations(previous,'strict',signature,strictScope)});
                 if(result.deadlineStopped){strictTried=false;deadlineStopped=true;}
-                nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice,signature);
+                nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice,signature,strictScope);
                 candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
               }
               strictReason=String(result.reason||'').slice(0,240);
@@ -965,9 +975,9 @@ jobs:
               if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(mapChoice.signature||task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&(previous.mapTried===true||alternativeOnly)&&!mapChoice.signature)){
                 rollback();
                 mapTried=true;
-                const fallback=plan({...options,initialChoiceBias:mapChoice.bias,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
+                const fallback=plan({...options,initialChoiceBias:mapChoice.bias,previouslyTriedBiases:triedCombinations(previous,'map',signature,mapScope),requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
                 if(fallback.deadlineStopped){mapTried=false;deadlineStopped=true;}
-                nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice,signature);
+                nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice,signature,mapScope);
                 candidateHistories.push(fallback.history||[]);trialErrors.push(fallback.reason,...(fallback.errors||[]));
                 // Keep the live session paired with the fallback result. Both
                 // candidates are independently replayed below if it fails.
