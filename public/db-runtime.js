@@ -657,6 +657,22 @@ async function completeModernSpecimenIndex(url,data){
               const extra=(rewardByItem.get(item)||[]).filter(g=>!grants.some(x=>x.research===g.research));
               if(extra.length)data.itemSupply[item]={...old,exists:true,researchGrants:[...grants,...extra]};
               for(const grant of [...grants,...extra])addGateResearch(grant.research);
+              // A previously indexed recipe can be absent from byOutput (for
+              // example a supported mixed-output recipe). Its literal source
+              // row still supplies dependency witnesses. Follow the existing
+              // projection only when its material and research gates match;
+              // do not add a recipe, output, credit or stock here.
+              for(const existing of [...(old.manufacture||[]),...(old.randomManufacture||[])]){
+                const row=rows.get(existing.id),f=recipeFields(row);
+                if(!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
+                   !same(materialSignature(existing.requiredItems),materialSignature(f.requiredItems))||
+                   !same(ids(existing.requires),ids(f.requires))||
+                   !same(ids(existing.requiresBaseFunc),ids(f.requiresBaseFunc)))continue;
+                const materials=quantities(f.requiredItems??{});
+                if(!materials||!same(ids(row.links?.requiredItems),Object.keys(materials).sort()))continue;
+                for(const dep of ids(f.requires)||[])addGateResearch(dep);
+                for(const material of Object.keys(materials))addGateItem(material);
+              }
               for(const witness of byOutput.get(item)||[]){
                 const key=witness.join('|');
                 if(!known.has(key)&&missingRecipe(witness)){known.add(key);missingRoots.push(witness);}
