@@ -1,0 +1,62 @@
+{
+  "scope": "Actual local MSVC Win32 object compilation and engine executable link; no runtime invocation",
+  "previous_failed_handoff_run": 47345557334,
+  "failed_header": {
+    "name": "XPZV78BindInput.h",
+    "git_blob_sha": "495467ab2111f50a1641f21cf39d604644722e57",
+    "git_blob_sha256": "67743bb1cca0427ee2bf17fec7c4bc4eae5bf6276936f07a58c3c131b59f3324",
+    "receipt_sha256": "67743bb1cca0427ee2bf17fec7c4bc4eae5bf6276936f07a58c3c131b59f3324",
+    "archive_extraction_cause": "Not independently isolated; direct Git blob hash matches."
+  },
+  "entry_source_sha256": "137827cc8de1cd4d545f794ee7dd7ef831020975a372a3c536db82380575b1fe",
+  "db_copy_sha256": "d9350c0bd937f33d1169097bab8a82685f5477cfff47de0fbae8a8a200505397",
+  "main_object_exit": 0,
+  "db_object_exit": 0,
+  "link_exit": 0,
+  "objects": [
+    {
+      "name": "XPZV78S2NativeEntry.obj",
+      "bytes": 615730,
+      "sha256": "aca73fe08aebe090b6eb426f0d177592c7a78713b79b04f54222f6dc5402b0d9"
+    },
+    {
+      "name": "NativeDBCheck.obj",
+      "bytes": 1310510,
+      "sha256": "0165c07c9dd32a262ca50f47d7e8eff305715e48f49c3c29007f01bcd8387c84"
+    }
+  ],
+  "linked_exe": {
+    "name": "Game-F11-V78-native-link-only.exe",
+    "bytes": 7404544,
+    "sha256": "fecad5dcf7e3a4c0bf299b2a06b42215d0fe7e8d0cb09cfe3b614aefa16fc985"
+  },
+  "linked_map_symbols": [
+    {
+      "name": "BuildV78LoadedPreviewModel",
+      "address": "004294d0",
+      "object": "XPZV78S2NativeEntry.obj"
+    },
+    {
+      "name": "BuildV78PreviewPackage",
+      "address": "004294e0",
+      "object": "XPZV78S2NativeEntry.obj"
+    },
+    {
+      "name": "BuildV78OverlayBytes",
+      "address": "00434100",
+      "object": "NativeDBCheck.obj"
+    }
+  ],
+  "baseline_library": "Main-r138e.lib",
+  "link_metadata": "stage36-r24av-native-oxce-unit-bridge-20261110/native-link-metadata",
+  "native_object_compiled": true,
+  "native_linked": true,
+  "exe_launched": false,
+  "entry_invoked": false,
+  "native_packages_written": false,
+  "native_overlay_loaded": false,
+  "native_rendered": false,
+  "binaries_published": false,
+  "hosted_native_compile": false,
+  "original_game_executable_replaced": false
+}

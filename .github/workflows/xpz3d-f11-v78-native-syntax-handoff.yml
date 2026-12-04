@@ -1,17 +1,20 @@
-name: XPZ3D F11 V78 native syntax handoff
+name: XPZ3D F11 V78 native link handoff
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2NativeEntry.cpp'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ResourceBridge.h'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Check-V78NativeSyntax.ps1'
-      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-syntax-20261204.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Build-V78NativeLink.ps1'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/package-v78-native-handoff.py'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-*.json'
       - '.github/workflows/xpz3d-f11-v78-native-syntax-handoff.yml'
 permissions:
   contents: read
 jobs:
-  native-syntax-handoff:
+  native-link-handoff:
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -30,42 +33,28 @@ jobs:
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.h
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.inl
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ModelBridge.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2NativeEntry.cpp
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Check-V78NativeSyntax.ps1
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Build-V78NativeLink.ps1
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/package-v78-native-handoff.py
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-syntax-20261204.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-link-20261204.json
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_SYNTAX.md
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_LINK.md
           persist-credentials: false
-      - name: Verify checked header bytes and package native handoff (no engine source)
+      - name: Package exact Git blobs and local link receipt
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $base='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
-          $receipt=Get-Content -Raw (Join-Path $base 'reports/native-s2-syntax-20261204.json') | ConvertFrom-Json
-          if($receipt.corrected_main_exit -ne 0 -or $receipt.corrected_db_exit -ne 0 -or -not $receipt.original_basicdb_unchanged){throw 'Invalid syntax receipt'}
-          if($receipt.native_object_compiled -or $receipt.native_linked -or $receipt.native_rendered){throw 'Unexpected native claim'}
-          New-Item -ItemType Directory native-handoff | Out-Null
-          foreach($entry in $receipt.headers.PSObject.Properties){
-            # Hash git blob bytes, not Windows checkout CRLF normalization.
-            $path=$base+'source/'+$entry.Name
-            # Use git archive extraction for exact bytes rather than PowerShell text conversion.
-            $tar=Join-Path $env:RUNNER_TEMP 'header.tar'
-            git archive --format=tar --output=$tar HEAD $path
-            if($LASTEXITCODE -ne 0){throw 'git archive failed'}
-            $dest=Join-Path $env:RUNNER_TEMP 'native-exact'
-            New-Item -ItemType Directory -Force $dest | Out-Null
-            tar -xf $tar -C $dest
-            if($LASTEXITCODE -ne 0){throw 'tar extraction failed'}
-            $exact=Join-Path $dest $path
-            if((Get-FileHash -LiteralPath $exact -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw "Header mismatch: $path"}
-            Copy-Item -LiteralPath $exact -Destination native-handoff
+          python 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/package-v78-native-handoff.py' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/' native-handoff
+          if($LASTEXITCODE -ne 0){throw 'Exact Git blob handoff failed'}
+          foreach($name in @('Check-V78NativeSyntax.ps1','Build-V78NativeLink.ps1')){
+            $tokens=$null;$errors=$null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path (Join-Path 'native-handoff' $name)).Path,[ref]$tokens,[ref]$errors)
+            if($errors.Count){throw ($errors|Out-String)}
           }
-          $script=Join-Path $base 'source/Check-V78NativeSyntax.ps1'
-          $tokens=$null;$errors=$null
-          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $script),[ref]$tokens,[ref]$errors)
-          if($errors.Count){throw ($errors|Out-String)}
-          Copy-Item $script,(Join-Path $base 'reports/native-s2-syntax-20261204.json'),(Join-Path $base 'S2_NATIVE_SYNTAX.md') native-handoff
-          Write-Output 'HANDOFF_OK; actual native compile on hosted runner: NOT RUN'
       - uses: actions/upload-artifact@v4
         with:
-          name: f11-v78-native-syntax-handoff
+          name: f11-v78-native-link-handoff
           path: native-handoff/
           if-no-files-found: error
