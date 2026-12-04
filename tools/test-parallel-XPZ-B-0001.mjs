@@ -81,3 +81,27 @@ test('Doctor X live capture remains one conditional unit with exact rank and gat
  assert.equal(checkMapSpecimenAssumption(w,action({...e,captureRank:21}),data).ok,false);
  assert.equal(checkMapSpecimenAssumption({...w,researched:new Set([challenge,done])},action(e),data).ok,false);
 });
+
+test('bounded deployment decorations cannot bypass a campaign receipt',()=>{
+ const [r]=mapSpecimenRoutes(towerData,trophy,1,3),e=r.evidence;
+ const decorated={...e,terrain:'NOT_A_DEPLOYMENT_FIELD',block:'NOT_A_DEPLOYMENT_FIELD'};
+ assert.equal(sameMapSpecimenSource(e,decorated),true);
+ assert.equal(checkMapSpecimenAssumption(world,action(decorated),towerData).ok,true);
+ assert.equal(mapSpecimenClaimKey(e),mapSpecimenClaimKey(decorated));
+ assert.equal(mapSpecimenRoutes(towerData,trophy,1,3,{excludeEvidence:excludeClaim(decorated)}).length,0);
+});
+test('recurring deployment decorations cannot bypass a monthly receipt',()=>{
+ const src={...towerSource,oncePerCampaign:false,missionPaths:[path]};
+ const data=dataFor(trophy,src),[r]=mapSpecimenRoutes(data,trophy,1,3),e=r.evidence;
+ const decorated={...e,terrain:'EXTRA',block:'EXTRA'};
+ assert.equal(sameMapSpecimenSource(e,decorated),true);
+ assert.equal(mapSpecimenClaimKey(e),mapSpecimenClaimKey(decorated));
+ const [next]=mapSpecimenRoutes(data,trophy,1,3,{excludeEvidence:excludeClaim(decorated)});
+ assert.equal(next.evidence.month,4);
+ assert.notEqual(mapSpecimenClaimKey(e),mapSpecimenClaimKey(next.evidence));
+});
+test('legacy fixed map still distinguishes actual terrain and block identities',()=>{
+ const e={item:'I',terrain:'T',block:'B',deployment:'D',mission:'M',script:'S',month:3};
+ assert.notEqual(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,terrain:'T2'}));
+ assert.notEqual(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,block:'B2'}));
+});

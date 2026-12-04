@@ -80,8 +80,10 @@ export function mapSpecimenClaimKey(e){
  // Bounded deployment paths are alternative triggers for the same receipt.
  // Do not turn a different script or month into another campaign entitlement.
  // Legacy fixed/random placements never declare this flag.
- const bounded=deploymentPlacement(e?.placement)&&e?.oncePerCampaign===true;
- return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,bounded?null:e?.script,bounded?null:e?.month]);
+ const deployed=deploymentPlacement(e?.placement),bounded=deployed&&e?.oncePerCampaign===true;
+ // Terrain/block are not part of deployment-source validation. Ignore them
+ // here too, so noncanonical decoration cannot create a second receipt.
+ return JSON.stringify([e?.item,deployed?null:e?.terrain,deployed?null:e?.block,e?.deployment,e?.mission,bounded?null:e?.script,bounded?null:e?.month]);
 }
 // OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
 // choose the last weight bucket at or before the campaign month. Unlike
