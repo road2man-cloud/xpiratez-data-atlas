@@ -10047,6 +10047,84 @@ export const directCareerRows = {
       {
         "type": "research",
         "id": "STR_PIR_ASSAULT"
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "sourceIndex": 1572,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "randomItem": "STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:6",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "sourceIndex": 1574,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "randomItem": "STR_LOOTBOX_SCAVENGING_ARCTIC",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:7",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "sourceIndex": 1576,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "randomItem": "STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:8",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 1578,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_RAIDER_HUMONGOUS",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:57",
+        "assumeDelivery": true
+      },
+      {
+        "type": "research",
+        "id": "STR_RAIDER_HUMONGOUS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_RAIDER_HUMONGOUS",
+        "research": "STR_VESSEL_RAIDER_GUNSHIP",
+        "assumeOutcome": true
       }
     ],
     "repairChanges": [
@@ -16446,6 +16524,56 @@ export const directCareerRows = {
         "kind": "inserted",
         "id": "STR_PIR_ASSAULT",
         "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_TROUBLESEEKING_ENEMY",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_TROUBLESEEKING_ENEMY",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_RAIDER_HUMONGOUS",
+        "reason": "cloud-forward-replay-extension"
+      },
+      {
+        "kind": "inserted",
+        "id": "STR_VESSEL_RAIDER_GUNSHIP",
+        "reason": "cloud-forward-replay-extension"
       }
     ],
     "actualGameCertified": false,
@@ -16475,9 +16603,9 @@ export const directCareerRows = {
       "sourceCommit": "4755bc471ee22d7452f27034b2c6a0b44f2ecb56",
       "baseActions": 253,
       "addedActions": 41,
-      "replayedActions": 1572,
+      "replayedActions": 1582,
       "conditionalReplay": true,
-      "discoveredResearchCount": 1147,
+      "discoveredResearchCount": 1150,
       "originalActiveResearchLost": 0,
       "pendingFree": false,
       "originEvidence": "acquisitionEventScripts projected from same modern index; not signed origin archive",
@@ -16845,15 +16973,17 @@ export const directCareerRows = {
       },
       "latestForwardExtension": {
         "resolvedBlockerKeys": [
-          "STR_HUMAN_SOLDIER_COMMANDO"
+          "STR_RAIDER_HUMONGOUS"
         ],
-        "baseActions": 1571,
-        "addedActions": 1,
-        "replayedActions": 1572,
-        "priorDiscovered": 1146,
-        "discoveredResearchCount": 1147,
+        "baseActions": 1578,
+        "addedActions": 4,
+        "replayedActions": 1582,
+        "priorDiscovered": 1147,
+        "discoveredResearchCount": 1150,
         "newResearch": [
-          "STR_PIR_ASSAULT"
+          "RAIDER_ARMOR_P6",
+          "STR_RAIDER_HUMONGOUS",
+          "STR_VESSEL_RAIDER_GUNSHIP"
         ],
         "goalResearch": [
           {
@@ -16894,7 +17024,7 @@ export const directCareerRows = {
         "finalAdmission": false,
         "originalLedgerAdmissionVerified": false,
         "selection": "bounded fair goal and source search; exact current ledger replay",
-        "sourceCommit": "776f68397a40295d4fe0c704470bcc0dbe073cac"
+        "sourceCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc"
       },
       "forwardExtensionHistory": [
         {
@@ -33164,12 +33294,214 @@ export const directCareerRows = {
           "originalLedgerAdmissionVerified": false,
           "selection": "bounded fair goal and source search; exact current ledger replay",
           "sourceCommit": "776f68397a40295d4fe0c704470bcc0dbe073cac"
+        },
+        {
+          "resolvedBlockerKeys": [],
+          "baseActions": 1572,
+          "addedActions": 2,
+          "replayedActions": 1574,
+          "priorDiscovered": 1147,
+          "discoveredResearchCount": 1147,
+          "newResearch": [],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": true
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "logicalFacilityCapabilities": [],
+          "conditionalRandomManufactures": [],
+          "cascadeResearch": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc"
+        },
+        {
+          "resolvedBlockerKeys": [],
+          "baseActions": 1574,
+          "addedActions": 2,
+          "replayedActions": 1576,
+          "priorDiscovered": 1147,
+          "discoveredResearchCount": 1147,
+          "newResearch": [],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": true
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "logicalFacilityCapabilities": [],
+          "conditionalRandomManufactures": [],
+          "cascadeResearch": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc"
+        },
+        {
+          "resolvedBlockerKeys": [],
+          "baseActions": 1576,
+          "addedActions": 2,
+          "replayedActions": 1578,
+          "priorDiscovered": 1147,
+          "discoveredResearchCount": 1147,
+          "newResearch": [],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": true
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "logicalFacilityCapabilities": [],
+          "conditionalRandomManufactures": [],
+          "cascadeResearch": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc"
+        },
+        {
+          "resolvedBlockerKeys": [
+            "STR_RAIDER_HUMONGOUS"
+          ],
+          "baseActions": 1578,
+          "addedActions": 4,
+          "replayedActions": 1582,
+          "priorDiscovered": 1147,
+          "discoveredResearchCount": 1150,
+          "newResearch": [
+            "RAIDER_ARMOR_P6",
+            "STR_RAIDER_HUMONGOUS",
+            "STR_VESSEL_RAIDER_GUNSHIP"
+          ],
+          "goalResearch": [
+            {
+              "id": "STR_CYDONIA_OR_BUST",
+              "active": false
+            },
+            {
+              "id": "STR_MARS_CAPSULE",
+              "active": false
+            },
+            {
+              "id": "STR_BASIC_INTERCEPTOR",
+              "active": true
+            },
+            {
+              "id": "STR_TEC_190",
+              "active": false
+            },
+            {
+              "id": "STR_ZAN_01",
+              "active": false
+            },
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "active": false
+            }
+          ],
+          "newExternalItemGrants": 0,
+          "unbackedExternalItemGrants": 0,
+          "conditionalMapRecoveries": [],
+          "logicalFacilityCapabilities": [],
+          "conditionalRandomManufactures": [],
+          "cascadeResearch": 0,
+          "originalActiveResearchLost": 0,
+          "ruleClosedResearch": [],
+          "pendingFree": false,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "originalLedgerAdmissionVerified": false,
+          "selection": "bounded fair goal and source search; exact current ledger replay",
+          "sourceCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc"
         }
       ],
       "incrementalCheckpoint": {
         "schema": "ATLAS_ALT4_INCREMENT_CHECKPOINT_V1",
-        "baseCommit": "776f68397a40295d4fe0c704470bcc0dbe073cac",
-        "actionCount": 1572,
+        "baseCommit": "de4f4fb4f8cf7f82717eb48573b5dec4cdbe33fc",
+        "actionCount": 1582,
         "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
         "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
         "goalResearch": [
@@ -33247,39 +33579,229 @@ export const directCareerRows = {
         "lastDelta": [
           {
             "step": {
+              "type": "eventItem",
+              "event": "STR_TROUBLESEEKING_ENEMY",
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_TROUBLESEEKING_ENEMY",
+                "실행 확률 20%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_TROUBLESEEKING_ENEMY",
+              "sourceIndex": 1578,
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "randomItem": "STR_RAIDER_HUMONGOUS",
+              "assumeOutcome": true,
+              "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:57",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_TROUBLESEEKING_ENEMY의 색인된 아이템 보상: STR_RAIDER_HUMONGOUS ×1",
+                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_RAIDER_HUMONGOUS",
+                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
               "type": "research",
-              "id": "STR_PIR_ASSAULT"
+              "id": "STR_RAIDER_HUMONGOUS"
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 지급·자동 연구 처리 전 표본 소모: STR_RAIDER_HUMONGOUS ×1 (시체 반환 옵션 별도 미모델링)",
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_VESSEL_RAIDER_GUNSHIP, STR_VESSEL_RAIDER_FIGHTER, STR_VESSEL_POL_PATROL, TRUCK_TURRET_14MM_ARMOR, STR_COMBAT_SHOTGUN, STR_DEEP_ONE, STR_RAIDER_SUBCONTRACTING, STR_GRAVBALL_LEAGUE, STR_PINUP_136, STR_PINUP_154, STR_VIP_007"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_RAIDER_HUMONGOUS",
+                "phase": "before-source",
+                "choices": [
+                  "STR_VESSEL_RAIDER_GUNSHIP",
+                  "STR_VESSEL_RAIDER_FIGHTER",
+                  "STR_VESSEL_POL_PATROL",
+                  "TRUCK_TURRET_14MM_ARMOR",
+                  "STR_COMBAT_SHOTGUN",
+                  "STR_DEEP_ONE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_136",
+                  "STR_PINUP_154",
+                  "STR_VIP_007"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_RAIDER_FIGHTER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "TRUCK_TURRET_14MM_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_COMBAT_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_RAIDER_HUMONGOUS",
+              "research": "STR_VESSEL_RAIDER_GUNSHIP",
+              "assumeOutcome": true
             },
             "trace": {
               "added": [
-                "STR_PIR_ASSAULT"
+                "RAIDER_ARMOR_P6",
+                "STR_RAIDER_HUMONGOUS",
+                "STR_VESSEL_RAIDER_GUNSHIP"
               ],
               "removed": [],
               "closed": [],
               "reopened": [],
-              "conditional": false,
-              "notes": []
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_VESSEL_RAIDER_GUNSHIP을 가정 · 추첨권 1/11",
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): RAIDER_ARMOR_P6 ← STR_RAIDER_HUMONGOUS"
+              ]
             },
             "chronology": [
               {
                 "kind": "complete",
-                "id": "STR_PIR_ASSAULT",
-                "method": "research",
-                "source": null,
+                "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                "method": "free",
+                "source": "STR_RAIDER_HUMONGOUS",
                 "conditional": false,
                 "disables": [],
                 "reenables": [],
                 "unlocks": [],
                 "eligibility": {
+                  "kind": "free",
+                  "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                  "ticketCount": 1,
+                  "totalTickets": 11,
+                  "probability": 0.09090909090909091,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "complete",
+                "id": "STR_RAIDER_HUMONGOUS",
+                "method": "lab-after-free",
+                "source": "STR_VESSEL_RAIDER_GUNSHIP",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_ALIEN_ORIGINS",
+                  "STR_RAIDER"
+                ],
+                "eligibility": {
                   "kind": "lab",
-                  "dependencies": [
-                    "STR_GRAV_ARMOR",
-                    "STR_PERSONAL_ARMOR_STUDY",
-                    "STR_LIFTER"
-                  ],
+                  "dependencies": [],
                   "dependenciesMet": true,
                   "unlockSources": [],
                   "requires": []
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "RAIDER_ARMOR_P6",
+                "method": "auto-zero",
+                "source": "STR_RAIDER_HUMONGOUS",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_RAIDER_HUMONGOUS"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_RAIDER_HUMONGOUS"
                 }
               }
             ]
@@ -34433,7 +34955,10 @@ export const directCareerRows = {
             "STR_JILLSVILLE",
             "STR_HUMAN_SOLDIER_COMMANDO",
             "SOLDIER_ARMOR_P0",
-            "STR_PIR_ASSAULT"
+            "STR_PIR_ASSAULT",
+            "STR_VESSEL_RAIDER_GUNSHIP",
+            "STR_RAIDER_HUMONGOUS",
+            "RAIDER_ARMOR_P6"
           ],
           "disabled": [
             "STR_CAPTAIN_DUMBASS",
@@ -34654,7 +35179,11 @@ export const directCareerRows = {
             "STR_LOOTBOX_SMUGGLER": 0,
             "STR_EXAMINATION_ROOM": 0,
             "STR_LOOTBOX_SCAVENGING_NORTH_AMERICA": 1,
-            "STR_HUMAN_SOLDIER_COMMANDO": 0
+            "STR_HUMAN_SOLDIER_COMMANDO": 0,
+            "STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC": 1,
+            "STR_LOOTBOX_SCAVENGING_ARCTIC": 1,
+            "STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA": 1,
+            "STR_RAIDER_HUMONGOUS": 0
           },
           "baseFunctions": [
             "CPU",
@@ -34722,12 +35251,12 @@ export const directCareerRows = {
             "STR_VOLLEYBALL_MATCH": 1,
             "STR_TROUBLESEEKING_FRIENDS": 1,
             "STR_AXCRAZY_CAPTIVES": 1,
-            "STR_TROUBLESEEKING_ENEMY": 56,
+            "STR_TROUBLESEEKING_ENEMY": 57,
             "STR_KNOCK_KNOCK_YOUNG_UBER": 1,
             "STR_JACKDUMB_PIRATEZ": 1,
             "STR_ARCTIC_FROZEN_SHIP_EVENT": 1,
             "STR_AXCRAZY_LUST": 1,
-            "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 5,
+            "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 8,
             "STR_CAP_LOG_2_POOR": 1,
             "STR_JACKLAZY_ALL_IS_ONE": 1
           },
@@ -181521,18 +182050,391 @@ export const directCareerRows = {
                 }
               }
             ]
+          },
+          {
+            "step": {
+              "type": "eventItem",
+              "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "sourceIndex": 1572,
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "randomItem": "STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC",
+              "assumeOutcome": true,
+              "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:6",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_GOLD_MYSTERIOUS_CAVE_STORAGE의 색인된 아이템 보상: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
+                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC",
+                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "eventItem",
+              "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "sourceIndex": 1574,
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "randomItem": "STR_LOOTBOX_SCAVENGING_ARCTIC",
+              "assumeOutcome": true,
+              "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:7",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_GOLD_MYSTERIOUS_CAVE_STORAGE의 색인된 아이템 보상: STR_LOOTBOX_SCAVENGING_ARCTIC ×1",
+                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_LOOTBOX_SCAVENGING_ARCTIC",
+                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "eventItem",
+              "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+                "실행 확률 15%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+              "sourceIndex": 1576,
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "randomItem": "STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA",
+              "assumeOutcome": true,
+              "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:8",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_GOLD_MYSTERIOUS_CAVE_STORAGE의 색인된 아이템 보상: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA ×1",
+                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA",
+                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "eventItem",
+              "event": "STR_TROUBLESEEKING_ENEMY",
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_TROUBLESEEKING_ENEMY",
+                "실행 확률 20%의 무작위 통과 필요",
+                "월간 이벤트 가중치 추첨에서 선택되어야 함",
+                "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "collectItemReward",
+              "sourceType": "event",
+              "source": "STR_TROUBLESEEKING_ENEMY",
+              "sourceIndex": 1578,
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "randomItem": "STR_RAIDER_HUMONGOUS",
+              "assumeOutcome": true,
+              "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:57",
+              "assumeDelivery": true
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "원천 STR_TROUBLESEEKING_ENEMY의 색인된 아이템 보상: STR_RAIDER_HUMONGOUS ×1",
+                "색인 randomItemList 중 한 항목의 조건부 결과 가정: STR_RAIDER_HUMONGOUS",
+                "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+              ]
+            },
+            "chronology": []
+          },
+          {
+            "step": {
+              "type": "research",
+              "id": "STR_RAIDER_HUMONGOUS"
+            },
+            "trace": {
+              "added": [],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 지급·자동 연구 처리 전 표본 소모: STR_RAIDER_HUMONGOUS ×1 (시체 반환 옵션 별도 미모델링)",
+                "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_VESSEL_RAIDER_GUNSHIP, STR_VESSEL_RAIDER_FIGHTER, STR_VESSEL_POL_PATROL, TRUCK_TURRET_14MM_ARMOR, STR_COMBAT_SHOTGUN, STR_DEEP_ONE, STR_RAIDER_SUBCONTRACTING, STR_GRAVBALL_LEAGUE, STR_PINUP_136, STR_PINUP_154, STR_VIP_007"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "free-pending",
+                "id": "STR_RAIDER_HUMONGOUS",
+                "phase": "before-source",
+                "choices": [
+                  "STR_VESSEL_RAIDER_GUNSHIP",
+                  "STR_VESSEL_RAIDER_FIGHTER",
+                  "STR_VESSEL_POL_PATROL",
+                  "TRUCK_TURRET_14MM_ARMOR",
+                  "STR_COMBAT_SHOTGUN",
+                  "STR_DEEP_ONE",
+                  "STR_RAIDER_SUBCONTRACTING",
+                  "STR_GRAVBALL_LEAGUE",
+                  "STR_PINUP_136",
+                  "STR_PINUP_154",
+                  "STR_VIP_007"
+                ],
+                "sequential": false,
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                },
+                "tickets": [
+                  {
+                    "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_RAIDER_FIGHTER",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VESSEL_POL_PATROL",
+                    "guard": null
+                  },
+                  {
+                    "id": "TRUCK_TURRET_14MM_ARMOR",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_COMBAT_SHOTGUN",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_DEEP_ONE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_RAIDER_SUBCONTRACTING",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_GRAVBALL_LEAGUE",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_136",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_PINUP_154",
+                    "guard": null
+                  },
+                  {
+                    "id": "STR_VIP_007",
+                    "guard": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": {
+              "type": "freeResearch",
+              "source": "STR_RAIDER_HUMONGOUS",
+              "research": "STR_VESSEL_RAIDER_GUNSHIP",
+              "assumeOutcome": true
+            },
+            "trace": {
+              "added": [
+                "RAIDER_ARMOR_P6",
+                "STR_RAIDER_HUMONGOUS",
+                "STR_VESSEL_RAIDER_GUNSHIP"
+              ],
+              "removed": [],
+              "closed": [],
+              "reopened": [],
+              "conditional": true,
+              "notes": [
+                "무료 연구 무작위 선택 STR_VESSEL_RAIDER_GUNSHIP을 가정 · 추첨권 1/11",
+                "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+                "조건부 자동 연구 큐(엔진 실행 미검증): RAIDER_ARMOR_P6 ← STR_RAIDER_HUMONGOUS"
+              ]
+            },
+            "chronology": [
+              {
+                "kind": "complete",
+                "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                "method": "free",
+                "source": "STR_RAIDER_HUMONGOUS",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "eligibility": {
+                  "kind": "free",
+                  "id": "STR_VESSEL_RAIDER_GUNSHIP",
+                  "ticketCount": 1,
+                  "totalTickets": 11,
+                  "probability": 0.09090909090909091,
+                  "conditional": true,
+                  "sequential": false,
+                  "provenanceKnown": true,
+                  "direct": true,
+                  "guards": [],
+                  "phase": "before-source"
+                }
+              },
+              {
+                "kind": "complete",
+                "id": "STR_RAIDER_HUMONGOUS",
+                "method": "lab-after-free",
+                "source": "STR_VESSEL_RAIDER_GUNSHIP",
+                "conditional": false,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [
+                  "STR_ALIEN_ORIGINS",
+                  "STR_RAIDER"
+                ],
+                "eligibility": {
+                  "kind": "lab",
+                  "dependencies": [],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": []
+                }
+              },
+              {
+                "kind": "auto-zero",
+                "id": "RAIDER_ARMOR_P6",
+                "method": "auto-zero",
+                "source": "STR_RAIDER_HUMONGOUS",
+                "conditional": true,
+                "disables": [],
+                "reenables": [],
+                "unlocks": [],
+                "disabledWhenPopped": false,
+                "eligibility": {
+                  "kind": "auto",
+                  "dependencies": [
+                    "STR_RAIDER_HUMONGOUS"
+                  ],
+                  "dependenciesMet": true,
+                  "unlockSources": [],
+                  "requires": [],
+                  "trigger": "STR_RAIDER_HUMONGOUS"
+                }
+              }
+            ]
           }
         ],
         "restoreMode": "replay exact ledger with current engine; snapshot is diagnostic only",
         "actualGameCertified": false
       },
       "cloudAttempts": {
-        "baseActions": 1572,
+        "baseActions": 1582,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 58,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 59,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -182068,9 +182970,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_ZAN_01": {
-            "tries": 57,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 58,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -182982,9 +183884,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_BANDIT_GHOUL_SCI": {
-            "tries": 11,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 12,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -183016,9 +183918,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_BANDIT_PMC": {
-            "tries": 14,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -184041,9 +184943,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CAPTAINS_RANK_04": {
-            "tries": 26,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 27,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -184092,12 +184994,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 4
           },
           "STR_CAPTAINS_RANK_06": {
-            "tries": 11,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 12,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -184190,7 +185092,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 3
           },
           "STR_CHAINGUN": {
             "tries": 2,
@@ -184450,9 +185352,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_ERIDIAN_LEADER": {
-            "tries": 12,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 13,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -184491,9 +185393,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_EXPERIMENT_VICTIM": {
-            "tries": 14,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -184525,9 +185427,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GDX_053": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -186558,9 +187460,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -186701,9 +187603,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -187590,9 +188492,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -188335,9 +189237,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -188379,9 +189281,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_BODYGUARD": {
-            "tries": 30,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 31,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -188665,9 +189567,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_MARINE": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -188999,9 +189901,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_MI": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189052,9 +189954,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189086,9 +189988,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MEGAPOL_APEMAN": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189139,9 +190041,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MEGAPOL_ENFORCER": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189197,36 +190099,275 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_HEAVY": {
-            "tries": 14,
-            "lastBase": 802,
-            "stateSignature": "af80795a97d077307982f9068169bd5e7831decdc92ffbc36d9f2a2b255270e2",
+            "tries": 15,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_MUTON_HEAVY",
+            "deadlineStopped": false,
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
+              "실행 가능한 획득 대안 미해결: STR_SCHOOLING_2_B",
+              "실행 가능한 획득 대안 미해결: STR_ADVANCED_MEDICINE",
+              "실행 가능한 획득 대안 미해결: STR_CLONING_CENTRE",
+              "시설 제공 경로 미해결: CLON",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MUTON_HEAVY"
             ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_MUTON_HEAVY",
+            "reason": "부분 목표 진행",
             "errors": [
-              "실행 가능한 획득 대안 미해결: STR_MUTON_HEAVY",
+              "부분 목표 진행",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
+              "실행 가능한 획득 대안 미해결: STR_SCHOOLING_2_B",
+              "실행 가능한 획득 대안 미해결: STR_ADVANCED_MEDICINE",
+              "실행 가능한 획득 대안 미해결: STR_CLONING_CENTRE",
+              "시설 제공 경로 미해결: CLON",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
               "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
+              "실행 가능한 획득 대안 미해결: STR_MUTON_HEAVY",
               "지도 근거 없는 표본 확보 제외: STR_MUTON_HEAVY",
+              "실제 표본·시설 동시 충족 경로 미해결: STR_MUTON_HEAVY",
               "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
-              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL"
+              "실제 표본·시설 동시 충족 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
+              "지도 근거 없는 표본 확보 제외: STR_NEWSPAPER",
+              "실제 표본·시설 동시 충족 경로 미해결: STR_NEWSPAPER",
+              "실제 표본·시설 동시 충족 경로 미해결: STR_MAGICAL_GIRL"
             ],
             "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
-                "points": [],
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_MAGICAL_GIRL\",\"[\\\"STR_MAGICAL_GIRL_REVIVE\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"facility-provider\",\"CLON\",1,[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "STR_CLONING_CENTRE",
+                    "alternatives": [
+                      "STR_CLONING_CENTRE",
+                      "STR_BODY_FARM"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CLONING_CENTRE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ADVANCED_MEDICINE\\\",\\\"STR_SLEEPING_BEAUTY_PROJECT\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\"]]",
+                    "selected": "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                    "alternatives": [
+                      "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                      "[\"STR_SLEEPING_BEAUTY_PROJECT\",\"STR_ADVANCED_MEDICINE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ADVANCED_MEDICINE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_BIOCHEMISTRY_PROTECTIONS\\\",\\\"STR_ALIEN_REPRODUCTION\\\",\\\"STR_ALIEN_FOOD\\\",\\\"STR_CRYO_PRISON\\\",\\\"STR_SURGERY_ROOM\\\",\\\"STR_PSIONIC_LABORATORY\\\",\\\"STR_HEALING_GEL\\\",\\\"STR_RETICULAN_GENETICS\\\",\\\"STR_SOLDIER_TYPE_SS\\\",\\\"STR_SOLDIER_TYPE_PEA\\\",\\\"STR_LONGEVITY_SERUM\\\",\\\"STR_GHOUL_EXPERIMENTS\\\",\\\"STR_ADVANCED_MEDICINE_PREQ\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\"]]",
+                    "selected": "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_GHOUL_EXPERIMENTS\",\"STR_LONGEVITY_SERUM\",\"STR_SOLDIER_TYPE_PEA\",\"STR_SOLDIER_TYPE_SS\",\"STR_RETICULAN_GENETICS\",\"STR_HEALING_GEL\",\"STR_PSIONIC_LABORATORY\",\"STR_SURGERY_ROOM\",\"STR_CRYO_PRISON\",\"STR_ALIEN_FOOD\",\"STR_ALIEN_REPRODUCTION\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\"]",
+                      "[\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\"]",
+                      "[\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\"]",
+                      "[\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\"]",
+                      "[\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\"]",
+                      "[\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\"]",
+                      "[\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\"]",
+                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\"]",
+                      "[\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\"]",
+                      "[\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\"]",
+                      "[\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCHOOLING_2_B\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_ANALYTICS\\\",\\\"STR_OPTRONICS\\\",\\\"STR_POWER_SOURCE_TWEAKING\\\",\\\"STR_CHEMISTRY\\\",\\\"STR_QUANTUM_MECHANICS\\\",\\\"STR_SC_WIRE_USE\\\",\\\"STR_MUTANT_PHYSIOLOGY\\\",\\\"STR_HYPERWAVES\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_WINE\\\",\\\"STR_CHOCOLATE\\\",\\\"STR_MAGNETOHARMONICS\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_EXOSUITS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                      "[\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_ADVANCED_WEAPONS\",\"STR_EXOSUITS\",\"STR_DIPLOMACY\",\"STR_MAGNETOHARMONICS\",\"STR_CHOCOLATE\",\"STR_WINE\",\"STR_ENGINEER_PLUS\",\"STR_HYPERWAVES\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_SC_WIRE_USE\",\"STR_QUANTUM_MECHANICS\",\"STR_CHEMISTRY\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_OPTRONICS\",\"STR_ANALYTICS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\"]",
+                      "[\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\"]",
+                      "[\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\"]",
+                      "[\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\"]",
+                      "[\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\"]",
+                      "[\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\"]",
+                      "[\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\"]",
+                      "[\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\"]",
+                      "[\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_POWER_SOURCE_TWEAKING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BASIC_INTERCEPTOR\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_TINKERING\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_BTX_DODGER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\"]]",
+                    "selected": "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                    "alternatives": [
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BASIC_INTERCEPTOR\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BTX_DODGER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINE_OVERCHARGER\\\",\\\"STR_TINKERING\\\",\\\"STR_UFO_POWER_SOURCE_SMALL\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_PILOT_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_CONTACT_BLACKMARCH\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BTX_DODGER\"]]",
+                    "selected": "[\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                    "alternatives": [
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINEER_PLUS\",\"STR_PILOT_PLUS\",\"STR_GRAV_CORPSE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\"]",
+                      "[\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\"]",
+                      "[\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_GRAV_CORPSE\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ENGINE_OVERCHARGER\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_PILOT_PLUS\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_ENGINE_OVERCHARGER\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINE_OVERCHARGER\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_GRAV_CORPSE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_BLACKMARCH\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GERMANY\\\",\\\"STR_PISTOL_BM\\\",\\\"STR_CONTACT_CAR_THIEVES\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BTX_DODGER\",\"STR_CONTACT_BLACKMARCH\"]]",
+                    "selected": "[\"STR_GERMANY\",\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\"]",
+                    "alternatives": [
+                      "[\"STR_GERMANY\",\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\"]",
+                      "[\"STR_CONTACT_CAR_THIEVES\",\"STR_PISTOL_BM\",\"STR_GERMANY\"]",
+                      "[\"STR_GERMANY\",\"STR_CONTACT_CAR_THIEVES\",\"STR_PISTOL_BM\"]",
+                      "[\"STR_PISTOL_BM\",\"STR_GERMANY\",\"STR_CONTACT_CAR_THIEVES\"]",
+                      "[\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\",\"STR_GERMANY\"]",
+                      "[\"STR_CONTACT_CAR_THIEVES\",\"STR_GERMANY\",\"STR_PISTOL_BM\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]",
+                      "[\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\"]",
+                      "[\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\"]",
+                      "[\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\"]",
+                      "[\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                    "alternatives": [
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]",
+                      "[\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\"]",
+                      "[\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_SECTOID\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_ALIEN_ORIGINS\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                    "alternatives": [
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                    "alternatives": [
+                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
+                    ]
+                  }
+                ],
                 "tried": []
               },
               "map": {
@@ -189238,17 +190379,234 @@ export const directCareerRows = {
                       "[\"lab\",null,null,null,[]]",
                       "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]"
                     ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_MAGICAL_GIRL\",\"[\\\"STR_MAGICAL_GIRL_REVIVE\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_MAGICAL_GIRL_CORPSE\",\"[1,0,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_MAGICAL_GIRL_CORPSE\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_MAGICAL_GIRL_CORPSE\"]]",
+                    "selected": "[\"map\",\"STR_MAGICAL_GIRL_CORPSE\"]",
+                    "alternatives": [
+                      "[\"map\",\"STR_MAGICAL_GIRL_CORPSE\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"facility-provider\",\"CLON\",1,[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "STR_CLONING_CENTRE",
+                    "alternatives": [
+                      "STR_CLONING_CENTRE",
+                      "STR_BODY_FARM"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CLONING_CENTRE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ADVANCED_MEDICINE\\\",\\\"STR_SLEEPING_BEAUTY_PROJECT\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\"]]",
+                    "selected": "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                    "alternatives": [
+                      "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                      "[\"STR_SLEEPING_BEAUTY_PROJECT\",\"STR_ADVANCED_MEDICINE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ADVANCED_MEDICINE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_BIOCHEMISTRY_PROTECTIONS\\\",\\\"STR_ALIEN_REPRODUCTION\\\",\\\"STR_ALIEN_FOOD\\\",\\\"STR_CRYO_PRISON\\\",\\\"STR_SURGERY_ROOM\\\",\\\"STR_PSIONIC_LABORATORY\\\",\\\"STR_HEALING_GEL\\\",\\\"STR_RETICULAN_GENETICS\\\",\\\"STR_SOLDIER_TYPE_SS\\\",\\\"STR_SOLDIER_TYPE_PEA\\\",\\\"STR_LONGEVITY_SERUM\\\",\\\"STR_GHOUL_EXPERIMENTS\\\",\\\"STR_ADVANCED_MEDICINE_PREQ\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\"]]",
+                    "selected": "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_GHOUL_EXPERIMENTS\",\"STR_LONGEVITY_SERUM\",\"STR_SOLDIER_TYPE_PEA\",\"STR_SOLDIER_TYPE_SS\",\"STR_RETICULAN_GENETICS\",\"STR_HEALING_GEL\",\"STR_PSIONIC_LABORATORY\",\"STR_SURGERY_ROOM\",\"STR_CRYO_PRISON\",\"STR_ALIEN_FOOD\",\"STR_ALIEN_REPRODUCTION\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\"]",
+                      "[\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\"]",
+                      "[\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\"]",
+                      "[\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\"]",
+                      "[\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\"]",
+                      "[\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\"]",
+                      "[\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\"]",
+                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\"]",
+                      "[\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\"]",
+                      "[\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\"]",
+                      "[\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SCHOOLING_2_B\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_ANALYTICS\\\",\\\"STR_OPTRONICS\\\",\\\"STR_POWER_SOURCE_TWEAKING\\\",\\\"STR_CHEMISTRY\\\",\\\"STR_QUANTUM_MECHANICS\\\",\\\"STR_SC_WIRE_USE\\\",\\\"STR_MUTANT_PHYSIOLOGY\\\",\\\"STR_HYPERWAVES\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_WINE\\\",\\\"STR_CHOCOLATE\\\",\\\"STR_MAGNETOHARMONICS\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_EXOSUITS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\"]",
+                      "[\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_ADVANCED_WEAPONS\",\"STR_EXOSUITS\",\"STR_DIPLOMACY\",\"STR_MAGNETOHARMONICS\",\"STR_CHOCOLATE\",\"STR_WINE\",\"STR_ENGINEER_PLUS\",\"STR_HYPERWAVES\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_SC_WIRE_USE\",\"STR_QUANTUM_MECHANICS\",\"STR_CHEMISTRY\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_OPTRONICS\",\"STR_ANALYTICS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\"]",
+                      "[\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\"]",
+                      "[\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\"]",
+                      "[\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\"]",
+                      "[\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\"]",
+                      "[\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\"]",
+                      "[\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\"]",
+                      "[\"STR_DIPLOMACY\",\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\"]",
+                      "[\"STR_EXOSUITS\",\"STR_ADVANCED_WEAPONS\",\"STR_SISTER_VICTIM_RECRUITMENT_BRAINER\",\"STR_SCHOOLING_2\",\"STR_ANALYTICS\",\"STR_OPTRONICS\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_CHEMISTRY\",\"STR_QUANTUM_MECHANICS\",\"STR_SC_WIRE_USE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_HYPERWAVES\",\"STR_ENGINEER_PLUS\",\"STR_WINE\",\"STR_CHOCOLATE\",\"STR_MAGNETOHARMONICS\",\"STR_DIPLOMACY\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_POWER_SOURCE_TWEAKING\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BASIC_INTERCEPTOR\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_TINKERING\\\",\\\"STR_FLYING_ARMORS\\\",\\\"STR_BTX_DODGER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\"]]",
+                    "selected": "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                    "alternatives": [
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BASIC_INTERCEPTOR\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_FLYING_ARMORS\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_SCHOOLING_2\",\"STR_FLYING_ARMORS\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_TINKERING\",\"STR_BTX_DODGER\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_BTX_DODGER\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\",\"STR_TINKERING\"]",
+                      "[\"STR_BASIC_INTERCEPTOR\",\"STR_FLYING_ARMORS\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_BTX_DODGER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BTX_DODGER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINE_OVERCHARGER\\\",\\\"STR_TINKERING\\\",\\\"STR_UFO_POWER_SOURCE_SMALL\\\",\\\"STR_GRAV_CORPSE\\\",\\\"STR_PILOT_PLUS\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_CONTACT_BLACKMARCH\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BTX_DODGER\"]]",
+                    "selected": "[\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                    "alternatives": [
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINEER_PLUS\",\"STR_PILOT_PLUS\",\"STR_GRAV_CORPSE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\"]",
+                      "[\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\"]",
+                      "[\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_ENGINE_OVERCHARGER\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_ENGINE_OVERCHARGER\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_GRAV_CORPSE\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_ENGINE_OVERCHARGER\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_PILOT_PLUS\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_ENGINE_OVERCHARGER\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINE_OVERCHARGER\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_CONTACT_BLACKMARCH\",\"STR_TINKERING\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ENGINE_OVERCHARGER\"]",
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_GRAV_CORPSE\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]",
+                      "[\"STR_ENGINE_OVERCHARGER\",\"STR_GRAV_CORPSE\",\"STR_UFO_POWER_SOURCE_SMALL\",\"STR_TINKERING\",\"STR_PILOT_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_CONTACT_BLACKMARCH\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_BLACKMARCH\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GERMANY\\\",\\\"STR_PISTOL_BM\\\",\\\"STR_CONTACT_CAR_THIEVES\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_POWER_SOURCE_TWEAKING\",\"STR_BTX_DODGER\",\"STR_CONTACT_BLACKMARCH\"]]",
+                    "selected": "[\"STR_GERMANY\",\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\"]",
+                    "alternatives": [
+                      "[\"STR_GERMANY\",\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\"]",
+                      "[\"STR_CONTACT_CAR_THIEVES\",\"STR_PISTOL_BM\",\"STR_GERMANY\"]",
+                      "[\"STR_GERMANY\",\"STR_CONTACT_CAR_THIEVES\",\"STR_PISTOL_BM\"]",
+                      "[\"STR_PISTOL_BM\",\"STR_GERMANY\",\"STR_CONTACT_CAR_THIEVES\"]",
+                      "[\"STR_PISTOL_BM\",\"STR_CONTACT_CAR_THIEVES\",\"STR_GERMANY\"]",
+                      "[\"STR_CONTACT_CAR_THIEVES\",\"STR_GERMANY\",\"STR_PISTOL_BM\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]",
+                      "[\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\"]",
+                      "[\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\"]",
+                      "[\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\"]",
+                      "[\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                    "alternatives": [
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]",
+                      "[\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\"]",
+                      "[\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_SECTOID\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_ALIEN_ORIGINS\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                    "alternatives": [
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_MUTON_HEAVY\",\"STR_MAGICAL_GIRL\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_SCHOOLING_2_B\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                    "alternatives": [
+                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
+                    ]
                   }
                 ],
-                "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_MUTON_HEAVY\\\",null,[\\\"STR_MUTON_HEAVY\\\"]]\",\"[\\\"free\\\",\\\"STR_MAGICAL_GIRL\\\",null,null,[\\\"STR_MAGICAL_GIRL\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_MUTON_HEAVY\\\",null,[\\\"STR_MUTON_HEAVY\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]"
-                ]
+                "tried": []
               }
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 0
           },
           "STR_MUTON_NAVIGATOR": {
             "tries": 16,
@@ -190895,9 +192253,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NAZI_STORMTROOPER": {
-            "tries": 24,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 25,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191414,9 +192772,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NAZI_SUPERSOLDIER": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1578,
+            "stateSignature": "2af4ec2b46934907922932c6faf2f10af7a344bca0b7d0f7adf8b6d3fc58ae45",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191727,9 +193085,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_RAIDER_FLAME_GUARD": {
-            "tries": 14,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 15,
+            "lastBase": 1578,
+            "stateSignature": "2af4ec2b46934907922932c6faf2f10af7a344bca0b7d0f7adf8b6d3fc58ae45",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191761,121 +193119,23 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_RAIDER_HUMONGOUS": {
-            "tries": 14,
-            "lastBase": 802,
-            "stateSignature": "af80795a97d077307982f9068169bd5e7831decdc92ffbc36d9f2a2b255270e2",
+            "tries": 15,
+            "lastBase": 1578,
+            "stateSignature": "2af4ec2b46934907922932c6faf2f10af7a344bca0b7d0f7adf8b6d3fc58ae45",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-            "strictErrors": [
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
-              "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS"
-            ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-            "errors": [
-              "실행 가능한 획득 대안 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_RAIDER_HUMONGOUS",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL_CORPSE",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_MAGICAL_GIRL",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PUSSY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_THIEF",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_PRIEST",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_UNCLASSED",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY_UP",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAIN_DUMBLAZY",
-              "지도 근거 없는 표본 확보 제외: STR_RAIDER_HUMONGOUS",
-              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL_CORPSE",
-              "지도 근거 없는 표본 확보 제외: STR_MAGICAL_GIRL"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_HUMONGOUS\",null,[\"STR_RAIDER_HUMONGOUS\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_RAIDER_HUMONGOUS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]"
-                    ]
-                  }
-                ],
-                "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_PRIEST\\\",null,null,[\\\"STR_CAPTAIN_PRIEST\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_DUMBLAZY_UP\\\",null,null,[\\\"STR_CAPTAIN_DUMBLAZY_UP\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"free\\\",\\\"STR_MAGICAL_GIRL\\\",null,null,[\\\"STR_MAGICAL_GIRL\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]"
-                ]
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"method\",\"STR_RAIDER_HUMONGOUS\",null,[\"STR_RAIDER_HUMONGOUS\"]]",
-                    "selected": "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "alternatives": [
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\",[\"STR_CAPTAIN_DUMBLAZY\"]]",
-                      "[\"event\",\"STR_DUMBASS_LALATINA\",null,\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\",[\"STR_CAPTAIN_DUMBLAZY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_CAPTAIN_DUMBLAZY\",null,[\"STR_RAIDER_HUMONGOUS\",\"STR_CAPTAIN_DUMBLAZY\"]]",
-                    "selected": "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CAPTAIN_THIEF\",null,null,[\"STR_CAPTAIN_THIEF\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_PRIEST\",null,null,[\"STR_CAPTAIN_PRIEST\"]]",
-                      "[\"auto\",\"STR_CAPTAIN_DUMBLAZY_UP\",null,null,[\"STR_CAPTAIN_DUMBLAZY_UP\"]]"
-                    ]
-                  }
-                ],
-                "tried": [
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_PRIEST\\\",null,null,[\\\"STR_CAPTAIN_PRIEST\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_THIEF\\\",null,null,[\\\"STR_CAPTAIN_THIEF\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"free\\\",\\\"STR_MAGICAL_GIRL\\\",null,null,[\\\"STR_MAGICAL_GIRL\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"lab\\\",null,null,null,[]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\",\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\",\"[\\\"auto\\\",\\\"STR_CAPTAIN_DUMBLAZY_UP\\\",null,null,[\\\"STR_CAPTAIN_DUMBLAZY_UP\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_1\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_2\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]",
-                  "[\"[\\\"\\\",\\\"method\\\",\\\"STR_RAIDER_HUMONGOUS\\\",null,[\\\"STR_RAIDER_HUMONGOUS\\\"]]\",\"[\\\"event\\\",\\\"STR_DUMBASS_LALATINA\\\",null,\\\"STR_CAPTAIN_DUMBLAZY_EVENTS_3\\\",[\\\"STR_CAPTAIN_DUMBLAZY\\\"]]\"]"
-                ]
-              }
-            },
+            "deadlineStopped": false,
+            "strictReason": "",
+            "strictErrors": [],
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "targetResolved": true,
+            "choiceFrontiers": {},
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 23
+            "affectedCount": 0
           },
           "STR_RAIDER_MISTRESS": {
             "tries": 13,
@@ -192029,9 +193289,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_RET_COMMANDO": {
-            "tries": 42,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 43,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -193338,9 +194598,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_RET_PEON": {
-            "tries": 13,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 14,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -193931,9 +195191,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_RET_SIREN": {
-            "tries": 13,
-            "lastBase": 1547,
-            "stateSignature": "795d242d245a683d531ec3dda19ee386e10d6df2456e4ee37cc2f6d11a7afc1a",
+            "tries": 14,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195932,9 +197192,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SKYFORGE_BOOK": {
-            "tries": 17,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 18,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195966,9 +197226,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPARTAN_CAPTAIN": {
-            "tries": 13,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 14,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196711,9 +197971,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_TECHNOCRACY_MEK_LEADER": {
-            "tries": 17,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 18,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196900,9 +198160,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196934,9 +198194,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ACADEMY_PIONEER": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -197808,9 +199068,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CHURCH_COMMANDER": {
-            "tries": 48,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 49,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -200381,9 +201641,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_KRAZY_HANNA": {
-            "tries": 3,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 4,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -201174,9 +202434,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_GUILD_COMMANDER": {
-            "tries": 43,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 44,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -201825,9 +203085,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -203931,9 +205191,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_COMMANDER": {
-            "tries": 42,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 43,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -203965,9 +205225,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_ENGINEER": {
-            "tries": 38,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 39,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -203999,9 +205259,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_LEADER": {
-            "tries": 29,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 30,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -206777,9 +208037,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_SECTOID_COMMANDER": {
-            "tries": 41,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 42,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -208794,9 +210054,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "STR_TEC_178": {
-            "tries": 5,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 6,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -209824,9 +211084,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 61,
-            "lastBase": 1551,
-            "stateSignature": "01f42a2b6f057be4e37cb33780db8e67dec055496445b7d924f8ca1f81e18751",
+            "tries": 62,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -209858,7 +211118,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_GDX_064_PREQ",
               "실행 가능한 획득 대안 미해결: STR_GDX_064"
             ],
-            "reason": "replayed-partial-goal-progress",
+            "reason": "부분 목표 진행",
             "errors": [
               "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_VIP_KIDNAPPING",
@@ -209885,11 +211145,136 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_GDX_110",
               "실행 가능한 획득 대안 미해결: STR_GDX_064_PREQ"
             ],
-            "accepted": true,
+            "accepted": false,
             "targetResolved": false,
             "choiceFrontiers": {
               "strict": {
                 "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CYDONIA_OR_BUST\",\"[\\\"lab\\\",null,null,null,[\\\"STR_THE_MARTIAN_SOLUTION\\\",\\\"STR_INTERROGATION\\\",\\\"STR_COMMANDER_PLUS\\\"]]\",[\"STR_CYDONIA_OR_BUST\"]]",
+                    "selected": "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\"]",
+                    "alternatives": [
+                      "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\"]",
+                      "[\"STR_COMMANDER_PLUS\",\"STR_INTERROGATION\",\"STR_THE_MARTIAN_SOLUTION\"]",
+                      "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_COMMANDER_PLUS\",\"STR_INTERROGATION\"]",
+                      "[\"STR_INTERROGATION\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_COMMANDER_PLUS\"]",
+                      "[\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\",\"STR_THE_MARTIAN_SOLUTION\"]",
+                      "[\"STR_COMMANDER_PLUS\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_COMMANDER_PLUS\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\"]]",
+                    "selected": "[\"auto\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                      "[\"auto\",\"STR_GUILD_COMMANDER\",null,null,[\"STR_GUILD_COMMANDER\"]]",
+                      "[\"auto\",\"STR_CHURCH_COMMANDER\",null,null,[\"STR_CHURCH_COMMANDER\"]]",
+                      "[\"auto\",\"STR_MUTON_COMMANDER\",null,null,[\"STR_MUTON_COMMANDER\"]]",
+                      "[\"auto\",null,null,null,[\"STR_MUTON_COMMANDER\",\"STR_SECTOID_COMMANDER\",\"STR_GUILD_COMMANDER\",\"STR_CHURCH_COMMANDER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_SECTOID_COMMANDER\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\"]]",
+                    "selected": "[\"lab\",null,null,null,[\"STR_PERSUASION\"]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[\"STR_PERSUASION\"]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_1_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_2_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_3_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_4_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_1_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_2_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_3_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_4_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\",[]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_A60\",\"[\\\"STR_MARRY_DR_X\\\",1,3,0,[\\\"STR_DOCTOR_X_A60\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "materials|research|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_065\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_064\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DANCER_SLAVE\\\",\\\"STR_HONOR\\\",\\\"STR_JUSTICE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\"]]",
+                    "selected": "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                      "[\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_064\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064\",\"[\\\"free-protected\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_GDX_064_PREQ\\\",null,[\\\"STR_GDX_064_PREQ\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                      "[\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_CROWNING_UC\\\",\\\"STR_LOC_GDX_HOUSE_DONE\\\",\\\"STR_BOOK_OF_SORCERY\\\",\\\"STR_FOWLER_SWORD\\\",\\\"STR_HUMANIST_ORIGINS\\\",\\\"STR_BLACK_SUN_CULT\\\",\\\"STR_OCCULAR\\\",\\\"STR_GDX_102\\\",\\\"STR_GDX_103\\\",\\\"STR_GDX_105\\\",\\\"STR_GDX_107\\\",\\\"STR_GDX_108\\\",\\\"STR_GDX_109\\\",\\\"STR_GDX_110\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\"]]",
+                    "selected": "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                    "alternatives": [
+                      "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                      "[\"STR_GDX_110\",\"STR_GDX_109\",\"STR_GDX_108\",\"STR_GDX_107\",\"STR_GDX_105\",\"STR_GDX_103\",\"STR_GDX_102\",\"STR_OCCULAR\",\"STR_BLACK_SUN_CULT\",\"STR_HUMANIST_ORIGINS\",\"STR_FOWLER_SWORD\",\"STR_BOOK_OF_SORCERY\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
+                      "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]",
+                      "[\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\"]",
+                      "[\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\"]",
+                      "[\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\"]",
+                      "[\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\"]",
+                      "[\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\"]",
+                      "[\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\"]",
+                      "[\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\"]",
+                      "[\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\"]",
+                      "[\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_110\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\"]]",
+                    "selected": "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_C65\",\"STR_GDX_071\",null,[\"STR_GDX_071\",\"STR_DOCTOR_X_C65\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_HIRE\",null,null,[\"STR_DOCTOR_X_HIRE\"]]"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_VAMPIRE\",\"[1,0,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
                     "selected": "[\"research\",\"STR_DOCTOR_X_C100\"]",
@@ -210003,135 +211388,6 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_EXAMINATION_ROOM\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
-                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
-                      "[\"free\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_EXAMINATION_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINEER_PLUS\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
-                    "alternatives": [
-                      "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_ENGINEER_PLUS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_EXAMINATION_ROOM\",\"[1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"manufacture\",\"STR_LOOTBOX_SMUGGLER_EX\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_LOOTBOX_SMUGGLER_EX\"]",
-                      "[\"manufacture\",\"STR_EXAMINATION_ROOM_FROM_GENIUS_LOCI\"]",
-                      "[\"manufacture\",\"STR_EXAMINATION_ROOM\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_EXAMINATION_ROOM\",\"[\\\"STR_LOOTBOX_SMUGGLER_EX\\\",1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_LOOTBOX_SMUGGLER\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_LOOTBOX_SMUGGLER\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SMUGGLER_GOON\",null,null,[\"STR_SMUGGLER_GOON\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CATGIRL\",null,null,[\"STR_SMUGGLER_CATGIRL\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CAPTAIN\",null,null,[\"STR_SMUGGLER_CAPTAIN\"]]",
-                      "[\"free\",\"STR_SMUGGLER_ENGINEER\",null,null,[\"STR_SMUGGLER_ENGINEER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_BANDIT_TOMB_RUNNER\",null,null,[\"STR_BANDIT_TOMB_RUNNER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SMUGGLER\",\"[1,0,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_LOOTBOX_SMUGGLER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_LOOTBOX_SMUGGLER\"]]",
-                    "selected": "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SMUGGLER\",\"[1,1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_LOOTBOX_SMUGGLER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_POWER_TOOLS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_POWER_TOOLS_PREQ\\\",\\\"STR_AMMO_MANUFACTURING_1\\\",\\\"STR_ARC_WELDER\\\",\\\"STR_TINKERING\\\",\\\"STR_SCHOOLING_2\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\"]]",
-                    "selected": "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                    "alternatives": [
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_POWER_TOOLS_PREQ\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_POWER_TOOLS_PREQ\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\"]]",
-                    "selected": "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
-                      "[\"auto\",\"STR_RETICULAN_POWER_SYSTEMS\",null,null,[\"STR_RETICULAN_POWER_SYSTEMS\"]]",
-                      "[\"auto\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]",
-                      "[\"auto\",null,null,null,[\"STR_CHAINSAW_GOOD\",\"STR_RETICULAN_POWER_SYSTEMS\",\"STR_SKYFORGE_BOOK\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CHAINSAW_GOOD\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FLOATER\\\",\\\"STR_RAIDER\\\",\\\"STR_RAIDER_CORPSE\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\"]]",
-                    "selected": "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                    "alternatives": [
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\"]"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
                     "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
                     "alternatives": [
@@ -210220,6 +211476,139 @@ export const directCareerRows = {
               },
               "map": {
                 "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CYDONIA_OR_BUST\",\"[\\\"lab\\\",null,null,null,[\\\"STR_THE_MARTIAN_SOLUTION\\\",\\\"STR_INTERROGATION\\\",\\\"STR_COMMANDER_PLUS\\\"]]\",[\"STR_CYDONIA_OR_BUST\"]]",
+                    "selected": "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\"]",
+                    "alternatives": [
+                      "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\"]",
+                      "[\"STR_COMMANDER_PLUS\",\"STR_INTERROGATION\",\"STR_THE_MARTIAN_SOLUTION\"]",
+                      "[\"STR_THE_MARTIAN_SOLUTION\",\"STR_COMMANDER_PLUS\",\"STR_INTERROGATION\"]",
+                      "[\"STR_INTERROGATION\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_COMMANDER_PLUS\"]",
+                      "[\"STR_INTERROGATION\",\"STR_COMMANDER_PLUS\",\"STR_THE_MARTIAN_SOLUTION\"]",
+                      "[\"STR_COMMANDER_PLUS\",\"STR_THE_MARTIAN_SOLUTION\",\"STR_INTERROGATION\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_COMMANDER_PLUS\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\"]]",
+                    "selected": "[\"auto\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                    "alternatives": [
+                      "[\"auto\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                      "[\"auto\",\"STR_MUTON_COMMANDER\",null,null,[\"STR_MUTON_COMMANDER\"]]",
+                      "[\"auto\",\"STR_GUILD_COMMANDER\",null,null,[\"STR_GUILD_COMMANDER\"]]",
+                      "[\"auto\",\"STR_CHURCH_COMMANDER\",null,null,[\"STR_CHURCH_COMMANDER\"]]",
+                      "[\"auto\",null,null,null,[\"STR_MUTON_COMMANDER\",\"STR_SECTOID_COMMANDER\",\"STR_GUILD_COMMANDER\",\"STR_CHURCH_COMMANDER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_SECTOID_COMMANDER\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\"]]",
+                    "selected": "[\"lab\",null,null,null,[\"STR_PERSUASION\"]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[\"STR_PERSUASION\"]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_1_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_2_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_3_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_4_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_GLAMOUR\",null,\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_1_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_2_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_3_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_4_LADY\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\",[]]",
+                      "[\"event\",\"STR_GDX_EVENT_ROMANCE_DIPLOMACY\",null,\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\",[]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_A60\",\"[\\\"STR_MARRY_DR_X\\\",1,3,0,[\\\"STR_DOCTOR_X_A60\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "materials|research|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_065\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_064\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DANCER_SLAVE\\\",\\\"STR_HONOR\\\",\\\"STR_JUSTICE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\"]]",
+                    "selected": "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                      "[\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_064\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064\",\"[\\\"free-protected\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_GDX_064_PREQ\\\",null,[\\\"STR_GDX_064_PREQ\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                      "[\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_CROWNING_UC\\\",\\\"STR_LOC_GDX_HOUSE_DONE\\\",\\\"STR_BOOK_OF_SORCERY\\\",\\\"STR_FOWLER_SWORD\\\",\\\"STR_HUMANIST_ORIGINS\\\",\\\"STR_BLACK_SUN_CULT\\\",\\\"STR_OCCULAR\\\",\\\"STR_GDX_102\\\",\\\"STR_GDX_103\\\",\\\"STR_GDX_105\\\",\\\"STR_GDX_107\\\",\\\"STR_GDX_108\\\",\\\"STR_GDX_109\\\",\\\"STR_GDX_110\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\"]]",
+                    "selected": "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                    "alternatives": [
+                      "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                      "[\"STR_GDX_110\",\"STR_GDX_109\",\"STR_GDX_108\",\"STR_GDX_107\",\"STR_GDX_105\",\"STR_GDX_103\",\"STR_GDX_102\",\"STR_OCCULAR\",\"STR_BLACK_SUN_CULT\",\"STR_HUMANIST_ORIGINS\",\"STR_FOWLER_SWORD\",\"STR_BOOK_OF_SORCERY\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
+                      "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]",
+                      "[\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\"]",
+                      "[\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\"]",
+                      "[\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\"]",
+                      "[\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\"]",
+                      "[\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\"]",
+                      "[\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\"]",
+                      "[\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\"]",
+                      "[\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\"]",
+                      "[\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_110\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\"]]",
+                    "selected": "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_HIRE\",null,null,[\"STR_DOCTOR_X_HIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_C65\",\"STR_GDX_071\",null,[\"STR_GDX_071\",\"STR_DOCTOR_X_C65\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_VAMPIRE\",\"[1,0,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                      "finish"
+                    ]
+                  },
                   {
                     "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_VAMPIRE\",\"[\\\"STR_DOCTOR_X_VAMPIRE_REVIVE\\\",1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
                     "selected": "research|facility",
@@ -210325,137 +211714,6 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_EXAMINATION_ROOM\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
-                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
-                      "[\"free\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_EXAMINATION_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINEER_PLUS\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
-                    "alternatives": [
-                      "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_ENGINEER_PLUS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-finish\",\"STR_EXAMINATION_ROOM\",\"[1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"manufacture\",\"STR_LOOTBOX_SMUGGLER_EX\"]",
-                    "alternatives": [
-                      "[\"manufacture\",\"STR_LOOTBOX_SMUGGLER_EX\"]",
-                      "[\"manufacture\",\"STR_EXAMINATION_ROOM_FROM_GENIUS_LOCI\"]",
-                      "[\"manufacture\",\"STR_EXAMINATION_ROOM\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_EXAMINATION_ROOM\",\"[\\\"STR_LOOTBOX_SMUGGLER_EX\\\",1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_LOOTBOX_SMUGGLER\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_LOOTBOX_SMUGGLER\"]]",
-                    "selected": "[\"lab\",null,null,null,[]]",
-                    "alternatives": [
-                      "[\"lab\",null,null,null,[]]",
-                      "[\"free\",\"STR_SMUGGLER_GOON\",null,null,[\"STR_SMUGGLER_GOON\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CATGIRL\",null,null,[\"STR_SMUGGLER_CATGIRL\"]]",
-                      "[\"free\",\"STR_SMUGGLER_CAPTAIN\",null,null,[\"STR_SMUGGLER_CAPTAIN\"]]",
-                      "[\"free\",\"STR_SMUGGLER_ENGINEER\",null,null,[\"STR_SMUGGLER_ENGINEER\"]]",
-                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
-                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
-                      "[\"free\",\"STR_BANDIT_TOMB_RUNNER\",null,null,[\"STR_BANDIT_TOMB_RUNNER\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SMUGGLER\",\"[1,0,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_LOOTBOX_SMUGGLER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_LOOTBOX_SMUGGLER\"]]",
-                    "selected": "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"map\",\"STR_LOOTBOX_SMUGGLER\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SMUGGLER\",\"[1,1,0,0,[\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\",\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_LOOTBOX_SMUGGLER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventItem\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"map\",\"STR_LOOTBOX_SMUGGLER\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_POWER_TOOLS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_POWER_TOOLS_PREQ\\\",\\\"STR_AMMO_MANUFACTURING_1\\\",\\\"STR_ARC_WELDER\\\",\\\"STR_TINKERING\\\",\\\"STR_SCHOOLING_2\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\"]]",
-                    "selected": "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                    "alternatives": [
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_POWER_TOOLS_PREQ\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_TINKERING\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_AMMO_MANUFACTURING_1\",\"STR_TINKERING\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_ARC_WELDER\",\"STR_SCHOOLING_2\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\",\"STR_ARC_WELDER\"]",
-                      "[\"STR_POWER_TOOLS_PREQ\",\"STR_TINKERING\",\"STR_ARC_WELDER\",\"STR_AMMO_MANUFACTURING_1\",\"STR_SCHOOLING_2\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_POWER_TOOLS_PREQ\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\"]]",
-                    "selected": "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
-                    "alternatives": [
-                      "[\"auto\",\"STR_CHAINSAW_GOOD\",null,null,[\"STR_CHAINSAW_GOOD\"]]",
-                      "[\"auto\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]",
-                      "[\"auto\",\"STR_RETICULAN_POWER_SYSTEMS\",null,null,[\"STR_RETICULAN_POWER_SYSTEMS\"]]",
-                      "[\"auto\",null,null,null,[\"STR_CHAINSAW_GOOD\",\"STR_RETICULAN_POWER_SYSTEMS\",\"STR_SKYFORGE_BOOK\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CHAINSAW_GOOD\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FLOATER\\\",\\\"STR_RAIDER\\\",\\\"STR_RAIDER_CORPSE\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\",\"STR_CHAINSAW_GOOD\"]]",
-                    "selected": "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                    "alternatives": [
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER\",\"STR_RAIDER_CORPSE\",\"STR_TINKERING\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_FLOATER\",\"STR_RAIDER_CORPSE\"]",
-                      "[\"STR_RAIDER\",\"STR_TINKERING\",\"STR_RAIDER_CORPSE\",\"STR_FLOATER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_RAIDER\",\"STR_TINKERING\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_FLOATER\",\"STR_TINKERING\",\"STR_RAIDER\"]",
-                      "[\"STR_RAIDER_CORPSE\",\"STR_RAIDER\",\"STR_FLOATER\",\"STR_TINKERING\"]"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
                     "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
                     "alternatives": [
@@ -210538,14 +211796,6 @@ export const directCareerRows = {
                       "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
                       "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
                     ]
-                  },
-                  {
-                    "key": "[\"\",\"research-seed\",\"STR_POWER_TOOLS_PREQ\",null,[\"STR_CYDONIA_OR_BUST\",\"STR_COMMANDER_PLUS\",\"STR_SECTOID_COMMANDER\",\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_POWER_TOOLS\",\"STR_POWER_TOOLS_PREQ\"]]",
-                    "selected": "search",
-                    "alternatives": [
-                      "search",
-                      "seed"
-                    ]
                   }
                 ],
                 "tried": []
@@ -210556,9 +211806,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TEC_190": {
-            "tries": 57,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 58,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -211004,9 +212254,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 58,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 59,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -213484,9 +214734,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NEWSPAPER": {
-            "tries": 23,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 24,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -213515,7 +214765,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 7
           },
           "STR_DIVEBOMBS": {
             "tries": 2,
@@ -215157,9 +216407,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -215376,9 +216626,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -216123,9 +217373,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -217399,9 +218649,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_TEC_177": {
-            "tries": 49,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 50,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -217769,9 +219019,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 49,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 50,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -218353,9 +219603,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_MUTANT_ALLIANCE": {
-            "tries": 11,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 12,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -218483,9 +219733,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAINS_RANK_05": {
-            "tries": 12,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 13,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -218560,7 +219810,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 4
+            "affectedCount": 5
           },
           "STR_EXOSUITS": {
             "tries": 18,
@@ -219026,9 +220276,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_100": {
-            "tries": 17,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 18,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -219268,7 +220518,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 5
+            "affectedCount": 2
           },
           "STR_TIGERSHARK_INTERCEPTOR": {
             "tries": 27,
@@ -221073,9 +222323,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 55,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 56,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -221943,9 +223193,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 49,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 50,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -222481,9 +223731,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 50,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 51,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -227276,9 +228526,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MARSEC_BODYGUARD": {
-            "tries": 22,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 23,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -227556,7 +228806,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_GDX_005": {
             "tries": 1,
@@ -229005,9 +230255,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_DOCTOR_X_A40": {
-            "tries": 12,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 13,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -229223,7 +230473,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "STR_HYBRID_OF_TWILIGHT": {
             "tries": 1,
@@ -239003,9 +240253,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_WASTELAND_SORCERESS": {
-            "tries": 18,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 19,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -239032,7 +240282,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 5
           },
           "STR_OLD_RIFLE": {
             "tries": 1,
@@ -245323,9 +246573,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "event:STR_TEC_EVENT_FIRST_CONTACT": {
-            "tries": 14,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 15,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -245383,9 +246633,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_CHURCH_COMMANDER": {
-            "tries": 33,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 34,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -245838,9 +247088,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_COMMANDER": {
-            "tries": 29,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 30,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -246166,9 +247416,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MUTON_COMMANDER": {
-            "tries": 29,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 30,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -246198,9 +247448,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_SECTOID_COMMANDER": {
-            "tries": 33,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 34,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -246523,7 +247773,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "STR_POWER_SOURCE_TWEAKING": {
             "tries": 16,
@@ -247102,9 +248352,9 @@ export const directCareerRows = {
             "affectedCount": 11
           },
           "stock:STR_RET_COMMANDO": {
-            "tries": 24,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 25,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -247925,9 +249175,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_MUTON_ENGINEER": {
-            "tries": 15,
-            "lastBase": 1514,
-            "stateSignature": "c75935c5ac0c5186bad42685ba1a6a598091579ec6ea5b98a9ece830d5746a95",
+            "tries": 16,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -248642,9 +249892,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ACADEMY_PIONEER": {
-            "tries": 9,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 10,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249618,9 +250868,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_NAVIGATOR": {
-            "tries": 9,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 10,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249650,9 +250900,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_SHIP_OFFICER": {
-            "tries": 9,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 10,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249761,9 +251011,9 @@ export const directCareerRows = {
             "affectedCount": 90
           },
           "stock:STR_MARSEC_TROOPER": {
-            "tries": 9,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 10,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249793,9 +251043,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MUTON_LEADER": {
-            "tries": 8,
-            "lastBase": 1525,
-            "stateSignature": "e4f60d92c32a31ca1f098b64aead13a5d4456248f09e20ba01ae56191fe82e9b",
+            "tries": 9,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -251935,9 +253185,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_NAZI_STORMTROOPER": {
-            "tries": 6,
-            "lastBase": 1525,
-            "stateSignature": "e4f60d92c32a31ca1f098b64aead13a5d4456248f09e20ba01ae56191fe82e9b",
+            "tries": 7,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -253477,9 +254727,17 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "stock:STR_BANDIT_PMC": {
-            "tries": 3,
-            "lastBase": 695,
+            "tries": 4,
+            "lastBase": 1582,
+            "stateSignature": "8adcf040f9ff17c184e483839412ec03c9c21a6571092845136b65023c29e82d",
             "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "필요 실물 확보 미해결: STR_BANDIT_PMC ×1",
+            "strictErrors": [
+              "필요 실물 확보 미해결: STR_BANDIT_PMC ×1"
+            ],
             "reason": "필요 실물 확보 미해결: STR_BANDIT_PMC ×1",
             "errors": [
               "필요 실물 확보 미해결: STR_BANDIT_PMC ×1"
@@ -253498,7 +254756,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "stock:STR_SPARTAN_RIFLEMAN": {
             "tries": 3,
@@ -254618,9 +255876,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_RAIDER_FIREBAT": {
-            "tries": 20,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 21,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -255476,9 +256734,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_AQUAMAN_CORPSE": {
-            "tries": 9,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 11,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -265434,102 +266692,23 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "stock:STR_LOOTBOX_SCAVENGING_ARCTIC": {
-            "tries": 17,
-            "lastBase": 1444,
-            "stateSignature": "85ca6cfa768d3f24f5a601d3417a78f08f140f766d151990d40ea3e8bc71d105",
+            "tries": 18,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
-            "mapTried": true,
+            "mapTried": false,
             "deadlineStopped": false,
-            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_ARCTIC ×1",
-            "strictErrors": [
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_ARCTIC ×1"
-            ],
-            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_ARCTIC ×1",
-            "errors": [
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_ARCTIC ×1",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_ARCTIC\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_ARCTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              }
-            },
+            "strictReason": "",
+            "strictErrors": [],
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "targetResolved": true,
+            "choiceFrontiers": {},
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 2
           },
           "stock:STR_LOOTBOX_SCAVENGING_SIBERIA": {
             "tries": 19,
@@ -273498,9 +274677,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PERSON_OF_CULTURE_TRAINING": {
-            "tries": 6,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 7,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -273624,7 +274803,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "stock:STR_EXPEDITION_RESEARCH": {
             "tries": 2,
@@ -278090,9 +279269,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAINS_RANK_08": {
-            "tries": 11,
-            "lastBase": 1567,
-            "stateSignature": "88f4523620d36939cdbe5c35ef7309f8b204c4d6efb4619bcf7c13be43747094",
+            "tries": 12,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -278801,7 +279980,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 3
           },
           "STR_NARLOCK_LEADER": {
             "tries": 2,
@@ -279989,9 +281168,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_OCCULAR": {
-            "tries": 17,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 18,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -280018,7 +281197,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 2
           },
           "event:STR_RANDOM_THIEVERY": {
             "tries": 1,
@@ -280073,9 +281252,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_A60": {
-            "tries": 10,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 11,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -281699,9 +282878,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_GDX_013": {
-            "tries": 4,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 5,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -281714,7 +282893,7 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_HIDDEN_DESIRES",
               "실행 가능한 획득 대안 미해결: STR_LINGERIE_SET",
-              "미해결/순환/탐색 한도: STR_WASTELAND_SORCERESS",
+              "미해결/순환/탐색 한도: STR_HIDDEN_DESIRES",
               "실행 가능한 획득 대안 미해결: STR_GDX_013"
             ],
             "reason": "실행 가능한 획득 대안 미해결: STR_GDX_013",
@@ -281726,9 +282905,10 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_WASTELAND_SORCERESS",
               "실행 가능한 획득 대안 미해결: STR_HIDDEN_DESIRES",
               "실행 가능한 획득 대안 미해결: STR_LINGERIE_SET",
-              "미해결/순환/탐색 한도: STR_WASTELAND_SORCERESS",
+              "미해결/순환/탐색 한도: STR_HIDDEN_DESIRES",
               "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X",
-              "실제 표본·시설 동시 충족 경로 미해결: STR_DOCTOR_X"
+              "실제 표본·시설 동시 충족 경로 미해결: STR_DOCTOR_X",
+              "미해결/순환/탐색 한도: STR_WASTELAND_SORCERESS"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -281748,7 +282928,13 @@ export const directCareerRows = {
                       "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\"]",
                       "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
                       "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
-                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\"]"
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_GDX_011\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_GDX_011\",\"STR_LFS_002\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_GDX_011\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\"]"
                     ]
                   },
                   {
@@ -281772,7 +282958,13 @@ export const directCareerRows = {
                       "[\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\"]",
                       "[\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\"]"
+                      "[\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\"]",
+                      "[\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\"]",
+                      "[\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\"]",
+                      "[\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\"]",
+                      "[\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]",
+                      "[\"STR_WINE\",\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]"
                     ]
                   },
                   {
@@ -281788,7 +282980,13 @@ export const directCareerRows = {
                       "[\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\"]",
                       "[\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\"]",
                       "[\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\"]",
-                      "[\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\"]"
+                      "[\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\"]",
+                      "[\"STR_PLOTTING\",\"STR_PERSUASION\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_SOULSENSE\",\"STR_PLOTTING\",\"STR_PERSUASION\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_BEASTMEN\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_PERSUASION\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_HUMANS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_PERSUASION\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_WASTELAND_SORCERESS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PERSUASION\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_SLAVE_MAID_SUPER\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_PERSUASION\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]"
                     ]
                   }
                 ],
@@ -281809,7 +283007,13 @@ export const directCareerRows = {
                       "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\"]",
                       "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
                       "[\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
-                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\"]"
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_GDX_011\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_GDX_011\",\"STR_LFS_002\"]",
+                      "[\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_GDX_011\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_LFS_002\",\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\",\"STR_CREATIVITY\"]"
                     ]
                   },
                   {
@@ -281833,7 +283037,13 @@ export const directCareerRows = {
                       "[\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\"]",
                       "[\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\"]",
-                      "[\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\"]"
+                      "[\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\"]",
+                      "[\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\"]",
+                      "[\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\"]",
+                      "[\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\"]",
+                      "[\"STR_HIDDEN_DESIRES\",\"AUX_SEDUCTION\",\"STR_PARTY_DRESS\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\"]",
+                      "[\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_WINE\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]",
+                      "[\"STR_WINE\",\"STR_PARTY_DRESS\",\"AUX_SEDUCTION\",\"STR_GOVT_CORPSE\",\"STR_SCHOOLING_2\",\"STR_WENCH_OUTFIT\",\"STR_MEIDO_OUTFIT\",\"STR_BIKINI\",\"STR_BIKINI_PRODUCTION\",\"STR_BEASTMEN_TAMING\",\"STR_BARBED_STOCKINGS\",\"STR_SENSOVISION\",\"STR_HIDDEN_DESIRES\"]"
                     ]
                   },
                   {
@@ -281849,7 +283059,13 @@ export const directCareerRows = {
                       "[\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\"]",
                       "[\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\"]",
                       "[\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\"]",
-                      "[\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\"]"
+                      "[\"STR_HIDDEN_DESIRES_PREQ\",\"STR_PERSUASION\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\"]",
+                      "[\"STR_PLOTTING\",\"STR_PERSUASION\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_SOULSENSE\",\"STR_PLOTTING\",\"STR_PERSUASION\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_BEASTMEN\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_PERSUASION\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_HUMANS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_PERSUASION\",\"STR_WASTELAND_SORCERESS\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_WASTELAND_SORCERESS\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_PERSUASION\",\"STR_SLAVE_MAID_SUPER\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]",
+                      "[\"STR_SLAVE_MAID_SUPER\",\"STR_PLOTTING\",\"STR_SOULSENSE\",\"STR_BEASTMEN\",\"STR_HUMANS\",\"STR_WASTELAND_SORCERESS\",\"STR_PERSUASION\",\"STR_TIGER_TOURS\",\"STR_HIDDEN_DESIRES_PREQ\"]"
                     ]
                   }
                 ],
@@ -281861,9 +283077,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_030": {
-            "tries": 3,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 4,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -282266,102 +283482,23 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "stock:STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA": {
-            "tries": 5,
-            "lastBase": 1441,
-            "stateSignature": "a79dedc3a55ff121ebb9737b09abfe13e09a7b46cc0aaf66f2759f771be7770e",
+            "tries": 6,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
-            "mapTried": true,
+            "mapTried": false,
             "deadlineStopped": false,
-            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA ×1",
-            "strictErrors": [
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA ×1"
-            ],
-            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA ×1",
-            "errors": [
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA ×1",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              }
-            },
+            "strictReason": "",
+            "strictErrors": [],
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "targetResolved": true,
+            "choiceFrontiers": {},
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 4
+            "affectedCount": 1
           },
           "stock:STR_LOOTBOX_SCAVENGING_EUROPE": {
             "tries": 7,
@@ -283062,9 +284199,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_GNOME_MUSEUM": {
-            "tries": 7,
-            "lastBase": 1572,
-            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
+            "tries": 8,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -283141,7 +284278,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "event:STR_AXCRAZY_LUST": {
             "tries": 1,
@@ -283201,102 +284338,23 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC": {
-            "tries": 5,
-            "lastBase": 1441,
-            "stateSignature": "a79dedc3a55ff121ebb9737b09abfe13e09a7b46cc0aaf66f2759f771be7770e",
+            "tries": 6,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
-            "mapTried": true,
+            "mapTried": false,
             "deadlineStopped": false,
-            "strictReason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
-            "strictErrors": [
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS",
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1"
-            ],
-            "reason": "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
-            "errors": [
-              "필요 실물 확보 미해결: STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC ×1",
-              "현 캠페인에서 복구 불가능한 선행 연구: STR_PEASANT_REVOLUTION",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_SCAVENGERS",
-              "실행 가능한 획득 대안 미해결: STR_SCAVENGING_OPERATIONS"
-            ],
-            "accepted": false,
-            "targetResolved": false,
-            "choiceFrontiers": {
-              "strict": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              },
-              "map": {
-                "points": [
-                  {
-                    "key": "[\"\",\"specimen-source\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[1,0,0,0,[\\\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\\\"]]\",[]]",
-                    "selected": "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                    "alternatives": [
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_1\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_2\"]",
-                      "[\"eventResearch\",\"STR_LOOTBOX_SCAVENGING\",\"STR_GOLD_MYSTERIOUS_CAVE_STORAGE\",\"STR_CAPTAIN_GOLD_EVENTS_3\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_1\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_2\"]",
-                      "[\"eventItem\",\"STR_SCAVENGING_OPERATIONS\",\"STR_SCAVENGING_OPERATIONS_3\"]",
-                      "finish"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_SCAVENGING_OPERATIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_SCAVENGERS\\\",\\\"STR_LOGISTICS\\\"]]\",[\"STR_SCAVENGING_OPERATIONS\"]]",
-                    "selected": "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                    "alternatives": [
-                      "[\"STR_CONTACT_SCAVENGERS\",\"STR_LOGISTICS\"]",
-                      "[\"STR_LOGISTICS\",\"STR_CONTACT_SCAVENGERS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-event-gate-order\",\"STR_LOOTBOX_SCAVENGING_NORTH_ATLANTIC\",\"[\\\"STR_SCAVENGING_OPERATIONS\\\",\\\"STR_SCAVENGING_OPERATIONS_3\\\",null]\",[]]",
-                    "selected": "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                    "alternatives": [
-                      "[[\"STR_SCAVENGING_OPERATIONS\",\"STR_AREAS_SOUTH\"],2]",
-                      "[[\"STR_AREAS_SOUTH\",\"STR_SCAVENGING_OPERATIONS\"],2]"
-                    ]
-                  }
-                ],
-                "tried": []
-              }
-            },
+            "strictReason": "",
+            "strictErrors": [],
+            "reason": "replayed",
+            "errors": [],
+            "accepted": true,
+            "targetResolved": true,
+            "choiceFrontiers": {},
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "stock:STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA": {
             "tries": 5,
@@ -284746,9 +285804,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_CIVILIAN_TRIBAL": {
-            "tries": 4,
-            "lastBase": 1566,
-            "stateSignature": "45a1a34202a3fe1ef705126d2381ae0d0cc06b6dbe1510eb1af983f79c625b9b",
+            "tries": 5,
+            "lastBase": 1578,
+            "stateSignature": "2af4ec2b46934907922932c6faf2f10af7a344bca0b7d0f7adf8b6d3fc58ae45",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -285386,9 +286444,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_VIP_KIDNAPPING": {
-            "tries": 12,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 13,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -285709,7 +286767,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 6
+            "affectedCount": 4
           },
           "STR_GDX_064_PREQ": {
             "tries": 1,
@@ -286381,9 +287439,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_REAPER_CAVALRY_TERRORIST": {
-            "tries": 8,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 9,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -286529,9 +287587,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GDX_065": {
-            "tries": 9,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 10,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -287482,9 +288540,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_DOCTOR_X_A35": {
-            "tries": 7,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 8,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -287750,9 +288808,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_VAMPIRE": {
-            "tries": 8,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 10,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -288215,12 +289273,12 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 3
+            "affectedCount": 2
           },
           "stock:STR_ALIEN_SURGERY": {
-            "tries": 7,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 9,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -288733,9 +289791,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DANCER_SLAVE": {
-            "tries": 7,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 8,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -288983,9 +290041,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DOCTOR_X_A40": {
-            "tries": 6,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 7,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -289181,17 +290239,17 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_GDX_064": {
-            "tries": 6,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 7,
+            "lastBase": 1576,
+            "stateSignature": "241bde6e4e8463751339bbe04719aee35a9f2fc2da89c4a63be7092253950f07",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
             "deadlineStopped": false,
-            "strictReason": "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_VAMPIRE",
+            "strictReason": "부분 목표 진행",
             "strictErrors": [
               "실행 가능한 획득 대안 미해결: STR_LOC_GDX_HOUSE_DONE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_C100",
@@ -289200,27 +290258,25 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_PRECISION_MANUFACTURING",
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
-              "실행 가능한 획득 대안 미해결: STR_ACTIVITIES_ENTERPRISE",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_06",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_07",
-              "미해결/순환/탐색 한도: STR_NEWSPAPER",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_EUROSYNDICATE",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_MERCENARIES",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_ACADEMY_SCIENTIST",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_ACADEMY_SCIENTIST / STR_EXAMINATION_ROOM",
-              "실행 가능한 획득 대안 미해결: STR_EXAMINATION_ROOM",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
               "실행 가능한 획득 대안 미해결: STR_INDUSTRIAL_PRINTER",
               "시설 제공 경로 미해결: PRINT",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_ALIEN_SURGERY",
               "실행 가능한 획득 대안 미해결: STR_ALIEN_SURGERY",
               "실행 가능한 획득 대안 미해결: STR_SURGERY_ROOM",
               "시설 제공 경로 미해결: SUR",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_VAMPIRE"
-            ],
-            "reason": "실행 가능한 획득 대안 미해결: STR_ALIEN_SURGERY",
-            "errors": [
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_VAMPIRE",
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_VAMPIRE",
+              "실행 가능한 획득 대안 미해결: STR_GDX_110",
+              "실행 가능한 획득 대안 미해결: STR_GDX_064_PREQ",
+              "실행 가능한 획득 대안 미해결: STR_GDX_064"
+            ],
+            "reason": "부분 목표 진행",
+            "errors": [
+              "부분 목표 진행",
               "실행 가능한 획득 대안 미해결: STR_LOC_GDX_HOUSE_DONE",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_C100",
               "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_C100",
@@ -289228,22 +290284,22 @@ export const directCareerRows = {
               "실행 가능한 획득 대안 미해결: STR_PRECISION_MANUFACTURING",
               "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
-              "실행 가능한 획득 대안 미해결: STR_ACTIVITIES_ENTERPRISE",
               "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_06",
-              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_07",
-              "미해결/순환/탐색 한도: STR_NEWSPAPER",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_EUROSYNDICATE",
-              "실행 가능한 획득 대안 미해결: STR_CONTACT_MERCENARIES",
-              "외부 표본 주입 없이 확보할 경로 미해결: STR_ACADEMY_SCIENTIST",
-              "반복 무료 지급의 실행 가능한 원천 미해결: STR_ACADEMY_SCIENTIST / STR_EXAMINATION_ROOM",
-              "실행 가능한 획득 대안 미해결: STR_EXAMINATION_ROOM",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
               "실행 가능한 획득 대안 미해결: STR_INDUSTRIAL_PRINTER",
               "시설 제공 경로 미해결: PRINT",
               "외부 표본 주입 없이 확보할 경로 미해결: STR_ALIEN_SURGERY",
               "실행 가능한 획득 대안 미해결: STR_ALIEN_SURGERY",
               "실행 가능한 획득 대안 미해결: STR_SURGERY_ROOM",
-              "시설 제공 경로 미해결: SUR"
+              "시설 제공 경로 미해결: SUR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_VAMPIRE",
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_VAMPIRE",
+              "실행 가능한 획득 대안 미해결: STR_GDX_110",
+              "실행 가능한 획득 대안 미해결: STR_GDX_064_PREQ",
+              "실행 가능한 획득 대안 미해결: STR_GDX_064",
+              "지도 근거 없는 표본 확보 제외: STR_DOCTOR_X_C100"
             ],
             "accepted": false,
             "targetResolved": false,
@@ -289412,109 +290468,71 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_EXAMINATION_ROOM\",null,[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
                     "alternatives": [
-                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
-                      "[\"free\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]"
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]",
+                      "[\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\"]",
+                      "[\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\"]",
+                      "[\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\"]",
+                      "[\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_MERCENARIES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_CONTACT_EUROSYNDICATE\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_LEADER_PLUS\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_SNAKEMAN\\\",\\\"STR_CAPTAINS_RANK_08\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\"]]",
-                    "selected": "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
                     "alternatives": [
-                      "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_SNAKEMAN\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_LEADER_PLUS\",\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
-                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_SECTOID\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_FLOATER\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CONTACT_MERCENARIES_PREQ\"]"
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_EUROSYNDICATE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FRANCE\\\",\\\"STR_AREAS_EUROPE\\\",\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_SAT_NETWORK\\\",\\\"STR_PERSUASION\\\",\\\"STR_ACTIVITIES_ENTERPRISE\\\",\\\"STR_CAPTAINS_RANK_07\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\"]]",
-                    "selected": "[\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
                     "alternatives": [
-                      "[\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_PERSUASION\",\"STR_SAT_NETWORK\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_FRANCE\"]",
-                      "[\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\"]",
-                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\"]",
-                      "[\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\"]",
-                      "[\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\"]",
-                      "[\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\"]",
-                      "[\"STR_AREAS_EUROPE\",\"STR_FRANCE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_FRANCE\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_SAT_NETWORK\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_FRANCE\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_PERSUASION\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_FRANCE\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_ACTIVITIES_ENTERPRISE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_FRANCE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_FRANCE\"]",
-                      "[\"STR_FRANCE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_FRANCE\",\"STR_SAT_NETWORK\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]"
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ACTIVITIES_ENTERPRISE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CAPTAINS_RANK_04\\\",\\\"STR_MISSION_MERCENARY_ASSIGNMENT\\\",\\\"STR_MISSION_RAID\\\",\\\"STR_MISSION_SMUGGLING\\\",\\\"STR_MISSION_COURIER\\\",\\\"STR_ALIEN_BASE\\\",\\\"STR_ALIEN_SUPPLY\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_ACTIVITIES_ENTERPRISE\"]]",
-                    "selected": "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
                     "alternatives": [
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_ALIEN_BASE\",\"STR_MISSION_COURIER\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\"]",
-                      "[\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\"]",
-                      "[\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\"]",
-                      "[\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\"]",
-                      "[\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_SMUGGLING\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_COURIER\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_CAPTAINS_RANK_04\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_BASE\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_CAPTAINS_RANK_04\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]"
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]",
+                      "[\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\"]",
+                      "[\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_SECTOID\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_ALIEN_ORIGINS\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_04\"]]",
-                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
-                    "alternatives": [
-                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
-                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_07\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_07\\\",null,\\\"STR_CAPTAINS_RANK_07\\\",[\\\"STR_GUILD_ANGRY\\\",\\\"STR_ACADEMY_ANGRY\\\",\\\"STR_CAPTAINS_RANK_06\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\"]]",
-                    "selected": "[\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                    "alternatives": [
-                      "[\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                      "[\"STR_CAPTAINS_RANK_06\",\"STR_ACADEMY_ANGRY\",\"STR_GUILD_ANGRY\"]",
-                      "[\"STR_GUILD_ANGRY\",\"STR_CAPTAINS_RANK_06\",\"STR_ACADEMY_ANGRY\"]",
-                      "[\"STR_ACADEMY_ANGRY\",\"STR_GUILD_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                      "[\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\",\"STR_GUILD_ANGRY\"]",
-                      "[\"STR_CAPTAINS_RANK_06\",\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_06\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_06\\\",null,\\\"STR_CAPTAINS_RANK_06\\\",[\\\"STR_LEADER_PLUS\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\"]]",
-                    "selected": "[\"STR_LEADER_PLUS\",\"STR_CAPTAINS_RANK_05\"]",
-                    "alternatives": [
-                      "[\"STR_LEADER_PLUS\",\"STR_CAPTAINS_RANK_05\"]",
-                      "[\"STR_CAPTAINS_RANK_05\",\"STR_LEADER_PLUS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
                     "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
                     "alternatives": [
                       "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
@@ -289526,7 +290544,7 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
                     "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
                     "alternatives": [
                       "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
@@ -289700,118 +290718,71 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"method\",\"STR_EXAMINATION_ROOM\",null,[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
                     "alternatives": [
-                      "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]]",
-                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
-                      "[\"free\",\"STR_SKYFORGE_BOOK\",null,null,[\"STR_SKYFORGE_BOOK\"]]"
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]",
+                      "[\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\"]",
+                      "[\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\"]",
+                      "[\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\"]",
+                      "[\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_EXAMINATION_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINEER_PLUS\\\",\\\"STR_TINKERING\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\"]]",
-                    "selected": "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
                     "alternatives": [
-                      "[\"STR_ENGINEER_PLUS\",\"STR_TINKERING\"]",
-                      "[\"STR_TINKERING\",\"STR_ENGINEER_PLUS\"]"
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_MERCENARIES\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_MERCENARIES_PREQ\\\",\\\"STR_CONTACT_EUROSYNDICATE\\\",\\\"STR_DIPLOMACY\\\",\\\"STR_LEADER_PLUS\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_SNAKEMAN\\\",\\\"STR_CAPTAINS_RANK_08\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\"]]",
-                    "selected": "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
                     "alternatives": [
-                      "[\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_SNAKEMAN\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_LEADER_PLUS\",\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\"]",
-                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\"]",
-                      "[\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\"]",
-                      "[\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_DIPLOMACY\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_LEADER_PLUS\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_SECTOID\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_FLOATER\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_SNAKEMAN\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_SNAKEMAN\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_CONTACT_MERCENARIES_PREQ\",\"STR_CAPTAINS_RANK_08\"]",
-                      "[\"STR_CAPTAINS_RANK_08\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_DIPLOMACY\",\"STR_LEADER_PLUS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_SNAKEMAN\",\"STR_CONTACT_MERCENARIES_PREQ\"]"
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_EUROSYNDICATE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FRANCE\\\",\\\"STR_AREAS_EUROPE\\\",\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_SAT_NETWORK\\\",\\\"STR_PERSUASION\\\",\\\"STR_ACTIVITIES_ENTERPRISE\\\",\\\"STR_CAPTAINS_RANK_07\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\"]]",
-                    "selected": "[\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
                     "alternatives": [
-                      "[\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_PERSUASION\",\"STR_SAT_NETWORK\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_FRANCE\"]",
-                      "[\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\"]",
-                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\"]",
-                      "[\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\"]",
-                      "[\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\"]",
-                      "[\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_FRANCE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\"]",
-                      "[\"STR_AREAS_EUROPE\",\"STR_FRANCE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_FRANCE\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_SAT_NETWORK\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_FRANCE\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_PERSUASION\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_FRANCE\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_ACTIVITIES_ENTERPRISE\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_FRANCE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_CAPTAINS_RANK_07\",\"STR_AREAS_EUROPE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_FRANCE\"]",
-                      "[\"STR_FRANCE\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_SAT_NETWORK\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]",
-                      "[\"STR_FRANCE\",\"STR_SAT_NETWORK\",\"STR_PIRATEZ_HIERARCHY\",\"STR_AREAS_EUROPE\",\"STR_PERSUASION\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_07\"]"
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]",
+                      "[\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\"]",
+                      "[\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_SECTOID\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_ALIEN_ORIGINS\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]"
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_ACTIVITIES_ENTERPRISE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CAPTAINS_RANK_04\\\",\\\"STR_MISSION_MERCENARY_ASSIGNMENT\\\",\\\"STR_MISSION_RAID\\\",\\\"STR_MISSION_SMUGGLING\\\",\\\"STR_MISSION_COURIER\\\",\\\"STR_ALIEN_BASE\\\",\\\"STR_ALIEN_SUPPLY\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_ACTIVITIES_ENTERPRISE\"]]",
-                    "selected": "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                    "alternatives": [
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_ALIEN_BASE\",\"STR_MISSION_COURIER\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\"]",
-                      "[\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\"]",
-                      "[\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\"]",
-                      "[\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\"]",
-                      "[\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_SMUGGLING\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_MISSION_COURIER\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_CAPTAINS_RANK_04\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_BASE\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_CAPTAINS_RANK_04\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_ALIEN_SUPPLY\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_RAID\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_CAPTAINS_RANK_04\"]",
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]",
-                      "[\"STR_CAPTAINS_RANK_04\",\"STR_MISSION_SMUGGLING\",\"STR_MISSION_RAID\",\"STR_MISSION_MERCENARY_ASSIGNMENT\",\"STR_MISSION_COURIER\",\"STR_ALIEN_BASE\",\"STR_ALIEN_SUPPLY\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_ACTIVITIES_ENTERPRISE\",\"STR_CAPTAINS_RANK_04\"]]",
-                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
-                    "alternatives": [
-                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
-                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_07\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_07\\\",null,\\\"STR_CAPTAINS_RANK_07\\\",[\\\"STR_GUILD_ANGRY\\\",\\\"STR_ACADEMY_ANGRY\\\",\\\"STR_CAPTAINS_RANK_06\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\"]]",
-                    "selected": "[\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                    "alternatives": [
-                      "[\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                      "[\"STR_CAPTAINS_RANK_06\",\"STR_ACADEMY_ANGRY\",\"STR_GUILD_ANGRY\"]",
-                      "[\"STR_GUILD_ANGRY\",\"STR_CAPTAINS_RANK_06\",\"STR_ACADEMY_ANGRY\"]",
-                      "[\"STR_ACADEMY_ANGRY\",\"STR_GUILD_ANGRY\",\"STR_CAPTAINS_RANK_06\"]",
-                      "[\"STR_ACADEMY_ANGRY\",\"STR_CAPTAINS_RANK_06\",\"STR_GUILD_ANGRY\"]",
-                      "[\"STR_CAPTAINS_RANK_06\",\"STR_GUILD_ANGRY\",\"STR_ACADEMY_ANGRY\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_06\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_06\\\",null,\\\"STR_CAPTAINS_RANK_06\\\",[\\\"STR_LEADER_PLUS\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\"]]",
-                    "selected": "[\"STR_LEADER_PLUS\",\"STR_CAPTAINS_RANK_05\"]",
-                    "alternatives": [
-                      "[\"STR_LEADER_PLUS\",\"STR_CAPTAINS_RANK_05\"]",
-                      "[\"STR_CAPTAINS_RANK_05\",\"STR_LEADER_PLUS\"]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
                     "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
                     "alternatives": [
                       "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
@@ -289823,7 +290794,7 @@ export const directCareerRows = {
                     ]
                   },
                   {
-                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_EXAMINATION_ROOM\",\"STR_ACADEMY_SCIENTIST\",\"STR_CONTACT_MERCENARIES\",\"STR_CONTACT_EUROSYNDICATE\",\"STR_CAPTAINS_RANK_07\",\"STR_CAPTAINS_RANK_06\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
                     "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
                     "alternatives": [
                       "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
@@ -289836,7 +290807,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "STR_HUMAN_NOMAD": {
             "tries": 1,
@@ -290415,9 +291386,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_BUSTER_TERRORIST": {
-            "tries": 4,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 5,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -290545,9 +291516,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "stock:STR_CORPSE_DOCTOR_X_VAMPIRE_GEO": {
-            "tries": 5,
-            "lastBase": 1562,
-            "stateSignature": "1ad7f0c6e0dbaee6871e6ca09bcb8c80d7602c2fd993e8e0710e1a662d0299ad",
+            "tries": 6,
+            "lastBase": 1572,
+            "stateSignature": "9cf6b4322e6cfffa68bfe2f32193863148baf522d39be7df61e0fccbac01a0a4",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -291614,9 +292585,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 2,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 4,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -291706,7 +292677,11 @@ export const directCareerRows = {
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_PIR_STORM_ARMOR\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\"]",
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_PIR_STORM_ARMOR\",\"STR_CYBERNETIC_INTERFACE\"]",
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\"]",
-                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\"]"
+                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\",\"STR_PIR_STORM_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_CYBERNETIC_INTERFACE\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\"]"
                     ]
                   },
                   {
@@ -291735,7 +292710,11 @@ export const directCareerRows = {
                       "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_EMANCIPATION\"]",
                       "[\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\"]",
                       "[\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\"]",
-                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\"]"
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_EMANCIPATION\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_HONOR\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_GDX_064\",\"STR_HONOR\",\"STR_EMANCIPATION\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\",\"STR_GDX_064\",\"STR_HONOR\"]"
                     ]
                   },
                   {
@@ -291763,7 +292742,11 @@ export const directCareerRows = {
                       "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
                       "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
                       "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
-                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]"
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]",
+                      "[\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\"]",
+                      "[\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\"]",
+                      "[\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\"]",
+                      "[\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\"]"
                     ]
                   },
                   {
@@ -291814,7 +292797,11 @@ export const directCareerRows = {
                       "[\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\"]",
                       "[\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\"]",
-                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]"
+                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]",
+                      "[\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_NURSE_OUTFIT\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_ALIEN_SURGERY\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]"
                     ]
                   },
                   {
@@ -291866,7 +292853,11 @@ export const directCareerRows = {
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\"]",
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\"]",
-                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]"
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\"]"
                     ]
                   },
                   {
@@ -291878,7 +292869,11 @@ export const directCareerRows = {
                       "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
                       "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
-                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]"
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]"
                     ]
                   },
                   {
@@ -291910,7 +292905,11 @@ export const directCareerRows = {
                       "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
                       "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
                       "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
-                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]"
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]"
                     ]
                   },
                   {
@@ -291964,7 +292963,11 @@ export const directCareerRows = {
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_PIR_STORM_ARMOR\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\"]",
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_PIR_STORM_ARMOR\",\"STR_CYBERNETIC_INTERFACE\"]",
                       "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\"]",
-                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\"]"
+                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\",\"STR_PIR_STORM_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_POWER_SUIT\",\"STR_GLITTER_ARMOR\",\"STR_CYBERNETIC_INTERFACE\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\",\"STR_GLITTER_ARMOR\"]",
+                      "[\"STR_GDX_126\",\"STR_PIR_STORM_ARMOR\",\"STR_GLITTER_ARMOR\",\"STR_POWER_SUIT\",\"STR_CYBERNETIC_INTERFACE\"]"
                     ]
                   },
                   {
@@ -291993,7 +292996,11 @@ export const directCareerRows = {
                       "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_EMANCIPATION\"]",
                       "[\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\"]",
                       "[\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\"]",
-                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\"]"
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\"]",
+                      "[\"STR_GDX_064\",\"STR_HONOR\",\"STR_EMANCIPATION\",\"STR_DOCTOR_X_A40\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_GDX_064\",\"STR_EMANCIPATION\",\"STR_HONOR\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_GDX_064\",\"STR_HONOR\",\"STR_EMANCIPATION\"]",
+                      "[\"STR_DOCTOR_X_A40\",\"STR_EMANCIPATION\",\"STR_GDX_064\",\"STR_HONOR\"]"
                     ]
                   },
                   {
@@ -292021,7 +293028,11 @@ export const directCareerRows = {
                       "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
                       "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
                       "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
-                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]"
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]",
+                      "[\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\"]",
+                      "[\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\"]",
+                      "[\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\"]",
+                      "[\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\"]"
                     ]
                   },
                   {
@@ -292072,7 +293083,11 @@ export const directCareerRows = {
                       "[\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\"]",
                       "[\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\"]",
-                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]"
+                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]",
+                      "[\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_NURSE_OUTFIT\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_ALIEN_SURGERY\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]"
                     ]
                   },
                   {
@@ -292124,7 +293139,11 @@ export const directCareerRows = {
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\"]",
                       "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\"]",
-                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]"
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\"]"
                     ]
                   },
                   {
@@ -292136,7 +293155,11 @@ export const directCareerRows = {
                       "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
                       "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
                       "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
-                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]"
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\"]",
+                      "[\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\"]",
+                      "[\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\"]"
                     ]
                   },
                   {
@@ -292168,7 +293191,11 @@ export const directCareerRows = {
                       "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
                       "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
                       "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
-                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]"
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]",
+                      "[\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\"]",
+                      "[\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\"]",
+                      "[\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\"]",
+                      "[\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\"]"
                     ]
                   },
                   {
@@ -292200,9 +293227,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CHEMISTRY": {
-            "tries": 2,
-            "lastBase": 1564,
-            "stateSignature": "640ec32f5654c2b8ce08a966a00e1db5ed2ddde99d54f83acf5b570fb712cea5",
+            "tries": 4,
+            "lastBase": 1574,
+            "stateSignature": "614b6e9874c7229b91ab18e60b24b192caa74dd5bf019a2af72e78a41efa6962",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292388,7 +293415,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 7
+            "affectedCount": 8
           },
           "STR_FLINTLOCK_BALLS_WP": {
             "tries": 1,
@@ -292578,31 +293605,607 @@ export const directCareerRows = {
             "targetCount": 1,
             "taskType": "research",
             "affectedCount": 1
+          },
+          "stock:STR_RET_MECHTOID": {
+            "tries": 1,
+            "lastBase": 1578,
+            "stateSignature": "2af4ec2b46934907922932c6faf2f10af7a344bca0b7d0f7adf8b6d3fc58ae45",
+            "stateTries": 1,
+            "strictTried": true,
+            "mapTried": true,
+            "deadlineStopped": false,
+            "strictReason": "부분 목표 진행",
+            "strictErrors": [
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
+              "실행 가능한 획득 대안 미해결: STR_GDX_011",
+              "실행 가능한 획득 대안 미해결: STR_LFS_002",
+              "실행 가능한 획득 대안 미해결: STR_GDX_013",
+              "실행 가능한 획득 대안 미해결: STR_GDX_030",
+              "이벤트·임무 필수 표본 확보 미해결: STR_DOCTOR_X_A40",
+              "실행 가능한 획득 대안 미해결: STR_LOC_GDX_HOUSE_DONE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_C100",
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_C100",
+              "미해결/순환/탐색 한도: STR_DOCTOR_X_VAMPIRE",
+              "실행 가능한 획득 대안 미해결: STR_PRECISION_MANUFACTURING",
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
+              "실행 가능한 획득 대안 미해결: STR_INDUSTRIAL_PRINTER",
+              "시설 제공 경로 미해결: PRINT",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_ALIEN_SURGERY",
+              "실행 가능한 획득 대안 미해결: STR_ALIEN_SURGERY",
+              "실행 가능한 획득 대안 미해결: STR_SURGERY_ROOM",
+              "시설 제공 경로 미해결: SUR",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_VAMPIRE"
+            ],
+            "reason": "부분 목표 진행",
+            "errors": [
+              "부분 목표 진행",
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X",
+              "실행 가능한 획득 대안 미해결: STR_GDX_011",
+              "실행 가능한 획득 대안 미해결: STR_LFS_002",
+              "실행 가능한 획득 대안 미해결: STR_GDX_013",
+              "실행 가능한 획득 대안 미해결: STR_GDX_030",
+              "이벤트·임무 필수 표본 확보 미해결: STR_DOCTOR_X_A40",
+              "실행 가능한 획득 대안 미해결: STR_LOC_GDX_HOUSE_DONE",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_DOCTOR_X_C100",
+              "실행 가능한 획득 대안 미해결: STR_DOCTOR_X_C100",
+              "미해결/순환/탐색 한도: STR_DOCTOR_X_VAMPIRE",
+              "실행 가능한 획득 대안 미해결: STR_PRECISION_MANUFACTURING",
+              "실행 가능한 획득 대안 미해결: STR_NEWSPAPER",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_04",
+              "실행 가능한 획득 대안 미해결: STR_CAPTAINS_RANK_05",
+              "실행 가능한 획득 대안 미해결: STR_CONTACT_KRAZY_HANNA",
+              "실행 가능한 획득 대안 미해결: STR_FLINTLOCK_BALLS_WP",
+              "실행 가능한 획득 대안 미해결: STR_CHEMISTRY",
+              "실행 가능한 획득 대안 미해결: STR_INDUSTRIAL_PRINTER",
+              "시설 제공 경로 미해결: PRINT",
+              "외부 표본 주입 없이 확보할 경로 미해결: STR_ALIEN_SURGERY",
+              "실행 가능한 획득 대안 미해결: STR_ALIEN_SURGERY",
+              "실행 가능한 획득 대안 미해결: STR_SURGERY_ROOM",
+              "시설 제공 경로 미해결: SUR"
+            ],
+            "accepted": false,
+            "targetResolved": false,
+            "choiceFrontiers": {
+              "strict": {
+                "points": [
+                  {
+                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_DOCTOR_X_A40\",\"[\\\"STR_APPEASE_DR_X\\\",1,1,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A40\\\"]]\",[]]",
+                    "selected": "STR_DOCTOR_X_A35",
+                    "alternatives": [
+                      "STR_DOCTOR_X_A35",
+                      "STR_OCCULAR"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_A35\",\"[1,2,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DOCTOR_X_A35\\\"]]\",[]]",
+                    "selected": "[\"research\",\"STR_GDX_013\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_GDX_013\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_GDX_013\"]]",
+                    "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                      "[\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\"]",
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\",\"STR_LFS_002\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_GDX_013\",\"STR_GDX_011\"]]",
+                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                    "alternatives": [
+                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_A60\",\"[\\\"STR_MARRY_DR_X\\\",1,1,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\"]]\",[]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "materials|research|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_065\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_064\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DANCER_SLAVE\\\",\\\"STR_HONOR\\\",\\\"STR_JUSTICE\\\"]]\",[\"STR_GDX_065\"]]",
+                    "selected": "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_HONOR\",\"STR_JUSTICE\"]",
+                      "[\"STR_JUSTICE\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\",\"STR_HONOR\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_DANCER_SLAVE\",\"STR_JUSTICE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_HONOR\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\"]",
+                      "[\"STR_GDX_064\",\"STR_DOCTOR_X_A40\",\"STR_JUSTICE\",\"STR_DANCER_SLAVE\",\"STR_HONOR\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_064\",null,[\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free-protected\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_A40\",\"STR_GDX_064_PREQ\",null,[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_A40\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064\",\"[\\\"free-protected\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_GDX_064_PREQ\\\",null,[\\\"STR_GDX_064_PREQ\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\"]]",
+                    "selected": "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_064_PREQ\",\"STR_DOCTOR_X_VAMPIRE\"]",
+                      "[\"STR_DOCTOR_X_VAMPIRE\",\"STR_GDX_064_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_CROWNING_UC\\\",\\\"STR_LOC_GDX_HOUSE_DONE\\\",\\\"STR_BOOK_OF_SORCERY\\\",\\\"STR_FOWLER_SWORD\\\",\\\"STR_HUMANIST_ORIGINS\\\",\\\"STR_BLACK_SUN_CULT\\\",\\\"STR_OCCULAR\\\",\\\"STR_GDX_102\\\",\\\"STR_GDX_103\\\",\\\"STR_GDX_105\\\",\\\"STR_GDX_107\\\",\\\"STR_GDX_108\\\",\\\"STR_GDX_109\\\",\\\"STR_GDX_110\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\"]]",
+                    "selected": "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                    "alternatives": [
+                      "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                      "[\"STR_GDX_110\",\"STR_GDX_109\",\"STR_GDX_108\",\"STR_GDX_107\",\"STR_GDX_105\",\"STR_GDX_103\",\"STR_GDX_102\",\"STR_OCCULAR\",\"STR_BLACK_SUN_CULT\",\"STR_HUMANIST_ORIGINS\",\"STR_FOWLER_SWORD\",\"STR_BOOK_OF_SORCERY\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
+                      "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_110\",null,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\"]]",
+                    "selected": "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_C65\",\"STR_GDX_071\",null,[\"STR_GDX_071\",\"STR_DOCTOR_X_C65\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_HIRE\",null,null,[\"STR_DOCTOR_X_HIRE\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_VAMPIRE\",\"[1,0,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_VAMPIRE\",\"[\\\"STR_DOCTOR_X_VAMPIRE_REVIVE\\\",1,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"facility-provider\",\"SUR\",1,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "STR_SURGERY_ROOM",
+                    "alternatives": [
+                      "STR_SURGERY_ROOM",
+                      "STR_GDX_LAB",
+                      "STR_BLACK_TOWER"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SURGERY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_SURGERY\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_NURSE_OUTFIT\\\",\\\"STR_PATIENT_OUTFIT\\\",\\\"STR_PEG_LEG\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\"]]",
+                    "selected": "[\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_PEG_LEG\",\"STR_PATIENT_OUTFIT\",\"STR_NURSE_OUTFIT\",\"STR_HEALER_PLUS\",\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ALIEN_SURGERY\",null,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]]",
+                      "[\"free\",\"STR_SECTOID_LEADER\",null,null,[\"STR_SECTOID_LEADER\"]]",
+                      "[\"free\",\"STR_SECTOID_MEDIC\",null,null,[\"STR_SECTOID_MEDIC\"]]",
+                      "[\"free-protected\",\"STR_TAKE_ME_TO_YOUR_DEALER\",\"STR_RET_ELDER\",null,[\"STR_RET_ELDER\",\"STR_TAKE_ME_TO_YOUR_DEALER\"]]",
+                      "[\"free\",\"STR_BANDIT_GHOUL\",null,null,[\"STR_BANDIT_GHOUL\"]]",
+                      "[\"free\",\"STR_RET_ELDER\",null,null,[\"STR_RET_ELDER\"]]",
+                      "[\"free\",\"STR_GUILD_MEDIC\",null,null,[\"STR_GUILD_MEDIC\"]]",
+                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
+                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
+                      "[\"free\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
+                      "[\"free\",\"STR_UBER_BELTER\",null,null,[\"STR_UBER_BELTER\"]]",
+                      "[\"free\",\"STR_BANDIT_GHOUL_SCI\",null,null,[\"STR_BANDIT_GHOUL_SCI\"]]",
+                      "[\"free\",\"STR_ACADEMY_PIONEER\",null,null,[\"STR_ACADEMY_PIONEER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ALIEN_SURGERY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINEER_PLUS\\\",\\\"STR_MEDIPACK\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]",
+                    "alternatives": [
+                      "[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]",
+                      "[\"STR_MEDIPACK\",\"STR_ENGINEER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_ALIEN_SURGERY\",\"[\\\"STR_ALIEN_SURGERY\\\",1,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_INDUSTRIAL_PRINTER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_POWER_TOOLS\\\",\\\"STR_CHEMISTRY\\\",\\\"STR_GUILD_ENGINEER\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\"]]",
+                    "selected": "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_EXAMINATION_ROOM\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                    "alternatives": [
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                    "alternatives": [
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                    "alternatives": [
+                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
+                    ]
+                  }
+                ],
+                "tried": []
+              },
+              "map": {
+                "points": [
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_064_PREQ\",\"[\\\"auto\\\",null,null,null,[\\\"STR_CROWNING_UC\\\",\\\"STR_LOC_GDX_HOUSE_DONE\\\",\\\"STR_BOOK_OF_SORCERY\\\",\\\"STR_FOWLER_SWORD\\\",\\\"STR_HUMANIST_ORIGINS\\\",\\\"STR_BLACK_SUN_CULT\\\",\\\"STR_OCCULAR\\\",\\\"STR_GDX_102\\\",\\\"STR_GDX_103\\\",\\\"STR_GDX_105\\\",\\\"STR_GDX_107\\\",\\\"STR_GDX_108\\\",\\\"STR_GDX_109\\\",\\\"STR_GDX_110\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\"]]",
+                    "selected": "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                    "alternatives": [
+                      "[\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\"]",
+                      "[\"STR_GDX_110\",\"STR_GDX_109\",\"STR_GDX_108\",\"STR_GDX_107\",\"STR_GDX_105\",\"STR_GDX_103\",\"STR_GDX_102\",\"STR_OCCULAR\",\"STR_BLACK_SUN_CULT\",\"STR_HUMANIST_ORIGINS\",\"STR_FOWLER_SWORD\",\"STR_BOOK_OF_SORCERY\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\"]",
+                      "[\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\"]",
+                      "[\"STR_FOWLER_SWORD\",\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\"]",
+                      "[\"STR_HUMANIST_ORIGINS\",\"STR_BLACK_SUN_CULT\",\"STR_OCCULAR\",\"STR_GDX_102\",\"STR_GDX_103\",\"STR_GDX_105\",\"STR_GDX_107\",\"STR_GDX_108\",\"STR_GDX_109\",\"STR_GDX_110\",\"STR_CROWNING_UC\",\"STR_LOC_GDX_HOUSE_DONE\",\"STR_BOOK_OF_SORCERY\",\"STR_FOWLER_SWORD\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_110\",null,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\"]]",
+                    "selected": "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_DOCTOR_X_VAMPIRE\",null,null,[\"STR_DOCTOR_X_VAMPIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_HIRE\",null,null,[\"STR_DOCTOR_X_HIRE\"]]",
+                      "[\"free\",\"STR_DOCTOR_X_A40\",null,null,[\"STR_DOCTOR_X_A40\"]]",
+                      "[\"free-protected\",\"STR_DOCTOR_X_C65\",\"STR_GDX_071\",null,[\"STR_GDX_071\",\"STR_DOCTOR_X_C65\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_VAMPIRE\",\"[1,0,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_DOCTOR_X_C100\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_VAMPIRE\",\"[\\\"STR_DOCTOR_X_VAMPIRE_REVIVE\\\",1,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"facility-provider\",\"SUR\",1,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\"]]",
+                    "selected": "STR_SURGERY_ROOM",
+                    "alternatives": [
+                      "STR_SURGERY_ROOM",
+                      "STR_GDX_LAB",
+                      "STR_BLACK_TOWER"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_SURGERY_ROOM\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_SURGERY\\\",\\\"STR_SCHOOLING_2\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_NURSE_OUTFIT\\\",\\\"STR_PATIENT_OUTFIT\\\",\\\"STR_PEG_LEG\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\"]]",
+                    "selected": "[\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\"]",
+                      "[\"STR_PEG_LEG\",\"STR_PATIENT_OUTFIT\",\"STR_NURSE_OUTFIT\",\"STR_HEALER_PLUS\",\"STR_SCHOOLING_2\",\"STR_ALIEN_SURGERY\"]",
+                      "[\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\"]",
+                      "[\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_NURSE_OUTFIT\",\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_PATIENT_OUTFIT\",\"STR_PEG_LEG\",\"STR_ALIEN_SURGERY\",\"STR_SCHOOLING_2\",\"STR_HEALER_PLUS\",\"STR_NURSE_OUTFIT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_ALIEN_SURGERY\",null,[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]]",
+                      "[\"free\",\"STR_SECTOID_LEADER\",null,null,[\"STR_SECTOID_LEADER\"]]",
+                      "[\"free\",\"STR_SECTOID_MEDIC\",null,null,[\"STR_SECTOID_MEDIC\"]]",
+                      "[\"free-protected\",\"STR_TAKE_ME_TO_YOUR_DEALER\",\"STR_RET_ELDER\",null,[\"STR_RET_ELDER\",\"STR_TAKE_ME_TO_YOUR_DEALER\"]]",
+                      "[\"free\",\"STR_BANDIT_GHOUL\",null,null,[\"STR_BANDIT_GHOUL\"]]",
+                      "[\"free\",\"STR_RET_ELDER\",null,null,[\"STR_RET_ELDER\"]]",
+                      "[\"free\",\"STR_GUILD_MEDIC\",null,null,[\"STR_GUILD_MEDIC\"]]",
+                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
+                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
+                      "[\"free\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
+                      "[\"free\",\"STR_BANDIT_GHOUL_SCI\",null,null,[\"STR_BANDIT_GHOUL_SCI\"]]",
+                      "[\"free\",\"STR_ACADEMY_PIONEER\",null,null,[\"STR_ACADEMY_PIONEER\"]]",
+                      "[\"free\",\"STR_UBER_BELTER\",null,null,[\"STR_UBER_BELTER\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ALIEN_SURGERY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ENGINEER_PLUS\\\",\\\"STR_MEDIPACK\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]",
+                    "alternatives": [
+                      "[\"STR_ENGINEER_PLUS\",\"STR_MEDIPACK\"]",
+                      "[\"STR_MEDIPACK\",\"STR_ENGINEER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_ALIEN_SURGERY\",\"[\\\"STR_ALIEN_SURGERY\\\",1,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A60\\\",\\\"STR_DOCTOR_X_VAMPIRE\\\",\\\"STR_ALIEN_SURGERY\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_INDUSTRIAL_PRINTER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_EXAMINATION_ROOM\\\",\\\"STR_POWER_TOOLS\\\",\\\"STR_CHEMISTRY\\\",\\\"STR_GUILD_ENGINEER\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\"]]",
+                    "selected": "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_POWER_TOOLS\",\"STR_EXAMINATION_ROOM\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\",\"STR_GUILD_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_CHEMISTRY\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_GUILD_ENGINEER\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\"]",
+                      "[\"STR_EXAMINATION_ROOM\",\"STR_POWER_TOOLS\",\"STR_SECTOID_ENGINEER\",\"STR_CHEMISTRY\",\"STR_GUILD_ENGINEER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CHEMISTRY\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2\\\",\\\"STR_TOXIGUN\\\",\\\"STR_ACIDIC_AMMO\\\",\\\"STR_HEAVY_FLAMER\\\",\\\"STR_LEATHER_ARMOR\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_AY_GOGGLES\\\",\\\"STR_FLINTLOCK_BALLS_WP\\\",\\\"STR_LONGBOW_QUIVER_TARNIAN\\\",\\\"STR_LONGBOW_QUIVER_ACID\\\",\\\"STR_ENGINE_NITRO\\\",\\\"STR_CHEM_FUEL_TANK\\\",\\\"STR_SECTOID_ENGINEER\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\"]]",
+                    "selected": "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\"]",
+                      "[\"STR_SECTOID_ENGINEER\",\"STR_CHEM_FUEL_TANK\",\"STR_ENGINE_NITRO\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_AY_GOGGLES\",\"STR_AIR_FILTRATION\",\"STR_LEATHER_ARMOR\",\"STR_HEAVY_FLAMER\",\"STR_ACIDIC_AMMO\",\"STR_TOXIGUN\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\"]",
+                      "[\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\"]",
+                      "[\"STR_HEAVY_FLAMER\",\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\"]",
+                      "[\"STR_LEATHER_ARMOR\",\"STR_AIR_FILTRATION\",\"STR_AY_GOGGLES\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_LONGBOW_QUIVER_TARNIAN\",\"STR_LONGBOW_QUIVER_ACID\",\"STR_ENGINE_NITRO\",\"STR_CHEM_FUEL_TANK\",\"STR_SECTOID_ENGINEER\",\"STR_SCHOOLING_2\",\"STR_TOXIGUN\",\"STR_ACIDIC_AMMO\",\"STR_HEAVY_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_HEAVY_FLAMER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_FIREBOMB\\\",\\\"STR_HAND_FLAMER\\\",\\\"STR_FLAMETHROWER_LR\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_HEAVY_FLAMER\"]]",
+                    "selected": "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                    "alternatives": [
+                      "[\"STR_FIREBOMB\",\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\",\"STR_HAND_FLAMER\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FIREBOMB\",\"STR_FLAMETHROWER_LR\"]",
+                      "[\"STR_HAND_FLAMER\",\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\"]",
+                      "[\"STR_FLAMETHROWER_LR\",\"STR_FIREBOMB\",\"STR_HAND_FLAMER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_FLINTLOCK_BALLS_WP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CONTACT_KRAZY_HANNA\\\",\\\"STR_PIRATEZ_COOKING\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\"]]",
+                    "selected": "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                    "alternatives": [
+                      "[\"STR_CONTACT_KRAZY_HANNA\",\"STR_PIRATEZ_COOKING\"]",
+                      "[\"STR_PIRATEZ_COOKING\",\"STR_CONTACT_KRAZY_HANNA\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CONTACT_KRAZY_HANNA\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ALIEN_ORIGINS\\\",\\\"STR_ADVANCED_WEAPONS\\\",\\\"STR_PADD\\\",\\\"STR_SECTOID\\\",\\\"STR_FLOATER\\\",\\\"STR_TACTICS\\\",\\\"STR_SC_WIRE\\\",\\\"STR_AIRBALLS_TECH\\\",\\\"STR_HEAVY_WEAPONS_SUMMARY\\\",\\\"STR_RIFLE_AK\\\",\\\"STR_MACHINEGUN_LIGHT\\\",\\\"STR_CAPTAINS_RANK_05\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\"]]",
+                    "selected": "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                    "alternatives": [
+                      "[\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\"]",
+                      "[\"STR_CAPTAINS_RANK_05\",\"STR_MACHINEGUN_LIGHT\",\"STR_RIFLE_AK\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_AIRBALLS_TECH\",\"STR_SC_WIRE\",\"STR_TACTICS\",\"STR_FLOATER\",\"STR_SECTOID\",\"STR_PADD\",\"STR_ADVANCED_WEAPONS\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\"]",
+                      "[\"STR_PADD\",\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\"]",
+                      "[\"STR_SECTOID\",\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\"]",
+                      "[\"STR_FLOATER\",\"STR_TACTICS\",\"STR_SC_WIRE\",\"STR_AIRBALLS_TECH\",\"STR_HEAVY_WEAPONS_SUMMARY\",\"STR_RIFLE_AK\",\"STR_MACHINEGUN_LIGHT\",\"STR_CAPTAINS_RANK_05\",\"STR_ALIEN_ORIGINS\",\"STR_ADVANCED_WEAPONS\",\"STR_PADD\",\"STR_SECTOID\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_05\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_05\\\",null,\\\"STR_CAPTAINS_RANK_05\\\",[\\\"STR_PIRATEZ_HIERARCHY\\\",\\\"STR_OFFICER_PLUS\\\",\\\"STR_CAPTAINS_RANK_04\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\"]]",
+                    "selected": "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                    "alternatives": [
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\",\"STR_OFFICER_PLUS\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_PIRATEZ_HIERARCHY\",\"STR_CAPTAINS_RANK_04\"]",
+                      "[\"STR_OFFICER_PLUS\",\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\"]",
+                      "[\"STR_CAPTAINS_RANK_04\",\"STR_PIRATEZ_HIERARCHY\",\"STR_OFFICER_PLUS\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CAPTAINS_RANK_04\",\"[\\\"event\\\",\\\"STR_CAPTAINS_RANK_04\\\",null,\\\"STR_CAPTAINS_RANK_04\\\",[\\\"STR_NEWSPAPER\\\",\\\"STR_CAPTAINS_RANK_03\\\"]]\",[\"STR_GDX_065\",\"STR_GDX_064\",\"STR_GDX_064_PREQ\",\"STR_GDX_110\",\"STR_DOCTOR_X_VAMPIRE\",\"STR_SURGERY_ROOM\",\"STR_ALIEN_SURGERY\",\"STR_INDUSTRIAL_PRINTER\",\"STR_CHEMISTRY\",\"STR_FLINTLOCK_BALLS_WP\",\"STR_CONTACT_KRAZY_HANNA\",\"STR_CAPTAINS_RANK_05\",\"STR_CAPTAINS_RANK_04\"]]",
+                    "selected": "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                    "alternatives": [
+                      "[\"STR_NEWSPAPER\",\"STR_CAPTAINS_RANK_03\"]",
+                      "[\"STR_CAPTAINS_RANK_03\",\"STR_NEWSPAPER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_RET_MECHTOID\",\"[1,0,0,0,[\\\"STR_RET_MECHTOID\\\"]]\",[]]",
+                    "selected": "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
+                    "alternatives": [
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_LADY\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_1_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_2_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_3_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_ROMANCE_4_SORCERESS\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_1\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_2\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_3\"]",
+                      "[\"eventResearch\",\"STR_GDX_070\",\"STR_GDX_EVENT_MONSTER_IN_MY_BED\",\"STR_GDX_EVENT_VAMPIRE_ROUTE_4\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_DOCTOR_X_A40\",\"[\\\"STR_APPEASE_DR_X\\\",1,1,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A40\\\"]]\",[]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "materials|research|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_GDX_030\",\"STR_GDX_013\"]]",
+                    "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                      "[\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\"]",
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\",\"STR_LFS_002\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_GDX_030\",\"STR_GDX_013\",\"STR_GDX_011\"]]",
+                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                    "alternatives": [
+                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_DOCTOR_X_A40\",\"[\\\"STR_APPEASE_DR_X\\\",1,1,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A40\\\"]]\",[]]",
+                    "selected": "STR_DOCTOR_X_A35",
+                    "alternatives": [
+                      "STR_DOCTOR_X_A35",
+                      "STR_OCCULAR"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DOCTOR_X_A35\",\"[1,2,0,0,[\\\"STR_RET_MECHTOID\\\",\\\"STR_DOCTOR_X_A40\\\",\\\"STR_DOCTOR_X_A35\\\"]]\",[]]",
+                    "selected": "[\"research\",\"STR_GDX_013\"]",
+                    "alternatives": [
+                      "[\"research\",\"STR_GDX_013\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GDX_013\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GDX_011\\\",\\\"STR_LINGERIE_SET\\\",\\\"STR_LFS_002\\\",\\\"STR_CREATIVITY\\\"]]\",[\"STR_GDX_013\"]]",
+                    "selected": "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                    "alternatives": [
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_LFS_002\",\"STR_CREATIVITY\"]",
+                      "[\"STR_CREATIVITY\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_GDX_011\"]",
+                      "[\"STR_GDX_011\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\",\"STR_LFS_002\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_LINGERIE_SET\",\"STR_CREATIVITY\"]",
+                      "[\"STR_GDX_011\",\"STR_LFS_002\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\"]",
+                      "[\"STR_GDX_011\",\"STR_CREATIVITY\",\"STR_LINGERIE_SET\",\"STR_LFS_002\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_GDX_011\",null,[\"STR_GDX_013\",\"STR_GDX_011\"]]",
+                    "selected": "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                    "alternatives": [
+                      "[\"auto\",null,null,null,[\"STR_DOCTOR_X\"]]",
+                      "[\"lookup\",\"STR_DOCTOR_X\",null,null,[\"STR_DOCTOR_X\"]]"
+                    ]
+                  }
+                ],
+                "tried": []
+              }
+            },
+            "targetCount": 1,
+            "taskType": "stock",
+            "affectedCount": 1
           }
         },
         "rootAnalysis": [
-          {
-            "target": "STR_CAPTAINS_RANK_05",
-            "affectedCount": 4,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_CAPTAINS_RANK_06",
-            "affectedCount": 3,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
           {
             "target": "STR_CYDONIA_OR_BUST",
             "affectedCount": 3,
@@ -292623,27 +294226,7 @@ export const directCareerRows = {
             ]
           },
           {
-            "target": "stock:STR_MARSEC_BODYGUARD",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "stock:STR_MARSEC_BODYGUARD",
-              "stock:STR_MUTON_COMMANDER",
-              "stock:STR_SECTOID_COMMANDER",
-              "stock:STR_DOCTOR_X_A60",
-              "stock:STR_DOCTOR_X_A70",
-              "stock:STR_GUILD_COMMANDER",
-              "stock:STR_CHURCH_COMMANDER",
-              "stock:STR_NEWSPAPER",
-              "stock:STR_DOCTOR_X_A40"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_DOCTOR_X_A70",
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_CAPTAINS_RANK_04",
+            "target": "STR_CAPTAINS_RANK_05",
             "affectedCount": 2,
             "rootCandidates": [
               "stock:STR_NEWSPAPER"
@@ -292671,68 +294254,112 @@ export const directCareerRows = {
             ]
           },
           {
-            "target": "STR_DIPLOMACY",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_LFS_002",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "STR_LFS_001",
-              "stock:STR_OFFERING_TO_PURPLE_BLOOM",
-              "stock:STR_MUTANT_BLESSINGS",
-              "stock:STR_NEWSPAPER",
-              "event:STR_BLESSINGS",
-              "stock:STR_CIVILIAN_TRIBAL",
-              "stock:STR_LIZARDMAN_STATUE",
-              "stock:STR_SLAVE_SKILLED",
-              "stock:STR_SLAVE_MAID",
-              "stock:STR_REAPER_TERRORIST",
-              "stock:STR_UFO_NAVIGATION",
-              "stock:STR_RET_FUSION_REACTOR"
-            ],
-            "closedGates": [
-              "STR_CAPTAIN_DUMBLAZY",
-              "STR_CAPTAIN_GREEN",
-              "STR_CAPTAIN_DUMBASS",
-              "STR_CAPTAIN_PURE_UP",
-              "STR_CAPTAIN_YESGOLD_NOGRAY",
-              "STR_CAPTAIN_THIEF",
-              "STR_CAPTAIN_DOUBLEGOLD",
-              "STR_CBT_TOURNAMENT",
-              "STR_DUMBASS_CBT_CHAMPION",
-              "STR_SUPER_SEXY_MARTIAL_DANCE",
-              "STR_CBT_TOURNAMENT_CHALLENGER_NINJA",
-              "STR_CBT_TOURNAMENT_CHALLENGER_OGRESS"
-            ],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_NEWSPAPER",
-            "affectedCount": 2,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
             "target": "STR_TEC_178",
             "affectedCount": 2,
             "rootCandidates": [],
             "closedGates": [],
             "unindexed": []
+          },
+          {
+            "target": "stock:STR_ACADEMY_PIONEER",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_ACADEMY_PIONEER"
+            ],
+            "closedGates": [],
+            "unindexed": []
+          },
+          {
+            "target": "stock:STR_AQUAMAN_CORPSE",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_AQUAMAN_CORPSE",
+              "stock:STR_AQUAMAN_TERRORIST",
+              "stock:STR_CHURCH_ELITE",
+              "stock:STR_REAPER_TERRORIST",
+              "stock:STR_CIVILIAN_TRIBAL",
+              "stock:STR_REAPER_CAVALRY_TERRORIST",
+              "stock:STR_ERIDIAN_BEASTMASTER",
+              "stock:STR_BOUNTY_HUNTING_PRIZE_JACK_FAVOR"
+            ],
+            "closedGates": [],
+            "unindexed": [
+              "STR_ERIDIAN_BEASTMASTER"
+            ]
+          },
+          {
+            "target": "stock:STR_BANDIT_PMC",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_BANDIT_PMC"
+            ],
+            "closedGates": [],
+            "unindexed": []
+          },
+          {
+            "target": "stock:STR_CHURCH_COMMANDER",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_CHURCH_COMMANDER",
+              "stock:STR_MUTON_COMMANDER",
+              "stock:STR_SECTOID_COMMANDER",
+              "stock:STR_DOCTOR_X_A60",
+              "stock:STR_DOCTOR_X_A70",
+              "stock:STR_GUILD_COMMANDER",
+              "stock:STR_DOCTOR_X_A40",
+              "stock:STR_DOCTOR_X_A35",
+              "stock:STR_OCCULAR"
+            ],
+            "closedGates": [],
+            "unindexed": [
+              "STR_DOCTOR_X_A70"
+            ]
+          },
+          {
+            "target": "stock:STR_DEEP_ONE_CORPSE",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_DEEP_ONE_CORPSE",
+              "stock:STR_LOOTBOX_SCAVENGING_AUSTRALASIA",
+              "stock:STR_LOOTBOX_SCAVENGING_PACIFIC",
+              "stock:STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA",
+              "stock:STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA",
+              "stock:STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA"
+            ],
+            "closedGates": [
+              "STR_CONTACT_SCAVENGERS",
+              "STR_SCAVENGING_OPERATIONS"
+            ],
+            "unindexed": []
+          },
+          {
+            "target": "stock:STR_DOCTOR_X_KNIGHT_60",
+            "affectedCount": 1,
+            "rootCandidates": [
+              "stock:STR_DOCTOR_X_KNIGHT_60",
+              "stock:STR_DOCTOR_X_KNIGHT_50",
+              "stock:STR_ARMOR_DOCTOR_X_KNIGHT",
+              "STR_CYBERNETIC_INTERFACE",
+              "stock:STR_DOCTOR_X_A40",
+              "stock:STR_FOWLER_SWORD",
+              "stock:STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+              "stock:STR_JADE_URN",
+              "stock:STR_VAMPIRE_ESSENCE",
+              "stock:STR_RED_GEM",
+              "stock:STR_ELECTRONIC_PIECES",
+              "stock:STR_GRAV_CORPSE"
+            ],
+            "closedGates": [
+              "STR_CAPTAIN_SOREASS",
+              "STR_CAPTAIN_LAZYASS",
+              "STR_CAPTAIN_LAZYSORE"
+            ],
+            "unindexed": [
+              "STR_FOWLER_SWORD",
+              "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+              "STR_ARCANE_BOOK",
+              "STR_DOCTOR_X_A70"
+            ]
           }
         ],
         "pendingCascadeTasks": [
@@ -292759,7 +294386,10 @@ export const directCareerRows = {
               "STR_KEYCARD_GREEN",
               "STR_KEYCARD_RED",
               "STR_COMMANDER_PLUS",
-              "STR_FAMILY_TIES_AURORA"
+              "STR_FAMILY_TIES_AURORA",
+              "STR_CYDONIA_OR_BUST",
+              "STR_MUTON_HEAVY",
+              "STR_NAZI_STORMTROOPER"
             ]
           },
           {
@@ -292770,6 +294400,28 @@ export const directCareerRows = {
             "count": 1,
             "affected": [
               "STR_AQUAMAN_CORPSE"
+            ]
+          },
+          {
+            "key": "stock:STR_ALIEN_SURGERY",
+            "id": "STR_ALIEN_SURGERY",
+            "stock": true,
+            "event": false,
+            "count": 1,
+            "affected": [
+              "STR_MARS_CAPSULE_PROJECT",
+              "STR_KEYCARD_GREEN"
+            ]
+          },
+          {
+            "key": "stock:STR_DOCTOR_X_VAMPIRE",
+            "id": "STR_DOCTOR_X_VAMPIRE",
+            "stock": true,
+            "event": false,
+            "count": 1,
+            "affected": [
+              "STR_MARS_CAPSULE_PROJECT",
+              "STR_KEYCARD_GREEN"
             ]
           }
         ]
