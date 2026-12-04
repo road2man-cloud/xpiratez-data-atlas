@@ -399,6 +399,7 @@ jobs:
           };
           const mergeAttempt=(old,fresh)=>{
             if(old?.stateSignature!==recoverySignature)return fresh;
+            if(Number(old.targetCount||1)!==Number(fresh.targetCount||1))return Number(fresh.tries||0)>Number(old.tries||0)?fresh:old;
             if(old.targetResolved)return old;
             const latest=Number(fresh.stateTries||0)>=Number(old.stateTries||0)?fresh:old;
             return {...latest,tries:Math.max(Number(old.tries)||0,Number(fresh.tries)||0),stateTries:Math.max(Number(old.stateTries)||0,Number(fresh.stateTries)||0),
@@ -425,13 +426,15 @@ jobs:
           // Keep the 100-distinct-target ceiling, but allow a second trial
           // at the identical checkpoint ONLY with an untried forced choice.
           // A changed checkpoint may also revisit an existing target.
-          const seenAt=(key,signature)=>{
+          const seenAt=(key,signature,count=1)=>{
             // One additional bounded retry is justified only by a newly fulfilled
             // indexed source for this parent, in a changed campaign state.
             if((batchTries.get(key)||0)>=2&&!(freshCascade.has(key)&&visited.get(key)!==signature&&(batchTries.get(key)||0)<3))return true;
             if(batchTries.size>=maxTargets&&!batchTries.has(key))return true;
             if(visited.get(key)!==signature)return false;
             const record=attempts[key];
+            // Different requested quantities are distinct acquisition objectives.
+            if(key.startsWith('stock:')&&Number(record?.targetCount||1)!==count)return false;
             return record?.stateSignature!==signature||record.targetResolved||
               !nextBias(record,'strict',signature).signature&&!nextBias(record,'map',signature).signature;
           };
@@ -892,7 +895,7 @@ jobs:
             directSpecimenWeights=liveDirectSpecimens(initial);
             commonStockWeights=new Map([...groups.values()].filter(g=>g.stock&&g.affected.length>=2).map(g=>[g.id,{count:g.count||1,weight:new Set(g.affected).size}]));
             const beforeScore=score(initial);
-            const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
+            const exhaustedState=(k,count=1)=>{const r=attempts[k];return (!k.startsWith('stock:')||Number(r?.targetCount||1)===count)&&r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
             if(!unresolved.length){console.log(JSON.stringify({ALT4:base,status:'tracked-goals-active',actualGameCertified:false}));break;}
             const pending=[...new Set([...future,...sharedResearch])].filter(id=>!active(initial,id)&&!seenAt(id,signature)&&!exhaustedState(id)&&(!initial.disabled.has(id)||reenablers.has(id))&&!closedVirtual(initial,id)&&(!['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].includes(id)||fixedBranchIds.includes(id)||!initial.disabled.has(id)));
@@ -904,7 +907,7 @@ jobs:
             const preferFresh=(xs,key)=>{const fresh=xs.filter(x=>!stalled(key(x)));return fresh.length?fresh:xs;};
             const direct=preferFresh(pending.filter(id=>nominalSet.has(id)),id=>id).sort(fair);
             const general=preferFresh(pending,id=>id).sort(fair);
-            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock||g.event||g.affected.length>=2));
+            const allCommon=[...groups.values()].filter(g=>!seenAt(g.key,signature,g.count||1)&&!exhaustedState(g.key,g.count||1)&&(g.stock||g.event||g.affected.length>=2));
             const common=preferFresh(allCommon,g=>g.key)
               .sort((a,b)=>stateTries(a.key)-stateTries(b.key)||b.affected.length-a.affected.length||Number(b.stock)-Number(a.stock)||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Alternate shared blockers, endgame prerequisites and other
@@ -936,10 +939,10 @@ jobs:
               const live=groups.get(g.key)||sourceCandidates.get(g.key);
               return live?{...live,count:Math.max(live.count||1,g.count),affected:[...new Set([...live.affected,...g.affected])]}:g;
             })
-              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock?!closedStock(initial,g.id):g.event?eventExists(initial,g.id):!closedVirtual(initial,g.id)))
+              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature,g.count||1)&&!exhaustedState(g.key,g.count||1)&&(g.stock?!closedStock(initial,g.id):g.event?eventExists(initial,g.id):!closedVirtual(initial,g.id)))
               .sort((a,b)=>Number(freshCascade.has(b.key))-Number(freshCascade.has(a.key))||Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
                 b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
-            const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
+            const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature,c.count||1)&&!exhaustedState(c.key,c.count||1)),c=>c.key)
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
                 b.sourceImpact-a.sourceImpact||Number(b.sourceLeaf)-Number(a.sourceLeaf)||urgency(b)-urgency(a)||b.sourceParents.length-a.sourceParents.length||
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
@@ -950,10 +953,11 @@ jobs:
             const target=task.id,targetKey=task.key;
             freshCascade.delete(targetKey);
             if(task.sourceCandidate)sourceCandidateAttempts++;
-            const alternativeOnly=visited.get(targetKey)===signature;
+            const sameDemand=!task.stock||Number(attempts[targetKey]?.targetCount||1)===(task.count||1);
+            const alternativeOnly=visited.get(targetKey)===signature&&sameDemand;
             visited.set(targetKey,signature);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
             const fromCascade=cascade.has(targetKey);if(fromCascade)cascadeAttempts++;
-            const previous=attempts[targetKey]||{},nextChoiceFrontiers=previous.stateSignature===signature?{...(previous.choiceFrontiers||{})}:{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
+            const previous=sameDemand?(attempts[targetKey]||{}):{tries:attempts[targetKey]?.tries||0},nextChoiceFrontiers=previous.stateSignature===signature?{...(previous.choiceFrontiers||{})}:{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
             // A map placement is a conditional, source-backed recovery, not
