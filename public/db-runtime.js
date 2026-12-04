@@ -260,6 +260,27 @@ export function restoreNewspaperDeploymentRoute(data,itemIndex){
 // and all five item sets contain OCCULAR and ACADEMY_CORPSE.
 // enemy-force-chunks/f: gdxDuelMission is a bounded quest, not a
 // recurring loot farm. Only equipment is admitted, not live captures.
+// v.o2 enemy-force-support and enemy-force-chunks/3: Escape Tower
+// row 2, rank 2, minimum three at every difficulty; all five item levels
+// include the assassination trophy. Admit only one conditional receipt.
+export function restoreEscapeTowerTrophyRoute(data,itemIndex){
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return false;
+  const item='STR_TROPHY_TARGET_75_MUTANT_ALLIANCE',deployment='STR_LOC_ESCAPE_TOWER';
+  const gate='STR_BOUNTY_HUNTING_C_PASS',negative='STR_BOUNTY_HUNTING_A_PASS';
+  const row=itemIndex.get(item),rule=data.researchRules?.[item];
+  if(!row?.sourceFiles?.includes('Piratez.rul')||row.fields?.recover===false||row.fields?.fixedWeapon===true||
+     !rule?.needItem||(rule.neededItem??item)!==item||!data.researchRules?.[gate])return false;
+  const old=data.itemSupply[item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+  if(!Array.isArray(sources)||sources.some(x=>x.placement==='deploymentItemSet'&&x.deployment===deployment))return false;
+  const missionPaths=[{deployment,mission:deployment,script:'mageEscapeTower',race:'STR_CIVILIANZ_1',wave:1,
+    executionOdds:15,firstMonth:0,lastMonth:-1,monthWeights:[{month:0,weight:100}],raceWeights:[{month:0,weight:100}],
+    researchPositive:[gate],researchNegative:[],itemPositive:[],itemNegative:[]}];
+  if(data.researchRules?.[negative])missionPaths.push({...missionPaths[0],script:'mageEscapeTower1',researchNegative:[negative]});
+  const source={placement:'deploymentItemSet',deployment,deploymentRow:2,count:1,itemLevels:[0,1,2,3,4],oncePerCampaign:true,missionPaths};
+  data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
+  return true;
+}
+
 export function restoreDoctorDuelEquipmentRoutes(data,itemIndex){
   if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return 0;
   const deployment='STR_LOC_GDX_DUEL',positive='STR_GDX_010',negative='STR_LOC_GDX_DUEL_DONE';
@@ -405,6 +426,7 @@ async function completeModernSpecimenIndex(url,data){
           restoreMechtoidEventRoute(data,itemIndex);
           restoreNewspaperDeploymentRoute(data,itemIndex);
           restoreDoctorDuelEquipmentRoutes(data,itemIndex);
+          restoreEscapeTowerTrophyRoute(data,itemIndex);
           restoreDoctorDuelCaptureRoute(data,itemIndex);
           restoreDoomTowerCaptureRoutes(data,itemIndex);
           restoreCommanderAndBogeymanCaptureRoutes(data,itemIndex);
