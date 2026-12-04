@@ -73,6 +73,11 @@ export function indexedFiniteSupply(data,item){
 // so only explicitly recorded positive months are used, never extrapolated.
 const mapKeys=['item','terrain','block','deployment','mission','script'];
 const deploymentKeys=['item','deployment','mission','script','race','wave','deploymentRow'];
+// Keep legacy recurring placement/month keys unchanged. A bounded quest
+// supplies at most one indexed equipment recovery per item per campaign.
+export function mapSpecimenClaimKey(e){
+ return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,e?.script,e?.oncePerCampaign===true?null:e?.month]);
+}
 // OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
 // choose the last weight bucket at or before the campaign month. Unlike
 // the legacy truncated map index, the targeted deployment witness stores
@@ -103,7 +108,7 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
       !Number.isSafeInteger(source.deploymentRow)||source.deploymentRow<1)continue;
    for(const path of list(source.missionPaths)){
     const evidence={item,placement:'deploymentItemSet',deployment:source.deployment,deploymentRow:source.deploymentRow,
-      mission:path.mission,script:path.script,race:path.race,wave:path.wave};
+      mission:path.mission,script:path.script,race:path.race,wave:path.wave,...(source.oncePerCampaign===true?{oncePerCampaign:true}:{})};
     if(path.deployment!==source.deployment||!Number.isSafeInteger(path.wave)||path.wave<1||
        ['item','deployment','mission','script','race'].some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
     const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
@@ -144,7 +149,7 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
 }
 export function sameMapSpecimenSource(a,b){
  if(a?.placement==='deploymentItemSet'||b?.placement==='deploymentItemSet')
-  return !!a&&!!b&&a.placement===b.placement&&deploymentKeys.every(k=>a[k]===b[k]);
+  return !!a&&!!b&&a.placement===b.placement&&(a.oncePerCampaign===true)===(b.oncePerCampaign===true)&&deploymentKeys.every(k=>a[k]===b[k]);
  return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){

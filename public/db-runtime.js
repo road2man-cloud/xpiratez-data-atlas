@@ -246,6 +246,29 @@ export function restoreNewspaperDeploymentRoute(data,itemIndex){
   data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
   return true;
 }
+// v.o2 enemy-force-support: GDX duel row 1 / rank 20, quantity one
+// and all five item sets contain OCCULAR and ACADEMY_CORPSE.
+// enemy-force-chunks/f: gdxDuelMission is a bounded quest, not a
+// recurring loot farm. Only equipment is admitted, not live captures.
+export function restoreDoctorDuelEquipmentRoutes(data,itemIndex){
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return 0;
+  const deployment='STR_LOC_GDX_DUEL',positive='STR_GDX_010',negative='STR_LOC_GDX_DUEL_DONE';
+  if(!data.researchRules?.[positive]||!data.researchRules?.[negative])return 0;
+  let added=0;
+  for(const item of ['STR_OCCULAR','STR_ACADEMY_CORPSE']){
+    const row=itemIndex.get(item);
+    if(!row?.sourceFiles?.some(x=>x==='Piratez.rul'||x==='Piratez_Factions.rul')||row.fields?.recover===false||row.fields?.fixedWeapon===true)continue;
+    const old=data.itemSupply[item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+    if(!Array.isArray(sources)||sources.some(x=>x.placement==='deploymentItemSet'&&x.deployment===deployment&&x.deploymentRow===1))continue;
+    const source={placement:'deploymentItemSet',deployment,deploymentRow:1,count:1,itemLevels:[0,1,2,3,4],oncePerCampaign:true,
+      missionPaths:[{deployment,mission:deployment,script:'gdxDuelMission',race:'STR_RACE_QUEST',wave:1,
+        executionOdds:70,firstMonth:0,lastMonth:-1,monthWeights:[{month:0,weight:100}],raceWeights:[{month:0,weight:100}],
+        researchPositive:[positive],researchNegative:[negative],itemPositive:[],itemNegative:[]}]};
+    data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
+    added++;
+  }
+  return added;
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -348,6 +371,7 @@ async function completeModernSpecimenIndex(url,data){
           const itemIndex=new Map(items.items.map(x=>[x.id,x]));
           restoreMechtoidEventRoute(data,itemIndex);
           restoreNewspaperDeploymentRoute(data,itemIndex);
+          restoreDoctorDuelEquipmentRoutes(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;

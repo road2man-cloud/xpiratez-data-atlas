@@ -3,7 +3,7 @@ import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibl
 import {itemOnlyEventIndex,itemOnlyEventScript,canReplayItemOnlyEvent} from './item-only-event.js?v=20261204-weighted-repeat';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth,specimenGatePlans} from './specimen-event-route.js?v=20261204-gate-order-2';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
-import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
+import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,mapSpecimenClaimKey,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
 import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=20';
 import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=3';
 // Resolve explicit priority routes against canonical steps; native rows always win.
@@ -1400,7 +1400,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const initial=session.current();
    // Match the cloud admission rule before spending search budget on a
    // placement/month already claimed in the accepted or trial ledger.
-   const claimedKey=e=>JSON.stringify([e.item,e.terrain,e.block,e.deployment,e.mission,e.script,e.month]);
+   const claimedKey=mapSpecimenClaimKey;
    const unclaimedMapRoutes=(n,month)=>{
     const claimed=new Set(session.history().filter(({step})=>step?.type==='externalInputs'&&step.mapLootEvidence).map(({step})=>claimedKey(step.mapLootEvidence)));
     return mapSpecimenRoutes(data,item,n,month,{excludeEvidence:e=>claimed.has(claimedKey(e)),allowPartial:partialSource});

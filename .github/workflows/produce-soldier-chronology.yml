@@ -119,7 +119,7 @@ jobs:
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
           const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions,prioritizeDistinctRecipeGates}=await import('./public/soldiers/modern/logical-research-route.js');
-          const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes,isAbstractFundsStep}=await import('./public/soldiers/modern/specimen-supply.js');
+          const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes,mapSpecimenClaimKey,isAbstractFundsStep}=await import('./public/soldiers/modern/specimen-supply.js');
           const {incompatibleStartEvent,incompatibleEventStart}=await import('./public/soldiers/modern/event-chronology.js');
           const {auditOriginCampaignContext}=await import('./public/soldiers/modern/origin-campaign-context.js');
           const {researchMethodIndex}=await import('./public/research-methods-v173.js');
@@ -152,7 +152,7 @@ jobs:
           const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
           const allowed=new Set(['research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
           const mapStep=step=>step?.type==='externalInputs'&&!!step.mapLootEvidence&&step.assumption===true&&!(step.functions||[]).length&&Number(step.funds||0)===0&&Object.keys(step.items||{}).length===1;
-          const mapEvidenceKey=step=>JSON.stringify(['item','terrain','block','deployment','mission','script','month'].map(k=>step.mapLootEvidence?.[k]));
+          const mapEvidenceKey=step=>mapSpecimenClaimKey(step.mapLootEvidence);
           const canonicalCount=session.actionCount(),canonicalWorld=session.current();
           const canonicalActive=[...canonicalWorld.researched].filter(id=>active(canonicalWorld,id));
           const canonicalGoals=(checkpoint.goalResearch||[]).map(x=>x.id);
