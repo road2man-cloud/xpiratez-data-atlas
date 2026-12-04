@@ -7,11 +7,12 @@ import {chromium} from 'playwright-core';
 const mode=process.argv[2],root=path.resolve('public'),archive=process.argv[3]&&path.resolve(process.argv[3]);
 assert(['table','artifact'].includes(mode));
 if(mode==='artifact')assert(archive);
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.gz':'application/octet-stream','.bin':'application/octet-stream'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.gz':'application/octet-stream','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost'),name=decodeURIComponent(url.pathname);
   if(name==='/__a0003/probe.html'){res.writeHead(200,{'Content-Type':mime['.html']});return res.end('<!doctype html><title>Archive probe</title>');}
+  if(name==='/favicon.ico'&&!fs.existsSync(path.join(root,'favicon.ico'))){res.writeHead(204);return res.end();}
   const isArchive=name.startsWith('/__a0003/');
   const base=isArchive?archive:root;
   assert(base);
@@ -33,9 +34,9 @@ try{
  browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-gpu']});
  const page=await browser.newPage({viewport:{width:1280,height:900}});
  page.on('pageerror',e=>record(errors,e.stack||e.message));
- page.on('console',m=>{if(m.type()==='error')record(errors,m.text());});
+ page.on('console',m=>{if(m.type()==='error')record(errors,{text:m.text(),location:m.location()});});
  page.on('request',r=>requests.set(r.url(),{start:Date.now(),status:'pending'}));
- page.on('response',r=>{const x=requests.get(r.url());if(x)x.status=r.status();if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))record(httpErrors,{url:r.url(),status:r.status()});});
+ page.on('response',r=>{const x=requests.get(r.url());if(x)x.status=r.status();if(r.status()>=400)record(httpErrors,{url:r.url(),status:r.status()});});
  page.on('requestfailed',r=>record(failed,{url:r.url(),reason:r.failure()?.errorText}));
  if(mode==='table'){
   await page.goto(base+'/soldiers/modern/',{waitUntil:'domcontentloaded'});
