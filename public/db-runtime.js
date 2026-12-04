@@ -398,6 +398,7 @@ async function completeModernSpecimenIndex(url,data){
           restoreDoctorDuelCaptureRoute(data,itemIndex);
           restoreDoomTowerCaptureRoutes(data,itemIndex);
           restoreCommanderAndBogeymanCaptureRoutes(data,itemIndex);
+          restoreLateCampaignCaptureRoutes(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
@@ -464,7 +465,7 @@ async function completeModernSpecimenIndex(url,data){
           // independently of their weighted bonus draw. OXCE Production
           // processes getProducedItems before getRandomProducedItems.
           // Keep the fixed lower bound; do not infer or credit a random roll.
-          const mixedFixedRecipes=new Set(['STR_CIVILIAN_TRIBAL_BOUNTY','STR_LIZARDMAN_STATUE_EX']);
+          const mixedFixedRecipes=new Set(['STR_CIVILIAN_TRIBAL_BOUNTY','STR_LIZARDMAN_STATUE_EX','STR_AQUAMAN_TERRORIST_PITFIGHT']);
           const addWitness=(item,row,kind)=>{
             if(!itemIndex.has(item))return;
             const list=byOutput.get(item)||[];
@@ -889,4 +890,36 @@ export function restoreCommanderAndBogeymanCaptureRoutes(data,itemIndex){
     added++;
   }
   return added;
+}
+
+// v.o2 projected enemy-force support and mission chunks 3,6.
+// Conditional live recovery, not an automatic reward. Bound each item
+// and deployment to one campaign receipt, preserving existing replay.
+function restoreLateCampaignCaptureRoutes(data,itemIndex){
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return;
+  const weights=a=>a.map(([month,weight])=>({month,weight}));
+  const p=(mission,deployment,script,race,wave,executionOdds,researchPositive,mw,rw,firstMonth=0,lastMonth=-1)=>({mission,deployment,script,race,wave,executionOdds,researchPositive,firstMonth,lastMonth,monthWeights:weights(mw),raceWeights:weights(rw),researchNegative:[],itemPositive:[],itemNegative:[]});
+  const harvest=(dep,race,wave,rw)=>p('STR_ALIEN_HARVEST',dep,'guildAngryAdvance',race,wave,40,['STR_GUILD_ANGRY'],[[0,20],[18,20],[30,30]],rw);
+  const supervision=p('STR_MISSION_SUPERVISION_3','STR_BATTLESHIP','ExtraSupervisions1','STR_ETHEREAL',3,40,['STR_CAPTAINS_RANK_10'],[[0,100]],[[0,100]]);
+  const routes=[];
+  for(const [item,rank,row] of [['STR_ETHEREAL_COMMANDER',0,6],['STR_ETHEREAL_LEADER',1,5],['STR_ETHEREAL_NOVICE',3,3],['STR_ETHEREAL_SOLDIER',5,1]]){
+    routes.push([item,rank,row,[harvest('STR_VESSEL_SOTL','STR_ETHEREAL',7,[[0,0],[16,20],[30,20],[40,20]])]]);
+    routes.push([item,rank,row,[supervision]]);
+  }
+  routes.push(['STR_ACADEMY_PIONEER',4,4,[harvest('STR_VESSEL_ESCORT_SECTOID_ELITE','STR_SECTOID_ELITE',1,[[0,0],[30,10],[40,30]])]]);
+  routes.push(['STR_BANDIT_PMC',4,1,[
+    p('STR_LOC_BAD_COMPANY','STR_LOC_BAD_COMPANY','BadCompany','STR_BANDIT_ELITE',1,20,[],[[0,100]],[[0,100]],3,15),
+    p('STR_LOC_BAD_COMPANY','STR_LOC_BAD_COMPANY','BadCompanyLate','STR_BANDIT_ELITE',1,7,[],[[0,100]],[[0,100]],16,-1)]]);
+  for(const [item,rank,row,paths] of routes){
+    const entry=itemIndex.get(item),rule=data.researchRules?.[item],deployment=paths[0].deployment;
+    if(!entry?.sourceFiles?.includes('Piratez_Factions.rul')||entry.fields?.liveAlien===false||
+       (typeof entry.fields?.liveAlien==='string'&&entry.fields.liveAlien!==item)||entry.fields?.recover===false||
+       entry.fields?.fixedWeapon===true||Number(entry.fields?.prisonType||0)>0||
+       !rule?.needItem||!rule.destroyItem||(rule.neededItem??item)!==item||
+       !paths.every(x=>x.researchPositive.every(id=>data.researchRules?.[id])))continue;
+    const old=data.itemSupply[item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+    if(!Array.isArray(sources)||sources.some(x=>x.placement==='deploymentLiveCapture'&&x.deployment===deployment&&x.captureUnit===item))continue;
+    const source={placement:'deploymentLiveCapture',deployment,deploymentRow:row,count:1,captureUnit:item,captureRank:rank,oncePerCampaign:true,missionPaths:paths};
+    data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
+  }
 }
