@@ -805,6 +805,46 @@ jobs:
             w.baseFunctions.size
           ];
           const improves=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i];}return false;};
+          // ALT4 2056: exact v.o2 Doctor X transformation witnesses from
+          // manufacture-chunks/e.json (MARRY_DR_X) and /5.json (VAMPIRIZE_DR_X).
+          // These are consuming recipes, not new supply rules. An upstream
+          // specimen must not veto its demanded downstream transformation.
+          // Keep the exception narrow: only a replayed full target, the
+          // literal matching fixed recipe, no lost research/event score,
+          // no loss of an ending specimen, and no unrelated stock loss.
+          const doctorConversions=new Map([
+            ['STR_DOCTOR_X_A60',{id:'STR_MARRY_DR_X',input:'STR_DOCTOR_X_A40',requires:['STR_GDX_065'],functions:['CULT'],cost:100000,materials:{STR_DOCTOR_X_A40:1,STR_RING:1}}],
+            ['STR_DOCTOR_X_C100',{id:'STR_VAMPIRIZE_DR_X',input:'STR_DOCTOR_X_C75',requires:['STR_GDX_044'],functions:[],cost:20000,materials:{STR_DOCTOR_X_C75:1,STR_DEMONIC_ESSENCE:12,STR_VAMPIRE_ESSENCE:12,STR_GLAMOUR:60}}]
+          ]);
+          const conversionWitness=(target)=>{
+            const c=doctorConversions.get(target);
+            if(!c)return null;
+            const sameIds=(a,b)=>JSON.stringify([...(a||[])].sort())===JSON.stringify([...b].sort());
+            const recipe=(data.itemSupply?.[target]?.manufacture||[]).find(r=>r.id===c.id&&
+              (r.quantity??r.count??1)===1&&r.weight===undefined&&r.cost===c.cost&&
+              sameIds(r.requires,c.requires)&&sameIds(r.requiresBaseFunc,c.functions)&&
+              JSON.stringify(stable(r.requiredItems||{}))===JSON.stringify(stable(c.materials)));
+            return recipe?c:null;
+          };
+          const settledConversion=(task,initial,w,suffix,before,after)=>{
+            if(!task.stock||!task.affected?.length||targetSatisfied(initial,task)||!targetSatisfied(w,task))return false;
+            // The seven leading dimensions protect ending, research and
+            // relevant-event progress. Never exchange them for an item.
+            if(before.slice(0,7).some((v,i)=>after[i]<v))return false;
+            const c=conversionWitness(task.id);
+            if(!c||Number(initial.items?.[c.input]||0)<1)return false;
+            const steps=suffix.filter(step=>step.type==='manufacture'&&step.item===task.id&&step.recipe===c.id&&step.assumeOutcome!==true);
+            const units=steps.reduce((n,step)=>n+(Number.isSafeInteger(step.count)&&step.count>0?step.count:0),0);
+            if(!units||!Number.isSafeInteger(units))return false;
+            const endingSamples=new Set(goals.filter(id=>!active(initial,id)&&data.researchRules[id]?.needItem).map(id=>data.researchRules[id].neededItem||id));
+            for(const [item,count] of scoreStockLimits){
+              const lost=Math.max(0,Math.min(count,Number(initial.items?.[item]||0))-Math.min(count,Number(w.items?.[item]||0)));
+              if(lost&&(endingSamples.has(item)||lost>units*Number(c.materials[item]||0)))return false;
+            }
+            // Only the evidenced forward conversion receives this narrow
+            // completion exception, never its inputs or an incomplete prefix.
+            return true;
+          };
           const retryTiers=[
             {maxAttempts:180,maxVisits:600,maxDepth:24,maxMethods:12,maxChoiceRetries:1,maxDependencyOrders:6},
             {maxAttempts:300,maxVisits:1000,maxDepth:32,maxMethods:18,maxChoiceRetries:2,maxDependencyOrders:10},
@@ -1007,8 +1047,11 @@ jobs:
               if(exactLane('map',mapScope)&&previous.mapTried===true&&!deadlineStopped&&nextChoiceFrontiers.map===previous.choiceFrontiers?.map)mapTried=true;
               if(!mapTried&&!deadlineStopped&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
               const issueNow=issue();
-              accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
-              reason=accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
+              const finalScore=score(session.current());
+              const fullTarget=result.kind==='conditional-replayed'&&targetDone(session.current())&&!targetDone(initial)&&!issueNow;
+              const acceptedConversion=fullTarget&&!improves(finalScore,beforeScore)&&settledConversion(task,initial,session.current(),session.history().slice(base).map(x=>x.step),beforeScore,finalScore);
+              accepted=fullTarget&&(improves(finalScore,beforeScore)||acceptedConversion);
+              reason=acceptedConversion?'replayed-source-backed-doctor-conversion':accepted?'replayed':String(result.reason||issueNow||'no-goal-progress');
               // Salvage the best settled, strictly improving prefix rather
               // than the longest failed history or an unsettled award.
               if(!accepted){
@@ -1084,7 +1127,7 @@ jobs:
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
             currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts,rootAnalysis,pendingCascadeTasks:[...cascade.values()]}}};
             await save(currentRow);successes++;
-            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
+            console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,reason,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
           // ALT4 1794: bounded diagnostic of the four newly shared anomaly roots.
           const anomalyWorld=session.current();
