@@ -44,6 +44,11 @@ jobs:
       - name: Install atlas verification dependencies
         run: npm install --no-save --package-lock=false playwright-core@1.64.0
 
+      - name: Prepare deployment-only soldier source catalog gzip
+        run: |
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+
       - name: Verify atlas data and frontend
         run: |
           # One canonical gate for all DB, choices, start bonuses, assets and JS.
@@ -100,6 +105,12 @@ jobs:
           trap 'rm -f "$INDEX"' EXIT
           export GIT_INDEX_FILE="$INDEX"
           git read-tree HEAD:public
+          # The browser smoke test used this exact generated sidecar. Include it
+          # explicitly because read-tree only includes tracked files.
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+          test "$(git hash-object public/data/soldier-source-catalog.json)" = "$(git rev-parse HEAD:public/data/soldier-source-catalog.json)"
+          CATALOG_GZIP_BLOB=$(git hash-object -w public/data/soldier-source-catalog.json.gz)
+          git update-index --add --cacheinfo 100644 "$CATALOG_GZIP_BLOB" data/soldier-source-catalog.json.gz
           # The independent producer commits the canonical pack to main.
           # Preserve an already deployed checkpoint only until the first main pack exists.
           if ! git cat-file -e HEAD:public/data/soldier-career-normalized-v1.json.gz 2>/dev/null && git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
@@ -114,6 +125,8 @@ jobs:
           git read-tree --prefix=data/research-chunks/ HEAD:public/items/data/research-chunks
           git read-tree --prefix=data/resource-chunks/items/ HEAD:public/items/data/resource-chunks/items
           TREE=$(git write-tree)
+          test "$(git rev-parse "$TREE:data/soldier-source-catalog.json.gz")" = "$CATALOG_GZIP_BLOB"
+          test "$(git rev-parse "$TREE:data/soldier-source-catalog.json")" = "$(git rev-parse HEAD:public/data/soldier-source-catalog.json)"
 
           # Guard both the compatibility aliases and unrelated shared data.
           test "$(git rev-parse "$TREE:data/items-index.json")" = "$(git rev-parse HEAD:public/items/data/items-index.json)"

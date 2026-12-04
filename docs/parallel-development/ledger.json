@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 1,
+  "revision": 2,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -11,12 +11,28 @@
     "replayWorkUnits": 36256,
     "complete": 0,
     "fullSpaceSize": null,
-    "alt4Actions": null,
+    "alt4Actions": 2076,
     "runId": 47393193522,
     "runStatus": "in_progress",
     "pagesRunId": 47399421499,
     "pagesStatus": "pending",
-    "note": "Stored worklist snapshot, not live coverage; certification requires existing gates."
+    "note": "Stored worklist snapshot, not live coverage; certification requires existing gates.",
+    "previousAlt4Actions": 2075,
+    "alt4Observation": {
+      "runId": 47393193522,
+      "jobId": 145251718154,
+      "distinctTargets": 100,
+      "resolvedTargets": 0,
+      "successfulExtensions": 1,
+      "sourceCandidate": "stock:STR_CONSUMER_GOODS",
+      "actualGameCertified": false
+    },
+    "lastPagesFailure": {
+      "runId": 47393696578,
+      "jobId": 145255109078,
+      "path": "data/soldier-source-catalog.json.gz",
+      "httpStatus": 404
+    }
   },
   "tasks": [
     {
@@ -57,6 +73,22 @@
       ],
       "goal": "Audit latest ALT4 artifact and existing full-table worklist; identify next independent row batches and publication evidence gaps. Read-only engine audit.",
       "acceptance": "Run ID, source SHA, checkpoint delta, candidate vs certified distinction, exact proposed next work IDs; no engine edits."
+    },
+    {
+      "id": "XPZ-A-0002",
+      "worker": "A",
+      "status": "in_progress",
+      "attempt": 1,
+      "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
+      "branch": "worker/a-0002-pages-catalog",
+      "scope": [
+        "tools/build-public-gzip.mjs",
+        ".github/workflows/pages.yml",
+        "docs/parallel-development/ledger.json"
+      ],
+      "goal": "Build and verify deployment-only source catalog gzip before browser smoke; insert exact blob into Pages tree.",
+      "acceptance": "Exact gzip roundtrip, stale/missing input rejected, published tree includes verified blob; full Pages run and live asset verification pending.",
+      "next": "Run focused test of builder and Git tree; review branch; integrate; verify latest Pages run. Leave B/C/D assignments unchanged."
     }
   ],
   "history": [
@@ -65,6 +97,14 @@
       "actor": "A",
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "notes": "A is sole writer; worker branches created at sourceBase; workers submit separate PRs and immutable attempt evidence."
+    },
+    {
+      "event": "pages-catalog-fix-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0002",
+      "attempt": 1,
+      "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
+      "notes": "Recorded actual ALT4 log observation and prior Pages 404. Changes staged in worker branch; no claim of deployment."
     }
   ]
 }

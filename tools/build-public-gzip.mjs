@@ -24,7 +24,9 @@ const fixed=[
 const chunkDir="public/data/weapon-chunks";
 const chunks=fs.existsSync(chunkDir)?fs.readdirSync(chunkDir).filter(x=>x.endsWith(".json")).map(x=>path.join(chunkDir,x)):[];
 const selected=process.argv.find(x=>x.startsWith("--only="))?.slice("--only=".length);
-const allPaths=[...fixed,...chunks];
+// Deployment-only sidecar: generated from the checked-out canonical JSON.
+// Keep the default tracked-sidecar verification independent of Pages staging.
+const allPaths=[...fixed,...chunks,...(selected?["public/data/soldier-source-catalog.json"]:[])];
 const paths=selected?allPaths.filter(x=>x.endsWith("/"+selected+".json")):allPaths;
 if(selected&&!paths.length)throw new Error("Unknown compressed asset selection: "+selected);
 if(process.argv.includes("--check")){
