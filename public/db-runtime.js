@@ -558,6 +558,18 @@ async function completeModernSpecimenIndex(url,data){
           for(const item of ['STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES','STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE','STR_TROPHY_CREDIT_WIZ_BIZ'])enqueue(item);
           enqueueResearch(['STR_DOCTOR_X_C100','STR_DOCTOR_X_VAMPIRE','STR_GDX_044','STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES_PREQ','STR_CUSTOMER_WIZ_BIZ']);
           processFrontier();
+          // ALT4 1709: GDX_010 is a lookup of HOSTAGE_LOVER_OF_DR_X,
+          // not a separately obtainable specimen. The v.o2 research projection
+          // explicitly records GDX_009.spawnedItem = HOSTAGE_LOVER_OF_DR_X.
+          // Traverse this omitted supply cone after all previous passes so
+          // existing indexed witnesses and replay history remain unchanged.
+          // The common rewardByItem checks match metadata, real item ID and
+          // research gates; collectItemReward still requires completed research.
+          frontierLimit=seen.size+32;
+          researchLimit=visitedResearch.size+64;
+          enqueue('STR_HOSTAGE_LOVER_OF_DR_X');
+          enqueueResearch(['STR_HOSTAGE_LOVER_OF_DR_X','STR_GDX_009','STR_GDX_007','STR_GDX_190']);
+          processFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=row?.fields,links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
