@@ -318,7 +318,7 @@ jobs:
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
           const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);
           const stateKey=w=>createHash('sha256').update(acquisitionVersion).update(JSON.stringify(stable({receiptEvidence:receiptState(),researched:w.researched,disabled:w.disabled,activeResearch:w.activeResearch,items:w.items,otherItems:w.otherItems,generatedEvents:w.generatedEvents,completedMissions:w.completedMissions,month:w.month,difficulty:w.difficulty,baseFunctions:w.baseFunctions,facilities:w.facilities,globalFacilities:w.globalFacilities,funds:w.funds,pendingFree:w.pendingFree,factions:w.factions,pacts:w.pacts,soldiers:w.soldiers,regions:w.regions,countries:w.countries}))).digest('hex');
-          const cascade=new Map(),resolvedSourceCandidates=new Set();
+          const cascade=new Map(),resolvedSourceCandidates=new Set(),freshCascade=new Set();
           // Store the actual parent demand, not just its transient frontier key.
           const queueCascade=g=>{
             if(!g||typeof g.id!=='string'||typeof g.key!=='string'||!Array.isArray(g.affected))return;
@@ -419,7 +419,9 @@ jobs:
           // at the identical checkpoint ONLY with an untried forced choice.
           // A changed checkpoint may also revisit an existing target.
           const seenAt=(key,signature)=>{
-            if((batchTries.get(key)||0)>=2)return true;
+            // One additional bounded retry is justified only by a newly fulfilled
+            // indexed source for this parent, in a changed campaign state.
+            if((batchTries.get(key)||0)>=2&&!(freshCascade.has(key)&&visited.get(key)!==signature&&(batchTries.get(key)||0)<3))return true;
             if(batchTries.size>=maxTargets&&!batchTries.has(key))return true;
             if(visited.get(key)!==signature)return false;
             const record=attempts[key];
@@ -733,7 +735,7 @@ jobs:
           // Compare the same live demand vector throughout one trial. Excess
           // inventory of an already satisfied specimen must not be a new
           // goal-progress reward. Later consuming research reopens its demand.
-          let scoreStockLimits=new Map(),directSpecimenWeights=new Map();
+          let scoreStockLimits=new Map(),directSpecimenWeights=new Map(),commonStockWeights=new Map();
           const targetSatisfied=(w,g)=>g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=(g.count||1):active(w,g.id);
           const liveStockLimits=(w,groups)=>{
             const limits=new Map();
@@ -766,6 +768,10 @@ jobs:
             }
             return weights;
           };
+          // A finished common specimen must outrank the raw ingredients
+          // it consumes. Freeze the distinct downstream-owner weights per
+          // trial and count only outstanding, indexed physical demands.
+          const commonStockScore=w=>[...commonStockWeights].reduce((sum,[id,{count,weight}])=>sum+(Number(w.items?.[id]||0)>=count?weight:0),0);
           const directSpecimenScore=w=>[...directSpecimenWeights].reduce((n,[id,weight])=>n+(Number(w.items?.[id]||0)>=1?weight:0),0);
           // Normalize partial fulfillment per real demand: a requirement for
           // 2000 credits must not outweigh 2000 independent specimen goals.
@@ -780,6 +786,7 @@ jobs:
             future.filter(id=>active(w,id)).length,
             [...sharedResearch].filter(id=>active(w,id)).length,
             [...relevantEvents].filter(id=>generated(w,id)).length,
+            commonStockScore(w),
             directSpecimenScore(w),
             [...scoreStockLimits].filter(([id,count])=>Number(w.items?.[id]||0)>=count).length,
             cappedStock(w),
@@ -801,6 +808,7 @@ jobs:
             for(const g of cascade.values()){if(!targetSatisfied(initial,g)){if(g.event)relevantEvents.add(g.id);else if(!g.stock)sharedResearch.add(g.id);}}
             scoreStockLimits=liveStockLimits(initial,groups);
             directSpecimenWeights=liveDirectSpecimens(initial);
+            commonStockWeights=new Map([...groups.values()].filter(g=>g.stock&&g.affected.length>=2).map(g=>[g.id,{count:g.count||1,weight:new Set(g.affected).size}]));
             const beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
@@ -847,7 +855,7 @@ jobs:
               return live?{...live,count:Math.max(live.count||1,g.count),affected:[...new Set([...live.affected,...g.affected])]}:g;
             })
               .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock?!closedStock(initial,g.id):g.event?eventExists(initial,g.id):!closedVirtual(initial,g.id)))
-              .sort((a,b)=>Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
+              .sort((a,b)=>Number(freshCascade.has(b.key))-Number(freshCascade.has(a.key))||Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
                 b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
             const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
@@ -855,9 +863,10 @@ jobs:
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             // Persistent cascades cannot starve the shared-root and actual
             // supply-source lanes. Keep bounded cascade and goal lanes.
-            const task=stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?(cascadeTask||researchTask(goalFrontier[0]||direct[0])):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(goalFrontier[0]||general[0]))||cascadeTask||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
+            const task=(cascadeTask&&freshCascade.has(cascadeTask.key)?cascadeTask:null)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?(cascadeTask||researchTask(goalFrontier[0]||direct[0])):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(goalFrontier[0]||general[0]))||cascadeTask||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
+            freshCascade.delete(targetKey);
             if(task.sourceCandidate)sourceCandidateAttempts++;
             const alternativeOnly=visited.get(targetKey)===signature;
             visited.set(targetKey,signature);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
@@ -1045,7 +1054,10 @@ jobs:
               resolvedSourceCandidates.add(c.key);
               for(const parent of c.sourceParents||[]){
                 const task=groups.get(parent)||sourceCandidates.get(parent)||(data.researchRules[parent]?researchTask(parent):null);
-                if(task&&!targetSatisfied(w,task))queueCascade(task);
+                if(task&&!targetSatisfied(w,task)){
+                  queueCascade(task);
+                  if(cascade.has(task.key))freshCascade.add(task.key);
+                }
               }
             }
             for(const id of pending)if(!active(w,id)&&missing(w,id).length<missing(initial,id).length)queueCascade(researchTask(id));
