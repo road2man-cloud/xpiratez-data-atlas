@@ -159,7 +159,10 @@ jobs:
       - name: Install Blender CPU renderer
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends blender
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+      - name: Check Blender Python glTF dependency
+        run: |
+          blender -b --factory-startup --python-exit-code 1 --python-expr 'import sys, numpy; print("Blender Python:", sys.version); print("NumPy:", numpy.__version__, numpy.__file__)'
       - name: Import and render the stitched LOD2100 candidate
         run: |
           mkdir -p f11-runtime-smoke
