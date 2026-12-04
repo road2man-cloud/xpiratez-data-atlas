@@ -1064,12 +1064,15 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      // Establish its actual prerequisites and re-query that frontier,
      // rather than treating a currently unavailable source as impossible.
      const runGrant=()=>{
-      const source=grant.research,mark=sessionActionCount(session);
+      const source=grant.research,mark=sessionActionCount(session),initialStock=stock();
       const candidate=()=>forwardLabCandidates(forwardIndex,session.current()).find(c=>c.id===source);
       const hasSeed=()=>!rule.needItem||(rule.neededItem||source)!==item||stock()>0;
+      const paid=()=>{collect(()=>true);return stock()>initialStock;};
       let c=candidate();
       if(c&&hasSeed()){
-       if(manual(source,null,c.kind==='repeat'))return true;
+       // Merely completing a topic is not a stock source. The primary
+       // completion must yield a new, collectable, net-positive receipt.
+       if(manual(source,null,c.kind==='repeat')&&paid())return true;
        rollback(mark);
       }
       const repeatPossible=rule.repeatable===true||
@@ -1080,25 +1083,46 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
        visiting.add(source);
        try{
         const ready=arr(rule.dependencies).every(id=>active(id)||ensure(id,depth+1))&&supplies(rule,source);
-        if(collectEarnedStock(item,count))return true;
+        if(paid())return true;
         c=ready?candidate():null;
-        if(c&&hasSeed()&&manual(source,null,c.kind==='repeat'))return true;
+        if(c&&hasSeed()&&manual(source,null,c.kind==='repeat')&&paid())return true;
        }finally{visiting.delete(source);}
        rollback(mark);
       }
       // A primary research can also be awarded by a real eligible event.
       // The shared receipt model distinguishes event completion from
       // mere discovery, lookup or a mission-only award.
+      const triedEvents=new Set(),eventKey=(event,script)=>JSON.stringify([event,script]);
       for(const event of forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})){
        if(stopRequested())break;
        if(event.step?.type!=='eventResearch')continue;
-       const before=stock();
-       if(append(event.step)&&drain(null)){
-        collect(()=>true);
-        if(stock()>before)return true;
-       }
+       triedEvents.add(eventKey(event.step.event,event.step.script));
+       if(append(event.step)&&drain(null)&&paid())return true;
        rollback(mark);
       }
+      // The live frontier omits events with unmet gates or future month
+      // windows. Prepare only indexed events awarding this exact research.
+      // The shared eligibility and receipt replay remain authoritative.
+      const deferred=arr((data.eventResearchSources||data.researchEventSources)?.[source])
+       .flatMap(row=>arr(row.scripts).map(script=>({event:row.event,research:source,script})))
+       .filter(route=>route.script?.script&&!triedEvents.has(eventKey(route.event,route.script.script))&&
+        route.script.executionOdds!==0&&!impossibleEvent(route.script,route.event)&&!circularGates(route.script.researchPositive))
+       .sort((a,b)=>supplyScriptCost(a.script)-supplyScriptCost(b.script)).slice(0,Math.min(8,maxMethods));
+      for(const route of deferred){
+       rollback(mark);if(!visitSupply())break;
+       visiting.add(source);
+       try{
+        const prep=prepareSpecimenEvent(route);
+        if(paid())return true;
+        if(prep!=='ready')continue;
+        const w=session.current(),month=earliestSpecimenEventMonth(route.script,w.month||0);
+        if(month===null||month>w.month&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
+        const c=forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})
+         .find(c=>c.step?.type==='eventResearch'&&c.step.event===route.event&&c.step.script===route.script.script);
+        if(c&&append(c.step)&&drain(null)&&paid())return true;
+       }finally{visiting.delete(source);}
+      }
+      rollback(mark);
       return false;
      };
      // A repeatable topic may still be undiscovered and have unmet gates.
@@ -1112,7 +1136,10 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      // Repeatable research may award fewer specimens than a downstream
      // recipe needs. Each extra completion must be available in the live
      // research frontier and must earn a distinct, stock-increasing receipt.
-     for(let run=0;run<16&&stock()<count&&active(grant.research)&&!stopRequested();run++){
+     // Explicitly repeatable topics can produce primary receipts without
+     // becoming discovered. Do not require a discovery flag for those
+     // topics; runGrant still enforces actual availability each time.
+     for(let run=0;run<16&&stock()<count&&(active(grant.research)||rule.repeatable===true)&&!stopRequested();run++){
       const mark=sessionActionCount(session),prior=stock();
       if(!runGrant()){rollback(mark);break;}
       collect(()=>true);
