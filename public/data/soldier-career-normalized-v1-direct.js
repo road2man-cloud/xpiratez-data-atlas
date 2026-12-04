@@ -184507,9 +184507,9 @@ export const directCareerRows = {
         "baseActions": 1605,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 63,
+            "tries": 64,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -185045,9 +185045,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_ZAN_01": {
-            "tries": 62,
+            "tries": 63,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -185959,9 +185959,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_BANDIT_GHOUL_SCI": {
-            "tries": 16,
+            "tries": 17,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -187018,9 +187018,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CAPTAINS_RANK_04": {
-            "tries": 31,
+            "tries": 32,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -187427,9 +187427,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_ERIDIAN_LEADER": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -187502,9 +187502,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GDX_053": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189535,9 +189535,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -189678,9 +189678,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -190567,9 +190567,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_YELLOW": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191215,9 +191215,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191259,9 +191259,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MARSEC_BODYGUARD": {
-            "tries": 35,
+            "tries": 36,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -191932,9 +191932,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -192019,9 +192019,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MEGAPOL_ENFORCER": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -192077,9 +192077,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_HEAVY": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -192610,9 +192610,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_NAVIGATOR": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -194733,9 +194733,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NAZI_STORMTROOPER": {
-            "tries": 29,
+            "tries": 30,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195275,9 +195275,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NAZI_SUPERSOLDIER": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195588,9 +195588,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_RAIDER_FLAME_GUARD": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195660,9 +195660,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_RAIDER_MUDDER": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195732,9 +195732,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_RAIDER_SLUDGER": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -195792,9 +195792,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_RET_COMMANDO": {
-            "tries": 47,
+            "tries": 48,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196506,9 +196506,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_RET_HYBRID_BANDIT": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "0474244e20f2fa5454f37908c237b1844c4d8ce52cc26973508aff6469d045ad",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -196813,9 +196813,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_RET_MECHTOID": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -199695,9 +199695,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SKYFORGE_BOOK": {
-            "tries": 22,
+            "tries": 23,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -200474,9 +200474,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_TECHNOCRACY_MEK_LEADER": {
-            "tries": 22,
+            "tries": 23,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -200663,9 +200663,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -200697,9 +200697,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ACADEMY_PIONEER": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -201571,9 +201571,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_CHURCH_COMMANDER": {
-            "tries": 53,
+            "tries": 54,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -204949,9 +204949,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_GUILD_COMMANDER": {
-            "tries": 48,
+            "tries": 49,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -205600,9 +205600,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_MARS_CAPSULE_PROJECT": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -207625,9 +207625,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_COMMANDER": {
-            "tries": 47,
+            "tries": 48,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -207659,9 +207659,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_MUTON_ENGINEER": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -207693,9 +207693,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_LEADER": {
-            "tries": 34,
+            "tries": 35,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -210471,9 +210471,9 @@ export const directCareerRows = {
             "affectedCount": 8
           },
           "STR_SECTOID_COMMANDER": {
-            "tries": 46,
+            "tries": 47,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -213518,9 +213518,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CYDONIA_OR_BUST": {
-            "tries": 66,
+            "tries": 67,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -214159,9 +214159,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TEC_190": {
-            "tries": 62,
+            "tries": 63,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -214607,9 +214607,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 63,
+            "tries": 64,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -216962,9 +216962,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NEWSPAPER": {
-            "tries": 28,
+            "tries": 29,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -218636,9 +218636,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_BLUE": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -218855,9 +218855,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_GREEN": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -219505,9 +219505,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_KEYCARD_RED": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -220684,9 +220684,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_TEC_177": {
-            "tries": 54,
+            "tries": 55,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -221054,9 +221054,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_183_DEP": {
-            "tries": 54,
+            "tries": 55,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -221638,9 +221638,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_MUTANT_ALLIANCE": {
-            "tries": 16,
+            "tries": 17,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -221768,9 +221768,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_CAPTAINS_RANK_05": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -224358,9 +224358,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_COMMANDER_PLUS": {
-            "tries": 60,
+            "tries": 61,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -225171,9 +225171,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_FAMILY_TIES_AURORA": {
-            "tries": 54,
+            "tries": 55,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -225634,9 +225634,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 55,
+            "tries": 56,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -227898,9 +227898,9 @@ export const directCareerRows = {
             "affectedCount": 13
           },
           "STR_CODE_GOVT_RET": {
-            "tries": 15,
+            "tries": 16,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -228314,9 +228314,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL": {
-            "tries": 31,
+            "tries": 32,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -228851,9 +228851,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MAGICAL_GIRL_CORPSE": {
-            "tries": 26,
+            "tries": 27,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -232674,9 +232674,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_DOCTOR_X_A40": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -240471,9 +240471,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DOCTOR_X_VAMPIRE": {
-            "tries": 12,
+            "tries": 13,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -241024,9 +241024,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_LOC_GDX_HOUSE_DONE": {
-            "tries": 5,
-            "lastBase": 1546,
-            "stateSignature": "a3da1228ceb7486f896dcc05525160c4b62944aca1bd69f2c645894a460e0325",
+            "tries": 6,
+            "lastBase": 1605,
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -242666,9 +242666,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_WASTELAND_SORCERESS": {
-            "tries": 22,
+            "tries": 23,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -248930,9 +248930,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "event:STR_TEC_EVENT_FIRST_CONTACT": {
-            "tries": 20,
+            "tries": 21,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -249805,9 +249805,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_SECTOID_COMMANDER": {
-            "tries": 38,
+            "tries": 39,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -258396,9 +258396,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_AQUAMAN_CORPSE": {
-            "tries": 18,
+            "tries": 19,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -267948,9 +267948,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CONTACT_RETICULANS": {
-            "tries": 12,
+            "tries": 13,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -271789,9 +271789,9 @@ export const directCareerRows = {
             "affectedCount": 89
           },
           "STR_PSI_INITIATION": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -275768,9 +275768,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "STR_CONTACT_THEBAN": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -275894,9 +275894,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_PERSON_OF_CULTURE_TRAINING": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -280486,9 +280486,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CAPTAINS_RANK_08": {
-            "tries": 16,
+            "tries": 17,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -282312,9 +282312,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_OCCULAR": {
-            "tries": 22,
+            "tries": 23,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -282396,9 +282396,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_A60": {
-            "tries": 15,
+            "tries": 16,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -284230,9 +284230,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_030": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -285389,9 +285389,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_GNOME_MUSEUM": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -285800,9 +285800,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PSI_INITIATION_PREQ": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -287563,9 +287563,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_VIP_KIDNAPPING": {
-            "tries": 16,
+            "tries": 17,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -288554,9 +288554,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_WASTELAND_PRIESTESS": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -288670,9 +288670,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GDX_065": {
-            "tries": 14,
+            "tries": 15,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -289651,9 +289651,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_DOCTOR_X_A35": {
-            "tries": 12,
+            "tries": 13,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -289919,9 +289919,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_VAMPIRE": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -290472,9 +290472,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "stock:STR_ALIEN_SURGERY": {
-            "tries": 16,
+            "tries": 17,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -290976,9 +290976,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_SADAKO_TERRORIST": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -291027,9 +291027,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DANCER_SLAVE": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -291277,9 +291277,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_DOCTOR_X_A40": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -291478,9 +291478,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GDX_064": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292664,9 +292664,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_TOMB_GUARDIAN": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292696,9 +292696,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_BUSTER_TERRORIST": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292728,9 +292728,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_SENTINEL_REMAINS": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292760,9 +292760,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_TROOPER_2": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292792,9 +292792,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DOCTOR_X_C100": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292826,9 +292826,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_CORPSE_DOCTOR_X_VAMPIRE_GEO": {
-            "tries": 8,
+            "tries": 9,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -292858,9 +292858,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_PRECISION_MANUFACTURING": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -294008,9 +294008,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -294546,9 +294546,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_CHEMISTRY": {
-            "tries": 11,
+            "tries": 12,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -296182,9 +296182,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_CODE_GOVT_RET": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -296474,9 +296474,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_CONTACT_RETICULANS_PREQ": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -296724,9 +296724,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_LONGBOW_QUIVER_TARNIAN": {
-            "tries": 3,
+            "tries": 4,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297031,9 +297031,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_TROPHY_TARGET_100_WIZ_BIZ": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297063,9 +297063,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297097,9 +297097,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "STR_CONTACT_MAGIC_SHOP": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297401,9 +297401,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_DARK_STAR": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297493,9 +297493,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_PSI_INITIATION_ACCEL": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297773,9 +297773,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "STR_WASTELAND_PRIESTESS_2": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -297805,9 +297805,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "STR_WASTELAND_PRIESTESS_3": {
-            "tries": 2,
+            "tries": 3,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -298804,9 +298804,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_WASTELAND_PRIESTESS_4": {
-            "tries": 1,
+            "tries": 2,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -298858,9 +298858,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_WITCH_CONVERSATIONS": {
-            "tries": 1,
+            "tries": 2,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -299142,9 +299142,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "STR_WIZ_001": {
-            "tries": 1,
+            "tries": 2,
             "lastBase": 1605,
-            "stateSignature": "5747e15afc1ba5c6302b8124e5159d295196b93d4e887544cdbdc826758e1a73",
+            "stateSignature": "0fb32dac97d17185780d58f35822064a13d4f9639f9df9f9f9ca0aa96daccc6e",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -299486,7 +299486,7 @@ export const directCareerRows = {
         "rootAnalysis": [
           {
             "target": "STR_WASTELAND_SORCERESS",
-            "affectedCount": 15,
+            "affectedCount": 16,
             "rootCandidates": [
               "STR_WASTELAND_SORCERESS"
             ],
@@ -299495,7 +299495,7 @@ export const directCareerRows = {
           },
           {
             "target": "STR_CAPTAINS_RANK_04",
-            "affectedCount": 13,
+            "affectedCount": 12,
             "rootCandidates": [
               "stock:STR_NEWSPAPER"
             ],
@@ -299506,7 +299506,7 @@ export const directCareerRows = {
           },
           {
             "target": "STR_CAPTAINS_RANK_05",
-            "affectedCount": 13,
+            "affectedCount": 12,
             "rootCandidates": [
               "stock:STR_NEWSPAPER"
             ],
@@ -299517,18 +299517,7 @@ export const directCareerRows = {
           },
           {
             "target": "STR_NEWSPAPER",
-            "affectedCount": 13,
-            "rootCandidates": [
-              "stock:STR_NEWSPAPER"
-            ],
-            "closedGates": [],
-            "unindexed": [
-              "STR_NEWSPAPER"
-            ]
-          },
-          {
-            "target": "STR_CAPTAINS_RANK_06",
-            "affectedCount": 10,
+            "affectedCount": 12,
             "rootCandidates": [
               "stock:STR_NEWSPAPER"
             ],
@@ -299624,6 +299613,33 @@ export const directCareerRows = {
             "closedGates": [],
             "unindexed": [
               "STR_DOCTOR_X_C100"
+            ]
+          },
+          {
+            "target": "STR_DOCTOR_X_VAMPIRE",
+            "affectedCount": 8,
+            "rootCandidates": [
+              "stock:STR_DOCTOR_X_VAMPIRE",
+              "stock:STR_CORPSE_DOCTOR_X_VAMPIRE_GEO",
+              "stock:STR_ZOMBIE_ESSENCE",
+              "stock:STR_VAMPIRE_ESSENCE",
+              "stock:STR_DOCTOR_X_C100",
+              "event:STR_LAZYASS_ZOMBIE_EXPERIMENTS",
+              "stock:STR_TROPHY_CREDIT_WIZ_BIZ",
+              "stock:STR_WIZ_128",
+              "stock:STR_ZOMBIE_SADAKO_CORPSE",
+              "stock:STR_ZOMBIE_SADAKO_TERRORIST",
+              "stock:STR_ZOMBIE_CARRIE_CORPSE",
+              "stock:STR_ZOMBIE_CARRIE_TERRORIST"
+            ],
+            "closedGates": [
+              "STR_CAPTAIN_LAZYASS"
+            ],
+            "unindexed": [
+              "STR_DOCTOR_X_C100",
+              "STR_LAZYASS_ZOMBIE_EXPERIMENTS",
+              "STR_SLAVE_X",
+              "STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES"
             ]
           }
         ],
