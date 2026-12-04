@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 1,
+  "revision": 2,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -11,12 +11,28 @@
     "replayWorkUnits": 36256,
     "complete": 0,
     "fullSpaceSize": null,
-    "alt4Actions": null,
+    "alt4Actions": 2076,
     "runId": 47393193522,
     "runStatus": "in_progress",
     "pagesRunId": 47399421499,
     "pagesStatus": "pending",
-    "note": "Stored worklist snapshot, not live coverage; certification requires existing gates."
+    "note": "Stored worklist snapshot, not live coverage; certification requires existing gates.",
+    "previousAlt4Actions": 2075,
+    "alt4Observation": {
+      "runId": 47393193522,
+      "jobId": 145251718154,
+      "distinctTargets": 100,
+      "resolvedTargets": 0,
+      "successfulExtensions": 1,
+      "sourceCandidate": "stock:STR_CONSUMER_GOODS",
+      "actualGameCertified": false
+    },
+    "lastPagesFailure": {
+      "runId": 47393696578,
+      "jobId": 145255109078,
+      "path": "data/soldier-source-catalog.json.gz",
+      "httpStatus": 404
+    }
   },
   "tasks": [
     {
@@ -57,6 +73,36 @@
       ],
       "goal": "Audit latest ALT4 artifact and existing full-table worklist; identify next independent row batches and publication evidence gaps. Read-only engine audit.",
       "acceptance": "Run ID, source SHA, checkpoint delta, candidate vs certified distinction, exact proposed next work IDs; no engine edits."
+    },
+    {
+      "id": "XPZ-A-0002",
+      "worker": "A",
+      "status": "review_pending",
+      "attempt": 1,
+      "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
+      "branch": "worker/a-0002-pages-catalog",
+      "scope": [
+        "tools/build-public-gzip.mjs",
+        ".github/workflows/pages.yml",
+        "docs/parallel-development/ledger.json"
+      ],
+      "goal": "Build and verify deployment-only source catalog gzip before browser smoke; insert exact blob into Pages tree.",
+      "acceptance": "Exact gzip roundtrip, stale/missing input rejected, published tree includes verified blob; full Pages run and live asset verification pending.",
+      "next": "Review and merge only this isolated patch, then inspect newly queued Pages run; verify published catalog HTTP 200 and full browser gate. Review B/C/D submissions without changing reserved scopes.",
+      "verifiedSourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
+      "verification": {
+        "environment": "isolated ChatGPT container, Node v22.16.0, synthetic fixture",
+        "builderBlob": "c6d93a36c684958806f7217e756a4e86a7171bbc",
+        "results": [
+          "byte-identical builder Git blob",
+          "node --check passed",
+          "gzip roundtrip 36203 -> 478 bytes (fixture only)",
+          "stale gzip rejected",
+          "missing gzip rejected",
+          "temporary git index includes exact raw and gzip blobs; decompressed published bytes equal raw"
+        ],
+        "limitations": "No complete repository/browser run in container (DNS unavailable). Actual catalog data, full Pages CI, and public asset delivery remain unverified."
+      }
     }
   ],
   "history": [
@@ -65,6 +111,22 @@
       "actor": "A",
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "notes": "A is sole writer; worker branches created at sourceBase; workers submit separate PRs and immutable attempt evidence."
+    },
+    {
+      "event": "pages-catalog-fix-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0002",
+      "attempt": 1,
+      "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
+      "notes": "Recorded actual ALT4 log observation and prior Pages 404. Changes staged in worker branch; no claim of deployment."
+    },
+    {
+      "event": "focused-tests-passed",
+      "actor": "A",
+      "taskId": "XPZ-A-0002",
+      "attempt": 1,
+      "sourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
+      "notes": "Focused builder and publication tree tests passed; full production data/browser CI pending."
     }
   ]
 }
