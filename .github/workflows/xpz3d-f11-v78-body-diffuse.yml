@@ -1,0 +1,49 @@
+name: XPZ3D F11 V78 body diffuse candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/bake-v78-body-diffuse.py'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_BODY_DIFFUSE.md'
+      - '.github/workflows/xpz3d-f11-v78-body-diffuse.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  body-diffuse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/bake-v78-body-diffuse.py
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_BODY_DIFFUSE.md
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: geometry-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-texture-input
+          run-id: 47407783074
+          github-token: ${{ github.token }}
+          path: texture-input
+      - name: Bake original garment vertex colors without remapping UVs
+        run: |
+          set -euo pipefail
+          python 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/bake-v78-body-diffuse.py' geometry-input texture-input body-diffuse
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_BODY_DIFFUSE.md' body-diffuse/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-body-diffuse
+          path: body-diffuse/
+          if-no-files-found: error
