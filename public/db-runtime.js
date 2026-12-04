@@ -141,6 +141,89 @@ function restoreMechtoidEventRoute(data,itemIndex){
   src.scriptIds=[...new Set([...src.scriptIds,...ids])];
   if(!existing)data.itemSupply[item]={...old,exists:true,eventGrants:[...grants,{event,grants:[{mode:'randomOneOf',choices:28}],scriptIds:ids}]};
 }
+// The modern-data builder stores a complete script route on item grants,
+// but historically capped the research source's scriptIds at eight.
+// Older projections can also omit some of the corresponding script rows.
+// Restore only the missing routes witnessed by the same v.o2 projection;
+// an item or an event is never awarded by this repair.
+export function restoreProjectedEventScriptRoutes(data,limit=100){
+  if(data.meta?.mod?.version!=='v.o2'||
+     data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return 0;
+  const list=x=>Array.isArray(x)?x:[];
+  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?
+    Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+  const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+  const researchSources=data.eventResearchSources||data.researchEventSources||{};
+  const candidates=new Map();
+  // Prefer the common bottlenecks in the latest ALT4 root trace.
+  const priorities=new Set(['STR_WASTELAND_SORCERESS','STR_GDX_011','STR_GDX_064',
+    'STR_WIZ_002','STR_LFS_001','STR_LFS_002','STR_DOCTOR_X',
+    'STR_DOCTOR_X_A35','STR_DOCTOR_X_A40','STR_DOCTOR_X_A60','STR_DOCTOR_X_A70',
+    'STR_DOCTOR_X_VAMPIRE','STR_NEWSPAPER','STR_SECTOID_COMMANDER','STR_MUTON_COMMANDER']);
+  for(const [research,rows] of Object.entries(researchSources)){
+    for(const source of list(rows)){
+      if(typeof source.event!=='string'||!list(source.scripts).length||
+         !Array.isArray(source.scriptIds))continue;
+      const explicitIds=new Set(list(source.scripts).map(x=>x?.script));
+      if(source.scriptIds.length!==8&&explicitIds.size===source.scriptIds.length&&
+         source.scriptIds.every(id=>explicitIds.has(id)))continue;
+      const group=candidates.get(source.event)||{event:source.event,sources:[],priority:0};
+      group.sources.push({research,source});
+      if(priorities.has(research))group.priority=1;
+      candidates.set(source.event,group);
+    }
+  }
+  const witnesses=new Map();
+  for(const [item,supply] of Object.entries(data.itemSupply||{})){
+    if(!supply?.exists)continue;
+    for(const grant of list(supply.eventGrants)){
+      const group=candidates.get(grant.event);
+      if(!group)continue;
+      if(priorities.has(item))group.priority=1;
+      if(!Array.isArray(grant.scriptRoutes)||!grant.scriptRoutes.length||
+         !Array.isArray(grant.scriptIds)||!Array.isArray(grant.grants)||!grant.grants.length)continue;
+      const routes=new Map();
+      let ok=true;
+      for(const route of grant.scriptRoutes){
+        if(typeof route?.script!=='string'||!grant.scriptIds.includes(route.script)||
+           routes.has(route.script)&&!same(routes.get(route.script),route)){ok=false;break;}
+        routes.set(route.script,route);
+      }
+      if(!ok||new Set(grant.scriptIds).size!==routes.size||grant.scriptIds.some(id=>!routes.has(id)))continue;
+      const old=witnesses.get(grant.event);
+      if(!old)witnesses.set(grant.event,{routes,conflict:false});
+      else if(old.routes.size!==routes.size||[...routes].some(([id,route])=>!same(old.routes.get(id),route)))old.conflict=true;
+    }
+  }
+  let repaired=0;
+  for(const group of [...candidates.values()].sort((a,b)=>b.priority-a.priority).slice(0,limit)){
+    const witness=witnesses.get(group.event);
+    // Full rows already present on a research source are direct witnesses.
+    // For omitted rows require a complete matching item-grant projection.
+    if(witness?.conflict)continue;
+    for(const {research,source} of group.sources){
+      if(!data.researchRules?.[research])continue;
+      const existing=new Map();
+      let ok=true;
+      for(const route of source.scripts){
+        if(typeof route?.script!=='string'||existing.has(route.script)&&!same(existing.get(route.script),route)||
+           witness&&(!witness.routes.has(route.script)||!same(witness.routes.get(route.script),route))){ok=false;break;}
+        existing.set(route.script,route);
+      }
+      const full=witness?.routes||existing;
+      if(!ok||source.scriptIds.some(id=>!full.has(id)))continue;
+      // Never replace gate contents, remove an existing script, or credit
+      // an occurrence. The common event validator still checks every gate.
+      const additional=[...full].filter(([id])=>!existing.has(id)).map(([,route])=>route);
+      const ids=[...new Set([...source.scriptIds,...full.keys()])];
+      if(!additional.length&&ids.length===source.scriptIds.length)continue;
+      source.scripts=[...source.scripts,...additional];
+      source.scriptIds=ids;
+      repaired++;
+    }
+  }
+  return repaired;
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -159,6 +242,7 @@ async function completeModernSpecimenIndex(url,data){
   if(!/(?:^|\/)soldiers-modern-index\.json(?:\?|$)/.test(url)||data?.meta?.mod?.version!=='v.o2'||!data.itemSupply)return data;
   restoreScavengingEventRoutes(data);
   restoreBlockerItemEventRoutes(data);
+  restoreProjectedEventScriptRoutes(data);
   const missing=recipes.filter(([id])=>!data.itemSupply[id]?.manufacture?.some(r=>r.id===id)&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id&&data.researchRules[id+'_PREQ']);
   const fruitIds=['STR_BOOK_OF_SERMONS','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE'];
   const missingFruit=fruitIds.filter(id=>!data.itemSupply[id]?.exists&&data.researchRules?.[id]?.needItem===true&&data.researchRules[id].neededItem===id);
