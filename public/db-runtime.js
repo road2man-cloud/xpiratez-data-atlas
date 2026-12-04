@@ -327,6 +327,8 @@ async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES',{STR_TROPHY_CREDIT_WIZ_BIZ:2000},[]],
+    // manufacture-chunks/0.json: literal 500-credit implicit trophy output.
+    ['STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD',{STR_TROPHY_CREDIT_WIZ_BIZ:500},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:3750},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_DATING_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:2000},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:600},[]],
@@ -356,6 +358,12 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_NINJA_SCROLL','STR_SPY_ON_NINJAS','random'],
     ['STR_DOCTOR_X_A60','STR_MARRY_DR_X','fixed'],
     ['STR_DOCTOR_X_C100','STR_VAMPIRIZE_DR_X','fixed'],
+    // ALT4 2064: independently witnessed v.o2 fixed output in
+    // manufacture-chunks/7.json. One live vampire, MED, research,
+    // cost 2000 -> 13 blood, 2 teeth, 1 brain. Existing checks validate
+    // every literal material, gate and coproduct before admitting a row.
+    ['STR_VAMPIRE_BLOOD','STR_VAMPIRE_DUDE_EXTRACTION','fixed'],
+    ['STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD','STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD','fixed'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_BIG_EX','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_AUSTRALASIA','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA','random'],
@@ -862,6 +870,20 @@ async function completeModernSpecimenIndex(url,data){
           for(const id of ['STR_GDX_005','STR_GDX_007','STR_GDX_064_PREQ','STR_LOC_GDX_HOUSE_DONE',
             'STR_DOCTOR_X_A40','STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE',
             'STR_DOCTOR_X_C60','STR_GDX_121','STR_CAPTAIN_LAZYASS','STR_GDX_017'])addGateResearch(id);
+          processGateFrontier();
+          // The two direct witnesses above can be absent from the older
+          // bounded reverse dependency cone. Seed only their actual literal
+          // missing gates; retain all prior repaired rows and caps.
+          gateItems.length=0;gateResearch.length=0;
+          gateItemSeen.clear();gateResearchSeen.clear();
+          for(const recipe of ['STR_VAMPIRE_DUDE_EXTRACTION','STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD']){
+            const row=rows.get(recipe),f=recipeFields(row);
+            if(!f||!Array.isArray(row.sourceFiles)||!row.sourceFiles.includes('Piratez.rul'))continue;
+            const materials=quantities(f.requiredItems??{}),requires=ids(f.requires);
+            if(!materials||requires===null||!same(ids(row.links?.requiredItems),Object.keys(materials).sort()))continue;
+            for(const id of requires)addGateResearch(id);
+            for(const id of Object.keys(materials))addGateItem(id);
+          }
           processGateFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=recipeFields(row),links=row?.links;
