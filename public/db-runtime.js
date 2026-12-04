@@ -397,6 +397,7 @@ async function completeModernSpecimenIndex(url,data){
           restoreDoctorDuelEquipmentRoutes(data,itemIndex);
           restoreDoctorDuelCaptureRoute(data,itemIndex);
           restoreDoomTowerCaptureRoutes(data,itemIndex);
+          restoreCommanderAndBogeymanCaptureRoutes(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
@@ -792,4 +793,48 @@ function restoreDoomTowerCaptureRoutes(data,itemIndex){
     }
     if(fresh.length)data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+fresh.length,sources:[...sources,...fresh]}};
   }
+}
+
+// v.o2 enemy-force-support / enemy-force-chunks 3,d: matching unit, race
+// rank and positive deployment minimum at every difficulty. The selected
+// script and race have positive weight; preserve zero race buckets.
+// A recovery is conditional on successful live capture, containment and
+// return. The source projection does not certify custom liveAlien mappings.
+// Conservatively bound each item/deployment to one receipt per campaign.
+export function restoreCommanderAndBogeymanCaptureRoutes(data,itemIndex){
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return 0;
+  const harvest='STR_ALIEN_HARVEST',sotl='STR_VESSEL_SOTL';
+  const harvestRoute=(item,race,raceWeights)=>({item,race,raceWeights,mission:harvest,deployment:sotl,row:6,rank:0,wave:7,
+    script:'guildAngryAdvance',odds:40,positive:['STR_GUILD_ANGRY'],monthWeights:[[0,20],[18,20],[30,30]]});
+  const routes=[
+    harvestRoute('STR_SECTOID_COMMANDER','STR_SECTOID',[[0,50],[8,40],[16,30],[30,20],[40,0]]),
+    harvestRoute('STR_GUILD_COMMANDER','STR_FLOATER',[[0,50],[8,40],[16,30],[30,20],[40,0]]),
+    harvestRoute('STR_CHURCH_COMMANDER','STR_SNAKEMAN',[[0,0],[8,20],[16,20],[30,20],[40,20]]),
+    {item:'STR_MUTON_COMMANDER',race:'STR_MUTON',raceWeights:[[0,100]],mission:'STR_MISSION_BROADCAST_RETALIATION',
+      deployment:'STR_VESSEL_CORVETTE',row:6,rank:0,wave:2,script:'Rank11Retaliation',odds:80,
+      positive:['STR_CAPTAINS_RANK_11'],monthWeights:[[0,100]]},
+    {item:'STR_BOGEYMAN_TERRORIST',race:'STR_DEMON',raceWeights:[[0,0],[12,15]],mission:'STR_LOC_TAVERN',
+      deployment:'STR_LOC_TAVERN',row:1,rank:5,wave:1,script:'partyTime',odds:23,
+      positive:['STR_PARTY_DRESS'],monthWeights:[[0,100]]}
+  ];
+  const weights=rows=>rows.map(([month,weight])=>({month,weight}));
+  let added=0;
+  for(const q of routes){
+    const row=itemIndex.get(q.item),rule=data.researchRules?.[q.item];
+    if(!row?.sourceFiles?.includes('Piratez_Factions.rul')||row.fields?.liveAlien===false||
+      (typeof row.fields?.liveAlien==='string'&&row.fields.liveAlien!==q.item)||
+      row.fields?.recover===false||row.fields?.fixedWeapon===true||Number(row.fields?.prisonType||0)>0||
+      !rule?.needItem||!rule.destroyItem||(rule.neededItem??q.item)!==q.item||
+      !q.positive.every(id=>data.researchRules?.[id]))continue;
+    const old=data.itemSupply[q.item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+    if(!Array.isArray(sources)||sources.some(x=>x.placement==='deploymentLiveCapture'&&x.deployment===q.deployment&&x.captureUnit===q.item))continue;
+    const source={placement:'deploymentLiveCapture',deployment:q.deployment,deploymentRow:q.row,count:1,
+      captureUnit:q.item,captureRank:q.rank,oncePerCampaign:true,
+      missionPaths:[{deployment:q.deployment,mission:q.mission,script:q.script,race:q.race,wave:q.wave,
+        executionOdds:q.odds,firstMonth:0,lastMonth:-1,monthWeights:weights(q.monthWeights),raceWeights:weights(q.raceWeights),
+        researchPositive:q.positive,researchNegative:[],itemPositive:[],itemNegative:[]}]};
+    data.itemSupply[q.item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
+    added++;
+  }
+  return added;
 }

@@ -66,7 +66,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {isAbstractFundsStep,mapSpecimenRoutes,mapSpecimenClaimKey,checkMapSpecimenAssumption} from './public/soldiers/modern/specimen-supply.js';
-          import {restoreDoctorDuelCaptureRoute} from './public/db-runtime.js';
+          import {restoreDoctorDuelCaptureRoute,restoreCommanderAndBogeymanCaptureRoutes} from './public/db-runtime.js';
           import {prioritizeDistinctRecipeGates} from './public/soldiers/modern/logical-research-route.js';
           const recipes=[
             {id:'STR_LOOTBOX_SCAVENGING_ARCTIC',requires:['STR_LOOTBOX_SCAVENGING']},
@@ -94,6 +94,29 @@ jobs:
           assert.equal(checkMapSpecimenAssumption({...captureWorld,researched:new Set()},captureStep,captureData).ok,false);
           assert.equal(checkMapSpecimenAssumption({...captureWorld,researched:new Set([challenge,done])},captureStep,captureData).ok,false);
           assert.equal(checkMapSpecimenAssumption(captureWorld,{...captureStep,mapLootEvidence:{...captureRoute.evidence,captureRank:21}},captureData).ok,false);
+          const commanders=['STR_SECTOID_COMMANDER','STR_GUILD_COMMANDER','STR_CHURCH_COMMANDER','STR_MUTON_COMMANDER','STR_BOGEYMAN_TERRORIST'];
+          const gates=['STR_GUILD_ANGRY','STR_CAPTAINS_RANK_11','STR_PARTY_DRESS'];
+          const cd={meta:captureData.meta,researchRules:Object.fromEntries([...commanders.map(id=>[id,{needItem:true,destroyItem:true}]),...gates.map(id=>[id,{}])]),itemSupply:{}};
+          const ci=new Map(commanders.map(id=>[id,{sourceFiles:['Piratez_Factions.rul'],fields:{}}]));
+          assert.equal(restoreCommanderAndBogeymanCaptureRoutes(cd,ci),5);
+          assert.equal(restoreCommanderAndBogeymanCaptureRoutes(cd,ci),0);
+          assert.equal(mapSpecimenRoutes(cd,commanders[0],1,39)[0].evidence.month,39);
+          assert.equal(mapSpecimenRoutes(cd,commanders[0],1,40).length,0);
+          assert.equal(mapSpecimenRoutes(cd,commanders[1],1,40).length,0);
+          assert.equal(mapSpecimenRoutes(cd,commanders[2],1,0)[0].evidence.month,8);
+          assert.equal(mapSpecimenRoutes(cd,commanders[4],1,0)[0].evidence.month,12);
+          const [muton]=mapSpecimenRoutes(cd,commanders[3],1,3);
+          assert.equal(muton.evidence.wave,2);
+          assert.equal(muton.evidence.deployment,'STR_VESSEL_CORVETTE');
+          const ms={type:'externalInputs',assumption:true,items:{[commanders[3]]:1},functions:[],funds:0,mapLootEvidence:muton.evidence};
+          const mw={...captureWorld,researched:new Set([gates[1]])};
+          assert.equal(checkMapSpecimenAssumption(mw,ms,cd).ok,true);
+          assert.equal(checkMapSpecimenAssumption({...mw,researched:new Set()},ms,cd).ok,false);
+          assert.equal(checkMapSpecimenAssumption(mw,{...ms,mapLootEvidence:{...muton.evidence,race:'STR_ETHEREAL_WAR'}},cd).ok,false);
+          const reject={...cd,itemSupply:{}};
+          const invalid=new Map(ci);invalid.set(commanders[0],{sourceFiles:['Piratez_Factions.rul'],fields:{liveAlien:false}});
+          assert.equal(restoreCommanderAndBogeymanCaptureRoutes(reject,invalid),4);
+          assert.equal(mapSpecimenRoutes(reject,commanders[0],1,3).length,0);
           JS
       - name: Recover unpublished ALT4 checkpoints from completed production attempts
         env:
