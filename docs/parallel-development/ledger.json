@@ -1,0 +1,70 @@
+{
+  "schema": "XPZ_COLLAB_V1",
+  "revision": 1,
+  "owner": "A",
+  "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
+  "production": {
+    "worklist": "tools/final-combination-worklist-state.json",
+    "workflow": ".github/workflows/produce-soldier-chronology.yml",
+    "snapshot": "4a2ca19c0c65fd6e64d00572b0be528ed010430b85728540469b3f364ff0ac20",
+    "registered": 9140,
+    "replayWorkUnits": 36256,
+    "complete": 0,
+    "fullSpaceSize": null,
+    "alt4Actions": null,
+    "runId": 47393193522,
+    "runStatus": "in_progress",
+    "pagesRunId": 47399421499,
+    "pagesStatus": "pending",
+    "note": "Stored worklist snapshot, not live coverage; certification requires existing gates."
+  },
+  "tasks": [
+    {
+      "id": "XPZ-B-0001",
+      "worker": "B",
+      "status": "assigned",
+      "attempt": 1,
+      "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
+      "branch": "worker/b-0001",
+      "scope": [
+        "public/soldiers/modern/specimen-supply.js"
+      ],
+      "goal": "Audit shared specimen/mission acquisition root blockers; implement only source-bound fixes and focused regression tests in worker-owned paths.",
+      "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants."
+    },
+    {
+      "id": "XPZ-C-0001",
+      "worker": "C",
+      "status": "assigned",
+      "attempt": 1,
+      "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
+      "branch": "worker/c-0001",
+      "scope": [
+        "public/soldiers/modern/logical-research-route.js"
+      ],
+      "goal": "Reduce repeat search and improve common root traversal in existing route planner.",
+      "acceptance": "Bounded benchmark before/after and equivalent valid replay; no pruning of feasible alternatives without proof."
+    },
+    {
+      "id": "XPZ-D-0001",
+      "worker": "D",
+      "status": "assigned",
+      "attempt": 1,
+      "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
+      "branch": "worker/d-0001",
+      "scope": [
+        "docs/parallel-development/evidence/D/"
+      ],
+      "goal": "Audit latest ALT4 artifact and existing full-table worklist; identify next independent row batches and publication evidence gaps. Read-only engine audit.",
+      "acceptance": "Run ID, source SHA, checkpoint delta, candidate vs certified distinction, exact proposed next work IDs; no engine edits."
+    }
+  ],
+  "history": [
+    {
+      "event": "bootstrap",
+      "actor": "A",
+      "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
+      "notes": "A is sole writer; workers submit separate PRs and immutable attempt evidence. Branch names reserved, not yet created."
+    }
+  ]
+}
