@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 4,
+  "revision": 5,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -43,7 +43,9 @@
       "checkpointArtifactId": 15877860607,
       "artifactBytes": 165541647,
       "expired": false,
-      "downloadVerified": false
+      "downloadVerified": true,
+      "isolatedRestoreVerified": true,
+      "validationRunId": 47432807436
     },
     "latestPagesFailure": {
       "runId": 47402083983,
@@ -149,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Run focused workflow integration and actual artifact 15878356215 restore tests on isolated branch; investigate Pages completion-browser timeout; retain split storage hold until verified; then review PR. Do not rerun production or deploy prematurely.",
+      "next": "Actual artifact download/isolated Git restore and 20 regression tests passed. Do not rerun 47432807436. Diagnose check-atlas-completion-browser.mjs timeout on Pages run 47402083983, verify real browser transport and full site integration on isolated branch, then prepare draft PR; split storage hold remains until acceptance gates pass. Recover artifact 15878356215 without rerunning production.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -162,6 +164,40 @@
           "pagesDispatch": true
         },
         "executionVerified": false
+      },
+      "validation": {
+        "commit": "feb7a8796d59af0f84cd4172cf6f4f8e1837899e",
+        "workflow": ".github/workflows/validate-a-0003-transport.yml",
+        "runId": 47432807436,
+        "jobId": 145390191144,
+        "status": "success",
+        "artifactId": 15878356215,
+        "originalRunId": 47393193522,
+        "zipSha256": "88f23ccb10871c4ff1180c9640fa4afd7bd798b86daaf15b40a70258331a5a3f",
+        "gzipSha256": "f09490b02a3d7daaf5a1183afb8b4c34bd0798f1dd3f9d55665561cf0adc3eab",
+        "gzipBytes": 165541461,
+        "partBytes": [
+          67108864,
+          67108864,
+          31323733
+        ],
+        "partsTree": "122d9e36238ec49af1d08b9569ffbd094825c99e",
+        "schema": "ATLAS_CAREER_NORMALIZED_V2",
+        "counts": {
+          "rows": 244,
+          "attempts": 2,
+          "carryover": 20379
+        },
+        "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "regressionTests": {
+          "pass": 20,
+          "fail": 0
+        },
+        "yamlAndShellSyntax": "success",
+        "byteIdentity": true,
+        "remotePushVerified": false,
+        "realBrowserVerified": false,
+        "publication": false
       }
     }
   ],
