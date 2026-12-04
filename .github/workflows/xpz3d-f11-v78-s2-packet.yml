@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs'
+      - 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZ3DS2CharacterR138E.h'
+      - 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZCStaticPacket.h'
+      - 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/test_xpzc_static_packet.cpp'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb'
       - '.github/workflows/xpz3d-f11-v78-s2-packet.yml'
 permissions:
@@ -19,6 +22,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZ3DS2CharacterR138E.h
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZCStaticPacket.h
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/test_xpzc_static_packet.cpp
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -29,6 +35,10 @@ jobs:
           mkdir -p f11-v78-s2-native
           node --check 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs'
           node 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb' f11-v78-s2-native/F11_V27_V78_LOD2100.xpzc f11-v78-s2-native/F11_V27_V78_LOD2100.json --v78-runtime
+      - name: Compile and exercise the native packet reader ABI
+        run: |
+          g++ -std=c++14 -Wall -Wextra -Werror 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/test_xpzc_static_packet.cpp' -o "$RUNNER_TEMP/f11-xpzc-test"
+          "$RUNNER_TEMP/f11-xpzc-test" f11-v78-s2-native/F11_V27_V78_LOD2100.xpzc | tee f11-v78-s2-native/native-reader-test.txt
       - name: Publish static native integration candidate
         uses: actions/upload-artifact@v4
         with:
