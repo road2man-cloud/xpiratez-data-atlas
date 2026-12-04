@@ -1,0 +1,73 @@
+name: XPZ3D F11 V78 DB probe handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2DbProbe.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-db-probe-20261205.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_DB_PROBE.md'
+      - '.github/workflows/xpz3d-f11-v78-db-probe-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  db-probe-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2DbProbe.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-db-probe-20261205.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_DB_PROBE.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-runtime-launch-handoff
+          run-id: 47371883370
+          github-token: ${{ github.token }}
+          path: db-probe-handoff
+      - name: Append only new DB runtime evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          base = 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          out = Path('db-probe-handoff')
+          def blob(rel):
+              return subprocess.check_output(['git','cat-file','blob','HEAD:'+base+rel])
+          report = 'reports/native-s2-db-probe-20261205.json'
+          source = 'source/XPZV78S2DbProbe.cpp'
+          evidence = json.loads(blob(report))
+          actual = hashlib.sha256(blob(source)).hexdigest()
+          if actual != evidence['source_sha256']:
+              raise SystemExit('Executed DB probe source hash mismatch')
+          if (evidence['compile_exit'], evidence['link_exit'], evidence['process_exit']) != (0,0,0):
+              raise SystemExit('DB probe failed')
+          if not evidence['db_probe_executed'] or not evidence['native_overlay_loaded_in_db_probe'] or evidence['timed_out']:
+              raise SystemExit('Missing actual DB execution evidence')
+          if evidence['verified_new_records'] != 2 or evidence['retained_base_record_samples'] != 3:
+              raise SystemExit('Unexpected record probe result')
+          if any(evidence[key] for key in ('full_runtime_smoke_executed','native_packages_written','model_inputs_used','model_inputs_transferred','native_model_created','create_skin_called','native_rendered','hosted_native_execution','binaries_published')):
+              raise SystemExit('Overstated execution scope')
+          if evidence['key_probe']['attempts'] not in range(1,101):
+              raise SystemExit('Unbounded ID probe')
+          if not evidence['observed_stdout'][-1].startswith('V78_DB_PROBE_OK'):
+              raise SystemExit('Missing runtime marker')
+          for rel in (source, report, 'S2_NATIVE_DB_PROBE.md'):
+              dest = out / Path(rel).name
+              if dest.exists():
+                  raise SystemExit('Unexpected handoff collision: '+str(dest))
+              dest.write_bytes(blob(rel))
+          print('DB_PROBE_HANDOFF_OK native_db_probe=PASS full_runtime=NOT_RUN render=NOT_RUN')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-db-probe-handoff
+          path: db-probe-handoff/
+          if-no-files-found: error

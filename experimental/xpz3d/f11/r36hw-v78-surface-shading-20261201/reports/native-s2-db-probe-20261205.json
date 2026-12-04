@@ -1,0 +1,75 @@
+{
+  "scope": "Actual isolated local native DB-only execution; in-memory overlay, no model inputs or package mount",
+  "prior_runtime_launch_run": 47371883370,
+  "prior_runtime_launch_artifact": 15860321417,
+  "prior_runtime_build_commit": "cddda5c4cde4b2ed8c3be6208ea1b4b5e7a3cf4c",
+  "source_sha256": "7f3944cdb6d0230a0ff3e9dd7a3c0d59747e397acb42fa6d2641b7eea38d0d1d",
+  "compile_exit": 0,
+  "link_exit": 0,
+  "process_exit": 0,
+  "timed_out": false,
+  "object": {
+    "name": "XPZV78S2DbProbe.obj",
+    "bytes": 174958,
+    "sha256": "ccc0ae8567b84bb920b56191fd6d1fc2203e84838f7aa2c97a2fb37a131148e6"
+  },
+  "executable": {
+    "name": "F11-V78-native-db-probe.exe",
+    "bytes": 7285248,
+    "sha256": "30ee51f983ac12d65a4f23f6632cbd2c71619abaa007ad4bc50102189216a76b"
+  },
+  "db_version": 1,
+  "base_columnar_tables": 155,
+  "overlay_columnar_tables": 2,
+  "overlay_bytes": 317,
+  "verified_new_records": 2,
+  "retained_base_record_samples": 3,
+  "key_probe": {
+    "candidate_min": 60000,
+    "candidate_max": 60099,
+    "attempts": 1,
+    "geometry_id": 60000,
+    "skeleton_id": 60000,
+    "head_diagnostic_material_id": 2,
+    "body_diagnostic_material_id": 489,
+    "scope": "Only the loaded base DB and registered base resource root; recheck in actual runtime process"
+  },
+  "diagnostic_bounds": {
+    "center": [
+      0,
+      0.00234596,
+      1.01054
+    ],
+    "size": [
+      1.728,
+      0.301789,
+      1.93144
+    ],
+    "source": "Previously successful Actions overlay-plan run 47293996713 log; rounded printed values, not full precision model bounds"
+  },
+  "base_db_mtime_unchanged": true,
+  "base_db_hash_verified": false,
+  "base_db_written": false,
+  "retained_prior_objects": true,
+  "prior_objects_recompiled": false,
+  "db_probe_executed": true,
+  "native_overlay_bytes_written_in_memory": true,
+  "native_overlay_loaded_in_db_probe": true,
+  "full_runtime_smoke_executed": false,
+  "native_packages_written": false,
+  "model_inputs_used": false,
+  "model_inputs_transferred": false,
+  "native_model_created": false,
+  "create_skin_called": false,
+  "native_rendered": false,
+  "hosted_native_execution": false,
+  "binaries_published": false,
+  "observed_stdout": [
+    "DB-STORAGE: loaded 155 columnar tables from release/Steam game.db (v1)",
+    "V78_DB_PROBE_STAGE base_db_loaded",
+    "V78_DB_PROBE_KEYS geometry=60000 skeleton=60000 head_material=2 body_material=489 candidates=1",
+    "V78_DB_PROBE_STAGE overlay_bytes_written size=317",
+    "DB-STORAGE: loaded 2 columnar tables from release/Steam game.db (v1)",
+    "V78_DB_PROBE_OK overlay_records=2 retained_base_samples=3 model_inputs=NOT_USED packages=NOT_WRITTEN render=NOT_RUN"
+  ]
+}
