@@ -67,6 +67,8 @@ jobs:
           import assert from 'node:assert/strict';
           import {isAbstractFundsStep,mapSpecimenRoutes,mapSpecimenClaimKey,checkMapSpecimenAssumption} from './public/soldiers/modern/specimen-supply.js';
           import {restoreDoctorDuelCaptureRoute,restoreCommanderAndBogeymanCaptureRoutes} from './public/db-runtime.js';
+          import {createIndexedCampaignClosure} from './public/soldiers/modern/event-chronology.js';
+          import {researchMethodIndex} from './public/research-methods-v173.js';
           import {prioritizeDistinctRecipeGates} from './public/soldiers/modern/logical-research-route.js';
           const recipes=[
             {id:'STR_LOOTBOX_SCAVENGING_ARCTIC',requires:['STR_LOOTBOX_SCAVENGING']},
@@ -117,6 +119,27 @@ jobs:
           const invalid=new Map(ci);invalid.set(commanders[0],{sourceFiles:['Piratez_Factions.rul'],fields:{liveAlien:false}});
           assert.equal(restoreCommanderAndBogeymanCaptureRoutes(reject,invalid),4);
           assert.equal(mapSpecimenRoutes(reject,commanders[0],1,3).length,0);
+          const rr={WIZ:{cost:0,needItem:true},HOST:{cost:15,dependencies:['WIZ'],lookup:'CHALLENGE'},
+            CHALLENGE:{cost:0,needItem:true},DOCTOR:{cost:1,needItem:true},GDX:{cost:0,dependencies:['DOCTOR']},
+            OTHER:{cost:1,lookup:'ALT'},ALT:{cost:0,needItem:true},
+            LOCKED:{cost:1},CYCLE_A:{cost:1,dependencies:['CYCLE_B']},CYCLE_B:{cost:1,dependencies:['CYCLE_A']}};
+          const fixture={researchRules:rr,sourceItemIds:new Set(['DOCTOR']),eventResearchSources:{WIZ:[{scripts:[{script:'hard',otherConditions:{minDifficulty:1}}]}]},
+            itemSupply:{DOCTOR:{exists:true,mapLoot:{sourceCount:1,sources:[{placement:'deploymentLiveCapture',missionPaths:[{researchPositive:['CHALLENGE']}]}]}}}};
+          const cw={researched:new Set(),disabled:new Set(['LOCKED']),items:{},otherItems:{}};
+          const closure=createIndexedCampaignClosure(fixture,researchMethodIndex(rr),{difficultyImpossible:s=>s.otherConditions?.minDifficulty>0});
+          assert.equal(closure.researchClosed(cw,'WIZ'),true);
+          assert.equal(closure.researchClosed(cw,'CHALLENGE'),true);
+          assert.equal(closure.stockClosed(cw,'DOCTOR'),true);
+          assert.equal(closure.researchClosed(cw,'GDX'),true);
+          assert.equal(closure.researchClosed(cw,'ALT'),false);
+          assert.equal(closure.researchClosed(cw,'CYCLE_A'),false);
+          closure.reset();
+          assert.equal(closure.stockClosed({...cw,items:{DOCTOR:1}},'DOCTOR'),false);
+          assert.equal(closure.researchClosed({...cw,items:{DOCTOR:1}},'GDX'),false);
+          const alternate={...fixture,eventResearchSources:{...fixture.eventResearchSources,CHALLENGE:[{scripts:[{script:'other'}]}]}};
+          assert.equal(createIndexedCampaignClosure(alternate,researchMethodIndex(rr),{difficultyImpossible:s=>s.otherConditions?.minDifficulty>0}).researchClosed(cw,'GDX'),false);
+          const incomplete={...fixture,itemSupply:{DOCTOR:{...fixture.itemSupply.DOCTOR,mapLoot:{...fixture.itemSupply.DOCTOR.mapLoot,possiblyTruncated:true}}}};
+          assert.equal(createIndexedCampaignClosure(incomplete,researchMethodIndex(rr),{difficultyImpossible:s=>s.otherConditions?.minDifficulty>0}).stockClosed(cw,'DOCTOR'),false);
           JS
       - name: Recover unpublished ALT4 checkpoints from completed production attempts
         env:
@@ -159,7 +182,7 @@ jobs:
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
           const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions,prioritizeDistinctRecipeGates}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes,mapSpecimenClaimKey,isAbstractFundsStep}=await import('./public/soldiers/modern/specimen-supply.js');
-          const {incompatibleStartEvent,incompatibleEventStart}=await import('./public/soldiers/modern/event-chronology.js');
+          const {incompatibleStartEvent,incompatibleEventStart,createIndexedCampaignClosure}=await import('./public/soldiers/modern/event-chronology.js');
           const {auditOriginCampaignContext}=await import('./public/soldiers/modern/origin-campaign-context.js');
           const {researchMethodIndex}=await import('./public/research-methods-v173.js');
           const {earliestSpecimenEventMonth}=await import('./public/soldiers/modern/specimen-event-route.js');
@@ -274,32 +297,14 @@ jobs:
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const acquisitionMethods=researchMethodIndex(data.researchRules);
-          // Only prune virtual event-awarded topics with no physical supply and
-          // no alternate grant when every indexed event has a permanently closed gate
-          // or a difficulty bound incompatible with the exact replayed history.
-          const closedVirtualMemo=new Map();
-          const closedVirtual=(w,id,trail=new Set())=>{
-            if(active(w,id)||trail.has(id))return false;
-            if(w.disabled.has(id)&&!reenablers.has(id))return true;
-            if(closedVirtualMemo.has(id))return true;
-            const r=data.researchRules[id],sample=r?.neededItem||id;
-            if(!r||reenablers.has(id))return false;
-            const next=new Set([...trail,id]),blocked=k=>closedVirtual(w,k,next);
-            const incoming=(acquisitionMethods.get(id)||[]).filter(m=>['unlock','free','free-protected','lookup'].includes(m.kind));
-            const event=(data.eventResearchSources||data.researchEventSources)?.[id]||[];
-            const mission=data.missionResearchSources?.[id]||[];
-            // Do not infer impossibility from missing item supply alone.
-            const virtual=r.cost===0&&r.needItem&&!data.itemSupply?.[sample]?.exists&&!data.sourceItemIds?.has(sample)&&!Number(w.items?.[sample]||0)&&event.length>0;
-            const routes=[];
-            if(!virtual)routes.push(r.dependencies||[]);
-            for(const m of incoming)routes.push([m.source,...(m.guard?[m.guard]:[]),...(m.kind==='unlock'?r.requires||[]:[])]);
-            for(const source of [...event,...mission])for(const script of source.scripts||[])
-              if(script.script&&script.executionOdds!==0)routes.push(difficultyImpossible(script)?null:script.researchPositive||[]);
-            const result=routes.length>0&&routes.every(g=>g===null||g.some(blocked));
-            if(result&&virtual&&routes.some(g=>g===null))difficultyExcluded.add(id);
-            if(result)closedVirtualMemo.set(id,true);
-            return result;
-          };
+          // Keep actual alternatives, but do not spend 100-target batches
+          // on a fictional laboratory route to a nonphysical lookup flag.
+          const campaignClosure=createIndexedCampaignClosure(data,acquisitionMethods,{
+            difficultyImpossible,hasReceipt:id=>(session.itemRewards?.(id)||[]).some(x=>Number(x.items?.[id])>0),
+            onDifficultyExcluded:id=>difficultyExcluded.add(id)
+          });
+          const closedVirtual=(w,id)=>campaignClosure.researchClosed(w,id);
+          const closedStock=(w,id)=>campaignClosure.stockClosed(w,id);
           const attempts={...(row.extensionReplay.cloudAttempts?.targets||{})};
           const visited=new Map(),batchTries=new Map(),resolvedTargets=new Set();
           // A ledger length is not a game-state identity. Retain failures across
@@ -421,7 +426,7 @@ jobs:
           // One explicit supply or research task can remove a blocker shared
           // by many targets. Failure text is a hint, never admission evidence.
           const blockerGroups=(w,signature)=>{
-            closedVirtualMemo.clear();
+            campaignClosure.reset();
             campaignDifficultyAudit=auditOriginCampaignContext(session.history().map(x=>x.step),data);
             const groups=new Map();
             const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
@@ -431,7 +436,7 @@ jobs:
                 if(generated(w,id)||!eventExists(w,id))return;
                 relevantEvents.add(id);
               }else if(stock){
-                if(!data.itemSupply?.[id]?.exists||Number(w.items?.[id]||0)>=count)return;
+                if(!data.itemSupply?.[id]?.exists||Number(w.items?.[id]||0)>=count||closedStock(w,id))return;
                 relevantItems.add(id);
               }else{
                 if(!data.researchRules[id]||active(w,id)||closed(id))return;
@@ -498,7 +503,7 @@ jobs:
             // Keep their parent witnesses separate from the common-blocker count.
             const propose=(parent,n,k)=>{
               if(!n.depth||groups.has(k)||goalSet.has(k))return;
-              if(n.stock&&(!data.itemSupply?.[n.id]?.exists||Number(w.items?.[n.id]||0)>=(n.count||1)))return;
+              if(n.stock&&(!data.itemSupply?.[n.id]?.exists||Number(w.items?.[n.id]||0)>=(n.count||1)||closedStock(w,n.id)))return;
               if(n.event&&(generated(w,n.id)||!eventExists(w,n.id)))return;
               if(!n.stock&&!n.event&&(!data.researchRules[n.id]||active(w,n.id)||closed(n.id)))return;
               let candidate=sourceCandidates.get(k);
@@ -770,7 +775,7 @@ jobs:
               const live=groups.get(g.key)||sourceCandidates.get(g.key);
               return live?{...live,count:Math.max(live.count||1,g.count),affected:[...new Set([...live.affected,...g.affected])]}:g;
             })
-              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock||g.event&&eventExists(initial,g.id)||!g.event&&!closedVirtual(initial,g.id)))
+              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock?!closedStock(initial,g.id):g.event?eventExists(initial,g.id):!closedVirtual(initial,g.id)))
               .sort((a,b)=>Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
                 b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
             const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
@@ -983,7 +988,7 @@ jobs:
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
-          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,campaignDifficulty:campaignDifficultyAudit?.kind==='compatible'?campaignDifficultyAudit.allowedDifficulties:null,difficultyExcludedResearch:[...difficultyExcluded].sort(),maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
+          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,campaignDifficulty:campaignDifficultyAudit?.kind==='compatible'?campaignDifficultyAudit.allowedDifficulties:null,difficultyExcludedResearch:[...difficultyExcluded].sort(),indexedClosedResearchCount:campaignClosure.excludedResearch.size,indexedClosedStock:[...campaignClosure.excludedStock].sort().slice(0,20),maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
             echo "ALT4 search stopped; any completed attempt output is retained."

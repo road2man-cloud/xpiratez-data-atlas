@@ -343,3 +343,64 @@ export function replayResearchSequence(steps,start,rules={}){
   }
   return {kind:"applied",trail,state};
 }
+
+
+// Conservative pruning of *indexed* routes in an already replayed campaign.
+// A missing index alone is not a proof of impossibility. A nonphysical
+// lookup/free/event flag must not introduce an imaginary lab route.
+// For a capture-only supply, require explicit complete route rows and a
+// closed positive research gate in every row; retain unknown/other supplies.
+export function createIndexedCampaignClosure(data,methods,{difficultyImpossible=()=>false,hasReceipt=()=>false,onDifficultyExcluded=()=>{}}={}){
+ const rules=data.researchRules||{},reenablers=new Set(Object.values(rules).flatMap(r=>arr(r.reenables)));
+ const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
+ const held=(w,id)=>Number(w.items?.[id]||0)>0||Number(w.otherItems?.[id]||0)>0;
+ const memo=new Set(),excludedResearch=new Set(),excludedStock=new Set();
+ const stockClosed=(w,id,trail=new Set())=>{
+  const key='stock:'+id;
+  if(held(w,id)||hasReceipt(id)||trail.has(key))return false;
+  if(memo.has(key))return true;
+  const s=data.itemSupply?.[id],loot=s?.mapLoot,sources=arr(loot?.sources);
+  if(!s?.exists||s.legacyPartialEventSupply||Number(s.buyCost)>0||
+     ['researchGrants','eventGrants','manufacture','randomManufacture'].some(k=>arr(s[k]).length)||
+     !sources.length||loot.possiblyTruncated||Number(loot.sourceCount)!==sources.length||
+     sources.some(x=>x.placement!=='deploymentLiveCapture'||!arr(x.missionPaths).length))return false;
+  const next=new Set([...trail,key]);
+  if(!sources.every(s=>s.missionPaths.every(p=>Array.isArray(p.researchPositive)&&p.researchPositive.some(g=>researchClosed(w,g,next)))))return false;
+  memo.add(key);excludedStock.add(id);return true;
+ };
+ const researchClosed=(w,id,trail=new Set())=>{
+  const key='research:'+id;
+  if(active(w,id)||trail.has(key))return false;
+  if(w.disabled.has(id)&&!reenablers.has(id))return true;
+  if(memo.has(key))return true;
+  const r=rules[id],sample=r?.neededItem||id;
+  if(!r||reenablers.has(id))return false;
+  const next=new Set([...trail,key]),blocked=g=>researchClosed(w,g,next);
+  const incoming=(methods.get(id)||[]).filter(m=>['unlock','free','free-protected','lookup'].includes(m.kind));
+  const event=arr((data.eventResearchSources||data.researchEventSources)?.[id]),mission=arr(data.missionResearchSources?.[id]);
+  const directAwards=incoming.some(m=>m.kind!=='unlock')||event.length>0||mission.length>0;
+  const virtual=!!r.needItem&&directAwards&&data.sourceItemIds instanceof Set&&!data.sourceItemIds.has(sample)&&
+   !data.itemSupply?.[sample]?.exists&&!held(w,sample)&&!hasReceipt(sample);
+  const labPossible=!virtual&&(!r.needItem||!stockClosed(w,sample,next));
+  const routes=[];
+  // Over-approximate genuine lab access; never exclude unknown real samples.
+  if(labPossible)routes.push(arr(r.dependencies));
+  for(const m of incoming){
+   if(m.kind==='unlock'&&!labPossible)continue;
+   routes.push([m.source,...(m.guard?[m.guard]:[]),...(m.kind==='unlock'?arr(r.requires):[])]);
+  }
+  for(const source of [...event,...mission]){
+   // An incomplete script projection is unknown, not a closed route.
+   if(!arr(source.scripts).length){routes.push([]);continue;}
+   for(const script of source.scripts){
+    if(!script.script){routes.push([]);continue;}
+    if(script.executionOdds===0)continue;
+    routes.push(difficultyImpossible(script)?null:arr(script.researchPositive));
+   }
+  }
+  if(!routes.length||!routes.every(g=>g===null||g.some(blocked)))return false;
+  if(virtual&&routes.some(g=>g===null))onDifficultyExcluded(id);
+  memo.add(key);excludedResearch.add(id);return true;
+ };
+ return {researchClosed,stockClosed,excludedResearch,excludedStock,reset(){memo.clear();excludedResearch.clear();excludedStock.clear();}};
+}
