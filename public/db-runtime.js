@@ -638,6 +638,34 @@ async function completeModernSpecimenIndex(url,data){
           for(const id of ['STR_GDX_011','STR_GDX_030','STR_GDX_010','STR_VIP_KIDNAPPING',
             'STR_GDX_044','STR_DOCTOR_X_KNIGHT_60','STR_TEC_190','STR_MARS_CAPSULE',
             'STR_ZAN_01','STR_CYDONIA_OR_BUST'])addGateResearch(id);
+          // Restore an omitted purchase route only in the current bounded
+          // blocker cone, from the same-version literal item rule. Never
+          // replace an existing price or ignore opaque/country restrictions.
+          let restoreGatePurchases=false;
+          const emptyPurchaseRestriction=v=>v==null||v===false||
+            Array.isArray(v)&&v.length===0||
+            typeof v==='object'&&v!==null&&!Array.isArray(v)&&Object.keys(v).length===0;
+          const restoreGatePurchase=item=>{
+            const row=itemIndex.get(item),f=row?.fields,old=data.itemSupply[item]||{};
+            if(!f||!Array.isArray(row.sourceFiles)||!row.sourceFiles.length||
+               !index.meta?.sourceManifestSha256||items.meta?.sourceManifestSha256!==index.meta.sourceManifestSha256||
+               !valid(f.costBuy)||old.buyCost!=null&&old.buyCost!==0||
+               f.fixedWeapon===true||!emptyPurchaseRestriction(f.requiresBuyCountry)||
+               !emptyPurchaseRestriction(f.buyRequirements)||!emptyPurchaseRestriction(old.buyRequiresCountry)||
+               !emptyPurchaseRestriction(old.buyRequirements))return;
+            const general=ids(f.requires),purchase=ids(f.requiresBuy),functions=ids(f.requiresBuyBaseFunc);
+            if(general===null||purchase===null||functions===null||
+               [...general,...purchase].some(id=>!data.researchRules[id]))return;
+            // Nonempty already projected gates must agree with the literal
+            // item rule; the replay continues checking every known gate.
+            for(const [field,value] of [['generalRequires',general],['buyRequires',purchase],['buyRequiresBaseFunc',functions]]){
+              const prior=ids(old[field]);
+              if(prior===null||prior.length&&!same(prior,value))return;
+            }
+            data.itemSupply[item]={...old,exists:true,buyCost:f.costBuy,
+              generalRequires:general,buyRequires:purchase,buyRequiresBaseFunc:functions,
+              buyRequirements:[]};
+          };
           const processGateFrontier=()=>{
           let gi=0,gr=0;
           while(gi<gateItems.length||gr<gateResearch.length){
@@ -652,7 +680,9 @@ async function completeModernSpecimenIndex(url,data){
                 for(const row of map?.[id]||[])for(const script of row.scripts||[])addScriptGates(script);
             }
             if(gi<gateItems.length){
-              const item=gateItems[gi++],old=data.itemSupply[item]||{};
+              const item=gateItems[gi++];
+              if(restoreGatePurchases)restoreGatePurchase(item);
+              const old=data.itemSupply[item]||{};
               const grants=Array.isArray(old.researchGrants)?old.researchGrants:[];
               const extra=(rewardByItem.get(item)||[]).filter(g=>!grants.some(x=>x.research===g.research));
               if(extra.length)data.itemSupply[item]={...old,exists:true,researchGrants:[...grants,...extra]};
@@ -713,6 +743,7 @@ async function completeModernSpecimenIndex(url,data){
             'STR_CHOOSE_GRAY_QUERY','STR_CHOOSE_GOLD_QUERY','STR_CHOOSE_RED_QUERY','STR_CHOOSE_GREEN_QUERY'
           ])addGateResearch(id);
           processGateFrontier();
+          restoreGatePurchases=true;
           // ALT4 2007: the latest root trace identifies these independent
           // supply cones. The preceding general pass can reach its cap before
           // vampire blood or bounty prerequisites are visited. Reuse the
