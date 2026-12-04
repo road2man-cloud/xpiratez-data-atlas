@@ -1738,6 +1738,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  }
  // The live explorer and target search consume the same laboratory candidates.
  // A real completion can requeue a discovered zero-cost protected unlocker.
+ // Lazy reverse completion graph: only actual ruleset relationships.
+ let completionPredecessors=null;
  function runCompletionTrigger(id,preferred,accept,{sourceIds=[]}={}){
   if(budget||session.current().pendingFree)return false;
   const sourceSet=new Set(sourceIds),graph=closureGraph(rules);
@@ -1772,14 +1774,56 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    if(arr(r.disables).some(x=>x===id||visiting.has(x)&&x!==src))continue;
    candidates.push({c,score:distance*20+closurePenalty(src)+3+arr(r.getOneFree).length+Object.keys(r.getOneFreeProtected||{}).length*3+arr(r.disables).length*5});
   }
-  const candidateKey=({c})=>c.kind==='event'||c.kind==='mission'?JSON.stringify([c.kind,c.id,c.source,c.script]):c.id;
+  const candidateKey=({c})=>c.kind==='prepare-trigger'?JSON.stringify(['prepare-trigger',c.id]):
+   c.kind==='event'||c.kind==='mission'?JSON.stringify([c.kind,c.id,c.source,c.script]):c.id;
+  // A currently unavailable related completion may become executable
+  // after a real dependency, specimen, or mission/event prerequisite.
+  // Previously only the current frontier and unrelated cheap labs were
+  // considered, so such completions were never attempted from this state.
+  if(!completionPredecessors){
+   completionPredecessors=new Map();
+   for(const [src,targets] of graph)for(const target of targets){
+    const incoming=completionPredecessors.get(target)||[];
+    incoming.push(src);completionPredecessors.set(target,incoming);
+   }
+  }
+  const liveSources=new Set(candidates.map(x=>x.c.id));
+  const roots=[...new Set([id,...sourceIds])],seen=new Set(roots);
+  const queue=roots.map(topic=>({topic,depth:0}));
+  const relatedUnavailable=[];
+  for(let i=0;i<queue.length&&i<128&&!stopRequested();i++){
+   const {topic,depth}=queue[i],r=rules[topic];
+   if(r&&topic!==id&&!liveSources.has(topic)&&!active(topic)&&!visiting.has(topic)&&!permanentlyClosed(topic)&&
+      !arr(r.disables).some(x=>x===id||visiting.has(x)&&x!==topic)){
+    relatedUnavailable.push({c:{kind:'prepare-trigger',id:topic},score:depth*20+supplyGateCost(topic)+closurePenalty(topic)+8});
+   }
+   if(depth>=Math.min(6,Math.max(3,Math.ceil(maxDepth/8))))continue;
+   for(const src of completionPredecessors.get(topic)||[]){
+    if(seen.size>=128||seen.has(src))continue;
+    seen.add(src);queue.push({topic:src,depth:depth+1});
+   }
+  }
+  const cap=Math.max(12,Math.min(48,maxMethods));
   candidates.sort((a,b)=>a.score-b.score||candidateKey(a).localeCompare(candidateKey(b),'en'));
-  const shortlist=candidates.slice(0,Math.max(12,Math.min(48,maxMethods))),key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(candidateKey);
+  relatedUnavailable.sort((a,b)=>a.score-b.score||candidateKey(a).localeCompare(candidateKey(b),'en'));
+  // Reserve a bounded portion of the existing shortlist for real related
+  // sources that need preparation. Preserve all currently executable
+  // candidates as alternatives in subsequent retries, not just cheap labs.
+  const prepared=relatedUnavailable.slice(0,Math.max(2,Math.min(8,Math.floor(cap/3))));
+  const shortlist=[...candidates.slice(0,cap-prepared.length),...prepared];
+  const key=choiceKey('automatic-trigger',id,preferred),alternatives=shortlist.map(candidateKey);
   for(const candidate of rankResearchChoices(shortlist,key,choiceBias,candidateKey)){
    const {c}=candidate,selected=candidateKey(candidate);
    if(!budget)probeChoice(key,selected,alternatives);
    const n=sessionActionCount(session);
-   const completed=c.kind==='event'||c.kind==='mission'?append(c.step)&&drain(preferred):manual(c.id,preferred,c.kind==='repeat');
+   let completed=false;
+   if(c.kind==='prepare-trigger'){
+    // No synthetic completion: use the same recursive acquisition planner.
+    // A collateral target can be completed even if the source itself is
+    // not discovered (e.g. a repeatable completion's side effects).
+    ensure(c.id,Math.max(1,visiting.size));
+    completed=sessionActionCount(session)>n&&!session.current().pendingFree;
+   }else completed=c.kind==='event'||c.kind==='mission'?append(c.step)&&drain(preferred):manual(c.id,preferred,c.kind==='repeat');
    if(completed&&accept())return noteChoice(key,selected,alternatives,n);
    rollback(n);if(budget)break;
   }
