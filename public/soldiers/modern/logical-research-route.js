@@ -1095,9 +1095,20 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       // selects a cheaper but non-paying discovery. Use the same bounded
       // specimen/dependency insertion points as ordinary lab acquisition.
       if(!active(source)&&!session.current().disabled.has(source)&&rule.cost>0&&hasSeed()&&!stopRequested()){
-       const methods=options(source).filter(m=>m.kind==='lab'&&m.deps.some(id=>!active(id))).slice(0,Math.min(4,maxMethods));
+       // A primary award can be blocked only by its sample or facility,
+       // even when every research dependency is already discovered. Do not
+       // discard that real lab route before trying supplies(); a subsequent
+       // generic ensure() could choose a lookup/free discovery that pays no
+       // primary item receipt. Deduplicate equivalent unmet gate sets.
+       const labMethods=new Map();
+       for(const method of options(source).filter(m=>m.kind==='lab')){
+        const missing=[...new Set(method.deps.filter(id=>!active(id)))];
+        const key=JSON.stringify(missing.slice().sort());
+        if(!labMethods.has(key))labMethods.set(key,{...method,deps:missing});
+       }
+       const methods=[...labMethods.values()].slice(0,Math.min(4,maxMethods));
        for(const method of methods){
-        const orders=researchOrderVariants(method.deps,3);
+        const orders=method.deps.length?researchOrderVariants(method.deps,3):[[]];
         for(const deps of orders){
          for(const at of [...new Set([deps.length,0,Math.floor(deps.length/2)])]){
           rollback(mark);if(!visitSupply())break;
