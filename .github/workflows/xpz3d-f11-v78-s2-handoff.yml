@@ -1,0 +1,54 @@
+name: XPZ3D F11 V78 Windows native handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Prepare-V78NativePreview.ps1'
+      - '.github/workflows/xpz3d-f11-v78-s2-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-handoff:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Prepare-V78NativePreview.ps1
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/NATIVE_S2_HANDOFF.md
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZCStaticPacket.h
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZ3DS2CharacterR138E.h
+          persist-credentials: false
+      - name: Reuse the already validated S2 packet
+        uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-lod2100-native-s2-static-packet
+          run-id: 47256098838
+          github-token: ${{ github.token }}
+          path: f11-v78-native-handoff/packet
+      - name: Assemble Windows handoff without rebuilding the model
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $script='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Prepare-V78NativePreview.ps1'
+          $tokens=$null; $errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $script).Path,[ref]$tokens,[ref]$errors)
+          if($errors.Count -gt 0){throw ($errors | Out-String)}
+          $packet='f11-v78-native-handoff/packet/F11_V27_V78_LOD2100.xpzc'
+          if((Get-FileHash $packet -Algorithm SHA256).Hash.ToLowerInvariant() -ne '38705841da41bcfd32bf6ec69f72a166a83df25466b19542dbeda9b79ea698da'){throw 'Unexpected artifact identity'}
+          Copy-Item $script f11-v78-native-handoff/
+          Copy-Item 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/NATIVE_S2_HANDOFF.md' f11-v78-native-handoff/
+          New-Item -ItemType Directory -Path f11-v78-native-handoff/native-source | Out-Null
+          Copy-Item 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZCStaticPacket.h' f11-v78-native-handoff/native-source/
+          Copy-Item 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/XPZ3DS2CharacterR138E.h' f11-v78-native-handoff/native-source/
+          @{sourceActionRun=47256098838;packetReused=$true;launcherSyntaxParsed=$true;nativeGameLaunched=$false;nativeBuildPerformed=$false;privateExeIncluded=$false} | ConvertTo-Json | Set-Content f11-v78-native-handoff/handoff-build.json -Encoding utf8
+      - name: Publish isolated Windows staging kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-windows-native-handoff
+          path: f11-v78-native-handoff/
+          if-no-files-found: error
