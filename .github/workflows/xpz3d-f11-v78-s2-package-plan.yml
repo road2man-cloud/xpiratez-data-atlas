@@ -1,0 +1,45 @@
+name: XPZ3D F11 V78 S2 package plan
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78PackagePlan.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PackageBridge.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_package_plan.cpp'
+      - '.github/workflows/xpz3d-f11-v78-s2-package-plan.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78PackagePlan.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PackageBridge.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_package_plan.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_PACKAGE_INPUT.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-resource-plan
+          run-id: 47274031811
+          github-token: ${{ github.token }}
+          path: resource-plan
+      - name: Compile new package plan without repeating resource test
+        run: |
+          set -euo pipefail
+          mkdir -p package-plan
+          g++ -std=c++14 -Wall -Wextra -Werror -Iresource-plan 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_package_plan.cpp' -o "$RUNNER_TEMP/package-plan-test"
+          "$RUNNER_TEMP/package-plan-test" | tee package-plan/package-plan-test.txt
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78PackagePlan.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PackageBridge.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_PACKAGE_INPUT.md' package-plan/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-s2-package-plan
+          path: package-plan/
+          if-no-files-found: error
