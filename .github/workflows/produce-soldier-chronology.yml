@@ -41,7 +41,7 @@ jobs:
   alt4:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     concurrency:
       group: alt4-campaign-checkpoint-producer
       cancel-in-progress: false
@@ -164,7 +164,7 @@ jobs:
           out="$RUNNER_TEMP/alt4-direct-next.js"
           # Use the existing forward engine and planner, not the independent
           # research-seed index or a second campaign simulator.
-          if ! timeout 450s node --input-type=module - "$out" <<'JS'
+          if ! timeout 840s node --input-type=module - "$out" <<'JS'
           import {readFile,writeFile,rename,readdir} from 'node:fs/promises';
           import {createHash} from 'node:crypto';
           import {resolve,sep} from 'node:path';
@@ -257,7 +257,9 @@ jobs:
           }
           // Process up to 100 distinct blockers, but retain the hard runner
           // deadline. Every successful extension is saved before another trial.
-          const maxTargets=100,maxNewResearch=100,maxBatchMs=390000,maxAppend=64,started=Date.now();
+          // Checkpoint 1874: 390s expired at 59 distinct targets, before the 100-target ceiling.
+          // Keep bounded per-target exploration and checkpoint admission unchanged.
+          const maxTargets=100,maxNewResearch=100,maxBatchMs=780000,maxAppend=64,started=Date.now();
           const baselineResearch=new Set(session.current().researched);
           const newResearchCount=w=>[...w.researched].filter(id=>!baselineResearch.has(id)).length;
           let currentRow=row,successes=0,processed=0;
