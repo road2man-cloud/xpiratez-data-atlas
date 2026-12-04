@@ -121,6 +121,7 @@ jobs:
           const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions,prioritizeDistinctRecipeGates}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes,isAbstractFundsStep}=await import('./public/soldiers/modern/specimen-supply.js');
           const {incompatibleStartEvent,incompatibleEventStart}=await import('./public/soldiers/modern/event-chronology.js');
+          const {auditOriginCampaignContext}=await import('./public/soldiers/modern/origin-campaign-context.js');
           const {researchMethodIndex}=await import('./public/research-methods-v173.js');
           const {earliestSpecimenEventMonth}=await import('./public/soldiers/modern/specimen-event-route.js');
           const {directCareerMetadata,directCareerRows}=await import('./public/data/soldier-career-normalized-v1-direct.js');
@@ -220,12 +221,23 @@ jobs:
           const sharedResearch=new Set(),relevantEvents=new Set(),eventSources=new Map();
           const generated=(w,id)=>Number(w.generatedEvents?.[id]||0)>0;
           const eventRoutes=id=>{if(!eventSources.has(id))eventSources.set(id,indexedOccurrenceRoutes(data,id));return eventSources.get(id);};
-          const eventExists=(w,id)=>!incompatibleStartEvent(w,id)&&eventRoutes(id).some(x=>x.script.executionOdds!==0&&!incompatibleEventStart(w,x.script,id));
+          // A completed event can narrow the one fixed campaign difficulty.
+          // Do not retry routes excluded by that historical constraint after
+          // unrelated inventory changes; never rewrite the existing ledger.
+          let campaignDifficultyAudit=null;
+          const difficultyExcluded=new Set();
+          const difficultyImpossible=script=>{
+            if(campaignDifficultyAudit?.kind!=='compatible')return false;
+            const c=script?.otherConditions||{},min=c.minDifficulty==null?0:Number(c.minDifficulty),max=c.maxDifficulty==null?4:Number(c.maxDifficulty);
+            return Number.isInteger(min)&&Number.isInteger(max)&&!campaignDifficultyAudit.allowedDifficulties.some(n=>n>=min&&n<=max);
+          };
+          const eventExists=(w,id)=>!incompatibleStartEvent(w,id)&&eventRoutes(id).some(x=>x.script.executionOdds!==0&&!difficultyImpossible(x.script)&&!incompatibleEventStart(w,x.script,id));
           const fixedBranchIds=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'].filter(id=>active(session.current(),id));
           const reenablers=new Set(Object.values(data.researchRules).flatMap(r=>Array.isArray(r.reenables)?r.reenables:[]));
           const acquisitionMethods=researchMethodIndex(data.researchRules);
           // Only prune virtual event-awarded topics with no physical supply and
-          // no alternate grant when every indexed event has a permanently closed gate.
+          // no alternate grant when every indexed event has a permanently closed gate
+          // or a difficulty bound incompatible with the exact replayed history.
           const closedVirtualMemo=new Map();
           const closedVirtual=(w,id,trail=new Set())=>{
             if(active(w,id)||trail.has(id))return false;
@@ -238,13 +250,14 @@ jobs:
             const event=(data.eventResearchSources||data.researchEventSources)?.[id]||[];
             const mission=data.missionResearchSources?.[id]||[];
             // Do not infer impossibility from missing item supply alone.
-            const virtual=r.cost===0&&r.needItem&&!data.itemSupply?.[sample]?.exists&&!Number(w.items?.[sample]||0)&&event.length>0;
+            const virtual=r.cost===0&&r.needItem&&!data.itemSupply?.[sample]?.exists&&!data.sourceItemIds?.has(sample)&&!Number(w.items?.[sample]||0)&&event.length>0;
             const routes=[];
             if(!virtual)routes.push(r.dependencies||[]);
             for(const m of incoming)routes.push([m.source,...(m.guard?[m.guard]:[]),...(m.kind==='unlock'?r.requires||[]:[])]);
             for(const source of [...event,...mission])for(const script of source.scripts||[])
-              if(script.script&&script.executionOdds!==0)routes.push(script.researchPositive||[]);
-            const result=routes.length>0&&routes.every(g=>g.some(blocked));
+              if(script.script&&script.executionOdds!==0)routes.push(difficultyImpossible(script)?null:script.researchPositive||[]);
+            const result=routes.length>0&&routes.every(g=>g===null||g.some(blocked));
+            if(result&&virtual&&routes.some(g=>g===null))difficultyExcluded.add(id);
             if(result)closedVirtualMemo.set(id,true);
             return result;
           };
@@ -370,6 +383,7 @@ jobs:
           // by many targets. Failure text is a hint, never admission evidence.
           const blockerGroups=(w,signature)=>{
             closedVirtualMemo.clear();
+            campaignDifficultyAudit=auditOriginCampaignContext(session.history().map(x=>x.step),data);
             const groups=new Map();
             const fixedRoles=['STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'];
             const closed=id=>w.disabled.has(id)&&(!reenablers.has(id)||fixedRoles.includes(id))||closedVirtual(w,id);
@@ -513,7 +527,7 @@ jobs:
                   for(const grant of supply.eventGrants||[]){
                     if(typeof grant.event!=='string'||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
                     const occurred=generated(w,grant.event);
-                    const routes=eventRoutes(grant.event).filter(x=>x.script?.executionOdds!==0&&(!occurred||x.script.mode==='weighted')&&!incompatibleEventStart(w,x.script,grant.event)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
+                    const routes=eventRoutes(grant.event).filter(x=>x.script?.executionOdds!==0&&!difficultyImpossible(x.script)&&(!occurred||x.script.mode==='weighted')&&!incompatibleEventStart(w,x.script,grant.event)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
                     if(occurred&&!routes.length)continue;
                     // Keep a viable alternative; never prioritise an event
                     // whose only known occurrence needs a permanently closed role.
@@ -564,7 +578,7 @@ jobs:
                 }
                 if(n.event){
                   if(incompatibleStartEvent(w,n.id)){closedGates.add(k);continue;}
-                  const routes=eventRoutes(n.id).filter(x=>x.script?.executionOdds!==0&&!incompatibleEventStart(w,x.script,n.id)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
+                  const routes=eventRoutes(n.id).filter(x=>x.script?.executionOdds!==0&&!difficultyImpossible(x.script)&&!incompatibleEventStart(w,x.script,n.id)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
                   if(!routes.length){roots.add(k);unindexed.add(n.id);continue;}
                   const before=q.length;
                   for(const {script} of routes){
@@ -609,7 +623,7 @@ jobs:
                 }
                 for(const [kind,sources] of [['event',(data.eventResearchSources||data.researchEventSources)?.[n.id]],['mission',data.missionResearchSources?.[n.id]]])
                   for(const source of sources||[])for(const script of source.scripts||[]){
-                    if(!script.script||script.executionOdds===0||kind==='mission'&&(source.reward!=='mission-success'||w.completedMissions?.has(source.deployment))||
+                    if(!script.script||script.executionOdds===0||difficultyImpossible(script)||kind==='mission'&&(source.reward!=='mission-success'||w.completedMissions?.has(source.deployment))||
                        kind==='event'&&incompatibleEventStart(w,script,source.event)||earliestSpecimenEventMonth(script,w.month||0)===null||
                        (script.researchPositive||[]).some(closed))continue;
                     for(const dep of script.researchPositive||[])research(dep);
@@ -930,7 +944,7 @@ jobs:
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
-          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
+          console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,campaignDifficulty:campaignDifficultyAudit?.kind==='compatible'?campaignDifficultyAudit.allowedDifficulties:null,difficultyExcludedResearch:[...difficultyExcluded].sort(),maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
             echo "ALT4 search stopped; any completed attempt output is retained."
