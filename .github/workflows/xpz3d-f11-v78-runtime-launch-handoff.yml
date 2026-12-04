@@ -1,0 +1,55 @@
+name: XPZ3D F11 V78 runtime launch handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Invoke-V78RuntimeSmoke.ps1'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-runtime-build-20261205.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_RUNTIME_BUILD.md'
+      - '.github/workflows/xpz3d-f11-v78-runtime-launch-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  runtime-launch-handoff:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2RuntimeSmoke.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Invoke-V78RuntimeSmoke.ps1
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-runtime-build-20261205.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_RUNTIME_BUILD.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-native-runtime-handoff
+          run-id: 47366598244
+          github-token: ${{ github.token }}
+          path: runtime-launch
+      - name: Add actual build receipt and parse new launcher
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          $out='runtime-launch'
+          $receipt=Get-Content -LiteralPath (Join-Path $base 'reports/native-s2-runtime-build-20261205.json') -Raw|ConvertFrom-Json
+          if($receipt.runtime_object_exit -ne 0 -or $receipt.runtime_link_exit -ne 0 -or -not $receipt.runtime_linked -or $receipt.runtime_executed){throw 'Invalid runtime build receipt'}
+          $env:EXPECTED_SHA=$receipt.runtime_source_sha256
+          $env:SOURCE_PATH=$base+'source/XPZV78S2RuntimeSmoke.cpp'
+          python -c "import os, subprocess, hashlib; b=subprocess.check_output(['git','cat-file','blob','HEAD:'+os.environ['SOURCE_PATH']]); assert hashlib.sha256(b).hexdigest()==os.environ['EXPECTED_SHA'], 'source hash mismatch'"
+          if($LASTEXITCODE -ne 0){throw 'Runtime source does not match actual build'}
+          Copy-Item (Join-Path $base 'source/Invoke-V78RuntimeSmoke.ps1'),(Join-Path $base 'reports/native-s2-runtime-build-20261205.json'),(Join-Path $base 'S2_NATIVE_RUNTIME_BUILD.md') $out
+          $tokens=$null;$errors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path (Join-Path $out 'Invoke-V78RuntimeSmoke.ps1')).Path,[ref]$tokens,[ref]$errors)
+          if($errors.Count){throw ($errors|Out-String)}
+          Write-Output 'RUNTIME_LAUNCH_HANDOFF_OK local_compile=PASS local_link=PASS runtime=NOT_RUN'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-runtime-launch-handoff
+          path: runtime-launch/
+          if-no-files-found: error

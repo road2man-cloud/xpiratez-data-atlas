@@ -1,0 +1,60 @@
+{
+  "scope": "Actual local Win32 MSVC object compile and isolated console link; no executable run",
+  "previous_runtime_handoff_run": 47366598244,
+  "previous_runtime_handoff_artifact": 15857221187,
+  "runtime_source_commit": "fa36bf93245996a4bc76aa97b9a7af4e5906cdad",
+  "runtime_source_sha256": "835ca3df6135d2e1e705f7a6cb92e2da1eed2a6f13c355ebf647289d0dd024fb",
+  "runtime_object_exit": 0,
+  "runtime_link_exit": 0,
+  "runtime_object": {
+    "name": "XPZV78S2RuntimeSmoke.obj",
+    "bytes": 297031,
+    "sha256": "2a923a59dc4d1f98e2fa5f8fc4497cf3fe57ab3c10fcf285bdb097aecfd041d8"
+  },
+  "runtime_executable": {
+    "name": "F11-V78-native-runtime-smoke.exe",
+    "bytes": 7323136,
+    "sha256": "27fffca58312ec127d636fb89083021a25f8957fff24444d06534fc40b9e5342"
+  },
+  "symbols": [
+    {
+      "name": "_main",
+      "address": "004289b0",
+      "object": "XPZV78S2RuntimeSmoke.obj"
+    },
+    {
+      "name": "_mainCRTStartup",
+      "address": "0094df32",
+      "object": "MSVCRT:exe_main.obj"
+    },
+    {
+      "name": "BuildV78LoadedPreviewModel",
+      "address": "0042c570",
+      "object": "XPZV78S2NativeEntry.obj"
+    },
+    {
+      "name": "BuildV78PreviewPackage",
+      "address": "0042c580",
+      "object": "XPZV78S2NativeEntry.obj"
+    },
+    {
+      "name": "BuildV78OverlayBytes",
+      "address": "004368f0",
+      "object": "NativeDBCheck.obj"
+    }
+  ],
+  "reused_prior_objects": true,
+  "prior_objects_recompiled": false,
+  "original_game_executable_replaced": false,
+  "runtime_compiled": true,
+  "runtime_linked": true,
+  "runtime_executed": false,
+  "native_packages_written": false,
+  "native_overlay_loaded": false,
+  "native_model_created": false,
+  "create_skin_called": false,
+  "native_rendered": false,
+  "hosted_native_compile": false,
+  "binaries_published": false,
+  "notes": "Only the new runtime TU was copied and compiled in an isolated local folder. The previous blocked transfer of model artifacts was not retried. No input/model artifact was transferred from the hosted handoff."
+}
