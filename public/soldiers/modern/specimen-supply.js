@@ -90,8 +90,18 @@ function deploymentRecoveryMonth(path,currentMonth,exclude){
  if(weights.some(xs=>!Array.isArray(xs)||!xs.length||xs.some(x=>!Number.isSafeInteger(x.month)||x.month<0||!Number.isFinite(x.weight)||x.weight<0)||new Set(xs.map(x=>x.month)).size!==xs.length))return null;
  const sorted=weights.map(xs=>xs.slice().sort((a,b)=>a.month-b.month));
  const start=Math.max(0,currentMonth,first);
- for(let month=start;month<=start+12&&(last<0||month<=last);month++){
-  if(sorted.every(xs=>(xs.filter(x=>x.month<=month).at(-1)?.weight||0)>0)&&!exclude(month))return month;
+ // Abstract waiting: inspect the actual weight boundaries, not each
+ // elapsed month. A positive future interval can be arbitrarily distant.
+ // Preserve the explicit lastMonth and every zero-weight bucket.
+ const boundaries=[...new Set([start,...sorted.flatMap(xs=>xs.map(x=>x.month)).filter(m=>m>start&&(last<0||m<=last))])].sort((a,b)=>a-b);
+ for(let i=0;i<boundaries.length;i++){
+  const from=boundaries[i];
+  if(last>=0&&from>last)break;
+  if(!sorted.every(xs=>(xs.filter(x=>x.month<=from).at(-1)?.weight||0)>0))continue;
+  // Bound only the already-claimed receipt probes within a positive
+  // interval, not how far in the future the interval may start.
+  const to=Math.min(from+12,boundaries[i+1]===undefined?Infinity:boundaries[i+1]-1,last<0?Infinity:last);
+  for(let month=from;month<=to;month++)if(!exclude(month))return month;
  }
  return null;
 }
