@@ -1488,14 +1488,68 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  }
  function supplies(rule,id){
   const sample=rule.needItem?(rule.neededItem||id):null;
-  if(sample&&!(Number(session.current().items[sample])>=1)){
-   acquireIndexedSample(sample,1);
+  const functions=arr(rule.requiresBaseFunc);
+  const sampleReady=()=>!sample||Number(session.current().items[sample]||0)>=1;
+  const facilitiesReady=()=>functions.every(k=>session.current().baseFunctions.has(k));
+  if(sampleReady()&&facilitiesReady())return true;
+  // Research needs both live stock and real facility capabilities, but
+  // OXCE does not impose an order on acquiring those prerequisites.
+  // A sample can unlock a provider, and a provider can unlock a recipe
+  // for the sample. Facility construction can also consume that sample.
+  const mark=sessionActionCount(session);
+  const missingSample=!sampleReady(),missingFacilities=!facilitiesReady();
+  const orders=missingSample&&missingFacilities?['facility-first','sample-first']:
+   [missingFacilities?'facility-first':'sample-first'];
+  const key=choiceKey('research-supply-gate-order',id,JSON.stringify([sample,functions,missingSample,missingFacilities]));
+  const failures=new Set();
+  const stateKey=stage=>JSON.stringify([stage,session.history().slice(mark).map(h=>h.step)]);
+  const attempt=(stage,ready,run)=>{
+   if(ready())return true;
+   if(stopRequested())return false;
+   const state=stateKey(stage);
+   if(failures.has(state))return false;
+   const ok=run()&&ready();
+   if(!ok)failures.add(state);
+   return ok;
+  };
+  const getSample=()=>attempt('sample',sampleReady,()=>acquireIndexedSample(sample,1));
+  const getFunctions=()=>attempt('facility',facilitiesReady,()=>ensureBaseFunctions(functions));
+  let fallback=null;
+  for(const order of rankResearchChoices(orders,key,choiceBias)){
+   rollback(mark);
+   if(stopRequested())break;
+   if(orders.length>1)probeChoice(key,order,orders);
+   // A failed first sample attempt does not rule out a later facility.
+   // After a construction consumes stock, check the actual new inventory.
+   if(order==='sample-first')getSample();
+   if(!getFunctions())continue;
+   if(!sampleReady())getSample();
+   if(sampleReady()&&facilitiesReady())
+    return orders.length>1?noteChoice(key,order,orders,mark):true;
+   // Retain the previous permissive witness mode, but only after every
+   // real supply ordering has failed. Never use this lane in strict mode.
+   if(!requireAcquiredSpecimens&&facilitiesReady()&&!fallback)
+    fallback={order,steps:session.history().slice(mark).map(h=>h.step)};
   }
-  if(!ensureBaseFunctions(rule.requiresBaseFunc))return false;
-  const w=session.current(),items={},functions=[];
-  if(sample&&!(Number(w.items[sample])>=1)){if(requireAcquiredSpecimens){record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);return false;}if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample)){record("표본 공급 근거 없음: "+sample);return false;}if(indexedFiniteSupply(data,sample)){record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);return false;}items[sample]=1;}
-  if(!Object.keys(items).length&&!functions.length)return true;
-  return append({type:"externalInputs",items,functions,funds:0,assumption:true,reason:"원본 필요 표본·기지 기능의 외부 확보 가정: "+id});
+  if(fallback&&!stopRequested()&&sample&&
+     (data.itemSupply?.[sample]||data.sourceItemIds?.has(sample))&&!indexedFiniteSupply(data,sample)){
+   const same=JSON.stringify(session.history().slice(mark).map(h=>h.step))===JSON.stringify(fallback.steps);
+   if(!same)rollback(mark);
+   const ready=same||fallback.steps.every(append);
+   if(ready&&facilitiesReady()){
+    if(sampleReady())return true;
+    if(append({type:"externalInputs",items:{[sample]:1},functions:[],funds:0,assumption:true,reason:"원본 필요 표본의 외부 확보 가정: "+id}))
+     return orders.length>1?noteChoice(key,fallback.order,orders,mark):true;
+   }
+  }
+  rollback(mark);
+  if(sample&&!sampleReady()){
+   if(requireAcquiredSpecimens)record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);
+   else if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample))record("표본 공급 근거 없음: "+sample);
+   else if(indexedFiniteSupply(data,sample))record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);
+   else record('실제 표본·시설 동시 충족 경로 미해결: '+sample);
+  }
+  return false;
  }
  function drain(preferred,round=0){
   const w=session.current(),t=w.pendingFree;
