@@ -5,16 +5,22 @@ export function itemOnlyEventIndex(data){
  if(cache.has(data))return cache.get(data);
  const arr=x=>Array.isArray(x)?x:[],excluded=new Set(),routes=new Map();
  const researchSources=data.eventResearchSources||data.researchEventSources||{};
- // GeoscapeEventState transfers items independently of the research draw.
- // v.o2 gold cave has exactly one research award, with no free awards.
- const cave='STR_GOLD_MYSTERIOUS_CAVE_STORAGE',topic='STR_LOOTBOX_SCAVENGING';
- const caveSources=Object.entries(researchSources).flatMap(([research,sources])=>
-  arr(sources).filter(x=>x.event===cave).map(source=>({research,source})));
- const rule=data.researchRules?.[topic],caveSource=caveSources[0];
- const settledCave=caveSources.length===1&&caveSource.research===topic&&
-  caveSource.source.resultMode==='oneRandomResearch'&&caveSource.source.choiceCount===1&&
-  rule?.repeatable===false&&Array.isArray(rule.getOneFree)&&!rule.getOneFree.length&&
-  rule.getOneFreeProtected&&Object.keys(rule.getOneFreeProtected).length===0;
+ // OXCE 8.7.1: item transfer precedes the independent research draw.
+ // Verified single-award v.o2 events: event-chunks/5.json.gz and /6.json.gz.
+ const settledSources=new Map();
+ for(const [event,topic] of [
+  ['STR_GOLD_MYSTERIOUS_CAVE_STORAGE','STR_LOOTBOX_SCAVENGING'],
+  ['STR_GDX_EVENT_MONSTER_IN_MY_BED','STR_GDX_070']
+ ]){
+  const sources=Object.entries(researchSources).flatMap(([research,rows])=>
+   arr(rows).filter(x=>x.event===event).map(source=>({research,source})));
+  const rule=data.researchRules?.[topic],entry=sources[0];
+  if(sources.length===1&&entry.research===topic&&
+     entry.source.resultMode==='oneRandomResearch'&&entry.source.choiceCount===1&&
+     rule?.repeatable===false&&Array.isArray(rule.getOneFree)&&!rule.getOneFree.length&&
+     rule.getOneFreeProtected&&Object.keys(rule.getOneFreeProtected).length===0)
+   settledSources.set(event,{topic,source:entry.source});
+ }
  for(const sources of Object.values(researchSources))
   for(const r of arr(sources))if(r?.event)excluded.add(r.event);
  for(const s of Object.values(data.itemSupply||{}))for(const g of arr(s?.eventGrants))
@@ -22,7 +28,8 @@ export function itemOnlyEventIndex(data){
  for(const [item,s] of Object.entries(data.itemSupply||{})){
   if(!s?.exists)continue;
   for(const g of arr(s.eventGrants)){
-   const settled=settledCave&&g.event===cave&&
+   const entry=settledSources.get(g.event),topic=entry?.topic;
+   const settled=!!entry&&
     (g.directResearchAwards==null||Array.isArray(g.directResearchAwards)&&g.directResearchAwards.every(id=>id===topic));
    if(typeof g.event!=='string'||!settled&&(excluded.has(g.event)||!Array.isArray(g.directResearchAwards)||g.directResearchAwards.length))continue;
    const fixed=arr(g.grants).filter(x=>['every','everyMulti'].includes(x.mode));
@@ -30,7 +37,7 @@ export function itemOnlyEventIndex(data){
    if((!fixed.length&&!random)||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<1))continue;
    const qty=fixed.reduce((n,x)=>n+x.count,0);
    if(!Number.isSafeInteger(qty)||qty>1000000)continue;
-   for(const script of settled?arr(caveSource.source.scripts):arr(g.scriptRoutes)){
+   for(const script of settled?arr(entry.source.scripts):arr(g.scriptRoutes)){
     if(typeof script?.script!=='string'||!arr(g.scriptIds).includes(script.script)||Number(script.executionOdds)===0)continue;
     const key=JSON.stringify([g.event,script.script]),old=routes.get(key);
     if(old?.conflict)continue;
