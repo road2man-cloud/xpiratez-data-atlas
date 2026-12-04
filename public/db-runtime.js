@@ -396,6 +396,7 @@ async function completeModernSpecimenIndex(url,data){
           restoreNewspaperDeploymentRoute(data,itemIndex);
           restoreDoctorDuelEquipmentRoutes(data,itemIndex);
           restoreDoctorDuelCaptureRoute(data,itemIndex);
+          restoreDoomTowerCaptureRoutes(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
@@ -679,4 +680,31 @@ export function debounce(callback,ms=100){let timer;return (...args)=>{clearTime
 export async function yieldToBrowser(){
   if(globalThis.scheduler?.yield)return scheduler.yield();
   await new Promise(resolve=>setTimeout(resolve,0));
+}
+
+
+// Verified original v.o2 Piratez_Factions.rul SHA256:
+// c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95.
+// Both Dark Tower deployments contain these four ranks at positive lowQty.
+// Conservative one receipt per item and deployment per campaign, not
+// an assertion of mission uniqueness. Preserve all original replay gates.
+function restoreDoomTowerCaptureRoutes(data,itemIndex){
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return;
+  const positive=['STR_BOUNTY_HUNTING_B_PASS','STR_CUSTOMER_WIZ_BIZ'];
+  if(!positive.every(id=>data.researchRules?.[id]))return;
+  for(const [item,rank,deploymentRow] of [['STR_DOOM_SOLDIER',5,1],['STR_DOOM_SARGE',4,2],['STR_DOOM_GUNNER',3,3],['STR_DOOM_IMP_TERRORIST',2,4]]){
+    const row=itemIndex.get(item),rule=data.researchRules?.[item];
+    if(!row?.sourceFiles?.includes('Piratez_Factions.rul')||row.fields?.liveAlien===false||row.fields?.recover===false||row.fields?.fixedWeapon===true||Number(row.fields?.prisonType||0)>0||!rule?.needItem||!rule.destroyItem||(rule.neededItem??item)!==item)continue;
+    const old=data.itemSupply[item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+    if(!Array.isArray(sources))continue;
+    const fresh=[];
+    for(const [deployment,weights] of [['STR_LOC_DARK_TOWER',[[0,100],[24,40],[40,15]]],['STR_LOC_DARK_TOWER2',[[0,0],[24,60],[40,85]]]]){
+      if(sources.some(x=>x.placement==='deploymentLiveCapture'&&x.deployment===deployment&&x.captureUnit===item))continue;
+      fresh.push({placement:'deploymentLiveCapture',deployment,deploymentRow,count:1,captureUnit:item,captureRank:rank,oncePerCampaign:true,
+        missionPaths:[{deployment,mission:deployment,script:'darkTowerExploration',race:'STR_DOOM',wave:1,executionOdds:18,firstMonth:0,lastMonth:-1,
+          monthWeights:weights.map(([month,weight])=>({month,weight})),raceWeights:[{month:0,weight:100}],
+          researchPositive:positive,researchNegative:[],itemPositive:[],itemNegative:[]}]});
+    }
+    if(fresh.length)data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+fresh.length,sources:[...sources,...fresh]}};
+  }
 }
