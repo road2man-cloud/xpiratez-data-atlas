@@ -908,12 +908,75 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      rollback(start);
      if(!visitSupply())break;
      probeChoice(key,id,ids);
-     if(!arr(r.research).every(k=>active(k)||ensure(k,depth+1)))continue;
-     if(!ensureBaseFunctions(r.requires,depth+1))continue;
-     if(session.current().baseFunctions.has(func)){ok=true;noteChoice(key,id,ids,start);break;}
-     const materials=facilityMaterials(r);
-     if(!materials||!Object.entries(materials).every(([k,n])=>Number(session.current().items[k]||0)>=n||acquireIndexedSample(k,n,depth+1)))continue;
-     if(append(facilityCapabilityStep(id,r))&&session.current().baseFunctions.has(func)){ok=true;noteChoice(key,id,ids,start);break;}
+     const materials=facilityMaterials(r),construction=r.construction;
+     if(!materials||construction?.fakeUnderwaterOnly||construction?.upgradeOnly||
+        arr(construction?.buildOverFacilities).length||
+        arr(construction?.forbiddenBaseFunc).some(k=>session.current().baseFunctions.has(k)))continue;
+     // The three real construction gates are conjunctive, not an acquisition
+     // order. A material source can unlock required research or capabilities.
+     // Preserve the original order first and explore only missing gates.
+     const hasFunction=()=>session.current().baseFunctions.has(func);
+     const researchReady=()=>arr(r.research).every(active);
+     const functionsReady=()=>arr(r.requires).every(k=>session.current().baseFunctions.has(k));
+     const materialRows=Object.entries(materials);
+     const missingMaterials=()=>materialRows.filter(([k,n])=>Number(session.current().items[k]||0)<n);
+     const materialReady=()=>!missingMaterials().length;
+     const stages=['research','functions','materials'].filter(stage=>
+      stage==='research'?!researchReady():stage==='functions'?!functionsReady():!materialReady());
+     const orders=stages.length?[...researchOrderVariants(stages,6)]:[[]];
+     const orderKey=choiceKey('facility-gate-order',func,JSON.stringify([id,stages]));
+     const orderId=order=>JSON.stringify(order),orderIds=orders.map(orderId);
+     const failedGates=new Set();
+     const getMaterials=()=>{
+      const seen=new Set();
+      for(let pass=0;pass<Math.min(16,Math.max(4,materialRows.length*3));pass++){
+       if(hasFunction()||materialReady())return true;
+       if(stopRequested())return false;
+       const w=session.current(),missing=missingMaterials();
+       const state=JSON.stringify([materialRows.map(([k])=>Number(w.items[k]||0)),
+        [...w.researched].sort(),[...w.disabled].sort(),[...w.baseFunctions].sort(),w.month,w.generatedEvents]);
+       if(seen.has(state))return false;
+       seen.add(state);
+       const materialKey=choiceKey('facility-material',func,JSON.stringify([id,missing]));
+       const materialIds=missing.map(([k])=>k);
+       let progress=false;
+       for(const [k,n] of rankResearchChoices(missing,materialKey,choiceBias,x=>x[0])){
+        if(stopRequested())break;
+        const mark=sessionActionCount(session);
+        probeChoice(materialKey,k,materialIds);
+        if(acquireIndexedSample(k,n,depth+1)&&(Number(session.current().items[k]||0)>=n||hasFunction())){
+         noteChoice(materialKey,k,materialIds,mark);progress=true;break;
+        }
+        rollback(mark);
+       }
+       if(!progress)return false;
+      }
+      return hasFunction()||materialReady();
+     };
+     for(const order of rankResearchChoices(orders,orderKey,choiceBias,orderId)){
+      rollback(start);if(!visitSupply())break;
+      probeChoice(orderKey,orderId(order),orderIds);
+      let gatesReady=true;
+      for(const stage of order){
+       if(hasFunction())break;
+       const ready=stage==='research'?researchReady:stage==='functions'?functionsReady:materialReady;
+       if(ready())continue;
+       // Do not repeat the identical failed stage at the identical prefix.
+       const state=JSON.stringify([stage,session.history().slice(start).map(x=>x.step)]);
+       if(failedGates.has(state)){gatesReady=false;break;}
+       const passed=stage==='research'?arr(r.research).every(k=>active(k)||ensure(k,depth+1)):
+        stage==='functions'?ensureBaseFunctions(r.requires,depth+1):getMaterials();
+       if(!passed&&!hasFunction()){failedGates.add(state);gatesReady=false;break;}
+      }
+      // The original replay consumes construction materials and rechecks
+      // every live gate. No new facility or stock admission is introduced.
+      if(hasFunction()||gatesReady&&researchReady()&&functionsReady()&&materialReady()&&
+         append(facilityCapabilityStep(id,r))&&hasFunction()){
+       noteChoice(orderKey,orderId(order),orderIds,start);
+       ok=true;noteChoice(key,id,ids,start);break;
+      }
+     }
+     if(ok)break;
     }
    }finally{facilityVisiting.delete(func);if(!ok)rollback(start);}
    if(!ok){record('시설 제공 경로 미해결: '+func);return false;}
