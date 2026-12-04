@@ -697,6 +697,40 @@ async function completeModernSpecimenIndex(url,data){
             'STR_CHOOSE_GRAY_QUERY','STR_CHOOSE_GOLD_QUERY','STR_CHOOSE_RED_QUERY','STR_CHOOSE_GREEN_QUERY'
           ])addGateResearch(id);
           processGateFrontier();
+          // ALT4 2007: the latest root trace identifies these independent
+          // supply cones. The preceding general pass can reach its cap before
+          // vampire blood or bounty prerequisites are visited. Reuse the
+          // existing source-matched witness validators, not a new stock grant.
+          gateItems.length=0;gateResearch.length=0;
+          gateItemSeen.clear();gateResearchSeen.clear();
+          for(const id of [
+            'STR_VAMPIRE_BLOOD','STR_VAMPIRE_BAT_TERRORIST','STR_VAMPIRE_BAT_CORPSE',
+            'STR_VAMPIRE_CORPSE','STR_VAMPIRE_DUDE','STR_VAMPIRE_GAL',
+            'STR_VAMPIRE_KNIGHT_CORPSE','STR_VAMPIRE_KNIGHT',
+            'STR_VAMPIRE_ESSENCE','STR_DOCTOR_X_A40','STR_DOCTOR_X_A60',
+            'STR_DOCTOR_X_A70','STR_DOCTOR_X_VAMPIRE','STR_CORPSE_DOCTOR_X_VAMPIRE_GEO',
+            'STR_CASINO_KUPON_1','STR_CASINO_KUPON_2','STR_CASINO_KUPON_3',
+            'STR_WIZ_128','STR_KOBOLD_HUNTRESS','STR_NARLOCK_SCEPTER','STR_SPY_PISTOL'
+          ])addGateItem(id);
+          for(const id of ['STR_VAMPIRISM','STR_VAMPIRE_BLOOD','STR_GDX_064_PREQ',
+            'STR_GDX_064','STR_GDX_067','STR_GDX_129','STR_GDX_LAB','STR_DOCTOR_X_KNIGHT_60',
+            'STR_SPACE_SURVIVAL','STR_SPACE_SURVIVAL_PREQ','STR_WIZ_128'])addGateResearch(id);
+          processGateFrontier();
+          gateItems.length=0;gateResearch.length=0;
+          gateItemSeen.clear();gateResearchSeen.clear();
+          for(const id of [
+            'STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD','STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES',
+            'STR_TROPHY_CREDIT_WIZ_BIZ','STR_TROPHY_TARGET_100_WIZ_BIZ',
+            'STR_TROPHY_TARGET_75_MUTANT_ALLIANCE','STR_TROPHY_CREDIT_MUTANT_ALLIANCE',
+            'STR_AQUAMAN_CORPSE','STR_AQUAMAN_TERRORIST','STR_CHURCH_ELITE',
+            'STR_REAPER_TERRORIST','STR_CIVILIAN_TRIBAL','STR_REAPER_CAVALRY_TERRORIST',
+            'STR_ERIDIAN_BEASTMASTER','STR_GDX_005','STR_TEC_110'
+          ])addGateItem(id);
+          for(const id of ['STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD_PREQ',
+            'STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES_PREQ','STR_CUSTOMER_WIZ_BIZ',
+            'STR_TROPHY_TARGET_100_WIZ_BIZ','STR_TROPHY_TARGET_75_MUTANT_ALLIANCE',
+            'STR_AQUAMAN_CORPSE','STR_GDX_005','STR_TEC_110','STR_TEC_190','STR_ZAN_01'])addGateResearch(id);
+          processGateFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=recipeFields(row),links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
