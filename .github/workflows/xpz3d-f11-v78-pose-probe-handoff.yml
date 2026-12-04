@@ -1,0 +1,73 @@
+name: XPZ3D F11 V78 pose probe handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PoseSource.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PoseProbe.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-pose-probe-20261205.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_POSE_PROBE.md'
+      - '.github/workflows/xpz3d-f11-v78-pose-probe-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pose-probe-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PoseSource.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PoseProbe.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-pose-probe-20261205.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_POSE_PROBE.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-package-probe-handoff
+          run-id: 47403242863
+          github-token: ${{ github.token }}
+          path: pose-probe-handoff
+      - name: Append new native pose evidence only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          base = 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          out = Path('pose-probe-handoff')
+          def blob(rel):
+              return subprocess.check_output(['git','cat-file','blob','HEAD:'+base+rel])
+          report = 'reports/native-s2-pose-probe-20261205.json'
+          evidence = json.loads(blob(report))
+          sources = ['source/XPZV78S2PoseSource.h','source/XPZV78S2PoseProbe.cpp']
+          for rel in sources:
+              if hashlib.sha256(blob(rel)).hexdigest() != evidence['source_sha256'][Path(rel).name]:
+                  raise SystemExit('Executed source mismatch: '+rel)
+          if (evidence['compile_exit'], evidence['link_exit'], evidence['process_exit']) != (0,0,0) or evidence['timed_out']:
+              raise SystemExit('Native pose probe failed')
+          if not evidence['actual_native_pose_probe_executed']:
+              raise SystemExit('Missing actual execution evidence')
+          if (evidence['bones'], evidence['frames'], evidence['native_matrices'], evidence['compact_matrices'], evidence['rejected_updates']) != (63,5,315,315,7):
+              raise SystemExit('Unexpected pose counts')
+          if any(evidence[k] for k in ('model_inputs_used','model_inputs_transferred','actual_v78_pose_tested','create_skin_called','native_rendered','hosted_native_execution','binaries_published')):
+              raise SystemExit('Overstated scope')
+          if not evidence['observed_stdout'].startswith('V78_POSE_PROBE_OK'):
+              raise SystemExit('Missing native marker')
+          for rel in sources+[report,'S2_NATIVE_POSE_PROBE.md']:
+              dest = out / Path(rel).name
+              if dest.exists():
+                  raise SystemExit('Unexpected handoff collision: '+str(dest))
+              dest.write_bytes(blob(rel))
+          print('POSE_PROBE_HANDOFF_OK native_fixture=PASS actual_v78=NOT_RUN render=NOT_RUN')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-pose-probe-handoff
+          path: pose-probe-handoff/
+          if-no-files-found: error
