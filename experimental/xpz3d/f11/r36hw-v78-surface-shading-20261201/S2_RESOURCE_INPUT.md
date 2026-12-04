@@ -31,3 +31,14 @@ record allocator and isolated package publication; register materials and
 textures; then call CreateSkin and capture an actual posed frame.
 
 No original engine files, game binaries, resources or saves are changed.
+
+## Follow-up: fail-closed resource round-trip
+The previous Actions attempt stopped at GCC -Werror=ignored-attributes for
+unique_ptr<FILE,decltype(&fclose)>. Use a named deleter instead of suppressing
+warnings. New resource-specific input checks reject incomplete triangles,
+out-of-range indices, incorrect slots, invalid attributes and dimensions.
+Before publishing staged memory, the native bridge now reads back chunks
+using CStructureSaver::READ and compares geometry, flat weights, the actual
+ConvertWeights result, bones, and bind matrices. These checks are source-only
+until compiled against the actual engine. They do not constitute a successful
+file-backed loader test, resource registration or rendered frame.
