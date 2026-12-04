@@ -141,14 +141,16 @@ async function completeModernSpecimenIndex(url,data){
   // The latest ALT4 checkpoint identifies these shared acquisition roots.
   // A material need not be a research topic to be a legitimate specimen source.
   const priorityRoots=[
-    // First unresolved specimen roots of ALT4 checkpoint 1377 (1018 research).
+    // Shared acquisition roots through ALT4 checkpoint 1441 (1060 research).
     'STR_NEWSPAPER','STR_DOCTOR_X','STR_DOCTOR_X_A70','STR_DOCTOR_X_A40',
     'STR_DOCTOR_X_A35','STR_DOCTOR_X_VAMPIRE','STR_CODE_GOVT_RET','STR_OCCULAR',
     'STR_NECROPLANE_PARTS','STR_RET_SECTOGRE','STR_OFFERING_TO_PURPLE_BLOOM','STR_MUTANT_BLESSINGS',
     ...['ARCTIC','ANTARCTICA','SIBERIA','NORTH_ATLANTIC','EUROPE','NORTH_AMERICA','SOUTH_AMERICA','NORTH_AFRICA','SOUTHERN_AFRICA','CENTRAL_ASIA','SOUTH_EAST_ASIA','AUSTRALASIA','PACIFIC'].map(region=>'STR_LOOTBOX_SCAVENGING_'+region),
     'STR_LOOTBOX_BIG','STR_TROPHY_CREDIT_GOBLIN_ZAXX','STR_GOLD_MYSTERIOUS_CAVE_STORAGE',
     'STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS','STR_GUILD_ENGINEER','STR_CHURCH_COMMANDER',
-    'STR_MUTON_COMMANDER','STR_SECTOID_COMMANDER','STR_DOCTOR_X_A60','STR_GUILD_COMMANDER'
+    'STR_MUTON_COMMANDER','STR_SECTOID_COMMANDER','STR_DOCTOR_X_A60','STR_GUILD_COMMANDER',
+    'STR_UFO_POWER_SOURCE_SMALL','STR_REBEL_BUGEYE_TRAITOR',
+    'STR_SPARTAN_CAPTAIN','STR_RET_HYBRID_BANDIT','STR_RET_PEON','STR_RET_MECHTOID'
   ];
   const missingRecipe=([item,recipe,kind])=>!data.itemSupply[item]?.[kind==='fixed'?'manufacture':'randomManufacture']?.some(r=>r.id===recipe);
   const missingRoots=rootSpecimenRecipes.filter(missingRecipe);
@@ -193,6 +195,36 @@ async function completeModernSpecimenIndex(url,data){
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
           const same=(a,b)=>a!==null&&b!==null&&JSON.stringify(a)===JSON.stringify(b);
           const materialSignature=x=>Object.entries(x||{}).sort(([a],[b])=>a.localeCompare(b));
+          // Independently indexed primary research side effects are another
+          // real supply lane. The v2 projection includes the literal
+          // spawnedItem but may omit spawnedItemCount. As in the modern
+          // index generator (minimum one), retain only the conservative
+          // one-unit lower bound unless a positive explicit count exists.
+          // No inferred spawnedItemList entries, lookup awards, or stock.
+          const rewardByItem=new Map();
+          try{
+            const response=await fetch(url.replace(/soldiers-modern-index\.json(?:\?.*)?$/,'research-v2-index.json'));
+            if(response.ok){
+              const research=await response.json(),manifest=index.meta?.sourceManifestSha256;
+              if(typeof manifest==='string'&&manifest&&items.meta?.sourceManifestSha256===manifest&&
+                 research.meta?.sourceVersion==='v.o2'&&research.meta.sourceManifestSha256===manifest&&
+                 research.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)&&Array.isArray(research.entries)){
+                for(const row of research.entries){
+                  const f=row.fields,item=f?.spawnedItem,rule=data.researchRules?.[row.id];
+                  if(typeof item!=='string'||!itemIndex.has(item)||!rule||
+                     !Array.isArray(row.sourceFiles)||!row.sourceFiles.length||
+                     !same(ids(f.requires),ids(rule.requires))||!same(ids(f.dependencies),ids(rule.dependencies))||
+                     !same(ids(f.requiresBaseFunc),ids(rule.requiresBaseFunc))||
+                     (f.needItem??false)!==!!rule.needItem||
+                     (rule.needItem&&(f.neededItem??row.id)!==(rule.neededItem??row.id)))continue;
+                  const count=f.spawnedItemCount==null?1:f.spawnedItemCount;
+                  if(!valid(count))continue;
+                  const list=rewardByItem.get(item)||[];
+                  list.push({research:row.id,count});rewardByItem.set(item,list);
+                }
+              }
+            }
+          }catch{/* Preserve independent manufacture repair if research data is unavailable. */}
           // Discover additional positive output witnesses for the bounded
           // blocker frontier and its actual material dependencies. This is
           // a supply index repair only; the existing replay still decides
@@ -232,8 +264,30 @@ async function completeModernSpecimenIndex(url,data){
             if(seen.size>=100||seen.has(material)||!itemIndex.has(material))return;
             seen.add(material);frontier.push(material);
           };
+          // Follow actual research prerequisites to their required samples.
+          // These are candidate-source discovery only, not mandatory paths
+          // or grants; the original forward replay still decides eligibility.
+          const visitedResearch=new Set();
+          const enqueueResearch=root=>{
+            const todo=[root];
+            for(let j=0;j<todo.length&&visitedResearch.size<100;j++){
+              const id=todo[j],rule=data.researchRules?.[id];
+              if(!rule||visitedResearch.has(id))continue;
+              visitedResearch.add(id);
+              if(rule.needItem)enqueue(rule.neededItem||id);
+              for(const dep of [...(ids(rule.requires)||[]),...(ids(rule.dependencies)||[])])
+                if(!visitedResearch.has(dep))todo.push(dep);
+            }
+          };
+          for(const id of ['STR_GDX_064','STR_AERODYNAMICS','STR_CYDONIA_OR_BUST','STR_MARS_CAPSULE',
+            'STR_BASIC_INTERCEPTOR','STR_TEC_190','STR_ZAN_01','STR_DOCTOR_X_KNIGHT_60'])enqueueResearch(id);
           for(let i=0;i<frontier.length;i++){
             const item=frontier[i];
+            const old=data.itemSupply[item]||{};
+            const grants=Array.isArray(old.researchGrants)?old.researchGrants:[];
+            const missingGrants=(rewardByItem.get(item)||[]).filter(g=>!grants.some(x=>x.research===g.research));
+            if(missingGrants.length)data.itemSupply[item]={...old,exists:true,researchGrants:[...grants,...missingGrants]};
+            for(const grant of [...grants,...missingGrants])enqueueResearch(grant.research);
             // Existing projected recipes can be valid even if their input
             // acquisition routes are absent. Follow only actual source-matched
             // recipe rows; never create inventory from an unresolved link.
