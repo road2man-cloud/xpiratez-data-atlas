@@ -1023,12 +1023,47 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      if(budget||visiting.has(grant.research))return false;
      const rule=rules[grant.research];if(!rule)return false;
      // A primary completion may spawn items without adding a discovery
-     // flag, or on an eligible rerun. Use the same live lab candidate.
+     // flag, or on an eligible rerun. A consumed specimen can make an
+     // otherwise repeatable source disappear from the current lab frontier.
+     // Establish its actual prerequisites and re-query that frontier,
+     // rather than treating a currently unavailable source as impossible.
      const runGrant=()=>{
-      const w=session.current(),c=forwardLabCandidates(forwardIndex,w).find(c=>c.id===grant.research);
-      if(!c)return false;
-      if(rule.needItem&&(rule.neededItem||grant.research)===item&&Number(w.items[item]||0)<1)return false;
-      return manual(grant.research,null,c.kind==='repeat');
+      const source=grant.research,mark=sessionActionCount(session);
+      const candidate=()=>forwardLabCandidates(forwardIndex,session.current()).find(c=>c.id===source);
+      const hasSeed=()=>!rule.needItem||(rule.neededItem||source)!==item||stock()>0;
+      let c=candidate();
+      if(c&&hasSeed()){
+       if(manual(source,null,c.kind==='repeat'))return true;
+       rollback(mark);
+      }
+      const repeatPossible=rule.repeatable===true||
+       active(source)&&(arr(rule.getOneFree).length||Object.keys(rule.getOneFreeProtected||{}).length);
+      if(repeatPossible&&rule.cost>0&&!arr(rule.requires).length&&hasSeed()&&!stopRequested()){
+       // Guard the source against a dependency/supply recursion. All
+       // successful actions still pass through the existing replay.
+       visiting.add(source);
+       try{
+        const ready=arr(rule.dependencies).every(id=>active(id)||ensure(id,depth+1))&&supplies(rule,source);
+        if(collectEarnedStock(item,count))return true;
+        c=ready?candidate():null;
+        if(c&&hasSeed()&&manual(source,null,c.kind==='repeat'))return true;
+       }finally{visiting.delete(source);}
+       rollback(mark);
+      }
+      // A primary research can also be awarded by a real eligible event.
+      // The shared receipt model distinguishes event completion from
+      // mere discovery, lookup or a mission-only award.
+      for(const event of forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false})){
+       if(stopRequested())break;
+       if(event.step?.type!=='eventResearch')continue;
+       const before=stock();
+       if(append(event.step)&&drain(null)){
+        collect(()=>true);
+        if(stock()>before)return true;
+       }
+       rollback(mark);
+      }
+      return false;
      };
      // A repeatable topic may still be undiscovered and have unmet gates.
      // Try its available completion, then establish its initial prerequisites.
