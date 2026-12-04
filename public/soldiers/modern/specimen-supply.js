@@ -74,7 +74,8 @@ export function indexedFiniteSupply(data,item){
 const mapKeys=['item','terrain','block','deployment','mission','script'];
 const deploymentKeys=['item','deployment','mission','script','race','wave','deploymentRow'];
 // Keep legacy recurring placement/month keys unchanged. A bounded quest
-// supplies at most one indexed equipment recovery per item per campaign.
+// supplies at most one indexed equipment recovery or capture per item per campaign.
+const deploymentPlacement=p=>p==='deploymentItemSet'||p==='deploymentLiveCapture';
 export function mapSpecimenClaimKey(e){
  return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,e?.script,e?.oncePerCampaign===true?null:e?.month]);
 }
@@ -100,15 +101,18 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
  const out=[],seen=new Set(),s=data.itemSupply?.[item];
  if(!s?.exists)return out;
  for(const source of list(s.mapLoot?.sources)){
-  if(source.placement==='deploymentItemSet'){
-   // One recoverable item from one explicitly equipped unit. Do not
-   // pretend equipment is a fixed terrain placement or credit a stack.
+  if(deploymentPlacement(source.placement)){
+   // Equipment and a live capture are distinct conditional witnesses.
+   // A live capture is limited to one identified unit in a bounded quest.
+   const capture=source.placement==='deploymentLiveCapture';
    if(source.count!==1||(!allowPartial&&count!==1)||
-      !Array.isArray(source.itemLevels)||JSON.stringify(source.itemLevels)!=='[0,1,2,3,4]'||
+      (capture?(source.oncePerCampaign!==true||source.captureUnit!==item||!Number.isSafeInteger(source.captureRank)||source.captureRank<0):
+       (!Array.isArray(source.itemLevels)||JSON.stringify(source.itemLevels)!=='[0,1,2,3,4]'))||
       !Number.isSafeInteger(source.deploymentRow)||source.deploymentRow<1)continue;
    for(const path of list(source.missionPaths)){
-    const evidence={item,placement:'deploymentItemSet',deployment:source.deployment,deploymentRow:source.deploymentRow,
-      mission:path.mission,script:path.script,race:path.race,wave:path.wave,...(source.oncePerCampaign===true?{oncePerCampaign:true}:{})};
+    const evidence={item,placement:source.placement,deployment:source.deployment,deploymentRow:source.deploymentRow,
+      mission:path.mission,script:path.script,race:path.race,wave:path.wave,...(source.oncePerCampaign===true?{oncePerCampaign:true}:{}),
+      ...(capture?{captureUnit:source.captureUnit,captureRank:source.captureRank}:{})};
     if(path.deployment!==source.deployment||!Number.isSafeInteger(path.wave)||path.wave<1||
        ['item','deployment','mission','script','race'].some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
     const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
@@ -148,8 +152,9 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
  return out.sort((a,b)=>a.evidence.month-b.evidence.month);
 }
 export function sameMapSpecimenSource(a,b){
- if(a?.placement==='deploymentItemSet'||b?.placement==='deploymentItemSet')
-  return !!a&&!!b&&a.placement===b.placement&&(a.oncePerCampaign===true)===(b.oncePerCampaign===true)&&deploymentKeys.every(k=>a[k]===b[k]);
+ if(deploymentPlacement(a?.placement)||deploymentPlacement(b?.placement))
+  return !!a&&!!b&&a.placement===b.placement&&(a.oncePerCampaign===true)===(b.oncePerCampaign===true)&&deploymentKeys.every(k=>a[k]===b[k])&&
+   (a.placement!=='deploymentLiveCapture'||(a.captureUnit===b.captureUnit&&a.captureRank===b.captureRank));
  return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){
@@ -162,6 +167,7 @@ export function checkMapSpecimenAssumption(world,step,data){
  const routes=mapSpecimenRoutes(data,e.item,count,world.month).filter(x=>sameMapSpecimenSource(x.evidence,e)&&x.evidence.month===e.month);
  const route=routes.find(x=>x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||world.otherItems!=null&&!x.itemNegative.some(has)));
  if(!route)return {ok:false,reason:'지도 표본 출처·수량·임무 연구/아이템 조건 미충족'};
+ if(e.placement==='deploymentLiveCapture')return {ok:true,notes:['색인 임무 생포: '+e.mission+' / '+e.script+' · '+e.month+'개월 · '+e.race+' / '+e.captureUnit+' 계급 '+e.captureRank,'색인상 확정 배치된 1명을 생포하고 수용 가능한 기지로 귀환한다는 조건부 가정. 기본 liveAlien 매핑을 사용하며 실제 임무 생성·생포·수용·회수 및 별도 매핑 재정의는 미검증']};
  if(e.placement==='deploymentItemSet')return {ok:true,notes:['색인 임무 장비 회수: '+e.mission+' / '+e.script+' · '+e.month+'개월 · '+e.race+' / '+e.deployment+' 편성 '+e.deploymentRow+'번', '색인 장비 1개를 회수한다는 조건부 가정. 실제 임무 생성·적 배치·전투 승리·장비 보존 및 회수는 미검증']};
  return {ok:true,notes:['색인 임무 조건: '+e.deployment+' / '+e.script+' · '+e.month+'개월 · '+e.terrain+' / '+e.block,e.placement==='randomOnBlock'?'색인 확률 배치에서 1개를 뽑아 회수한다는 조건부 가정. 실제 임무·배치·회수 미검증':'지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증']};
 }
