@@ -280,6 +280,11 @@ async function completeModernSpecimenIndex(url,data){
           // whether a recipe is reachable, including mutually exclusive gates.
           const byOutput=new Map();
           const rows=new Map(index.entries.map(row=>[row.id,row]));
+          // v.o2: these two recipes produce guaranteed mutant blessings
+          // independently of their weighted bonus draw. OXCE Production
+          // processes getProducedItems before getRandomProducedItems.
+          // Keep the fixed lower bound; do not infer or credit a random roll.
+          const mixedFixedRecipes=new Set(['STR_CIVILIAN_TRIBAL_BOUNTY','STR_LIZARDMAN_STATUE_EX']);
           const addWitness=(item,row,kind)=>{
             if(!itemIndex.has(item))return;
             const list=byOutput.get(item)||[];
@@ -304,6 +309,8 @@ async function completeModernSpecimenIndex(url,data){
               const outputs=new Set(pool.filter(([weight])=>valid(weight)).flatMap(([,out])=>Object.keys(out)));
               // Index positive net output; actual seed inventory is required by replay.
               for(const item of outputs)if(!Object.hasOwn(fixed,item)&&pool.some(([weight,out])=>valid(weight)&&valid(out[item])&&out[item]>(materials[item]||0)))addWitness(item,row,'random');
+              if(mixedFixedRecipes.has(row.id)&&f.producedItems!=null)
+                for(const item of Object.keys(fixed))if(fixed[item]>(materials[item]||0))addWitness(item,row,'fixed');
             }else{
               const implicit=f.producedItems==null;
               const outputs=implicit?(itemIndex.has(row.id)?{[row.id]:1}:null):quantities(f.producedItems);
@@ -401,7 +408,17 @@ async function completeModernSpecimenIndex(url,data){
             }else{
               const implicit=f.producedItems==null;
               const outputs=implicit?(itemIndex.has(recipe)?{[recipe]:1}:null):quantities(f.producedItems);
-              if(f.randomProducedItems!=null||!outputs||!valid(outputs[item])||outputs[item]<=(materials[item]||0)||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
+              if(!outputs||!valid(outputs[item])||outputs[item]<=(materials[item]||0)||!same(ids(links.producedItems),Object.keys(outputs).sort()))continue;
+              if(f.randomProducedItems!=null){
+                const pool=f.randomProducedItems;
+                if(!mixedFixedRecipes.has(recipe)||implicit||!Array.isArray(pool)||!pool.length||
+                   !pool.every(x=>Array.isArray(x)&&x.length===2&&Number.isSafeInteger(x[0])&&x[0]>=0&&quantities(x[1])!==null)||
+                   !valid(pool.reduce((n,x)=>n+x[0],0)))continue;
+                // Never change interpretation of a previously recorded
+                // random manufacture step for the same output and recipe.
+                if((data.itemSupply[item]?.randomManufacture||[]).some(r=>r.id===recipe)&&
+                   !(data.itemSupply[item]?.manufacture||[]).some(r=>r.id===recipe))continue;
+              }
               // A single normal manufacture credits every fixed coproduct
               // in the common replay. Reject conflicts with existing rows.
               const conflicts=Object.entries(data.itemSupply).some(([out,supply])=>(supply.manufacture||[]).some(r=>r.id===recipe&&
@@ -412,6 +429,9 @@ async function completeModernSpecimenIndex(url,data){
               for(const [out,quantity] of Object.entries(outputs)){
                 const old=data.itemSupply[out]||{};
                 if((old.manufacture||[]).some(r=>r.id===recipe))continue;
+                // A conservative fixed-only route may omit a previously
+                // indexed random output, but must never shadow that route.
+                if(f.randomProducedItems!=null&&(old.randomManufacture||[]).some(r=>r.id===recipe))continue;
                 data.itemSupply[out]={...old,exists:true,manufacture:[...(old.manufacture||[]),{...common,quantity,...(implicit?{implicit:true}:{})}]};
               }
             }
