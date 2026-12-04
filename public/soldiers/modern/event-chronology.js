@@ -398,7 +398,13 @@ export function createIndexedCampaignClosure(data,methods,{difficultyImpossible=
     routes.push(difficultyImpossible(script)?null:arr(script.researchPositive));
    }
   }
-  if(!routes.length||!routes.every(g=>g===null||g.some(blocked)))return false;
+  // A proven unavailable real specimen closes laboratory and unlock routes.
+  // With no independent award route, the research is therefore closed too.
+  if(!routes.length){
+   if(!r.needItem||virtual||labPossible||directAwards)return false;
+   memo.add(key);excludedResearch.add(id);return true;
+  }
+  if(!routes.every(g=>g===null||g.some(blocked)))return false;
   if(virtual&&routes.some(g=>g===null))onDifficultyExcluded(id);
   memo.add(key);excludedResearch.add(id);return true;
  };
