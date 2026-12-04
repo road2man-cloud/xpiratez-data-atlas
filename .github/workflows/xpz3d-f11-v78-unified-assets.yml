@@ -146,8 +146,8 @@ jobs:
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-weighted-fan.json
           if-no-files-found: error
   blender-runtime-smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -156,10 +156,44 @@ jobs:
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/blender-runtime-smoke.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Install Blender CPU renderer
+      - name: Restore verified Blender archive cache
+        id: blender-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/f11-blender/blender-4.5.16-linux-x64.tar.xz
+          key: f11-blender-official-4.5.16-linux-x64-v1
+      - name: Download and verify official Blender LTS distribution
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          set -euo pipefail
+          dir="$HOME/.cache/f11-blender"
+          mkdir -p "$dir"
+          cd "$dir"
+          archive=blender-4.5.16-linux-x64.tar.xz
+          release=https://download.blender.org/release/Blender4.5
+          curl --fail --location --retry 3 --retry-delay 5 --retry-max-time 120 --connect-timeout 20 --max-time 90 "$release/blender-4.5.16.sha256" -o checksums.sha256
+          awk -v name="$archive" '{ f=$2; sub(/^\*/, "", f); if (f==name && length($1)==64 && $1 ~ /^[a-fA-F0-9]+$/) print $1 "  " name }' checksums.sha256 > archive.sha256
+          test "$(wc -l < archive.sha256)" -eq 1
+          if ! sha256sum --check archive.sha256; then
+            rm -f "$archive" "$archive.part"
+            curl --fail --location --retry 2 --retry-delay 5 --retry-max-time 1500 --connect-timeout 20 --max-time 1200 "$release/$archive" -o "$archive.part"
+            mv "$archive.part" "$archive"
+            sha256sum --check archive.sha256
+          fi
+      - name: Cache the verified archive before render
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/f11-blender/blender-4.5.16-linux-x64.tar.xz
+          key: ${{ steps.blender-cache.outputs.cache-primary-key }}
+      - name: Extract Blender CPU renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/f11-blender"
+          tar -xJf "$HOME/.cache/f11-blender/blender-4.5.16-linux-x64.tar.xz" --strip-components=1 -C "$RUNNER_TEMP/f11-blender"
+          test -x "$RUNNER_TEMP/f11-blender/blender"
+          echo "$RUNNER_TEMP/f11-blender" >> "$GITHUB_PATH"
       - name: Check Blender Python glTF dependency
         run: |
           blender -b --factory-startup --python-exit-code 1 --python-expr 'import sys, numpy; print("Blender Python:", sys.version); print("NumPy:", numpy.__version__, numpy.__file__)'
