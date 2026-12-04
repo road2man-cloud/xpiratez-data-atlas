@@ -457,18 +457,32 @@ jobs:
                   if(purchase&&!(purchase.research||[]).some(closed))for(const dep of purchase.research)research(dep);
                   for(const grant of supply.researchGrants||[])research(grant.research);
                   for(const grant of supply.eventGrants||[]){
-                    if(typeof grant.event!=='string'||generated(w,grant.event)||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
-                    const routes=eventRoutes(grant.event).filter(x=>x.script?.executionOdds!==0&&!incompatibleEventStart(w,x.script,grant.event)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
+                    if(typeof grant.event!=='string'||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
+                    const occurred=generated(w,grant.event);
+                    const routes=eventRoutes(grant.event).filter(x=>x.script?.executionOdds!==0&&(!occurred||x.script.mode==='weighted')&&!incompatibleEventStart(w,x.script,grant.event)&&earliestSpecimenEventMonth(x.script,w.month||0)!==null);
+                    if(occurred&&!routes.length)continue;
                     // Keep a viable alternative; never prioritise an event
                     // whose only known occurrence needs a permanently closed role.
                     if(routes.length&&!routes.some(({script})=>!(script.researchPositive||[]).some(closed))){
                       for(const {script} of routes)for(const id of script.researchPositive||[])if(closed(id))closedGates.add(id);
                       continue;
                     }
-                    q.push({id:grant.event,event:true,depth:n.depth+1});
+                    // An occurred weighted event is not a fresh occurrence goal.
+                    // Trace its real gates for the stock planner instead.
+                    if(occurred){
+                      for(const {script} of routes){
+                        if((script.researchPositive||[]).some(closed))continue;
+                        for(const dep of script.researchPositive||[])research(dep);
+                        for(const id of script.itemPositive||[])if(!held(id))specimen(id);
+                      }
+                    }else q.push({id:grant.event,event:true,depth:n.depth+1});
                   }
                   const recipes=[...(supply.manufacture||[]),...indexedRandomManufactureOptions(supply,n.id,randomManufactureRules)]
-                    .filter(r=>!Object.hasOwn(r.requiredItems||{},n.id)&&!(r.requires||[]).some(closed))
+                    .filter(r=>{
+                      const seed=Number(r.requiredItems?.[n.id]||0);
+                      return !(r.requires||[]).some(closed)&&(!seed||
+                        Number(r.quantity||0)>seed&&Number(w.items?.[n.id]||0)>=seed);
+                    })
                     .sort((a,b)=>((a.requires||[]).filter(id=>!active(w,id)).length+Object.entries(a.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length)-((b.requires||[]).filter(id=>!active(w,id)).length+Object.entries(b.requiredItems||{}).filter(([id,c])=>Number(w.items?.[id]||0)<c).length));
                   // Random outcomes of the same loot-box recipe share their
                   // prerequisites. Count distinct recipes, not duplicate draws.
