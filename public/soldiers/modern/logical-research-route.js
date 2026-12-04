@@ -1959,6 +1959,15 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // exist before the completion that triggers automatic research.
    // Explore actual gate/supply ordering, never grant the research directly.
    const needsSupply=o.kind==="auto"&&(rules[id].needItem||arr(rules[id].requiresBaseFunc).length);
+   const rule=rules[id],world=session.current();
+   const sample=rule.needItem?(rule.neededItem||id):null;
+   // Ordinary laboratory access has conjunctive prerequisites too.
+   // Acquiring the actual specimen or facility first can unlock one of
+   // the nominal dependencies; insisting on every dependency first
+   // hides that valid acquisition order. Preserve the existing default
+   // and require manual() to recheck live supplies at completion.
+   const labNeedsSupply=o.kind==='lab'&&o.deps.some(dep=>!active(dep))&&
+    (sample&&Number(world.items?.[sample]||0)<1||arr(rule.requiresBaseFunc).some(k=>!world.baseFunctions.has(k)));
    const plans=orders.map(deps=>({deps,at:needsSupply?0:-1}));
    const scripted=o.kind==='event'||o.kind==='mission';
    // Establish item gates before, between or after research prerequisites.
@@ -1972,7 +1981,16 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     const alternatives=orders.slice(0,3).flatMap(deps=>[...new Set([Math.max(1,deps.length-1),deps.length,1])].filter(at=>at<=deps.length).map(at=>({deps,at})));
     plans.splice(1,0,...alternatives.slice(0,8));
    }
-   const planKey=p=>p.scriptItems?JSON.stringify(['script-items',p.deps,p.at]):needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
+   if(labNeedsSupply){
+    // Use only existing dependency orders and bounded insertion points.
+    // Do not repeat the original research-first / manual supply plan.
+    const extra=orders.slice(0,3).flatMap(deps=>[...new Set([0,1,Math.floor(deps.length/2),deps.length-1])]
+     .filter(at=>at>=0&&at<deps.length).map(at=>({deps,at,labSupply:true})));
+    plans.splice(1,0,...extra.slice(0,8));
+   }
+   const planKey=p=>p.scriptItems?JSON.stringify(['script-items',p.deps,p.at]):
+    p.labSupply?JSON.stringify(['lab-supply',p.deps,p.at]):
+    needsSupply?JSON.stringify([p.deps,p.at]):JSON.stringify(p.deps);
    const orderIds=plans.map(planKey);
    for(const plan of rankResearchChoices(plans,orderKey,choiceBias,planKey)){
     if(!budget)probeChoice(orderKey,planKey(plan),orderIds);
@@ -2006,7 +2024,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     try{
      for(const [i,dep] of deps.entries()){
       if(active(id)&&!preferred)break;
-      if(i===at&&!(plan.scriptItems?ensureScriptItems(o.script,depth,o.kind==='mission'):supplies(rules[id],id))){ok=false;break;}
+      if(i===at&&!(plan.scriptItems?ensureScriptItems(o.script,depth,o.kind==='mission'):supplies(rules[id],id))){
+       // A prerequisite completed while acquiring supplies can activate
+       // the target itself. Only accept the actual active target below.
+       if(active(id)&&!preferred)break;
+       ok=false;break;
+      }
+      if(active(id)&&!preferred)break;
       const want=["free","free-protected"].includes(o.kind)&&dep===o.source?id:null;
       if(!ensure(dep,depth+1,want)){ok=false;break;}
      }
