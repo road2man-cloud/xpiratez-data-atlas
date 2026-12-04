@@ -77,7 +77,7 @@
     {
       "id": "XPZ-A-0002",
       "worker": "A",
-      "status": "in_progress",
+      "status": "review_pending",
       "attempt": 1,
       "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
       "branch": "worker/a-0002-pages-catalog",
@@ -88,7 +88,21 @@
       ],
       "goal": "Build and verify deployment-only source catalog gzip before browser smoke; insert exact blob into Pages tree.",
       "acceptance": "Exact gzip roundtrip, stale/missing input rejected, published tree includes verified blob; full Pages run and live asset verification pending.",
-      "next": "Run focused test of builder and Git tree; review branch; integrate; verify latest Pages run. Leave B/C/D assignments unchanged."
+      "next": "Review and merge only this isolated patch, then inspect newly queued Pages run; verify published catalog HTTP 200 and full browser gate. Review B/C/D submissions without changing reserved scopes.",
+      "verifiedSourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
+      "verification": {
+        "environment": "isolated ChatGPT container, Node v22.16.0, synthetic fixture",
+        "builderBlob": "c6d93a36c684958806f7217e756a4e86a7171bbc",
+        "results": [
+          "byte-identical builder Git blob",
+          "node --check passed",
+          "gzip roundtrip 36203 -> 478 bytes (fixture only)",
+          "stale gzip rejected",
+          "missing gzip rejected",
+          "temporary git index includes exact raw and gzip blobs; decompressed published bytes equal raw"
+        ],
+        "limitations": "No complete repository/browser run in container (DNS unavailable). Actual catalog data, full Pages CI, and public asset delivery remain unverified."
+      }
     }
   ],
   "history": [
@@ -105,6 +119,14 @@
       "attempt": 1,
       "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
       "notes": "Recorded actual ALT4 log observation and prior Pages 404. Changes staged in worker branch; no claim of deployment."
+    },
+    {
+      "event": "focused-tests-passed",
+      "actor": "A",
+      "taskId": "XPZ-A-0002",
+      "attempt": 1,
+      "sourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
+      "notes": "Focused builder and publication tree tests passed; full production data/browser CI pending."
     }
   ]
 }
