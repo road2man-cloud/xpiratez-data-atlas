@@ -259,7 +259,17 @@ jobs:
           const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
           const receiptState=()=>session.history().filter(({step:s})=>['collectItemReward','research','eventResearch','eventItem','repeatResearch','freeResearch'].includes(s?.type)||s?.type==='externalInputs'&&s.mapLootEvidence).map(({step})=>step);
           const stateKey=w=>createHash('sha256').update(acquisitionVersion).update(JSON.stringify(stable({receiptEvidence:receiptState(),researched:w.researched,disabled:w.disabled,activeResearch:w.activeResearch,items:w.items,otherItems:w.otherItems,generatedEvents:w.generatedEvents,completedMissions:w.completedMissions,month:w.month,difficulty:w.difficulty,baseFunctions:w.baseFunctions,facilities:w.facilities,globalFacilities:w.globalFacilities,funds:w.funds,pendingFree:w.pendingFree,factions:w.factions,pacts:w.pacts,soldiers:w.soldiers,regions:w.regions,countries:w.countries}))).digest('hex');
-          const cascade=new Set(),resolvedSourceCandidates=new Set();
+          const cascade=new Map(),resolvedSourceCandidates=new Set();
+          // Store the actual parent demand, not just its transient frontier key.
+          const queueCascade=g=>{
+            if(!g||typeof g.id!=='string'||typeof g.key!=='string'||!Array.isArray(g.affected))return;
+            if(g.stock?g.key!=='stock:'+g.id||!data.itemSupply?.[g.id]?.exists||!Number.isSafeInteger(g.count)||g.count<1:
+               g.event?g.key!=='event:'+g.id||!indexedOccurrenceRoutes(data,g.id).length:g.key!==g.id||!data.researchRules[g.id])return;
+            const old=cascade.get(g.key);
+            if(!old&&cascade.size>=100)return;
+            cascade.set(g.key,{key:g.key,id:g.id,stock:!!g.stock,event:!!g.event,count:Math.max(old?.count||1,g.count||1),affected:[...new Set([...(old?.affected||[]),...g.affected.filter(id=>typeof id==='string')])].slice(0,100)});
+          };
+          for(const g of row.extensionReplay.cloudAttempts?.pendingCascadeTasks||[])queueCascade(g);
           let rootAnalysis=[],sourceCandidates=new Map(),cascadeAttempts=0,cascadeResearch=0,sourceCandidateAttempts=0;
           // Keep a bounded frontier of alternative source/order choices across
           // cloud batches. An unchanged checkpoint must not restart every
@@ -590,7 +600,7 @@ jobs:
             }
             // Indexed recipe quantities and repeat payout samples are carried
             // by current root tasks, not by stale failure strings or a cap of 100.
-            for(const g of [...groups.values(),...sourceCandidates.values()])if(g.stock)require(g.id,g.count||1);
+            for(const g of [...groups.values(),...sourceCandidates.values(),...cascade.values()])if(g.stock)require(g.id,g.count||1);
             return limits;
           };
           const cappedStock=w=>[...scoreStockLimits].reduce((n,[id,count])=>n+Math.min(count,Math.max(0,Number(w.items?.[id]||0))),0);
@@ -622,6 +632,7 @@ jobs:
           while(batchTries.size<maxTargets&&processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
             const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature);
             scoreStockLimits=liveStockLimits(initial,groups);
+            for(const g of cascade.values()){if(!targetSatisfied(initial,g)){if(g.event)relevantEvents.add(g.id);else if(!g.stock)sharedResearch.add(g.id);}}
             const beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
@@ -657,21 +668,28 @@ jobs:
             // every stock/event parent. A newly acquired source is precisely
             // when those parents should be tried again, but only in a changed
             // state and within the existing per-target and batch limits.
-            const pendingSet=new Set(pending);
-            const cascadeTask=[...cascade].map(k=>groups.get(k)||sourceCandidates.get(k)||(pendingSet.has(k)?researchTask(k):null))
-              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key))
+            for(const [k,g] of cascade){
+              if(targetSatisfied(initial,g))cascade.delete(k);
+              else if(g.event)relevantEvents.add(g.id);
+              else if(!g.stock)sharedResearch.add(g.id);
+            }
+            const cascadeTask=[...cascade.values()].map(g=>{
+              const live=groups.get(g.key)||sourceCandidates.get(g.key);
+              return live?{...live,count:Math.max(live.count||1,g.count),affected:[...new Set([...live.affected,...g.affected])]}:g;
+            })
+              .filter(g=>g&&!targetSatisfied(initial,g)&&!seenAt(g.key,signature)&&!exhaustedState(g.key)&&(g.stock||g.event&&eventExists(initial,g.id)||!g.event&&!closedVirtual(initial,g.id)))
               .sort((a,b)=>Number(urgent.has(b.id))-Number(urgent.has(a.id))||urgency(b)-urgency(a)||
                 b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
             const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
                 Number(b.sourceLeaf)-Number(a.sourceLeaf)||b.sourceParents.length-a.sourceParents.length||b.sourceImpact-a.sourceImpact||
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
-            const task=cascadeTask||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
+            const task=(lane!==3?cascadeTask:null)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0])||cascadeTask;
             if(!task)break;
             const target=task.id,targetKey=task.key;
             if(task.sourceCandidate)sourceCandidateAttempts++;
             visited.set(targetKey,signature);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
-            const fromCascade=cascade.delete(targetKey);if(fromCascade)cascadeAttempts++;
+            const fromCascade=cascade.has(targetKey);if(fromCascade)cascadeAttempts++;
             const previous=attempts[targetKey]||{},nextChoiceFrontiers=previous.stateSignature===signature?{...(previous.choiceFrontiers||{})}:{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
             const initialActive=[...initial.researched].filter(id=>active(initial,id));
             const rollback=(n=base)=>{while(session.actionCount()>n)session.undo();};
@@ -825,10 +843,11 @@ jobs:
               try{accepted=restoreProgress(retainedSteps);if(accepted)reason='replayed-captured-prefix-after-error';}catch{rollback();}
             }
             const targetResolved=accepted&&targetDone(session.current());
+            if(targetResolved)cascade.delete(targetKey);
             attempts[targetKey]={tries:(previous.tries||0)+1,lastBase:base,stateSignature:signature,stateTries:previous.stateSignature===signature?(previous.stateTries||0)+1:1,strictTried,mapTried,deadlineStopped,strictReason,strictErrors,reason:reason.slice(0,240),errors:[...new Set(trialErrors.filter(Boolean).map(x=>String(x).slice(0,240)))].slice(0,24),accepted,targetResolved,choiceFrontiers:targetResolved?{}:nextChoiceFrontiers,targetCount:task.count||1,taskType:task.event?'event':task.stock?'stock':'research',affectedCount:task.affected.length};
             if(!accepted){
               rollback();
-              currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts,rootAnalysis}}};
+              currentRow={...currentRow,extensionReplay:{...currentRow.extensionReplay,cloudAttempts:{baseActions:base,targets:attempts,rootAnalysis,pendingCascadeTasks:[...cascade.values()]}}};
               await save(currentRow);
               console.log(JSON.stringify({ALT4:base,target:targetKey,affectedCount:task.affected.length,status:'blocked',deadlineStopped,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),reason:attempts[targetKey].reason}));
               continue;
@@ -846,15 +865,16 @@ jobs:
             // Chain only on a newly fulfilled requirement, not every
             // previously resolved group. The parent can itself be a recipe
             // stock goal or a prerequisite event, not just research.
-            for(const g of newlyResolvedGroups)for(const id of g.affected)if(data.researchRules[id]&&!active(w,id)&&cascade.size<100)cascade.add(id);
+            for(const g of newlyResolvedGroups)for(const id of g.affected)if(data.researchRules[id]&&!active(w,id))queueCascade(researchTask(id));
             for(const c of newlyResolvedSources){
               resolvedSourceCandidates.add(c.key);
               for(const parent of c.sourceParents||[]){
                 const task=groups.get(parent)||sourceCandidates.get(parent)||(data.researchRules[parent]?researchTask(parent):null);
-                if(task&&!targetSatisfied(w,task)&&cascade.size<100)cascade.add(parent);
+                if(task&&!targetSatisfied(w,task))queueCascade(task);
               }
             }
-            for(const id of pending)if(!active(w,id)&&missing(w,id).length<missing(initial,id).length&&cascade.size<100)cascade.add(id);
+            for(const id of pending)if(!active(w,id)&&missing(w,id).length<missing(initial,id).length)queueCascade(researchTask(id));
+            for(const [k,g] of cascade)if(targetSatisfied(w,g))cascade.delete(k);
             const added=[...w.researched].filter(id=>!initial.researched.has(id)).sort();
             if(fromCascade)cascadeResearch+=added.length;
             const goalResearch=goals.map(id=>({id,active:active(w,id)}));
@@ -864,7 +884,7 @@ jobs:
             const latest={resolvedBlockerKeys:[...resolvedTargets],baseActions:base,addedActions:actions.length-base,replayedActions:actions.length,priorDiscovered:initial.researched.size,discoveredResearchCount:w.researched.size,newResearch:added,goalResearch,newExternalItemGrants:mapUnits,unbackedExternalItemGrants:0,conditionalMapRecoveries:mapRecoveries,logicalFacilityCapabilities:actions.slice(base).filter(isFacilityCapabilityStep).map(a=>({facility:a.facilityEvidence.facility,functions:a.functions})),conditionalRandomManufactures:actions.slice(base).filter(a=>a.type==='manufacture'&&a.assumeOutcome===true).map(a=>({item:a.item,recipe:a.recipe,count:a.count})),cascadeResearch,originalActiveResearchLost:closures.length,ruleClosedResearch:closures,pendingFree:false,actualGameCertified:false,finalAdmission:false,originalLedgerAdmissionVerified:false,selection:'bounded fair goal and source search; exact current ledger replay',sourceCommit:process.env.ATLAS_PRODUCTION_SOURCE||null};
             const unresolvedGoals=goalResearch.filter(x=>!x.active).map(({id})=>{const r=data.researchRules[id];return r?{id,requires:(r.requires||[]).filter(x=>!active(w,x)),dependencies:(r.dependencies||[]).filter(x=>!active(w,x)),...(r.needItem?{neededItem:r.neededItem||id,stock:Number(w.items?.[r.neededItem||id]||0)}:{})}:{id,missingRule:true};});
             const nextCheckpoint={schema:checkpoint.schema,baseCommit:process.env.ATLAS_PRODUCTION_SOURCE||null,actionCount:actions.length,origin:checkpoint.origin,sourceMetadataSha256:metadata,goalResearch,unresolvedGoals,lastDelta:history.slice(base),state:w,chronologicalHistory:history,restoreMode:'replay exact ledger with current engine; snapshot is diagnostic only',actualGameCertified:false};
-            currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts,rootAnalysis}}};
+            currentRow={...currentRow,actions,repairChanges:[...currentRow.repairChanges,...actions.slice(base).map(a=>({kind:'inserted',id:a.id||a.research||a.event||a.source||a.type,reason:'cloud-forward-replay-extension'}))],actualGameCertified:false,finalAdmission:false,completionUncertain:true,extensionReplay:{...currentRow.extensionReplay,replayedActions:actions.length,discoveredResearchCount:w.researched.size,originalActiveResearchLost:closures.length,pendingFree:false,originalLedgerAdmissionVerified:false,actualGameCertified:false,finalAdmission:false,latestForwardExtension:latest,forwardExtensionHistory:[...(currentRow.extensionReplay.forwardExtensionHistory||[]),latest],incrementalCheckpoint:nextCheckpoint,cloudAttempts:{baseActions:actions.length,targets:attempts,rootAnalysis,pendingCascadeTasks:[...cascade.values()]}}};
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
