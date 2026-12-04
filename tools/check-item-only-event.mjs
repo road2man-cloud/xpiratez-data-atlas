@@ -115,3 +115,30 @@ const secondStock=applyItemReward(weightedData,secondHistory,secondEvent.world,s
 assert.deepEqual(secondStock.world.items,{X:1,Y:1});
 assert.equal(availableItemRewards(weightedData,[...secondHistory,{step:secondReceipt.step}],secondStock.world,'X').length,0);
 console.log('PASS weighted item-only event repeat with distinct conditional receipts');
+
+// Regression for source-backed v.o2 gold cave: its sole research reward
+// may already be exhausted without suppressing independent item delivery.
+{
+ const cave='STR_GOLD_MYSTERIOUS_CAVE_STORAGE',topic='STR_LOOTBOX_SCAVENGING',gold='STR_CAPTAIN_GOLD',script='STR_CAPTAIN_GOLD_EVENTS_1',box='STR_LOOTBOX_SCAVENGING_EUROPE';
+ const rule={repeatable:false,getOneFree:[],getOneFreeProtected:{}};
+ const source={event:cave,resultMode:'oneRandomResearch',choiceCount:1,scripts:[{script,mode:'weighted',monthWeights:[{month:0,weight:100,totalWeight:995}],executionOdds:15,researchPositive:[gold]}]};
+ const data={researchRules:{[topic]:rule},eventResearchSources:{[topic]:[source]},itemSupply:{[box]:{exists:true,eventGrants:[{event:cave,scriptIds:[script],grants:[{mode:'randomOneOf',choices:49}]}]}}};
+ const step={type:'eventItem',event:cave,script,assumeOutcome:true};
+ const world={...w,researched:new Set([gold,topic]),disabled:new Set()};
+ assert(!applyItemOnlyEvent({...world,researched:new Set([gold])},step,data).ok);
+ assert(!applyItemOnlyEvent({...world,researched:new Set([topic])},step,data).ok);
+ assert(!applyItemOnlyEvent({...world,disabled:new Set([topic])},step,data).ok);
+ assert(!applyItemOnlyEvent(world,step,{...data,researchRules:{[topic]:{...rule,getOneFree:['NEW']}}}).ok);
+ assert(!applyItemOnlyEvent(world,step,{...data,eventResearchSources:{...data.eventResearchSources,NEW:[source]}}).ok);
+ const occurrence=applyItemOnlyEvent(world,step,data);assert(occurrence.ok,occurrence.reason);
+ assert.deepEqual(occurrence.world.items,world.items);
+ assert.deepEqual([...occurrence.world.researched],[gold,topic]);
+ const history=[{step}];
+ const receipt=availableItemRewards(data,history,occurrence.world,box)[0];
+ assert.deepEqual(receipt.items,{[box]:1});
+ const received=applyItemReward(data,history,occurrence.world,receipt.step,structuredClone);
+ assert(received.ok,received.reason);
+ assert.equal(received.world.items[box],1);
+ assert.equal(availableItemRewards(data,[...history,{step:receipt.step}],received.world,box).length,0);
+}
+console.log('PASS settled gold-cave research and independent conditional item draw');
