@@ -116,38 +116,47 @@ summary.duplicateArchiveFiles=0;summary.sharedArchiveActions=0;summary.sharedArc
 // Keep every distinct action sequence and its original row identity. Prior
 // cumulative artifacts often contain thousands of byte-equal rows. Sharing
 // their immutable JSON objects avoids retaining a full heap copy per pack.
-function shareArchiveRecords(p){
- for(const section of ['rows','carryover']){
-  for(const [key,record] of Object.entries(p[section]||{})){
-   if(!record||!Array.isArray(record.actions)||!Array.isArray(record.repairChanges))continue;
-   const signature=JSON.stringify([record.actions,record.repairChanges]);
-   const digest=createHash('sha256').update(signature).digest('hex');
-   const candidates=archiveActions.get(key)||new Map();
-   const shared=candidates.get(digest);
-   if(shared&&JSON.stringify([shared.actions,shared.repairChanges])===signature){
-    record.actions=shared.actions;record.repairChanges=shared.repairChanges;summary.sharedArchiveActions++;
-   }else if(!shared){
-    candidates.set(digest,record);archiveActions.set(key,candidates);
-   }
-   // Projections and completion indexes can differ across engine versions;
-   // share entire records only when all fields are exactly equal.
-   const recordJson=JSON.stringify(record),recordDigest=createHash('sha256').update(recordJson).digest('hex');
-   const known=archiveRecords.get(key)||new Map(),old=known.get(recordDigest);
-   if(old&&JSON.stringify(old)===recordJson){p[section][key]=old;summary.sharedArchiveRecords++;}
-   else if(!old){known.set(recordDigest,record);archiveRecords.set(key,known);}
-  }
- }
+// Intern identical action objects across row identities during streamed
+// decoding, not after an entire extra archive has been allocated. The
+// original order, every distinct record and all alternate ledgers survive.
+const actionObjects=new Map();
+const maxSharedActionObjects=150000;
+summary.sharedActionObjects=0;
+function shareActionObject(action){
+ if(!action||typeof action!=='object')return action;
+ const key=JSON.stringify(action),old=actionObjects.get(key);
+ if(old!==undefined){summary.sharedActionObjects++;return old;}
+ if(actionObjects.size<maxSharedActionObjects)actionObjects.set(key,action);
+ return action;
 }
+function shareArchiveRecord(section,key,record){
+ if(section==='attempts'||!record||!Array.isArray(record.actions)||!Array.isArray(record.repairChanges))return record;
+ record.actions=record.actions.map(shareActionObject);
+ record.repairChanges=record.repairChanges.map(shareActionObject);
+ const signature=JSON.stringify([record.actions,record.repairChanges]);
+ const digest=createHash('sha256').update(signature).digest('hex');
+ const candidates=archiveActions.get(key)||new Map(),shared=candidates.get(digest);
+ if(shared&&JSON.stringify([shared.actions,shared.repairChanges])===signature){
+  record.actions=shared.actions;record.repairChanges=shared.repairChanges;summary.sharedArchiveActions++;
+ }else if(!shared){candidates.set(digest,record);archiveActions.set(key,candidates);}
+ const recordJson=JSON.stringify(record),recordDigest=createHash('sha256').update(recordJson).digest('hex');
+ const known=archiveRecords.get(key)||new Map(),old=known.get(recordDigest);
+ if(old&&JSON.stringify(old)===recordJson){summary.sharedArchiveRecords++;return old;}
+ if(!old){known.set(recordDigest,record);archiveRecords.set(key,known);}
+ return record;
+}
+console.log(JSON.stringify({phase:'archive-import',heapMB:Math.round(process.memoryUsage().heapUsed/1048576)}));
 for(const file of process.argv.slice(3))try{
  const bytes=await readFile(resolve(file)),digest=createHash('sha256').update(bytes).digest('hex');
  if(archiveDigests.has(digest)){summary.duplicateArchiveFiles++;continue;}
- const p=await readCareerArchiveBytes(bytes);
+ const p=await readCareerArchiveBytes(bytes,{project:shareArchiveRecord});
  if(p.schema===schema&&p.sourceMetadataSha256===metadata&&JSON.stringify(p.sourceHashes)===JSON.stringify(modern.meta.source.rules)){
-  shareArchiveRecords(p);packs.push(p);archiveDigests.add(digest);
+  packs.push(p);archiveDigests.add(digest);
  }
+ console.log(JSON.stringify({phase:'archive-import-progress',packs:packs.length,heapMB:Math.round(process.memoryUsage().heapUsed/1048576),sharedActionObjects:summary.sharedActionObjects}));
 }catch(e){console.log('No reusable prior pack:',file,e.message);}
-// Interning is complete; the packs retain the shared references, not the index.
-archiveActions.clear();archiveRecords.clear();
+// The immutable archive records retain references; the indices are temporary.
+archiveActions.clear();archiveRecords.clear();actionObjects.clear();
 const prior=packs[0]||null,currentPacks=packs.filter(p=>p.fingerprint===fingerprint);
 summary.importedPacks=packs.length;
 const validCandidate=(r,v)=>match(r,v)&&Array.isArray(v.actions)&&Array.isArray(v.repairChanges)&&v.projection&&['replayed','repaired'].includes(v.kind);
@@ -194,6 +203,7 @@ for(const r of eligible){
 }
 // Revalidate prior successes separately from the expensive repair budget.
 // A rejected archived witness is a real candidate for repair, not a fresh easy row.
+console.log(JSON.stringify({phase:'archive-revalidation',packs:packs.length,heapMB:Math.round(process.memoryUsage().heapUsed/1048576)}));
 const rejectedArchiveKeys=new Set();
 const revalidationStart=Date.now(),maxRevalidateMs=Number(process.env.ATLAS_NORMALIZE_REVALIDATE_MS||90000);
 for(const r of eligible){
@@ -277,6 +287,7 @@ summary.initialCoveredPairs=covered.size;
 summary.totalPairs=new Set(eligible.map(pair)).size;
 const maxRows=Number(process.env.ATLAS_NORMALIZE_MAX_ROWS||600),maxMs=Number(process.env.ATLAS_NORMALIZE_MAX_MS||180000);
 const start=Date.now();
+console.log(JSON.stringify({phase:'career-production',queue:queue.length,heapMB:Math.round(process.memoryUsage().heapUsed/1048576)}));
 async function input(r){
  if(r.originWitness){const w=r.originWitness,hash=createHash('sha256').update(JSON.stringify({steps:w.steps,raw:w.raw,stats:w.stats,total:w.total,branches:w.branchChoices})).digest('hex');if(hash!==r.hash)throw Error('Origin witness hash mismatch');return w.steps;}
  if(r.production)return r.production.actions;
@@ -388,6 +399,8 @@ for(const r of repairOrder){
   if(!result){
    searchProfile=extended?'extended':'standard';
    if(extended){summary.extendedRepairAttempted++;if(!isOgre)summary.extendedOtherAttempted++;}
+   // Do not keep a full unrelated forward snapshot chain alive during a deep repair.
+   prefixSessions.length=0;
    result=repairLogicalResearchRoute(actions,prepared,{contextual:true,extended,acceptRepair:candidate=>acceptsCareerRepair(candidate,r,actions,prepared.researchRules)});
   }
   result=visibleCareerResult(result,r,{original:actions,rules:prepared.researchRules});
