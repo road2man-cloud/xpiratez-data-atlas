@@ -1210,6 +1210,38 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
        }
        rollback(mark);
       }
+      // A directly drawn free research topic is also a primary item
+      // side-effect source (item-reward-replay.mjs / primaryResearchSources).
+      // Generic ensure(source) may discover it via lookup or an automatic
+      // unlock, without earning the actual receipt. Prepare its indexed
+      // free-award parents independently and accept only a new receipt.
+      // A parent already discovered may still have a legal repeat draw;
+      // ensure(parent,...,source) and drain enforce its real live frontier.
+      if(!active(source)&&!session.current().disabled.has(source)&&!stopRequested()){
+       const parents=(reverse.get(source)||[]).filter(m=>
+        ['free','free-protected'].includes(m.kind)&&rules[m.source]&&
+        m.source!==source&&!visiting.has(m.source)&&!permanentlyClosed(m.source)&&
+        (!m.guard||m.guard!==source&&!permanentlyClosed(m.guard)&&(!visiting.has(m.guard)||active(m.guard))));
+       const parentKey=m=>JSON.stringify([m.kind,m.source,m.guard??null]);
+       const distinct=[...new Map(parents.map(m=>[parentKey(m),m])).values()]
+        .sort((a,b)=>supplyGateCost(a.source)+supplyGateCost(a.guard??a.source)*(a.guard?1:0)-
+         supplyGateCost(b.source)-supplyGateCost(b.guard??b.source)*(b.guard?1:0));
+       const key=choiceKey('specimen-primary-free',item,source),alternatives=distinct.map(parentKey);
+       for(const m of rankResearchChoices(distinct,key,choiceBias,parentKey).slice(0,maxMethods)){
+        rollback(mark);if(!visitSupply())break;
+        probeChoice(key,parentKey(m),alternatives);
+        visiting.add(source);
+        try{
+         if(m.guard&&!active(m.guard)&&!ensure(m.guard,depth+1))continue;
+         if(paid())return noteChoice(key,parentKey(m),alternatives,mark);
+         if(active(source))continue;
+         if(ensure(m.source,depth+1,source)&&paid())
+          return noteChoice(key,parentKey(m),alternatives,mark);
+         if(paid())return noteChoice(key,parentKey(m),alternatives,mark);
+        }finally{visiting.delete(source);}
+       }
+       rollback(mark);
+      }
       // A primary research can also be awarded by a real eligible event.
       // The shared receipt model distinguishes event completion from
       // mere discovery, lookup or a mission-only award.
