@@ -1058,6 +1058,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     ...grants.map(grant=>()=>{
      if(budget||visiting.has(grant.research))return false;
      const rule=rules[grant.research];if(!rule)return false;
+     const sourceStartStock=stock();
      // A primary completion may spawn items without adding a discovery
      // flag, or on an eligible rerun. A consumed specimen can make an
      // otherwise repeatable source disappear from the current lab frontier.
@@ -1087,6 +1088,36 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
         c=ready?candidate():null;
         if(c&&hasSeed()&&manual(source,null,c.kind==='repeat')&&paid())return true;
        }finally{visiting.delete(source);}
+       rollback(mark);
+      }
+      // First primary lab completion can pay spawnedItem; a lookup/free
+      // discovery need not do so. Prepare actual lab gates before ensure()
+      // selects a cheaper but non-paying discovery. Use the same bounded
+      // specimen/dependency insertion points as ordinary lab acquisition.
+      if(!active(source)&&!session.current().disabled.has(source)&&rule.cost>0&&hasSeed()&&!stopRequested()){
+       const methods=options(source).filter(m=>m.kind==='lab'&&m.deps.some(id=>!active(id))).slice(0,Math.min(4,maxMethods));
+       for(const method of methods){
+        const orders=researchOrderVariants(method.deps,3);
+        for(const deps of orders){
+         for(const at of [...new Set([deps.length,0,Math.floor(deps.length/2)])]){
+          rollback(mark);if(!visitSupply())break;
+          visiting.add(source);
+          try{
+           let ready=true;
+           for(let i=0;i<=deps.length;i++){
+            if(i===at&&(!hasSeed()||!supplies(rule,source))){ready=false;break;}
+            if(i<deps.length&&!active(deps[i])&&!ensure(deps[i],depth+1)){ready=false;break;}
+           }
+           if(paid())return true;
+           if(!ready||!hasSeed())continue;
+           c=candidate();
+           if(c&&manual(source,null,c.kind==='repeat')&&paid())return true;
+          }finally{visiting.delete(source);}
+         }
+         if(budget)break;
+        }
+        if(budget)break;
+       }
        rollback(mark);
       }
       // A primary research can also be awarded by a real eligible event.
@@ -1145,7 +1176,9 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       collect(()=>true);
       if(stock()<=prior){rollback(mark);break;}
      }
-     return true;
+     if(stock()>sourceStartStock)return true;
+     // Discovery alone is not a completed supply branch.
+     rollback(checkpoint);return false;
     }),
     ...itemRoutes.map(route=>()=>{
      if(budget)return false;

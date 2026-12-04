@@ -988,6 +988,18 @@ jobs:
             await save(currentRow);successes++;
             console.log(JSON.stringify({ALT4:actions.length,added:latest.addedActions,discovered:latest.discoveredResearchCount,target:targetKey,targetResolved,resolvedTargets:resolvedTargets.size,...(task.sourceCandidate?{sourceCandidate:true,sourceParents:task.sourceParents}:{}),affectedCount:task.affected.length,goalResearch,ruleClosedResearch:closures,conditionalMapRecoveryUnits:mapUnits,actualGameCertified:false}));
           }
+          // ALT4 1794: bounded diagnostic of the four newly shared anomaly roots.
+          const anomalyWorld=session.current();
+          const anomalyBlockers=['STR_FORTUNA_ANOMALY','STR_FUEGO_ANOMALY','STR_METALLO_ANOMALY','STR_VENTURA_ANOMALY'].map(item=>{
+            const supply=data.itemSupply?.[item]||{},unmet=ids=>(ids||[]).filter(id=>!active(anomalyWorld,id));
+            const routes=mapSpecimenRoutes(data,item,1,anomalyWorld.month||0,{allowPartial:true});
+            return {item,stock:Number(anomalyWorld.items?.[item]||0),exists:!!supply.exists,mapSourceCount:supply.mapLoot?.sourceCount||0,
+              mapRoutes:routes.slice(0,5).map(x=>({evidence:x.evidence,missing:unmet(x.researchPositive),negative:(x.researchNegative||[]).filter(id=>active(anomalyWorld,id))})),
+              rewards:(supply.researchGrants||[]).slice(0,5).map(x=>({research:x.research,active:active(anomalyWorld,x.research),count:x.count})),
+              recipes:[...(supply.manufacture||[]),...indexedRandomManufactureOptions(supply,item,randomManufactureRules)].slice(0,5).map(x=>({id:x.id,missing:unmet(x.requires),materials:Object.entries(x.requiredItems||{}).filter(([id,n])=>Number(anomalyWorld.items?.[id]||0)<n)})),
+              events:(supply.eventGrants||[]).slice(0,5).map(g=>({event:g.event,occurred:generated(anomalyWorld,g.event),routes:eventRoutes(g.event).slice(0,5).map(x=>({script:x.script.script,missing:unmet(x.script.researchPositive),negative:(x.script.researchNegative||[]).filter(id=>active(anomalyWorld,id)),month:earliestSpecimenEventMonth(x.script,anomalyWorld.month||0),difficultyBlocked:difficultyImpossible(x.script)}))}))};
+          });
+          console.log(JSON.stringify({ALT4:session.actionCount(),anomalyBlockers}));
           console.log(JSON.stringify({ALT4:session.actionCount(),processed,distinctTargets:batchTries.size,resolvedTargets:resolvedTargets.size,successfulExtensions:successes,cascadeAttempts,cascadeResearch,sourceCandidateAttempts,resolvedSourceCandidates:[...resolvedSourceCandidates],pendingCascadeTargets:cascade.size,rootAnalysis,campaignDifficulty:campaignDifficultyAudit?.kind==='compatible'?campaignDifficultyAudit.allowedDifficulties:null,difficultyExcludedResearch:[...difficultyExcluded].sort(),indexedClosedResearchCount:campaignClosure.excludedResearch.size,indexedClosedStock:[...campaignClosure.excludedStock].sort().slice(0,20),maxTargets,elapsedMs:Date.now()-started,missingGoalRules:goals.filter(id=>!data.researchRules[id]),actualGameCertified:false}));
           JS
           then
