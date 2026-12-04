@@ -457,35 +457,58 @@ jobs:
               for(const dep of missing(w,id))add(id,dep,false);
               if(r.needItem)add(id,r.neededItem||id,true);
             }
-            for(const [owner,record] of Object.entries(attempts)){
-              // Historical failures and optional source tasks are not live goal dependencies.
-              if(record.stateSignature!==signature||!nominalSet.has(owner)&&!goalSet.has(owner))continue;
-              if(!owner.startsWith('stock:')&&!owner.startsWith('event:')&&(active(w,owner)||closed(owner)))continue;
-              if(owner.startsWith('event:')&&generated(w,owner.slice(6)))continue;
-              // A salvaged partial history is not a completed target.
-              if(owner.startsWith('stock:')&&record.targetResolved&&Number(w.items?.[owner.slice(6)]||0)>=(record.targetCount||1))continue;
+            // Failure text is a candidate hint, never an acquisition witness.
+            // First attach research failures to their live owners; then follow
+            // failures of the resulting physical stock/event demands. The old
+            // nominalSet-only filter discarded nested specimen failures (e.g.
+            // vampire blood while preparing a Doctor X specimen).
+            const attachFailure=(owner,record,owners)=>{
+              if(record?.stateSignature!==signature||record.targetResolved||!owners.length)return;
               const reasons=[record.reason,...(Array.isArray(record.errors)?record.errors:[])];
               for(const raw of reasons){
                 const reason=String(raw||'');
                 const match=reason.match(/([A-Z][A-Z0-9_]+)\s*(?:×\s*(\d+))?\s*$/);
                 if(!match)continue;
                 const id=match[1],stock=/표본|실물|재고|아이템 필요/.test(reason);
-                // Occurrence failures are independent goals, not research IDs.
-                if(/^선행 이벤트(?: 순환 또는 탐색 한도|의 실행 가능한 색인 경로 미해결):/.test(reason)){
-                  add(owner,id,false,1,true);continue;
+                const occurrence=/^선행 이벤트(?: 순환 또는 탐색 한도|의 실행 가능한 색인 경로 미해결):/.test(reason);
+                const deficit=match[2]?Number(match[2]):1;
+                for(const affected of owners){
+                  if(occurrence){
+                    if(owner!=='event:'+id)add(affected,id,false,1,true);
+                  }else if(stock){
+                    // Do not turn a self-failure into a new demand or add a
+                    // trial deficit to the current real stock.
+                    if(owner!=='stock:'+id&&Number.isSafeInteger(deficit)&&deficit>0)add(affected,id,true,deficit);
+                  }else{
+                    if(owner!==id)add(affected,id,false);
+                    const r=data.researchRules[id];
+                    // Some nested acquisition failures name a physical item
+                    // with no research topic. The item index, not its name,
+                    // must establish that it exists.
+                    const sample=r?.needItem?(r.neededItem||id):!r&&data.itemSupply?.[id]?.exists?id:null;
+                    if(sample&&owner!=='stock:'+sample)add(affected,sample,true);
+                  }
                 }
-                if(stock){
-                  const deficit=match[2]?Number(match[2]):1;
-                  // A stale deficit from a rolled-back trial is not additive to current stock.
-                  add(owner,id,true,Math.max(1,deficit));
-                  continue;
-                }
-                add(owner,id,false);
-                // The planner's generic acquisition failure may actually
-                // be an unavailable consumed specimen, including a topic
-                // that has already been discovered in this campaign.
-                const r=data.researchRules[id];
-                if(r?.needItem)add(owner,r.neededItem||id,true);
+              }
+            };
+            for(const [owner,record] of Object.entries(attempts)){
+              if(!nominalSet.has(owner)&&!goalSet.has(owner)||active(w,owner)||closed(owner))continue;
+              attachFailure(owner,record,[owner]);
+            }
+            // Follow only currently demanded tasks. Include newly exposed
+            // nested roots for at most three layers and 100 distinct keys;
+            // old or unrelated failed supply paths remain excluded.
+            const traced=new Set();
+            for(let depth=0;depth<3&&traced.size<100;depth++){
+              const live=[...groups.values()].filter(g=>!traced.has(g.key)&&(g.stock||g.event))
+                .sort((a,b)=>b.affected.length-a.affected.length||a.key.localeCompare(b.key,'en'));
+              if(!live.length)break;
+              for(const g of live){
+                if(traced.size>=100)break;
+                traced.add(g.key);
+                if(g.stock&&(Number(w.items?.[g.id]||0)>=g.count||closedStock(w,g.id))||
+                   g.event&&(generated(w,g.id)||!eventExists(w,g.id)))continue;
+                attachFailure(g.key,attempts[g.key],[...g.affected]);
               }
             }
             // Trace at most ten high-fanout blockers. A source's missing
