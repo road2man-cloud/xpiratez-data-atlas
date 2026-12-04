@@ -113,7 +113,7 @@ jobs:
             if(u.protocol!=='file:'||!u.pathname.startsWith(root.pathname))throw Error('Unsupported source '+u);
             try{return new Response(await readFile(fileURLToPath(u)),{status:200});}catch{return new Response(null,{status:404});}
           };
-          const {isFacilityCapabilityStep,readyFacilityCapabilityRoute}=await import('./public/soldiers/modern/facility-capability.js');
+          const {isFacilityCapabilityStep,readyFacilityCapabilityRoute,facilityProviders,facilityMaterials}=await import('./public/soldiers/modern/facility-capability.js');
           const {loadRuntime}=await import('./public/db-runtime.js');
           const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
@@ -464,6 +464,29 @@ jobs:
                 // a replay-valid alternative while solving the parent task.
                 const research=id=>{if(typeof id==='string'&&!active(w,id))q.push({id,depth:n.depth+1});};
                 const specimen=(id,count=1)=>{if(typeof id==='string'&&Number(w.items?.[id]||0)<count)q.push({id,stock:true,count,depth:n.depth+1});};
+                // Facilities are real prerequisites of supply and lab routes.
+                // Trace the provider's research, construction inputs and
+                // predecessor capabilities as alternative source candidates.
+                // Never grant a capability or treat all providers as required.
+                const capability=(func,seenFunctions=new Set())=>{
+                  if(w.baseFunctions.has(func)||seenFunctions.has(func)||seenFunctions.size>=6)return;
+                  const next=new Set([...seenFunctions,func]);
+                  const providers=facilityProviders(data,func).filter(([,r])=>{
+                    const c=r.construction;
+                    return !(r.research||[]).some(closed)&&facilityMaterials(r)!==null&&
+                      !c?.fakeUnderwaterOnly&&!c?.upgradeOnly&&!(c?.buildOverFacilities||[]).length&&
+                      !(c?.forbiddenBaseFunc||[]).some(k=>w.baseFunctions.has(k));
+                  }).sort(([,a],[,b])=>(a.research||[]).filter(id=>!active(w,id)).length-(b.research||[]).filter(id=>!active(w,id)).length);
+                  for(const [,r] of providers.slice(0,4)){
+                    for(const id of r.research||[])research(id);
+                    for(const [id,count] of Object.entries(facilityMaterials(r)||{}))specimen(id,count);
+                    for(const required of r.requires||[])capability(required,next);
+                  }
+                };
+                const earlierEvents=script=>{
+                  if(script.mode==='oneTimeSequential')for(const event of script.oneTimeEarlier||[])
+                    if(!generated(w,event)&&eventExists(w,event)&&!incompatibleStartEvent(w,event))q.push({id:event,event:true,depth:n.depth+1});
+                };
                 if(n.stock){
                   const supply=data.itemSupply?.[n.id];if(Number(w.items?.[n.id]||0)>=(n.count||1))continue;
                   roots.add(k);if(!supply?.exists){unindexed.add(n.id);continue;}
@@ -472,7 +495,10 @@ jobs:
                   // not just by its own lab topic. Trace only a validated indexed
                   // purchase; base-function gates still require source-backed resolution.
                   const purchase=specimenPurchase(data,n.id,Math.max(1,(n.count||1)-Number(w.items?.[n.id]||0)));
-                  if(purchase&&!(purchase.research||[]).some(closed))for(const dep of purchase.research)research(dep);
+                  if(purchase&&!(purchase.research||[]).some(closed)){
+                    for(const dep of purchase.research)research(dep);
+                    for(const func of purchase.functions||[])capability(func);
+                  }
                   for(const grant of supply.researchGrants||[])research(grant.research);
                   for(const grant of supply.eventGrants||[]){
                     if(typeof grant.event!=='string'||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
@@ -511,6 +537,7 @@ jobs:
                   for(const recipe of distinctGateRecipes.slice(0,12)){
                     for(const dep of recipe.requires||[])research(dep);
                     for(const [id,count] of Object.entries(recipe.requiredItems||{}))specimen(id,count);
+                    for(const func of recipe.requiresBaseFunc||[])capability(func);
                   }
                   // Rank source-backed viable placements BEFORE bounding the
                   // root trace. Raw first-three rows can all be expired, too
@@ -534,6 +561,7 @@ jobs:
                     if((script.researchPositive||[]).some(closed)){for(const id of script.researchPositive||[])if(closed(id))closedGates.add(id);continue;}
                     for(const dep of script.researchPositive||[])research(dep);
                     for(const id of script.itemPositive||[])if(!held(id))specimen(id);
+                    earlierEvents(script);
                   }
                   if(q.length===before){roots.add(k);markLeaf(k);}
                   continue;
@@ -548,6 +576,7 @@ jobs:
                 if((rule.cost>0&&!(rule.requires||[]).length||rule.cost===0&&!(rule.requires||[]).length)&&!labDeps.some(closed)&&labSamplePossible(rule,n.id)){
                   for(const dep of labDeps)research(dep);
                   if(rule.needItem)specimen(rule.neededItem||n.id);
+                  for(const func of rule.requiresBaseFunc||[])capability(func);
                 }
                 for(const method of inbound){
                   if(method.kind==='disable'||method.source===n.id||closed(method.source)||method.guard&&closed(method.guard))continue;
@@ -556,6 +585,7 @@ jobs:
                     if(rule.cost>0&&(rule.requires||[]).length||(rule.requires||[]).some(closed)||!labSamplePossible(rule,n.id))continue;
                     for(const dep of rule.requires||[])research(dep);
                     if(rule.needItem)specimen(rule.neededItem||n.id);
+                    for(const func of rule.requiresBaseFunc||[])capability(func);
                   }
                   if(['unlock','free','free-protected','lookup','reenable'].includes(method.kind)){
                     research(method.source);
@@ -574,7 +604,7 @@ jobs:
                        (script.researchPositive||[]).some(closed))continue;
                     for(const dep of script.researchPositive||[])research(dep);
                     for(const id of script.itemPositive||[])if(!held(id))specimen(id);
-                    if(kind==='event'&&script.mode==='oneTimeSequential')for(const event of script.oneTimeEarlier||[])if(!generated(w,event)&&eventExists(w,event))q.push({id:event,event:true,depth:n.depth+1});
+                    if(kind==='event')earlierEvents(script);
                   }
                 if(q.length===before){roots.add(k);markLeaf(k);}
               }
@@ -682,7 +712,7 @@ jobs:
                 b.affected.length-a.affected.length||stateTries(a.key)-stateTries(b.key)||a.key.localeCompare(b.key,'en'))[0];
             const sourceTasks=preferFresh([...sourceCandidates.values()].filter(c=>!seenAt(c.key,signature)&&!exhaustedState(c.key)),c=>c.key)
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
-                Number(b.sourceLeaf)-Number(a.sourceLeaf)||b.sourceParents.length-a.sourceParents.length||b.sourceImpact-a.sourceImpact||
+                b.sourceParents.length-a.sourceParents.length||urgency(b)-urgency(a)||b.sourceImpact-a.sourceImpact||Number(b.sourceLeaf)-Number(a.sourceLeaf)||
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
             const task=(lane!==3?cascadeTask:null)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0])||cascadeTask;
             if(!task)break;
