@@ -1382,7 +1382,20 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // the bounded shortlist on a subsequent cloud pass.
    const sourceKey=route=>JSON.stringify([route.evidence.terrain,route.evidence.block,route.evidence.deployment,route.evidence.mission,route.evidence.script,route.researchPositive,route.researchNegative,route.itemPositive,route.itemNegative,...(route.evidence.placement==='randomOnBlock'?['randomOnBlock']:[])]);
    const key=choiceKey('specimen-map',item,JSON.stringify([count,readyOnly,lowCostOnly,partialSource,remaining(),[...acquiring]]));
-   const ranked=rankResearchChoices(mapRoutes,key,choiceBias,sourceKey);
+   // A dozen placements behind the same unresolved mission gate must not
+   // exhaust the shortlist before an independent acquisition route is tried.
+   // Do not discard any placement; ready routes remain separate candidates.
+   const distinct=[],sameGates=[],gateFamilies=new Set();
+   for(const route of mapRoutes){
+    const gates=[arr(route.researchPositive).filter(id=>!active(id)).sort(),
+      arr(route.researchNegative).filter(active).sort(),
+      arr(route.itemPositive).filter(id=>!hasInitially(id)).sort(),
+      arr(route.itemNegative).filter(hasInitially).sort()];
+    const family=gates.some(g=>g.length)?JSON.stringify(gates):null;
+    if(family!==null&&gateFamilies.has(family))sameGates.push(route);
+    else{if(family!==null)gateFamilies.add(family);distinct.push(route);}
+   }
+   const ranked=rankResearchChoices([...distinct,...sameGates],key,choiceBias,sourceKey);
    const alternatives=[...new Set(ranked.map(sourceKey))].slice(0,32);
    const limit=lowCostOnly?3:Math.max(8,Math.min(24,maxMethods));
    for(const route of ranked.slice(0,limit)){
@@ -1422,29 +1435,42 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     };
     const gateMark=sessionActionCount(session);
     const orders=researchOrderVariants(route.researchPositive,readyOnly?1:Math.max(1,Math.min(4,maxDependencyOrders)));
-    const plans=orders.map(deps=>({deps,itemsFirst:false}));
-    if(!readyOnly&&required.some(id=>!has(id)))plans.push(...orders.slice(0,2).map(deps=>({deps,itemsFirst:true})));
+    // Reuse the event specimen planner's intermediate item boundaries.
+    // Keep the legacy choice IDs for before/after to preserve saved biases.
+    const plans=specimenGatePlans(orders,!readyOnly&&required.some(id=>!has(id)));
     const gateOrderKey=choiceKey('specimen-map-gate-order',item,sourceKey(route));
-    const planId=p=>JSON.stringify([p.deps,p.itemsFirst]),planIds=plans.map(planId);
+    const planId=p=>JSON.stringify([p.deps,p.at===p.deps.length?false:p.at===0?true:p.at]),planIds=plans.map(planId);
     for(const plan of rankResearchChoices(plans,gateOrderKey,choiceBias,planId)){
      rollback(gateMark);if(budget)break;
      probeChoice(gateOrderKey,planId(plan),planIds);
      const accept=()=>{noteChoice(gateOrderKey,planId(plan),planIds,gateMark);return noteChoice(key,sourceKey(route),alternatives,start);};
-     if(plan.itemsFirst){
-      const result=prepareItems();
-      if(result==='supplied')return accept();
-      if(result!=='ready')continue;
-     }
      let gatesReady=true;
-     for(const id of plan.deps){
+     for(const [i,id] of plan.deps.entries()){
+      if(i===plan.at){
+       const result=prepareItems();
+       if(result==='supplied')return accept();
+       if(result!=='ready'){gatesReady=false;break;}
+      }
       const ok=active(id)||ensure(id,1);
       if(collectEarnedStock(item,count))return accept();
       if(!ok){gatesReady=false;break;}
      }
-     if(!gatesReady||!route.researchPositive.every(active)||route.researchNegative.some(active))continue;
+     if(!gatesReady||!route.researchPositive.every(active))continue;
      const result=prepareItems();
      if(result==='supplied')return accept();
      if(result!=='ready'||!required.every(has))continue;
+     // Resolve negative gates only through an indexed research completion
+     // that actually disables the forbidden topic. Existing protection for
+     // campaign goals, required research and permanent closures stays intact.
+     if(route.researchNegative.some(active)){
+      if(readyOnly)continue;
+      const negativesReady=ensureScriptNegatives({...route,script:route.evidence.script},1);
+      if(collectEarnedStock(item,count))return accept();
+      if(!negativesReady)continue;
+      const recheck=prepareItems();
+      if(recheck==='supplied')return accept();
+      if(recheck!=='ready')continue;
+     }
      if(!remaining())return accept();
      const deficit=recoverable();
      if(deficit<1||(!partialSource&&deficit<remaining())||!route.researchPositive.every(active)||route.researchNegative.some(active)||!required.every(has)||route.itemNegative.some(has))continue;
