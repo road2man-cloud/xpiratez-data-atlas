@@ -1,0 +1,53 @@
+name: XPZ3D F11 V78 S2 bind input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-bind.mjs'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78BindInput.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2BindBridge.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_bind.cpp'
+      - '.github/workflows/xpz3d-f11-v78-s2-bind.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-bind-input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-bind.mjs
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78BindInput.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2BindBridge.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_bind.cpp
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reuse validated XSV1 handoff
+        uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: prior-geometry
+      - name: Convert source skeleton to explicit native matrix input
+        run: |
+          node 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-bind.mjs' prior-geometry f11-v78-s2-bind
+      - name: Compile portable reader and test all rest matrices
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++14 -Wall -Wextra -Werror 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_bind.cpp' -o "$RUNNER_TEMP/f11-bind-test"
+          "$RUNNER_TEMP/f11-bind-test" f11-v78-s2-bind/F11_V78_BIND63.xsb | tee f11-v78-s2-bind/bind-test.txt
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78BindInput.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2BindBridge.h' f11-v78-s2-bind/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-s2-bind-input
+          path: f11-v78-s2-bind/
+          if-no-files-found: error
