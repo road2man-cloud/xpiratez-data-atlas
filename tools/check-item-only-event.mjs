@@ -142,3 +142,38 @@ console.log('PASS weighted item-only event repeat with distinct conditional rece
  assert.equal(availableItemRewards(data,[...history,{step:receipt.step}],received.world,box).length,0);
 }
 console.log('PASS settled gold-cave research and independent conditional item draw');
+
+ 
+// v.o2 gold cave: the original 49-entry randomItemList is independent of
+// its single researchList topic. After that topic is settled, the existing
+// stock loop must transition from a research event to a replayed item event.
+import {specimenEventContinuationStep} from '../public/soldiers/modern/logical-research-route.js';
+const cave='STR_GOLD_MYSTERIOUS_CAVE_STORAGE',caveTopic='STR_LOOTBOX_SCAVENGING',gold='STR_CAPTAIN_GOLD';
+const caveScript={script:'STR_CAPTAIN_GOLD_EVENTS_1',mode:'weighted',executionOdds:15,monthWeights:[{month:0,weight:100,totalWeight:995}],researchPositive:[gold]};
+const caveSource={event:cave,resultMode:'oneRandomResearch',choiceCount:1,scripts:[caveScript]};
+const caveGrant={event:cave,scriptIds:[caveScript.script],grants:[{mode:'randomOneOf',choices:49}]};
+const caveData={researchRules:{[caveTopic]:{repeatable:false,getOneFree:[],getOneFreeProtected:{}}},eventResearchSources:{[caveTopic]:[caveSource]},itemSupply:{BOX:{exists:true,eventGrants:[caveGrant]}}};
+const caveRoute={research:caveTopic,event:cave,script:caveScript};
+const caveWorld={...w,researched:new Set([gold]),generatedEvents:{},items:{}};
+const initialGrant={step:{type:'eventResearch',event:cave,research:caveTopic,script:caveScript.script,assumeOutcome:true}};
+assert.deepEqual(specimenEventContinuationStep(caveData,caveWorld,caveRoute,initialGrant),initialGrant.step);
+assert.equal(specimenEventContinuationStep(caveData,caveWorld,caveRoute,null),null);
+const settledCaveWorld={...caveWorld,researched:new Set([gold,caveTopic]),generatedEvents:{[cave]:1}};
+const continuation=specimenEventContinuationStep(caveData,settledCaveWorld,caveRoute,null);
+assert.equal(continuation.type,'eventItem');
+assert(!applyItemOnlyEvent(caveWorld,continuation,caveData).ok);
+assert(!applyItemOnlyEvent({...settledCaveWorld,researched:new Set([caveTopic])},continuation,caveData).ok);
+assert.equal(specimenEventContinuationStep(caveData,{...settledCaveWorld,disabled:new Set([caveTopic])},caveRoute,null),null);
+const unknownCave={...caveData,eventResearchSources:{[caveTopic]:[{...caveSource,choiceCount:2}]}};
+assert.equal(specimenEventContinuationStep(unknownCave,settledCaveWorld,caveRoute,null),null);
+const secondCave=applyItemOnlyEvent(settledCaveWorld,continuation,caveData);
+assert(secondCave.ok,secondCave.reason);
+assert.equal(secondCave.world.generatedEvents[cave],2);
+assert.deepEqual(secondCave.world.items,{});
+const firstCaveHistory=[{step:initialGrant.step,chronology:[{kind:'complete',method:'event',id:caveTopic}]}];
+const firstCaveReceipt=availableItemRewards(caveData,firstCaveHistory,settledCaveWorld,'BOX')[0];
+const twoCaveHistory=[...firstCaveHistory,{step:firstCaveReceipt.step},{step:continuation}];
+const secondCaveReceipt=availableItemRewards(caveData,twoCaveHistory,secondCave.world,'BOX')[0];
+assert.equal(secondCaveReceipt.receiptKey,'event:'+cave+':run:2');
+assert(applyItemReward(caveData,twoCaveHistory,secondCave.world,secondCaveReceipt.step,structuredClone).ok);
+console.log('PASS mixed event continuation after settled research award with distinct receipt');

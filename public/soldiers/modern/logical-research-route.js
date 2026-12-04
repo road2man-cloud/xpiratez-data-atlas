@@ -1,6 +1,6 @@
 import {facilityProviders,facilityMaterials,facilityCapabilityStep,isFacilityCapabilityStep,readyFacilityCapabilityRoute} from './facility-capability.js';
 import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibleEventStart} from './event-chronology.js';
-import {itemOnlyEventIndex,canReplayItemOnlyEvent} from './item-only-event.js?v=20261204-weighted-repeat';
+import {itemOnlyEventIndex,itemOnlyEventScript,canReplayItemOnlyEvent} from './item-only-event.js?v=20261204-weighted-repeat';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth,specimenGatePlans} from './specimen-event-route.js?v=20261204-gate-order-2';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
 import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,isAbstractFundsStep} from './specimen-supply.js?v=20261204-logical-funding';
@@ -398,6 +398,19 @@ export function continueLogicalResearchRoute(current,data,target,options={}){
 }
 
 // Enumerate only event actions that the shared forward replay supports.
+// A research-bearing event can continue giving items after its verified
+// sole research reward is settled. OXCE 8.7.1 GeoscapeEventState.cpp
+// transfers items independently of the later research draw. The indexed
+// item occurrence validator is authoritative; do not invent a fallback
+// for an event with an outstanding or unknown research reward.
+export function specimenEventContinuationStep(data,world,route,candidate){
+ if(candidate)return candidate.step;
+ const script=itemOnlyEventScript(data,route.event,route.script.script);
+ if(!script?.settledResearch||script.settledResearch!==route.research||
+    !canReplayItemOnlyEvent(world,route.event,script))return null;
+ return {type:'eventItem',event:route.event,script:script.script,assumeOutcome:true};
+}
+
 export function indexedOccurrenceRoutes(data,event){
  const routes=[],list=x=>Array.isArray(x)?x:[];
  for(const [research,sources] of Object.entries(data.eventResearchSources||data.researchEventSources||{})){
@@ -1059,7 +1072,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true})){rollback(mark);break;}
       const candidate=forwardGrantCandidates(forwardIndex,session.current(),{researchId:route.research,includeMissions:false})
        .find(c=>c.step.event===route.event&&c.step.script===script.script);
-      if(!candidate||!append(candidate.step)||!drain(null)){rollback(mark);break;}
+      const step=specimenEventContinuationStep(data,session.current(),route,candidate);
+      if(!step||!append(step)||!drain(null)){rollback(mark);break;}
       collect(x=>x.sourceType==='event'&&x.source===route.event);
       if(stock()<=before){rollback(mark);break;}
       progressed=true;
