@@ -618,10 +618,22 @@ async function completeModernSpecimenIndex(url,data){
             if(typeof id!=='string'||!data.researchRules?.[id]||gateResearchSeen.has(id)||gateResearch.length>=100)return;
             gateResearchSeen.add(id);gateResearch.push(id);
           };
+          // ALT4 2020: a bounded additional discovery pass may follow
+          // explicit research effects and matching legacy event script IDs.
+          // Neither effect is applied here; normal replay must prove it.
+          let traceChoiceEffects=false;
+          const reenableParents=new Map(),disableParents=new Map(),eventGateWitnesses=new Map();
+          const rememberEffect=(map,target,source)=>{
+            if(!data.researchRules[target]||source===target)return;
+            const found=map.get(target)||[];
+            found.push(source);map.set(target,found);
+          };
           const addScriptGates=script=>{
             if(!script||Number(script.executionOdds)===0)return;
             for(const id of ids(script.researchPositive)||[])addGateResearch(id);
             for(const id of ids(script.itemPositive)||[])addGateItem(id);
+            if(traceChoiceEffects)for(const id of ids(script.researchNegative)||[])
+              for(const source of disableParents.get(id)||[])addGateResearch(source);
           };
           // Reverse edges are discovery candidates only: lookup/free/unlock
           // never become direct grants and protected draws retain their guard.
@@ -686,6 +698,7 @@ async function completeModernSpecimenIndex(url,data){
               for(const {source,guard} of grantParents.get(id)||[]){
                 addGateResearch(source);if(guard)addGateResearch(guard);
               }
+              if(traceChoiceEffects)for(const source of reenableParents.get(id)||[])addGateResearch(source);
               for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])
                 for(const row of map?.[id]||[])for(const script of row.scripts||[])addScriptGates(script);
             }
@@ -720,8 +733,17 @@ async function completeModernSpecimenIndex(url,data){
                 for(const dep of ids(f.requires)||[])addGateResearch(dep);
                 for(const material of Object.keys(f.requiredItems||{}))addGateItem(material);
               }
-              for(const grant of old.eventGrants||[])
+              for(const grant of old.eventGrants||[]){
                 for(const script of grant.scriptRoutes||[])addScriptGates(script);
+                if(traceChoiceEffects&&typeof grant.event==='string'){
+                  const knownScripts=new Set((grant.scriptRoutes||[]).map(x=>x.script));
+                  for(const scriptId of ids(grant.scriptIds)||[]){
+                    if(knownScripts.has(scriptId))continue;
+                    const witness=eventGateWitnesses.get(JSON.stringify([grant.event,scriptId]));
+                    if(witness&&!witness.conflict)addScriptGates(witness.script);
+                  }
+                }
+              }
               for(const source of old.mapLoot?.sources||[])
                 for(const script of source.missionPaths||[])addScriptGates(script);
               for(const dep of [...(ids(old.generalRequires)||[]),...(ids(old.buyRequires)||[])])addGateResearch(dep);
@@ -787,6 +809,37 @@ async function completeModernSpecimenIndex(url,data){
             'STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES_PREQ','STR_CUSTOMER_WIZ_BIZ',
             'STR_TROPHY_TARGET_100_WIZ_BIZ','STR_TROPHY_TARGET_75_MUTANT_ALLIANCE',
             'STR_AQUAMAN_CORPSE','STR_GDX_005','STR_TEC_110','STR_TEC_190','STR_ZAN_01'])addGateResearch(id);
+          processGateFrontier();
+          // ALT4 2020: the Doctor X / house-quest roots replaced bounty
+          // rewards at the top of the actual blocker trace. Index literal
+          // effect edges and existing event gates, then visit these cones
+          // separately so the older bounded passes retain their witnesses.
+          for(const [source,rule] of Object.entries(data.researchRules)){
+            for(const id of ids(rule.reenables)||[])rememberEffect(reenableParents,id,source);
+            for(const id of ids(rule.disables)||[])rememberEffect(disableParents,id,source);
+          }
+          for(const sources of Object.values(data.eventResearchSources||data.researchEventSources||{}))
+            for(const row of sources||[])for(const script of row.scripts||[]){
+              if(typeof row.event!=='string'||typeof script.script!=='string')continue;
+              const fields=['researchPositive','researchNegative','itemPositive','itemNegative'].map(k=>ids(script[k]));
+              if(fields.some(x=>x===null))continue;
+              const key=JSON.stringify([row.event,script.script]),signature=JSON.stringify([script.executionOdds,...fields]);
+              const previous=eventGateWitnesses.get(key);
+              if(previous){if(previous.signature!==signature)previous.conflict=true;}
+              else eventGateWitnesses.set(key,{script,signature,conflict:false});
+            }
+          traceChoiceEffects=true;
+          gateItems.length=0;gateResearch.length=0;
+          gateItemSeen.clear();gateResearchSeen.clear();
+          for(const id of ['STR_GDX_005','STR_DOCTOR_X_A40','STR_DOCTOR_X_A60','STR_DOCTOR_X_A70',
+            'STR_ZOMBIE_CARRIE_TERRORIST','STR_ZOMBIE_CARRIE_CORPSE','STR_ZOMBIE_ESSENCE',
+            'STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_C70','STR_DOCTOR_X_C65',
+            'STR_DOCTOR_X_VAMPIRE','STR_CORPSE_DOCTOR_X_VAMPIRE_GEO','STR_VAMPIRE_ESSENCE',
+            'STR_VAMPIRE_CORPSE','STR_VAMPIRE_DUDE','STR_VAMPIRE_GAL','STR_BOOK_OF_SORCERY',
+            'STR_FOWLER_SWORD','STR_OCCULAR','STR_GDX_LAB_BLUEPRINT'])addGateItem(id);
+          for(const id of ['STR_GDX_005','STR_GDX_007','STR_GDX_064_PREQ','STR_LOC_GDX_HOUSE_DONE',
+            'STR_DOCTOR_X_A40','STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE',
+            'STR_DOCTOR_X_C60','STR_GDX_121','STR_CAPTAIN_LAZYASS','STR_GDX_017'])addGateResearch(id);
           processGateFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=recipeFields(row),links=row?.links;
