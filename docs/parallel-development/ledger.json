@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 6,
+  "revision": 7,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect browser validation push run for fa8ef88; if none after trigger has settled, check workflow availability/dispatch, without duplicating active runs. Use table diagnostics to correct actual errors and stale test interface, preserve successful independent artifact validation. Keep split storage hold until browser and publication gates pass.",
+      "next": "Check push run for e11bdfcd; do not duplicate active run. Require both jobs to pass, then update stale completion smoke controls against current routeStatus UI and validate full Pages smoke. Keep split hold and publication gates.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -202,17 +202,43 @@
       "browserValidation": {
         "commit": "fa8ef88f3f26ba32aa89952f1b6cb19a3b847882",
         "workflow": ".github/workflows/validate-a-0003-browser.yml",
-        "status": "in_progress",
+        "status": "failure",
         "runs": [
           {
             "id": 47433642295,
-            "name": "Validate A-0003 real browser",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "id": 145393126290,
+                "conclusion": "failure",
+                "cause": "JS module MIME rejected; logical-research-route.js imports research-root-tree.mjs; fixture server lacked .mjs mapping"
+              },
+              {
+                "id": 145393126632,
+                "conclusion": "failure",
+                "archiveRead": {
+                  "elapsedMs": 29605,
+                  "schema": "ATLAS_CAREER_NORMALIZED_V2",
+                  "counts": {
+                    "rows": 244,
+                    "attempts": 2,
+                    "carryover": 20379
+                  },
+                  "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e"
+                },
+                "cause": "console 404; favicon suspected, not confirmed"
+              }
+            ]
           }
         ],
         "artifactId": 15878356215,
-        "publication": false
+        "publication": false,
+        "fixCommits": [
+          "0720b3fda52528c7ca4176a7706f51f501573ef1",
+          "e11bdfcd7bf634c205e628706c4cc48988b675e0"
+        ],
+        "fixStatus": "committed; remote source equality verified for diagnostic; Chromium rerun pending"
       }
     }
   ],
@@ -244,6 +270,12 @@
       "actor": "A",
       "taskId": "XPZ-A-0003",
       "notes": "Existing two modules and five branch files confirmed. Artifact 15878356215 not expired; download not verified. No production rerun."
+    },
+    {
+      "event": "browser-fixture-fixes-committed",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "notes": "Both test HTTP servers now serve .mjs as JavaScript; diagnostic server handles absent optional favicon explicitly and logs console locations, retains strict HTTP and readiness assertions. No production rerun or publication."
     }
   ]
 }
