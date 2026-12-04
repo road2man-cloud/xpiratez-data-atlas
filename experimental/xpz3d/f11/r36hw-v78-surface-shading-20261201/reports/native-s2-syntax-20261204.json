@@ -1,0 +1,40 @@
+{
+  "scope": "Actual MSVC Win32 /Zs syntax-only checks, not object/link/runtime success",
+  "prior_overlay_run": 47293996713,
+  "prior_overlay_artifact": 15822110074,
+  "initial_main_exit": 2,
+  "initial_errors": [
+    "C2248 protected CFileSkeletonInfo destructor",
+    "C2248 protected CFileBindInfo destructor"
+  ],
+  "corrected_main_exit": 0,
+  "corrected_db_exit": 0,
+  "original_basicdb_unchanged": true,
+  "engine_source_published": false,
+  "native_object_compiled": false,
+  "native_linked": false,
+  "native_rendered": false,
+  "headers": {
+    "XPZV78BindInput.h": "67743bb1cca0427ee2bf17fec7c4bc4eae5bf6276936f07a58c3c131b59f3324",
+    "XPZV78GeometryInput.h": "86c2752310e42b8707c542e8a449c8e4d20089f6579f7e7c2bb9c5a6ba064093",
+    "XPZV78OverlayPlan.h": "57d45ac4422318b0404cf1854a59a23178030b73130042746645f2f5256479d8",
+    "XPZV78PackagePlan.h": "5074dc01e1d179b7762d8d2f3b9e580d2d5ed5162884429a03db48737f432ac1",
+    "XPZV78ResourcePlan.h": "61c907b5ce1999ebe6dcf3e53821dff4e169916344c4c79366ee9fe7ae66c0c6",
+    "XPZV78S2BindBridge.h": "689ab6b90e255a16be4d5e563b742339ffd9d4b3fbf25a12d0b63d95cf7d8105",
+    "XPZV78S2ModelBridge.h": "d57398f052953150acbfecdfd48077f9d2820ae12546706370c64881935e3a12",
+    "XPZV78S2OverlayWriter.h": "94197b76be5c5d0ac1c4553c9d098909679de6ac04ff463b1dbacaea00025e87",
+    "XPZV78S2OverlayWriter.inl": "69249cae93775adcf40bb641304472a72326d17c7af2098dab64d7e1839d66cd",
+    "XPZV78S2PackageBridge.h": "7f9c1ee69b61eeed831f7a2a76887b7db3541f128dee06f47bb5ff6c329f6166",
+    "XPZV78S2ResourceBridge.h": "29c349d1ba83c085e1c5dbda5fae1ef4fc89ad2deceec5e5d13a67f4061f59a4"
+  },
+  "engine_hashes": {
+    "Main/StdAfx.h": "77b3599f9f0915c7671e48cd4dec5db4b4b96dc88f1c0d462443614dc284b6e2",
+    "ADOImport/StdAfx.h": "be94e552fc770b8ae8822dc1c389884ea2625669212b60af6e12a63682a67db0",
+    "ADOImport/BasicDB.cpp": "799a6660ff2a90b9b60577275194140e01f295442284b0c17692c7694e685be2"
+  },
+  "notes": [
+    "Existing source C4819 codepage warnings remain; no errors in corrected checks.",
+    "NativeMainCheck included XPZV78S2ModelBridge.h after real engine PCH; NativeDBCheck appended existing overlay writer to a byte-preserving scratch copy of BasicDB.cpp. No original source or game binary changed.",
+    "The receipt is an observed local-tool result, not an independent hosted native compilation."
+  ]
+}

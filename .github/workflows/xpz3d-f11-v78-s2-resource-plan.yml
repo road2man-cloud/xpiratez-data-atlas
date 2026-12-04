@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78ResourcePlan.h'
-      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ResourceBridge.h'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_resource_plan.cpp'
-      - '.github/workflows/xpz3d-f11-v78-s2-resource-plan.yml'
+      # Native-only bridge edits are tested by the native handoff workflow.
+      # Dispatch this portable workflow manually after workflow-only edits.
 permissions:
   contents: read
   actions: read

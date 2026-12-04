@@ -127,16 +127,16 @@ inline bool SerializeBindResources(std::FILE* bind,
                                   NAnimation::SSkeletonPose& pose) {
  try {
   if(&skeletonOutput==&bindOutput)return false;
-  NAnimation::CFileSkeletonInfo skeleton;
-  NGScene::CFileBindInfo binds;
+  CObj<NAnimation::CFileSkeletonInfo> skeleton=new NAnimation::CFileSkeletonInfo;
+  CObj<NGScene::CFileBindInfo> binds=new NGScene::CFileBindInfo;
   NAnimation::SSkeletonPose candidatePose;
-  if(!BuildNativeBindData(bind,skeleton,binds,candidatePose))return false;
+  if(!BuildNativeBindData(bind,*skeleton,*binds,candidatePose))return false;
   CMemoryStream s,b;
   {CStructureSaver saver(s,CStructureSaver::WRITE);
-   saver.Add(1,&skeleton.bones);saver.Add(2,&skeleton.bScale);}
+   saver.Add(1,&skeleton->bones);saver.Add(2,&skeleton->bScale);}
   {CStructureSaver saver(b,CStructureSaver::WRITE);
-   saver.Add(4,&binds.invBindPoses);}
-  if(s.GetSize()<=0||b.GetSize()<=0||!VerifyBindChunks(s,b,skeleton,binds))return false;
+   saver.Add(4,&binds->invBindPoses);}
+  if(s.GetSize()<=0||b.GetSize()<=0||!VerifyBindChunks(s,b,*skeleton,*binds))return false;
   s.Seek(0);b.Seek(0);skeletonOutput=s;bindOutput=b;
   skeletonOutput.Seek(0);bindOutput.Seek(0);pose=candidatePose;return true;
  } catch(...) {return false;}
