@@ -77,7 +77,11 @@ const deploymentKeys=['item','deployment','mission','script','race','wave','depl
 // supplies at most one indexed equipment recovery or capture per item per campaign.
 const deploymentPlacement=p=>p==='deploymentItemSet'||p==='deploymentLiveCapture';
 export function mapSpecimenClaimKey(e){
- return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,e?.script,e?.oncePerCampaign===true?null:e?.month]);
+ // Bounded deployment paths are alternative triggers for the same receipt.
+ // Do not turn a different script or month into another campaign entitlement.
+ // Legacy fixed/random placements never declare this flag.
+ const bounded=deploymentPlacement(e?.placement)&&e?.oncePerCampaign===true;
+ return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,bounded?null:e?.script,bounded?null:e?.month]);
 }
 // OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
 // choose the last weight bucket at or before the campaign month. Unlike
@@ -165,7 +169,7 @@ export function sameMapSpecimenSource(a,b){
  if(deploymentPlacement(a?.placement)||deploymentPlacement(b?.placement))
   return !!a&&!!b&&a.placement===b.placement&&(a.oncePerCampaign===true)===(b.oncePerCampaign===true)&&deploymentKeys.every(k=>a[k]===b[k])&&
    (a.placement!=='deploymentLiveCapture'||(a.captureUnit===b.captureUnit&&a.captureRank===b.captureRank));
- return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
+ return !!a&&!!b&&a.oncePerCampaign!==true&&b.oncePerCampaign!==true&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){
  const e=step.mapLootEvidence,entries=Object.entries(step.items||{});
