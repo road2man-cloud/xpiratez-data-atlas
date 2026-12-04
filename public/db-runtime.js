@@ -224,6 +224,28 @@ export function restoreProjectedEventScriptRoutes(data,limit=100){
   }
   return repaired;
 }
+// v.o2 enemy-force-support.json.gz: STR_ATTACK_BANDIT_RAID data row
+// index 4 has one rank-1 unit at all five difficulties; every item level
+// 0..4 includes STR_NEWSPAPER. enemy-force-chunks/1.json.gz supplies the
+// objective wave 2 / STR_BANDIT raceBonus.missionCustomDeploy and the
+// unrestricted recurringTerrorNoPenalty1 script (firstMonth 1, odds 15).
+// Only the independently witnessed deployment equipment is indexed.
+// Mission appearance, victory and intact item recovery remain assumptions.
+export function restoreNewspaperDeploymentRoute(data,itemIndex){
+  const item='STR_NEWSPAPER',deployment='STR_ATTACK_BANDIT_RAID';
+  if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return false;
+  const row=itemIndex.get(item),rule=data.researchRules?.[item];
+  if(!row?.sourceFiles?.includes('Piratez.rul')||!rule?.needItem||rule.neededItem!==item||row.fields?.recover===false||row.fields?.fixedWeapon===true)return false;
+  const old=data.itemSupply[item]||{},loot=old.mapLoot||{},sources=loot.sources||[];
+  if(!Array.isArray(sources)||sources.some(x=>x.placement==='deploymentItemSet'&&x.deployment===deployment&&x.deploymentRow===4))return false;
+  const source={placement:'deploymentItemSet',deployment,deploymentRow:4,count:1,itemLevels:[0,1,2,3,4],
+    missionPaths:[{deployment,mission:'STR_MUTANT_POGROM_DISTRESS_NO_PENALTY',script:'recurringTerrorNoPenalty1',
+      race:'STR_BANDIT',wave:2,executionOdds:15,firstMonth:1,lastMonth:-1,
+      monthWeights:[{month:0,weight:100}],raceWeights:[{month:0,weight:0},{month:3,weight:35},{month:8,weight:20}],
+      researchPositive:[],researchNegative:[],itemPositive:[],itemNegative:[]}]};
+  data.itemSupply[item]={...old,exists:true,mapLoot:{...loot,sourceCount:Math.max(sources.length,Number(loot.sourceCount)||0)+1,sources:[...sources,source]}};
+  return true;
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -325,6 +347,7 @@ async function completeModernSpecimenIndex(url,data){
         if(items.meta?.sourceVersion==='v.o2'&&items.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)&&Array.isArray(items.items)){
           const itemIndex=new Map(items.items.map(x=>[x.id,x]));
           restoreMechtoidEventRoute(data,itemIndex);
+          restoreNewspaperDeploymentRoute(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;

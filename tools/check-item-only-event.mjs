@@ -177,3 +177,37 @@ const secondCaveReceipt=availableItemRewards(caveData,twoCaveHistory,secondCave.
 assert.equal(secondCaveReceipt.receiptKey,'event:'+cave+':run:2');
 assert(applyItemReward(caveData,twoCaveHistory,secondCave.world,secondCaveReceipt.step,structuredClone).ok);
 console.log('PASS mixed event continuation after settled research award with distinct receipt');
+
+
+// Newspaper: actual v.o2 bandit raid equipment, not a fabricated map
+// placement. Positive race selection begins in month 3 and the complete
+// source bucket at month 8 persists thereafter.
+import {restoreNewspaperDeploymentRoute} from '../public/db-runtime.js';
+{
+ const item='STR_NEWSPAPER',data={meta:{mod:{version:'v.o2'},source:{metadataSha256:'a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'}},
+  researchRules:{[item]:{needItem:true,neededItem:item}},itemSupply:{}};
+ const itemIndex=new Map([[item,{sourceFiles:['Piratez.rul'],fields:{}}]]);
+ assert(!restoreNewspaperDeploymentRoute(data,new Map()));
+ assert(restoreNewspaperDeploymentRoute(data,itemIndex));
+ assert(!restoreNewspaperDeploymentRoute(data,itemIndex));
+ assert.equal(data.itemSupply[item].mapLoot.sourceCount,1);
+ const first=mapSpecimenRoutes(data,item,1,0)[0];
+ assert.equal(first.evidence.month,3);
+ assert.equal(first.evidence.placement,'deploymentItemSet');
+ assert.equal(first.evidence.deploymentRow,4);
+ assert.equal(first.evidence.race,'STR_BANDIT');
+ assert.equal(first.evidence.terrain,undefined);
+ const late=mapSpecimenRoutes(data,item,1,20)[0];
+ assert.equal(late.evidence.month,20);
+ assert.equal(mapSpecimenRoutes(data,item,1,20,{excludeEvidence:e=>e.month===20})[0].evidence.month,21);
+ assert.equal(mapSpecimenRoutes(data,item,2,20).length,0);
+ assert.equal(mapSpecimenRoutes(data,item,2,20,{allowPartial:true})[0].quantity,1);
+ const world={...w,month:20};
+ const step={type:'externalInputs',items:{[item]:1},assumption:true,mapLootEvidence:late.evidence};
+ assert(checkMapSpecimenAssumption(world,step,data).ok);
+ assert(!checkMapSpecimenAssumption(world,{...step,items:{[item]:2}},data).ok);
+ assert(!checkMapSpecimenAssumption(world,{...step,mapLootEvidence:{...late.evidence,race:'STR_NAZIS'}},data).ok);
+ assert(!checkMapSpecimenAssumption(world,{...step,mapLootEvidence:{...late.evidence,deploymentRow:5}},data).ok);
+ assert(!checkMapSpecimenAssumption({...world,month:2},{...step,mapLootEvidence:{...late.evidence,month:2}},data).ok);
+ console.log('PASS source-backed newspaper deployment equipment recovery and exact race/month gates');
+}

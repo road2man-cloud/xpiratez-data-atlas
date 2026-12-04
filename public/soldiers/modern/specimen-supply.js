@@ -72,11 +72,49 @@ export function indexedFiniteSupply(data,item){
 // not an executed mission or a reward. Old indexes omit zero-weight buckets,
 // so only explicitly recorded positive months are used, never extrapolated.
 const mapKeys=['item','terrain','block','deployment','mission','script'];
+const deploymentKeys=['item','deployment','mission','script','race','wave','deploymentRow'];
+// OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
+// choose the last weight bucket at or before the campaign month. Unlike
+// the legacy truncated map index, the targeted deployment witness stores
+// the complete selected-race buckets, including explicit zero.
+function deploymentRecoveryMonth(path,currentMonth,exclude){
+ const first=path.firstMonth??0,last=path.lastMonth??-1;
+ if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last)||!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)return null;
+ const weights=[path.monthWeights,path.raceWeights];
+ if(weights.some(xs=>!Array.isArray(xs)||!xs.length||xs.some(x=>!Number.isSafeInteger(x.month)||x.month<0||!Number.isFinite(x.weight)||x.weight<0)||new Set(xs.map(x=>x.month)).size!==xs.length))return null;
+ const sorted=weights.map(xs=>xs.slice().sort((a,b)=>a.month-b.month));
+ const start=Math.max(0,currentMonth,first);
+ for(let month=start;month<=start+12&&(last<0||month<=last);month++){
+  if(sorted.every(xs=>(xs.filter(x=>x.month<=month).at(-1)?.weight||0)>0)&&!exclude(month))return month;
+ }
+ return null;
+}
+
 export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidence=()=>false,allowPartial=false}={}){
  if(!valid(count)||!Number.isSafeInteger(currentMonth)||currentMonth<0)return [];
  const out=[],seen=new Set(),s=data.itemSupply?.[item];
  if(!s?.exists)return out;
  for(const source of list(s.mapLoot?.sources)){
+  if(source.placement==='deploymentItemSet'){
+   // One recoverable item from one explicitly equipped unit. Do not
+   // pretend equipment is a fixed terrain placement or credit a stack.
+   if(source.count!==1||(!allowPartial&&count!==1)||
+      !Array.isArray(source.itemLevels)||JSON.stringify(source.itemLevels)!=='[0,1,2,3,4]'||
+      !Number.isSafeInteger(source.deploymentRow)||source.deploymentRow<1)continue;
+   for(const path of list(source.missionPaths)){
+    const evidence={item,placement:'deploymentItemSet',deployment:source.deployment,deploymentRow:source.deploymentRow,
+      mission:path.mission,script:path.script,race:path.race,wave:path.wave};
+    if(path.deployment!==source.deployment||!Number.isSafeInteger(path.wave)||path.wave<1||
+       ['item','deployment','mission','script','race'].some(k=>typeof evidence[k]!=='string'||!evidence[k]))continue;
+    const fields=['researchPositive','researchNegative','itemPositive','itemNegative'];
+    if(fields.some(k=>path[k]!=null&&(!Array.isArray(path[k])||path[k].some(id=>typeof id!=='string'||!id))))continue;
+    const month=deploymentRecoveryMonth(path,currentMonth,m=>excludeEvidence({...evidence,month:m}));
+    if(month===null)continue;
+    const row={evidence:{...evidence,month},...Object.fromEntries(fields.map(k=>[k,list(path[k])])),...(allowPartial?{quantity:1}:{})};
+    const key=JSON.stringify(row);if(!seen.has(key)){seen.add(key);out.push(row);}
+   }
+   continue;
+  }
   const random=source.placement==='randomOnBlock';
   const quantity=random?1:Math.min(count,source.count);
   // A positive indexed draw proves a possible outcome, not guaranteed loot.
@@ -105,6 +143,8 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
  return out.sort((a,b)=>a.evidence.month-b.evidence.month);
 }
 export function sameMapSpecimenSource(a,b){
+ if(a?.placement==='deploymentItemSet'||b?.placement==='deploymentItemSet')
+  return !!a&&!!b&&a.placement===b.placement&&deploymentKeys.every(k=>a[k]===b[k]);
  return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){
@@ -117,5 +157,6 @@ export function checkMapSpecimenAssumption(world,step,data){
  const routes=mapSpecimenRoutes(data,e.item,count,world.month).filter(x=>sameMapSpecimenSource(x.evidence,e)&&x.evidence.month===e.month);
  const route=routes.find(x=>x.researchPositive.every(active)&&!x.researchNegative.some(active)&&x.itemPositive.every(has)&&(!x.itemNegative.length||world.otherItems!=null&&!x.itemNegative.some(has)));
  if(!route)return {ok:false,reason:'지도 표본 출처·수량·임무 연구/아이템 조건 미충족'};
+ if(e.placement==='deploymentItemSet')return {ok:true,notes:['색인 임무 장비 회수: '+e.mission+' / '+e.script+' · '+e.month+'개월 · '+e.race+' / '+e.deployment+' 편성 '+e.deploymentRow+'번', '색인 장비 1개를 회수한다는 조건부 가정. 실제 임무 생성·적 배치·전투 승리·장비 보존 및 회수는 미검증']};
  return {ok:true,notes:['색인 임무 조건: '+e.deployment+' / '+e.script+' · '+e.month+'개월 · '+e.terrain+' / '+e.block,e.placement==='randomOnBlock'?'색인 확률 배치에서 1개를 뽑아 회수한다는 조건부 가정. 실제 임무·배치·회수 미검증':'지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증']};
 }
