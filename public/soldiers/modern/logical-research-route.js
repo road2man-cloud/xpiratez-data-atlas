@@ -453,12 +453,29 @@ export function indexedEventOccurrencePrefixes(pack,event,metadata,{maxActions=5
 // Locate actual inventory-producing actions in the existing seed ledger.
 // The index only proposes prefixes: stock, receipts and recipes are checked
 // again by the live forward session, including consumption of materials.
-export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidates=6,acceptCandidate=null,diverse=false}={}){
+export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidates=6,acceptCandidate=null,diverse=false,allowMapSpecimens=false}={}){
  const metadata=data.meta?.source?.metadataSha256,supply=data.itemSupply?.[item];
  if(!metadata||pack?.sourceMetadataSha256!==metadata||!supply?.exists)return [];
  const research=new Set((supply.researchGrants||[]).map(g=>g.research));
  const events=new Set((supply.eventGrants||[]).filter(g=>(g.grants||[]).some(x=>['every','everyMulti'].includes(x.mode)&&x.count>0)).map(g=>g.event));
  const recipes=new Set((supply.manufacture||[]).map(g=>g.id));
+ // Recorded conditional recoveries (newspaper, quest equipment, etc.) are
+ // stock-prefix candidates too. Match an actual indexed placement, not an
+ // unrestricted externalInputs grant. Live gates, occurrence claims and
+ // final stock still have to pass the same chronological replay.
+ const mapWitnesses=new Map();
+ const mapTerminal=step=>{
+  const e=step?.mapLootEvidence,n=step?.items?.[item];
+  if(!allowMapSpecimens||step?.type!=='externalInputs'||step.assumption!==true||
+     e?.item!==item||Object.keys(step.items||{}).length!==1||
+     !Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(e.month)||e.month<0||
+     (step.functions||[]).length||Number(step.funds||0)!==0||indexedFiniteSupply(data,item))return false;
+  const key=JSON.stringify([e,n]);
+  if(!mapWitnesses.has(key))mapWitnesses.set(key,
+   mapSpecimenRoutes(data,item,n,e.month).some(route=>
+    route.evidence.month===e.month&&sameMapSpecimenSource(route.evidence,e)));
+  return mapWitnesses.get(key);
+ };
  const candidates=[],seen=new Set();
  for(const [source,row] of Object.entries(pack.rows||{})){
   const steps=row?.steps;if(!Array.isArray(steps))continue;
@@ -466,7 +483,8 @@ export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidate
    const s=steps[i];
    if(!(s?.type==='purchaseSpecimen'&&s.item===item||
      s?.type==='manufacture'&&(s.item===item||recipes.has(s.recipe)||Number(indexedFixedProduction(data,s.recipe)?.[item]||0)>0)||
-     s?.type==='collectItemReward'&&(s.sourceType==='research'&&research.has(s.source)||s.sourceType==='event'&&events.has(s.source))))continue;
+     s?.type==='collectItemReward'&&(s.sourceType==='research'&&research.has(s.source)||s.sourceType==='event'&&events.has(s.source))||
+     mapTerminal(s)))continue;
    const prefix=steps.slice(0,i+1),key=JSON.stringify(prefix);
    if(seen.has(key))continue;seen.add(key);
    candidates.push({source,steps:prefix});
@@ -481,7 +499,9 @@ export function indexedStockPrefixes(pack,data,item,{maxActions=512,maxCandidate
   if(acceptCandidate&&!acceptCandidate(row))continue;
   if(!diverse){selected.push(row);if(selected.length>=maxCandidates)break;continue;}
   const step=row.steps.at(-1);
-  const key=JSON.stringify([step.type,step.recipe||step.source||step.item,step.sourceType||null]);
+  const key=step.mapLootEvidence?
+   JSON.stringify(['map',step.mapLootEvidence.placement,step.mapLootEvidence.deployment,step.mapLootEvidence.script,step.mapLootEvidence.block,step.mapLootEvidence.deploymentRow]):
+   JSON.stringify([step.type,step.recipe||step.source||step.item,step.sourceType||null]);
   if(!mechanisms.has(key)){
    mechanisms.add(key);selected.push(row);
    if(selected.length>=maxCandidates)break;
@@ -918,7 +938,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    if(!stockSeedCache.has(item))stockSeedCache.set(item,indexedStockPrefixes(seedPack,data,item,{
     maxActions:Math.min(1024,Math.max(512,initialLength+64)),
     maxCandidates:Math.min(12,Math.max(6,Math.ceil(maxMethods/2))),
-    acceptCandidate:seedAllowed,diverse:true
+    acceptCandidate:seedAllowed,diverse:true,
+    allowMapSpecimens:preferMapLootEvidence&&!requireAcquiredSpecimens
    }));
    const seedOptions=['seed','search'],seedKey=choiceKey('specimen-seed',item,JSON.stringify([count,depth,[...acquiring]]));
    const candidates=stockSeedCache.get(item);
