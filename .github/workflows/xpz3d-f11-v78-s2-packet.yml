@@ -1,0 +1,37 @@
+name: XPZ3D F11 V78 native S2 static packet
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb'
+      - '.github/workflows/xpz3d-f11-v78-s2-packet.yml'
+permissions:
+  contents: read
+jobs:
+  native-static-packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate native S2 XPZC from the exact validated V78 GLB
+        run: |
+          mkdir -p f11-v78-s2-native
+          node --check 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs'
+          node 'experimental/xpz3d/f11/r138h-native-s2-warm-20261128/source/glb_to_s2_palette.cjs' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb' f11-v78-s2-native/F11_V27_V78_LOD2100.xpzc f11-v78-s2-native/F11_V27_V78_LOD2100.json --v78-runtime
+      - name: Publish static native integration candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-lod2100-native-s2-static-packet
+          path: f11-v78-s2-native/
+          if-no-files-found: error

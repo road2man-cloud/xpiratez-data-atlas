@@ -4,17 +4,29 @@
 // distribute it to FOUR per-material color strata, preserve ALL 2100 faces.
 // Node built-ins only. No imitation renderer, no local Python.
 const fs=require('fs'),zlib=require('zlib'),path=require('path'),crypto=require('crypto');
-const [input,output,report]=process.argv.slice(2);
+const [input,output,report,mode]=process.argv.slice(2);
+const v78=mode==='--v78-runtime';
+if(mode&&!v78)throw Error('Unknown conversion mode '+mode);
 if(!input||!output||!report)throw Error('usage node glb_to_s2_palette.cjs input.glb output.xpzc report.json');
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const glb=fs.readFileSync(input);
+const inputGitBlob=crypto.createHash('sha1').update('blob '+glb.length+'\0').update(glb).digest('hex');
+if(v78&&inputGitBlob!=='ef3f5e3fc722ab4487754effd3579f7fd7d0ba72')throw Error('Unexpected V78 source GLB blob '+inputGitBlob);
 assert(glb.toString('ascii',0,4)==='glTF'&&glb.readUInt32LE(8)===glb.length,'bad GLB');
 const jsonLength=glb.readUInt32LE(12),g=JSON.parse(glb.toString('utf8',20,20+jsonLength));
 const binPos=20+jsonLength;
 assert(glb.toString('ascii',binPos+4,binPos+8)==='BIN\0','no embedded bin');
 const bin=glb.subarray(binPos+8,binPos+8+glb.readUInt32LE(binPos));
+if(v78) {
+ assert(g.meshes.length===1&&g.meshes[0].primitives.length===2&&g.skins.length===1&&g.skins[0].joints.length===63,'Unexpected V78 mesh/skin');
+ const meshNodes=g.nodes.filter(n=>n.mesh!==undefined);
+ assert(meshNodes.length===1&&meshNodes[0].mesh===0&&meshNodes[0].skin===0&&!meshNodes[0].matrix&&!meshNodes[0].translation&&!meshNodes[0].rotation&&!meshNodes[0].scale,'Unexpected V78 mesh transform');
+ const roots=g.scenes[g.scene??0].nodes;
+ assert(roots.length===1&&g.nodes[roots[0]].name==='Z-up to glTF Y-up','Missing V78 Z-up wrapper');
+ assert(g.meshes[0].primitives.every(p=>(p.mode??4)===4&&p.indices!==undefined),'Expected indexed triangles');
+}
 const types={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
 const sizes={5120:1,5121:1,5122:2,5123:2,5125:4,5126:4};
 const readers={5120:'readInt8',5121:'readUInt8',5122:'readUInt16LE',5123:'readUInt16LE',5125:'readUInt32LE',5126:'readFloatLE'};
@@ -107,6 +119,60 @@ function kindOf(meshName,materialName) {
  if(n.includes('jacket')||n.includes('armor'))return 3;
  return 5;
 }
+// V78 uses its authored mesh-local Z-up geometry without the old R36MK
+// synthetic arm rotation. The XPZC v2 reader consumes Z-up points directly.
+// glTF base color textures are sRGB; vertex colors and material factors are
+// linear. Sample texels with clamp/linear filtering, then pack an approximate
+// sRGB display palette for the existing native flat-color material path.
+const srgbToLinear=x=>x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4);
+const linearToSrgb=x=>{x=clamp(x);return x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055};
+function v78Sample(img,uv) {
+ const fx=clamp(uv[0])*img.w-0.5,fy=clamp(uv[1])*img.h-0.5;
+ const x0=Math.floor(fx),y0=Math.floor(fy),dx=fx-x0,dy=fy-y0;
+ const read=(x,y,k)=>srgbToLinear(img.pix[(Math.max(0,Math.min(img.h-1,y))*img.w+Math.max(0,Math.min(img.w-1,x)))*4+k]/255);
+ return [0,1,2].map(k=>(1-dy)*((1-dx)*read(x0,y0,k)+dx*read(x0+1,y0,k))+dy*((1-dx)*read(x0,y0+1,k)+dx*read(x0+1,y0+1,k)));
+}
+const barycentricSamples=[[1/3,1/3,1/3],[0.6,0.2,0.2],[0.2,0.6,0.2],[0.2,0.2,0.6]];
+function v78Color(inds,uvs,vcols,img,factor) {
+ const samples=barycentricSamples.map(w=>{
+  const interpolate=(arr,k)=>inds.reduce((sum,id,i)=>sum+w[i]*arr[id][k],0);
+  const color=vcols?[0,1,2].map(k=>interpolate(vcols,k)):[1,1,1];
+  const tex=img?v78Sample(img,[interpolate(uvs,0),interpolate(uvs,1)]):[1,1,1];
+  return mul(mul(color,tex),factor);
+ });
+ return mix(samples).map(linearToSrgb);
+}
+// Deterministic color-space partitioning instead of mixing all head/hair/eye
+// triangles into just four luminance buckets. The native adapter allows 48 groups.
+function v78Buckets(tris,limit) {
+ const boxes=[tris];
+ while(boxes.length<limit){
+  let best=-1,axis=0,score=0;
+  for(let i=0;i<boxes.length;i++){
+   if(boxes[i].length<2)continue;
+   for(let k=0;k<3;k++){
+    const vals=boxes[i].map(t=>t.rgb[k]),range=Math.max(...vals)-Math.min(...vals);
+    if(range<1/255)continue;
+    const mean=vals.reduce((s,v)=>s+v,0)/vals.length;
+    const variance=vals.reduce((s,v)=>s+(v-mean)**2,0);
+    if(variance>score){best=i;axis=k;score=variance}
+   }
+  }
+  if(best<0)break;
+  const box=boxes[best].slice().sort((a,b)=>a.rgb[axis]-b.rgb[axis]||a.order-b.order);
+  const mid=Math.floor(box.length/2);boxes.splice(best,1,box.slice(0,mid),box.slice(mid));
+ }
+ return boxes;
+}
+const expectedGeometry=new Map();
+function addFace(map,bytes){const key=bytes.toString('hex');map.set(key,(map.get(key)||0)+1)}
+function recordOriginalFace(p,inds){
+ const a=g.accessors[p.attributes.POSITION],v=g.bufferViews[a.bufferView];
+ assert(a.componentType===5126&&a.type==='VEC3'&&!a.normalized,'V78 positions must be float32 vec3');
+ const off=(v.byteOffset||0)+(a.byteOffset||0),stride=v.byteStride||12;
+ const parts=inds.map(i=>{assert(Number.isInteger(i)&&i>=0&&i<a.count,'V78 index out of range');return bin.subarray(off+i*stride,off+i*stride+12)});
+ addFace(expectedGeometry,Buffer.concat(parts));
+}
 const outGroups=[],audit=[];
 for(let mi=0;mi<g.meshes.length;mi++){
  const mesh=g.meshes[mi];
@@ -119,22 +185,35 @@ for(let mi=0;mi<g.meshes.length;mi++){
   const vcols=p.attributes.COLOR_0!==undefined?accessor(p.attributes.COLOR_0):null;
   const mat=g.materials[p.material],img=imageFor(mat),factor=(mat.pbrMetallicRoughness?.baseColorFactor||[1,1,1,1]).slice(0,3);
   const fallback=(mesh.name||'').includes('CONTINUOUS_SKIN')?[.76,.61,.52]:[.72,.69,.66];
-  const kind=kindOf(mesh.name||'',mat.name||'');
+  const kind=v78?(p.material===0?2:3):kindOf(mesh.name||'',mat.name||'');
+  if(v78){
+   assert(p.material===0||p.material===1,'Unexpected V78 material');
+   assert(!img||uvs,'Missing UV for textured material');
+   if(img){
+    const t=g.textures[mat.pbrMetallicRoughness.baseColorTexture.index],s=g.samplers[t.sampler];
+    assert(s.wrapS===33071&&s.wrapT===33071&&s.minFilter===9729&&s.magFilter===9729,'Unexpected V78 sampler');
+   }
+  }
   const triangles=[];
   assert(indices.length%3===0,'non-tri primitive');
   for(let i=0;i<indices.length;i+=3){
    const inds=indices.slice(i,i+3);
-   const verts=inds.map(k=>posePoint(pos[k],joints?.[k],weights?.[k]));
+   if(v78)recordOriginalFace(p,inds);
+   const verts=inds.map(k=>v78?pos[k]:posePoint(pos[k],joints?.[k],weights?.[k]));
    const uv=uvs?mix(inds.map(k=>[uvs[k][0],uvs[k][1],0])).slice(0,2):null;
-   const col=img&&uv?mul(sample(img,uv),factor):vcols?mul(mix(inds.map(k=>vcols[k].slice(0,3))),factor):mul(fallback,factor);
+   const col=v78?v78Color(inds,uvs,vcols,img,factor):img&&uv?mul(sample(img,uv),factor):vcols?mul(mix(inds.map(k=>vcols[k].slice(0,3))),factor):mul(fallback,factor);
    const rgb=col.map(x=>clamp(x)),luma=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
-   triangles.push({verts,rgb,luma});
+   triangles.push({verts,rgb,luma,order:i/3});
   }
-  triangles.sort((a,b)=>a.luma-b.luma);
-  // Four ranked palettes per actual material, max 24 groups for six primitives.
+  let buckets;
+  if(v78)buckets=v78Buckets(triangles,p.material===0?32:16);
+  else {
+   triangles.sort((a,b)=>a.luma-b.luma);
+   buckets=Array.from({length:4},(_,q)=>triangles.slice(Math.floor(q*triangles.length/4),Math.floor((q+1)*triangles.length/4)));
+  }
   let nonempty=0;
-  for(let q=0;q<4;q++){
-   const first=Math.floor(q*triangles.length/4),last=Math.floor((q+1)*triangles.length/4),subset=triangles.slice(first,last);
+  for(let q=0;q<buckets.length;q++){
+   const subset=buckets[q];
    if(!subset.length)continue;
    const col=mix(subset.map(x=>x.rgb));
    const packed=col.map(x=>Math.round(clamp(x)*255));
@@ -156,7 +235,29 @@ for(const group of outGroups){
  }
  chunks.push(data);
 }
-const outputBytes=Buffer.concat(chunks);fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,outputBytes);
+const outputBytes=Buffer.concat(chunks);
+// Match the actual R138E header ABI and compare a multiset of oriented
+// float32 coordinate triplets against the original index stream. Reordering
+// across palette groups is allowed; dropping, duplicating or flipping faces is not.
+let nativeABI=null;
+if(v78){
+ const b=outputBytes,groups=b.readUInt32LE(8),count=b.readUInt32LE(12);
+ assert(b.toString('ascii',0,4)==='XPZC'&&b.readUInt32LE(4)===2&&groups>0&&groups<=48&&count===2100,'Native header mismatch');
+ assert(b.subarray(16,32).every(x=>x===0),'Reserved header must be zero');
+ let off=32,triangles=0;const got=new Map();
+ for(let i=0;i<groups;i++){
+  assert(off+16<=b.length,'Truncated group header');
+  const kind=b.readUInt32LE(off),n=b.readUInt32LE(off+4),verts=b.readUInt32LE(off+8),color=b.readUInt32LE(off+12);off+=16;
+  assert(kind<=5&&n>0&&verts===n*3&&verts<=15000&&color<=0xffffff&&off+verts*12<=b.length,'Native group mismatch');
+  for(let k=0;k<n;k++)addFace(got,b.subarray(off+k*36,off+(k+1)*36));
+  off+=verts*12;triangles+=n;
+ }
+ assert(off===b.length&&triangles===count&&got.size===expectedGeometry.size&&[...expectedGeometry].every(([k,n])=>got.get(k)===n),'Native packet geometry differs');
+ nativeABI={headerBytes:32,groupHeaderBytes:16,version:2,maxGroups:48,groupCount:groups,triangleCount:triangles,allOrientedFloat32FacesPreserved:true,consumedBytes:off};
+}
+fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,outputBytes);
 const result={schema:'xpz3d.r138g.native_s2_palette/v2',sourceGLBSHA256:sha(glb),packetSHA256:sha(outputBytes),packetBytes:outputBytes.length,triangles:faceCount,groups:outGroups.length,imagesDecoded:imageCache.size,materialAudit:audit,palette:outGroups.map(({kind,material,quantile,color,triangles})=>({kind,material,quantile,color,triangles})),pose:'static weighted arms-down, preserved 2100 original triangles',nativeRenderer:'Nival S2 IGScene CreateMesh; textures sampled offline into 4 material palettes, NOT native UV texture mapping',engineVerified:false};
+if(v78)Object.assign(result,{schema:'xpz3d.f11.v78.native_s2_palette/v2',inputGitBlob,pose:'authored mesh-local Z-up static geometry; no synthetic arm pose',nativeABI,sourceRigJoints:63,sourceMaterialCount:g.materials.length,paletteMethod:'4 interior barycentric samples; sRGB texture decode, clamp/linear UV sampling, linear vertex color and factor multiplication, deterministic color partitioning (32 head + 16 garment cap)',limitations:['Native packet contains static positions and flat RGB groups, not UV, normal maps or skin weights.','Native runtime shader color transfer and visual fidelity are unverified.','No S2 execution, native skinning, native texture mapping or window capture in this job.','Original GLB remains unchanged and is the full-fidelity source.']});
+fs.mkdirSync(path.dirname(report),{recursive:true});
 fs.writeFileSync(report,JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({packet:output,bytes:result.packetBytes,sha:result.packetSHA256,triangles:faceCount,groups:outGroups.length,decodedImages:imageCache.size,materialAudit:audit}));
