@@ -1,0 +1,70 @@
+name: XPZ3D F11 V78 native runtime handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2RuntimeSmoke.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Build-V78RuntimeSmoke.ps1'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_RUNTIME.md'
+      - '.github/workflows/xpz3d-f11-v78-native-runtime-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  runtime-handoff:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2RuntimeSmoke.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Build-V78RuntimeSmoke.ps1
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_RUNTIME.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-native-link-handoff
+          run-id: 47347633369
+          github-token: ${{ github.token }}
+          path: runtime-handoff
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: runtime-handoff/inputs/geometry
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-bind-input
+          run-id: 47261906822
+          github-token: ${{ github.token }}
+          path: runtime-handoff/inputs/bind
+      - name: Assemble new runtime handoff only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          $out='runtime-handoff'
+          Copy-Item (Join-Path $base 'source/XPZV78S2RuntimeSmoke.cpp'),(Join-Path $base 'source/Build-V78RuntimeSmoke.ps1'),(Join-Path $base 'S2_NATIVE_RUNTIME.md') $out
+          $tokens=$null;$errors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path (Join-Path $out 'Build-V78RuntimeSmoke.ps1')).Path,[ref]$tokens,[ref]$errors)
+          if($errors.Count){throw ($errors|Out-String)}
+          $receipt=Get-Content -Raw (Join-Path $out 'native-s2-link-20261204.json') | ConvertFrom-Json
+          if(-not $receipt.native_linked -or $receipt.exe_launched){throw 'Unexpected prior checkpoint'}
+          $inputs=@('inputs/geometry/part-0.xsv','inputs/geometry/part-1.xsv','inputs/bind/F11_V78_BIND63.xsb')
+          $manifest=[ordered]@{previous_link_run=47347633369;geometry_run=47261515220;bind_run=47261906822;runtime_compiled=$false;runtime_linked=$false;runtime_executed=$false;files=@()}
+          foreach($rel in ($inputs+@('XPZV78S2RuntimeSmoke.cpp','Build-V78RuntimeSmoke.ps1'))){
+            $file=Get-Item -LiteralPath (Join-Path $out $rel)
+            if($file.Length -le 0){throw "Missing input: $rel"}
+            $manifest.files+=@{path=$rel;bytes=$file.Length;sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLower()}
+          }
+          $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $out 'runtime-handoff-manifest.json') -Encoding utf8
+          Write-Output 'RUNTIME_HANDOFF_READY; native smoke compile/link/run NOT EXECUTED'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-native-runtime-handoff
+          path: runtime-handoff/
+          if-no-files-found: error
