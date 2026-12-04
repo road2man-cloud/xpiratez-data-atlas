@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 3,
+  "revision": 4,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -15,7 +15,7 @@
     "runId": 47393193522,
     "runStatus": "failure",
     "pagesRunId": 47402083983,
-    "pagesStatus": "in_progress",
+    "pagesStatus": "failure",
     "note": "Stored worklist snapshot, not live coverage; certification requires existing gates.",
     "previousAlt4Actions": 2075,
     "alt4Observation": {
@@ -44,6 +44,11 @@
       "artifactBytes": 165541647,
       "expired": false,
       "downloadVerified": false
+    },
+    "latestPagesFailure": {
+      "runId": 47402083983,
+      "step": "Browser smoke",
+      "detail": "check-atlas-completion-browser.mjs:20; 60000ms waiting for loaded rowCount; prior site smoke 13/13 passed"
     }
   },
   "tasks": [
@@ -144,7 +149,20 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Wire production restore and temporary-index staging, then browser and Pages; recover existing artifact before rerun. Do not deploy split data before consumer gate."
+      "next": "Run focused workflow integration and actual artifact 15878356215 restore tests on isolated branch; investigate Pages completion-browser timeout; retain split storage hold until verified; then review PR. Do not rerun production or deploy prematurely.",
+      "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
+      "implementationVerification": {
+        "kind": "static source invariants and remote blob equality",
+        "checks": {
+          "savedBlob": true,
+          "noDirectPush": true,
+          "acceptedGate": true,
+          "splitHold": true,
+          "preservation": true,
+          "pagesDispatch": true
+        },
+        "executionVerified": false
+      }
     }
   ],
   "history": [
