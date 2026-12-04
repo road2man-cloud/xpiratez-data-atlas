@@ -725,7 +725,7 @@ jobs:
           // Compare the same live demand vector throughout one trial. Excess
           // inventory of an already satisfied specimen must not be a new
           // goal-progress reward. Later consuming research reopens its demand.
-          let scoreStockLimits=new Map();
+          let scoreStockLimits=new Map(),directSpecimenWeights=new Map();
           const targetSatisfied=(w,g)=>g.event?generated(w,g.id):g.stock?Number(w.items?.[g.id]||0)>=(g.count||1):active(w,g.id);
           const liveStockLimits=(w,groups)=>{
             const limits=new Map();
@@ -743,7 +743,25 @@ jobs:
             for(const g of [...groups.values(),...sourceCandidates.values(),...cascade.values()])if(g.stock)require(g.id,g.count||1);
             return limits;
           };
-          const cappedStock=w=>[...scoreStockLimits].reduce((n,[id,count])=>n+Math.min(count,Math.max(0,Number(w.items?.[id]||0))),0);
+          // A completed prize or laboratory specimen is more useful than the
+          // many credits/ingredients consumed to produce it. Compare real
+          // outstanding laboratory demand before generic material inventory.
+          // Freeze this vector for the whole trial, just like stock limits.
+          const liveDirectSpecimens=w=>{
+            const weights=new Map(),remaining=goals.filter(id=>!active(w,id));
+            for(const id of new Set([...goals,...nominal,...future])){
+              if(active(w,id)||closedVirtual(w,id))continue;
+              const r=data.researchRules[id],item=r?.neededItem||id;
+              if(!r?.needItem||!data.itemSupply?.[item]?.exists)continue;
+              const weight=nominalSet.has(id)||goalSet.has(id)?1024+Math.round(1024*proximity(id,remaining)):1;
+              weights.set(item,Math.max(weights.get(item)||0,weight));
+            }
+            return weights;
+          };
+          const directSpecimenScore=w=>[...directSpecimenWeights].reduce((n,[id,weight])=>n+(Number(w.items?.[id]||0)>=1?weight:0),0);
+          // Normalize partial fulfillment per real demand: a requirement for
+          // 2000 credits must not outweigh 2000 independent specimen goals.
+          const cappedStock=w=>[...scoreStockLimits].reduce((n,[id,count])=>n+Math.floor(1024*Math.min(count,Math.max(0,Number(w.items?.[id]||0)))/count),0);
           const score=w=>[
             goals.filter(id=>active(w,id)).length,
             directGoalGates.filter(id=>active(w,id)).length,
@@ -754,6 +772,7 @@ jobs:
             future.filter(id=>active(w,id)).length,
             [...sharedResearch].filter(id=>active(w,id)).length,
             [...relevantEvents].filter(id=>generated(w,id)).length,
+            directSpecimenScore(w),
             [...scoreStockLimits].filter(([id,count])=>Number(w.items?.[id]||0)>=count).length,
             cappedStock(w),
             // Preserve a replay-valid step toward an indexed source even when
@@ -771,8 +790,9 @@ jobs:
           ];
           while(processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
             const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature);
-            scoreStockLimits=liveStockLimits(initial,groups);
             for(const g of cascade.values()){if(!targetSatisfied(initial,g)){if(g.event)relevantEvents.add(g.id);else if(!g.stock)sharedResearch.add(g.id);}}
+            scoreStockLimits=liveStockLimits(initial,groups);
+            directSpecimenWeights=liveDirectSpecimens(initial);
             const beforeScore=score(initial);
             const exhaustedState=k=>{const r=attempts[k];return r?.stateSignature===signature&&!r.targetResolved&&r.strictTried===true&&!nextBias(r,'strict',signature).signature&&r.mapTried===true&&!nextBias(r,'map',signature).signature;};
             const unresolved=goals.filter(id=>!active(initial,id));
