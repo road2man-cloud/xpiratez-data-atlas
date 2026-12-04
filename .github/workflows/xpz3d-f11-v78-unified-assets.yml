@@ -23,6 +23,7 @@ on:
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime.json'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-garment.json'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-weighted-fan.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/blender-runtime-smoke.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -144,3 +145,29 @@ jobs:
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
             experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/shared-head-unified-hair-root-stitch-runtime-weighted-fan.json
           if-no-files-found: error
+  blender-runtime-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/blender-runtime-smoke.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Install Blender CPU renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+      - name: Import and render the stitched LOD2100 candidate
+        run: |
+          mkdir -p f11-runtime-smoke
+          blender -b --factory-startup --python-exit-code 1 --python 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/blender-runtime-smoke.py' -- 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb' f11-runtime-smoke
+      - name: Publish runtime smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-lod2100-blender-runtime-smoke
+          path: f11-runtime-smoke/
+          if-no-files-found: warn
