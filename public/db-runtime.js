@@ -637,6 +637,7 @@ async function completeModernSpecimenIndex(url,data){
           for(const id of ['STR_GDX_011','STR_GDX_030','STR_GDX_010','STR_VIP_KIDNAPPING',
             'STR_GDX_044','STR_DOCTOR_X_KNIGHT_60','STR_TEC_190','STR_MARS_CAPSULE',
             'STR_ZAN_01','STR_CYDONIA_OR_BUST'])addGateResearch(id);
+          const processGateFrontier=()=>{
           let gi=0,gr=0;
           while(gi<gateItems.length||gr<gateResearch.length){
             if(gr<gateResearch.length){
@@ -669,6 +670,32 @@ async function completeModernSpecimenIndex(url,data){
               for(const dep of [...(ids(old.generalRequires)||[]),...(ids(old.buyRequires)||[])])addGateResearch(dep);
             }
           }
+          };
+          processGateFrontier();
+          // ALT4 checkpoint 1852: retain every previous witness, then give
+          // the still-blocked specimen cones their own bounded gate pass.
+          // A new pass deliberately revisits a prior root whose downstream
+          // gates might have been omitted when the old 100-node cap was hit.
+          // Only validated item/recipe/research witnesses can enter the index.
+          gateItems.length=0;gateResearch.length=0;
+          gateItemSeen.clear();gateResearchSeen.clear();
+          for(const id of [
+            'STR_ETHEREAL_COMMANDER','STR_ETHEREAL_LEADER','STR_ETHEREAL_NOVICE','STR_ETHEREAL_SOLDIER',
+            'STR_ACADEMY_PIONEER','STR_ACADEMY_SCIENTIST','STR_EXPERIMENT_VICTIM','STR_BANDIT_PMC',
+            'STR_AQUAMAN_CORPSE','STR_AQUAMAN_TERRORIST','STR_CHURCH_ELITE','STR_REAPER_TERRORIST',
+            'STR_CIVILIAN_TRIBAL','STR_GUILD_MEDIC','STR_REAPER_CAVALRY_TERRORIST','STR_ERIDIAN_BEASTMASTER',
+            'STR_BOUNTY_HUNTING_PRIZE_JACK_FAVOR','STR_UBER_BELTER','STR_SMUGGLER_NEGOTIATOR',
+            'STR_SMUGGLER_NEGOTIATOR_BROKEN','STR_GDX_LAB_BLUEPRINT','STR_NAZI_MAGE',
+            'STR_DOCTOR_X_KNIGHT_60','STR_DOCTOR_X_KNIGHT_50','STR_ARMOR_DOCTOR_X_KNIGHT',
+            'STR_CORPSE_DOCTOR_X_KNIGHT_GEO','STR_JADE_URN','STR_VAMPIRE_ESSENCE','STR_ZOMBIE_ESSENCE',
+            'STR_DOCTOR_X_VAMPIRE','STR_CORPSE_DOCTOR_X_VAMPIRE_GEO','STR_ZOMBIE_SADAKO_CORPSE',
+            'STR_ZOMBIE_SADAKO_TERRORIST','STR_TINY_DRILL','STR_MENACING_HULL'
+          ])addGateItem(id);
+          for(const id of ['STR_ETHEREAL_COMMANDER','STR_SPACE_SURVIVAL_PREQ','STR_CYBERNETIC_INTERFACE',
+            'STR_TEC_110','STR_DOCTOR_X_KNIGHT_60','STR_TINY_DRILL_INVESTIGATION_DEP',
+            'STR_CHOOSE_GRAY_QUERY','STR_CHOOSE_GOLD_QUERY','STR_CHOOSE_RED_QUERY','STR_CHOOSE_GREEN_QUERY'
+          ])addGateResearch(id);
+          processGateFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=recipeFields(row),links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
