@@ -348,7 +348,17 @@ jobs:
             currentRow=row;
             console.log(JSON.stringify({ALT4:exactActions.length,recoveredAttempts,actualGameCertified:false}));
           }
-          const seenAt=(key,signature)=>visited.get(key)===signature||(batchTries.get(key)||0)>=2;
+          // Keep the 100-distinct-target ceiling, but allow a second trial
+          // at the identical checkpoint ONLY with an untried forced choice.
+          // A changed checkpoint may also revisit an existing target.
+          const seenAt=(key,signature)=>{
+            if((batchTries.get(key)||0)>=2)return true;
+            if(batchTries.size>=maxTargets&&!batchTries.has(key))return true;
+            if(visited.get(key)!==signature)return false;
+            const record=attempts[key];
+            return record?.stateSignature!==signature||record.targetResolved||
+              !nextBias(record,'strict',signature).signature&&!nextBias(record,'map',signature).signature;
+          };
           const missing=(w,id)=>[...(data.researchRules[id]?.requires||[]),...(data.researchRules[id]?.dependencies||[])].filter(x=>!active(w,x));
           const serialize=(_k,v)=>v instanceof Set?[...v]:v instanceof Map?Object.fromEntries(v):v;
           const save=async next=>{
@@ -659,7 +669,7 @@ jobs:
             {maxAttempts:300,maxVisits:1000,maxDepth:32,maxMethods:18,maxChoiceRetries:2,maxDependencyOrders:10},
             {maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16}
           ];
-          while(batchTries.size<maxTargets&&processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
+          while(processed<maxTargets*2&&newResearchCount(session.current())<maxNewResearch&&Date.now()-started<maxBatchMs){
             const base=session.actionCount(),initial=session.current(),signature=stateKey(initial),groups=blockerGroups(initial,signature);
             scoreStockLimits=liveStockLimits(initial,groups);
             for(const g of cascade.values()){if(!targetSatisfied(initial,g)){if(g.event)relevantEvents.add(g.id);else if(!g.stock)sharedResearch.add(g.id);}}
@@ -718,6 +728,7 @@ jobs:
             if(!task)break;
             const target=task.id,targetKey=task.key;
             if(task.sourceCandidate)sourceCandidateAttempts++;
+            const alternativeOnly=visited.get(targetKey)===signature;
             visited.set(targetKey,signature);batchTries.set(targetKey,(batchTries.get(targetKey)||0)+1);processed++;
             const fromCascade=cascade.has(targetKey);if(fromCascade)cascadeAttempts++;
             const previous=attempts[targetKey]||{},nextChoiceFrontiers=previous.stateSignature===signature?{...(previous.choiceFrontiers||{})}:{},protectedGoals=[...new Set([...goals.filter(id=>active(initial,id)),...fixedBranchIds])];
@@ -799,7 +810,7 @@ jobs:
               const fullTier=retryTiers[Math.min(Math.max(stateTries(targetKey),sharedTier,historicalTier),retryTiers.length-1)];
               const tier=stalled(targetKey)?{...fullTier,maxAttempts:Math.min(fullTier.maxAttempts,260),maxVisits:Math.min(fullTier.maxVisits,850),maxChoiceRetries:1}:fullTier;
               const remainingMs=Math.max(0,maxBatchMs-(Date.now()-started));
-              const remainingTargets=Math.max(1,maxTargets-batchTries.size+1);
+              const remainingTargets=Math.max(1,maxTargets-batchTries.size+1,batchTries.size>=maxTargets?Math.min(24,maxTargets*2-processed+1):0);
               // Reserve time for remaining targets; escalate only a bounded
               // share for a high-impact or previously time-limited route.
               const fairMs=Math.max(1200,Math.floor(remainingMs/remainingTargets));
@@ -809,11 +820,13 @@ jobs:
               const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);
               const sameState=previous.stateSignature===signature;
               const strictChoice=nextBias(previous,'strict',signature);
+              const mapChoice=nextBias(previous,'map',signature);
               strictTried=true;
               // Do not replay an exhausted strict lane merely because the map
               // lane still has an untried alternative at the identical state.
-              const skipStrict=sameState&&previous.strictTried===true&&!strictChoice.signature;
+              const skipStrict=sameState&&(previous.strictTried===true||alternativeOnly)&&!strictChoice.signature;
               if(skipStrict){
+                strictTried=previous.strictTried===true;
                 result={kind:'blocked',reason:previous.strictReason||previous.reason,errors:previous.strictErrors||previous.errors||[],history:[]};
               }else{
                 result=plan({...options,deadlineMs:strictDeadline,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias});
@@ -826,9 +839,8 @@ jobs:
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic item and function assumptions remain rejected;
               // money-only accounting is allowed in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&previous.mapTried===true&&!nextBias(previous,'map',signature).signature)){
+              if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(mapChoice.signature||task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&(previous.mapTried===true||alternativeOnly)&&!mapChoice.signature)){
                 rollback();
-                const mapChoice=nextBias(previous,'map',signature);
                 mapTried=true;
                 const fallback=plan({...options,initialChoiceBias:mapChoice.bias,requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
                 if(fallback.deadlineStopped){mapTried=false;deadlineStopped=true;}
