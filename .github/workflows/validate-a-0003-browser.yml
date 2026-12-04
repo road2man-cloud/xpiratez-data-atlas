@@ -1,0 +1,74 @@
+name: Validate A-0003 real browser
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-browser.yml'
+      - 'tools/check-parallel-XPZ-A-0003-browser-live.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-browser
+  cancel-in-progress: false
+jobs:
+  table:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare existing Pages inputs
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Diagnose comparison table without weakening readiness checks
+        run: node tools/check-parallel-XPZ-A-0003-browser-live.mjs table
+  artifact:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Prepare verified original archive as browser fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003-browser"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15878356215/zip" > "$work/archive.zip"
+          echo "88f23ccb10871c4ff1180c9640fa4afd7bd798b86daaf15b40a70258331a5a3f  $work/archive.zip" | sha256sum -c
+          unzip -p "$work/archive.zip" soldier-career-normalized-v1.json.gz > "$work/original.gz"
+          echo "f09490b02a3d7daaf5a1183afb8b4c34bd0798f1dd3f9d55665561cf0adc3eab  $work/original.gz" | sha256sum -c
+          node tools/normalized-career-transport.mjs split "$work/original.gz" "$work/career.parts"
+          node --input-type=module - "$work" <<'JS'
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {join} from 'node:path';
+          const dir=process.argv[2],manifest=JSON.parse(await readFile(join(dir,'career.parts','manifest.json'),'utf8'));
+          if(manifest.sha256!=='f09490b02a3d7daaf5a1183afb8b4c34bd0798f1dd3f9d55665561cf0adc3eab'||manifest.parts.length!==3)throw Error('Fixture does not match validated original archive');
+          await writeFile(join(dir,'career.transport.json'),JSON.stringify({format:'ATLAS_CAREER_TRANSPORT_SELECTOR_V1',kind:'parts',manifest}));
+          JS
+      - name: Read real archive in Chromium
+        run: node tools/check-parallel-XPZ-A-0003-browser-live.mjs artifact "$RUNNER_TEMP/a0003-browser"
