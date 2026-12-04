@@ -9,8 +9,9 @@ on:
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Check-V78NativeSyntax.ps1'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/Build-V78NativeLink.ps1'
       - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/package-v78-native-handoff.py'
-      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-*.json'
-      - '.github/workflows/xpz3d-f11-v78-native-syntax-handoff.yml'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-syntax-20261204.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-link-20261204.json'
+      # Workflow-only edits use manual dispatch. Later runtime receipts do not rerun this checkpoint.
 permissions:
   contents: read
 jobs:
