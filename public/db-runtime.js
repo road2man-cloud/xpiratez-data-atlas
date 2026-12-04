@@ -159,11 +159,21 @@ export function restoreProjectedEventScriptRoutes(data,limit=100){
   const priorities=new Set(['STR_WASTELAND_SORCERESS','STR_GDX_011','STR_GDX_064',
     'STR_WIZ_002','STR_LFS_001','STR_LFS_002','STR_DOCTOR_X',
     'STR_DOCTOR_X_A35','STR_DOCTOR_X_A40','STR_DOCTOR_X_A60','STR_DOCTOR_X_A70',
-    'STR_DOCTOR_X_VAMPIRE','STR_NEWSPAPER','STR_SECTOID_COMMANDER','STR_MUTON_COMMANDER']);
+    'STR_DOCTOR_X_VAMPIRE','STR_NEWSPAPER','STR_SECTOID_COMMANDER','STR_MUTON_COMMANDER',
+    'STR_VAMPIRE_BLOOD','STR_VAMPIRE_BAT_TERRORIST','STR_VAMPIRE_DUDE','STR_VAMPIRE_GAL',
+    'STR_VAMPIRE_KNIGHT','STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD',
+    'STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES','STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES_PREQ',
+    'STR_TROPHY_CREDIT_WIZ_BIZ','STR_TROPHY_TARGET_100_WIZ_BIZ','STR_TEC_110',
+    'STR_APOC_MARAUDER','STR_AQUAMAN_CORPSE','STR_AQUAMAN_TERRORIST',
+    'STR_DOCTOR_X_KNIGHT_60','STR_EXPERIMENT_VICTIM','STR_FORTUNA_ANOMALY']);
   for(const [research,rows] of Object.entries(researchSources)){
     for(const source of list(rows)){
-      if(typeof source.event!=='string'||!list(source.scripts).length||
-         !Array.isArray(source.scriptIds))continue;
+      // A projection may retain its explicit script IDs but omit every
+      // corresponding row. It is repairable only with the complete,
+      // nonconflicting same-event item-grant witness checked below.
+      if(typeof source.event!=='string'||!Array.isArray(source.scriptIds)||
+         !source.scriptIds.length||source.scriptIds.some(id=>typeof id!=='string'||!id)||
+         source.scripts!=null&&!Array.isArray(source.scripts))continue;
       const explicitIds=new Set(list(source.scripts).map(x=>x?.script));
       if(source.scriptIds.length!==8&&explicitIds.size===source.scriptIds.length&&
          source.scriptIds.every(id=>explicitIds.has(id)))continue;
@@ -205,7 +215,7 @@ export function restoreProjectedEventScriptRoutes(data,limit=100){
       if(!data.researchRules?.[research])continue;
       const existing=new Map();
       let ok=true;
-      for(const route of source.scripts){
+      for(const route of list(source.scripts)){
         if(typeof route?.script!=='string'||existing.has(route.script)&&!same(existing.get(route.script),route)||
            witness&&(!witness.routes.has(route.script)||!same(witness.routes.get(route.script),route))){ok=false;break;}
         existing.set(route.script,route);
@@ -217,7 +227,7 @@ export function restoreProjectedEventScriptRoutes(data,limit=100){
       const additional=[...full].filter(([id])=>!existing.has(id)).map(([,route])=>route);
       const ids=[...new Set([...source.scriptIds,...full.keys()])];
       if(!additional.length&&ids.length===source.scriptIds.length)continue;
-      source.scripts=[...source.scripts,...additional];
+      source.scripts=[...list(source.scripts),...additional];
       source.scriptIds=ids;
       repaired++;
     }
