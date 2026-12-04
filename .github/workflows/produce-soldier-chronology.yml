@@ -626,7 +626,36 @@ jobs:
                     for(const dep of purchase.research)research(dep);
                     for(const func of purchase.functions||[])capability(func);
                   }
-                  for(const grant of supply.researchGrants||[])research(grant.research);
+                  // A discovered reward source can still need a primary
+                  // repeat completion. Do not discard its material/facility
+                  // cone merely because its research flag is active.
+                  for(const grant of supply.researchGrants||[]){
+                    const src=grant.research,r=data.researchRules[src];
+                    if(!r)continue;
+                    research(src);
+                    const repeatPossible=r.repeatable===true||active(w,src)&&
+                      ((r.getOneFree||[]).length||Object.keys(r.getOneFreeProtected||{}).length);
+                    if(!repeatPossible||closed(src))continue;
+                    if(r.cost>0&&!(r.requires||[]).length&&!(r.dependencies||[]).some(closed)&&labSamplePossible(r,src)){
+                      for(const dep of r.dependencies||[])research(dep);
+                      if(r.needItem&&(r.neededItem||src)!==n.id)specimen(r.neededItem||src);
+                      for(const func of r.requiresBaseFunc||[])capability(func);
+                    }
+                    // An event repeat must be supported by a positive,
+                    // still viable indexed occurrence; the common replay
+                    // remains responsible for actual completion and receipts.
+                    for(const row of (data.eventResearchSources||data.researchEventSources)?.[src]||[])
+                      for(const script of row.scripts||[]){
+                        if(script.executionOdds===0||difficultyImpossible(script)||
+                           generated(w,row.event)&&script.mode!=='weighted'||
+                           incompatibleEventStart(w,script,row.event)||
+                           earliestSpecimenEventMonth(script,w.month||0)===null||
+                           (script.researchPositive||[]).some(closed))continue;
+                        for(const dep of script.researchPositive||[])research(dep);
+                        for(const item of script.itemPositive||[])if(item!==n.id&&!held(item))specimen(item);
+                        earlierEvents(script);
+                      }
+                  }
                   for(const grant of supply.eventGrants||[]){
                     if(typeof grant.event!=='string'||!eventExists(w,grant.event)||incompatibleStartEvent(w,grant.event))continue;
                     const occurred=generated(w,grant.event);
@@ -720,8 +749,14 @@ jobs:
                     // A known award source may still require its consumed item
                     // for a legal replay of the remaining free-research ticket.
                     const sourceRule=data.researchRules[method.source];
-                    if(active(w,method.source)&&sourceRule?.needItem&&labSamplePossible(sourceRule,method.source)&&['free','free-protected','reenable'].includes(method.kind))
-                      specimen(sourceRule.neededItem||method.source);
+                    if(active(w,method.source)&&sourceRule&&['free','free-protected','reenable'].includes(method.kind)&&
+                       (sourceRule.repeatable===true||(sourceRule.getOneFree||[]).length||Object.keys(sourceRule.getOneFreeProtected||{}).length)){
+                      if(sourceRule.cost>0&&!(sourceRule.requires||[]).length&&!(sourceRule.dependencies||[]).some(closed)){
+                        for(const dep of sourceRule.dependencies||[])research(dep);
+                        if(sourceRule.needItem&&labSamplePossible(sourceRule,method.source))specimen(sourceRule.neededItem||method.source);
+                        for(const func of sourceRule.requiresBaseFunc||[])capability(func);
+                      }
+                    }
                   }
                 }
                 for(const [kind,sources] of [['event',(data.eventResearchSources||data.researchEventSources)?.[n.id]],['mission',data.missionResearchSources?.[n.id]]])
