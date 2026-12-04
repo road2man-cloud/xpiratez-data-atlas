@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 2,
+  "revision": 3,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -13,9 +13,9 @@
     "fullSpaceSize": null,
     "alt4Actions": 2076,
     "runId": 47393193522,
-    "runStatus": "in_progress",
-    "pagesRunId": 47399421499,
-    "pagesStatus": "pending",
+    "runStatus": "failure",
+    "pagesRunId": 47402083983,
+    "pagesStatus": "in_progress",
     "note": "Stored worklist snapshot, not live coverage; certification requires existing gates.",
     "previousAlt4Actions": 2075,
     "alt4Observation": {
@@ -32,6 +32,18 @@
       "jobId": 145255109078,
       "path": "data/soldier-source-catalog.json.gz",
       "httpStatus": 404
+    },
+    "storageFailure": {
+      "runId": 47393193522,
+      "jobId": 145267932496,
+      "code": "GH001",
+      "path": "public/data/soldier-career-normalized-v1.json.gz",
+      "reportedMiB": 157.87,
+      "artifactId": 15878356215,
+      "checkpointArtifactId": 15877860607,
+      "artifactBytes": 165541647,
+      "expired": false,
+      "downloadVerified": false
     }
   },
   "tasks": [
@@ -51,7 +63,7 @@
     {
       "id": "XPZ-C-0001",
       "worker": "C",
-      "status": "assigned",
+      "status": "review_pending",
       "attempt": 1,
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "branch": "worker/c-0001",
@@ -59,12 +71,17 @@
         "public/soldiers/modern/logical-research-route.js"
       ],
       "goal": "Reduce repeat search and improve common root traversal in existing route planner.",
-      "acceptance": "Bounded benchmark before/after and equivalent valid replay; no pruning of feasible alternatives without proof."
+      "acceptance": "Bounded benchmark before/after and equivalent valid replay; no pruning of feasible alternatives without proof.",
+      "pr": 170,
+      "draft": true,
+      "verificationRun": 47401325720,
+      "verificationStatus": "failure (prior handoff; cause not verified)",
+      "next": "Inspect failure and verify equivalent replay before merge."
     },
     {
       "id": "XPZ-D-0001",
       "worker": "D",
-      "status": "assigned",
+      "status": "merged",
       "attempt": 1,
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "branch": "worker/d-0001",
@@ -72,12 +89,15 @@
         "docs/parallel-development/evidence/D/"
       ],
       "goal": "Audit latest ALT4 artifact and existing full-table worklist; identify next independent row batches and publication evidence gaps. Read-only engine audit.",
-      "acceptance": "Run ID, source SHA, checkpoint delta, candidate vs certified distinction, exact proposed next work IDs; no engine edits."
+      "acceptance": "Run ID, source SHA, checkpoint delta, candidate vs certified distinction, exact proposed next work IDs; no engine edits.",
+      "mergeCommit": "5f9dcb261025709561dedb83c2dd247d711ef56c",
+      "pr": 169,
+      "next": "Audit complete, actual row production pending."
     },
     {
       "id": "XPZ-A-0002",
       "worker": "A",
-      "status": "review_pending",
+      "status": "merged",
       "attempt": 1,
       "base": "eab15b93e983d908dd3902aa3d229a17503613dc",
       "branch": "worker/a-0002-pages-catalog",
@@ -88,7 +108,7 @@
       ],
       "goal": "Build and verify deployment-only source catalog gzip before browser smoke; insert exact blob into Pages tree.",
       "acceptance": "Exact gzip roundtrip, stale/missing input rejected, published tree includes verified blob; full Pages run and live asset verification pending.",
-      "next": "Review and merge only this isolated patch, then inspect newly queued Pages run; verify published catalog HTTP 200 and full browser gate. Review B/C/D submissions without changing reserved scopes.",
+      "next": "Verify Pages run 47402083983 and live asset; not yet deployment-certified.",
       "verifiedSourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
       "verification": {
         "environment": "isolated ChatGPT container, Node v22.16.0, synthetic fixture",
@@ -102,7 +122,29 @@
           "temporary git index includes exact raw and gzip blobs; decompressed published bytes equal raw"
         ],
         "limitations": "No complete repository/browser run in container (DNS unavailable). Actual catalog data, full Pages CI, and public asset delivery remain unverified."
-      }
+      },
+      "mergeCommit": "455c59b0f0f159864a6dcff0b31efaba4401b11c"
+    },
+    {
+      "id": "XPZ-A-0003",
+      "worker": "A",
+      "status": "in_progress",
+      "attempt": 1,
+      "base": "5f9dcb261025709561dedb83c2dd247d711ef56c",
+      "branch": "worker/a-0003-archive-transport",
+      "scope": [
+        "tools/normalized-career-transport.mjs",
+        "tools/normalized-career-git-transport.mjs",
+        "tools/test-parallel-XPZ-A-0003*.mjs",
+        ".github/workflows/produce-soldier-chronology.yml",
+        ".github/workflows/pages.yml",
+        "public/soldiers/modern/comparison-main.js",
+        "docs/parallel-development/evidence/A/"
+      ],
+      "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
+      "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
+      "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
+      "next": "Wire production restore and temporary-index staging, then browser and Pages; recover existing artifact before rerun. Do not deploy split data before consumer gate."
     }
   ],
   "history": [
@@ -127,6 +169,12 @@
       "attempt": 1,
       "sourceCommit": "9da3ef38a26af2634daf1781703ae5709124e071",
       "notes": "Focused builder and publication tree tests passed; full production data/browser CI pending."
+    },
+    {
+      "event": "archive-transport-reserved",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "notes": "Existing two modules and five branch files confirmed. Artifact 15878356215 not expired; download not verified. No production rerun."
     }
   ]
 }
