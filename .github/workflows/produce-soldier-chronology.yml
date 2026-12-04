@@ -537,7 +537,9 @@ jobs:
             // OR-source gates are candidate objectives, not mandatory dependencies.
             // Keep their parent witnesses separate from the common-blocker count.
             const propose=(parent,n,k)=>{
-              if(!n.depth||groups.has(k)||goalSet.has(k))return;
+              // A direct blocker can also be a shared source for other blockers.
+              // Preserve both witnesses and count distinct downstream owners.
+              if(!n.depth||goalSet.has(k))return;
               if(n.stock&&(!data.itemSupply?.[n.id]?.exists||Number(w.items?.[n.id]||0)>=(n.count||1)||closedStock(w,n.id)))return;
               if(n.event&&(generated(w,n.id)||!eventExists(w,n.id)))return;
               if(!n.stock&&!n.event&&(!data.researchRules[n.id]||active(w,n.id)||closed(n.id)))return;
@@ -795,7 +797,8 @@ jobs:
             direct.sort((a,b)=>Number(batchTries.has(a))-Number(batchTries.has(b))||stateTries(a)-stateTries(b)||Number(urgent.has(b))-Number(urgent.has(a))||fair(a,b));
             const researchTask=id=>id?{key:id,id,stock:false,affected:groups.get(id)?.affected||[]}:null;
             // Give high-fanout blockers one dedicated lane before ordinary targets.
-            const leverage=[...common].filter(g=>!batchTries.has(g.key)&&g.affected.length>=16).sort((a,b)=>urgency(b)-urgency(a)||b.affected.length-a.affected.length);
+            const distinctImpact=g=>new Set([...g.affected,...(sourceCandidates.get(g.key)?.sourceAffected||[])]).size;
+            const leverage=[...common].filter(g=>!batchTries.has(g.key)&&distinctImpact(g)>=4).sort((a,b)=>distinctImpact(b)-distinctImpact(a)||urgency(b)-urgency(a));
             const goalFrontier=direct.filter(id=>proximity(id,unresolved)>0&&!batchTries.has(id)).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||proximity(b,unresolved)-proximity(a,unresolved)||fair(a,b));
             // Preserve a high-impact retry after eight other probes, using the
             // stored alternative-choice frontier rather than abandoning it.
@@ -820,7 +823,9 @@ jobs:
               .sort((a,b)=>Number(batchTries.has(a.key))-Number(batchTries.has(b.key))||stateTries(a.key)-stateTries(b.key)||
                 b.sourceImpact-a.sourceImpact||Number(b.sourceLeaf)-Number(a.sourceLeaf)||urgency(b)-urgency(a)||b.sourceParents.length-a.sourceParents.length||
                 b.sourceDepth-a.sourceDepth||(attempts[a.key]?.tries||0)-(attempts[b.key]?.tries||0)||a.key.localeCompare(b.key,'en'));
-            const task=(lane!==3?cascadeTask:null)||stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?researchTask(goalFrontier[0]||direct[0]):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(general[0]))||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0])||cascadeTask;
+            // Persistent cascades cannot starve the shared-root and actual
+            // supply-source lanes. Keep bounded cascade and goal lanes.
+            const task=stalledProbe||(lane===0?(leverage[0]||common[0]):lane===1?(cascadeTask||researchTask(goalFrontier[0]||direct[0])):lane===2?(sourceTasks[0]||common.find(g=>g.event||g.stock)||researchTask(goalFrontier[0])):researchTask(goalFrontier[0]||general[0]))||cascadeTask||common[0]||sourceTasks[0]||researchTask(direct[0])||researchTask(general[0]);
             if(!task)break;
             const target=task.id,targetKey=task.key;
             if(task.sourceCandidate)sourceCandidateAttempts++;
