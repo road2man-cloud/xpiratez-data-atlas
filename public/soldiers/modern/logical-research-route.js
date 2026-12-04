@@ -192,11 +192,12 @@ function comparePartialProgress(a,b){
  }
  return (a?.history?.length||0)-(b?.history?.length||0);
 }
-export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoiceRetries=3,initialChoiceBias=new Map(),retainChoicePoints=false,deadlineMs=Infinity}={}){
+export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoiceRetries=3,initialChoiceBias=new Map(),retainChoicePoints=false,deadlineMs=Infinity,previouslyTriedBiases=()=>false}={}){
  const retries=Math.max(0,Math.min(6,Number.isFinite(maxChoiceRetries)?Math.floor(maxChoiceRetries):3));
  const signature=bias=>JSON.stringify([...bias].sort(([a],[b])=>a.localeCompare(b,'en')));
  const initial=new Map(initialChoiceBias),queue=[initial],seen=new Set([signature(initial)]);
  let attempts=0,visits=0,passes=0,best=null,bestPoints=[],initialReason=null,reserved=0;
+ const executedBiases=[];
  // Failed passes may expose alternatives absent from the best partial route.
  // Bound evidence without changing the exact successful replay's choice trail.
  const failedFrontier=new Map();
@@ -214,7 +215,14 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
  while(queue.length&&passes<=retries){
   if(passes&&(attempts>=maxAttempts||visits>=maxVisits||Date.now()>=deadlineMs))break;
   const bias=queue.shift();
-  const {choicePoints=[],reserveStopped=false,...result}=run({choiceBias:bias,reserveChoices:passes<retries,maxAttempts:Math.max(0,maxAttempts-attempts),maxVisits:Math.max(0,maxVisits-visits)});
+  const passAttempts=Math.max(0,maxAttempts-attempts),passVisits=Math.max(0,maxVisits-visits);
+  const {choicePoints=[],reserveStopped=false,budgetStopped=false,reachedBiasKeys=[],...result}=run({choiceBias:bias,reserveChoices:passes<retries,maxAttempts:passAttempts,maxVisits:passVisits});
+  // Only a reached, settled failed search is reusable evidence. A truncated
+  // search or an unreached requested choice is not a completed alternative.
+  if(result.kind!=='conditional-replayed'&&!reserveStopped&&!budgetStopped&&Date.now()<deadlineMs&&
+    (result.attempts||0)<passAttempts&&(result.visits||0)<passVisits&&
+    !(result.errors||[]).some(e=>/extension-action-limit|batch-deadline|탐색 한도|한도 초과/.test(String(e)))&&
+    [...bias.keys()].every(k=>reachedBiasKeys.includes(k)))executedBiases.push(signature(bias));
   passes++;attempts+=result.attempts||0;visits+=result.visits||0;if(reserveStopped)reserved++;
   if(passes===1)initialReason=result.reason;
   if(!best||result.kind==='conditional-replayed'||comparePartialProgress(result,best)>0){best=result;bestPoints=choicePoints;}
@@ -227,7 +235,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
    const alternatives=point.alternatives.filter(a=>a!==point.selected&&bias.get(point.key)!==a);
    if(j>=alternatives.length)continue;
    const next=new Map(bias);next.set(point.key,alternatives[j]);const key=signature(next);
-   if(!seen.has(key)&&queue.length<64){seen.add(key);queue.push(next);}
+   if(!seen.has(key)&&queue.length<64){seen.add(key);if(!previouslyTriedBiases(key))queue.push(next);}
   }
  }
  // Preserve the best failed prefix's selections for shared keys, while
@@ -237,7 +245,7 @@ export function retryResearchChoices(run,{maxAttempts=700,maxVisits=2400,maxChoi
   if(!baseline)return point;
   return {...baseline,alternatives:[...new Set([baseline.selected,...point.alternatives,...baseline.alternatives])].filter(a=>typeof a==='string'&&a.length<=1000).slice(0,32)};
  });
- return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained}:{}),deadlineStopped:best.kind!=='conditional-replayed'&&Date.now()>=deadlineMs,
+ return {...best,attempts,visits,...(retainChoicePoints?{choicePoints:retained,executedBiases}:{}),deadlineStopped:best.kind!=='conditional-replayed'&&Date.now()>=deadlineMs,
   ...(passes>1||reserved?{choiceRetry:{passes,initialReason,selectedAlternative:best.kind==='conditional-replayed'&&passes>1,reservedPasses:reserved}}:{})};
 }
 
@@ -672,14 +680,16 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  };
  const choiceKey=(kind,id,preferred)=>JSON.stringify([choiceScope,kind,id,preferred??null,[...visiting]]);
  const methodKey=o=>JSON.stringify([o.kind,typeof o.source==='string'?o.source:o.source?.event??o.source?.deployment??null,o.guard??null,o.script?.script??null,o.deps]);
- const failedChoices=new Map();
+ const failedChoices=new Map(),reachedBiasKeys=new Set();
  const probeChoice=(key,selected,alternatives)=>{
   const ids=[...new Set(alternatives)];if(ids.length<2)return;
+  if(choiceBias.get(key)===selected)reachedBiasKeys.add(key);
   if(failedChoices.size>=32&&!failedChoices.has(key))failedChoices.delete(failedChoices.keys().next().value);
   if(!failedChoices.has(key))failedChoices.set(key,{key,selected,alternatives:ids,at:sessionActionCount(session)});
  };
  const noteChoice=(key,selected,alternatives,start)=>{
   const at=sessionActionCount(session);
+  if(at>start&&choiceBias.get(key)===selected)reachedBiasKeys.add(key);
   if(at>start&&new Set(alternatives).size>1)choiceTrail.push({key,selected,alternatives:[...new Set(alternatives)],at});
   return true;
  };
@@ -2305,7 +2315,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  };
  const complete=(!session.current().pendingFree||drain(target))&&(labSupplyGoal?prepareLabSupplies():eventGoals?eventGoals.every(id=>ensureEvent(id)):stockGoal?settleStockGoal():ensure(target)&&active(target))&&!session.current().pendingFree;
  const history=complete?(session.chronologicalHistory?.()||session.history()):best;
- return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(rankedPartial?{partialProgress:complete?partialRank(session.current()):bestProgress}:{}),...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:[...new Map([...failedChoices,...bestChoices.map(p=>[p.key,p])]).values()].slice(-24),reserveStopped};
+ return {kind:complete?"conditional-replayed":"unresolved",target,history,attempts,visits,...(rankedPartial?{partialProgress:complete?partialRank(session.current()):bestProgress}:{}),...(stockGoal?{stockGoal}:{}),remaining:complete||stockGoal||eventGoals?[]:[target],reason:complete?null:bestReason||errors.at(-1)||"획득 경로 미해결",errors:complete?[]:errors,actualGameCertified:false,finalAdmission:false,choicePoints:complete?choiceTrail:[...new Map([...failedChoices,...bestChoices.map(p=>[p.key,p])]).values()].slice(-24),reserveStopped,budgetStopped:budget,reachedBiasKeys:[...reachedBiasKeys]};
 }
 
 // Each milestone must be satisfied in one continuous research session.
