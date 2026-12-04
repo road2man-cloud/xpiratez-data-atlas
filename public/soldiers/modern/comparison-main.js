@@ -3,6 +3,7 @@ import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=202611
 import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-10';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
+import {openCareerTransport} from './normalized-career-browser-transport.js';
 import {projectCandidateStats} from './score-12.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
@@ -94,19 +95,9 @@ async function init(){
  // Preserve origin-source validation before mounting. The larger normalized
  // career archive is optional evidence, loaded by the first actual replay.
  const loadNormalized=async()=>{
-  const r=await fetch('../../data/soldier-career-normalized-v1.json.gz');
-  if(!r.ok)return null;
-  async function* chunks(){
-   if(r.body&&typeof DecompressionStream==='function'){
-    const reader=r.body.pipeThrough(new DecompressionStream('gzip')).getReader();
-    try{while(true){const n=await reader.read();if(n.done)break;yield n.value;}}
-    finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
-   }else{
-    const bytes=await inflateArchivedGzip(new Uint8Array(await r.arrayBuffer()));
-    for(let i=0;i<bytes.length;i+=262144)yield bytes.subarray(i,i+262144);
-   }
-  }
-  const pack=await readCareerArchive(decodeCareerBytes(chunks()),{sections:['rows','carryover']});
+  const chunks=await openCareerTransport('../../data/soldier-career-normalized-v1',{inflate:inflateArchivedGzip});
+  if(!chunks)return null;
+  const pack=await readCareerArchive(decodeCareerBytes(chunks),{sections:['rows','carryover']});
   return pack.schema==='ATLAS_CAREER_NORMALIZED_V2'&&pack.sourceMetadataSha256===modern.meta.source.metadataSha256&&same(pack.sourceHashes,modern.meta.source.rules)?pack:null;
  };
  const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
