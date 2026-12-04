@@ -55,19 +55,42 @@ try:
     status = bpy.ops.import_scene.gltf(filepath=str(source))
     gate("import", "FINISHED" in status, sorted(status))
     scene = bpy.context.scene
-    meshes = [o for o in scene.objects if o.type == "MESH"]
+    all_meshes = [o for o in scene.objects if o.type == "MESH"]
     rigs = [o for o in scene.objects if o.type == "ARMATURE"]
-    triangles = sum(len(o.data.loop_triangles) for o in meshes)
-    for o in meshes:
-        o.data.calc_loop_triangles()
-    triangles = sum(len(o.data.loop_triangles) for o in meshes)
-    gate("triangle_budget", triangles == 2100, triangles)
+    # Blender may create bone custom-shape meshes for display. Only explicitly
+    # referenced, non-skinned custom shapes may be excluded; unexpected objects
+    # remain a hard failure, rather than silently relaxing the triangle budget.
+    shape_ids = {b.custom_shape.as_pointer() for rig in rigs for b in rig.pose.bones
+                 if b.custom_shape is not None}
+    def is_bound(obj):
+        return any(m.type == "ARMATURE" and m.object in rigs for m in obj.modifiers)
+    def mesh_info(obj):
+        obj.data.calc_loop_triangles()
+        return {"name": obj.name, "triangles": len(obj.data.loop_triangles),
+                "vertices": len(obj.data.vertices), "customShape": obj.as_pointer() in shape_ids,
+                "skinBound": is_bound(obj), "hideRender": obj.hide_render,
+                "collections": [c.name for c in obj.users_collection],
+                "modifiers": [{"type": m.type, "target": m.object.name if m.type == "ARMATURE" and m.object else None}
+                              for m in obj.modifiers]}
+    report["importedMeshInventory"] = [mesh_info(o) for o in all_meshes]
     gate("single_armature", len(rigs) == 1, [o.name for o in rigs])
     rig = rigs[0]
+    helpers = [o for o in all_meshes if o.as_pointer() in shape_ids and not is_bound(o)]
+    meshes = [o for o in all_meshes if is_bound(o)]
+    unexpected = [o for o in all_meshes if o not in helpers and o not in meshes]
+    for o in helpers:
+        o.hide_render = True
+    triangles = sum(len(o.data.loop_triangles) for o in meshes)
+    report["triangleAccounting"] = {"all": sum(len(o.data.loop_triangles) for o in all_meshes),
+                                    "skinBound": triangles,
+                                    "customShapes": sum(len(o.data.loop_triangles) for o in helpers),
+                                    "unexpected": sum(len(o.data.loop_triangles) for o in unexpected)}
+    gate("no_unclassified_meshes", not unexpected, [o.name for o in unexpected])
+    gate("triangle_budget", triangles == 2100, report["triangleAccounting"])
     bones = list(rig.data.bones)
     gate("bone_count", len(bones) >= 63, {"imported": len(bones), "source": 63})
-    bindings = [o.name for o in meshes if any(m.type == "ARMATURE" and m.object == rig for m in o.modifiers)]
-    gate("skin_binding", len(bindings) == len(meshes), {"bound": bindings, "meshes": [o.name for o in meshes]})
+    gate("skin_binding", bool(meshes), {"bound": [o.name for o in meshes],
+                                       "excludedCustomShapes": [o.name for o in helpers]})
     mats = {m for o in meshes for m in o.data.materials if m is not None}
     images = {node.image for m in mats if m.use_nodes for node in m.node_tree.nodes
               if node.type == "TEX_IMAGE" and node.image is not None}
