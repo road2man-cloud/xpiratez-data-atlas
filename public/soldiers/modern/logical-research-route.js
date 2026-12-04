@@ -159,19 +159,25 @@ export function repairForbiddenMilestone(session,rules,{required=[],blocked=[],p
  return {ok:ready()&&!conflicts().length,trials,accepted,conflicts:conflicts()};
 }
 // Bounded combinations retain useful partial rewards in a single replay state.
-export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16,rankChoices=(choices)=>choices,onAccepted=()=>{}}){
+export function combineSpecimenSources({stock,needed,checkpoint,rollback,sources,finish,exhausted=()=>false,maxDepth=3,maxExtraTrials=16,rankChoices=(choices)=>choices,onAccepted=()=>{},onTrial=()=>{}}){
  let extraTrials=0;
- function search(depth){
+ function search(depth,branchBudget=null){
   const before=stock();
   if(before>=needed)return true;
   if(exhausted())return false;
   const choices=[...(depth<maxDepth?sources.map((run,index)=>({kind:'source',index,run})):[]),{kind:'finish',index:-1,run:finish}];
   for(const choice of rankChoices(choices,depth,before)){
    if(exhausted())break;
-   if(choice.kind==='source'&&depth>0&&extraTrials>=maxExtraTrials)continue;
-   if(choice.kind==='source'&&depth>0)extraTrials++;
+   if(choice.kind==='source'&&depth>0&&(extraTrials>=maxExtraTrials||branchBudget?.remaining<=0))continue;
+   if(choice.kind==='source'&&depth>0){extraTrials++;if(branchBudget)branchBudget.remaining--;}
+   // One promising but failing first receipt must not consume every
+   // combination trial before the other root acquisition sources are seen.
+   // A single-source pool keeps its full budget; multi-source pools reserve
+   // a share for independent roots. The global extra-trial ceiling is unchanged.
+   const nextBudget=depth===0?{remaining:Math.min(maxExtraTrials-extraTrials,Math.max(maxDepth-1,Math.ceil(maxExtraTrials/Math.max(1,Math.min(4,sources.length)))))}:branchBudget;
    const mark=checkpoint();
-   if(choice.run()&&(choice.kind==='finish'?stock()>=needed:stock()>before&&search(depth+1))){
+   onTrial(choice,choices,depth,before,mark);
+   if(choice.run()&&(choice.kind==='finish'?stock()>=needed:stock()>before&&search(depth+1,nextBudget))){
     onAccepted(choice,choices,depth,before,mark);return true;
    }
    rollback(mark);
@@ -1254,7 +1260,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      // Explicitly repeatable topics can produce primary receipts without
      // becoming discovered. Do not require a discovery flag for those
      // topics; runGrant still enforces actual availability each time.
-     for(let run=0;run<16&&stock()<count&&(active(grant.research)||rule.repeatable===true)&&!stopRequested();run++){
+     for(let run=0;run<Math.min(64,Math.max(16,count-sourceStartStock))&&stock()<count&&(active(grant.research)||rule.repeatable===true)&&!stopRequested();run++){
       const mark=sessionActionCount(session),prior=stock();
       if(!runGrant()){rollback(mark);break;}
       collect(()=>true);
@@ -1275,7 +1281,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      // a deeper chain of unrelated sources. Match the bounded research-event
      // supply lane; stop on a failed gate or a non-increasing stock balance.
      let progressed=stock()>before;
-     for(let run=0;run<16&&stock()<count&&!stopRequested();run++){
+     for(let run=0;run<Math.min(64,Math.max(16,count-before))&&stock()<count&&!stopRequested();run++){
       const mark=sessionActionCount(session),prior=stock(),w=session.current();
       if(!canReplayItemOnlyEvent(w,route.event,script))break;
       const month=earliestSpecimenEventMonth(script,w.month||0);
@@ -1296,7 +1302,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      // it has an available getOneFree award. Use the common live frontier,
      // never bypass one-time, closure, month or event trigger checks.
      let progressed=stock()>before;
-     for(let run=0;run<16&&!budget&&stock()<count;run++){
+     for(let run=0;run<Math.min(64,Math.max(16,count-before))&&stock()<count&&!stopRequested();run++){
       const mark=sessionActionCount(session),before=stock();
       const w=session.current(),month=earliestSpecimenEventMonth(script,w.month||0);
       if(month===null||month>w.month&&!append({type:"advanceMonth",month,assumeContinuity:true})){rollback(mark);break;}
@@ -1544,14 +1550,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const keyOf=choice=>choice.kind==='finish'?'finish':sourceKeys[choice.index];
    const sourceChoiceKey=(level,before)=>choiceKey('specimen-source',item,JSON.stringify([count,depth,level,before,[...acquiring]]));
    const acquired=combineSpecimenSources({stock,needed:count,checkpoint:()=>sessionActionCount(session),rollback,sources,finish,exhausted:stopRequested,
-    maxDepth:allowMapSource?Math.min(8,Math.max(3,count-stock())):3,maxExtraTrials:allowMapSource?24:16,
+    maxDepth:Math.min(8,Math.max(3,allowMapSource?count-stock():Math.ceil((count-stock())/16))),maxExtraTrials:allowMapSource||count-stock()>48?24:16,
     rankChoices:(choices,level,before)=>{
      const finishCost=finishRank();
      const cost=c=>c.kind==='finish'?finishCost:c.index===seedSourceIndex&&seedGoals().length?finishCost-0.5:(sourceRanks[c.index]??10000);
      const ranked=rankResearchChoices(choices.slice().sort((a,b)=>cost(a)-cost(b)),sourceChoiceKey(level,before),choiceBias,keyOf);
-     if(ranked.length&&!budget)probeChoice(sourceChoiceKey(level,before),keyOf(ranked[0]),ranked.map(keyOf));
      return ranked;
     },
+    onTrial:(choice,choices,level,before)=>probeChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf)),
     onAccepted:(choice,choices,level,before,mark)=>noteChoice(sourceChoiceKey(level,before),keyOf(choice),choices.map(keyOf),mark)});
    if(acquired)return candidates.length?noteChoice(seedKey,'search',seedOptions,seedMark):true;
    if(searchFirst){rollback(seedMark);return tryStockSeed();}
