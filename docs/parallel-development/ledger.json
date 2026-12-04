@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 5,
+  "revision": 6,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Actual artifact download/isolated Git restore and 20 regression tests passed. Do not rerun 47432807436. Diagnose check-atlas-completion-browser.mjs timeout on Pages run 47402083983, verify real browser transport and full site integration on isolated branch, then prepare draft PR; split storage hold remains until acceptance gates pass. Recover artifact 15878356215 without rerunning production.",
+      "next": "Inspect browser validation push run for fa8ef88; if none after trigger has settled, check workflow availability/dispatch, without duplicating active runs. Use table diagnostics to correct actual errors and stale test interface, preserve successful independent artifact validation. Keep split storage hold until browser and publication gates pass.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -197,6 +197,21 @@
         "byteIdentity": true,
         "remotePushVerified": false,
         "realBrowserVerified": false,
+        "publication": false
+      },
+      "browserValidation": {
+        "commit": "fa8ef88f3f26ba32aa89952f1b6cb19a3b847882",
+        "workflow": ".github/workflows/validate-a-0003-browser.yml",
+        "status": "in_progress",
+        "runs": [
+          {
+            "id": 47433642295,
+            "name": "Validate A-0003 real browser",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "artifactId": 15878356215,
         "publication": false
       }
     }
