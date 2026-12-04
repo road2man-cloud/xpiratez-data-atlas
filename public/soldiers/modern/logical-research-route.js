@@ -2040,35 +2040,63 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  // Already discovered reenablers are NOT guaranteed to be repeatable.
  // Reopen only through a successful real completion, never a fabricated flag.
  function runReenabler(source,target,depth,preferred){
-  const rule=rules[source],w=session.current();
-  if(!rule)return false;
-  if(!active(source)&&!rule.repeatable)return ensure(source,depth);
+  const rule=rules[source];
+  if(!rule||!arr(rule.reenables).includes(target))return false;
   const mark=sessionActionCount(session),opened=()=>!session.current().disabled.has(target)&&!session.current().pendingFree;
+  // Discovery is not evidence that the reopening completion ran.
+  // If generic discovery did not open the target, try a primary source.
+  if(!active(source)&&!rule.repeatable){
+   if(ensure(source,depth)&&opened())return true;
+   rollback(mark);
+  }
   if(rule.cost>0&&!arr(rule.requires).length){
-   // A repeatable source may never enter researched. Establish its actual
-   // lab prerequisites through the existing planner before executing it.
    for(const method of options(source).filter(m=>m.kind==='lab').slice(0,maxMethods)){
     rollback(mark);if(stopRequested())break;
     if(!method.deps.every(id=>active(id)||ensure(id,depth+1)))continue;
+    if(opened())return true;
+    if(!supplies(rule,source))continue;
     if(opened())return true;
     const c=forwardLabCandidates(forwardIndex,session.current()).find(c=>c.id===source);
     if(c&&manual(source,preferred,c.kind==='repeat')&&opened())return true;
    }
    rollback(mark);
   }
-  // Reenabling may come from an indexed event, including a legally
-  // repeatable payout. A completed source is not an automatic reenabler.
-  for(const route of arr((data.eventResearchSources||data.researchEventSources)?.[source]).flatMap(s=>arr(s.scripts).map(script=>({event:s.event,script}))).sort((a,b)=>supplyScriptCost(a.script)-supplyScriptCost(b.script)).slice(0,maxMethods)){
+  // Reopen only through actual indexed event/mission-success completion.
+  // Existing admission, one-shot, month and negative-gate checks still apply.
+  const routes=[
+   ...arr((data.eventResearchSources||data.researchEventSources)?.[source]).flatMap(s=>arr(s.scripts).map(script=>({kind:'event',event:s.event,script}))),
+   ...arr(data.missionResearchSources?.[source]).filter(s=>s.reward==='mission-success').flatMap(s=>arr(s.scripts).map(script=>({kind:'mission',deployment:s.deployment,script})))
+  ].filter(r=>!impossibleEvent(r.script,r.event)&&!circularGates(r.script.researchPositive))
+   .sort((a,b)=>supplyScriptCost(a.script)-supplyScriptCost(b.script));
+  const routeKey=r=>JSON.stringify([r.kind,r.event??r.deployment,r.script.script]);
+  const key=choiceKey('reenabler-occurrence',source,target),alternatives=routes.map(routeKey);
+  for(const route of rankResearchChoices(routes,key,choiceBias,routeKey).slice(0,maxMethods)){
    rollback(mark);if(stopRequested())break;
-   const script=route.script;
-   if(impossibleEvent(script,route.event)||circularGates(script.researchPositive)||!ensureEarlierEvents(script,route.event,depth))continue;
-   if(!arr(script.researchPositive).every(id=>active(id)||ensure(id,depth+1)))continue;
-   if(opened())return true;
-   if(!ensureScriptItems(script,depth)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
-   const now=session.current().month||0,month=earliestSpecimenEventMonth(script,now);
-   if(month===null||month>now&&!append({type:'advanceMonth',month,assumeContinuity:true}))continue;
-   const candidate=forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:false}).find(c=>c.step.event===route.event&&c.step.script===script.script);
-   if(candidate&&append(candidate.step)&&drain(preferred)&&opened())return true;
+   const script=route.script,mission=route.kind==='mission';
+   if(mission&&session.current().completedMissions?.has(route.deployment))continue;
+   probeChoice(key,routeKey(route),alternatives);
+   if(!mission&&!ensureEarlierEvents(script,route.event,depth))continue;
+   const plans=specimenGatePlans([...researchOrderVariants(arr(script.researchPositive),Math.min(4,maxDependencyOrders))],missingScriptItems(script,mission).length>0);
+   const gateMark=sessionActionCount(session);
+   for(const plan of plans){
+    rollback(gateMark);if(!visitSupply())break;
+    let ready=true;
+    for(const [i,id] of plan.deps.entries()){
+     if(i===plan.at&&!ensureScriptItems(script,depth,mission)){ready=false;break;}
+     if(opened())return true;
+     if(!active(id)&&!ensure(id,depth+1)){ready=false;break;}
+     if(opened())return true;
+    }
+    if(!ready||!ensureScriptItems(script,depth,mission))continue;
+    if(opened())return true;
+    const negativesReady=ensureScriptNegatives(script,depth);
+    if(opened())return true;
+    if(!negativesReady||!ensureScriptItems(script,depth,mission)||!arr(script.researchPositive).every(active)||arr(script.researchNegative).some(active))continue;
+    const now=session.current().month||0,month=earliestSpecimenEventMonth(script,now);
+    if(month===null||month>now&&!append({type:"advanceMonth",month,assumeContinuity:true}))continue;
+    const candidate=forwardGrantCandidates(forwardIndex,session.current(),{researchId:source,includeMissions:mission}).find(c=>c.step.script===script.script&&(mission?c.step.type==='missionResearch'&&c.step.deployment===route.deployment:c.step.type==='eventResearch'&&c.step.event===route.event));
+    if(candidate&&append(candidate.step)&&drain(preferred)&&opened())return noteChoice(key,routeKey(route),alternatives,mark);
+   }
   }
   rollback(mark);
   if(rule.cost===0&&runCompletionTrigger(target,preferred,opened,{sourceIds:[source]}))return true;
