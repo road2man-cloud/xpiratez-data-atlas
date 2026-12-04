@@ -341,13 +341,20 @@ jobs:
           const triedCombinations=(record,lane,state,scope)=>{const saved=record.stateSignature===state?record.choiceFrontiers?.[lane]:null;const tried=new Set(saved?.combinations?.[scope]||[]);return s=>tried.has(combinationDigest(s));};
           // A forced choice is a trial in one exact acquisition state, not
           // permanent evidence against the same alternative in a new state.
-          const nextBias=(record,lane,state)=>{
+          const nextBias=(record,lane,state,scope)=>{
             if(record.stateSignature!==state)return {signature:null,bias:new Map()};
             const saved=record.choiceFrontiers?.[lane],points=choiceFrontier(saved?.points),tried=new Set(saved?.tried||[]);
+            const exactScope=scope??saved?.lastScope;
+            const completed=new Set(exactScope==null?[]:saved?.combinations?.[exactScope]||[]);
             for(let j=0;j<frontierWidth;j++)for(const p of points.slice().reverse()){
               const alt=p.alternatives.filter(a=>a!==p.selected)[j];if(alt===undefined)continue;
               const signature=choiceDigest(p.key,alt);
-              if(!tried.has(signature)&&!tried.has(JSON.stringify([p.key,alt])))return {signature,bias:new Map([[p.key,alt]])};
+              const bias=new Map([[p.key,alt]]);
+              // Every settled internal single-choice pass is part of the
+              // same frontier, not just the externally requested choice.
+              // Do not use a smaller search scope as proof against a larger one.
+              const already=exactScope==null?tried.has(signature)||tried.has(JSON.stringify([p.key,alt])):completed.has(combinationDigest(biasSignature(bias)));
+              if(!already)return {signature,bias};
             }
             return {signature:null,bias:new Map()};
           };
@@ -371,7 +378,7 @@ jobs:
             const points=[...merged.values()].slice(-frontierPoints);
             // Keep every tried option in the retained frontier; the old 96
             // entry FIFO silently resurrected previously exhausted choices.
-            return {points,tried:[...tried].slice(-2048),combinations};
+            return {points,tried:[...tried].slice(-2048),combinations,lastScope:scope};
           };
           // Recover failure evidence even if a batch added no action and its
           // main push lost a concurrent update. Require an identical action
@@ -388,7 +395,7 @@ jobs:
             const tried=[...new Set([...(Array.isArray(a?.tried)?a.tried:[]),...(Array.isArray(b?.tried)?b.tried:[])].filter(s=>typeof s==='string'&&s.length<=2700))].slice(-2048);
             const combinations={};
             for(const scope of new Set([...Object.keys(a?.combinations||{}),...Object.keys(b?.combinations||{})]))combinations[scope]=[...new Set([...(a?.combinations?.[scope]||[]),...(b?.combinations?.[scope]||[])])].filter(s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)).slice(-2048);
-            return {points:[...points.values()].slice(-frontierPoints),tried,combinations};
+            return {points:[...points.values()].slice(-frontierPoints),tried,combinations,lastScope:b?.lastScope??a?.lastScope};
           };
           const mergeAttempt=(old,fresh)=>{
             if(old?.stateSignature!==recoverySignature)return fresh;
@@ -961,17 +968,20 @@ jobs:
               const sameState=previous.stateSignature===signature;
               const strictScope=JSON.stringify([task.count||1,tier]);
               const mapScope=JSON.stringify([task.count||1,tier,task.affected.length>=16]);
-              const strictChoice=nextBias(previous,'strict',signature);
-              const mapChoice=nextBias(previous,'map',signature);
+              const strictChoice=nextBias(previous,'strict',signature,strictScope);
+              const mapChoice=nextBias(previous,'map',signature,mapScope);
+              const exactLane=(lane,scope)=>sameState&&previous.choiceFrontiers?.[lane]?.lastScope===scope;
+              const settledPass=(result,chosen)=>result.kind==='conditional-replayed'||(result.executedBiases||[]).includes(biasSignature(chosen.bias));
               strictTried=true;
               // Do not replay an exhausted strict lane merely because the map
               // lane still has an untried alternative at the identical state.
-              const skipStrict=sameState&&(previous.strictTried===true||alternativeOnly)&&!strictChoice.signature;
+              const skipStrict=exactLane('strict',strictScope)&&(previous.strictTried===true||alternativeOnly)&&!strictChoice.signature;
               if(skipStrict){
                 strictTried=previous.strictTried===true;
                 result={kind:'blocked',reason:previous.strictReason||previous.reason,errors:previous.strictErrors||previous.errors||[],history:[]};
               }else{
                 result=plan({...options,deadlineMs:strictDeadline,requireAcquiredSpecimens:true,initialChoiceBias:strictChoice.bias,previouslyTriedBiases:triedCombinations(previous,'strict',signature,strictScope)});
+                strictTried=settledPass(result,strictChoice);
                 if(result.deadlineStopped){strictTried=false;deadlineStopped=true;}
                 nextChoiceFrontiers.strict=rememberChoices(previous,'strict',result,strictChoice,signature,strictScope);
                 candidateHistories.push(result.history||[]);trialErrors.push(result.reason,...(result.errors||[]));
@@ -981,10 +991,11 @@ jobs:
               // Only a specimen-blocked strict trial may enter the conditional
               // map lane. Generic item and function assumptions remain rejected;
               // money-only accounting is allowed in both lanes.
-              if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(mapChoice.signature||task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(sameState&&(previous.mapTried===true||alternativeOnly)&&!mapChoice.signature)){
+              if(result.kind!=='conditional-replayed'&&Date.now()<deadlineMs&&(mapChoice.signature||task.stock||result.deadlineStopped||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' ')))&&!(exactLane('map',mapScope)&&(previous.mapTried===true||alternativeOnly)&&!mapChoice.signature)){
                 rollback();
                 mapTried=true;
                 const fallback=plan({...options,initialChoiceBias:mapChoice.bias,previouslyTriedBiases:triedCombinations(previous,'map',signature,mapScope),requireAcquiredSpecimens:false,preferMapLootEvidence:true,maxExternalUnits:Infinity,maxAttempts:Math.min(tier.maxAttempts,task.affected.length>=16?300:180),maxVisits:Math.min(tier.maxVisits,task.affected.length>=16?1000:600),maxChoiceRetries:1});
+                mapTried=settledPass(fallback,mapChoice);
                 if(fallback.deadlineStopped){mapTried=false;deadlineStopped=true;}
                 nextChoiceFrontiers.map=rememberChoices(previous,'map',fallback,mapChoice,signature,mapScope);
                 candidateHistories.push(fallback.history||[]);trialErrors.push(fallback.reason,...(fallback.errors||[]));
@@ -993,7 +1004,7 @@ jobs:
                 result=fallback;
               }
               // A non-specimen failure has no admissible map fallback.
-              if(sameState&&previous.mapTried===true&&!deadlineStopped)mapTried=true;
+              if(exactLane('map',mapScope)&&previous.mapTried===true&&!deadlineStopped&&nextChoiceFrontiers.map===previous.choiceFrontiers?.map)mapTried=true;
               if(!mapTried&&!deadlineStopped&&!(task.stock||/표본|지도|확보|획득 대안/.test([result.reason,...(result.errors||[])].join(' '))))mapTried=true;
               const issueNow=issue();
               accepted=result.kind==='conditional-replayed'&&(targetDone(session.current())&&!targetDone(initial))&&!issueNow&&improves(score(session.current()),beforeScore);
