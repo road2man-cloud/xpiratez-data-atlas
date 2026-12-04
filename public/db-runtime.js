@@ -99,6 +99,48 @@ function restoreBlockerItemEventRoutes(data){
     }
   }
 }
+// v.o2 event-chunks/6.json.gz, STR_GDX_EVENT_MONSTER_IN_MY_BED.
+// Its raw randomItemList contains STR_RET_MECHTOID once in 28 entries,
+// and researchList contains only STR_GDX_070. The legacy event-research
+// projection retained just eight of the fifteen script routes. Restore
+// the missing candidate routes and specimen link without crediting stock.
+function restoreMechtoidEventRoute(data,itemIndex){
+  if(data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return;
+  const item='STR_RET_MECHTOID',event='STR_GDX_EVENT_MONSTER_IN_MY_BED',research='STR_GDX_070';
+  if(!itemIndex.has(item)||!data.researchRules?.[research])return;
+  const families=[
+    ['STR_GDX_EVENT_ROMANCE_',3,'','STR_DOCTOR_X_A40',27,75,975,[]],
+    ['STR_GDX_EVENT_ROMANCE_',4,'_LADY','STR_DOCTOR_X_A60',27,75,1625,[]],
+    ['STR_GDX_EVENT_ROMANCE_',4,'_SORCERESS','STR_DOCTOR_X_A70',27,75,1625,[]],
+    ['STR_GDX_EVENT_VAMPIRE_ROUTE_',4,'','STR_DOCTOR_X_VAMPIRE',36,175,1125,['STR_GDX_067']]
+  ];
+  const scripts=families.flatMap(([prefix,n,suffix,gate,odds,weight,totalWeight,researchPositive])=>
+    Array.from({length:n},(_,i)=>({
+      script:prefix+(i+1)+suffix,mode:'weighted',monthWeights:[{month:0,weight,totalWeight}],
+      oneTimeEarlier:[],oneTimeWeight:null,oneTimeTotal:null,firstMonth:0,lastMonth:null,executionOdds:odds,
+      researchPositive,researchNegative:[],itemPositive:[gate],itemNegative:[],facilityPositive:[],facilityNegative:[],
+      soldierTypePositive:[],soldierTypeNegative:[],regionPositive:[],regionNegative:[],countryPositive:[],countryNegative:[],
+      pactPositive:[],pactNegative:[],otherConditions:{}
+    })));
+  const ids=scripts.map(x=>x.script),byId=new Map(scripts.map(x=>[x.script,x]));
+  if(scripts.some(x=>x.itemPositive.some(k=>!itemIndex.has(k))||x.researchPositive.some(k=>!data.researchRules[k])))return;
+  const sources=data.eventResearchSources||data.researchEventSources||{};
+  const src=(sources[research]||[]).find(x=>x.event===event);
+  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+  const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+  if(!src||src.resultMode!=='oneRandomResearch'||src.choiceCount!==1||
+     !Array.isArray(src.scripts)||!src.scripts.length||!Array.isArray(src.scriptIds)||
+     src.scriptIds.some(k=>!byId.has(k))||src.scripts.some(x=>!same(x,byId.get(x.script))))return;
+  // Independent existing specimen rows must witness the same event pool.
+  const witness=(data.itemSupply.STR_GNOME_MAD?.eventGrants||[]).find(g=>g.event===event);
+  if(!witness||!same(witness.grants,[{mode:'randomOneOf',choices:28}])||!same(witness.scriptIds,ids))return;
+  const old=data.itemSupply[item]||{},grants=Array.isArray(old.eventGrants)?old.eventGrants:[];
+  const existing=grants.find(g=>g.event===event);
+  if(existing&&(!same(existing.grants,witness.grants)||!same(existing.scriptIds,ids)))return;
+  src.scripts=[...src.scripts,...scripts.filter(x=>!src.scripts.some(y=>y.script===x.script))];
+  src.scriptIds=[...new Set([...src.scriptIds,...ids])];
+  if(!existing)data.itemSupply[item]={...old,exists:true,eventGrants:[...grants,{event,grants:[{mode:'randomOneOf',choices:28}],scriptIds:ids}]};
+}
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
@@ -140,12 +182,14 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTH_AMERICA','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTH_EAST_ASIA','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_SOUTHERN_AFRICA','random'],
-    ['STR_SIDEWINDER_MISSILES','STR_LOOTBOX_SUPPLIES_EX','random']
+    ['STR_SIDEWINDER_MISSILES','STR_LOOTBOX_SUPPLIES_EX','random'],
+    ['STR_RETICULAN_LASER_GUN','STR_WASTELANDER_BACKPACK_EX','random']
   ];
   // The latest ALT4 checkpoint identifies these shared acquisition roots.
   // A material need not be a research topic to be a legitimate specimen source.
   const priorityRoots=[
-    // Shared acquisition roots through ALT4 checkpoint 1441 (1060 research).
+    // Shared acquisition roots through ALT4 checkpoint 1529 (1118 research).
+    'STR_RETICULAN_LASER_GUN','STR_WASTELANDER_BACKPACK','STR_MARSEC_BODYGUARD',
     'STR_NEWSPAPER','STR_DOCTOR_X','STR_DOCTOR_X_A70','STR_DOCTOR_X_A40',
     'STR_DOCTOR_X_A35','STR_DOCTOR_X_VAMPIRE','STR_CODE_GOVT_RET','STR_OCCULAR',
     'STR_NECROPLANE_PARTS','STR_RET_SECTOGRE','STR_OFFERING_TO_PURPLE_BLOOM','STR_MUTANT_BLESSINGS',
@@ -194,6 +238,7 @@ async function completeModernSpecimenIndex(url,data){
         const items=await response.json();
         if(items.meta?.sourceVersion==='v.o2'&&items.meta.sourceFiles?.some(x=>x.path==='metadata.yml'&&x.sha256===hash)&&Array.isArray(items.items)){
           const itemIndex=new Map(items.items.map(x=>[x.id,x]));
+          restoreMechtoidEventRoute(data,itemIndex);
           const valid=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
           const ids=x=>x==null?[]:Array.isArray(x)&&x.every(k=>typeof k==='string'&&k)?[...new Set(x)].sort():null;
           const quantities=x=>x!=null&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,n])=>itemIndex.has(k)&&valid(n))?x:null;
@@ -250,12 +295,15 @@ async function completeModernSpecimenIndex(url,data){
                !same(ids(links.requiredItems),Object.keys(materials).sort()))continue;
             if(f.randomProducedItems!=null){
               const pool=f.randomProducedItems;
-              if(f.producedItems!=null||!Array.isArray(pool)||!pool.length||
+              // Fixed coproducts do not invalidate an independent random
+              // output. Keep their existing replay treatment unchanged.
+              const fixed=quantities(f.producedItems??{});
+              if(!fixed||!same(ids(links.producedItems),Object.keys(fixed).sort())||!Array.isArray(pool)||!pool.length||
                  !pool.every(x=>Array.isArray(x)&&x.length===2&&Number.isSafeInteger(x[0])&&x[0]>=0&&quantities(x[1])!==null)||
                  !valid(pool.reduce((n,x)=>n+x[0],0)))continue;
               const outputs=new Set(pool.filter(([weight])=>valid(weight)).flatMap(([,out])=>Object.keys(out)));
               // Index positive net output; actual seed inventory is required by replay.
-              for(const item of outputs)if(pool.some(([weight,out])=>valid(weight)&&valid(out[item])&&out[item]>(materials[item]||0)))addWitness(item,row,'random');
+              for(const item of outputs)if(!Object.hasOwn(fixed,item)&&pool.some(([weight,out])=>valid(weight)&&valid(out[item])&&out[item]>(materials[item]||0)))addWitness(item,row,'random');
             }else{
               const implicit=f.producedItems==null;
               const outputs=implicit?(itemIndex.has(row.id)?{[row.id]:1}:null):quantities(f.producedItems);
@@ -316,8 +364,9 @@ async function completeModernSpecimenIndex(url,data){
                !same(ids(links.requiredItems),Object.keys(materials).sort()))continue;
             const common={id:recipe,requires,requiredItems:materials,requiresBaseFunc:functions,cost:f.cost};
             if(kind==='random'){
-              const pool=f.randomProducedItems;
-              if(!Array.isArray(pool)||!pool.length||!pool.every(x=>Array.isArray(x)&&Number.isSafeInteger(x[0])&&x[0]>=0&&x[1]&&typeof x[1]==='object'&&!Array.isArray(x[1])))continue;
+              const pool=f.randomProducedItems,fixed=quantities(f.producedItems??{});
+              if(!fixed||Object.hasOwn(fixed,item)||!same(ids(links.producedItems),Object.keys(fixed).sort())||
+                 !Array.isArray(pool)||!pool.length||!pool.every(x=>Array.isArray(x)&&Number.isSafeInteger(x[0])&&x[0]>=0&&quantities(x[1])!==null))continue;
               const total=pool.reduce((n,x)=>n+x[0],0);
               const selected=pool.filter(([weight,output])=>valid(weight)&&valid(output[item])&&output[item]>(materials[item]||0)).sort((a,b)=>b[1][item]-a[1][item]||b[0]-a[0])[0];
               if(!valid(total)||!selected)continue;
