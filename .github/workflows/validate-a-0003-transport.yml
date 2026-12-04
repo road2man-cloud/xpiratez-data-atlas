@@ -1,0 +1,82 @@
+name: Validate A-0003 archive transport
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-transport
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression tests
+        run: |
+          set -euo pipefail
+          node --test tools/test-parallel-XPZ-A-0003*.mjs
+          python - <<'PY'
+          import subprocess
+          import yaml
+          for path in ['.github/workflows/pages.yml','.github/workflows/produce-soldier-chronology.yml']:
+              doc=yaml.safe_load(open(path))
+              for job in doc['jobs'].values():
+                  for step in job.get('steps',[]):
+                      if 'run' in step and step.get('shell','bash').startswith('bash'):
+                          subprocess.run(['bash','-n'],input=step['run'],text=True,check=True)
+              print('YAML and shell syntax OK:',path)
+          PY
+      - name: Download pinned original artifact without producing new data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15878356215" > "$work/metadata.json"
+          jq -e '.id==15878356215 and .expired==false and .workflow_run.id==47393193522 and .workflow_run.head_branch=="main" and .digest=="sha256:88f23ccb10871c4ff1180c9640fa4afd7bd798b86daaf15b40a70258331a5a3f"' "$work/metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15878356215/zip" > "$work/archive.zip"
+          echo "88f23ccb10871c4ff1180c9640fa4afd7bd798b86daaf15b40a70258331a5a3f  $work/archive.zip" | sha256sum -c
+          unzip -p "$work/archive.zip" soldier-career-normalized-v1.json.gz > "$work/original.gz"
+          test -s "$work/original.gz"
+          gzip -t "$work/original.gz"
+      - name: Validate actual artifact in isolated local Git tree
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003"
+          source="$GITHUB_WORKSPACE"
+          mkdir "$work/repo"
+          cd "$work/repo"
+          git init -q -b main
+          git -c user.name=validator -c user.email=validator@example.invalid commit --allow-empty -qm initial
+          file=public/data/soldier-career-normalized-v1.json.gz
+          export GIT_INDEX_FILE="$work/index"
+          git read-tree HEAD
+          identity=$(node "$source/tools/normalized-career-git-transport.mjs" stage "$work/original.gz" "$file")
+          [[ "$identity" == parts:* ]]
+          tree=$(git write-tree)
+          node "$source/tools/normalized-career-git-transport.mjs" restore "$tree" "$file" "$work/restored.gz"
+          cmp "$work/original.gz" "$work/restored.gz"
+          sha256sum "$work/original.gz" "$work/restored.gz"
+          git ls-tree -rl "$tree" | awk '$4>67108864 {exit 1}'
+          git show "$tree:public/data/soldier-career-normalized-v1.parts/manifest.json" > "$work/manifest.json"
+          cat "$work/manifest.json"
+          cd "$source"
+          node --input-type=module - "$work/restored.gz" <<'JS'
+          import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
+          const counts={};
+          const p=await readCareerArchiveFile(process.argv[2],{sections:[],counts});
+          if(p.schema!=='ATLAS_CAREER_NORMALIZED_V2'||!counts.rows)throw Error('Archive schema or accepted rows invalid');
+          console.log(JSON.stringify({schema:p.schema,counts,sourceMetadataSha256:p.sourceMetadataSha256}));
+          JS
+          echo "Actual artifact byte identity verified; no production or publication performed."
