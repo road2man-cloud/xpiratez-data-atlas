@@ -1,0 +1,60 @@
+name: XPZ3D F11 V78 S2 overlay plan
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78OverlayPlan.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter*'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ModelBridge.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_overlay_plan.cpp'
+      - '.github/workflows/xpz3d-f11-v78-s2-overlay-plan.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  overlay-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78OverlayPlan.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.inl
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ModelBridge.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_overlay_plan.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_OVERLAY_INPUT.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-package-plan
+          run-id: 47276259307
+          github-token: ${{ github.token }}
+          path: package-plan
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-resource-plan
+          run-id: 47274031811
+          github-token: ${{ github.token }}
+          path: resource-plan
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: geometry
+      - name: Test only new DB overlay plan
+        run: |
+          set -euo pipefail
+          mkdir -p overlay-plan
+          g++ -std=c++14 -Wall -Wextra -Werror -Ipackage-plan -Iresource-plan 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_overlay_plan.cpp' -o "$RUNNER_TEMP/overlay-plan-test"
+          "$RUNNER_TEMP/overlay-plan-test" geometry/part-0.xsv geometry/part-1.xsv | tee overlay-plan/overlay-plan-test.txt
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78OverlayPlan.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2OverlayWriter.inl' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2ModelBridge.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_OVERLAY_INPUT.md' overlay-plan/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-s2-overlay-plan
+          path: overlay-plan/
+          if-no-files-found: error
