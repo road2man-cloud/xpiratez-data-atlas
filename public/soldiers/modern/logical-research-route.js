@@ -1405,33 +1405,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
        if(stock()>=count)break;
       }else rollback(mark);
      }
-     return progress;
+     const current=specimenManufactureBatch(recipe,item,stock(),count);
+     return progress||stock()>=count||!!current&&current.needed>0&&materials.every(([id,q])=>Number(session.current().items[id]||0)>=q*current.needed);
     };
-    let ok=false;
-    for(const order of rankResearchChoices(gateOrders,gateKey,choiceBias,gateId)){
-     rollback(n);
-     if(stopRequested())break;
-     probeChoice(gateKey,gateId(order),gateIds);
-     let ready=true;
-     for(const stage of order){
-      if(stage==='research'&&researchReady()||stage==='facility'&&facilityReady())continue;
-      const state=gateState(stage);
-      const sharedState=stage==='materials'?null:JSON.stringify([stage,stage==='research'?requires:baseFuncs,session.history().slice(finishBase).map(x=>x.step)]);
-      if(gateFailures.has(state)||sharedState!==null&&sharedGateFailures.has(sharedState)){ready=false;break;}
-      const passed=stage==='research'?requires.every(id=>active(id)||ensure(id,depth+1)):
-        stage==='facility'?ensureBaseFunctions(baseFuncs,depth+1):prefetch();
-      collect(()=>true);
-      if(stock()>=count){
-       noteChoice(gateKey,gateId(order),gateIds,n);
-       return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
-      }
-      if(!passed){gateFailures.add(state);if(sharedState!==null&&!budget)sharedGateFailures.add(sharedState);ready=false;break;}
-     }
-     if(ready&&researchReady()&&facilityReady()){
-      noteChoice(gateKey,gateId(order),gateIds,n);ok=true;break;
-     }
-    }
-    if(!ok){rollback(n);continue;}
+    const finishMaterials=()=>{
+    let ok=true;
     // Size remaining batches from live inventory, including any actual
     // coproducts or event receipts earned while resolving the gates.
     if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
@@ -1462,7 +1440,14 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
       if(stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
       continue;
      }
-     const state=JSON.stringify([needed,stock(),materials.map(([id])=>Number(inventory[id]||0))]);
+     const materialWorld=session.current();
+     // Equal bill-of-material balances need not mean equal acquisition
+     // eligibility: research, event and mission progress can open a source.
+     const state=JSON.stringify([needed,stock(),materialWorld.month,materialWorld.funds,
+      [...materialWorld.researched].sort(),[...materialWorld.disabled].sort(),
+      [...materialWorld.baseFunctions].sort(),materialWorld.items,materialWorld.otherItems,
+      materialWorld.generatedEvents,materialWorld.globalFacilities,materialWorld.pendingFree,
+      materialWorld.completedMissions instanceof Set?[...materialWorld.completedMissions].sort():materialWorld.completedMissions]);
      if(pass>=Math.min(64,Math.max(8,materials.length*4))||materialStates.has(state)){ok=false;break;}
      materialStates.add(state);
      // Material order matters when acquisition consumes another ingredient
@@ -1493,13 +1478,40 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     if(ok&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
     const finalPlan=specimenManufactureBatch(recipe,item,stock(),count);
     const units=finalPlan?.remaining??0;
-    if(!finalPlan||units<1||units>finalPlan.needed||materials.some(([id,q])=>q*units>1000000)){rollback(n);continue;}
+    if(!finalPlan||units<1||units>finalPlan.needed||materials.some(([id,q])=>q*units>1000000))return false;
     const w=session.current();
     const functions=arr(recipe.requiresBaseFunc).filter(id=>!w.baseFunctions.has(id));
     const funds=Math.max(0,recipe.cost*units-Number(w.funds||0));
     if(ok&&materials.every(([id,q])=>Number(w.items[id]||0)>=q*units)&&arr(recipe.requires).every(active)&&!functions.length&&funds<=1000000000){
      if(funds)ok=append({type:"externalInputs",items:{},functions:[],funds,assumption:true,reason:"표본 제조의 논리적 자금 조건: "+recipe.id});
      if(ok&&append({type:"manufacture",item,recipe:recipe.id,count:units,...(random?{assumeOutcome:true}:{})})&&stock()>=count)return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+    }
+    return false;
+    };
+    for(const order of rankResearchChoices(gateOrders,gateKey,choiceBias,gateId)){
+     rollback(n);
+     if(stopRequested())break;
+     probeChoice(gateKey,gateId(order),gateIds);
+     let ready=true;
+     for(const stage of order){
+      if(stage==='research'&&researchReady()||stage==='facility'&&facilityReady())continue;
+      const state=gateState(stage);
+      const sharedState=stage==='materials'?null:JSON.stringify([stage,stage==='research'?requires:baseFuncs,session.history().slice(finishBase).map(x=>x.step)]);
+      if(gateFailures.has(state)||sharedState!==null&&sharedGateFailures.has(sharedState)){ready=false;break;}
+      const passed=stage==='research'?requires.every(id=>active(id)||ensure(id,depth+1)):
+        stage==='facility'?ensureBaseFunctions(baseFuncs,depth+1):prefetch();
+      collect(()=>true);
+      if(stock()>=count){
+       noteChoice(gateKey,gateId(order),gateIds,n);
+       return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
+      }
+      if(!passed){gateFailures.add(state);if(sharedState!==null&&!budget)sharedGateFailures.add(sharedState);ready=false;break;}
+     }
+     if(ready&&researchReady()&&facilityReady()){
+      // A ready research/facility prefix is not a successful recipe.
+      // If material settlement fails, explore the next real gate ordering.
+      if(finishMaterials())return noteChoice(gateKey,gateId(order),gateIds,n);
+     }
     }
     rollback(n);
    }
