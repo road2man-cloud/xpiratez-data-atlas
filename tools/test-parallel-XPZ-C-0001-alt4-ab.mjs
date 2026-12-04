@@ -1,0 +1,78 @@
+// XPZ-C-0001: read-only, bounded A/B of the existing ALT4 production body.
+// Run on an isolated cloud checkout of exact main, with both planner blobs fetched.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const planner='public/soldiers/modern/logical-research-route.js';
+const workflow='.github/workflows/produce-soldier-chronology.yml';
+const oldBlob='1cd4b19942f12500b2e052fcea279f6c9a8e9134';
+const newBlob='7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7';
+const begin="if ! timeout 840s node --input-type=module - \"$out\" <<'JS'";
+const budget='const maxTargets=100,maxNewResearch=100,maxBatchMs=780000,maxAppend=64,started=Date.now();';
+const plan='const plan=opts=>task.event?produceLogicalResearchRoute(null,data,{...opts,eventGoals:[target]}):task.stock?produceLogicalStockRoute(target,task.count||1,data,{...opts,preserveStockResearch:protectedGoals}):produceLogicalResearchRoute(target,data,opts);';
+const base='const canonicalCount=session.actionCount(),canonicalWorld=session.current();';
+const marker='XPZ_C_AB ';
+function replaceOnce(s,from,to){assert.equal(s.split(from).length,2,'changed or duplicate anchor: '+from);return s.replace(from,to);}
+function instrument(yaml,targets,expected){
+ const lines=yaml.split(/\r?\n/),starts=lines.flatMap((l,i)=>l.trim()===begin?[i]:[]);
+ assert.equal(starts.length,1,'ALT4 production start changed');
+ const end=lines.findIndex((l,i)=>i>starts[0]&&l.trim()==='JS');assert(end>starts[0]);
+ let body=lines.slice(starts[0]+1,end).join('\n');
+ body=replaceOnce(body,budget,budget.replace('maxTargets=100','maxTargets='+targets));
+ body=replaceOnce(body,base,base+'\nif(canonicalCount!=='+expected+')throw Error("unexpected ALT4 checkpoint: "+canonicalCount);');
+ body=replaceOnce(body,plan,plan.replace('const plan=opts=>','const __plan=opts=>')+'\nconst plan=opts=>{const r=__plan(opts);if(!Number.isSafeInteger(r.attempts)||!Number.isSafeInteger(r.visits))throw Error("missing planner counters");__plans.push({target:targetKey,kind:r.kind,attempts:r.attempts,visits:r.visits,cachedActionFailures:r.cachedActionFailures??0,deadline:!!r.deadlineStopped||Date.now()>=opts.deadlineMs});return r;};');
+ const prefix=`import {registerHooks as __register} from 'node:module';
+ import {readFileSync as __read} from 'node:fs';
+ import {pathToFileURL as __url} from 'node:url';
+ import {resolve as __resolve} from 'node:path';
+ import {createHash as __hash} from 'node:crypto';
+ const __plans=[];let __loads=0;
+ const __planner=__url(__resolve(${JSON.stringify(planner)})).href;
+ __register({load(url,ctx,next){if(url===__planner){__loads++;return {format:'module',source:__read(process.env.XPZ_AB_PLANNER,'utf8'),shortCircuit:true};}return next(url,ctx);}});
+ const __digest=v=>__hash('sha256').update(JSON.stringify(v)).digest('hex');
+ const __start=performance.now();\n`;
+ return prefix+body+`\nif(__loads!==1)throw Error('planner override not loaded exactly once');
+ console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
+}
+function run(cwd,source,blob,dir){
+ mkdirSync(join(dir,'recovery'),{recursive:true});
+ const out=spawnSync(process.execPath,['--max-old-space-size=6144','--input-type=module','-',join(dir,'candidate.js')],{cwd,input:source,encoding:'utf8',env:{...process.env,ALT4_RECOVERY_DIR:join(dir,'recovery'),XPZ_AB_PLANNER:blob},timeout:900000,maxBuffer:32*1024*1024});
+ assert.equal(out.status,0,String(out.error||out.stderr||out.stdout).slice(-3000));
+ const lines=out.stdout.split('\n'),reports=lines.filter(l=>l.startsWith(marker));assert.equal(reports.length,1);
+ const result=JSON.parse(reports[0].slice(marker.length));
+ const logs=lines.flatMap(l=>{try{const v=JSON.parse(l);return v.target?[{target:v.target,status:v.status??null,reason:v.reason??null,added:v.added??null,deadline:!!v.deadlineStopped}]:[];}catch{return [];}});
+ result.deadline||=logs.some(l=>l.deadline);result.targets=logs;assert(result.plans.length>0,'no planner exercise');return result;
+}
+function comparable(r){const {wallMs,peakRssKiB,...rest}=r;return rest;}
+function compare(a,b){assert(!a.deadline&&!b.deadline,'deadline-limited sample is inconclusive');assert.deepEqual(comparable(a),comparable(b),'planner result/counters differ');}
+function git(...args){const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});assert.equal(r.status,0,r.stderr);return r.stdout;}
+function main(){
+ const [sha,n,t='4',s='3']=process.argv.slice(2),expected=Number(n),targets=Number(t),samples=Number(s);
+ assert(/^[a-f0-9]{40}$/.test(sha||''),'usage: node test...mjs MAIN_SHA EXPECTED_ACTIONS [TARGETS=4] [SAMPLES=3]');
+ assert(Number.isSafeInteger(expected)&&expected>128);assert(Number.isSafeInteger(targets)&&targets>=1&&targets<=10);assert(Number.isSafeInteger(samples)&&samples>=2&&samples<=5);
+ assert.equal(git('rev-parse','HEAD').trim(),sha);assert.equal(git('status','--porcelain','--untracked-files=no').trim(),'');
+ assert.equal(git('hash-object',planner).trim(),oldBlob,'main planner changed; rebase comparison first');
+ const body=instrument(readFileSync(workflow,'utf8'),targets,expected),dir=mkdtempSync(join(tmpdir(),'xpz-c-alt4-ab-'));
+ try{
+  const paths=[oldBlob,newBlob].map((b,i)=>{const p=join(dir,'planner-'+i+'.js');writeFileSync(p,git('cat-file','blob',b));assert.equal(git('hash-object',p).trim(),b);return p;});
+  const pairs=[];for(let i=0;i<samples;i++){
+   const pair=[];for(const v of i%2?[1,0]:[0,1]){pair[v]=run(process.cwd(),body,paths[v],join(dir,i+'-'+v));console.log(JSON.stringify({sample:i,variant:v,...pair[v]}));}
+   compare(...pair);if(pairs.length)compare(pairs[0][0],pair[0]);pairs.push(pair);
+  }
+  console.log(JSON.stringify({status:'matched-bounded-replay',sha,oldBlob,newBlob,expected,targets,samples,measurements:pairs.map(p=>p.map(({wallMs,peakRssKiB})=>({wallMs,peakRssKiB}))),production:false,actualGameCertified:false}));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+}
+if(process.argv[2]==='--self-test'){
+ const fixture=[begin,`const {produceLogicalResearchRoute,produceLogicalStockRoute}=await import('./${planner}');`, 'const metadata="fixture",key="ALT4-fixture",row={actions:Array(129).fill("a")},session={actionCount:()=>129,current:()=>({x:new Set([1])}),history:()=>row.actions.map(step=>({step}))};',base,budget,'const stable=v=>({x:[...v.x]}),data={},target="R",targetKey=target,task={},protectedGoals=[],processed=1;',plan,'plan({deadlineMs:Infinity});','JS'].join('\n');
+ const dir=mkdtempSync(join(tmpdir(),'xpz-c-ab-fixture-'));
+ try{
+  mkdirSync(join(dir,'public/soldiers/modern'),{recursive:true});writeFileSync(join(dir,planner),'throw Error("override missing");');
+  const mod=join(dir,'package.json');writeFileSync(mod,'{"type":"module"}');
+  const b=join(dir,'variant.js');writeFileSync(b,'export const produceLogicalResearchRoute=()=>({kind:"blocked",attempts:2,visits:3});export const produceLogicalStockRoute=produceLogicalResearchRoute;');
+  const source=instrument(fixture,2,129),a=run(dir,source,b,join(dir,'a')),c=run(dir,source,b,join(dir,'c'));compare(a,c);
+  assert.throws(()=>compare(a,{...c,history:'different'}));assert.throws(()=>compare(a,{...c,deadline:true}));assert.throws(()=>instrument(fixture.replace(budget,''),2,129));assert.throws(()=>run(dir,instrument(fixture,2,130),b,join(dir,'wrong')));
+  console.log('PASS: actual Node loader override, matched reports, divergence, deadline, anchor and checkpoint rejection (fixture only)');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+}else main();
