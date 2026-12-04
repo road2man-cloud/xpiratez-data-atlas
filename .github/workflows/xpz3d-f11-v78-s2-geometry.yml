@@ -1,0 +1,46 @@
+name: XPZ3D F11 V78 S2 geometry input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-geometry.mjs'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78GeometryInput.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2GeometryBridge.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_geometry.cpp'
+      - '.github/workflows/xpz3d-f11-v78-s2-geometry.yml'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb'
+permissions:
+  contents: read
+jobs:
+  native-geometry-input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-geometry.mjs
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78GeometryInput.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2GeometryBridge.h
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_geometry.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Export UV, tangent, skin and resource inputs from existing GLB
+        run: |
+          node --check 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-geometry.mjs'
+          node 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-geometry.mjs' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/output/F11_V27_V78_UNIFIED_LOD2100_HAIR_ROOT_STITCH_RUNTIME_WEIGHTED_FAN_CLOTHED.glb' f11-v78-s2-geometry
+      - name: Compile and test new XSV1 input reader
+        run: |
+          g++ -std=c++14 -Wall -Wextra -Werror 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_s2_geometry.cpp' -o "$RUNNER_TEMP/f11-xsv-test"
+          "$RUNNER_TEMP/f11-xsv-test" f11-v78-s2-geometry/part-0.xsv f11-v78-s2-geometry/part-1.xsv | tee f11-v78-s2-geometry/reader-test.txt
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78GeometryInput.h' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2GeometryBridge.h' f11-v78-s2-geometry/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          path: f11-v78-s2-geometry/
+          if-no-files-found: error
