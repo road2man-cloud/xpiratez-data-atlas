@@ -227,6 +227,7 @@ export function restoreProjectedEventScriptRoutes(data,limit=100){
 async function completeModernSpecimenIndex(url,data){
   const recipes=[
     ['STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS',{STR_TROPHY_CREDIT_GOBLIN_ZAXX:700},[]],
+    ['STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES',{STR_TROPHY_CREDIT_WIZ_BIZ:2000},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:3750},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_DATING_SAYA',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:2000},[]],
     ['STR_BOUNTY_HUNTING_PRIZE_ALLIANCE_FAVORS',{STR_TROPHY_CREDIT_MUTANT_ALLIANCE:600},[]],
@@ -255,6 +256,7 @@ async function completeModernSpecimenIndex(url,data){
     ['STR_BOOK_OF_SERMONS','STR_LOOTBOX_EXPEDITION_EX','random'],
     ['STR_NINJA_SCROLL','STR_SPY_ON_NINJAS','random'],
     ['STR_DOCTOR_X_A60','STR_MARRY_DR_X','fixed'],
+    ['STR_DOCTOR_X_C100','STR_VAMPIRIZE_DR_X','fixed'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_BIG_EX','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_AUSTRALASIA','random'],
     ['STR_NECROPLANE_PARTS','STR_LOOTBOX_SCAVENGING_CENTRAL_ASIA','random'],
@@ -471,6 +473,18 @@ async function completeModernSpecimenIndex(url,data){
             'STR_TEC_178','STR_TEC_177','STR_TEC_100','STR_TEC_183_DEP','STR_GDX_053',
             'STR_TEC_190','STR_ZAN_01','STR_DOCTOR_X_KNIGHT_60','STR_CYDONIA_OR_BUST',
             'STR_CAPTAINS_RANK_05','STR_CAPTAINS_RANK_06','STR_CHURCH_COMMANDER']);
+          processFrontier();
+          // ALT4 1605: preserve previous witnesses and recover two verified supply cones.
+          frontierLimit=seen.size+100;
+          researchLimit=visitedResearch.size+100;
+          for(const recipe of ['STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES','STR_VAMPIRIZE_DR_X']){
+            const f=rows.get(recipe)?.fields;
+            if(!f)continue;
+            enqueueResearch(ids(f.requires)||[]);
+            for(const material of Object.keys(f.requiredItems||{}))enqueue(material);
+          }
+          for(const item of ['STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES','STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE','STR_TROPHY_CREDIT_WIZ_BIZ'])enqueue(item);
+          enqueueResearch(['STR_DOCTOR_X_C100','STR_DOCTOR_X_VAMPIRE','STR_GDX_044','STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES_PREQ','STR_CUSTOMER_WIZ_BIZ']);
           processFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=row?.fields,links=row?.links;
