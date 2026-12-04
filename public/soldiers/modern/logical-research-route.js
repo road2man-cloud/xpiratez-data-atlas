@@ -619,10 +619,22 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
  };
  const samplePossible=(r,id)=>{
   if(!r?.needItem)return true;
-  const item=r.neededItem||id;
-  if(Number(session.current().items[item])>=1||indexedAcquisition(item))return true;
-  return externalLimit>externalUsed()&&!indexedFiniteSupply(data,item)&&
-   (!!data.itemSupply?.[item]||data.sourceItemIds?.has(item));
+  const item=r.neededItem||id,w=session.current();
+  if(Number(w.items[item])>=1||indexedAcquisition(item))return true;
+  if(!(externalLimit>externalUsed())||indexedFiniteSupply(data,item))return false;
+  // The map-evidence lane cannot acquire an unlocated item. A dummy
+  // needItem research (e.g. GDX_010) is not a cheap physical laboratory
+  // path just because its placeholder exists in the projected index.
+  // Preserve the real lookup/free/event routes in options().
+  if(preferMapLootEvidence){
+   if(!data.itemSupply?.[item]?.exists)return false;
+   const claimed=new Set(session.history().filter(({step})=>step?.type==='externalInputs'&&step.mapLootEvidence?.item===item).map(({step})=>mapSpecimenClaimKey(step.mapLootEvidence)));
+   return mapSpecimenRoutes(data,item,1,w.month||0,{excludeEvidence:e=>claimed.has(mapSpecimenClaimKey(e))})
+    .some(route=>!arr(route.researchPositive).some(permanentlyClosed)&&!arr(route.researchNegative).some(permanentlyActive));
+  }
+  // Legacy permissive callers can retain explicitly disclosed assumptions
+  // only for real source item IDs, not exists:false virtual research rows.
+  return data.itemSupply?.[item]?.exists===true||data.sourceItemIds?.has(item)===true;
  };
  const enterDemand=ids=>{for(const id of ids)demand.set(id,(demand.get(id)||0)+1);};
  const leaveDemand=ids=>{for(const id of ids){const n=demand.get(id)||0;if(n<=1)demand.delete(id);else demand.set(id,n-1);}};
@@ -857,9 +869,12 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   const cost=ids=>arr(ids).reduce((n,k)=>n+supplyGateCost(k,depth+1,next),0);
   const sample=r.needItem?(r.neededItem||id):null;
   const stockCost=sample&&Number(session.current().items[sample]||0)<1?(acquiring.has(sample)?200:4):0;
-  let best=r.cost>=0&&!arr(r.requires).length?1+stockCost+cost(r.dependencies):1000;
+  // Use the same physical-supply admission hint as options(). Otherwise
+  // an unindexed dummy item appears cheaper than its actual lookup source.
+  const lab=samplePossible(r,id);
+  let best=lab&&r.cost>=0&&!arr(r.requires).length?1+stockCost+cost(r.dependencies):1000;
   for(const m of reverse.get(id)||[]){
-   if(m.kind==='unlock')best=Math.min(best,2+stockCost+cost([m.source,...arr(r.dependencies)]));
+   if(m.kind==='unlock'&&lab)best=Math.min(best,2+stockCost+cost([m.source,...arr(r.requires)]));
    else if(['free','free-protected','lookup'].includes(m.kind))best=Math.min(best,3+cost([m.source,...(m.guard?[m.guard]:[])]));
   }
   for(const map of [data.eventResearchSources||data.researchEventSources,data.missionResearchSources])
@@ -1584,11 +1599,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
     return orders.length>1?noteChoice(key,order,orders,mark):true;
    // Retain the previous permissive witness mode, but only after every
    // real supply ordering has failed. Never use this lane in strict mode.
-   if(!requireAcquiredSpecimens&&facilitiesReady()&&!fallback)
+   if(!requireAcquiredSpecimens&&!preferMapLootEvidence&&facilitiesReady()&&!fallback)
     fallback={order,steps:session.history().slice(mark).map(h=>h.step)};
   }
   if(fallback&&!stopRequested()&&sample&&
-     (data.itemSupply?.[sample]||data.sourceItemIds?.has(sample))&&!indexedFiniteSupply(data,sample)){
+     (data.itemSupply?.[sample]?.exists===true||data.sourceItemIds?.has(sample)===true)&&!indexedFiniteSupply(data,sample)){
    const same=JSON.stringify(session.history().slice(mark).map(h=>h.step))===JSON.stringify(fallback.steps);
    if(!same)rollback(mark);
    const ready=same||fallback.steps.every(append);
@@ -1601,7 +1616,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
   rollback(mark);
   if(sample&&!sampleReady()){
    if(requireAcquiredSpecimens)record('외부 표본 주입 없이 확보할 경로 미해결: '+sample);
-   else if(!data.itemSupply?.[sample]&&!data.sourceItemIds?.has(sample))record("표본 공급 근거 없음: "+sample);
+   else if(data.itemSupply?.[sample]?.exists!==true&&!data.sourceItemIds?.has(sample))record("표본 공급 근거 없음: "+sample);
    else if(indexedFiniteSupply(data,sample))record('한정 이벤트 공급 표본의 실제 수령 경로 미해결: '+sample);
    else record('실제 표본·시설 동시 충족 경로 미해결: '+sample);
   }
