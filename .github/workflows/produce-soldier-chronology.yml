@@ -66,6 +66,14 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {isAbstractFundsStep} from './public/soldiers/modern/specimen-supply.js';
+          import {prioritizeDistinctRecipeGates} from './public/soldiers/modern/logical-research-route.js';
+          const recipes=[
+            {id:'STR_LOOTBOX_SCAVENGING_ARCTIC',requires:['STR_LOOTBOX_SCAVENGING']},
+            {id:'STR_LOOTBOX_SCAVENGING_EUROPE',requires:['STR_LOOTBOX_SCAVENGING']},
+            {id:'STR_LOOTBOX_BIG_EX',requires:['STR_LOOTBOX_BIG']}
+          ];
+          assert.deepEqual(prioritizeDistinctRecipeGates(recipes).map(x=>x.id),[recipes[0].id,recipes[2].id,recipes[1].id]);
+          assert.deepEqual(prioritizeDistinctRecipeGates(recipes,{active:()=>true}),recipes);
           const step={type:'externalInputs',assumption:true,reason:'logical funding',items:{},functions:[],funds:100};
           assert.equal(isAbstractFundsStep(step),true);
           for(const patch of [{items:{STR_FAKE:1}},{functions:['GAMB']},{mapLootEvidence:{}},{funds:-1},{funds:0},{funds:1000000001},{assumption:false},{reason:''}])
@@ -110,7 +118,7 @@ jobs:
           const {loadOriginRows}=await import('./public/soldiers/modern/comparison-main.js');
           const {loadBranchSoldierResults}=await import('./public/branch-soldier-catalog.js');
           const {prepareForwardData,newForwardSession}=await import('./public/research-v2/forward/forward-core.js');
-          const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions}=await import('./public/soldiers/modern/logical-research-route.js');
+          const {produceLogicalResearchRoute,produceLogicalStockRoute,researchLookaheadTopics,indexedOccurrenceRoutes,indexedRandomManufactureOptions,prioritizeDistinctRecipeGates}=await import('./public/soldiers/modern/logical-research-route.js');
           const {checkMapSpecimenAssumption,indexedFiniteSupply,specimenPurchase,mapSpecimenRoutes,isAbstractFundsStep}=await import('./public/soldiers/modern/specimen-supply.js');
           const {incompatibleStartEvent,incompatibleEventStart}=await import('./public/soldiers/modern/event-chronology.js');
           const {researchMethodIndex}=await import('./public/research-methods-v173.js');
@@ -489,7 +497,8 @@ jobs:
                   // Include additional regions before the bounded BFS cuts off.
                   const distinctRecipes=new Map();
                   for(const recipe of recipes)if(!distinctRecipes.has(recipe.id))distinctRecipes.set(recipe.id,recipe);
-                  for(const recipe of [...distinctRecipes.values()].slice(0,12)){
+                  const distinctGateRecipes=prioritizeDistinctRecipeGates([...distinctRecipes.values()],{active:id=>active(w,id),hasFunction:id=>w.baseFunctions.has(id)});
+                  for(const recipe of distinctGateRecipes.slice(0,12)){
                     for(const dep of recipe.requires||[])research(dep);
                     for(const [id,count] of Object.entries(recipe.requiredItems||{}))specimen(id,count);
                   }

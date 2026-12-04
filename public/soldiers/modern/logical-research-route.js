@@ -536,6 +536,21 @@ export function indexedRandomManufactureOptions(supply,item,definitions=null){
  return result;
 }
 
+// Preserve cheap candidates, but examine a different unresolved gate family
+// before another recipe behind exactly the same research/facility gates.
+// This changes search order only: every recipe still needs a successful replay.
+export function prioritizeDistinctRecipeGates(values,{recipeOf=x=>x,active=()=>false,hasFunction=()=>false}={}){
+ const seen=new Set(),first=[],rest=[];
+ for(const [i,value] of values.entries()){
+  const r=recipeOf(value);
+  const research=(r?.requires||[]).filter(id=>!active(id)).slice().sort();
+  const functions=(r?.requiresBaseFunc||[]).filter(id=>!hasFunction(id)).slice().sort();
+  const key=research.length||functions.length?JSON.stringify([research,functions]):'ready:'+i;
+  if(seen.has(key))rest.push(value);else{seen.add(key);first.push(value);}
+ }
+ return [...first,...rest];
+}
+
 // Plan production from live stock. A self-consuming recipe is a legal
 // acquisition route only with a real seed and strictly positive net yield.
 // Batch limits use the pre-batch inventory, just like campaign-proof replay.
@@ -1090,7 +1105,13 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    // discard valid later recipes merely because a cheaper route exists.
    // Existing append/visit/depth budgets still bound actual exploration.
    const purchase=eligiblePurchase();
-   const finishOptions=[...productionRecipes().map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id]),cost:productionCost(recipe)})),...(purchase?[{kind:'purchase',key:'purchase',cost:purchaseCost(purchase)}]:[])].sort((a,b)=>a.cost-b.cost);
+   const finishOptions=prioritizeDistinctRecipeGates([...productionRecipes().map(recipe=>({kind:'recipe',recipe,key:JSON.stringify(['manufacture',recipe.id]),cost:productionCost(recipe)})),...(purchase?[{kind:'purchase',key:'purchase',cost:purchaseCost(purchase)}]:[])].sort((a,b)=>a.cost-b.cost),{
+    recipeOf:o=>o.recipe||{requires:purchase?.research||[],requiresBaseFunc:purchase?.functions||[]},active,hasFunction:id=>session.current().baseFunctions.has(id)
+   });
+   // The complete ledger prefix up to finishBase is identical for all these
+   // candidates. Memoize only failed shared gates at an identical suffix;
+   // material acquisition and a changed history remain independent trials.
+   const finishBase=sessionActionCount(session),sharedGateFailures=new Set();
    const finishKey=choiceKey('specimen-finish',item,JSON.stringify([count,depth,stock(),[...acquiring]]));
    for(const option of rankResearchChoices(finishOptions,finishKey,choiceBias,x=>x.key)){
     if(!budget)probeChoice(finishKey,option.key,finishOptions.map(x=>x.key));
@@ -1180,7 +1201,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
      for(const stage of order){
       if(stage==='research'&&researchReady()||stage==='facility'&&facilityReady())continue;
       const state=gateState(stage);
-      if(gateFailures.has(state)){ready=false;break;}
+      const sharedState=stage==='materials'?null:JSON.stringify([stage,stage==='research'?requires:baseFuncs,session.history().slice(finishBase).map(x=>x.step)]);
+      if(gateFailures.has(state)||sharedState!==null&&sharedGateFailures.has(sharedState)){ready=false;break;}
       const passed=stage==='research'?requires.every(id=>active(id)||ensure(id,depth+1)):
         stage==='facility'?ensureBaseFunctions(baseFuncs,depth+1):prefetch();
       collect(()=>true);
@@ -1188,7 +1210,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
        noteChoice(gateKey,gateId(order),gateIds,n);
        return noteChoice(finishKey,option.key,finishOptions.map(x=>x.key),n);
       }
-      if(!passed){gateFailures.add(state);ready=false;break;}
+      if(!passed){gateFailures.add(state);if(sharedState!==null&&!budget)sharedGateFailures.add(sharedState);ready=false;break;}
      }
      if(ready&&researchReady()&&facilityReady()){
       noteChoice(gateKey,gateId(order),gateIds,n);ok=true;break;

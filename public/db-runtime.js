@@ -10,7 +10,7 @@ const fallbacks={
 // Admit only independently resolved, source-matched trophy item recipes.
 // These are ordinary paid/consuming manufactures, not external item grants.
 // v.o2 legacy itemSupply rows contain event IDs but can omit the actual
-// item-only trigger scripts. The three routes below are witnessed by
+// item-only trigger scripts. All six routes below are witnessed by
 // public/data/event-chunks/f.json.gz (STR_SCAVENGING_OPERATIONS).
 // Only enrich matching positive randomOneOf grants; do not add inventory.
 function restoreScavengingEventRoutes(data){
@@ -19,9 +19,13 @@ function restoreScavengingEventRoutes(data){
   const verified=[
     ['STR_SCAVENGING_OPERATIONS_1',23,['STR_CONTACT_SCAVENGERS']],
     ['STR_SCAVENGING_OPERATIONS_2',23,['STR_SCAVENGING_OPERATIONS']],
-    ['STR_SCAVENGING_OPERATIONS_3',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_SOUTH']]
+    ['STR_SCAVENGING_OPERATIONS_3',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_SOUTH']],
+    ['STR_SCAVENGING_OPERATIONS_4',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_ASIA']],
+    ['STR_SCAVENGING_OPERATIONS_5',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_EUROPE']],
+    ['STR_SCAVENGING_OPERATIONS_6',9,['STR_SCAVENGING_OPERATIONS','STR_AREAS_AMERICA']]
   ];
-  if(!data.meta?.source?.rules?.some(x=>x.file==='Piratez_Events.rul'||x.file?.endsWith('/Piratez_Events.rul')||x.file?.endsWith('\\\\Piratez_Events.rul'))||
+  if(data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||
+     !data.meta?.source?.rules?.some(x=>x.file==='Piratez_Events.rul'||x.file?.endsWith('/Piratez_Events.rul')||x.file?.endsWith('\\\\Piratez_Events.rul'))||
      Object.values(data.eventResearchSources||data.researchEventSources||{}).some(xs=>Array.isArray(xs)&&xs.some(x=>x.event===event)))return;
   const scriptIds=Array.from({length:6},(_,i)=>event+'_'+(i+1));
   for(const region of regionIds){
