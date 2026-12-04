@@ -28,13 +28,13 @@ function instrument(yaml,targets,expected){
  import {pathToFileURL as __url} from 'node:url';
  import {resolve as __resolve} from 'node:path';
  import {createHash as __hash} from 'node:crypto';
- const __plans=[];let __loads=0;
+ const __plans=[],__loads=new Set();
  const __planner=__url(__resolve(${JSON.stringify(planner)})).href;
- __register({load(url,ctx,next){if(url===__planner){__loads++;return {format:'module',source:__read(process.env.XPZ_AB_PLANNER,'utf8'),shortCircuit:true};}return next(url,ctx);}});
+ __register({load(url,ctx,next){const path=new URL(url);path.search='';path.hash='';if(path.href===__planner){__loads.add(url);return {format:'module',source:__read(process.env.XPZ_AB_PLANNER,'utf8'),shortCircuit:true};}return next(url,ctx);}});
  const __digest=v=>__hash('sha256').update(JSON.stringify(v)).digest('hex');
  const __start=performance.now();\n`;
- return prefix+body+`\nif(__loads!==1)throw Error('planner override not loaded exactly once');
- console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
+ return prefix+body+`\nif(!__loads.has(__planner))throw Error('direct planner override not loaded');
+ console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,plannerAliases:[...__loads].sort(),plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
 }
 function run(cwd,source,blob,dir){
  mkdirSync(join(dir,'recovery'),{recursive:true});
@@ -65,14 +65,15 @@ function main(){
  }finally{rmSync(dir,{recursive:true,force:true});}
 }
 if(process.argv[2]==='--self-test'){
- const fixture=[begin,`const {produceLogicalResearchRoute,produceLogicalStockRoute}=await import('./${planner}');`, 'const metadata="fixture",key="ALT4-fixture",row={actions:Array(129).fill("a")},session={actionCount:()=>129,current:()=>({x:new Set([1])}),history:()=>row.actions.map(step=>({step}))};',base,budget,'const stable=v=>({x:[...v.x]}),data={},target="R",targetKey=target,task={},protectedGoals=[],processed=1;',plan,'plan({deadlineMs:Infinity});','JS'].join('\n');
+ const fixture=[begin,`const {produceLogicalResearchRoute,produceLogicalStockRoute,identity}=await import('./${planner}');`, `const {alias}=await import('./public/consumer.js'); const repeat=await import('./${planner}?v=20261202-primary-completion-2'); if(alias.identity!==repeat.identity||identity===alias.identity||alias.produceLogicalResearchRoute().attempts!==2)throw Error('planner alias identity or source mismatch');`, 'const metadata="fixture",key="ALT4-fixture",row={actions:Array(129).fill("a")},session={actionCount:()=>129,current:()=>({x:new Set([1])}),history:()=>row.actions.map(step=>({step}))};',base,budget,'const stable=v=>({x:[...v.x]}),data={},target="R",targetKey=target,task={},protectedGoals=[],processed=1;',plan,'plan({deadlineMs:Infinity});','JS'].join('\n');
  const dir=mkdtempSync(join(tmpdir(),'xpz-c-ab-fixture-'));
  try{
   mkdirSync(join(dir,'public/soldiers/modern'),{recursive:true});writeFileSync(join(dir,planner),'throw Error("override missing");');
+  writeFileSync(join(dir,'public/consumer.js'),"import * as alias from './soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2';export {alias};");
   const mod=join(dir,'package.json');writeFileSync(mod,'{"type":"module"}');
-  const b=join(dir,'variant.js');writeFileSync(b,'export const produceLogicalResearchRoute=()=>({kind:"blocked",attempts:2,visits:3});export const produceLogicalStockRoute=produceLogicalResearchRoute;');
-  const source=instrument(fixture,2,129),a=run(dir,source,b,join(dir,'a')),c=run(dir,source,b,join(dir,'c'));compare(a,c);
+  const b=join(dir,'variant.js');writeFileSync(b,'export const identity=Symbol();export const produceLogicalResearchRoute=()=>({kind:"blocked",attempts:2,visits:3});export const produceLogicalStockRoute=produceLogicalResearchRoute;');
+  const source=instrument(fixture,2,129),a=run(dir,source,b,join(dir,'a')),c=run(dir,source,b,join(dir,'c'));compare(a,c);assert.equal(a.plannerAliases.length,2);assert(a.plannerAliases.some(u=>u.endsWith('?v=20261202-primary-completion-2')));
   assert.throws(()=>compare(a,{...c,history:'different'}));assert.throws(()=>compare(a,{...c,deadline:true}));assert.throws(()=>instrument(fixture.replace(budget,''),2,129));assert.throws(()=>run(dir,instrument(fixture,2,130),b,join(dir,'wrong')));
-  console.log('PASS: actual Node loader override, matched reports, divergence, deadline, anchor and checkpoint rejection (fixture only)');
+  console.log('PASS: direct and transitive versioned planner overrides, distinct cached module identity, matched reports, divergence, deadline, anchor and checkpoint rejection (fixture only)');
  }finally{rmSync(dir,{recursive:true,force:true});}
 }else main();
