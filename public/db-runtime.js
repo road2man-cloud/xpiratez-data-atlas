@@ -1050,6 +1050,22 @@ function restoreLateCampaignCaptureRoutes(data,itemIndex){
     routes.push([item,rank,row,[harvest('STR_VESSEL_SOTL','STR_ETHEREAL',7,[[0,0],[16,20],[30,20],[40,20]])]]);
     routes.push([item,rank,row,[supervision]]);
   }
+  // v.o2 enemy-force-support and enemy-force-chunks/3,6:
+  // rank 7 of STR_SNAKEMAN is CHURCH_ELITE with probability 1.
+  // Monastery row 2 has minimum 3/3/4/4/6 across difficulties;
+  // escort row 2 has 1/1/1/1/2, SOTL row 8 has 1/1/2/2/3.
+  // Deep One rank 3 is AQUAMAN_TERRORIST with probability 1;
+  // DEEP_ONE_02 row 4 has minimum 1/1/2/2/3. All scripts and
+  // selected race weight boundaries match the source projection.
+  // The existing one-receipt capture validator remains authoritative.
+  routes.push(['STR_CHURCH_ELITE',7,2,[
+    p('STR_LOC_WITCH_QUEST_MONASTERY','STR_LOC_WITCH_QUEST_MONASTERY','WitchQuests1','STR_SNAKEMAN',1,50,['STR_MISSION_WITCH_QUESTS'],[[0,100]],[[0,100]]),
+    p('STR_LOC_WITCH_QUEST_MONASTERY','STR_LOC_WITCH_QUEST_MONASTERY','WitchQuests2','STR_SNAKEMAN',1,36,['STR_MISSION_WITCH_QUESTS'],[[0,100]],[[0,100]]),
+    p('STR_LOC_WITCH_QUEST_MONASTERY','STR_LOC_WITCH_QUEST_MONASTERY','WitchQuests3','STR_SNAKEMAN',1,23,['STR_MISSION_WITCH_QUESTS'],[[0,100]],[[0,100]])]]);
+  routes.push(['STR_CHURCH_ELITE',7,2,[harvest('STR_VESSEL_ESCORT','STR_SNAKEMAN',1,[[0,0],[8,20],[16,20],[30,20],[40,20]])]]);
+  routes.push(['STR_CHURCH_ELITE',7,8,[harvest('STR_VESSEL_SOTL','STR_SNAKEMAN',7,[[0,0],[8,20],[16,20],[30,20],[40,20]])]]);
+  routes.push(['STR_AQUAMAN_TERRORIST',3,4,[
+    p('STR_LOC_DEEP_ONE_02','STR_LOC_DEEP_ONE_02','theyCameFromTheSea','STR_DEEP_ONE',1,23,['STR_BOUNTY_HUNTING_B_PASS'],[[0,100]],[[0,100]])]]);
   routes.push(['STR_ACADEMY_PIONEER',4,4,[harvest('STR_VESSEL_ESCORT_SECTOID_ELITE','STR_SECTOID_ELITE',1,[[0,0],[30,10],[40,30]])]]);
   routes.push(['STR_BANDIT_PMC',4,1,[
     p('STR_LOC_BAD_COMPANY','STR_LOC_BAD_COMPANY','BadCompany','STR_BANDIT_ELITE',1,20,[],[[0,100]],[[0,100]],3,15),
