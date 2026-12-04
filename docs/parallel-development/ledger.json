@@ -64,7 +64,7 @@
       "event": "bootstrap",
       "actor": "A",
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
-      "notes": "A is sole writer; workers submit separate PRs and immutable attempt evidence. Branch names reserved, not yet created."
+      "notes": "A is sole writer; worker branches created at sourceBase; workers submit separate PRs and immutable attempt evidence."
     }
   ]
 }
