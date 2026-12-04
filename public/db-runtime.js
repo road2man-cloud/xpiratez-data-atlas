@@ -312,8 +312,9 @@ async function completeModernSpecimenIndex(url,data){
             }
           }
           const frontier=[...new Set(priorityRoots.filter(id=>itemIndex.has(id)))],seen=new Set(frontier),known=new Set(missingRoots.map(x=>x.join('|')));
+          let frontierLimit=100,researchLimit=100;
           const enqueue=material=>{
-            if(seen.size>=100||seen.has(material)||!itemIndex.has(material))return;
+            if(seen.size>=frontierLimit||seen.has(material)||!itemIndex.has(material))return;
             seen.add(material);frontier.push(material);
           };
           // Follow actual research prerequisites to their required samples.
@@ -321,8 +322,8 @@ async function completeModernSpecimenIndex(url,data){
           // or grants; the original forward replay still decides eligibility.
           const visitedResearch=new Set();
           const enqueueResearch=root=>{
-            const todo=[root];
-            for(let j=0;j<todo.length&&visitedResearch.size<100;j++){
+            const todo=Array.isArray(root)?[...root]:[root];
+            for(let j=0;j<todo.length&&visitedResearch.size<researchLimit;j++){
               const id=todo[j],rule=data.researchRules?.[id];
               if(!rule||visitedResearch.has(id))continue;
               visitedResearch.add(id);
@@ -333,8 +334,10 @@ async function completeModernSpecimenIndex(url,data){
           };
           for(const id of ['STR_GDX_064','STR_AERODYNAMICS','STR_CYDONIA_OR_BUST','STR_MARS_CAPSULE',
             'STR_BASIC_INTERCEPTOR','STR_TEC_190','STR_ZAN_01','STR_DOCTOR_X_KNIGHT_60'])enqueueResearch(id);
-          for(let i=0;i<frontier.length;i++){
-            const item=frontier[i];
+          let frontierCursor=0;
+          const processFrontier=()=>{
+          for(;frontierCursor<frontier.length;frontierCursor++){
+            const item=frontier[frontierCursor];
             const old=data.itemSupply[item]||{};
             const grants=Array.isArray(old.researchGrants)?old.researchGrants:[];
             const missingGrants=(rewardByItem.get(item)||[]).filter(g=>!grants.some(x=>x.research===g.research));
@@ -355,6 +358,29 @@ async function completeModernSpecimenIndex(url,data){
               for(const material of Object.keys(rows.get(witness[1]).fields.requiredItems||{}))enqueue(material);
             }
           }
+          };
+          // Preserve the existing acquisition projection first: previously
+          // replayed ledger actions may depend on those repaired rows.
+          processFrontier();
+          // ALT4 1538: industrial printer blocks both Mars capsule and
+          // commander progression; the first-contact/TEC and commander
+          // chains still contain unresolved specimens. Give these distinct
+          // research cones a shared breadth-first pass instead of allowing
+          // the old first 100 research nodes to starve every later root.
+          // Only independently indexed items, recipes and reward witnesses
+          // are admitted by the same checks above. Never grant stock.
+          frontierLimit=seen.size+100;
+          researchLimit=visitedResearch.size+100;
+          for(const item of ['STR_INDUSTRIAL_PRINTER','STR_ACADEMY_PIONEER',
+            'STR_AQUAMAN_CORPSE','STR_AQUAMAN_TERRORIST','STR_CHURCH_ELITE',
+            'STR_REAPER_TERRORIST','STR_CIVILIAN_TRIBAL','STR_REAPER_CAVALRY_TERRORIST',
+            'STR_ERIDIAN_BEASTMASTER','STR_JOURNEY_NOTES','STR_BOUNTY_HUNTING_PRIZE_JACK_FAVOR',
+            'STR_BANDIT_PMC','STR_ETHEREAL_COMMANDER','STR_ETHEREAL_LEADER'])enqueue(item);
+          enqueueResearch(['STR_INDUSTRIAL_PRINTER','STR_MARS_CAPSULE','STR_COMMANDER_PLUS',
+            'STR_TEC_178','STR_TEC_177','STR_TEC_100','STR_TEC_183_DEP','STR_GDX_053',
+            'STR_TEC_190','STR_ZAN_01','STR_DOCTOR_X_KNIGHT_60','STR_CYDONIA_OR_BUST',
+            'STR_CAPTAINS_RANK_05','STR_CAPTAINS_RANK_06','STR_CHURCH_COMMANDER']);
+          processFrontier();
           for(const [item,recipe,kind] of missingRoots){
             const row=rows.get(recipe),f=row?.fields,links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
