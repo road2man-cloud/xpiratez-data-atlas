@@ -439,6 +439,27 @@ async function completeModernSpecimenIndex(url,data){
           // whether a recipe is reachable, including mutually exclusive gates.
           const byOutput=new Map();
           const rows=new Map(index.entries.map(row=>[row.id,row]));
+          // v.o2: the three omitted manufacture costs use the engine's
+          // zero default. Match exact literal drill rules before restoring
+          // that default; leave all other missing-cost recipes untouched.
+          const anomalyDrillRecipes=new Map([
+            ['STR_USE_DRILL_GRAY',['STR_CHOOSE_GRAY_QUERY','STR_FORTUNA_ANOMALY']],
+            ['STR_USE_DRILL_GOLD',['STR_CHOOSE_GOLD_QUERY','STR_FUEGO_ANOMALY']],
+            ['STR_USE_DRILL_RED',['STR_CHOOSE_RED_QUERY','STR_METALLO_ANOMALY']],
+            ['STR_USE_DRILL_GREEN',['STR_CHOOSE_GREEN_QUERY','STR_VENTURA_ANOMALY']]
+          ]);
+          const recipeFields=row=>{
+            const f=row?.fields,spec=anomalyDrillRecipes.get(row?.id);
+            if(!spec||!f||!row.sourceFiles?.includes('Piratez.rul')||
+               f.category!=='STR_SPECIAL_PROJECT'||f.randomProducedItems!=null||
+               f.spawnedPersonType!=null||f.spawnedPerson!=null||
+               (Object.hasOwn(f,'cost')&&f.cost!==0)||f.time!==1||f.space!==70||f.refund!==true||
+               !same(ids(f.requires),['STR_TINY_DRILL_INVESTIGATION_DEP',spec[0]].sort())||
+               !same(ids(f.requiresBaseFunc),[])||
+               !same(materialSignature(f.requiredItems),materialSignature({STR_TINY_DRILL:1,STR_MENACING_HULL:1}))||
+               !same(materialSignature(f.producedItems),materialSignature({[spec[1]]:1})))return f;
+            return {...f,cost:0};
+          };
           // v.o2: these two recipes produce guaranteed mutant blessings
           // independently of their weighted bonus draw. OXCE Production
           // processes getProducedItems before getRandomProducedItems.
@@ -450,7 +471,7 @@ async function completeModernSpecimenIndex(url,data){
             list.push([item,row.id,kind]);byOutput.set(item,list);
           };
           for(const row of index.entries){
-            const f=row.fields,links=row.links;
+            const f=recipeFields(row),links=row.links;
             if(!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
                !Number.isSafeInteger(f.cost)||f.cost<0||
                !Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length)continue;
@@ -605,6 +626,10 @@ async function completeModernSpecimenIndex(url,data){
             for(const [guard,targets] of Object.entries(rule.getOneFreeProtected||{}))
               for(const target of ids(targets)||[])addParent(target,source,guard);
           }
+          // Reserve the bounded dependency frontier for current common
+          // anomaly roots and the shared inputs before the older cones.
+          for(const id of ['STR_FORTUNA_ANOMALY','STR_FUEGO_ANOMALY','STR_METALLO_ANOMALY','STR_VENTURA_ANOMALY','STR_TINY_DRILL','STR_MENACING_HULL','STR_CHURCH_COMMANDER'])addGateItem(id);
+          for(const id of ['STR_ANOMALY_DEP','STR_TINY_DRILL_INVESTIGATION_DEP','STR_TINY_DRILL_INVESTIGATION','STR_CHOOSE_GRAY_QUERY','STR_CHOOSE_GOLD_QUERY','STR_CHOOSE_RED_QUERY','STR_CHOOSE_GREEN_QUERY'])addGateResearch(id);
           for(const id of ['STR_DOCTOR_X','STR_DOCTOR_X_A40','STR_DOCTOR_X_A35','STR_DOCTOR_X_A70',
             'STR_SECTOID_COMMANDER','STR_MUTON_COMMANDER','STR_BOGEYMAN_TERRORIST',
             'STR_DOCTOR_X_C100','STR_DOCTOR_X_C75','STR_DOCTOR_X_VAMPIRE',
@@ -645,7 +670,7 @@ async function completeModernSpecimenIndex(url,data){
             }
           }
           for(const [item,recipe,kind] of missingRoots){
-            const row=rows.get(recipe),f=row?.fields,links=row?.links;
+            const row=rows.get(recipe),f=recipeFields(row),links=row?.links;
             if(!itemIndex.has(item)||!f||f.spawnedPersonType!=null||f.spawnedPerson!=null||
                !Number.isSafeInteger(f.cost)||f.cost<0||!Array.isArray(links?.unresolvedItemRefs)||links.unresolvedItemRefs.length)continue;
             const requires=ids(f.requires),functions=ids(f.requiresBaseFunc),materials=quantities(f.requiredItems??{});
