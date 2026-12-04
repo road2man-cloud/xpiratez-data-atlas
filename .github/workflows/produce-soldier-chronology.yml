@@ -1353,7 +1353,6 @@ jobs:
           prior="$RUNNER_TEMP/soldier-career-prior.gz"
           git fetch origin gh-pages
           transport=tools/normalized-career-git-transport.mjs
-          echo "LIVE_PACK_AT_START=$(node "$transport" identity origin/gh-pages "$file")" >> "$GITHUB_ENV"
           if [ "$(node "$transport" identity HEAD "public/$file")" != missing ]; then
             node "$transport" restore HEAD "public/$file" "$prior"
           elif [ "$(node "$transport" identity origin/gh-pages "$file")" != missing ]; then
@@ -1518,19 +1517,19 @@ jobs:
             commit=$(printf 'Persist normalized Soldier career action sequences\n\nAtlas-Normalized-Source: %s\n' "$ATLAS_PRODUCTION_SOURCE" | git commit-tree "$tree" -p "$parent")
             if git push origin "$commit":refs/heads/main; then
               echo "ATLAS_PERSISTED_PACK=$identity" >> "$GITHUB_ENV"
-              gh workflow run pages.yml --ref main || true
               exit 0
             fi
           done
           exit 1
 
-      - name: Publish canonical candidate pack without changing other live assets
+      - name: Request verified Pages publication of canonical candidate pack
         if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           identity="${ATLAS_PERSISTED_PACK:-}"
           [ -n "$identity" ] || exit 0
-          [[ "$identity" == gzip:* ]] || exit 0
           transport=tools/normalized-career-git-transport.mjs
           node --input-type=module - "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" <<'JS'
           import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
@@ -1539,28 +1538,8 @@ jobs:
           JS
           git fetch origin main gh-pages
           file=data/soldier-career-normalized-v1.json.gz
-          live=$(git rev-parse origin/gh-pages)
           [ "$(node "$transport" identity origin/main "public/$file")" = "$identity" ] || exit 0
-          old=$(node "$transport" identity "$live" "$file")
-          [ "$old" != "$identity" ] || exit 0
-          [ "$old" = "${LIVE_PACK_AT_START:-}" ] || exit 0
-          for name in soldier-origin-candidates.json soldiers-modern-index.json.gz soldier-source-catalog.json branch-soldier-results.json.gz; do
-            [ "$(git rev-parse "$live:data/$name")" = "$(git rev-parse "$ATLAS_PRODUCTION_SOURCE:public/data/$name")" ] || exit 0
-          done
-          # Publish only to a live consumer that loads the pack and replays it.
-          git show "$live:soldiers/modern/comparison-main.js" | grep -F 'ATLAS_CAREER_NORMALIZED_V2' >/dev/null
-          git show "$live:branch-soldier-atlas-career.js" | grep -F 'tryNormalizedCareer(' >/dev/null
-          git show "$live:soldiers/modern/normalized-career-replay-v11.js" | grep -F 'replay(saved.actions,data' >/dev/null
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          index=$(mktemp)
-          rm -f "$index"
-          trap 'rm -f "$index"' EXIT
-          export GIT_INDEX_FILE="$index"
-          git read-tree "$live"
-          [ "$(node "$transport" stage "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" "$file")" = "$identity" ] || exit 1
-          tree=$(git write-tree)
-          [ "$(git diff-tree --no-commit-id --name-only -r "$live" "$tree")" = "$file" ] || exit 1
-          source=$(git log -1 --format=%B "$live" | sed -nE 's/^(Publish public atlas from |Atlas-Soldier-Source: )([0-9a-f]{40})$/\2/p' | head -n 1)
-          commit=$(printf 'Publish generated Soldier career candidates\n\nAtlas-Soldier-Source: %s\nAtlas-Normalized-Source: %s\n' "$source" "$ATLAS_PRODUCTION_SOURCE" | git commit-tree "$tree" -p "$live")
-          git push origin "$commit":refs/heads/gh-pages || echo 'Concurrent live publication won; canonical main pack retained.'
+          [ "$(node "$transport" identity origin/gh-pages "$file")" != "$identity" ] || exit 0
+          # The full Pages gate prepares the selector and validates the exact archive
+          # generation before publishing either representation. Never push a pack alone.
+          gh workflow run pages.yml --ref main || echo 'Pages dispatch failed; canonical main pack retained.'
