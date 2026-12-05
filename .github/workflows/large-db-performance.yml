@@ -33,6 +33,10 @@ jobs:
         run: git worktree add --detach /tmp/atlas-baseline a2205f282389b6b6396e5d5bbcacde87975a7dcc
       - name: Cold desktop and mobile A/B benchmark (three samples each)
         run: node tools/benchmark-large-dbs.mjs
+      - name: Prepare and verify deployment-only catalog before functional browser gates
+        run: |
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
       - name: Mobile regression across all databases
         run: node tools/check-site-browser.mjs --local
       - name: Deep function, cross-link and broken gzip regression
