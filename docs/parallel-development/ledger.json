@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 19,
+  "revision": 20,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect focused current birth table CI and fix actual failures. Preserve all three successful integration checks on a333898. Map remaining old modern browser gate coverage (source tampering, route evidence, acquisition/education, captain filtering) to current UI or existing verified rules; do not remove unmapped assertions. PR 175 remains draft; no production or publication until gates pass.",
+      "next": "Check mobile origin visibility fix CI, requiring nonzero width and stationary sticky position after scroll. Preserve verified source cell counts and controls. Continue remaining modern browser coverage mapping; keep PR 175 draft and split hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -531,8 +531,32 @@
               "conclusion": null
             }
           ],
-          "status": "ci_started",
-          "scope": "exact source vectors and totals, birth min/max, paging, sorting, selection, mobile horizontal scroll; legacy gate retained"
+          "status": "numeric_controls_pass_mobile_visibility_failed",
+          "scope": "exact source vectors and totals, birth min/max, paging, sorting, selection, mobile horizontal scroll; legacy gate retained",
+          "runId": 47575806174,
+          "jobId": 145848727742,
+          "verifiedCells": 1872,
+          "origins": 72,
+          "paging": true,
+          "sorting": true,
+          "selection": true,
+          "mobileNameWidth": 0,
+          "fixCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
+          "fixReadback": true,
+          "fixRuns": [
+            {
+              "id": 47576151847,
+              "name": "Validate A-0003 current birth table controls (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47576151855,
+              "name": "Validate A-0003 restored terminal details (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
         }
       }
     },
@@ -694,6 +718,15 @@
       "sourceCommit": "4122e17121747cb8f70a630cef0af0292bff8de5",
       "evidenceRef": "47573124635,47573120080,47573120069",
       "reason": "Same source a333898: mobile 13/13, functional 47/47, source rejection 3/3, full detail/captain pass. Added isolated current birth table regression, no production source changes or legacy gate removal."
+    },
+    {
+      "event": "birth-stats-pass-mobile-origin-visibility-fix",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
+      "evidenceRef": "47575806174",
+      "reason": "1872 exact cells and table controls passed, but log revealed hidden origin width 0px; restored mobile origin display and strengthened sticky visibility assertions. New browser verification pending."
     }
   ]
 }
