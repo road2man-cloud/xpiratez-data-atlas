@@ -32,6 +32,8 @@ jobs:
           node tools/build-public-gzip.mjs --only=soldier-source-catalog
           node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
           node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install declared verification dependencies
+        run: npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
       - name: Verify the merged source and data
         run: |
           npm run check:no-legacy-rules

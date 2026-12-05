@@ -42,7 +42,7 @@ jobs:
           node-version: "22"
 
       - name: Install atlas verification dependencies
-        run: npm install --no-save --package-lock=false playwright-core@1.64.0
+        run: npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
 
       - name: Prepare deployment-only soldier source catalog gzip
         run: |
