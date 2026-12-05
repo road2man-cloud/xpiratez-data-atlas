@@ -60,6 +60,14 @@ async function scenario(name,fn,opts={}){
   finally{await context.close();}
 }
 const catalogURL=slug=>base+slug+"/"+(slug==="research"?"?version=legacy":"");
+// The shared Soldier registry is intentionally gzip-only (no canonical raw JSON).
+// Fail closed when that mandatory source is unavailable, rather than invent rows.
+async function verifySoldierRegistryFailure(page){
+  await page.locator('#originMaxima[data-validation="error"]').waitFor({timeout:60000});
+  assert.match(await page.locator('#catalogStatus').innerText(),/비교표 연결 실패/);
+  assert.equal(await page.locator('#originTable tbody tr[data-route-key]').count(),0);
+  assert.equal(await page.locator('#rowCount[data-route-status="loaded"]').count(),0);
+}
 const visibleRows=async(page,selector)=>{await page.locator(selector).first().waitFor({state:"attached"});return page.locator(selector).count();};
 async function catalogInteractions(page,slug){
   await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
@@ -161,8 +169,23 @@ for(const slug of ["items","research","armors","weapons","soldiers","trainings",
   await scenario(slug+" corrupted gzip fallback",async page=>{
     await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
     const selector={items:"#tbody tr",research:"#tbody tr",armors:"#armorTable tbody tr",weapons:"#weaponTable tbody tr",soldiers:"#originTable tbody tr",trainings:"#trainingTable tbody tr",crafts:"#craftTable tbody tr",manufacture:"#manufactureTable tbody tr"}[slug];
-    assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':selector))>0,"decompression error must recover via canonical JSON");
+    if(slug==="soldiers"||slug==="trainings")await verifySoldierRegistryFailure(page);
+    else assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':selector))>0,"decompression error must recover via canonical JSON");
   },{corruptGzip:true});
+}
+for(const slug of ["soldiers","trainings"]){
+  for(const fault of ["corrupt","missing"]){
+    await scenario(slug+" raw-backed modern index "+fault+" gzip recovery",async page=>{
+      let raw=0,faulted=0;
+      await page.route("**/data/soldiers-modern-index.json",route=>{raw++;return route.continue();});
+      await page.route("**/data/soldiers-modern-index.json.gz",route=>{faulted++;return route.fulfill(fault==="corrupt"?{status:200,contentType:"application/octet-stream",body:"not gzip"}:{status:404,body:"not found"});});
+      await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
+      await page.locator('#originMaxima[data-validation="validated"]').waitFor({timeout:120000});
+      await page.locator('#rowCount[data-route-status="loaded"]').waitFor({timeout:120000});
+      assert(faulted>0&&raw>0,"must exercise actual gzip failure and raw fallback");
+      assert(await page.locator('#originTable tbody tr[data-route-key]').count()>0);
+    });
+  }
 }
 await scenario("weapons unified standard rankings: Tommygun, filters, kung-fu and live comparison",async page=>{
   await page.goto(base+"weapons/");
@@ -358,7 +381,8 @@ for(const slug of Object.keys(loadedSelector)){
   await scenario(slug+" missing gzip HTTP 404 fallback",async page=>{
     await page.route(/\.json\.gz(?:\?|$)/,route=>route.fulfill({status:404,body:"not found"}));
     await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
-    assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':loadedSelector[slug]))>0,"HTTP 404 gzip must fall back to JSON");
+    if(slug==="soldiers"||slug==="trainings")await verifySoldierRegistryFailure(page);
+    else assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':loadedSelector[slug]))>0,"HTTP 404 gzip must fall back to JSON");
   });
 }
 await scenario("transient network failure permits same-page runtime retry",async page=>{
