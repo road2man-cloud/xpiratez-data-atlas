@@ -1,0 +1,82 @@
+name: Recover A-0003 latest production archive (no publication)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-latest-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-latest-archive
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download pinned original artifact without producing new data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15940458604" > "$work/metadata.json"
+          jq -e '.id==15940458604 and .expired==false and .workflow_run.id==47536866057 and .workflow_run.head_branch=="main" and .digest=="sha256:b19ad4a1c9270fea35193dda30bd68e911566bcca20feb9616c6b374ad36afbc"' "$work/metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15940458604/zip" > "$work/archive.zip"
+          echo "b19ad4a1c9270fea35193dda30bd68e911566bcca20feb9616c6b374ad36afbc  $work/archive.zip" | sha256sum -c
+          unzip -p "$work/archive.zip" soldier-career-normalized-v1.json.gz > "$work/original.gz"
+          test -s "$work/original.gz"
+          gzip -t "$work/original.gz"
+      - name: Validate actual artifact in isolated local Git tree
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003"
+          source="$GITHUB_WORKSPACE"
+          mkdir "$work/repo"
+          cd "$work/repo"
+          git init -q -b main
+          git -c user.name=validator -c user.email=validator@example.invalid commit --allow-empty -qm initial
+          file=public/data/soldier-career-normalized-v1.json.gz
+          export GIT_INDEX_FILE="$work/index"
+          git read-tree HEAD
+          identity=$(node "$source/tools/normalized-career-git-transport.mjs" stage "$work/original.gz" "$file")
+          [[ "$identity" == parts:* ]]
+          tree=$(git write-tree)
+          node "$source/tools/normalized-career-git-transport.mjs" restore "$tree" "$file" "$work/restored.gz"
+          cmp "$work/original.gz" "$work/restored.gz"
+          sha256sum "$work/original.gz" "$work/restored.gz"
+          git ls-tree -rl "$tree" | awk '$4>67108864 {exit 1}'
+          git show "$tree:public/data/soldier-career-normalized-v1.parts/manifest.json" > "$work/manifest.json"
+          cat "$work/manifest.json"
+          cd "$source"
+          node --input-type=module - "$work/restored.gz" <<'JS'
+          import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
+          const counts={};
+          const p=await readCareerArchiveFile(process.argv[2],{sections:[],counts});
+          if(p.schema!=='ATLAS_CAREER_NORMALIZED_V2'||!counts.rows||p.sourceMetadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')throw Error('Archive schema or accepted rows invalid');
+          console.log(JSON.stringify({schema:p.schema,counts,sourceMetadataSha256:p.sourceMetadataSha256}));
+          JS
+          echo "Actual artifact byte identity verified; no production or publication performed."
+      - name: Preserve verified split representation as independent recovery artifact
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a0003"
+          mkdir -p "$work/recovered"
+          cd "$work/repo"
+          tree=$(git write-tree)
+          git archive "$tree" public/data/soldier-career-normalized-v1.parts | tar -x -C "$work/recovered"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a0003-latest-verified-career-parts
+          path: ${{ runner.temp }}/a0003/recovered/public/data/soldier-career-normalized-v1.parts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
