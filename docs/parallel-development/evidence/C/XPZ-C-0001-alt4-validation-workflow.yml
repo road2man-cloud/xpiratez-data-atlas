@@ -14,9 +14,11 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/worker/c-0001'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Six samples x 900s, plus regression, setup and artifact upload margin.
+    timeout-minutes: 125
     env:
       MAIN_SHA: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
+      ATLAS_PRODUCTION_SOURCE: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
       C_SHA: d5a6766cc0b65403009405eb5bb9e8c5e38c14d5
       PLANNER: public/soldiers/modern/logical-research-route.js
       OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
@@ -34,6 +36,7 @@ jobs:
           node-version: '22.16.0'
       - name: Verify pinned inputs
         id: prepare
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
@@ -51,15 +54,9 @@ jobs:
           node --version
           node --check "$RUNNER_TEMP/xpz-c-ab.mjs"
           node "$RUNNER_TEMP/xpz-c-ab.mjs" --self-test
-      - name: Matched ALT4 exploration (four targets, three samples per engine)
-        if: steps.prepare.outcome == 'success'
-        timeout-minutes: 45
-        shell: bash
-        run: |
-          set -euo pipefail
-          node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2108 4 3 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/alt4-ab.log"
       - name: Native focused regression with optimized engine
-        if: always() && steps.prepare.outcome == 'success'
+        id: native
+        if: steps.prepare.outcome == 'success'
         timeout-minutes: 20
         shell: bash
         run: |
@@ -70,7 +67,16 @@ jobs:
           git show "$C_SHA:$PLANNER" > "$PLANNER"
           git show "$C_SHA:tools/test-parallel-XPZ-C-0001.mjs" > tools/test-parallel-XPZ-C-0001.mjs
           test "$(git hash-object "$PLANNER")" = "$NEW_BLOB"
-          node --test tools/test-parallel-XPZ-C-0001.mjs 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/native-regression.log"
+          exec > >(tee "$RUNNER_TEMP/xpz-c-results/native-regression.log") 2>&1
+          node --test tools/test-parallel-XPZ-C-0001.mjs tools/test-logical-facility-capability.mjs
+          node tools/check-item-only-event.mjs
+      - name: Matched ALT4 exploration (four targets, three samples per engine)
+        if: steps.prepare.outcome == 'success' && steps.native.outcome == 'success'
+        timeout-minutes: 95
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2108 4 3 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/alt4-ab.log"
       - name: Preserve verification logs, including failures
         if: always()
         uses: actions/upload-artifact@v4
