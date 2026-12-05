@@ -18,7 +18,7 @@ try{
  ];
  for(const [id,pattern,change] of cases){
   const page=await browser.newPage(),errors=[];let intercepted=0;page.on('pageerror',e=>errors.push(e.message));
-  await page.route(pattern,async route=>{const res=await route.fetch();const body=change(await res.json());intercepted++;await route.fulfill({response:res,json:body})});
+  await page.route(pattern,async route=>{const res=await route.fetch();const encoded=change(await res.json());const body=JSON.parse(encoded);assert.equal(body.format,'xpz-origin-report-gzip-v2');assert.equal(decodeOriginReport(body).sourceVersion,'v.o2');intercepted++;await route.fulfill({response:res,json:body})});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:90000});
   assert(intercepted>0,id+' must exercise actual modified source');
