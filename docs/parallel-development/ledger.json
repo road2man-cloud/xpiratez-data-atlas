@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 22,
+  "revision": 23,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect latest archive recovery CI: verify actual ZIP digest, original/restored gzip byte equality, <=64MiB parts, counts and source metadata; preserve independent recovery artifact ID. Then inspect ALT4 checkpoint counts and resolve remaining modern gate coverage. No repeat production; PR 175 draft and split hold.",
+      "next": "Read active archive recovery 47579705059 and ALT4 snapshot inspection; record verified digest, counts and strict action-prefix result, distinguish stored snapshot from fresh replay. No duplicate production or publication; retain draft PR 175 and split hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -616,7 +616,24 @@
           ],
           "status": "ci_started",
           "byteIdentityVerified": false,
-          "published": false
+          "published": false,
+          "jobId": 145861106330
+        },
+        "alt4Snapshot": {
+          "commit": "4065426fea3a24056c883f58080524288f49b3e6",
+          "artifactId": 15939694796,
+          "sourceRunId": 47536866057,
+          "runs": [
+            {
+              "id": 47579863370,
+              "name": "Inspect A-0003 preserved ALT4 checkpoint (read only)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "remoteReadback": true,
+          "status": "ci_started",
+          "freshReplay": false
         }
       }
     },
@@ -805,6 +822,15 @@
       "sourceCommit": "8095a53280841626a1ef73ee2e5f225d12e2018d",
       "evidenceRef": "47577393435,47577399452,47536866057,15940458604",
       "reason": "Candidate integrity 2/2 and latest performance passed. Latest preserved production artifact pinned by digest; isolated split/restore workflow committed, with independent recovery artifact output. No production or publication; actual byte equality pending."
+    },
+    {
+      "event": "alt4-snapshot-inspection-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "4065426fea3a24056c883f58080524288f49b3e6",
+      "evidenceRef": "15939694796,47579705059",
+      "reason": "Archive recovery still active. Added read-only pinned ALT4 checkpoint inspection with digest, history consistency and base prefix comparison; no production."
     }
   ]
 }
