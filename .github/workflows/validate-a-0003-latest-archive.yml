@@ -50,6 +50,7 @@ jobs:
           identity=$(node "$source/tools/normalized-career-git-transport.mjs" stage "$work/original.gz" "$file")
           [[ "$identity" == parts:* ]]
           tree=$(git write-tree)
+          printf "%s\n" "$tree" > "$work/tree.txt"
           node "$source/tools/normalized-career-git-transport.mjs" restore "$tree" "$file" "$work/restored.gz"
           cmp "$work/original.gz" "$work/restored.gz"
           sha256sum "$work/original.gz" "$work/restored.gz"
@@ -71,8 +72,14 @@ jobs:
           work="$RUNNER_TEMP/a0003"
           mkdir -p "$work/recovered"
           cd "$work/repo"
-          tree=$(git write-tree)
+          tree=$(cat "$work/tree.txt")
+          git cat-file -e "$tree^{tree}"
           git archive "$tree" public/data/soldier-career-normalized-v1.parts | tar -x -C "$work/recovered"
+          parts="$work/recovered/public/data/soldier-career-normalized-v1.parts"
+          cmp "$work/manifest.json" "$parts/manifest.json"
+          cat "$parts"/part-*.bin > "$work/recovered.gz"
+          cmp "$work/original.gz" "$work/recovered.gz"
+          sha256sum "$work/recovered.gz"
       - uses: actions/upload-artifact@v4
         with:
           name: a0003-latest-verified-career-parts
