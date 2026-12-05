@@ -38,3 +38,17 @@ Verified on the approved pre-existing local S2 build environment in an isolated 
 - No V78 input was loaded or transferred. No actual native model serialization, overlay creation, GPU texture import, `CreateSkin`, or rendering executed.
 
 Next: add explicit runtime DLL environment/path setup to the isolated invocation (do not copy protected runtime DLLs to the repository), verify the updated build script end-to-end with the existing support object, then run only with already-approved accessible V78 inputs and log each gate. The isolated EXE is a local validation artifact, **not** an official live game build.
+
+
+## Reproducible script plus DLL usage smoke (2026-12-06; subsequent increment)
+- Latest observed unrelated main: `b7ff0f6119880b920f72ed56ee0fd1e76e1dc9c9`. PR #176 remains draft/open; existing dirty checkout was not touched.
+- Isolated working root: `D:\daphne_auto\_f11_pr176_script_validation_20261206`; newly created isolated output roots `_f11_pr176_build_20261206_probe1` and `_f11_pr176_build_20261206_usage2`.
+- Fetched exactly three branch source files into a new validation location and the existing native link receipt into its `reports` subdirectory. PowerShell source parsed with `0` errors.
+- **Full existing incremental build script actually succeeded**, compiling both the caller and remap entry with MSVC x86 and linking the 7,320,064-byte EXE (SHA-256 `965f6f6a75fb6a977b8c28b7c9543c03d305c92f0bf71461ab831ebdd4c8c573`); all three native map symbols verified. Existing engine-header C4819 warnings are not compilation errors.
+- Manual process environment limited to pre-existing legitimate `gog-extracted/app/Silent Storm` DLL directory plus build metadata `_implibs` yielded **expected exit 2** for both no-argument and incomplete-argument use, including the corrected `--isolated-v78-head-remap-smoke` usage text.
+- Added opt-in `-RuntimeDllRoots` and `-ValidateUsage` to `Build-V78HeadRemapRuntimeSmoke.ps1`. It checks supplied existing runtime DLL directories, only temporarily adjusts PATH, executes the isolated EXE, records stdout/stderr in the isolated output, and requires `exit=2` plus exact remap usage prefix.
+- **Full updated script actually succeeded**, including the opt-in usage gate: PowerShell parse errors `0`, `script_completed=True`, `runtimeExecuted=false`, `usageSmokeExit=2`. New executable SHA-256 `c9f98f6fcd0986da5d3a213bd5ee46e67fb46c75cd62c6e25a6baa897f2ee555`, size `7,320,064` bytes; log `usage.stderr.log` size `166` bytes. No original DLL was copied or shipped.
+- Restricted checked paths did not contain the four actual V78 input files. Nothing was fabricated, transferred through blocked routes, or marked as a model run.
+
+### Next blocked gate
+The validated script only proves compile/link/argument-entry. An approved, pre-existing local location for all four exact pinned `XSV1/XSB1` model inputs is necessary before running actual native serialization, package/overlay loader, CModel, and later CreateSkin/GPU output. Do not substitute the independent fixtures for real V78 data.
