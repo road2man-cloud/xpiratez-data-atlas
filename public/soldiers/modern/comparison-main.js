@@ -6,6 +6,7 @@ import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.j
 import {openCareerTransport} from './normalized-career-browser-transport.js';
 import {mountTerminalCareerDetails} from './terminal-career-details.js?v=1';
 import {projectCandidateStats} from './score-12.js';
+import {auditOriginCampaignContext} from './origin-campaign-context.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
 const $=id=>document.getElementById(id);
@@ -18,7 +19,7 @@ function baseRow(profile){
 }
 // Existing signed acquisition/career archive, not an extra table or a new search.
 export async function loadOriginRows(modern,catalog,{report:providedReport=null,evidenceOnly=false}={}){
- let sourceVerified=false;
+ let sourceVerified=false,archiveIntegrityVerified=false;
  const errors=[],rows=evidenceOnly?[]:modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
  try{
   let report=providedReport;
@@ -41,6 +42,19 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   // The same origin evidence is mandatory for recruit steps in every ledger.
   modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);sourceVerified=true;
   if(evidenceOnly)return {rows,errors,sourceVerified};
+  // Archived candidate hints are untrusted until their signed payload and
+  // independently derived campaign constraints agree. The source proof hash
+  // alone does not cover the candidate list.
+  let auditSlice=performance.now();
+  for(const record of report.records){
+   for(const [c,accepted] of [...(record.candidates||[]).map(c=>[c,true]),...(record.rejectedCandidates||[]).map(c=>[c,false])]){
+    if(typeof document!=='undefined'&&performance.now()-auditSlice>=12){await yieldToBrowser();auditSlice=performance.now();}
+    if(c.resultHash!==await hashJSON({steps:c.steps,raw:c.raw,stats:c.stats,total:c.total,branches:c.branchChoices}))throw Error('등록 후보 결과 지문 불일치: '+c.id);
+    const context=auditOriginCampaignContext(c.steps,modern);
+    if(!same(context,c.campaignContext)||(context.kind==='compatible')!==accepted)throw Error('캠페인 난이도 공동 조건의 감사 근거 불일치: '+c.id);
+   }
+  }
+  archiveIntegrityVerified=true;
   const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
    const profile=profiles.get(record.profileId),growthByOrder=new Map();
@@ -75,7 +89,7 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   }
   if(rejected)errors.push('출생 원장 형식 불일치 '+rejected+'건');
  }catch(e){errors.push('기존 출생·육성 원장 연결 실패: '+e.message);}
- return {rows,errors,sourceVerified};
+ return {rows,errors,sourceVerified,archiveIntegrityVerified};
 }
 async function init(){
  try{
@@ -99,7 +113,7 @@ async function init(){
  if(modern.meta?.mod?.version!=='v.o2')sourceErrors.push('병종 원본 버전 불일치');
  if(catalog.sourceVersion!=='v.o2'||!same(catalog.sourceHashes,modern.meta?.source?.rules))sourceErrors.push('획득 원본 버전 또는 지문 불일치');
  if(!modern.meta?.source?.metadataSha256||registry.sourceMetadataSha256!==modern.meta.source.metadataSha256)sourceErrors.push('공통 원장 지문 불일치');
- if(!archive.sourceVerified)sourceErrors.push(...(archive.errors.length?archive.errors:['출생 원장 원본 검증 실패']));
+ if(!archive.sourceVerified||!archive.archiveIntegrityVerified)sourceErrors.push(...(archive.errors.length?archive.errors:['출생 원장 원본 검증 실패']));
  if(sourceErrors.length){
   $('originMaxima').dataset.validation='rejected';
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
