@@ -22,19 +22,19 @@ function instrument(yaml,targets,expected){
  let body=lines.slice(starts[0]+1,end).join('\n');
  body=replaceOnce(body,budget,budget.replace('maxTargets=100','maxTargets='+targets));
  body=replaceOnce(body,base,base+'\nif(canonicalCount!=='+expected+')throw Error("unexpected ALT4 checkpoint: "+canonicalCount);');
- body=replaceOnce(body,plan,plan.replace('const plan=opts=>','const __plan=opts=>')+'\nconst plan=opts=>{const r=__plan(opts);if(!Number.isSafeInteger(r.attempts)||!Number.isSafeInteger(r.visits))throw Error("missing planner counters");__plans.push({target:targetKey,kind:r.kind,attempts:r.attempts,visits:r.visits,cachedActionFailures:r.cachedActionFailures??0,deadline:!!r.deadlineStopped||Date.now()>=opts.deadlineMs});return r;};');
+ body=replaceOnce(body,plan,plan.replace('const plan=opts=>','const __plan=opts=>')+'\nconst plan=opts=>{const r=__plan(opts);if(!Number.isSafeInteger(r?.attempts)||!Number.isSafeInteger(r?.visits)){__instrumentationErrors.push("missing planner counters: "+targetKey);throw Error("missing planner counters");}__plans.push({target:targetKey,kind:r.kind,attempts:r.attempts,visits:r.visits,cachedActionFailures:r.cachedActionFailures??0,deadline:!!r.deadlineStopped||Date.now()>=opts.deadlineMs});return r;};');
  const prefix=`import {registerHooks as __register} from 'node:module';
  import {readFileSync as __read} from 'node:fs';
  import {pathToFileURL as __url} from 'node:url';
  import {resolve as __resolve} from 'node:path';
  import {createHash as __hash} from 'node:crypto';
- const __plans=[],__loads=new Set();
+ const __plans=[],__instrumentationErrors=[],__loads=new Set();
  const __planner=__url(__resolve(${JSON.stringify(planner)})).href;
  __register({load(url,ctx,next){const path=new URL(url);path.search='';path.hash='';if(path.href===__planner){__loads.add(url);return {format:'module',source:__read(process.env.XPZ_AB_PLANNER,'utf8'),shortCircuit:true};}return next(url,ctx);}});
  const __digest=v=>__hash('sha256').update(JSON.stringify(v)).digest('hex');
  const __start=performance.now();\n`;
- return prefix+body+`\nif(!__loads.has(__planner))throw Error('direct planner override not loaded');
- console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,plannerAliases:[...__loads].sort(),plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
+ return prefix+body+`\nif(__instrumentationErrors.length)throw Error(__instrumentationErrors.join('; '));\nif(!__loads.has(__planner))throw Error('direct planner override not loaded');\nif(!currentRow?.extensionReplay?.cloudAttempts)throw Error('missing final cloud attempt ledger');
+ console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,attemptLedger:__digest(stable(currentRow.extensionReplay.cloudAttempts)),plannerAliases:[...__loads].sort(),plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
 }
 function run(cwd,source,blob,dir){
  mkdirSync(join(dir,'recovery'),{recursive:true});
@@ -65,7 +65,7 @@ function main(){
  }finally{rmSync(dir,{recursive:true,force:true});}
 }
 if(process.argv[2]==='--self-test'){
- const fixture=[begin,`const {produceLogicalResearchRoute,produceLogicalStockRoute,identity}=await import('./${planner}');`, `const {alias}=await import('./public/consumer.js'); const repeat=await import('./${planner}?v=20261202-primary-completion-2'); if(alias.identity!==repeat.identity||identity===alias.identity||alias.produceLogicalResearchRoute().attempts!==2)throw Error('planner alias identity or source mismatch');`, 'const metadata="fixture",key="ALT4-fixture",row={actions:Array(129).fill("a")},session={actionCount:()=>129,current:()=>({x:new Set([1])}),history:()=>row.actions.map(step=>({step}))};',base,budget,'const stable=v=>({x:[...v.x]}),data={},target="R",targetKey=target,task={},protectedGoals=[],processed=1;',plan,'plan({deadlineMs:Infinity});','JS'].join('\n');
+ const fixture=[begin,`const {produceLogicalResearchRoute,produceLogicalStockRoute,identity}=await import('./${planner}');`, `const {alias}=await import('./public/consumer.js'); const repeat=await import('./${planner}?v=20261202-primary-completion-2'); if(alias.identity!==repeat.identity||identity===alias.identity||alias.produceLogicalResearchRoute().attempts!==2)throw Error('planner alias identity or source mismatch');`, 'const metadata="fixture",key="ALT4-fixture",row={actions:Array(129).fill("a")},session={actionCount:()=>129,current:()=>({x:new Set([1])}),history:()=>row.actions.map(step=>({step}))};',base,budget,'const stable=v=>v instanceof Set?[...v]:Array.isArray(v)?v.map(stable):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v,data={},target="R",targetKey=target,task={},protectedGoals=[],processed=1; const currentRow={extensionReplay:{cloudAttempts:{targets:{R:{choiceFrontiers:{strict:{tried:["a"]}}}},pendingCascadeTasks:[]}}};',plan,'plan({deadlineMs:Infinity});','JS'].join('\n');
  const dir=mkdtempSync(join(tmpdir(),'xpz-c-ab-fixture-'));
  try{
   mkdirSync(join(dir,'public/soldiers/modern'),{recursive:true});writeFileSync(join(dir,planner),'throw Error("override missing");');
@@ -73,7 +73,10 @@ if(process.argv[2]==='--self-test'){
   const mod=join(dir,'package.json');writeFileSync(mod,'{"type":"module"}');
   const b=join(dir,'variant.js');writeFileSync(b,'export const identity=Symbol();export const produceLogicalResearchRoute=()=>({kind:"blocked",attempts:2,visits:3});export const produceLogicalStockRoute=produceLogicalResearchRoute;');
   const source=instrument(fixture,2,129),a=run(dir,source,b,join(dir,'a')),c=run(dir,source,b,join(dir,'c'));compare(a,c);assert.equal(a.plannerAliases.length,2);assert(a.plannerAliases.some(u=>u.endsWith('?v=20261202-primary-completion-2')));
-  assert.throws(()=>compare(a,{...c,history:'different'}));assert.throws(()=>compare(a,{...c,deadline:true}));assert.throws(()=>instrument(fixture.replace(budget,''),2,129));assert.throws(()=>run(dir,instrument(fixture,2,130),b,join(dir,'wrong')));
-  console.log('PASS: direct and transitive versioned planner overrides, distinct cached module identity, matched reports, divergence, deadline, anchor and checkpoint rejection (fixture only)');
+  assert.throws(()=>compare(a,{...c,history:'different'}));assert.throws(()=>compare(a,{...c,attemptLedger:'different'}));
+  const changed=run(dir,instrument(fixture.replace('tried:["a"]','tried:["b"]'),2,129),b,join(dir,'changed'));assert.notEqual(a.attemptLedger,changed.attemptLedger);assert.throws(()=>compare(a,changed));
+  const badFixture=fixture.replace('plan({deadlineMs:Infinity});','try{plan({deadlineMs:Infinity});}catch{};').replace('alias.produceLogicalResearchRoute().attempts!==2','false');
+  const bad=join(dir,'bad.js');writeFileSync(bad,'export const identity=Symbol();export const produceLogicalResearchRoute=()=>({kind:"blocked"});export const produceLogicalStockRoute=produceLogicalResearchRoute;');assert.throws(()=>run(dir,instrument(badFixture,2,129),bad,join(dir,'bad')),/missing planner counters/);assert.throws(()=>compare(a,{...c,deadline:true}));assert.throws(()=>instrument(fixture.replace(budget,''),2,129));assert.throws(()=>run(dir,instrument(fixture,2,130),b,join(dir,'wrong')));
+  console.log('PASS: direct and transitive versioned planner overrides, distinct cached module identity, matched reports, divergence, attempt ledger, swallowed instrumentation errors, deadline, anchor and checkpoint rejection (fixture only)');
  }finally{rmSync(dir,{recursive:true,force:true});}
 }else main();
