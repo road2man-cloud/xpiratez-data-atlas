@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 7,
+  "revision": 8,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Check push run for e11bdfcd; do not duplicate active run. Require both jobs to pass, then update stale completion smoke controls against current routeStatus UI and validate full Pages smoke. Keep split hold and publication gates.",
+      "next": "Inspect focused scope CI for 0b27536c; fix only failing assertions using actual source and logs. Locate equivalent detail views or restore required detail coverage before full Pages gate. Audit other stale browser checks. Preserve successful browser artifact run, keep split hold until full integration passes.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -196,13 +196,13 @@
         "yamlAndShellSyntax": "success",
         "byteIdentity": true,
         "remotePushVerified": false,
-        "realBrowserVerified": false,
+        "realBrowserVerified": true,
         "publication": false
       },
       "browserValidation": {
         "commit": "fa8ef88f3f26ba32aa89952f1b6cb19a3b847882",
         "workflow": ".github/workflows/validate-a-0003-browser.yml",
-        "status": "failure",
+        "status": "success",
         "runs": [
           {
             "id": 47433642295,
@@ -230,6 +230,38 @@
                 "cause": "console 404; favicon suspected, not confirmed"
               }
             ]
+          },
+          {
+            "id": 47449430062,
+            "commit": "e11bdfcd7bf634c205e628706c4cc48988b675e0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 145447119418,
+                "conclusion": "success",
+                "elapsedMs": 22699,
+                "routeStatus": "loaded",
+                "validation": "validated",
+                "rows": 100,
+                "candidates": 20625,
+                "originalAdmissions": 173,
+                "conditional": 20452,
+                "errors": []
+              },
+              {
+                "id": 145447119773,
+                "conclusion": "success",
+                "elapsedMs": 33182,
+                "counts": {
+                  "rows": 244,
+                  "attempts": 2,
+                  "carryover": 20379
+                },
+                "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+                "errors": []
+              }
+            ]
           }
         ],
         "artifactId": 15878356215,
@@ -238,7 +270,24 @@
           "0720b3fda52528c7ca4176a7706f51f501573ef1",
           "e11bdfcd7bf634c205e628706c4cc48988b675e0"
         ],
-        "fixStatus": "committed; remote source equality verified for diagnostic; Chromium rerun pending"
+        "fixStatus": "Both focused Chromium jobs passed"
+      },
+      "scopeValidation": {
+        "commits": [
+          "b5627437e789969724753e49e59e95601de6f61e",
+          "0b27536c494c05c220c9d5c96c46506b5280343a"
+        ],
+        "runs": [
+          {
+            "id": 47549421011,
+            "name": "Validate A-0003 comparison scopes",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "status": "trigger observed",
+        "publication": false,
+        "limitations": "Full Pages gate retains old detail/captain assertions; current comparison UI lacks required detail panels. Other modern browser smoke also references retired controls."
       }
     }
   ],
@@ -276,6 +325,12 @@
       "actor": "A",
       "taskId": "XPZ-A-0003",
       "notes": "Both test HTTP servers now serve .mjs as JavaScript; diagnostic server handles absent optional favicon explicitly and logs console locations, retains strict HTTP and readiness assertions. No production rerun or publication."
+    },
+    {
+      "event": "real-browser-passed-scope-ci-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "notes": "Both Chromium jobs succeeded. Current routeStatus filter smoke committed; old detail checks retained as explicit publication blocker. No production rerun."
     }
   ]
 }
