@@ -1,0 +1,44 @@
+name: Validate D-0002 bounded archive identity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - tools/test-parallel-XPZ-D-0002.mjs
+      - .github/workflows/validate-d-0002.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identity:
+    if: github.head_ref == 'worker/d-0002'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-package-lock --omit=dev
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15940458604'
+          run-id: '47536866057'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/d-0002
+      - name: Verify pinned archive identity
+        env:
+          D_ARCHIVE_SHA256: '1237d057c149dce15d11df675968a5170e3a76a8c93680d10c8a1ea2549d675b'
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -euo pipefail
+          node --check tools/test-parallel-XPZ-D-0002.mjs
+          node tools/test-parallel-XPZ-D-0002.mjs "$RUNNER_TEMP/d-0002/soldier-career-normalized-v1.json.gz" | tee "$RUNNER_TEMP/d-0002-identity.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d-0002-identity
+          path: ${{ runner.temp }}/d-0002-identity.json
+          if-no-files-found: warn
