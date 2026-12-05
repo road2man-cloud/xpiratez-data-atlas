@@ -14,16 +14,16 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/worker/c-0001'
     runs-on: ubuntu-latest
-    # Four samples x 900s, setup and artifact upload margin.
-    timeout-minutes: 80
+    # One genuine warmup plus four samples x 900s, setup and artifact margin.
+    timeout-minutes: 95
     env:
       MAIN_SHA: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
       ATLAS_PRODUCTION_SOURCE: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
-      C_SHA: c07129d584cc8258853a1e25c90478de748d76ee
+      C_SHA: cc21764537e6e46f27bf8401e2b70c0364d79ca1
       PLANNER: public/soldiers/modern/logical-research-route.js
       OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
       NEW_BLOB: 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
-      HARNESS_BLOB: b7bdf8fe2532f14af363421ba8990c218e843c51
+      HARNESS_BLOB: ec4e6170db7444ea2008015060c8a4379d9ca1f0
       WORKFLOW_BLOB: 89c1bd6a47f9185f9a7d83590fb6144cc28ef690
       CHECKPOINT_BLOB: e8d7bf731baca63dcb54f453c5fab15726784efd
     steps:
@@ -55,7 +55,7 @@ jobs:
           node --check "$RUNNER_TEMP/xpz-c-ab.mjs"
       - name: Measure physical replacement with identical optimized module
         if: steps.prepare.outcome == 'success'
-        timeout-minutes: 65
+        timeout-minutes: 80
         shell: bash
         run: |
           set -euo pipefail
