@@ -1,0 +1,74 @@
+name: XPZ3D F11 V78 package probe handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PackageProbe.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-package-probe-20261205.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_PACKAGE_PROBE.md'
+      - '.github/workflows/xpz3d-f11-v78-package-probe-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package-probe-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2PackageProbe.cpp
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-package-probe-20261205.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_NATIVE_PACKAGE_PROBE.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-db-probe-handoff
+          run-id: 47391364585
+          github-token: ${{ github.token }}
+          path: package-probe-handoff
+      - name: Append new native package evidence only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          base = 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          out = Path('package-probe-handoff')
+          def blob(rel):
+              return subprocess.check_output(['git','cat-file','blob','HEAD:'+base+rel])
+          report = 'reports/native-s2-package-probe-20261205.json'
+          source = 'source/XPZV78S2PackageProbe.cpp'
+          receipt = json.loads(blob(report))
+          if hashlib.sha256(blob(source)).hexdigest() != receipt['source_sha256']:
+              raise SystemExit('Executed package probe source hash mismatch')
+          if (receipt['compile_exit'], receipt['link_exit'], receipt['process_exit']) != (0,0,0) or receipt['timed_out']:
+              raise SystemExit('Native probe failed')
+          required = ('actual_package_probe_executed','diagnostic_packages_written','diagnostic_packages_mounted','cache_refresh_passed','existing_root_refused','staging_did_not_mount')
+          if not all(receipt[k] for k in required):
+              raise SystemExit('Missing package evidence')
+          forbidden = ('model_inputs_used','model_inputs_transferred','actual_v78_packages_written','native_geometry_decoded','native_model_created','full_runtime_smoke_executed','create_skin_called','native_rendered','hosted_native_execution','binaries_published')
+          if any(receipt[k] for k in forbidden):
+              raise SystemExit('Overstated scope')
+          if len(receipt['packages']) != 3 or len(receipt['entries']) != 4:
+              raise SystemExit('Unexpected package/entry counts')
+          if sum(e['bytes'] for e in receipt['entries']) != 20481 or sum(e['reader_matches'] for e in receipt['entries']) != 8:
+              raise SystemExit('Unexpected byte/readback counts')
+          if receipt['reader_matches'] != 8 or not receipt['observed_stdout'][-1].startswith('V78_PACKAGE_PROBE_OK'):
+              raise SystemExit('Missing native success marker')
+          for rel in (source, report, 'S2_NATIVE_PACKAGE_PROBE.md'):
+              dest = out / Path(rel).name
+              if dest.exists():
+                  raise SystemExit('Unexpected handoff collision: '+str(dest))
+              dest.write_bytes(blob(rel))
+          print('PACKAGE_PROBE_HANDOFF_OK native_container=PASS actual_model=NOT_RUN render=NOT_RUN')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-package-probe-handoff
+          path: package-probe-handoff/
+          if-no-files-found: error

@@ -1,0 +1,44 @@
+name: XPZ3D F11 V78 S2 texture input
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-textures.py'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_TEXTURE_INPUT.md'
+      - '.github/workflows/xpz3d-f11-v78-s2-texture-input.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  texture-input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-textures.py
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_TEXTURE_INPUT.md
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: geometry-input
+      - name: Convert actual existing V78 images and verify new MMP bytes
+        run: |
+          set -euo pipefail
+          python 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/export-v78-s2-textures.py' geometry-input texture-input
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_TEXTURE_INPUT.md' texture-input/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-s2-texture-input
+          path: texture-input/
+          if-no-files-found: error

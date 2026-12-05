@@ -1,0 +1,38 @@
+{
+  "scope": "Actual isolated S2 native CBind and MakeMMXAnimation diagnostic with independent analytic 63-bone fixture",
+  "previous_package_probe_run": 47403242863,
+  "previous_package_probe_artifact": 15877687258,
+  "source_sha256": {
+    "XPZV78S2PoseSource.h": "cb128c57161253a588ec5fb027039b02d4b63ce0a991b9cf9d9772415d4f55b2",
+    "XPZV78S2PoseProbe.cpp": "069a144abac6028d6df1d9c2e699fe3256784b29a5fe5517d6e11f7a2a15a6c2"
+  },
+  "compile_exit": 0,
+  "link_exit": 0,
+  "process_exit": 0,
+  "timed_out": false,
+  "object": {
+    "name": "XPZV78S2PoseProbe.obj",
+    "bytes": 284801,
+    "sha256": "deb80d1514664ef9ac8fc118b9574d613b3a0916ba84ad2d2a6679d81a51e429"
+  },
+  "executable": {
+    "name": "F11-V78-native-pose-probe.exe",
+    "bytes": 7284224,
+    "sha256": "e75bf946d52126d865c456696fbb5338ab3b23fb71fe7d9dd60721536bdb6dc8"
+  },
+  "bones": 63,
+  "frames": 5,
+  "native_matrices": 315,
+  "compact_matrices": 315,
+  "rejected_updates": 7,
+  "actual_native_pose_probe_executed": true,
+  "prior_objects_recompiled": false,
+  "model_inputs_used": false,
+  "model_inputs_transferred": false,
+  "actual_v78_pose_tested": false,
+  "create_skin_called": false,
+  "native_rendered": false,
+  "hosted_native_execution": false,
+  "binaries_published": false,
+  "observed_stdout": "V78_POSE_PROBE_OK bones=63 frames=5 native_matrices=315 compact_matrices=315 rejected_updates=7 model_inputs=NOT_USED create_skin=NOT_RUN render=NOT_RUN"
+}
