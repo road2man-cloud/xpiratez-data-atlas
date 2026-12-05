@@ -1,0 +1,51 @@
+name: Validate A-0003 Soldier registry and raw fallback
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-soldier-recovery.yml'
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-soldier-recovery
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - soldiers corrupted gzip fallback
+          - trainings corrupted gzip fallback
+          - soldiers missing gzip HTTP 404 fallback
+          - trainings missing gzip HTTP 404 fallback
+          - soldiers raw-backed modern index corrupt gzip recovery
+          - soldiers raw-backed modern index missing gzip recovery
+          - trainings raw-backed modern index corrupt gzip recovery
+          - trainings raw-backed modern index missing gzip recovery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare Pages fixture
+        run: |
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install browser dependencies
+        run: |
+          npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Execute precisely one recovery scenario
+        env:
+          FUNCTIONAL_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          node --check tools/check-site-functional.mjs
+          node tools/check-site-functional.mjs 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          grep -F 'FUNCTIONAL AUDIT 1/1 pass' "$RUNNER_TEMP/recovery.log"
