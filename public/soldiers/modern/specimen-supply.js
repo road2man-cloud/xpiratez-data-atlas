@@ -76,6 +76,30 @@ const deploymentKeys=['item','deployment','mission','script','race','wave','depl
 // Keep legacy recurring placement/month keys unchanged. A bounded quest
 // supplies at most one indexed equipment recovery or capture per item per campaign.
 const deploymentPlacement=p=>p==='deploymentItemSet'||p==='deploymentLiveCapture';
+// Original v.o2 prison quest: Planet.rul 18640-18648, Mapscripts.rul
+// 2990-3015, Factions.rul 32964-32977 and 60386-60408.
+// This exact fixed-map receipt is deliberately bounded to one per campaign.
+// The complete original mission weights are 0:100 with no lastMonth, and
+// mission completion closes the script. Other legacy projections may omit
+// zero-weight buckets; never extrapolate them.
+const prisonDatabaseReceipt=e=>e?.item==='STR_GDX_005'&&
+ (e.placement??'fixedOnBlock')==='fixedOnBlock'&&e.terrain==='GDX_PRISON'&&e.block==='ABASE_03'&&
+ e.deployment==='STR_LOC_GDX_PRISON'&&e.mission==='STR_LOC_GDX_PRISON'&&e.script==='gdxPrisonMission';
+function verifiedPrisonDatabasePath(data,source,path,evidence){
+ const exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const selector=source.selectors?.[0];
+ return prisonDatabaseReceipt(evidence)&&data.meta?.mod?.version==='v.o2'&&
+  data.meta?.source?.metadataSha256==='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'&&
+  source.placement==='fixedOnBlock'&&source.count===1&&source.mapScript==='GDX_PRISON'&&
+  source.blockWidth===20&&source.blockLength===20&&source.blockSelection==='soleCandidateForAddBlock'&&
+  source.selectors?.length===1&&selector?.step===4&&selector.type==='addBlock'&&selector.groups===7&&
+  selector.size===2&&selector.executions===1&&selector.candidateCount===1&&selector.soleCandidate===true&&
+  source.missionPathsTruncated===false&&source.missionPaths?.length===1&&
+  path.executionOdds===100&&path.firstMonth===0&&path.lastMonth===null&&
+  exact(path.monthWeights,[{month:0,weight:100}])&&
+  exact(path.researchPositive,['STR_GDX_004'])&&exact(path.researchNegative,['STR_LOC_GDX_PRISON_DONE'])&&
+  exact(path.itemPositive,[])&&exact(path.itemNegative,[]);
+}
 export function mapSpecimenClaimKey(e){
  // Bounded deployment paths are alternative triggers for the same receipt.
  // Do not turn a different script or month into another campaign entitlement.
@@ -83,7 +107,7 @@ export function mapSpecimenClaimKey(e){
  const deployed=deploymentPlacement(e?.placement),bounded=deployed&&e?.oncePerCampaign===true;
  // Terrain/block are not part of deployment-source validation. Ignore them
  // here too, so noncanonical decoration cannot create a second receipt.
- return JSON.stringify([e?.item,deployed?null:e?.terrain,deployed?null:e?.block,e?.deployment,e?.mission,bounded?null:e?.script,bounded?null:e?.month]);
+ return JSON.stringify([e?.item,deployed?null:e?.terrain,deployed?null:e?.block,e?.deployment,e?.mission,bounded?null:e?.script,(bounded||prisonDatabaseReceipt(e))?null:e?.month]);
 }
 // OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
 // choose the last weight bucket at or before the campaign month. Unlike
@@ -155,7 +179,8 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
    if(!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)continue;
    const first=path.firstMonth??0,last=path.lastMonth??-1;
    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))continue;
-   const month=list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b).find(month=>!excludeEvidence({...evidence,month}));
+   const provenPrison=verifiedPrisonDatabasePath(data,source,path,evidence);
+   const month=provenPrison?(excludeEvidence({...evidence,month:currentMonth})?undefined:currentMonth):list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b).find(month=>!excludeEvidence({...evidence,month}));
    // A claimed eligible month must not hide a later explicitly indexed month.
    // The default (replay validation) still checks the earliest positive month.
    if(month===undefined)continue;

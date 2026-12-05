@@ -130,3 +130,44 @@ test('Demon Bait legacy map candidates preserve distinct script receipts',()=>{
  assert.equal(checkMapSpecimenAssumption({...w,researched:new Set([done])},action(b),data).ok,false);
  assert.equal(checkMapSpecimenAssumption(w,action({...a,oncePerCampaign:true}),data).ok,false);
 });
+
+// Exact raw index row from 270fd95e; original v.o2 source hashes in follow-up 4.
+const prisonItem='STR_GDX_005';
+const prisonData={"meta":{"mod":{"version":"v.o2"},"source":{"metadataSha256":"a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e"}},"itemSupply":{"STR_GDX_005":{"exists":true,"buyCost":0,"buyRequires":[],"buyRequirements":[],"buyRequiresBaseFunc":[],"buyRequiresCountry":null,"generalRequires":[],"manufacture":[],"randomManufacture":[],"researchGrants":[],"eventGrants":[],"mapLoot":{"sources":[{"terrain":"GDX_PRISON","mapScript":"GDX_PRISON","block":"ABASE_03","blockWidth":20,"blockLength":20,"blockSelection":"soleCandidateForAddBlock","selectors":[{"step":4,"type":"addBlock","groups":7,"size":2,"executions":1,"candidateCount":1,"soleCandidate":true}],"missionPaths":[{"deployment":"STR_LOC_GDX_PRISON","mission":"STR_LOC_GDX_PRISON","script":"gdxPrisonMission","executionOdds":100,"firstMonth":0,"lastMonth":null,"researchPositive":["STR_GDX_004"],"researchNegative":["STR_LOC_GDX_PRISON_DONE"],"itemPositive":[],"itemNegative":[],"monthWeights":[{"month":0,"weight":100}]}],"missionPathsTruncated":false,"evidence":"terrain/mapBlock and faction alienDeployment/missionScript","recovery":"requires actual generated mission and extracted loot","placement":"fixedOnBlock","count":1}],"sourceCount":1,"maxPerItem":10,"possiblyTruncated":false}}}};
+const prisonWorld={month:30,researched:new Set(['STR_GDX_004']),disabled:new Set(),
+ items:{},otherItems:{},pendingFree:null};
+test('source-bound prison database remains recoverable at actual ALT4 month 30',()=>{
+ const routes=mapSpecimenRoutes(prisonData,prisonItem,1,30);
+ assert.equal(routes.length,1);
+ assert.equal(routes[0].evidence.month,30);
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,1,0)[0].evidence.month,0);
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,1,200)[0].evidence.month,200);
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,2,30).length,0);
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,2,30,{allowPartial:true})[0].quantity,1);
+});
+test('prison recovery preserves research, completion, month and quantity gates',()=>{
+ const [r]=mapSpecimenRoutes(prisonData,prisonItem,1,30),e=r.evidence;
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,action(e),prisonData).ok,true);
+ assert.equal(checkMapSpecimenAssumption({...prisonWorld,researched:new Set()},action(e),prisonData).ok,false);
+ assert.equal(checkMapSpecimenAssumption({...prisonWorld,disabled:new Set(['STR_GDX_004'])},action(e),prisonData).ok,false);
+ assert.equal(checkMapSpecimenAssumption({...prisonWorld,researched:new Set(['STR_GDX_004','STR_LOC_GDX_PRISON_DONE'])},action(e),prisonData).ok,false);
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,action({...e,month:31}),prisonData).ok,false);
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,{...action(e),items:{[prisonItem]:2}},prisonData).ok,false);
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,action({...e,block:'ABASE_02'}),prisonData).ok,false);
+});
+test('prison receipt cannot be acquired again in a later month by the planner',()=>{
+ const [r]=mapSpecimenRoutes(prisonData,prisonItem,1,30),e=r.evidence;
+ assert.equal(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,month:31}));
+ assert.equal(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,month:0}));
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,1,30,{excludeEvidence:excludeClaim(e)}).length,0);
+ assert.equal(mapSpecimenRoutes(prisonData,prisonItem,1,31,{excludeEvidence:excludeClaim(e)}).length,0);
+});
+test('prison exception refuses changed source metadata, selector or weight table',()=>{
+ const copy=()=>JSON.parse(JSON.stringify(prisonData));
+ const a=copy();a.meta.source.metadataSha256='changed';
+ const b=copy();b.itemSupply[prisonItem].mapLoot.sources[0].selectors[0].candidateCount=2;
+ const c=copy();c.itemSupply[prisonItem].mapLoot.sources[0].missionPaths[0].monthWeights.push({month:12,weight:0});
+ const d=copy();d.itemSupply[prisonItem].mapLoot.sources[0].missionPathsTruncated=true;
+ const f=copy();f.itemSupply[prisonItem].mapLoot.sources[0].missionPaths[0].researchNegative=[];
+ for(const x of [a,b,c,d,f])assert.equal(mapSpecimenRoutes(x,prisonItem,1,30).length,0);
+});
