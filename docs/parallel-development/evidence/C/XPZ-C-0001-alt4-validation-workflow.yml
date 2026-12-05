@@ -16,18 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      MAIN_SHA: fc5ce0dedd455c1c18eaf3b5f0785f6a538cf208
-      C_SHA: f8d80abd89c874593a24d2fc022f295d19cfc09c
+      MAIN_SHA: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
+      C_SHA: d5a6766cc0b65403009405eb5bb9e8c5e38c14d5
       PLANNER: public/soldiers/modern/logical-research-route.js
       OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
       NEW_BLOB: 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
-      HARNESS_BLOB: ed2872d3249218cd530f8ea368cad3954e713c4e
+      HARNESS_BLOB: 23770a5ae8bb38421246e3c90f4bdfc3f0d9a4f9
       WORKFLOW_BLOB: 89c1bd6a47f9185f9a7d83590fb6144cc28ef690
-      CHECKPOINT_BLOB: 8db644a23d0444a62717cbb4b93dfdb6e0537a63
+      CHECKPOINT_BLOB: e8d7bf731baca63dcb54f453c5fab15726784efd
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fc5ce0dedd455c1c18eaf3b5f0785f6a538cf208
+          ref: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
@@ -49,13 +49,15 @@ jobs:
           test "$(git hash-object "$RUNNER_TEMP/xpz-c-ab.mjs")" = "$HARNESS_BLOB"
           test -z "$(git status --porcelain --untracked-files=no)"
           node --version
+          node --check "$RUNNER_TEMP/xpz-c-ab.mjs"
+          node "$RUNNER_TEMP/xpz-c-ab.mjs" --self-test
       - name: Matched ALT4 exploration (four targets, three samples per engine)
         if: steps.prepare.outcome == 'success'
         timeout-minutes: 45
         shell: bash
         run: |
           set -euo pipefail
-          node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2076 4 3 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/alt4-ab.log"
+          node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2108 4 3 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/alt4-ab.log"
       - name: Native focused regression with optimized engine
         if: always() && steps.prepare.outcome == 'success'
         timeout-minutes: 20
