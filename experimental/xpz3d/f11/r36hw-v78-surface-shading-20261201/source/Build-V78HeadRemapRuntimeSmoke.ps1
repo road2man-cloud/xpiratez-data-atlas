@@ -15,7 +15,7 @@ $md=(Resolve-Path -LiteralPath $LinkMetadata).Path
 $main=(Resolve-Path -LiteralPath $MainLibrary).Path
 $support=@($SupportFiles|ForEach-Object{(Resolve-Path -LiteralPath $_).Path})
 $objects=(Resolve-Path -LiteralPath $NativeObjects).Path
-$entry=Join-Path $objects 'XPZV78S2HeadRemapEntry.obj'
+$entry=Join-Path $objects 'XPZV78S2NativeEntry.obj'
 $db=Join-Path $objects 'NativeDBCheck.obj'
 $receipt=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'native-s2-link-20261204.json') -Raw | ConvertFrom-Json
 # Reuse the two actual linked objects, not a new full engine build.
@@ -35,11 +35,15 @@ foreach($line in $lines){$ix=$line.IndexOf('=');if($ix -gt 0 -and -not $line.Sta
 if($env:VSCMD_ARG_TGT_ARCH -ne 'x86'){throw 'Win32 compiler required'}
 $src=Join-Path $PSScriptRoot 'XPZV78S2HeadRemapRuntimeSmoke.cpp'
 $obj=Join-Path $root 'XPZV78S2HeadRemapRuntimeSmoke.obj'
+$remapSrc=Join-Path $PSScriptRoot 'XPZV78S2HeadRemapEntry.cpp'
+$remapObj=Join-Path $root 'XPZV78S2HeadRemapEntry.obj'
 $flags=@('/nologo','/c','/O2','/Gr','/MD','/EHsc','/std:c++14','/DWIN32','/D_WINDOWS','/DNDEBUG','/DexternA5=extern',
  ('/I'+$PSScriptRoot),('/I'+(Join-Path $engine 'Main')),('/I'+(Join-Path $engine 'third_party\fmod\include')),
  ('/I'+(Join-Path $engine 'third_party\lifestudio\include')),('/I'+(Join-Path $engine 'third_party\bink\include')))
 Push-Location $root
-try{& cl.exe @flags ('/Fo:'+$obj) $src;if($LASTEXITCODE -ne 0){throw 'Runtime smoke object failed'}}finally{Pop-Location}
+try{& cl.exe @flags ('/Fo:'+$obj) $src;if($LASTEXITCODE -ne 0){throw 'Runtime smoke object failed'}
+& cl.exe @flags ('/Fo:'+$remapObj) $remapSrc
+if($LASTEXITCODE -ne 0){throw 'Head remap entry object failed'}}finally{Pop-Location}
 [xml]$xml=Get-Content -LiteralPath (Join-Path $md 'Game.vcxproj') -Raw
 $deps=@((($xml.Project.ItemDefinitionGroup|Where-Object{$_.Condition -replace ' ','' -like '*Release|Win32*'}|Select-Object -First 1).Link.AdditionalDependencies -split ';')|Where-Object{$_ -and $_.Trim()})
 if(@($deps|Where-Object{($_ -replace '\\','/').ToLower() -eq '/wholearchive:release/main.lib'}).Count -ne 1){throw 'Main library slot ambiguous'}
@@ -50,7 +54,7 @@ $map=Join-Path $root 'F11-V78-head-remap-runtime-smoke.map'
 # Keep support objects for symbols required by the engine archive.
 $argsLink=@('/NOLOGO','/INCREMENTAL:NO','/MACHINE:X86','/SUBSYSTEM:CONSOLE','/ENTRY:mainCRTStartup','/LARGEADDRESSAWARE','/DYNAMICBASE','/NXCOMPAT',
  '/MANIFEST',('/MAP:'+$map),('/OUT:'+$exe),('/PDB:'+(Join-Path $root 'F11-V78-head-remap-runtime-smoke.pdb')),
- ('/IMPLIB:'+(Join-Path $root 'F11-V78-head-remap-runtime-smoke.lib')),('/LIBPATH:'+(Join-Path $md '_implibs')),('/LIBPATH:'+(Join-Path $md '_implibs\Release')))+@($obj,$entry,$db)+$deps+$support
+ ('/IMPLIB:'+(Join-Path $root 'F11-V78-head-remap-runtime-smoke.lib')),('/LIBPATH:'+(Join-Path $md '_implibs')),('/LIBPATH:'+(Join-Path $md '_implibs\Release')))+@($obj,$remapObj,$entry,$db)+$deps+$support
 Push-Location $md
 try{& link.exe @argsLink;if($LASTEXITCODE -ne 0){throw 'Runtime smoke link failed'}}finally{Pop-Location}
 foreach($name in @('BuildV78HeadRemapPreviewPackage','BuildV78LoadedPreviewModel','BuildV78OverlayBytes')){
