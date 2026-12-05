@@ -131,7 +131,7 @@ bool ReadLoadedPlan(int geometryId,int skeletonId,const Bounds& bounds,OverlayPl
 }
 int Run(int argc,char** argv){
  if(argc!=10||std::strcmp(argv[1],"--isolated-v78-head-remap-smoke"))
-  return Fail(2,"usage: --isolated-v78-native-smoke BASE_DB BASE_RES INPUT_DIR NEW_OUTPUT GEOMETRY_ID SKELETON_ID HEAD_MATERIAL_ID BODY_MATERIAL_ID");
+  return Fail(2,"usage: --isolated-v78-head-remap-smoke BASE_DB BASE_RES INPUT_DIR NEW_OUTPUT GEOMETRY_ID SKELETON_ID HEAD_MATERIAL_ID BODY_MATERIAL_ID");
  std::string db,res,inputs,output;
  if(!AbsolutePath(argv[2],db)||!AbsolutePath(argv[3],res)||
     !AbsolutePath(argv[4],inputs)||!AbsolutePath(argv[5],output)||
