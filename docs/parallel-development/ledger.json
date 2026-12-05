@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 13,
+  "revision": 14,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect recovery workflow for commit 251314d; keep passing cases and fix only actual failures. Restore or locate equivalent detail views and modern-browser coverage, without dropping assertions. Preserve static and research successes, draft PR 175 and split hold; no production rerun.",
+      "next": "Locate original detailed view integration and restore equivalent actual panels, including terminal supply and financing; preserve exact assertions, then modern browser coverage. No repeat recovery or static CI. PR 175 remains draft and split hold remains.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -381,7 +381,7 @@
         },
         "recovery": {
           "fixCommit": "e4369a87ed54ea1dda4dcff6b1ca7537cc8f0215",
-          "status": "trigger observed",
+          "status": "success",
           "mandatoryRegistryGzipOnly": true,
           "scenarios": 8,
           "workflow": ".github/workflows/validate-a-0003-soldier-recovery.yml",
@@ -390,8 +390,20 @@
           "runs": [
             {
               "id": 47560926859,
-              "status": "queued",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success",
+              "jobs": [
+                145801772829,
+                145801773019,
+                145801773031,
+                145801773050,
+                145801773055,
+                145801773062,
+                145801773064,
+                145801773108
+              ],
+              "passed": 8,
+              "total": 8
             }
           ]
         }
@@ -503,6 +515,14 @@
       "attempt": 1,
       "reason": "Eight distinct previously unverified recovery cases, independent read-only CI; committed and re-read workflow.",
       "sourceCommit": "251314d311eb27ead0ccf43a7a810fc333641956"
+    },
+    {
+      "event": "recovery-ci-pass",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "All eight independent registry failure and raw JSON recovery browser jobs passed.",
+      "evidenceRef": "47560926859"
     }
   ]
 }
