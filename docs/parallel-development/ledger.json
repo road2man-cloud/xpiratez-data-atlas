@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 20,
+  "revision": 21,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Check mobile origin visibility fix CI, requiring nonzero width and stationary sticky position after scroll. Preserve verified source cell counts and controls. Continue remaining modern browser coverage mapping; keep PR 175 draft and split hold.",
+      "next": "Inspect candidate integrity fixture fix CI; require both exact rejection reasons for stats and context. Preserve successful mobile 110px, source identity and terminal details gates. Continue remaining modern browser coverage mapping and artifact integration; keep PR 175 draft and split hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -522,7 +522,7 @@
         "modernBirthTable": {
           "commit": "4122e17121747cb8f70a630cef0af0292bff8de5",
           "remoteReadback": true,
-          "browserVerified": false,
+          "browserVerified": true,
           "runs": [
             {
               "id": 47575806174,
@@ -531,7 +531,7 @@
               "conclusion": null
             }
           ],
-          "status": "numeric_controls_pass_mobile_visibility_failed",
+          "status": "success",
           "scope": "exact source vectors and totals, birth min/max, paging, sorting, selection, mobile horizontal scroll; legacy gate retained",
           "runId": 47575806174,
           "jobId": 145848727742,
@@ -540,7 +540,7 @@
           "paging": true,
           "sorting": true,
           "selection": true,
-          "mobileNameWidth": 0,
+          "mobileNameWidth": 110,
           "fixCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
           "fixReadback": true,
           "fixRuns": [
@@ -556,7 +556,34 @@
               "status": "in_progress",
               "conclusion": null
             }
-          ]
+          ],
+          "finalRunId": 47576151847,
+          "finalJobId": 145849814549,
+          "stickyVerified": true
+        },
+        "candidateIntegrity": {
+          "commit": "03403cbdf272205d556dfa8d5b83b17bacc76cf9",
+          "runId": 47576799499,
+          "jobId": 145851860752,
+          "status": "fixture_fix_pending_ci",
+          "failure": "encoded JSON string passed as json object, causing double encoding and earlier version gate",
+          "fixCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
+          "fixReadback": true,
+          "runs": [
+            {
+              "id": 47577399452,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47577393435,
+              "name": "Validate A-0003 origin candidate integrity (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "browserVerified": false
         }
       }
     },
@@ -727,6 +754,15 @@
       "sourceCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
       "evidenceRef": "47575806174",
       "reason": "1872 exact cells and table controls passed, but log revealed hidden origin width 0px; restored mobile origin display and strengthened sticky visibility assertions. New browser verification pending."
+    },
+    {
+      "event": "mobile-visibility-pass-candidate-fixture-fix",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
+      "evidenceRef": "47576151847,47576151855,47576799499",
+      "reason": "Mobile width 110px and sticky assertion passed, 1872 exact cells; candidate fixture failed earlier version gate due to double JSON encoding, corrected fixture only; targeted browser result pending."
     }
   ]
 }
