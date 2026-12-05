@@ -36,9 +36,14 @@ function instrument(yaml,targets,expected){
  return prefix+body+`\nif(__instrumentationErrors.length)throw Error(__instrumentationErrors.join('; '));\nif(!__loads.has(__planner))throw Error('direct planner override not loaded');\nif(!currentRow?.extensionReplay?.cloudAttempts)throw Error('missing final cloud attempt ledger');
  console.log(${JSON.stringify(marker)}+JSON.stringify({metadata,key,baseActions:canonicalCount,baseHistory:__digest(row.actions.slice(0,canonicalCount)),finalActions:session.actionCount(),history:__digest(session.history().map(x=>x.step)),state:__digest(stable(session.current())),processed,attemptLedger:__digest(stable(currentRow.extensionReplay.cloudAttempts)),plannerAliases:[...__loads].sort(),plans:__plans,deadline:__plans.some(p=>p.deadline)||Date.now()-started>=maxBatchMs,wallMs:performance.now()-__start,peakRssKiB:process.resourceUsage().maxRSS}));\n`;
 }
-function run(cwd,source,blob,dir){
+function run(cwd,source,blob,dir,evidenceDir=dir){
  mkdirSync(join(dir,'recovery'),{recursive:true});
  const out=spawnSync(process.execPath,['--max-old-space-size=6144','--input-type=module','-',join(dir,'candidate.js')],{cwd,input:source,encoding:'utf8',env:{...process.env,ALT4_RECOVERY_DIR:join(dir,'recovery'),XPZ_AB_PLANNER:blob},timeout:900000,maxBuffer:32*1024*1024});
+ // Persist diagnostics before any status/report assertion or temporary cleanup.
+ mkdirSync(evidenceDir,{recursive:true});
+ writeFileSync(join(evidenceDir,'stdout.log'),out.stdout??'',{flag:'wx'});
+ writeFileSync(join(evidenceDir,'stderr.log'),out.stderr??'',{flag:'wx'});
+ writeFileSync(join(evidenceDir,'process.json'),JSON.stringify({status:out.status,signal:out.signal,error:out.error?{code:out.error.code??null,message:out.error.message}:null},null,2)+'\n',{flag:'wx'});
  assert.equal(out.status,0,String(out.error||out.stderr||out.stdout).slice(-3000));
  const lines=out.stdout.split('\n'),reports=lines.filter(l=>l.startsWith(marker));assert.equal(reports.length,1);
  const result=JSON.parse(reports[0].slice(marker.length));
@@ -57,8 +62,9 @@ function main(){
  const body=instrument(readFileSync(workflow,'utf8'),targets,expected),dir=mkdtempSync(join(tmpdir(),'xpz-c-alt4-ab-'));
  try{
   const paths=[oldBlob,newBlob].map((b,i)=>{const p=join(dir,'planner-'+i+'.js');writeFileSync(p,git('cat-file','blob',b));assert.equal(git('hash-object',p).trim(),b);return p;});
+  const evidenceRoot=process.env.XPZ_AB_LOG_DIR||null;
   const pairs=[];for(let i=0;i<samples;i++){
-   const pair=[];for(const v of i%2?[1,0]:[0,1]){pair[v]=run(process.cwd(),body,paths[v],join(dir,i+'-'+v));console.log(JSON.stringify({sample:i,variant:v,...pair[v]}));}
+   const pair=[];for(const v of i%2?[1,0]:[0,1]){pair[v]=run(process.cwd(),body,paths[v],join(dir,i+'-'+v),join(evidenceRoot||dir,i+'-'+v));console.log(JSON.stringify({sample:i,variant:v,...pair[v]}));}
    compare(...pair);if(pairs.length)compare(pairs[0][0],pair[0]);pairs.push(pair);
   }
   console.log(JSON.stringify({status:'matched-bounded-replay',sha,oldBlob,newBlob,expected,targets,samples,measurements:pairs.map(p=>p.map(({wallMs,peakRssKiB})=>({wallMs,peakRssKiB}))),production:false,actualGameCertified:false}));
@@ -77,6 +83,22 @@ if(process.argv[2]==='--self-test'){
   const changed=run(dir,instrument(fixture.replace('tried:["a"]','tried:["b"]'),2,129),b,join(dir,'changed'));assert.notEqual(a.attemptLedger,changed.attemptLedger);assert.throws(()=>compare(a,changed));
   const badFixture=fixture.replace('plan({deadlineMs:Infinity});','try{plan({deadlineMs:Infinity});}catch{};').replace('alias.produceLogicalResearchRoute().attempts!==2','false');
   const bad=join(dir,'bad.js');writeFileSync(bad,'export const identity=Symbol();export const produceLogicalResearchRoute=()=>({kind:"blocked"});export const produceLogicalStockRoute=produceLogicalResearchRoute;');assert.throws(()=>run(dir,instrument(badFixture,2,129),bad,join(dir,'bad')),/missing planner counters/);assert.throws(()=>compare(a,{...c,deadline:true}));assert.throws(()=>instrument(fixture.replace(budget,''),2,129));assert.throws(()=>run(dir,instrument(fixture,2,130),b,join(dir,'wrong')));
+  const saved=mkdtempSync(join(tmpdir(),'xpz-c-log-fixture-'));
+  try{
+   const scratch=join(dir,'failed-scratch'),evidence=join(saved,'failed');
+   assert.throws(()=>run(dir,'console.log("BEFORE_FAILURE");console.error("EXPECTED_FAILURE");process.exit(7);',b,scratch,evidence),/EXPECTED_FAILURE/);
+   rmSync(scratch,{recursive:true,force:true});
+   assert.match(readFileSync(join(evidence,'stdout.log'),'utf8'),/BEFORE_FAILURE/);
+   assert.match(readFileSync(join(evidence,'stderr.log'),'utf8'),/EXPECTED_FAILURE/);
+   assert.equal(JSON.parse(readFileSync(join(evidence,'process.json'),'utf8')).status,7);
+   const missing=join(saved,'missing-report');
+   assert.throws(()=>run(dir,'console.log("NO_REPORT");',b,join(dir,'missing-scratch'),missing));
+   assert.match(readFileSync(join(missing,'stdout.log'),'utf8'),/NO_REPORT/);
+   assert.equal(JSON.parse(readFileSync(join(missing,'process.json'),'utf8')).status,0);
+   assert.throws(()=>run(dir,'console.log("MUST_NOT_OVERWRITE");',b,join(dir,'duplicate-scratch'),evidence),/EEXIST/);
+   assert.match(readFileSync(join(evidence,'stdout.log'),'utf8'),/BEFORE_FAILURE/);
+  }finally{rmSync(saved,{recursive:true,force:true});}
+  console.log('PASS: failed and missing-report sample diagnostics survive scratch cleanup; evidence cannot be overwritten');
   console.log('PASS: direct and transitive versioned planner overrides, distinct cached module identity, matched reports, divergence, attempt ledger, swallowed instrumentation errors, deadline, anchor and checkpoint rejection (fixture only)');
  }finally{rmSync(dir,{recursive:true,force:true});}
 }else main();
