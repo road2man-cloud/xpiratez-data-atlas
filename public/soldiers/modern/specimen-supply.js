@@ -202,6 +202,10 @@ export function checkMapSpecimenAssumption(world,step,data){
  const e=step.mapLootEvidence,entries=Object.entries(step.items||{});
  if(!e||step.assumption!==true||entries.length!==1||entries[0][0]!==e.item||e.month!==world.month||world.pendingFree)
   return {ok:false,reason:'지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치'};
+ // A map receipt proves only the indexed item, never unrelated cash or base functions.
+ if((step.functions!=null&&(!Array.isArray(step.functions)||step.functions.length!==0))||
+    (step.funds!=null&&step.funds!==0))
+  return {ok:false,reason:'지도 표본 확보에 별도 자금·기지 기능 가정을 혼합할 수 없음'};
  const count=entries[0][1];
  const active=id=>world.researched.has(id)&&!world.disabled.has(id);
  const has=id=>own(world.items,id)>0||own(world.otherItems,id)>0;

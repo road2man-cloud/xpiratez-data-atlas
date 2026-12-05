@@ -171,3 +171,29 @@ test('prison exception refuses changed source metadata, selector or weight table
  const f=copy();f.itemSupply[prisonItem].mapLoot.sources[0].missionPaths[0].researchNegative=[];
  for(const x of [a,b,c,d,f])assert.equal(mapSpecimenRoutes(x,prisonItem,1,30).length,0);
 });
+
+test('bounded deployment receipt cannot smuggle unrelated funds or base functions',()=>{
+ const [r]=mapSpecimenRoutes(towerData,trophy,1,3),e=r.evidence;
+ assert.equal(checkMapSpecimenAssumption(world,action(e),towerData).ok,true);
+ for(const payload of [{funds:1},{funds:1000000},{functions:['CULT']},{funds:1,functions:['CULT']}])
+  assert.equal(checkMapSpecimenAssumption(world,{...action(e),...payload},towerData).ok,false);
+});
+test('fixed prison receipt cannot smuggle unrelated funds or base functions',()=>{
+ const [r]=mapSpecimenRoutes(prisonData,prisonItem,1,30),e=r.evidence;
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,action(e),prisonData).ok,true);
+ for(const payload of [{funds:1},{functions:['LIB']},{functions:'CULT'},{funds:'0'},{functions:{}}])
+  assert.equal(checkMapSpecimenAssumption(prisonWorld,{...action(e),...payload},prisonData).ok,false);
+ const {funds,functions,...onlyItem}=action(e);
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,onlyItem,prisonData).ok,true);
+ assert.equal(checkMapSpecimenAssumption(prisonWorld,{...onlyItem,funds:null,functions:null},prisonData).ok,true);
+});
+test('conditional live capture also admits only the indexed item',()=>{
+ const item='STR_DOCTOR_X',deployment='STR_LOC_GDX_DUEL',challenge='STR_GDX_010',done='STR_LOC_GDX_DUEL_DONE';
+ const data=dataFor(item,{placement:'deploymentLiveCapture',deployment,deploymentRow:1,count:1,captureUnit:item,captureRank:20,oncePerCampaign:true,
+ missionPaths:[{deployment,mission:deployment,script:'gdxDuelMission',race:'STR_RACE_QUEST',wave:1,executionOdds:70,
+ firstMonth:0,lastMonth:-1,monthWeights:[{month:0,weight:100}],raceWeights:[{month:0,weight:100}],researchPositive:[challenge],researchNegative:[done]}]});
+ const w={...world,researched:new Set([challenge])},e=mapSpecimenRoutes(data,item,1,3)[0].evidence;
+ assert.equal(checkMapSpecimenAssumption(w,action(e),data).ok,true);
+ assert.equal(checkMapSpecimenAssumption(w,{...action(e),funds:42},data).ok,false);
+ assert.equal(checkMapSpecimenAssumption(w,{...action(e),functions:['CULT']},data).ok,false);
+});
