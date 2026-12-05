@@ -19,11 +19,11 @@ jobs:
     env:
       MAIN_SHA: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
       ATLAS_PRODUCTION_SOURCE: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
-      C_SHA: d5a6766cc0b65403009405eb5bb9e8c5e38c14d5
+      C_SHA: e4e02d09bb8100019609418e69448eb83b9ef2eb
       PLANNER: public/soldiers/modern/logical-research-route.js
       OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
       NEW_BLOB: 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
-      HARNESS_BLOB: 23770a5ae8bb38421246e3c90f4bdfc3f0d9a4f9
+      HARNESS_BLOB: 9541b1b70db977cc6002b69e23211a9a42e4475d
       WORKFLOW_BLOB: 89c1bd6a47f9185f9a7d83590fb6144cc28ef690
       CHECKPOINT_BLOB: e8d7bf731baca63dcb54f453c5fab15726784efd
     steps:
@@ -76,6 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export XPZ_AB_LOG_DIR="$RUNNER_TEMP/xpz-c-results/samples"
           node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2108 4 3 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/alt4-ab.log"
       - name: Preserve verification logs, including failures
         if: always()
