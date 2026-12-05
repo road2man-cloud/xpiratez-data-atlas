@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 16,
+  "revision": 17,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Preserve detail, captain and focused mobile research passes. Inspect active full performance run 47571080424 without duplicate execution. Audit modern browser coverage against unified table; repair obsolete gates without discarding functional coverage. Keep draft PR 175 and split hold.",
+      "next": "Check training deep-link focused CI for real chronology and current modal, not a placeholder; check already active performance run 47571080424. Continue modern browser coverage audit; do not remove legacy gate before coverage is mapped. PR 175 draft; split hold retained.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -444,6 +444,29 @@
           "focusedStatus": "success",
           "fullRunId": 47571080424,
           "status": "in_progress"
+        },
+        "trainingDeepLink": {
+          "commit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
+          "previousSource": "f97fbd30fa417cc067317410a92534bee14fac61",
+          "issue": "legacy training URL forwarded filter but omitted trainingDetail required by mountRouteTable",
+          "remoteReadback": true,
+          "browserVerified": false,
+          "workflow": ".github/workflows/validate-a-0003-training-link.yml",
+          "runs": [
+            {
+              "id": 47572764127,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47572759149,
+              "name": "Validate A-0003 training deep link (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "ci_started"
         }
       }
     },
@@ -579,6 +602,14 @@
       "sourceCommit": "f97fbd30fa417cc067317410a92534bee14fac61",
       "evidenceRef": "47562394264,47567415972,47567421375,47571074986,47571080424",
       "reason": "Detail assertions reached final captain failure; focused captain exact count check passed. Mobile 12/13, sole failed research case now passed after gzip preparation. Full performance CI still active. No production or publication."
+    },
+    {
+      "event": "training-deep-link-restored",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
+      "reason": "Actual legacy training URL dropped trainingDetail; restore forwarding through both redirects and focused browser test. Source readback passed; browser result pending; no production or publication."
     }
   ]
 }
