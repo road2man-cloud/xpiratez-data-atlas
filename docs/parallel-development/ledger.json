@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 11,
+  "revision": 12,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Check remaining workflow run on f038b941; retain passing jobs. Address detail panel coverage, modern UI assertions and four Soldier/training corrupted/missing gzip cases. Do not rerun production or lift hold. PR 175 remains draft.",
+      "next": "Create isolated Soldier registry fail-closed and raw-index fallback CI; then inspect remaining detail panel and modern-browser coverage without weakening publication gate. No redundant static or research tests. Keep PR 175 draft and split hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -347,7 +347,43 @@
           "dependencyFix": "001c5662b848c2a4ccb2e2bc16ec7382c61402d3",
           "workflowCommit": "f038b9419d431e17aca6d1b727039000cf0699b2",
           "workflow": ".github/workflows/validate-a-0003-remaining.yml",
-          "status": "push trigger pending observation"
+          "status": "success",
+          "runId": 47557749955,
+          "staticJob": 145791771259,
+          "researchJobs": [
+            145791771510,
+            145791771578,
+            145791771582,
+            145791771622,
+            145791771629,
+            145791771633,
+            145791771637,
+            145791771728
+          ],
+          "passedJobs": 9,
+          "totalJobs": 9,
+          "unitTests": {
+            "items": 5,
+            "tech": 4,
+            "planner": 58
+          },
+          "sourceCounts": {
+            "research": 4629,
+            "manufacture": 2175
+          },
+          "completionSummary": {
+            "complete": 173,
+            "conditional": 15543,
+            "unique": 15507,
+            "terminalPlans": 28,
+            "financedScenarios": 60
+          }
+        },
+        "recovery": {
+          "fixCommit": "e4369a87ed54ea1dda4dcff6b1ca7537cc8f0215",
+          "status": "source saved; execution pending",
+          "mandatoryRegistryGzipOnly": true,
+          "scenarios": 8
         }
       }
     },
@@ -441,6 +477,14 @@
       "reason": "Chort pass; functional 31/42; static passed 4513 replays then missing dependency; install fix and independent remaining CI committed.",
       "evidenceRef": "47553034462",
       "sourceCommit": "f038b9419d431e17aca6d1b727039000cf0699b2"
+    },
+    {
+      "event": "remaining-checks-pass",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "All 9 jobs in 47557749955 completed successfully; preserve these results; recovery test source committed, execution pending.",
+      "evidenceRef": "47557749955"
     }
   ]
 }
