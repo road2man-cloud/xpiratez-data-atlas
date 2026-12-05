@@ -4,6 +4,7 @@ import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-a
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {openCareerTransport} from './normalized-career-browser-transport.js';
+import {mountTerminalCareerDetails} from './terminal-career-details.js?v=1';
 import {projectCandidateStats} from './score-12.js';
 import {projectCandidateGrowthLimit} from './score-growth-12.js';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1';
@@ -100,6 +101,9 @@ async function init(){
   const pack=await readCareerArchive(decodeCareerBytes(chunks),{sections:['rows','carryover']});
   return pack.schema==='ATLAS_CAREER_NORMALIZED_V2'&&pack.sourceMetadataSha256===modern.meta.source.metadataSha256&&same(pack.sourceHashes,modern.meta.source.rules)?pack:null;
  };
+ if($('originMaxima').dataset.validation==='validated'){
+  if(!mountTerminalCareerDetails({host:$('terminalResearchProgress'),modern,catalog,registry}))$('terminalResearchProgress').textContent='기존 상세 원장 자료 미연결';
+ }else $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
  const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
  $('search').addEventListener('input',()=>table.searchChanged());
  for(const [id,dir] of [['scrollStatsLeft',-1],['scrollStatsRight',1]])$(id).onclick=()=>$('originTableScroll').scrollBy({left:260*dir,behavior:'smooth'});
