@@ -10,17 +10,31 @@ const expectedMetadata='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680c
 const stored=JSON.parse(readFileSync(new URL('./final-combination-worklist-state.json',import.meta.url)));
 assert.equal(stored.sourceMetadataSha256,expectedMetadata);
 const batch=JSON.parse(execFileSync(process.execPath,['tools/build-final-combination-worklist.mjs','--emit=prepared-batch','--offset=0','--limit=12'],{encoding:'utf8',timeout:180000,maxBuffer:32*1024*1024}));
-assert.equal(batch.snapshot,stored.snapshot);
-assert.equal(batch.queueHash,stored.queueHash);
+// Snapshot drift is not permission to replay. Diagnose constituent changes.
+const live=JSON.parse(execFileSync(process.execPath,['tools/build-final-combination-worklist.mjs','--emit=worklist'],{encoding:'utf8',timeout:180000,maxBuffer:32*1024*1024}));
+assert.equal(live.sourceMetadataSha256,expectedMetadata);
+assert.equal(live.snapshot,batch.snapshot);
+assert.equal(live.queueHash,batch.queueHash);
+const changes={};
+for(const k of ['registrySha256','sources','graphSources','codeHashes','queueHash']){
+ if(JSON.stringify(live[k])!==JSON.stringify(stored[k]))changes[k]={stored:stored[k],live:live[k]};
+}
+const snapshotReconciliation={stored:stored.snapshot,live:live.snapshot,changes};
+console.error(JSON.stringify({snapshotReconciliation}));
+assert.equal(batch.queueHash,stored.queueHash,'Queue changed; coordinator must re-reserve representatives');
 const selected=ids.map(id=>{
  const row=batch.items.find(x=>x.key===id),old=stored.firstBatch.find(x=>x.key===id);
  assert(row&&old&&row.prepared);
  assert.deepEqual(row.seed,old.seed);
+ assert.equal(row.origin,old.origin);
+ assert.equal(row.requiresComparison,false);
+ assert.equal(old.requiresComparison,false);
  assert.deepEqual(row.aliases,[]);
  assert.equal(row.difficulty,0);
  assert.equal(row.branch,'branch-f6af5635516f776ab4015935');
  const actions=row.prepared.actions;
  assert.equal(hash(JSON.stringify(actions)),row.prepared.hash);
+ assert.equal(hash(JSON.stringify([hash(JSON.stringify([row.origin,row.branch,row.prepared.hash])),row.difficulty])),id);
  assert.equal(actions[0].type,'eventResearch');
  assert.equal(actions[0].research,'STR_CAPTAIN_PERSONALITY_TEST');
  assert.equal(actions[0].assumeOutcome,true);
@@ -47,4 +61,4 @@ for(const t of selected){
  // Fail closed for existing or conflicting archived records; carryover is not a new row.
  t.disposition=t.matches.length?'ARCHIVE_PRESENT_REVIEW_REQUIRED':'NO_EXACT_KEY_MATCH_NOT_PROOF_OF_INDEPENDENCE';
 }
-console.log(JSON.stringify({task:'XPZ-D-0002',archiveSha,metadata,snapshot:batch.snapshot,queueHash:batch.queueHash,counts,selected,replayExecuted:0,certified:0,next:'Check equivalent aliases and live production reservation before independent replay'},null,2));
+console.log(JSON.stringify({task:'XPZ-D-0002',archiveSha,metadata,snapshotReconciliation,snapshot:batch.snapshot,queueHash:batch.queueHash,counts,selected,replayExecuted:0,certified:0,next:'Check equivalent aliases and live production reservation before independent replay'},null,2));
