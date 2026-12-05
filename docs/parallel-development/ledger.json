@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 8,
+  "revision": 9,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect focused scope CI for 0b27536c; fix only failing assertions using actual source and logs. Locate equivalent detail views or restore required detail coverage before full Pages gate. Audit other stale browser checks. Preserve successful browser artifact run, keep split hold until full integration passes.",
+      "next": "Inspect each independent job of 47551908300; preserve passing jobs. Resolve actual failures without dropping detail assertions: public/career/index.html redirects to modern; financed-career-view.js retains financedCareerHtml/bindFinancedCareerDetails but equivalent mounted coverage must be demonstrated. Fix stale modern/chort/functional smoke only against real current source; validate remaining Pages checks, review draft PR 175 against latest main. Keep split hold until all required gates pass; no duplicate production or publication.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -280,14 +280,42 @@
         "runs": [
           {
             "id": 47549421011,
-            "name": "Validate A-0003 comparison scopes",
-            "status": "in_progress",
-            "conclusion": null
+            "jobId": 145765435966,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "0b27536c494c05c220c9d5c96c46506b5280343a",
+            "combined": 20625,
+            "originalAdmissions": 173,
+            "birthOrigins": 72,
+            "scopes": [
+              "combined",
+              "complete",
+              "birth",
+              "conditional",
+              "all"
+            ],
+            "errors": []
           }
         ],
-        "status": "trigger observed",
+        "status": "success",
         "publication": false,
         "limitations": "Full Pages gate retains old detail/captain assertions; current comparison UI lacks required detail panels. Other modern browser smoke also references retired controls."
+      },
+      "integration": {
+        "mainSnapshot": "8e924e746e6e9c87dd551158e6ffa626ec930591",
+        "priorWorker": "0b27536c494c05c220c9d5c96c46506b5280343a",
+        "mergeCommit": "61ac41a40ac70e75c78851cb9dfe22fc2d802f5f",
+        "tree": "a7da45be8afa2c347e84e7354687a412680f3bac",
+        "workerPaths": 17,
+        "mainPaths": 30,
+        "overlap": [],
+        "verifiedAgainstBothParents": true,
+        "workflowCommit": "9f0263b789c37d256db05f74cffc9f99e0395137",
+        "runId": 47551908300,
+        "status": "in_progress",
+        "pr": 175,
+        "draft": true,
+        "published": false
       }
     }
   ],
@@ -331,6 +359,12 @@
       "actor": "A",
       "taskId": "XPZ-A-0003",
       "notes": "Both Chromium jobs succeeded. Current routeStatus filter smoke committed; old detail checks retained as explicit publication blocker. No production rerun."
+    },
+    {
+      "event": "scope-pass-and-merge-main-into-worker",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "notes": "Scope CI 47549421011 success. Main snapshot and worker changes disjoint; verified merge both directions. Draft PR 175, read-only independent static + four browser gate CI 47551908300 started. No main integration or publication."
     }
   ]
 }
