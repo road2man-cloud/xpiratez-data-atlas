@@ -18,6 +18,7 @@ function baseRow(profile){
 }
 // Existing signed acquisition/career archive, not an extra table or a new search.
 export async function loadOriginRows(modern,catalog,{report:providedReport=null,evidenceOnly=false}={}){
+ let sourceVerified=false;
  const errors=[],rows=evidenceOnly?[]:modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
  try{
   let report=providedReport;
@@ -38,8 +39,8 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   const originSources=report.records.map(r=>r.sourceProof).sort((a,b)=>a.id.localeCompare(b.id,'en'));
   if(await hashJSON({rules:modern.meta.source.rules,profiles:modern.profiles,soldiers:modern.soldiers,bonuses:modern.bonuses,transforms:modern.transformations,research:modern.researchRules,missionResearch:modern.missionResearchSources||{},itemIds:catalog.itemIds,originSources})!==report.sourceHash)throw Error('출생 원장과 현재 원본 지문 불일치');
   // The same origin evidence is mandatory for recruit steps in every ledger.
-  modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);
-  if(evidenceOnly)return {rows,errors};
+  modern.originRows=originSources;modern.sourceItemIds=new Set(catalog.itemIds);sourceVerified=true;
+  if(evidenceOnly)return {rows,errors,sourceVerified};
   const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
    const profile=profiles.get(record.profileId),growthByOrder=new Map();
@@ -74,7 +75,7 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   }
   if(rejected)errors.push('출생 원장 형식 불일치 '+rejected+'건');
  }catch(e){errors.push('기존 출생·육성 원장 연결 실패: '+e.message);}
- return {rows,errors};
+ return {rows,errors,sourceVerified};
 }
 async function init(){
  try{
@@ -92,7 +93,20 @@ async function init(){
  const params=new URLSearchParams(location.search);
   $('search').value=params.get('q')||params.get('populationRoute')||'';
  $('catalogStatus').textContent='기존 출생·육성 원장 연결 중…';
- $('originMaxima').dataset.validation=modern.meta?.mod?.version==='v.o2'&&registry.sourceMetadataSha256===modern.meta.source.metadataSha256&&!archive.errors.length?'validated':'partial';
+ // The shared origin source identity is required by every replay, not just
+ // the optional archive. Never mount a comparison from incompatible sources.
+ const sourceErrors=[];
+ if(modern.meta?.mod?.version!=='v.o2')sourceErrors.push('병종 원본 버전 불일치');
+ if(catalog.sourceVersion!=='v.o2'||!same(catalog.sourceHashes,modern.meta?.source?.rules))sourceErrors.push('획득 원본 버전 또는 지문 불일치');
+ if(!modern.meta?.source?.metadataSha256||registry.sourceMetadataSha256!==modern.meta.source.metadataSha256)sourceErrors.push('공통 원장 지문 불일치');
+ if(!archive.sourceVerified)sourceErrors.push(...(archive.errors.length?archive.errors:['출생 원장 원본 검증 실패']));
+ if(sourceErrors.length){
+  $('originMaxima').dataset.validation='rejected';
+  $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
+  $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
+  return;
+ }
+ $('originMaxima').dataset.validation=archive.errors.length?'partial':'validated';
  // Preserve origin-source validation before mounting. The larger normalized
  // career archive is optional evidence, loaded by the first actual replay.
  const loadNormalized=async()=>{
