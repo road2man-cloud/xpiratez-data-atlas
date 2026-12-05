@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 9,
+  "revision": 10,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -317,6 +317,30 @@
         "draft": true,
         "published": false
       }
+    },
+    {
+      "id": "XPZ-D-0002",
+      "worker": "D",
+      "status": "assigned",
+      "attempt": 1,
+      "base": "2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68",
+      "branch": "worker/d-0002",
+      "scope": [
+        "docs/parallel-development/evidence/D/XPZ-D-0002-attempt-1.md",
+        "tools/test-parallel-XPZ-D-0002.mjs",
+        ".github/workflows/validate-d-0002.yml"
+      ],
+      "goal": "Bounded independent replay/admission validation using existing engine; no shared engine, acquisition or storage changes.",
+      "cohort": {
+        "group": "8b2885766a3562d58f439f20b80248bef6d5bc443e31a4522ee0e9c1f84f61ad",
+        "representatives": [
+          "175732ed0b5c7d68d8711d7c04cd8bef744e7910280bda4652d4975adee1275a",
+          "cab99d8a9beb06e43bcca5f2872364b4b2117a80e3f73ee5db81fc2387cda149",
+          "2cc7559b4fff1aeb558de2de6de0a67c70d9117c0279cf72486036e1be8debbb"
+        ]
+      },
+      "acceptance": "Reconcile current IDs, source hashes and active production scope; exclude completed or active units. At most three independent unresolved representatives. Existing builder/replay/admission only; read-only task CI allowed. Record exact prefix, first blocker, rule IDs, actual replay and admission result, measured delta, run ID and immutable evidence PR. Prove state equality before prefix sharing. If independence or bounded replay unavailable, submit blocker evidence. No full producer dispatch, new producer, PC compute, shared ledger/main edits, fabricated grants or conditional certification.",
+      "next": "Inspect latest production and reconcile reserved representatives against current worklist; run eligible independent units and submit PR. A owns archive recovery; B acquisition; C engine optimization."
     }
   ],
   "history": [
@@ -365,6 +389,16 @@
       "actor": "A",
       "taskId": "XPZ-A-0003",
       "notes": "Scope CI 47549421011 success. Main snapshot and worker changes disjoint; verified merge both directions. Draft PR 175, read-only independent static + four browser gate CI 47551908300 started. No main integration or publication."
+    },
+    {
+      "event": "assigned",
+      "actor": "A",
+      "taskId": "XPZ-D-0002",
+      "attempt": 1,
+      "reason": "D-0001 merged; branch verified at assigned base; independent bounded replay reservation",
+      "evidenceRef": "docs/parallel-development/evidence/D/XPZ-D-0001-attempt-1.md",
+      "base": "2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68",
+      "branch": "worker/d-0002"
     }
   ]
 }
