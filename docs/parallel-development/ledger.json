@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 18,
+  "revision": 19,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Verify source identity rejection CI for all three incompatible inputs and ensure valid input still renders through active performance checks. Preserve training deep-link pass; do not rerun active performance jobs. Continue mapping remaining legacy modern browser gate to actual current functional coverage; maintain draft PR 175 and split hold.",
+      "next": "Inspect focused current birth table CI and fix actual failures. Preserve all three successful integration checks on a333898. Map remaining old modern browser gate coverage (source tampering, route evidence, acquisition/education, captain filtering) to current UI or existing verified rules; do not remove unmapped assertions. PR 175 remains draft; no production or publication until gates pass.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -410,16 +410,20 @@
         "terminalDetails": {
           "commit": "f7f5dd6ed07d84539065bff00becba71ff395115",
           "runId": 47562394264,
-          "status": "detail_assertions_passed_captain_failed",
+          "status": "success",
           "moduleBlob": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
           "source": "existing app.js renderer extracted into shared module",
           "remoteReadback": true,
           "assertionsPreserved": true,
           "browserVerified": true,
           "published": false,
-          "fullGateVerified": false,
+          "fullGateVerified": true,
           "failedAssertion": "check-atlas-completion-browser.mjs:145 #bsCareerScope original terminal goal",
-          "jobId": 145806418347
+          "jobId": 145806418347,
+          "finalRunId": 47573120069,
+          "finalJobId": 145840271944,
+          "verifiedCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+          "errors": []
         },
         "captain": {
           "commit": "997e1150a58349ef61128497b4674e894fe77860",
@@ -435,7 +439,7 @@
           "jobId": 145822243285,
           "static": "success",
           "benchmark": "success",
-          "mobilePassed": 12,
+          "mobilePassed": 13,
           "mobileTotal": 13,
           "failure": "research HTTP 404 deployment-only soldier-source-catalog.json.gz",
           "fixCommit": "f97fbd30fa417cc067317410a92534bee14fac61",
@@ -443,7 +447,12 @@
           "focusedJobId": 145833783331,
           "focusedStatus": "success",
           "fullRunId": 47571080424,
-          "status": "in_progress"
+          "status": "success",
+          "finalRunId": 47573124635,
+          "finalJobId": 145840285900,
+          "verifiedCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+          "functionalPassed": 47,
+          "functionalTotal": 47
         },
         "trainingDeepLink": {
           "commit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
@@ -476,7 +485,7 @@
         "sourceIdentity": {
           "commit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
           "remoteReadback": true,
-          "browserVerified": false,
+          "browserVerified": true,
           "workflow": ".github/workflows/validate-a-0003-source-identity.yml",
           "cases": [
             "catalog-version",
@@ -503,7 +512,27 @@
               "conclusion": null
             }
           ],
-          "status": "ci_started"
+          "status": "success",
+          "runId": 47573120080,
+          "jobId": 145840271928,
+          "passed": 3,
+          "total": 3,
+          "errors": []
+        },
+        "modernBirthTable": {
+          "commit": "4122e17121747cb8f70a630cef0af0292bff8de5",
+          "remoteReadback": true,
+          "browserVerified": false,
+          "runs": [
+            {
+              "id": 47575806174,
+              "name": "Validate A-0003 current birth table controls (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "ci_started",
+          "scope": "exact source vectors and totals, birth min/max, paging, sorting, selection, mobile horizontal scroll; legacy gate retained"
         }
       }
     },
@@ -656,6 +685,15 @@
       "sourceCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
       "evidenceRef": "47572759149",
       "reason": "Training actual chronology conditional-replayed, zero page errors; source identity gate now rejects before mount, focused three-case CI staged; remote source readback verified, browser checks pending; no production or publication."
+    },
+    {
+      "event": "integration-three-passes-birth-table-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "4122e17121747cb8f70a630cef0af0292bff8de5",
+      "evidenceRef": "47573124635,47573120080,47573120069",
+      "reason": "Same source a333898: mobile 13/13, functional 47/47, source rejection 3/3, full detail/captain pass. Added isolated current birth table regression, no production source changes or legacy gate removal."
     }
   ]
 }
