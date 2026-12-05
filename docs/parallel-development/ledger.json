@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 21,
+  "revision": 22,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect candidate integrity fixture fix CI; require both exact rejection reasons for stats and context. Preserve successful mobile 110px, source identity and terminal details gates. Continue remaining modern browser coverage mapping and artifact integration; keep PR 175 draft and split hold.",
+      "next": "Inspect latest archive recovery CI: verify actual ZIP digest, original/restored gzip byte equality, <=64MiB parts, counts and source metadata; preserve independent recovery artifact ID. Then inspect ALT4 checkpoint counts and resolve remaining modern gate coverage. No repeat production; PR 175 draft and split hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -452,7 +452,9 @@
           "finalJobId": 145840285900,
           "verifiedCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
           "functionalPassed": 47,
-          "functionalTotal": 47
+          "functionalTotal": 47,
+          "latestRunId": 47577399452,
+          "latestStatus": "success"
         },
         "trainingDeepLink": {
           "commit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
@@ -565,7 +567,7 @@
           "commit": "03403cbdf272205d556dfa8d5b83b17bacc76cf9",
           "runId": 47576799499,
           "jobId": 145851860752,
-          "status": "fixture_fix_pending_ci",
+          "status": "success",
           "failure": "encoded JSON string passed as json object, causing double encoding and earlier version gate",
           "fixCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
           "fixReadback": true,
@@ -583,7 +585,38 @@
               "conclusion": null
             }
           ],
-          "browserVerified": false
+          "browserVerified": true,
+          "finalRunId": 47577393435,
+          "finalJobId": 145853736196,
+          "passed": 2,
+          "total": 2
+        },
+        "latestArtifactRecovery": {
+          "sourceRunId": 47536866057,
+          "artifactId": 15940458604,
+          "zipBytes": 165542318,
+          "zipSha256": "b19ad4a1c9270fea35193dda30bd68e911566bcca20feb9616c6b374ad36afbc",
+          "checkpointArtifactId": 15940507278,
+          "alt4ArtifactId": 15939694796,
+          "commit": "8095a53280841626a1ef73ee2e5f225d12e2018d",
+          "remoteReadback": true,
+          "runs": [
+            {
+              "id": 47579708564,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47579705059,
+              "name": "Recover A-0003 latest production archive (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "ci_started",
+          "byteIdentityVerified": false,
+          "published": false
         }
       }
     },
@@ -763,6 +796,15 @@
       "sourceCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
       "evidenceRef": "47576151847,47576151855,47576799499",
       "reason": "Mobile width 110px and sticky assertion passed, 1872 exact cells; candidate fixture failed earlier version gate due to double JSON encoding, corrected fixture only; targeted browser result pending."
+    },
+    {
+      "event": "candidate-integrity-pass-latest-archive-recovery-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "8095a53280841626a1ef73ee2e5f225d12e2018d",
+      "evidenceRef": "47577393435,47577399452,47536866057,15940458604",
+      "reason": "Candidate integrity 2/2 and latest performance passed. Latest preserved production artifact pinned by digest; isolated split/restore workflow committed, with independent recovery artifact output. No production or publication; actual byte equality pending."
     }
   ]
 }
