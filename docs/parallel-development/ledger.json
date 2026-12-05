@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 14,
+  "revision": 15,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Locate original detailed view integration and restore equivalent actual panels, including terminal supply and financing; preserve exact assertions, then modern browser coverage. No repeat recovery or static CI. PR 175 remains draft and split hold remains.",
+      "next": "Inspect run 47562394264 including syntax and full original detail/captain assertions; fix actual failures without weakening evidence, then modern browser gate. Keep PR 175 draft and split hold. Do not repeat successful recovery/static jobs.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -406,6 +406,17 @@
               "total": 8
             }
           ]
+        },
+        "terminalDetails": {
+          "commit": "f7f5dd6ed07d84539065bff00becba71ff395115",
+          "runId": 47562394264,
+          "status": "in_progress",
+          "moduleBlob": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+          "source": "existing app.js renderer extracted into shared module",
+          "remoteReadback": true,
+          "assertionsPreserved": true,
+          "browserVerified": false,
+          "published": false
         }
       }
     },
@@ -523,6 +534,15 @@
       "attempt": 1,
       "reason": "All eight independent registry failure and raw JSON recovery browser jobs passed.",
       "evidenceRef": "47560926859"
+    },
+    {
+      "event": "terminal-details-restored-ci-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "f7f5dd6ed07d84539065bff00becba71ff395115",
+      "evidenceRef": "47562394264",
+      "reason": "Existing terminal/economy renderer shared by both entrypoints; remote readback verified; browser CI in progress; no production or publication."
     }
   ]
 }
