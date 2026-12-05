@@ -1,0 +1,34 @@
+{
+  "scope": "Actual native Win32 isolated fixture, not actual V78 model",
+  "source_sha256": {
+    "XPZV78HeadRemapPlan.h": "449d5996dec37ac2e72a9db6a7444dd6bd1c0f718563802dc4b872d21e9cd124",
+    "XPZV78S2HeadRemapBridge.h": "034abfaa4780c29decc8397123d30f5a35fb267f4d449dd83a5a087887841147",
+    "XPZV78S2HeadRemapEntry.cpp": "9c45211e943c19cb3770e57ac55b5bc3b72a1ff8a9781b44ef7f946340ce21b0",
+    "test_v78_head_remap.cpp": "0fb3914f6c6d6b4293619622e54e5a39af6ed07b76d43740a366fc9bf25ff7ea"
+  },
+  "entry_compile_exit": 0,
+  "test_compile_exit": 0,
+  "link_exit": 0,
+  "process_exit": 0,
+  "timed_out": false,
+  "negative_cases": 13,
+  "hash_cases": 4,
+  "chunk_bytes": 117609,
+  "entry_object": {
+    "bytes": 608714,
+    "sha256": "b1b84de8f93f23a7a488da2b84d5bc5621f4d400f6911aa17bf3c2fc2bc8d7fb"
+  },
+  "test_object": {
+    "bytes": 360354,
+    "sha256": "e5593c02f02dc605a4a5cca8019391e88bc5e15847ae024ac1d3981e65fd211b"
+  },
+  "executable": {
+    "bytes": 7329280,
+    "sha256": "7b9abac54e8d0a7a0bd5f6fd699b78c7a3d7b007c6f05548e5911f4c0869fb65"
+  },
+  "stdout": "V78_NATIVE_HEAD_ADMISSION_OK negative=13 chunk_bytes=117609 hash_cases=4 actual_model=NOT_USED",
+  "actual_v78_native_serialized": false,
+  "actual_v78_native_rendered": false,
+  "original_guard_changed": false,
+  "prior_objects_recompiled": false
+}
