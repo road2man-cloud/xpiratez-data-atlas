@@ -2,7 +2,7 @@
 // Run on an isolated cloud checkout of exact main, with both planner blobs fetched.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,openSync,closeSync,readSync,statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const planner='public/soldiers/modern/logical-research-route.js';
@@ -38,14 +38,20 @@ function instrument(yaml,targets,expected){
 }
 function run(cwd,source,blob,dir,evidenceDir=dir){
  mkdirSync(join(dir,'recovery'),{recursive:true});
- const out=spawnSync(process.execPath,['--max-old-space-size=6144','--input-type=module','-',join(dir,'candidate.js')],{cwd,input:source,encoding:'utf8',env:{...process.env,ALT4_RECOVERY_DIR:join(dir,'recovery'),XPZ_AB_PLANNER:blob},timeout:900000,maxBuffer:32*1024*1024});
- // Persist diagnostics before any status/report assertion or temporary cleanup.
  mkdirSync(evidenceDir,{recursive:true});
- writeFileSync(join(evidenceDir,'stdout.log'),out.stdout??'',{flag:'wx'});
- writeFileSync(join(evidenceDir,'stderr.log'),out.stderr??'',{flag:'wx'});
- writeFileSync(join(evidenceDir,'process.json'),JSON.stringify({status:out.status,signal:out.signal,error:out.error?{code:out.error.code??null,message:out.error.message}:null},null,2)+'\n',{flag:'wx'});
- assert.equal(out.status,0,String(out.error||out.stderr||out.stdout).slice(-3000));
- const lines=out.stdout.split('\n'),reports=lines.filter(l=>l.startsWith(marker));assert.equal(reports.length,1);
+ const stdoutPath=join(evidenceDir,'stdout.log'),stderrPath=join(evidenceDir,'stderr.log'),processPath=join(evidenceDir,'process.json');
+ const fds=[];let out;
+ try{
+  // Reserve every evidence file before launch. Child writes directly to disk, not a bounded pipe.
+  for(const path of [stdoutPath,stderrPath,processPath])fds.push(openSync(path,'wx'));
+  out=spawnSync(process.execPath,['--max-old-space-size=6144','--input-type=module','-',join(dir,'candidate.js')],{cwd,input:source,encoding:'utf8',env:{...process.env,ALT4_RECOVERY_DIR:join(dir,'recovery'),XPZ_AB_PLANNER:blob},timeout:900000,stdio:['pipe',fds[0],fds[1]]});
+  writeFileSync(fds[2],JSON.stringify({status:out.status,signal:out.signal,error:out.error?{code:out.error.code??null,message:out.error.message}:null},null,2)+'\n');
+ }finally{for(const fd of fds)closeSync(fd);}
+ const tail=path=>{const fd=openSync(path,'r');try{const size=statSync(path).size,n=Math.min(size,3000),buf=Buffer.alloc(n);readSync(fd,buf,0,n,size-n);return buf.toString('utf8');}finally{closeSync(fd);}};
+ assert.equal(out.status,0,String(out.error||tail(stderrPath)||tail(stdoutPath)).slice(-3000));
+ // Retain the old report-memory bound without killing the child or truncating evidence.
+ assert(statSync(stdoutPath).size<=32*1024*1024,'stdout exceeds report parsing limit; complete diagnostics preserved');
+ const lines=readFileSync(stdoutPath,'utf8').split('\n'),reports=lines.filter(l=>l.startsWith(marker));assert.equal(reports.length,1);
  const result=JSON.parse(reports[0].slice(marker.length));
  const logs=lines.flatMap(l=>{try{const v=JSON.parse(l);return v.target?[{target:v.target,status:v.status??null,reason:v.reason??null,added:v.added??null,deadline:!!v.deadlineStopped}]:[];}catch{return [];}});
  result.deadline||=logs.some(l=>l.deadline);result.targets=logs;assert(result.plans.length>0,'no planner exercise');return result;
@@ -97,7 +103,16 @@ if(process.argv[2]==='--self-test'){
    assert.equal(JSON.parse(readFileSync(join(missing,'process.json'),'utf8')).status,0);
    assert.throws(()=>run(dir,'console.log("MUST_NOT_OVERWRITE");',b,join(dir,'duplicate-scratch'),evidence),/EEXIST/);
    assert.match(readFileSync(join(evidence,'stdout.log'),'utf8'),/BEFORE_FAILURE/);
+   const report='console.log(\'XPZ_C_AB {"plans":[{"attempts":1}],"deadline":false}\');console.log(\'{"target":"R","status":"ok"}\');';
+   const oversized=join(saved,'oversized');
+   assert.throws(()=>run(dir,'import {writeFileSync} from "node:fs";writeFileSync(1,Buffer.alloc(34*1024*1024,65));console.log("\\nCOMPLETE");',b,join(saved,'oversized-scratch'),oversized),/stdout exceeds report parsing limit/);
+   assert.equal(statSync(join(oversized,'stdout.log')).size,34*1024*1024+10);
+   const fd=openSync(join(oversized,'stdout.log'),'r');try{const buf=Buffer.alloc(10);readSync(fd,buf,0,10,34*1024*1024);assert.equal(buf.toString(),'\nCOMPLETE\n');}finally{closeSync(fd);}
+   assert.deepEqual(JSON.parse(readFileSync(join(oversized,'process.json'),'utf8')),{status:0,signal:null,error:null});
+   const stderr=join(saved,'large-stderr');const result=run(dir,'import {writeFileSync} from "node:fs";writeFileSync(2,Buffer.alloc(34*1024*1024,66));'+report,b,join(saved,'stderr-scratch'),stderr);
+   assert.equal(statSync(join(stderr,'stderr.log')).size,34*1024*1024);assert.equal(result.targets[0].target,'R');
   }finally{rmSync(saved,{recursive:true,force:true});}
+  console.log('PASS: 34 MiB stdout preserved with exit 0; 34 MiB stderr with valid report');
   console.log('PASS: failed and missing-report sample diagnostics survive scratch cleanup; evidence cannot be overwritten');
   console.log('PASS: direct and transitive versioned planner overrides, distinct cached module identity, matched reports, divergence, attempt ledger, swallowed instrumentation errors, deadline, anchor and checkpoint rejection (fixture only)');
  }finally{rmSync(dir,{recursive:true,force:true});}
