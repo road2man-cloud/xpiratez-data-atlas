@@ -1,0 +1,74 @@
+name: XPZ3D F11 V78 head admission
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78HeadRemapPlan.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2HeadRemapBridge.h'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/XPZV78S2HeadRemapEntry.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/test_v78_head_remap.cpp'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/pin-v78-head-remap.py'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-head-admission-20261205.json'
+      - 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_HEAD_ADMISSION.md'
+      - '.github/workflows/xpz3d-f11-v78-head-admission.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  head-admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source/
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-head-admission-20261205.json
+            experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_HEAD_ADMISSION.md
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-geometry-input
+          run-id: 47261515220
+          github-token: ${{ github.token }}
+          path: geometry-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-head-remap
+          run-id: 47447534440
+          github-token: ${{ github.token }}
+          path: head-remap
+      - uses: actions/download-artifact@v4
+        with:
+          name: f11-v78-s2-bind-input
+          run-id: 47261906822
+          github-token: ${{ github.token }}
+          path: bind-input
+      - name: Admit actual remap and pin exact input bytes
+        run: |
+          set -euo pipefail
+          src='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/source'
+          g++ -std=c++14 -O2 -Wall -Wextra -Werror "$src/test_v78_head_remap.cpp" -o admission
+          ./admission --actual geometry-input/part-0.xsv head-remap/part-0-head-remap.xsv
+          python "$src/pin-v78-head-remap.py" geometry-input head-remap bind-input admission-output
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          p='experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/'
+          report=p+'reports/native-s2-head-admission-20261205.json'
+          evidence=json.loads(Path(report).read_bytes())
+          for name,digest in evidence['source_sha256'].items():
+              data=subprocess.check_output(['git','cat-file','blob','HEAD:'+p+'source/'+name])
+              assert hashlib.sha256(data).hexdigest()==digest,name
+              (Path('admission-output')/name).write_bytes(data)
+          assert (evidence['entry_compile_exit'],evidence['test_compile_exit'],evidence['link_exit'],evidence['process_exit'])==(0,0,0,0)
+          assert not evidence['actual_v78_native_serialized'] and not evidence['actual_v78_native_rendered']
+          PY
+          cp 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/reports/native-s2-head-admission-20261205.json' 'experimental/xpz3d/f11/r36hw-v78-surface-shading-20261201/S2_HEAD_ADMISSION.md' admission-output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f11-v78-head-admission
+          path: admission-output/
+          if-no-files-found: error
