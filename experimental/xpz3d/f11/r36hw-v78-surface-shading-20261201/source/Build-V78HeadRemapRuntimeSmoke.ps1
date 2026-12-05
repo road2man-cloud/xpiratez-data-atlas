@@ -17,7 +17,7 @@ $support=@($SupportFiles|ForEach-Object{(Resolve-Path -LiteralPath $_).Path})
 $objects=(Resolve-Path -LiteralPath $NativeObjects).Path
 $entry=Join-Path $objects 'XPZV78S2NativeEntry.obj'
 $db=Join-Path $objects 'NativeDBCheck.obj'
-$receipt=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'native-s2-link-20261204.json') -Raw | ConvertFrom-Json
+$receipt=Get-Content -LiteralPath (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'reports') 'native-s2-link-20261204.json') -Raw | ConvertFrom-Json
 # Reuse the two actual linked objects, not a new full engine build.
 foreach($record in $receipt.objects){
  $file=Join-Path $objects $record.name
