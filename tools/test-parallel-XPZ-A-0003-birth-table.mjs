@@ -59,9 +59,12 @@ try{
   return {pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,table:table.getBoundingClientRect().width,panel:shell.clientWidth,sticky:getComputedStyle(origin).position,nameWidth:origin.getBoundingClientRect().width};
  });
  assert(mobile.pageWidth<=mobile.viewport+1,JSON.stringify(mobile));
- assert(mobile.table>mobile.panel&&mobile.sticky==='sticky'&&mobile.nameWidth<=135,JSON.stringify(mobile));
+ assert(mobile.table>mobile.panel&&mobile.sticky==='sticky'&&mobile.nameWidth>=100&&mobile.nameWidth<=135,JSON.stringify(mobile));
+ const originLeft=await page.locator('#originTable tbody td.sticky-origin').first().evaluate(e=>e.getBoundingClientRect().left);
  await page.locator('#scrollStatsRight').click();
- await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft>50);
+ await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft>=240);
+ const pinned=await page.locator('#originTable tbody td.sticky-origin').first().evaluate(e=>({left:e.getBoundingClientRect().left,width:e.getBoundingClientRect().width,display:getComputedStyle(e).display}));
+ assert(pinned.width>=100&&pinned.display==='table-cell'&&Math.abs(pinned.left-originLeft)<=2,JSON.stringify({originLeft,pinned}));
  assert.equal(await page.locator('input[type=file],#catalogGrouping,#legacyMaximaArchive').count(),0);
  assert.deepEqual(errors,[]);
  console.log('A0003_BIRTH_TABLE '+JSON.stringify({origins:min.length,stats:keys.length,verifiedCells:min.length*13*2,paging:true,sorting:true,selection:true,mobile,errors}));
