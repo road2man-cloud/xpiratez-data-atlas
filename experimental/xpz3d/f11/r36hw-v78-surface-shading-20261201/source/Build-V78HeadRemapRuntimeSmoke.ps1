@@ -6,7 +6,9 @@ param(
  [Parameter(Mandatory=$true)][string]$MainLibrary,
  [Parameter(Mandatory=$true)][string[]]$SupportFiles,
  [Parameter(Mandatory=$true)][string]$NativeObjects,
- [Parameter(Mandatory=$true)][string]$Scratch
+ [Parameter(Mandatory=$true)][string]$Scratch,
+ [string[]]$RuntimeDllRoots=@(),
+ [switch]$ValidateUsage
 )
 $ErrorActionPreference='Stop'
 $engine=(Resolve-Path -LiteralPath $EngineSource).Path
@@ -60,5 +62,27 @@ try{& link.exe @argsLink;if($LASTEXITCODE -ne 0){throw 'Runtime smoke link faile
 foreach($name in @('BuildV78HeadRemapPreviewPackage','BuildV78LoadedPreviewModel','BuildV78OverlayBytes')){
  if(-not(Select-String -LiteralPath $map -Pattern ('\?'+$name+'@XPZV78@@') -Quiet)){throw "Missing linked symbol $name"}
 }
+$usageExit=$null
+if($ValidateUsage){
+ if($RuntimeDllRoots.Count -eq 0){throw 'Runtime DLL roots required for usage validation'}
+ $runtimeRoots=@($RuntimeDllRoots|ForEach-Object{
+  $path=(Resolve-Path -LiteralPath $_).Path
+  if(-not(Test-Path -LiteralPath $path -PathType Container)){throw "Not a DLL directory: $path"}
+  $path
+ })
+ # No original runtime files are copied; only this process's DLL lookup path changes.
+ $previousPath=$env:PATH
+ try{
+  $env:PATH=($runtimeRoots -join ';')+';'+$previousPath
+  $stdout=Join-Path $root 'usage.stdout.log'
+  $stderr=Join-Path $root 'usage.stderr.log'
+  $process=Start-Process -FilePath $exe -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+  $usageExit=$process.ExitCode
+  $diagnostic=Get-Content -LiteralPath $stderr -Raw
+  if($usageExit -ne 2 -or -not $diagnostic.Contains('V78_RUNTIME_FAIL phase=usage: --isolated-v78-head-remap-smoke')){
+   throw "Unexpected isolated usage gate: exit=$usageExit"
+  }
+ }finally{$env:PATH=$previousPath}
+}
 $f=Get-Item -LiteralPath $exe
-[pscustomobject]@{name=$f.Name;bytes=$f.Length;sha256=(Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLower();runtimeExecuted=$false}|ConvertTo-Json -Compress
+[pscustomobject]@{name=$f.Name;bytes=$f.Length;sha256=(Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLower();runtimeExecuted=$false;usageSmokeExit=$usageExit}|ConvertTo-Json -Compress
