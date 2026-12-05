@@ -105,3 +105,28 @@ test('legacy fixed map still distinguishes actual terrain and block identities',
  assert.notEqual(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,terrain:'T2'}));
  assert.notEqual(mapSpecimenClaimKey(e),mapSpecimenClaimKey({...e,block:'B2'}));
 });
+
+test('Demon Bait legacy map candidates preserve distinct script receipts',()=>{
+ // Verified v.o2 Factions.rul 30054-30099; Planet.rul 11977-11984.
+ // Conditional fixture, not proof of actual scheduling or battle recovery.
+ const item='STR_DREAM_ECHO',deployment='STR_LOC_DEMON_BAIT_TRAP';
+ const prerequisite='STR_MISSION_DEMON_BAIT',done='STR_DEMON_BAIT_TRAP_DONE';
+ const p={deployment,mission:deployment,executionOdds:33,monthWeights:[{month:24,weight:25}],
+  researchPositive:[prerequisite],researchNegative:[],itemPositive:[],itemNegative:[]};
+ const source={placement:'randomOnBlock',terrain:'CATACOMBS_DESTRO',block:'CATACOMBS_02',
+  draws:[{itemDraws:1,occurrences:2,poolLength:13}],
+  missionPaths:[{...p,script:'demonBaiting'},{...p,script:'demonBaiting1'}]};
+ const data=dataFor(item,source),routes=mapSpecimenRoutes(data,item,1,24);
+ assert.equal(routes.length,2);
+ const [a,b]=routes.map(r=>r.evidence);
+ assert.notEqual(mapSpecimenClaimKey(a),mapSpecimenClaimKey(b));
+ assert.equal(sameMapSpecimenSource(a,b),false);
+ assert.equal(mapSpecimenRoutes(data,item,1,24,{excludeEvidence:excludeClaim(a)})[0].evidence.script,b.script);
+ assert.equal(mapSpecimenRoutes(data,item,2,24).length,0);
+ assert.equal(mapSpecimenRoutes(data,item,1,25).length,0);
+ const w={...world,month:24,researched:new Set([prerequisite,done])};
+ assert.equal(checkMapSpecimenAssumption(w,action(a),data).ok,true);
+ assert.equal(checkMapSpecimenAssumption(w,action(b),data).ok,true);
+ assert.equal(checkMapSpecimenAssumption({...w,researched:new Set([done])},action(b),data).ok,false);
+ assert.equal(checkMapSpecimenAssumption(w,action({...a,oncePerCampaign:true}),data).ok,false);
+});
