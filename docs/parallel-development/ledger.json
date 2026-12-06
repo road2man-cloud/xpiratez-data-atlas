@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 27,
+  "revision": 28,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -190,7 +190,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Integrate only after B full current-prefix replay and C latest seed compatibility. PR 175 remains conflicting, publication hold retained; do not repeat archive recovery. Red isolated source validation passed 9/9, not full runtime. D independent mandatory gates remain pending.",
+      "next": "A draft integration branch synchronized with main 3ab2ebb via 20e2eef; exact diff only ledger, ALT4 direct checkpoint and v10 seeds, all 46 A paths preserved by compare. PR readback head verified; mergeable=false remains reported, no new CI observed yet. Check latest integration CI without rerunning completed old checks, wait for B actual runtime/current-prefix replay and C compatibility before main integration. Keep production/publication hold.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -971,6 +971,14 @@
       "taskId": "XPZ-A-0003",
       "evidenceRef": "PR 172 db-runtime.js blob ddb120b0c7def5a639116e9c085799013ae7a819; PR 170; main ledger rev26",
       "reason": "Executed exact extracted red restoration function on synthetic fixtures: 9/9 (six routes, idempotence, wrong version/hash, missing gate, wrong count, missing coproduct, research award, wrong script); all seven rejected inputs unchanged. Full module graph, current prefix replay and production not executed. Both B/C mergeable, A/D conflicting. Old red suffix receipt sourceIndex 2109 must be regenerated against current prefix."
+    },
+    {
+      "event": "a-draft-main-checkpoint-sync",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "20e2eef844bfe93fde567cc867d083821c22bccd",
+      "evidenceRef": "PR 175; base main 3ab2ebb720f538433ae38fb751d2af2b2f910249; old A 481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+      "reason": "Created two-parent merge in A draft only, verified exact three main blob replacements and preserved 46 A file diff signatures before lease-protected branch update. PR head readback successful, mergeable false still reported, no new CI observed. B c995c18 updates real regression test, do not duplicate. No production, main integration or deployment."
     }
   ]
 }
