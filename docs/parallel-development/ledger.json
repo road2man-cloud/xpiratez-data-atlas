@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 23,
+  "revision": 24,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -151,7 +151,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Read active archive recovery 47579705059 and ALT4 snapshot inspection; record verified digest, counts and strict action-prefix result, distinguish stored snapshot from fresh replay. No duplicate production or publication; retain draft PR 175 and split hold.",
+      "next": "Reconcile B/C/D PRs and ALT4 latest checkpoint; prioritize four unresolved final goals and strict action-prefix extensions. Independent recovery artifact uploaded; main storage, legacy modern browser gate, draft PR 175 integration, and Pages live verification remain pending. Do not repeat production or recovery without a new need.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -614,10 +614,35 @@
               "conclusion": null
             }
           ],
-          "status": "ci_started",
-          "byteIdentityVerified": false,
+          "status": "success",
+          "byteIdentityVerified": true,
           "published": false,
-          "jobId": 145861106330
+          "jobId": 145861106330,
+          "fixCommit": "481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+          "verificationRunId": 47583209943,
+          "verificationJobId": 145872190914,
+          "verifiedPreservation": true,
+          "uploadVerified": true,
+          "recoveredArtifact": {
+            "id": 15959636696,
+            "bytes": 165543289,
+            "zipSha256": "cba0ab1617db12c02bbe871a3e2737787c78ad27cf53857de642dfb6e7741024",
+            "expiresAt": "2027-01-04T23:36:25Z"
+          },
+          "gzipBytes": 165542132,
+          "gzipSha256": "1237d057c149dce15d11df675968a5170e3a76a8c93680d10c8a1ea2549d675b",
+          "partBytes": [
+            67108864,
+            67108864,
+            31324404
+          ],
+          "counts": {
+            "rows": 479,
+            "attempts": 2,
+            "carryover": 20144
+          },
+          "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+          "countsEvidence": "prior run handoff; corrected run completed all steps; no independent download of new artifact"
         },
         "alt4Snapshot": {
           "commit": "4065426fea3a24056c883f58080524288f49b3e6",
@@ -632,8 +657,28 @@
             }
           ],
           "remoteReadback": true,
-          "status": "ci_started",
-          "freshReplay": false
+          "status": "success_reported_in_handoff",
+          "freshReplay": false,
+          "runId": 47579863370,
+          "jobId": 145861622089,
+          "actions": 2108,
+          "discoveredResearch": 1414,
+          "deltaActions": 0,
+          "deltaResearch": 0,
+          "researchLost": 0,
+          "actionPrefixMatch": true,
+          "activeFinalGoals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR"
+          ],
+          "inactiveFinalGoals": [
+            "STR_MARS_CAPSULE",
+            "STR_TEC_190",
+            "STR_ZAN_01",
+            "STR_DOCTOR_X_KNIGHT_60"
+          ],
+          "actualGameCertified": false,
+          "finalAdmission": false
         }
       }
     },
@@ -831,6 +876,15 @@
       "sourceCommit": "4065426fea3a24056c883f58080524288f49b3e6",
       "evidenceRef": "15939694796,47579705059",
       "reason": "Archive recovery still active. Added read-only pinned ALT4 checkpoint inspection with digest, history consistency and base prefix comparison; no production."
+    },
+    {
+      "event": "latest-archive-recovery-preserved",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+      "evidenceRef": "47583209943,15959636696",
+      "reason": "Corrected CI completed all steps including isolated byte comparison, preserved split byte comparison and artifact upload. ALT4 snapshot counts from handoff, no fresh replay or publication."
     }
   ]
 }
