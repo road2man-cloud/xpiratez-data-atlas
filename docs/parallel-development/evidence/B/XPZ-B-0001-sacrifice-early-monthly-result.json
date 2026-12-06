@@ -1,0 +1,4202 @@
+{
+  "schema": "XPZ_B_SACRIFICES_EARLY_MONTHLY_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "priorCommit": "e8ddd79ffa83941810a4271686d13cfb4601216e",
+  "ruleSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+  "engineSourceSha256": "1a2f7181917954c750c1cd6b54b3f55ffd55e8a025c120133cb84b8887ff3027",
+  "firstGate": {
+    "originalIndex": 7,
+    "newIndex": 7,
+    "month": 0,
+    "step": {
+      "type": "freeResearch",
+      "source": "STR_CODEX_GOLD",
+      "research": "STR_SHADOW_PLOT",
+      "assumeOutcome": false
+    }
+  },
+  "originalActions": 2137,
+  "allOriginalActionsReplayed": true,
+  "rebind": [
+    {
+      "oldIndex": 178,
+      "newIndex": 182,
+      "oldSource": 177,
+      "newSource": 181,
+      "key": "event:STR_BLACKMARCH_GNOME_EVENT"
+    },
+    {
+      "oldIndex": 190,
+      "newIndex": 197,
+      "oldSource": 189,
+      "newSource": 196,
+      "key": "event:STR_TROUBLESEEKING_ENEMY"
+    },
+    {
+      "oldIndex": 240,
+      "newIndex": 255,
+      "oldSource": 239,
+      "newSource": 254,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:2"
+    },
+    {
+      "oldIndex": 247,
+      "newIndex": 262,
+      "oldSource": 246,
+      "newSource": 261,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:3"
+    },
+    {
+      "oldIndex": 252,
+      "newIndex": 267,
+      "oldSource": 251,
+      "newSource": 266,
+      "key": "event:STR_RED_WANDERING_MONSTERS"
+    },
+    {
+      "oldIndex": 331,
+      "newIndex": 360,
+      "oldSource": 170,
+      "newSource": 174,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "oldIndex": 332,
+      "newIndex": 361,
+      "oldSource": 172,
+      "newSource": 176,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:2"
+    },
+    {
+      "oldIndex": 333,
+      "newIndex": 362,
+      "oldSource": 174,
+      "newSource": 178,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:3"
+    },
+    {
+      "oldIndex": 334,
+      "newIndex": 363,
+      "oldSource": 204,
+      "newSource": 211,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:4"
+    },
+    {
+      "oldIndex": 335,
+      "newIndex": 364,
+      "oldSource": 206,
+      "newSource": 213,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:5"
+    },
+    {
+      "oldIndex": 336,
+      "newIndex": 365,
+      "oldSource": 212,
+      "newSource": 219,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:6"
+    },
+    {
+      "oldIndex": 337,
+      "newIndex": 366,
+      "oldSource": 214,
+      "newSource": 221,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:7"
+    },
+    {
+      "oldIndex": 338,
+      "newIndex": 367,
+      "oldSource": 222,
+      "newSource": 231,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:8"
+    },
+    {
+      "oldIndex": 339,
+      "newIndex": 368,
+      "oldSource": 225,
+      "newSource": 236,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:9"
+    },
+    {
+      "oldIndex": 340,
+      "newIndex": 369,
+      "oldSource": 232,
+      "newSource": 245,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:10"
+    },
+    {
+      "oldIndex": 341,
+      "newIndex": 370,
+      "oldSource": 236,
+      "newSource": 249,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:11"
+    },
+    {
+      "oldIndex": 342,
+      "newIndex": 371,
+      "oldSource": 287,
+      "newSource": 312,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:13"
+    },
+    {
+      "oldIndex": 343,
+      "newIndex": 372,
+      "oldSource": 209,
+      "newSource": 216,
+      "key": "research:STR_GAMBLING"
+    },
+    {
+      "oldIndex": 345,
+      "newIndex": 374,
+      "oldSource": 220,
+      "newSource": 227,
+      "key": "research:STR_LOGISTICS"
+    },
+    {
+      "oldIndex": 357,
+      "newIndex": 386,
+      "oldSource": 355,
+      "newSource": 384,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:14"
+    },
+    {
+      "oldIndex": 367,
+      "newIndex": 396,
+      "oldSource": 365,
+      "newSource": 394,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:15"
+    },
+    {
+      "oldIndex": 371,
+      "newIndex": 400,
+      "oldSource": 369,
+      "newSource": 398,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:16"
+    },
+    {
+      "oldIndex": 374,
+      "newIndex": 403,
+      "oldSource": 372,
+      "newSource": 401,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:17"
+    },
+    {
+      "oldIndex": 378,
+      "newIndex": 407,
+      "oldSource": 376,
+      "newSource": 405,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:18"
+    },
+    {
+      "oldIndex": 381,
+      "newIndex": 410,
+      "oldSource": 379,
+      "newSource": 408,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:19"
+    },
+    {
+      "oldIndex": 384,
+      "newIndex": 413,
+      "oldSource": 382,
+      "newSource": 411,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:20"
+    },
+    {
+      "oldIndex": 387,
+      "newIndex": 416,
+      "oldSource": 385,
+      "newSource": 414,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:21"
+    },
+    {
+      "oldIndex": 395,
+      "newIndex": 424,
+      "oldSource": 393,
+      "newSource": 422,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:22"
+    },
+    {
+      "oldIndex": 402,
+      "newIndex": 431,
+      "oldSource": 401,
+      "newSource": 430,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:23"
+    },
+    {
+      "oldIndex": 404,
+      "newIndex": 433,
+      "oldSource": 403,
+      "newSource": 432,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:24"
+    },
+    {
+      "oldIndex": 406,
+      "newIndex": 435,
+      "oldSource": 405,
+      "newSource": 434,
+      "key": "event:STR_RED_WAY_OF_THE_SWORD"
+    },
+    {
+      "oldIndex": 412,
+      "newIndex": 441,
+      "oldSource": 411,
+      "newSource": 440,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:25"
+    },
+    {
+      "oldIndex": 416,
+      "newIndex": 445,
+      "oldSource": 415,
+      "newSource": 444,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:26"
+    },
+    {
+      "oldIndex": 419,
+      "newIndex": 448,
+      "oldSource": 417,
+      "newSource": 446,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:27"
+    },
+    {
+      "oldIndex": 533,
+      "newIndex": 562,
+      "oldSource": 472,
+      "newSource": 501,
+      "key": "research:STR_TAKE_ME_TO_YOUR_DEALER"
+    },
+    {
+      "oldIndex": 563,
+      "newIndex": 595,
+      "oldSource": 562,
+      "newSource": 594,
+      "key": "event:STR_REVOLUTIONARY_REINFORCEMENTS_3"
+    },
+    {
+      "oldIndex": 565,
+      "newIndex": 597,
+      "oldSource": 564,
+      "newSource": 596,
+      "key": "event:STR_GAMBLING_NIGHT_WIN"
+    },
+    {
+      "oldIndex": 570,
+      "newIndex": 602,
+      "oldSource": 569,
+      "newSource": 601,
+      "key": "event:STR_KNOCK_KNOCK_CATGIRL"
+    },
+    {
+      "oldIndex": 577,
+      "newIndex": 609,
+      "oldSource": 576,
+      "newSource": 608,
+      "key": "event:STR_SCHOOLBUS_EVENT"
+    },
+    {
+      "oldIndex": 593,
+      "newIndex": 625,
+      "oldSource": 592,
+      "newSource": 624,
+      "key": "event:STR_GOODSCORE_CAT"
+    },
+    {
+      "oldIndex": 619,
+      "newIndex": 651,
+      "oldSource": 618,
+      "newSource": 650,
+      "key": "event:STR_HYBRID_OF_TWILIGHT_EVENT"
+    },
+    {
+      "oldIndex": 627,
+      "newIndex": 659,
+      "oldSource": 626,
+      "newSource": 658,
+      "key": "event:STR_KNOCK_KNOCK_CASTAWAYS"
+    },
+    {
+      "oldIndex": 738,
+      "newIndex": 770,
+      "oldSource": 421,
+      "newSource": 450,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:28"
+    },
+    {
+      "oldIndex": 739,
+      "newIndex": 771,
+      "oldSource": 424,
+      "newSource": 453,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:29"
+    },
+    {
+      "oldIndex": 740,
+      "newIndex": 772,
+      "oldSource": 428,
+      "newSource": 457,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:30"
+    },
+    {
+      "oldIndex": 741,
+      "newIndex": 773,
+      "oldSource": 430,
+      "newSource": 459,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:31"
+    },
+    {
+      "oldIndex": 742,
+      "newIndex": 774,
+      "oldSource": 436,
+      "newSource": 465,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:32"
+    },
+    {
+      "oldIndex": 743,
+      "newIndex": 775,
+      "oldSource": 438,
+      "newSource": 467,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:33"
+    },
+    {
+      "oldIndex": 744,
+      "newIndex": 776,
+      "oldSource": 440,
+      "newSource": 469,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:34"
+    },
+    {
+      "oldIndex": 745,
+      "newIndex": 777,
+      "oldSource": 442,
+      "newSource": 471,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:35"
+    },
+    {
+      "oldIndex": 746,
+      "newIndex": 778,
+      "oldSource": 444,
+      "newSource": 473,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:36"
+    },
+    {
+      "oldIndex": 747,
+      "newIndex": 779,
+      "oldSource": 446,
+      "newSource": 475,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:37"
+    },
+    {
+      "oldIndex": 748,
+      "newIndex": 780,
+      "oldSource": 450,
+      "newSource": 479,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:38"
+    },
+    {
+      "oldIndex": 749,
+      "newIndex": 781,
+      "oldSource": 452,
+      "newSource": 481,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:39"
+    },
+    {
+      "oldIndex": 750,
+      "newIndex": 782,
+      "oldSource": 454,
+      "newSource": 483,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:40"
+    },
+    {
+      "oldIndex": 751,
+      "newIndex": 783,
+      "oldSource": 456,
+      "newSource": 485,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:41"
+    },
+    {
+      "oldIndex": 752,
+      "newIndex": 784,
+      "oldSource": 458,
+      "newSource": 487,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:42"
+    },
+    {
+      "oldIndex": 753,
+      "newIndex": 785,
+      "oldSource": 460,
+      "newSource": 489,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:43"
+    },
+    {
+      "oldIndex": 754,
+      "newIndex": 786,
+      "oldSource": 462,
+      "newSource": 491,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:44"
+    },
+    {
+      "oldIndex": 755,
+      "newIndex": 787,
+      "oldSource": 467,
+      "newSource": 496,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:45"
+    },
+    {
+      "oldIndex": 756,
+      "newIndex": 788,
+      "oldSource": 517,
+      "newSource": 546,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:46"
+    },
+    {
+      "oldIndex": 757,
+      "newIndex": 789,
+      "oldSource": 522,
+      "newSource": 551,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:47"
+    },
+    {
+      "oldIndex": 758,
+      "newIndex": 790,
+      "oldSource": 525,
+      "newSource": 554,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:48"
+    },
+    {
+      "oldIndex": 759,
+      "newIndex": 791,
+      "oldSource": 527,
+      "newSource": 556,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:49"
+    },
+    {
+      "oldIndex": 760,
+      "newIndex": 792,
+      "oldSource": 529,
+      "newSource": 558,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:50"
+    },
+    {
+      "oldIndex": 761,
+      "newIndex": 793,
+      "oldSource": 531,
+      "newSource": 560,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:51"
+    },
+    {
+      "oldIndex": 764,
+      "newIndex": 796,
+      "oldSource": 534,
+      "newSource": 563,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:52"
+    },
+    {
+      "oldIndex": 765,
+      "newIndex": 797,
+      "oldSource": 536,
+      "newSource": 565,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:53"
+    },
+    {
+      "oldIndex": 766,
+      "newIndex": 798,
+      "oldSource": 538,
+      "newSource": 567,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:54"
+    },
+    {
+      "oldIndex": 767,
+      "newIndex": 799,
+      "oldSource": 540,
+      "newSource": 569,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:55"
+    },
+    {
+      "oldIndex": 768,
+      "newIndex": 800,
+      "oldSource": 549,
+      "newSource": 581,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:56"
+    },
+    {
+      "oldIndex": 769,
+      "newIndex": 801,
+      "oldSource": 552,
+      "newSource": 584,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:57"
+    },
+    {
+      "oldIndex": 770,
+      "newIndex": 802,
+      "oldSource": 554,
+      "newSource": 586,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:58"
+    },
+    {
+      "oldIndex": 771,
+      "newIndex": 803,
+      "oldSource": 556,
+      "newSource": 588,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:59"
+    },
+    {
+      "oldIndex": 772,
+      "newIndex": 804,
+      "oldSource": 558,
+      "newSource": 590,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:60"
+    },
+    {
+      "oldIndex": 773,
+      "newIndex": 805,
+      "oldSource": 560,
+      "newSource": 592,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:61"
+    },
+    {
+      "oldIndex": 774,
+      "newIndex": 806,
+      "oldSource": 574,
+      "newSource": 606,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:62"
+    },
+    {
+      "oldIndex": 775,
+      "newIndex": 807,
+      "oldSource": 584,
+      "newSource": 616,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:63"
+    },
+    {
+      "oldIndex": 776,
+      "newIndex": 808,
+      "oldSource": 586,
+      "newSource": 618,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:64"
+    },
+    {
+      "oldIndex": 777,
+      "newIndex": 809,
+      "oldSource": 590,
+      "newSource": 622,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:65"
+    },
+    {
+      "oldIndex": 778,
+      "newIndex": 810,
+      "oldSource": 595,
+      "newSource": 627,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:66"
+    },
+    {
+      "oldIndex": 779,
+      "newIndex": 811,
+      "oldSource": 598,
+      "newSource": 630,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:67"
+    },
+    {
+      "oldIndex": 780,
+      "newIndex": 812,
+      "oldSource": 600,
+      "newSource": 632,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:68"
+    },
+    {
+      "oldIndex": 781,
+      "newIndex": 813,
+      "oldSource": 602,
+      "newSource": 634,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:69"
+    },
+    {
+      "oldIndex": 782,
+      "newIndex": 814,
+      "oldSource": 606,
+      "newSource": 638,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:70"
+    },
+    {
+      "oldIndex": 783,
+      "newIndex": 815,
+      "oldSource": 608,
+      "newSource": 640,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:71"
+    },
+    {
+      "oldIndex": 784,
+      "newIndex": 816,
+      "oldSource": 610,
+      "newSource": 642,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:72"
+    },
+    {
+      "oldIndex": 785,
+      "newIndex": 817,
+      "oldSource": 612,
+      "newSource": 644,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:73"
+    },
+    {
+      "oldIndex": 786,
+      "newIndex": 818,
+      "oldSource": 614,
+      "newSource": 646,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:74"
+    },
+    {
+      "oldIndex": 787,
+      "newIndex": 819,
+      "oldSource": 622,
+      "newSource": 654,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:75"
+    },
+    {
+      "oldIndex": 788,
+      "newIndex": 820,
+      "oldSource": 624,
+      "newSource": 656,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:76"
+    },
+    {
+      "oldIndex": 789,
+      "newIndex": 821,
+      "oldSource": 630,
+      "newSource": 662,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:77"
+    },
+    {
+      "oldIndex": 790,
+      "newIndex": 822,
+      "oldSource": 632,
+      "newSource": 664,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:78"
+    },
+    {
+      "oldIndex": 791,
+      "newIndex": 823,
+      "oldSource": 634,
+      "newSource": 666,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:79"
+    },
+    {
+      "oldIndex": 792,
+      "newIndex": 824,
+      "oldSource": 638,
+      "newSource": 670,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:80"
+    },
+    {
+      "oldIndex": 793,
+      "newIndex": 825,
+      "oldSource": 645,
+      "newSource": 677,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:81"
+    },
+    {
+      "oldIndex": 794,
+      "newIndex": 826,
+      "oldSource": 648,
+      "newSource": 680,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:82"
+    },
+    {
+      "oldIndex": 795,
+      "newIndex": 827,
+      "oldSource": 650,
+      "newSource": 682,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:83"
+    },
+    {
+      "oldIndex": 796,
+      "newIndex": 828,
+      "oldSource": 654,
+      "newSource": 686,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:84"
+    },
+    {
+      "oldIndex": 797,
+      "newIndex": 829,
+      "oldSource": 660,
+      "newSource": 692,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:85"
+    },
+    {
+      "oldIndex": 798,
+      "newIndex": 830,
+      "oldSource": 662,
+      "newSource": 694,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:86"
+    },
+    {
+      "oldIndex": 799,
+      "newIndex": 831,
+      "oldSource": 664,
+      "newSource": 696,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:87"
+    },
+    {
+      "oldIndex": 800,
+      "newIndex": 832,
+      "oldSource": 669,
+      "newSource": 701,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:88"
+    },
+    {
+      "oldIndex": 801,
+      "newIndex": 833,
+      "oldSource": 671,
+      "newSource": 703,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:89"
+    },
+    {
+      "oldIndex": 802,
+      "newIndex": 834,
+      "oldSource": 676,
+      "newSource": 708,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:90"
+    },
+    {
+      "oldIndex": 803,
+      "newIndex": 835,
+      "oldSource": 678,
+      "newSource": 710,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:91"
+    },
+    {
+      "oldIndex": 804,
+      "newIndex": 836,
+      "oldSource": 681,
+      "newSource": 713,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:92"
+    },
+    {
+      "oldIndex": 805,
+      "newIndex": 837,
+      "oldSource": 683,
+      "newSource": 715,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:93"
+    },
+    {
+      "oldIndex": 806,
+      "newIndex": 838,
+      "oldSource": 685,
+      "newSource": 717,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:94"
+    },
+    {
+      "oldIndex": 807,
+      "newIndex": 839,
+      "oldSource": 687,
+      "newSource": 719,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:95"
+    },
+    {
+      "oldIndex": 808,
+      "newIndex": 840,
+      "oldSource": 691,
+      "newSource": 723,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:96"
+    },
+    {
+      "oldIndex": 809,
+      "newIndex": 841,
+      "oldSource": 693,
+      "newSource": 725,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:97"
+    },
+    {
+      "oldIndex": 810,
+      "newIndex": 842,
+      "oldSource": 695,
+      "newSource": 727,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:98"
+    },
+    {
+      "oldIndex": 811,
+      "newIndex": 843,
+      "oldSource": 697,
+      "newSource": 729,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:99"
+    },
+    {
+      "oldIndex": 812,
+      "newIndex": 844,
+      "oldSource": 699,
+      "newSource": 731,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:100"
+    },
+    {
+      "oldIndex": 813,
+      "newIndex": 845,
+      "oldSource": 701,
+      "newSource": 733,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:101"
+    },
+    {
+      "oldIndex": 817,
+      "newIndex": 849,
+      "oldSource": 816,
+      "newSource": 848,
+      "key": "event:STR_SECRET_DOOR_MEDICAL_SUPPLIES"
+    },
+    {
+      "oldIndex": 818,
+      "newIndex": 850,
+      "oldSource": 726,
+      "newSource": 758,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:102"
+    },
+    {
+      "oldIndex": 819,
+      "newIndex": 851,
+      "oldSource": 728,
+      "newSource": 760,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:103"
+    },
+    {
+      "oldIndex": 821,
+      "newIndex": 853,
+      "oldSource": 820,
+      "newSource": 852,
+      "key": "event:STR_NOGREEN_YESRED_ROUNDUP"
+    },
+    {
+      "oldIndex": 825,
+      "newIndex": 857,
+      "oldSource": 824,
+      "newSource": 856,
+      "key": "event:STR_GOODSCORE_VACATION"
+    },
+    {
+      "oldIndex": 826,
+      "newIndex": 858,
+      "oldSource": 553,
+      "newSource": 585,
+      "key": "research:STR_EVENT_001:run:1"
+    },
+    {
+      "oldIndex": 828,
+      "newIndex": 860,
+      "oldSource": 827,
+      "newSource": 859,
+      "key": "event:STR_JACKLAZY_PIRATEZ"
+    },
+    {
+      "oldIndex": 840,
+      "newIndex": 873,
+      "oldSource": 839,
+      "newSource": 872,
+      "key": "event:STR_JACKLAZY_MAN_OF_THE_CLOTH"
+    },
+    {
+      "oldIndex": 876,
+      "newIndex": 909,
+      "oldSource": 834,
+      "newSource": 866,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:104"
+    },
+    {
+      "oldIndex": 877,
+      "newIndex": 910,
+      "oldSource": 837,
+      "newSource": 870,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:105"
+    },
+    {
+      "oldIndex": 879,
+      "newIndex": 912,
+      "oldSource": 878,
+      "newSource": 911,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT"
+    },
+    {
+      "oldIndex": 881,
+      "newIndex": 914,
+      "oldSource": 880,
+      "newSource": 913,
+      "key": "event:STR_TRAIN_YOUR_BODY_EVENT"
+    },
+    {
+      "oldIndex": 883,
+      "newIndex": 916,
+      "oldSource": 882,
+      "newSource": 915,
+      "key": "event:STR_JACKASS_HAPPY_WARRIOR"
+    },
+    {
+      "oldIndex": 885,
+      "newIndex": 918,
+      "oldSource": 884,
+      "newSource": 917,
+      "key": "event:STR_TROUBLESEEKING_ALLY"
+    },
+    {
+      "oldIndex": 887,
+      "newIndex": 920,
+      "oldSource": 886,
+      "newSource": 919,
+      "key": "event:STR_KNOCK_KNOCK_HYBRID_OF_TWILIGHT"
+    },
+    {
+      "oldIndex": 919,
+      "newIndex": 952,
+      "oldSource": 918,
+      "newSource": 951,
+      "key": "event:STR_CATGIRL_FROM_LAPUTA_EVENT"
+    },
+    {
+      "oldIndex": 924,
+      "newIndex": 957,
+      "oldSource": 923,
+      "newSource": 956,
+      "key": "event:STR_JACKASS_BEST_BOSS"
+    },
+    {
+      "oldIndex": 926,
+      "newIndex": 959,
+      "oldSource": 925,
+      "newSource": 958,
+      "key": "event:STR_JACKDUMB_SEDUCTION"
+    },
+    {
+      "oldIndex": 928,
+      "newIndex": 961,
+      "oldSource": 927,
+      "newSource": 960,
+      "key": "event:STR_GOLD_CHARM"
+    },
+    {
+      "oldIndex": 930,
+      "newIndex": 963,
+      "oldSource": 929,
+      "newSource": 962,
+      "key": "event:STR_GOLD_SCORED"
+    },
+    {
+      "oldIndex": 932,
+      "newIndex": 965,
+      "oldSource": 931,
+      "newSource": 964,
+      "key": "event:STR_JACKLAZY_I_HAD_A_DREAM"
+    },
+    {
+      "oldIndex": 934,
+      "newIndex": 967,
+      "oldSource": 933,
+      "newSource": 966,
+      "key": "event:STR_NOGREEN_YESGOLD_REVEL_AND_RULE"
+    },
+    {
+      "oldIndex": 936,
+      "newIndex": 969,
+      "oldSource": 935,
+      "newSource": 968,
+      "key": "event:STR_SLAVE_CAUGHT_EVENT"
+    },
+    {
+      "oldIndex": 938,
+      "newIndex": 971,
+      "oldSource": 937,
+      "newSource": 970,
+      "key": "event:STR_VOLLEYBALL_MATCH"
+    },
+    {
+      "oldIndex": 940,
+      "newIndex": 973,
+      "oldSource": 939,
+      "newSource": 972,
+      "key": "event:STR_TROUBLESEEKING_FRIENDS"
+    },
+    {
+      "oldIndex": 942,
+      "newIndex": 975,
+      "oldSource": 941,
+      "newSource": 974,
+      "key": "event:STR_AXCRAZY_CAPTIVES"
+    },
+    {
+      "oldIndex": 959,
+      "newIndex": 992,
+      "oldSource": 956,
+      "newSource": 989,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:106"
+    },
+    {
+      "oldIndex": 961,
+      "newIndex": 994,
+      "oldSource": 960,
+      "newSource": 993,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:107"
+    },
+    {
+      "oldIndex": 963,
+      "newIndex": 996,
+      "oldSource": 962,
+      "newSource": 995,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:108"
+    },
+    {
+      "oldIndex": 965,
+      "newIndex": 998,
+      "oldSource": 964,
+      "newSource": 997,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:109"
+    },
+    {
+      "oldIndex": 967,
+      "newIndex": 1000,
+      "oldSource": 966,
+      "newSource": 999,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:110"
+    },
+    {
+      "oldIndex": 969,
+      "newIndex": 1002,
+      "oldSource": 968,
+      "newSource": 1001,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:111"
+    },
+    {
+      "oldIndex": 971,
+      "newIndex": 1004,
+      "oldSource": 970,
+      "newSource": 1003,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:112"
+    },
+    {
+      "oldIndex": 974,
+      "newIndex": 1007,
+      "oldSource": 973,
+      "newSource": 1006,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:4"
+    },
+    {
+      "oldIndex": 977,
+      "newIndex": 1010,
+      "oldSource": 972,
+      "newSource": 1005,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:113"
+    },
+    {
+      "oldIndex": 979,
+      "newIndex": 1012,
+      "oldSource": 978,
+      "newSource": 1011,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:114"
+    },
+    {
+      "oldIndex": 1045,
+      "newIndex": 1078,
+      "oldSource": 980,
+      "newSource": 1013,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:115"
+    },
+    {
+      "oldIndex": 1046,
+      "newIndex": 1079,
+      "oldSource": 1001,
+      "newSource": 1034,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:116"
+    },
+    {
+      "oldIndex": 1047,
+      "newIndex": 1080,
+      "oldSource": 1003,
+      "newSource": 1036,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:117"
+    },
+    {
+      "oldIndex": 1048,
+      "newIndex": 1081,
+      "oldSource": 1005,
+      "newSource": 1038,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:118"
+    },
+    {
+      "oldIndex": 1049,
+      "newIndex": 1082,
+      "oldSource": 1007,
+      "newSource": 1040,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:119"
+    },
+    {
+      "oldIndex": 1050,
+      "newIndex": 1083,
+      "oldSource": 1017,
+      "newSource": 1050,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:120"
+    },
+    {
+      "oldIndex": 1051,
+      "newIndex": 1084,
+      "oldSource": 1034,
+      "newSource": 1067,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:121"
+    },
+    {
+      "oldIndex": 1053,
+      "newIndex": 1086,
+      "oldSource": 1052,
+      "newSource": 1085,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:122"
+    },
+    {
+      "oldIndex": 1060,
+      "newIndex": 1093,
+      "oldSource": 1059,
+      "newSource": 1092,
+      "key": "research:STR_BOUNTY_HUNTING_CHALLENGE_MA"
+    },
+    {
+      "oldIndex": 1173,
+      "newIndex": 1206,
+      "oldSource": 1172,
+      "newSource": 1205,
+      "key": "event:STR_KNOCK_KNOCK_YOUNG_UBER"
+    },
+    {
+      "oldIndex": 1193,
+      "newIndex": 1226,
+      "oldSource": 1192,
+      "newSource": 1225,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:123"
+    },
+    {
+      "oldIndex": 1253,
+      "newIndex": 1286,
+      "oldSource": 1250,
+      "newSource": 1283,
+      "key": "event:STR_JACKDUMB_PIRATEZ"
+    },
+    {
+      "oldIndex": 1265,
+      "newIndex": 1298,
+      "oldSource": 1264,
+      "newSource": 1297,
+      "key": "event:STR_TROUBLESEEKING_ALLY:run:2"
+    },
+    {
+      "oldIndex": 1269,
+      "newIndex": 1302,
+      "oldSource": 1268,
+      "newSource": 1301,
+      "key": "event:STR_TROUBLESEEKING_ALLY:run:3"
+    },
+    {
+      "oldIndex": 1271,
+      "newIndex": 1304,
+      "oldSource": 1270,
+      "newSource": 1303,
+      "key": "event:STR_GAMBLING_NIGHT_WIN:run:2"
+    },
+    {
+      "oldIndex": 1287,
+      "newIndex": 1320,
+      "oldSource": 1286,
+      "newSource": 1319,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:5"
+    },
+    {
+      "oldIndex": 1289,
+      "newIndex": 1322,
+      "oldSource": 1288,
+      "newSource": 1321,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:6"
+    },
+    {
+      "oldIndex": 1291,
+      "newIndex": 1324,
+      "oldSource": 1290,
+      "newSource": 1323,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:7"
+    },
+    {
+      "oldIndex": 1293,
+      "newIndex": 1326,
+      "oldSource": 1292,
+      "newSource": 1325,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:8"
+    },
+    {
+      "oldIndex": 1295,
+      "newIndex": 1328,
+      "oldSource": 1294,
+      "newSource": 1327,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:9"
+    },
+    {
+      "oldIndex": 1299,
+      "newIndex": 1332,
+      "oldSource": 1298,
+      "newSource": 1331,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:10"
+    },
+    {
+      "oldIndex": 1303,
+      "newIndex": 1336,
+      "oldSource": 1302,
+      "newSource": 1335,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:11"
+    },
+    {
+      "oldIndex": 1307,
+      "newIndex": 1340,
+      "oldSource": 1306,
+      "newSource": 1339,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:12"
+    },
+    {
+      "oldIndex": 1311,
+      "newIndex": 1344,
+      "oldSource": 1310,
+      "newSource": 1343,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:13"
+    },
+    {
+      "oldIndex": 1313,
+      "newIndex": 1346,
+      "oldSource": 1312,
+      "newSource": 1345,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:14"
+    },
+    {
+      "oldIndex": 1315,
+      "newIndex": 1348,
+      "oldSource": 1314,
+      "newSource": 1347,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:15"
+    },
+    {
+      "oldIndex": 1319,
+      "newIndex": 1352,
+      "oldSource": 1318,
+      "newSource": 1351,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:16"
+    },
+    {
+      "oldIndex": 1323,
+      "newIndex": 1356,
+      "oldSource": 1322,
+      "newSource": 1355,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:17"
+    },
+    {
+      "oldIndex": 1327,
+      "newIndex": 1360,
+      "oldSource": 1326,
+      "newSource": 1359,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:18"
+    },
+    {
+      "oldIndex": 1329,
+      "newIndex": 1362,
+      "oldSource": 1328,
+      "newSource": 1361,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:19"
+    },
+    {
+      "oldIndex": 1333,
+      "newIndex": 1366,
+      "oldSource": 1332,
+      "newSource": 1365,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:20"
+    },
+    {
+      "oldIndex": 1336,
+      "newIndex": 1369,
+      "oldSource": 1237,
+      "newSource": 1270,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:124"
+    },
+    {
+      "oldIndex": 1337,
+      "newIndex": 1370,
+      "oldSource": 1239,
+      "newSource": 1272,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:125"
+    },
+    {
+      "oldIndex": 1338,
+      "newIndex": 1371,
+      "oldSource": 1241,
+      "newSource": 1274,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:126"
+    },
+    {
+      "oldIndex": 1339,
+      "newIndex": 1372,
+      "oldSource": 1243,
+      "newSource": 1276,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:127"
+    },
+    {
+      "oldIndex": 1340,
+      "newIndex": 1373,
+      "oldSource": 1245,
+      "newSource": 1278,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:128"
+    },
+    {
+      "oldIndex": 1341,
+      "newIndex": 1374,
+      "oldSource": 1247,
+      "newSource": 1280,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:129"
+    },
+    {
+      "oldIndex": 1343,
+      "newIndex": 1376,
+      "oldSource": 1342,
+      "newSource": 1375,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:2"
+    },
+    {
+      "oldIndex": 1345,
+      "newIndex": 1378,
+      "oldSource": 1344,
+      "newSource": 1377,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:3"
+    },
+    {
+      "oldIndex": 1347,
+      "newIndex": 1380,
+      "oldSource": 1346,
+      "newSource": 1379,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:4"
+    },
+    {
+      "oldIndex": 1349,
+      "newIndex": 1382,
+      "oldSource": 1348,
+      "newSource": 1381,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:5"
+    },
+    {
+      "oldIndex": 1351,
+      "newIndex": 1384,
+      "oldSource": 1350,
+      "newSource": 1383,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:6"
+    },
+    {
+      "oldIndex": 1353,
+      "newIndex": 1386,
+      "oldSource": 1352,
+      "newSource": 1385,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:7"
+    },
+    {
+      "oldIndex": 1364,
+      "newIndex": 1397,
+      "oldSource": 1363,
+      "newSource": 1396,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:21"
+    },
+    {
+      "oldIndex": 1368,
+      "newIndex": 1401,
+      "oldSource": 1367,
+      "newSource": 1400,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:22"
+    },
+    {
+      "oldIndex": 1375,
+      "newIndex": 1408,
+      "oldSource": 1374,
+      "newSource": 1407,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:23"
+    },
+    {
+      "oldIndex": 1386,
+      "newIndex": 1419,
+      "oldSource": 1385,
+      "newSource": 1418,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:24"
+    },
+    {
+      "oldIndex": 1390,
+      "newIndex": 1423,
+      "oldSource": 1389,
+      "newSource": 1422,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:25"
+    },
+    {
+      "oldIndex": 1394,
+      "newIndex": 1427,
+      "oldSource": 1393,
+      "newSource": 1426,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:26"
+    },
+    {
+      "oldIndex": 1398,
+      "newIndex": 1431,
+      "oldSource": 1397,
+      "newSource": 1430,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:27"
+    },
+    {
+      "oldIndex": 1402,
+      "newIndex": 1435,
+      "oldSource": 1401,
+      "newSource": 1434,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:28"
+    },
+    {
+      "oldIndex": 1404,
+      "newIndex": 1437,
+      "oldSource": 1403,
+      "newSource": 1436,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:29"
+    },
+    {
+      "oldIndex": 1406,
+      "newIndex": 1439,
+      "oldSource": 1405,
+      "newSource": 1438,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:30"
+    },
+    {
+      "oldIndex": 1408,
+      "newIndex": 1441,
+      "oldSource": 1407,
+      "newSource": 1440,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:31"
+    },
+    {
+      "oldIndex": 1412,
+      "newIndex": 1445,
+      "oldSource": 1411,
+      "newSource": 1444,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:32"
+    },
+    {
+      "oldIndex": 1416,
+      "newIndex": 1449,
+      "oldSource": 1415,
+      "newSource": 1448,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:33"
+    },
+    {
+      "oldIndex": 1420,
+      "newIndex": 1453,
+      "oldSource": 1419,
+      "newSource": 1452,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:34"
+    },
+    {
+      "oldIndex": 1424,
+      "newIndex": 1457,
+      "oldSource": 1423,
+      "newSource": 1456,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:35"
+    },
+    {
+      "oldIndex": 1428,
+      "newIndex": 1461,
+      "oldSource": 1427,
+      "newSource": 1460,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:36"
+    },
+    {
+      "oldIndex": 1432,
+      "newIndex": 1465,
+      "oldSource": 1431,
+      "newSource": 1464,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:37"
+    },
+    {
+      "oldIndex": 1437,
+      "newIndex": 1470,
+      "oldSource": 1436,
+      "newSource": 1469,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:38"
+    },
+    {
+      "oldIndex": 1441,
+      "newIndex": 1474,
+      "oldSource": 1440,
+      "newSource": 1473,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:39"
+    },
+    {
+      "oldIndex": 1446,
+      "newIndex": 1479,
+      "oldSource": 1445,
+      "newSource": 1478,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:40"
+    },
+    {
+      "oldIndex": 1448,
+      "newIndex": 1481,
+      "oldSource": 1447,
+      "newSource": 1480,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:41"
+    },
+    {
+      "oldIndex": 1456,
+      "newIndex": 1489,
+      "oldSource": 1455,
+      "newSource": 1488,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:42"
+    },
+    {
+      "oldIndex": 1460,
+      "newIndex": 1493,
+      "oldSource": 1459,
+      "newSource": 1492,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:43"
+    },
+    {
+      "oldIndex": 1464,
+      "newIndex": 1497,
+      "oldSource": 1463,
+      "newSource": 1496,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:44"
+    },
+    {
+      "oldIndex": 1468,
+      "newIndex": 1501,
+      "oldSource": 1467,
+      "newSource": 1500,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:45"
+    },
+    {
+      "oldIndex": 1484,
+      "newIndex": 1517,
+      "oldSource": 1483,
+      "newSource": 1516,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE"
+    },
+    {
+      "oldIndex": 1516,
+      "newIndex": 1549,
+      "oldSource": 1515,
+      "newSource": 1548,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:46"
+    },
+    {
+      "oldIndex": 1521,
+      "newIndex": 1554,
+      "oldSource": 1520,
+      "newSource": 1553,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:47"
+    },
+    {
+      "oldIndex": 1523,
+      "newIndex": 1556,
+      "oldSource": 1522,
+      "newSource": 1555,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:48"
+    },
+    {
+      "oldIndex": 1526,
+      "newIndex": 1559,
+      "oldSource": 1525,
+      "newSource": 1558,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:49"
+    },
+    {
+      "oldIndex": 1528,
+      "newIndex": 1561,
+      "oldSource": 1527,
+      "newSource": 1560,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:50"
+    },
+    {
+      "oldIndex": 1539,
+      "newIndex": 1572,
+      "oldSource": 1538,
+      "newSource": 1571,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:51"
+    },
+    {
+      "oldIndex": 1541,
+      "newIndex": 1574,
+      "oldSource": 1540,
+      "newSource": 1573,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:2"
+    },
+    {
+      "oldIndex": 1542,
+      "newIndex": 1575,
+      "oldSource": 1251,
+      "newSource": 1284,
+      "key": "event:STR_ARCTIC_FROZEN_SHIP_EVENT"
+    },
+    {
+      "oldIndex": 1545,
+      "newIndex": 1578,
+      "oldSource": 1544,
+      "newSource": 1577,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:52"
+    },
+    {
+      "oldIndex": 1548,
+      "newIndex": 1581,
+      "oldSource": 1547,
+      "newSource": 1580,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:53"
+    },
+    {
+      "oldIndex": 1557,
+      "newIndex": 1590,
+      "oldSource": 1556,
+      "newSource": 1589,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:54"
+    },
+    {
+      "oldIndex": 1561,
+      "newIndex": 1594,
+      "oldSource": 1560,
+      "newSource": 1593,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:55"
+    },
+    {
+      "oldIndex": 1565,
+      "newIndex": 1598,
+      "oldSource": 1564,
+      "newSource": 1597,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:56"
+    },
+    {
+      "oldIndex": 1569,
+      "newIndex": 1602,
+      "oldSource": 1568,
+      "newSource": 1601,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:57"
+    },
+    {
+      "oldIndex": 1574,
+      "newIndex": 1607,
+      "oldSource": 1573,
+      "newSource": 1606,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:58"
+    },
+    {
+      "oldIndex": 1578,
+      "newIndex": 1611,
+      "oldSource": 1577,
+      "newSource": 1610,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:3"
+    },
+    {
+      "oldIndex": 1581,
+      "newIndex": 1614,
+      "oldSource": 1580,
+      "newSource": 1613,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:4"
+    },
+    {
+      "oldIndex": 1589,
+      "newIndex": 1622,
+      "oldSource": 1588,
+      "newSource": 1621,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:5"
+    },
+    {
+      "oldIndex": 1594,
+      "newIndex": 1627,
+      "oldSource": 1593,
+      "newSource": 1626,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:59"
+    },
+    {
+      "oldIndex": 1599,
+      "newIndex": 1632,
+      "oldSource": 1598,
+      "newSource": 1631,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:6"
+    },
+    {
+      "oldIndex": 1601,
+      "newIndex": 1634,
+      "oldSource": 1600,
+      "newSource": 1633,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:7"
+    },
+    {
+      "oldIndex": 1603,
+      "newIndex": 1636,
+      "oldSource": 1602,
+      "newSource": 1635,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:8"
+    },
+    {
+      "oldIndex": 1605,
+      "newIndex": 1638,
+      "oldSource": 1604,
+      "newSource": 1637,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:60"
+    },
+    {
+      "oldIndex": 1614,
+      "newIndex": 1647,
+      "oldSource": 1613,
+      "newSource": 1646,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:61"
+    },
+    {
+      "oldIndex": 1618,
+      "newIndex": 1651,
+      "oldSource": 1617,
+      "newSource": 1650,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:9"
+    },
+    {
+      "oldIndex": 1620,
+      "newIndex": 1653,
+      "oldSource": 1619,
+      "newSource": 1652,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:10"
+    },
+    {
+      "oldIndex": 1624,
+      "newIndex": 1657,
+      "oldSource": 1623,
+      "newSource": 1656,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:62"
+    },
+    {
+      "oldIndex": 1632,
+      "newIndex": 1665,
+      "oldSource": 1631,
+      "newSource": 1664,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:63"
+    },
+    {
+      "oldIndex": 1636,
+      "newIndex": 1669,
+      "oldSource": 1635,
+      "newSource": 1668,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:8"
+    },
+    {
+      "oldIndex": 1638,
+      "newIndex": 1671,
+      "oldSource": 1637,
+      "newSource": 1670,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:9"
+    },
+    {
+      "oldIndex": 1640,
+      "newIndex": 1673,
+      "oldSource": 1639,
+      "newSource": 1672,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:10"
+    },
+    {
+      "oldIndex": 1642,
+      "newIndex": 1675,
+      "oldSource": 1641,
+      "newSource": 1674,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:11"
+    },
+    {
+      "oldIndex": 1644,
+      "newIndex": 1677,
+      "oldSource": 1643,
+      "newSource": 1676,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:12"
+    },
+    {
+      "oldIndex": 1646,
+      "newIndex": 1679,
+      "oldSource": 1645,
+      "newSource": 1678,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:13"
+    },
+    {
+      "oldIndex": 1648,
+      "newIndex": 1681,
+      "oldSource": 1647,
+      "newSource": 1680,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:14"
+    },
+    {
+      "oldIndex": 1650,
+      "newIndex": 1683,
+      "oldSource": 1649,
+      "newSource": 1682,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:15"
+    },
+    {
+      "oldIndex": 1652,
+      "newIndex": 1685,
+      "oldSource": 1651,
+      "newSource": 1684,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:16"
+    },
+    {
+      "oldIndex": 1654,
+      "newIndex": 1687,
+      "oldSource": 1653,
+      "newSource": 1686,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:17"
+    },
+    {
+      "oldIndex": 1656,
+      "newIndex": 1689,
+      "oldSource": 1655,
+      "newSource": 1688,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:18"
+    },
+    {
+      "oldIndex": 1658,
+      "newIndex": 1691,
+      "oldSource": 1657,
+      "newSource": 1690,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:19"
+    },
+    {
+      "oldIndex": 1660,
+      "newIndex": 1693,
+      "oldSource": 1659,
+      "newSource": 1692,
+      "key": "event:STR_TROUBLESEEKING_ALLY:run:4"
+    },
+    {
+      "oldIndex": 1680,
+      "newIndex": 1713,
+      "oldSource": 1677,
+      "newSource": 1710,
+      "key": "research:STR_CONTACT_RETICULANS"
+    },
+    {
+      "oldIndex": 1685,
+      "newIndex": 1718,
+      "oldSource": 1684,
+      "newSource": 1717,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:64"
+    },
+    {
+      "oldIndex": 1687,
+      "newIndex": 1720,
+      "oldSource": 1686,
+      "newSource": 1719,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:65"
+    },
+    {
+      "oldIndex": 1689,
+      "newIndex": 1722,
+      "oldSource": 1688,
+      "newSource": 1721,
+      "key": "event:STR_GAMBLING_NIGHT_WIN:run:3"
+    },
+    {
+      "oldIndex": 1702,
+      "newIndex": 1735,
+      "oldSource": 1701,
+      "newSource": 1734,
+      "key": "event:STR_GOODSCORE_VACATION:run:2"
+    },
+    {
+      "oldIndex": 1704,
+      "newIndex": 1737,
+      "oldSource": 1703,
+      "newSource": 1736,
+      "key": "event:STR_GOODSCORE_VACATION:run:3"
+    },
+    {
+      "oldIndex": 1710,
+      "newIndex": 1743,
+      "oldSource": 1709,
+      "newSource": 1742,
+      "key": "event:STR_SECRET_DOOR_EMPTY"
+    },
+    {
+      "oldIndex": 1712,
+      "newIndex": 1745,
+      "oldSource": 1711,
+      "newSource": 1744,
+      "key": "event:STR_SECRET_DOOR_EMPTY:run:2"
+    },
+    {
+      "oldIndex": 1714,
+      "newIndex": 1747,
+      "oldSource": 1713,
+      "newSource": 1746,
+      "key": "event:STR_SECRET_DOOR_EMPTY:run:3"
+    },
+    {
+      "oldIndex": 1718,
+      "newIndex": 1751,
+      "oldSource": 1717,
+      "newSource": 1750,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:66"
+    },
+    {
+      "oldIndex": 1720,
+      "newIndex": 1753,
+      "oldSource": 1719,
+      "newSource": 1752,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:67"
+    },
+    {
+      "oldIndex": 1722,
+      "newIndex": 1755,
+      "oldSource": 1721,
+      "newSource": 1754,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:68"
+    },
+    {
+      "oldIndex": 1725,
+      "newIndex": 1758,
+      "oldSource": 1724,
+      "newSource": 1757,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:69"
+    },
+    {
+      "oldIndex": 1729,
+      "newIndex": 1762,
+      "oldSource": 1728,
+      "newSource": 1761,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:70"
+    },
+    {
+      "oldIndex": 1767,
+      "newIndex": 1800,
+      "oldSource": 1766,
+      "newSource": 1799,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:11"
+    },
+    {
+      "oldIndex": 1770,
+      "newIndex": 1803,
+      "oldSource": 1769,
+      "newSource": 1802,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:12"
+    },
+    {
+      "oldIndex": 1786,
+      "newIndex": 1819,
+      "oldSource": 1785,
+      "newSource": 1818,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:71"
+    },
+    {
+      "oldIndex": 1795,
+      "newIndex": 1828,
+      "oldSource": 1794,
+      "newSource": 1827,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:72"
+    },
+    {
+      "oldIndex": 1800,
+      "newIndex": 1833,
+      "oldSource": 1551,
+      "newSource": 1584,
+      "key": "event:STR_JACKLAZY_ALL_IS_ONE"
+    },
+    {
+      "oldIndex": 1862,
+      "newIndex": 1904,
+      "oldSource": 1861,
+      "newSource": 1903,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:73"
+    },
+    {
+      "oldIndex": 1869,
+      "newIndex": 1911,
+      "oldSource": 913,
+      "newSource": 946,
+      "key": "research:STR_TROPHY_GAMBLER"
+    },
+    {
+      "oldIndex": 1872,
+      "newIndex": 1914,
+      "oldSource": 1871,
+      "newSource": 1913,
+      "key": "event:STR_JACKS_DUNGEON_EVENT"
+    },
+    {
+      "oldIndex": 1892,
+      "newIndex": 1934,
+      "oldSource": 1891,
+      "newSource": 1933,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:74"
+    },
+    {
+      "oldIndex": 1894,
+      "newIndex": 1936,
+      "oldSource": 1893,
+      "newSource": 1935,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:75"
+    },
+    {
+      "oldIndex": 1896,
+      "newIndex": 1938,
+      "oldSource": 1895,
+      "newSource": 1937,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:76"
+    },
+    {
+      "oldIndex": 1921,
+      "newIndex": 1963,
+      "oldSource": 1920,
+      "newSource": 1962,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:77"
+    },
+    {
+      "oldIndex": 1925,
+      "newIndex": 1967,
+      "oldSource": 1924,
+      "newSource": 1966,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:78"
+    },
+    {
+      "oldIndex": 1929,
+      "newIndex": 1971,
+      "oldSource": 1928,
+      "newSource": 1970,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:79"
+    },
+    {
+      "oldIndex": 1941,
+      "newIndex": 1983,
+      "oldSource": 1940,
+      "newSource": 1982,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:80"
+    },
+    {
+      "oldIndex": 1945,
+      "newIndex": 1987,
+      "oldSource": 1944,
+      "newSource": 1986,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:81"
+    },
+    {
+      "oldIndex": 1975,
+      "newIndex": 2032,
+      "oldSource": 1974,
+      "newSource": 2031,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:82"
+    },
+    {
+      "oldIndex": 1985,
+      "newIndex": 2042,
+      "oldSource": 1984,
+      "newSource": 2041,
+      "key": "event:STR_SECRET_DOOR_EMPTY:run:4"
+    },
+    {
+      "oldIndex": 1988,
+      "newIndex": 2045,
+      "oldSource": 1987,
+      "newSource": 2044,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:83"
+    },
+    {
+      "oldIndex": 1999,
+      "newIndex": 2056,
+      "oldSource": 1998,
+      "newSource": 2055,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:84"
+    },
+    {
+      "oldIndex": 2005,
+      "newIndex": 2062,
+      "oldSource": 2004,
+      "newSource": 2061,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:13"
+    },
+    {
+      "oldIndex": 2011,
+      "newIndex": 2068,
+      "oldSource": 2010,
+      "newSource": 2067,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:85"
+    },
+    {
+      "oldIndex": 2018,
+      "newIndex": 2075,
+      "oldSource": 2017,
+      "newSource": 2074,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:86"
+    },
+    {
+      "oldIndex": 2036,
+      "newIndex": 2093,
+      "oldSource": 2035,
+      "newSource": 2092,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:14"
+    },
+    {
+      "oldIndex": 2040,
+      "newIndex": 2097,
+      "oldSource": 2039,
+      "newSource": 2096,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:87"
+    },
+    {
+      "oldIndex": 2047,
+      "newIndex": 2104,
+      "oldSource": 2046,
+      "newSource": 2103,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:88"
+    },
+    {
+      "oldIndex": 2051,
+      "newIndex": 2108,
+      "oldSource": 2050,
+      "newSource": 2107,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:15"
+    },
+    {
+      "oldIndex": 2058,
+      "newIndex": 2115,
+      "oldSource": 2057,
+      "newSource": 2114,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:16"
+    },
+    {
+      "oldIndex": 2060,
+      "newIndex": 2117,
+      "oldSource": 2059,
+      "newSource": 2116,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:89"
+    },
+    {
+      "oldIndex": 2069,
+      "newIndex": 2126,
+      "oldSource": 2068,
+      "newSource": 2125,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:17"
+    },
+    {
+      "oldIndex": 2074,
+      "newIndex": 2131,
+      "oldSource": 2073,
+      "newSource": 2130,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:18"
+    },
+    {
+      "oldIndex": 2077,
+      "newIndex": 2134,
+      "oldSource": 2076,
+      "newSource": 2133,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:19"
+    },
+    {
+      "oldIndex": 2082,
+      "newIndex": 2139,
+      "oldSource": 2081,
+      "newSource": 2138,
+      "key": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE:run:20"
+    },
+    {
+      "oldIndex": 2086,
+      "newIndex": 2143,
+      "oldSource": 2085,
+      "newSource": 2142,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:90"
+    },
+    {
+      "oldIndex": 2096,
+      "newIndex": 2153,
+      "oldSource": 1934,
+      "newSource": 1976,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:130"
+    },
+    {
+      "oldIndex": 2097,
+      "newIndex": 2154,
+      "oldSource": 2029,
+      "newSource": 2086,
+      "key": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:131"
+    },
+    {
+      "oldIndex": 2098,
+      "newIndex": 2155,
+      "oldSource": 2075,
+      "newSource": 2132,
+      "key": "event:STR_2_GIRLS_1_PANTIES_CONTINUED"
+    },
+    {
+      "oldIndex": 2100,
+      "newIndex": 2157,
+      "oldSource": 2099,
+      "newSource": 2156,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:20"
+    },
+    {
+      "oldIndex": 2102,
+      "newIndex": 2159,
+      "oldSource": 2101,
+      "newSource": 2158,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:21"
+    },
+    {
+      "oldIndex": 2104,
+      "newIndex": 2161,
+      "oldSource": 2103,
+      "newSource": 2160,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:22"
+    },
+    {
+      "oldIndex": 2106,
+      "newIndex": 2163,
+      "oldSource": 2105,
+      "newSource": 2162,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:23"
+    },
+    {
+      "oldIndex": 2108,
+      "newIndex": 2165,
+      "oldSource": 2107,
+      "newSource": 2164,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:24"
+    },
+    {
+      "oldIndex": 2110,
+      "newIndex": 2167,
+      "oldSource": 2109,
+      "newSource": 2166,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:25"
+    },
+    {
+      "oldIndex": 2112,
+      "newIndex": 2169,
+      "oldSource": 2111,
+      "newSource": 2168,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:26"
+    },
+    {
+      "oldIndex": 2114,
+      "newIndex": 2171,
+      "oldSource": 2113,
+      "newSource": 2170,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:27"
+    },
+    {
+      "oldIndex": 2116,
+      "newIndex": 2173,
+      "oldSource": 2115,
+      "newSource": 2172,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:28"
+    },
+    {
+      "oldIndex": 2118,
+      "newIndex": 2175,
+      "oldSource": 2117,
+      "newSource": 2174,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:29"
+    },
+    {
+      "oldIndex": 2120,
+      "newIndex": 2177,
+      "oldSource": 2119,
+      "newSource": 2176,
+      "key": "event:STR_TURAN_MONEYLOSS_EVENT:run:30"
+    },
+    {
+      "oldIndex": 2130,
+      "newIndex": 2187,
+      "oldSource": 2129,
+      "newSource": 2186,
+      "key": "research:STR_GDX_009"
+    },
+    {
+      "oldIndex": 2134,
+      "newIndex": 2191,
+      "oldSource": 2133,
+      "newSource": 2190,
+      "key": "event:STR_TROUBLESEEKING_ENEMY:run:91"
+    }
+  ],
+  "insertions": [
+    {
+      "originalIndex": 835,
+      "eventIndex": 867,
+      "receiptIndex": 868,
+      "month": 20
+    }
+  ],
+  "at30": {
+    "actions": 2194,
+    "month": 30,
+    "research": 1426,
+    "blessings": 74,
+    "offering": 0,
+    "funds": 0,
+    "pending": null
+  },
+  "beforeManufacture": {
+    "actions": 2194,
+    "month": 30,
+    "research": 1426,
+    "blessings": 74,
+    "offering": 0,
+    "funds": 0,
+    "pending": null
+  },
+  "end": {
+    "actions": 2196,
+    "month": 30,
+    "research": 1427,
+    "blessings": 5,
+    "offering": 1,
+    "funds": 0,
+    "pending": null
+  },
+  "lost": [],
+  "added": [
+    "STR_OFFERING_TO_PURPLE_BLOOM"
+  ],
+  "slots": [
+    {
+      "month": 1,
+      "slot": 0,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 160,
+      "originalActionIndex": 159
+    },
+    {
+      "month": 2,
+      "slot": 1,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 169,
+      "originalActionIndex": 166
+    },
+    {
+      "month": 3,
+      "slot": 2,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 190,
+      "originalActionIndex": 185
+    },
+    {
+      "month": 4,
+      "slot": 3,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 5,
+      "slot": 4,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_01",
+      "sourceIndex": 229,
+      "originalActionIndex": 221
+    },
+    {
+      "month": 6,
+      "slot": 5,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 234,
+      "originalActionIndex": 224
+    },
+    {
+      "month": 7,
+      "slot": 6,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 243,
+      "originalActionIndex": 231
+    },
+    {
+      "month": 8,
+      "slot": 7,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 9,
+      "slot": 8,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 252,
+      "originalActionIndex": 238
+    },
+    {
+      "month": 10,
+      "slot": 9,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_01",
+      "sourceIndex": 292,
+      "originalActionIndex": 276
+    },
+    {
+      "month": 11,
+      "slot": 10,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 296,
+      "originalActionIndex": 278
+    },
+    {
+      "month": 12,
+      "slot": 11,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 13,
+      "slot": 12,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 302,
+      "originalActionIndex": 282
+    },
+    {
+      "month": 14,
+      "slot": 13,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 306,
+      "originalActionIndex": 284
+    },
+    {
+      "month": 15,
+      "slot": 14,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_01",
+      "sourceIndex": 310,
+      "originalActionIndex": 286
+    },
+    {
+      "month": 16,
+      "slot": 15,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 17,
+      "slot": 16,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 319,
+      "originalActionIndex": 293
+    },
+    {
+      "month": 18,
+      "slot": 17,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 323,
+      "originalActionIndex": 295
+    },
+    {
+      "month": 19,
+      "slot": 18,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 572,
+      "originalActionIndex": 542
+    },
+    {
+      "month": 20,
+      "slot": 19,
+      "generated": true,
+      "existing": true,
+      "originalIndex": 835
+    },
+    {
+      "month": 21,
+      "slot": 20,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_01",
+      "sourceIndex": 1891,
+      "originalActionIndex": 1857
+    },
+    {
+      "month": 22,
+      "slot": 21,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 1894,
+      "originalActionIndex": 1857
+    },
+    {
+      "month": 23,
+      "slot": 22,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 1897,
+      "originalActionIndex": 1857
+    },
+    {
+      "month": 24,
+      "slot": 23,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 25,
+      "slot": 24,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 2011,
+      "originalActionIndex": 1968
+    },
+    {
+      "month": 26,
+      "slot": 25,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_01",
+      "sourceIndex": 2014,
+      "originalActionIndex": 1968
+    },
+    {
+      "month": 27,
+      "slot": 26,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_D",
+      "sourceIndex": 2017,
+      "originalActionIndex": 1968
+    },
+    {
+      "month": 28,
+      "slot": 27,
+      "generated": false,
+      "reason": "conditional failed draw"
+    },
+    {
+      "month": 29,
+      "slot": 28,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_M",
+      "sourceIndex": 2021,
+      "originalActionIndex": 1968
+    },
+    {
+      "month": 30,
+      "slot": 29,
+      "generated": true,
+      "existing": false,
+      "choice": "STR_CREDIT_CHIP_00",
+      "sourceIndex": 2024,
+      "originalActionIndex": 1968
+    }
+  ],
+  "skipped": [],
+  "receipts": [
+    {
+      "month": 1,
+      "eventIndex": 160,
+      "receiptIndex": 161,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 160,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 2,
+      "eventIndex": 169,
+      "receiptIndex": 170,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 169,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:2",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 3,
+      "eventIndex": 190,
+      "receiptIndex": 191,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 190,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:3",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    },
+    {
+      "month": 5,
+      "eventIndex": 229,
+      "receiptIndex": 230,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 229,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:4",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "choice": "STR_CREDIT_CHIP_01",
+      "blessings": 1,
+      "duplicateRejected": true
+    },
+    {
+      "month": 6,
+      "eventIndex": 234,
+      "receiptIndex": 235,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 234,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:5",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 7,
+      "eventIndex": 243,
+      "receiptIndex": 244,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 243,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:6",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 9,
+      "eventIndex": 252,
+      "receiptIndex": 253,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 252,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:7",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    },
+    {
+      "month": 10,
+      "eventIndex": 292,
+      "receiptIndex": 293,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 292,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:8",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "choice": "STR_CREDIT_CHIP_01",
+      "blessings": 1,
+      "duplicateRejected": true
+    },
+    {
+      "month": 11,
+      "eventIndex": 296,
+      "receiptIndex": 297,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 296,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:9",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 13,
+      "eventIndex": 302,
+      "receiptIndex": 303,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 302,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:10",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 14,
+      "eventIndex": 306,
+      "receiptIndex": 307,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 306,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:11",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    },
+    {
+      "month": 15,
+      "eventIndex": 310,
+      "receiptIndex": 311,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 310,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:12",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "choice": "STR_CREDIT_CHIP_01",
+      "blessings": 1,
+      "duplicateRejected": true
+    },
+    {
+      "month": 17,
+      "eventIndex": 319,
+      "receiptIndex": 320,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 319,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:13",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 18,
+      "eventIndex": 323,
+      "receiptIndex": 324,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 323,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:14",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 19,
+      "eventIndex": 572,
+      "receiptIndex": 573,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 572,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:15",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    },
+    {
+      "month": 20,
+      "eventIndex": 867,
+      "receiptIndex": 868,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 867,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:16",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 21,
+      "eventIndex": 1891,
+      "receiptIndex": 1892,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1891,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:17",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "choice": "STR_CREDIT_CHIP_01",
+      "blessings": 1,
+      "duplicateRejected": true
+    },
+    {
+      "month": 22,
+      "eventIndex": 1894,
+      "receiptIndex": 1895,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1894,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:18",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 23,
+      "eventIndex": 1897,
+      "receiptIndex": 1898,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1897,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:19",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 25,
+      "eventIndex": 2011,
+      "receiptIndex": 2012,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2011,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:20",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    },
+    {
+      "month": 26,
+      "eventIndex": 2014,
+      "receiptIndex": 2015,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2014,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:21",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      },
+      "choice": "STR_CREDIT_CHIP_01",
+      "blessings": 1,
+      "duplicateRejected": true
+    },
+    {
+      "month": 27,
+      "eventIndex": 2017,
+      "receiptIndex": 2018,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2017,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:22",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      "choice": "STR_CREDIT_CHIP_D",
+      "blessings": 5,
+      "duplicateRejected": true
+    },
+    {
+      "month": 29,
+      "eventIndex": 2021,
+      "receiptIndex": 2022,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2021,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:23",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      "choice": "STR_CREDIT_CHIP_M",
+      "blessings": 3,
+      "duplicateRejected": true
+    },
+    {
+      "month": 30,
+      "eventIndex": 2024,
+      "receiptIndex": 2025,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2024,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:24",
+        "assumeDelivery": true
+      },
+      "items": {
+        "STR_APPLE": 1,
+        "STR_MUTANT_MEAT": 1,
+        "STR_MUTANT_FISH": 1,
+        "STR_SHROOM_RED": 6,
+        "STR_SHROOM_WHITE": 6,
+        "STR_SHROOM_BROWN": 6,
+        "STR_LEEK_SACK": 4,
+        "STR_UBER_WHEAT_SACK": 4,
+        "STR_CABBAGE_SACK": 4,
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      "choice": "STR_CREDIT_CHIP_00",
+      "blessings": 2,
+      "duplicateRejected": true
+    }
+  ],
+  "calendarImprovementMonths": 27,
+  "scenario": {
+    "monthlyOdds": 0.75,
+    "deliveryTimerRangeMinutes": [
+      1000,
+      4000
+    ],
+    "conditionalDeliveryWithinMonth": true,
+    "actualRngCertified": false,
+    "deliveryTimerCertified": false,
+    "remainingFixedProjectionGap": true,
+    "oldCampaignNotFullyCalendarCertified": true,
+    "actualGameCertified": false
+  },
+  "log": [
+    {
+      "tag": "new monthly conditional event",
+      "index": 160,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 1,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 161,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 160,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES",
+        "assumeDelivery": true
+      },
+      "month": 1,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 169,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 2,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 170,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 169,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:2",
+        "assumeDelivery": true
+      },
+      "month": 2,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 189,
+      "step": {
+        "type": "advanceMonth",
+        "month": 3
+      },
+      "month": 3,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 190,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 3,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 191,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 190,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:3",
+        "assumeDelivery": true
+      },
+      "month": 3,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 229,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 5,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 230,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 229,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:4",
+        "assumeDelivery": true
+      },
+      "month": 5,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 234,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 6,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 235,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 234,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:5",
+        "assumeDelivery": true
+      },
+      "month": 6,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 243,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 7,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 244,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 243,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:6",
+        "assumeDelivery": true
+      },
+      "month": 7,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 252,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 9,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 253,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 252,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:7",
+        "assumeDelivery": true
+      },
+      "month": 9,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 292,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 10,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 293,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 292,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:8",
+        "assumeDelivery": true
+      },
+      "month": 10,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 296,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 11,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 297,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 296,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:9",
+        "assumeDelivery": true
+      },
+      "month": 11,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 302,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 13,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 303,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 302,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:10",
+        "assumeDelivery": true
+      },
+      "month": 13,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 306,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 14,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 307,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 306,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:11",
+        "assumeDelivery": true
+      },
+      "month": 14,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 310,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 15,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 311,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 310,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:12",
+        "assumeDelivery": true
+      },
+      "month": 15,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 319,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 17,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 320,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 319,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:13",
+        "assumeDelivery": true
+      },
+      "month": 17,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 323,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 18,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 324,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 323,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:14",
+        "assumeDelivery": true
+      },
+      "month": 18,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 571,
+      "step": {
+        "type": "advanceMonth",
+        "month": 19
+      },
+      "month": 19,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 572,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 19,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 573,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 572,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:15",
+        "assumeDelivery": true
+      },
+      "month": 19,
+      "added": []
+    },
+    {
+      "tag": "original unclaimed receipt",
+      "index": 868,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 867,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:16",
+        "assumeDelivery": true
+      },
+      "month": 20,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 1890,
+      "step": {
+        "type": "advanceMonth",
+        "month": 21
+      },
+      "month": 21,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 1891,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 21,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 1892,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1891,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:17",
+        "assumeDelivery": true
+      },
+      "month": 21,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 1893,
+      "step": {
+        "type": "advanceMonth",
+        "month": 22
+      },
+      "month": 22,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 1894,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 22,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 1895,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1894,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:18",
+        "assumeDelivery": true
+      },
+      "month": 22,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 1896,
+      "step": {
+        "type": "advanceMonth",
+        "month": 23
+      },
+      "month": 23,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 1897,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 23,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 1898,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 1897,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:19",
+        "assumeDelivery": true
+      },
+      "month": 23,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 2010,
+      "step": {
+        "type": "advanceMonth",
+        "month": 25
+      },
+      "month": 25,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 2011,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 25,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 2012,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2011,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:20",
+        "assumeDelivery": true
+      },
+      "month": 25,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 2013,
+      "step": {
+        "type": "advanceMonth",
+        "month": 26
+      },
+      "month": 26,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 2014,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 26,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 2015,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2014,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_01",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:21",
+        "assumeDelivery": true
+      },
+      "month": 26,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 2016,
+      "step": {
+        "type": "advanceMonth",
+        "month": 27
+      },
+      "month": 27,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 2017,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 27,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 2018,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2017,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_D",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:22",
+        "assumeDelivery": true
+      },
+      "month": 27,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 2019,
+      "step": {
+        "type": "advanceMonth",
+        "month": 28
+      },
+      "month": 28,
+      "added": []
+    },
+    {
+      "tag": "split eligible inherited month jump",
+      "index": 2020,
+      "step": {
+        "type": "advanceMonth",
+        "month": 29
+      },
+      "month": 29,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 2021,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 29,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 2022,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2021,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_M",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:23",
+        "assumeDelivery": true
+      },
+      "month": 29,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional event",
+      "index": 2024,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SACRIFICES",
+        "script": "STR_SACRIFICES",
+        "assumeOutcome": true
+      },
+      "month": 30,
+      "added": []
+    },
+    {
+      "tag": "new monthly conditional delivery",
+      "index": 2025,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SACRIFICES",
+        "sourceIndex": 2024,
+        "script": "STR_SACRIFICES",
+        "randomItem": "STR_CREDIT_CHIP_00",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_SACRIFICES:run:24",
+        "assumeDelivery": true
+      },
+      "month": 30,
+      "added": []
+    },
+    {
+      "tag": "offering manufacture",
+      "index": 2194,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "count": 1
+      },
+      "month": 30,
+      "added": []
+    },
+    {
+      "tag": "offering research",
+      "index": 2195,
+      "step": {
+        "type": "research",
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+      },
+      "month": 30,
+      "added": [
+        "STR_OFFERING_TO_PURPLE_BLOOM"
+      ]
+    }
+  ],
+  "productionChanged": false
+}
