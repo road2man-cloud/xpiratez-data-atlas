@@ -1,0 +1,41 @@
+name: Validate separate ALT4 conditional candidate registry (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-alt4-candidate-registry.mjs'
+      - '.github/workflows/validate-a-0003-alt4-candidate-registry.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-alt4-candidate-registry
+  cancel-in-progress: false
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify matrix artifact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16002053942/zip" > "$RUNNER_TEMP/matrix.zip"
+          echo "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4  $RUNNER_TEMP/matrix.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/matrix.zip" -d "$RUNNER_TEMP/matrix"
+      - name: Run prior admission-boundary regression
+        run: node tools/test-parallel-XPZ-A-0003-alt4-admission-boundary.mjs
+      - name: Project separate candidate identities and final research status
+        run: node tools/test-parallel-XPZ-A-0003-alt4-candidate-registry.mjs "$RUNNER_TEMP/matrix" "$RUNNER_TEMP/alt4-candidate-registry.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-conditional-candidate-registry
+          path: ${{ runner.temp }}/alt4-candidate-registry.json
+          if-no-files-found: warn
