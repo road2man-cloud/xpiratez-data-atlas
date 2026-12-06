@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 26,
+  "revision": 27,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -69,7 +69,7 @@
       "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants.",
       "pr": 172,
       "draft": true,
-      "next": "Restore only source-bound red item-only event script routes in existing db-runtime.js; verify both fixed co-products and exact source identity, execute existing focused Node diagnostic and full immutable 2110-action prefix replay with explicit month advances and actual receipt numbering. Target offering manufacture and downstream ALT4 blockers. No fabricated grants, no gray repair until missing coproduct resolved, no production dispatch. Coordinate with A before integration. Rebase diagnostic prison suffix from old 2108 prefix; check current inventory and provenance before full replay. Existing 4-action diagnostic is not production.",
+      "next": "Red projection source already implemented in worker db-runtime.js (blob ddb120b0c7def5a639116e9c085799013ae7a819); A isolated function checks 9/9 pass. Do not repeat implementation. Run actual module graph and full immutable 2110-action replay, regenerate receipt sourceIndex from actual new history (old red first receipt index 2109 belongs to old 2108 prefix), verify both co-products and downstream gates. Prison suffix likewise requires rebase and full replay. No production dispatch or gray repair.",
       "evidence": "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-7.md",
       "latestEvidence": {
         "head": "5487d8ec6eb5874f26287aa8ad6efd7a1e8bedbd",
@@ -96,7 +96,7 @@
       "draft": true,
       "verificationRun": 47401325720,
       "verificationStatus": "failure (prior handoff; cause not verified)",
-      "next": "Historical successful-path test passed; do not repeat. Reconcile current 2110 checkpoint and latest seed changes, resolve PR conflict and verify integration against current source without duplicate production. Prioritize mandatory gates.",
+      "next": "Main engine blob 1cd4b19942f12500b2e052fcea279f6c9a8e9134 remains unchanged; PR 170 mergeable, worker blob 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7. Verify latest seed and checkpoint integration, no repeat historical benchmark; prioritize mandatory gates.",
       "latestEvidence": {
         "matchedRun": 47567404625,
         "physicalRun": 47572397701,
@@ -190,7 +190,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Current main ALT4 2110 actions / 1416 discoveries; verify B red/prison routes against new prefix, C integration compatibility with changed seed/checkpoint, and D mandatory gates. Preserve draft PR 175 and publication hold; no duplicate CI. Recover archive already complete.",
+      "next": "Integrate only after B full current-prefix replay and C latest seed compatibility. PR 175 remains conflicting, publication hold retained; do not repeat archive recovery. Red isolated source validation passed 9/9, not full runtime. D independent mandatory gates remain pending.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -964,6 +964,13 @@
       "attempt": 1,
       "evidenceRef": "main direct blob a2b534fcefcae84626c7fd4eda1c73944af75ff1; run 47579149730",
       "reason": "All 2108 prior actions exactly match main prefix, +2 stored actions/+2 stored research, no fresh replay. C successful-path logs verified, two matched positives and one unresolved, no new production. B prison diagnostic 4 steps/4 research not full replay. Updated worker instructions to 2110."
+    },
+    {
+      "event": "red-runtime-source-independent-guard-check",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "evidenceRef": "PR 172 db-runtime.js blob ddb120b0c7def5a639116e9c085799013ae7a819; PR 170; main ledger rev26",
+      "reason": "Executed exact extracted red restoration function on synthetic fixtures: 9/9 (six routes, idempotence, wrong version/hash, missing gate, wrong count, missing coproduct, research award, wrong script); all seven rejected inputs unchanged. Full module graph, current prefix replay and production not executed. Both B/C mergeable, A/D conflicting. Old red suffix receipt sourceIndex 2109 must be regenerated against current prefix."
     }
   ]
 }
