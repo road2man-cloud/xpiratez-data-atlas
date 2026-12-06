@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 27,
+  "revision": 30,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -69,15 +69,20 @@
       "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants.",
       "pr": 172,
       "draft": true,
-      "next": "Red projection source already implemented in worker db-runtime.js (blob ddb120b0c7def5a639116e9c085799013ae7a819); A isolated function checks 9/9 pass. Do not repeat implementation. Run actual module graph and full immutable 2110-action replay, regenerate receipt sourceIndex from actual new history (old red first receipt index 2109 belongs to old 2108 prefix), verify both co-products and downstream gates. Prison suffix likewise requires rebase and full replay. No production dispatch or gray repair.",
+      "next": "Full prefix and combined prison/red conditional suffix already replayed; do not repeat unless source changes. Trace GDX_190_PREQ and remaining supply blockers, coordinate D mandatory gates; preserve month30 alternative before month44 progression. A owns integration/admission.",
       "evidence": "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-7.md",
       "latestEvidence": {
-        "head": "5487d8ec6eb5874f26287aa8ad6efd7a1e8bedbd",
+        "head": "66687faa5a0a5c161ac630b7976c689391994487",
         "prisonSuffixBlob": "11633604f1e9ecd1a5a30cf58ceecf387312d790",
         "diagnosticAddedActions": 4,
         "diagnosticAddedResearch": 4,
-        "fullPrefixReplayed": false,
-        "productionChanged": false
+        "fullPrefixReplayed": true,
+        "productionChanged": false,
+        "prefixActions": 2110,
+        "candidateActions": 2158,
+        "candidateResearch": 1421,
+        "evidenceBlob": "6514e3a31da29938556310bc9bb2389057884212",
+        "actualGameCertified": false
       }
     },
     {
@@ -190,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Integrate only after B full current-prefix replay and C latest seed compatibility. PR 175 remains conflicting, publication hold retained; do not repeat archive recovery. Red isolated source validation passed 9/9, not full runtime. D independent mandatory gates remain pending.",
+      "next": "A CI 47599261208 completed all steps successfully. B full 2110 prefix and conditional 2158 suffix evidence independently audited for structural consistency 8/8; current main checkpoint blob matches. Do not replay unchanged prefix. Next reconcile A draft mergeability and B/C exact module compatibility; compare separate TEC051 2114 candidate before advancing calendar or combining. No admission/publication until actual mission and RNG assumptions and mandatory gates resolved.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -741,6 +746,17 @@
           "sourceCommit": "15fd50823aa99ba0cf497ad0e0838e90695d1435",
           "note": "Directly compared all original action objects; extension replay fields read from stored source, not newly executed. Preserve 2108 artifact as historical."
         }
+      },
+      "latestIntegrationReview": {
+        "runId": 47599261208,
+        "jobId": 145923448178,
+        "conclusion": "success",
+        "candidateBlob": "6514e3a31da29938556310bc9bb2389057884212",
+        "checkpointBlob": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+        "structuralChecksPassed": 8,
+        "structuralChecksTotal": 8,
+        "independentEngineReplay": false,
+        "publication": false
       }
     },
     {
@@ -971,6 +987,28 @@
       "taskId": "XPZ-A-0003",
       "evidenceRef": "PR 172 db-runtime.js blob ddb120b0c7def5a639116e9c085799013ae7a819; PR 170; main ledger rev26",
       "reason": "Executed exact extracted red restoration function on synthetic fixtures: 9/9 (six routes, idempotence, wrong version/hash, missing gate, wrong count, missing coproduct, research award, wrong script); all seven rejected inputs unchanged. Full module graph, current prefix replay and production not executed. Both B/C mergeable, A/D conflicting. Old red suffix receipt sourceIndex 2109 must be regenerated against current prefix."
+    },
+    {
+      "event": "a-draft-main-checkpoint-sync",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "20e2eef844bfe93fde567cc867d083821c22bccd",
+      "evidenceRef": "PR 175; base main 3ab2ebb720f538433ae38fb751d2af2b2f910249; old A 481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+      "reason": "Created two-parent merge in A draft only, verified exact three main blob replacements and preserved 46 A file diff signatures before lease-protected branch update. PR head readback successful, mergeable false still reported, no new CI observed. B c995c18 updates real regression test, do not duplicate. No production, main integration or deployment."
+    },
+    {
+      "event": "alt4-existing-receipt-reference-audit",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "evidenceRef": "main ALT4 blob a2b534fcefcae84626c7fd4eda1c73944af75ff1; item-reward-replay.mjs 89361edd2fcedf1627da473719b6e9f06b3902dd; CI 47599261208,47598205239,47579155719",
+      "reason": "Executed extracted exact primaryResearchSources and structural reference checks across all 2110 stored actions and history. 322 unique receipts, 313 event and 9 research, 113 random assumptions, zero errors and history mismatches. Month30 stock blessings1 complaint1, zero red occurrences. Same suffix order first event index 2111, derive from accepted history. C 4513 replays passed before js-yaml missing; A corrected workflow already exists; active CI not repeated. No fresh replay, new research, publication."
+    },
+    {
+      "event": "a-integration-ci-pass-b-2158-evidence-review",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "evidenceRef": "47599261208; B evidence blob 6514e3a31da29938556310bc9bb2389057884212",
+      "reason": "All A CI steps successful; independently executed eight consistency checks on B evidence, including zero-based receipt source references, unique keys, action/research deltas and month sequence; main checkpoint blob unchanged. B full replay reported in saved evidence, not independently re-executed. Separate TEC051 conditional candidate not combined. Mission recovery externalInputs and event outcome assumptions prevent original game certification. No engine edits, production or publication."
     }
   ]
 }
