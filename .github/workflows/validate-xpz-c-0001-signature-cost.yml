@@ -1,0 +1,70 @@
+# Isolated physical planner replacement cost; no production or publication.
+name: Validate XPZ-C-0001 signature replacement cost
+on:
+  push:
+    branches: [worker/c-0001]
+    paths: [.github/workflows/validate-xpz-c-0001-signature-cost.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xpz-c-0001-signature-cost
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/worker/c-0001'
+    runs-on: ubuntu-latest
+    # One genuine warmup plus four samples x 900s, setup and artifact margin.
+    timeout-minutes: 95
+    env:
+      MAIN_SHA: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
+      ATLAS_PRODUCTION_SOURCE: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
+      C_SHA: cc21764537e6e46f27bf8401e2b70c0364d79ca1
+      PLANNER: public/soldiers/modern/logical-research-route.js
+      OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
+      NEW_BLOB: 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
+      HARNESS_BLOB: ec4e6170db7444ea2008015060c8a4379d9ca1f0
+      WORKFLOW_BLOB: 89c1bd6a47f9185f9a7d83590fb6144cc28ef690
+      CHECKPOINT_BLOB: e8d7bf731baca63dcb54f453c5fab15726784efd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify pinned inputs
+        id: prepare
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/xpz-c-results"
+          exec > >(tee "$RUNNER_TEMP/xpz-c-results/prepare.log") 2>&1
+          git fetch --no-tags --depth=1 origin "$C_SHA"
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          test "$(git hash-object "$PLANNER")" = "$OLD_BLOB"
+          test "$(git rev-parse "$C_SHA:$PLANNER")" = "$NEW_BLOB"
+          test "$(git hash-object .github/workflows/produce-soldier-chronology.yml)" = "$WORKFLOW_BLOB"
+          test "$(git hash-object public/data/soldier-career-normalized-v1-direct.js)" = "$CHECKPOINT_BLOB"
+          git show "$C_SHA:tools/test-parallel-XPZ-C-0001-alt4-signature-cost.mjs" > "$RUNNER_TEMP/xpz-c-ab.mjs"
+          test "$(git hash-object "$RUNNER_TEMP/xpz-c-ab.mjs")" = "$HARNESS_BLOB"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          node --version
+          node --check "$RUNNER_TEMP/xpz-c-ab.mjs"
+      - name: Measure physical replacement with identical optimized module
+        if: steps.prepare.outcome == 'success'
+        timeout-minutes: 80
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XPZ_AB_LOG_DIR="$RUNNER_TEMP/xpz-c-results/samples"
+          node "$RUNNER_TEMP/xpz-c-ab.mjs" "$MAIN_SHA" 2108 4 2 2>&1 | tee "$RUNNER_TEMP/xpz-c-results/signature-cost.log"
+      - name: Preserve verification logs, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xpz-c-0001-signature-cost-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/xpz-c-results/
+          if-no-files-found: warn

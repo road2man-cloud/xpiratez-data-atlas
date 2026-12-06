@@ -289,6 +289,19 @@ function rankResearchChoices(values,key,bias,identify=x=>x){
  return at>0?[values[at],...values.slice(0,at),...values.slice(at+1)]:values;
 }
 
+// Scores are valid only during one synchronous sort: no append, undo or
+// visiting-stack change can occur between comparisons. Do not reuse them
+// across campaign states, dependency stacks or retry passes.
+export function rankResearchCandidatesByCost(values,cost,tieCost=null){
+ const scores=new Map(),ties=new Map();
+ const read=(memo,fn,value)=>{
+  if(!memo.has(value))memo.set(value,fn(value));
+  return memo.get(value);
+ };
+ return values.sort((a,b)=>read(scores,cost,a)-read(scores,cost,b)||
+  (tieCost?read(ties,tieCost,a)-read(ties,tieCost,b):0));
+}
+
 // V15: remember only deterministic action rejections, not failed research
 // searches. The full ordered replay prefix includes reward receipts, campaign
 // choices, stock and free-draw history. Scope the memo to one forward session.
@@ -300,6 +313,10 @@ export function createResearchActionFailureMemo(limit=256){
   (typeof reason==='string'&&reason.startsWith('연구 표본 소모 부족: '));
  return {
   run(session,step){
+   // Canonical forward actionCount is O(1); history() copies the entire
+   // ledger. Above the existing memo cap no key can be stored or hit.
+   if(typeof session.actionCount==='function'&&session.actionCount()>128)
+    return {result:session.append(step),cached:false};
    const history=session.history();
    // A conservative cap bounds both memory and serialization overhead.
    const key=history.length<=128?JSON.stringify([history.map(h=>h.step),step]):null;
@@ -850,10 +867,11 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    let progress=false;
    for(const id of missing){
     if(negativeVisiting.has(id))continue;
-    const sources=[...new Set((reverse.get(id)||[]).filter(x=>x.kind==='disable').map(x=>x.source))]
-     .filter(src=>rules[src]&&!active(src)&&!visiting.has(src)&&!permanentlyClosed(src)&&
-      !arr(rules[src].disables).some(k=>required.includes(k)||laterGoals.has(k)&&active(k)||demand.has(k)&&active(k)))
-     .sort((a,b)=>supplyGateCost(a)-supplyGateCost(b)||closurePenalty(a)-closurePenalty(b));
+    const sources=rankResearchCandidatesByCost(
+     [...new Set((reverse.get(id)||[]).filter(x=>x.kind==='disable').map(x=>x.source))]
+      .filter(src=>rules[src]&&!active(src)&&!visiting.has(src)&&!permanentlyClosed(src)&&
+       !arr(rules[src].disables).some(k=>required.includes(k)||laterGoals.has(k)&&active(k)||demand.has(k)&&active(k))),
+     supplyGateCost,closurePenalty);
     const key=choiceKey('script-negative',id,script.script||'');
     negativeVisiting.add(id);
     try{
@@ -1223,9 +1241,8 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
         m.source!==source&&!visiting.has(m.source)&&!permanentlyClosed(m.source)&&
         (!m.guard||m.guard!==source&&!permanentlyClosed(m.guard)&&(!visiting.has(m.guard)||active(m.guard))));
        const parentKey=m=>JSON.stringify([m.kind,m.source,m.guard??null]);
-       const distinct=[...new Map(parents.map(m=>[parentKey(m),m])).values()]
-        .sort((a,b)=>supplyGateCost(a.source)+supplyGateCost(a.guard??a.source)*(a.guard?1:0)-
-         supplyGateCost(b.source)-supplyGateCost(b.guard??b.source)*(b.guard?1:0));
+       const distinct=rankResearchCandidatesByCost([...new Map(parents.map(m=>[parentKey(m),m])).values()],
+        m=>supplyGateCost(m.source)+(m.guard?supplyGateCost(m.guard):0));
        const key=choiceKey('specimen-primary-free',item,source),alternatives=distinct.map(parentKey);
        for(const m of rankResearchChoices(distinct,key,choiceBias,parentKey).slice(0,maxMethods)){
         rollback(mark);if(!visitSupply())break;
@@ -1964,7 +1981,7 @@ function produceLogicalResearchRoutePass(target,data,{seedPack=RESEARCH_SEED_PAC
    const key=JSON.stringify(method);if(!distinct.has(key))distinct.set(key,method);
   }
   if(!distinct.size&&blocked.size)record('현 캠페인에서 복구 불가능한 선행 연구: '+[...blocked].sort().join(' / '));
-  return [...distinct.values()].sort((a,b)=>score(a)-score(b));
+  return rankResearchCandidatesByCost([...distinct.values()],score);
  }
  // The live explorer and target search consume the same laboratory candidates.
  // A real completion can requeue a discovered zero-cost protected unlocker.
