@@ -10,7 +10,7 @@ import {availableItemRewards,applyItemReward} from '../public/research-v2/forwar
 import {verifyCampaignSequence} from '../public/soldiers/modern/campaign-proof.js';
 function exactBlob(path,sha){const b=fs.readFileSync(new URL(path,import.meta.url));const actual=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(actual!==sha)throw Error('source blob changed: '+path+' '+actual);return b;}
 const data=JSON.parse(exactBlob('../public/data/soldiers-modern-index.json','270fd95ec03e1c8b64d6d538173afec6f86fb1ed'));
-const row=JSON.parse(gunzipSync(exactBlob('../public/data/event-chunks/7.json.gz','b658f81696fba71f6b675a9260ef33dcaf8c2b18')))).details.STR_RED_WANDERING_MONSTERS;
+const row=JSON.parse(gunzipSync(exactBlob('../public/data/event-chunks/7.json.gz','b658f81696fba71f6b675a9260ef33dcaf8c2b18'))).details.STR_RED_WANDERING_MONSTERS;
 function verifyRedSupply(data,row,api,clone){
  const {itemOnlyEventIndex,applyItemOnlyEvent,availableItemRewards,applyItemReward,eventScriptVerdict,verifyCampaignSequence}=api;
  const eq=(a,b,msg)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(msg+': '+JSON.stringify(a)+' != '+JSON.stringify(b))};
