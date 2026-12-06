@@ -1,0 +1,86 @@
+name: Validate ALT4 TEC051 before red calendar extension (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths: ['.github/workflows/validate-a-0003-tec051-join.yml']
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-tec051-join
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify combined source pins and restore immutable test evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:public/db-runtime.js)" = ddb120b0c7def5a639116e9c085799013ae7a819
+          test "$(git rev-parse HEAD:public/soldiers/modern/specimen-supply.js)" = 09d50354f298399314a1948975908f3ba3ba3820
+          test "$(git rev-parse HEAD:public/soldiers/modern/logical-research-route.js)" = 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
+          test "$(git rev-parse HEAD:public/data/soldier-career-normalized-v1-direct.js)" = a2b534fcefcae84626c7fd4eda1c73944af75ff1
+          git fetch origin 66687faa5a0a5c161ac630b7976c689391994487 ac371f96c3a029418238743543f8e784e8afea57
+          test "$(git rev-parse 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs)" = 3ed677dd6dfd1a504478baf8854faf490dd5fd56
+          test "$(git rev-parse 66687faa5a0a5c161ac630b7976c689391994487:docs/parallel-development/evidence/B/XPZ-B-0001-2110-prefix-2158-extension.json)" = 6514e3a31da29938556310bc9bb2389057884212
+          test "$(git rev-parse ac371f96c3a029418238743543f8e784e8afea57:tools/test-parallel-XPZ-C-0001.mjs)" = aae68f293475156fb95da5059ce065160de41d31
+          git show 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs > tools/test-parallel-XPZ-B-0001-current-prefix.mjs
+          git show 66687faa5a0a5c161ac630b7976c689391994487:docs/parallel-development/evidence/B/XPZ-B-0001-2110-prefix-2158-extension.json > "$RUNNER_TEMP/expected.json"
+          git show ac371f96c3a029418238743543f8e784e8afea57:tools/test-parallel-XPZ-C-0001.mjs > tools/test-parallel-XPZ-C-0001.mjs
+      - name: Insert only the four verified TEC event candidates before prison and red
+        shell: bash
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='tools/test-parallel-XPZ-B-0001-current-prefix.mjs';
+          const code=fs.readFileSync(p,'utf8');
+          const steps=[
+            {type:'eventResearch',event:'STR_WASTELAND_SORCERESS',script:'STR_WASTELAND_SORCERESS_ACCEL',research:'STR_WASTELAND_SORCERESS',assumeOutcome:true},
+            {type:'eventResearch',event:'STR_TEC_EVENT_FIRST_CONTACT',script:'STR_TEC_EVENT_FIRST_CONTACT',research:'STR_PINUP_128',assumeOutcome:true},
+            {type:'eventResearch',event:'STR_TEC_EVENT_SECOND_CONTACT',script:'STR_TEC_EVENT_FIRST_CONTACT',research:'STR_TEC_036',assumeOutcome:true},
+            {type:'eventResearch',event:'STR_ALERT_COMMS_DISRUPTION',script:'STR_ALERT_COMMS_DISRUPTION',research:'STR_TEC_051',assumeOutcome:true}
+          ];
+          const marker='const prison=[';
+          assert.equal(code.split(marker).length,2);
+          const insert='assert.deepEqual(stateDiff,[]); assert.deepEqual(soldierDiff,[]);\nconst tecSteps='+JSON.stringify(steps)+';\nfor(const step of tecSteps){if(!append(step))throw Error("TEC join failed: "+JSON.stringify(failures));}\nassert.equal(s.actionCount(),2114);assert.equal(s.current().researched.size,1420);assert.equal(s.current().month,30);\nfor(const id of ["STR_TEC_042","STR_TEC_081"])assert.equal(s.current().researched.has(id),false,id);\n';
+          fs.writeFileSync(p,code.replace(marker,insert+marker));
+          NODE
+      - name: Replay new combined path with dynamically derived receipts
+        run: node tools/test-parallel-XPZ-B-0001-current-prefix.mjs "$RUNNER_TEMP/actual.json"
+      - name: Verify prior suffix unchanged except shifted receipt references and four added studies
+        shell: bash
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=n=>JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+n+'.json','utf8'));
+          const old=read('expected'),a=read('actual');
+          assert.deepEqual(a.prefix,old.prefix);
+          assert.equal(a.result.actions,2162);
+          assert.equal(a.result.final.research,1425);
+          assert.equal(a.result.final.month,44);
+          assert.deepEqual(a.result.lostResearch,[]);
+          assert.deepEqual(a.result.failures,[]);
+          assert.equal(a.red.duplicateRejected,14);
+          const shift=x=>x.type==='collectItemReward'?{...x,sourceIndex:x.sourceIndex+4}:x;
+          assert.deepEqual(a.suffix.slice(4),old.suffix.map(shift));
+          assert.deepEqual(a.red.receipts,old.red.receipts.map(x=>({...x,sourceIndex:x.sourceIndex+4})));
+          assert.deepEqual(a.result.addedResearch,[...old.result.addedResearch,'STR_WASTELAND_SORCERESS','STR_PINUP_128','STR_TEC_036','STR_TEC_051'].sort());
+          assert.equal(a.result.actualGameCertified,false);
+          assert.equal(a.result.productionChanged,false);
+          console.log('PASS conditional TEC051 join 2162/1425; no mission victory or game certification');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-tec051-join-evidence
+          path: ${{ runner.temp }}/actual.json
+          if-no-files-found: warn
