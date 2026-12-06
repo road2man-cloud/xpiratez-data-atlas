@@ -1,0 +1,7 @@
+# ALT4 difficulty 1–4: trophy supply audit
+
+Ledger revision 34 read from main; preserve 2158/1421 difficulty-0 candidate, do not repeat TEC051 join. Static data audit only, no engine replay or publication.
+
+Research index blob `3469de6013a0e8ae963889fbbe83be84de4b6a5e` and modern soldier index blob `270fd95ec03e1c8b64d6d538173afec6f86fb1ed` were directly read. All five basic trophy research entries cost 1, needItem=true and unlock STR_ANY_BASIC_TROPHY_UNLOCKED. Gambler gives 500 points; four targets give 25 each. Gambler prerequisite has 11 dependencies. For each of STR_TROPHY_TARGET_150_JACK, STR_TROPHY_TARGET_200_JACK, STR_TROPHY_TARGET_50_MUTANT_ALLIANCE, STR_TROPHY_TARGET_75_MUTANT_ALLIANCE, itemSupply has generalRequires=[STR_UNAVAILABLE], buyCost=0 and empty manufacture/randomManufacture/researchGrants/eventGrants/mapLoot sources. Therefore do not inject any of these items based on the research unlock alone. Their DA manufacture consumes the trophy and yields faction credits, not the reverse. Missing supply metadata is not proof of in-game impossibility.
+
+Next: inspect original mission/faction reward definitions or source-backed reward catalog for these targets; if no earlier legitimate source is established, retain Gambler and replan from before action 508, moving cloak consumers to after valid rank04 and regenerating receipts. Replay and compare all research losses/gains before admission. No rule relaxation. B owns GDX, C planner, D independent validation. No production change.
