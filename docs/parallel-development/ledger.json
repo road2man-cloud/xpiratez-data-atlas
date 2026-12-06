@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 8,
+  "revision": 27,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -57,15 +57,28 @@
     {
       "id": "XPZ-B-0001",
       "worker": "B",
-      "status": "assigned",
+      "status": "in_progress",
       "attempt": 1,
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "branch": "worker/b-0001",
       "scope": [
-        "public/soldiers/modern/specimen-supply.js"
+        "public/soldiers/modern/specimen-supply.js",
+        "public/soldiers/modern/db-runtime.js"
       ],
       "goal": "Audit shared specimen/mission acquisition root blockers; implement only source-bound fixes and focused regression tests in worker-owned paths.",
-      "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants."
+      "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants.",
+      "pr": 172,
+      "draft": true,
+      "next": "Red projection source already implemented in worker db-runtime.js (blob ddb120b0c7def5a639116e9c085799013ae7a819); A isolated function checks 9/9 pass. Do not repeat implementation. Run actual module graph and full immutable 2110-action replay, regenerate receipt sourceIndex from actual new history (old red first receipt index 2109 belongs to old 2108 prefix), verify both co-products and downstream gates. Prison suffix likewise requires rebase and full replay. No production dispatch or gray repair.",
+      "evidence": "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-7.md",
+      "latestEvidence": {
+        "head": "5487d8ec6eb5874f26287aa8ad6efd7a1e8bedbd",
+        "prisonSuffixBlob": "11633604f1e9ecd1a5a30cf58ceecf387312d790",
+        "diagnosticAddedActions": 4,
+        "diagnosticAddedResearch": 4,
+        "fullPrefixReplayed": false,
+        "productionChanged": false
+      }
     },
     {
       "id": "XPZ-C-0001",
@@ -83,7 +96,33 @@
       "draft": true,
       "verificationRun": 47401325720,
       "verificationStatus": "failure (prior handoff; cause not verified)",
-      "next": "Inspect failure and verify equivalent replay before merge."
+      "next": "Main engine blob 1cd4b19942f12500b2e052fcea279f6c9a8e9134 remains unchanged; PR 170 mergeable, worker blob 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7. Verify latest seed and checkpoint integration, no repeat historical benchmark; prioritize mandatory gates.",
+      "latestEvidence": {
+        "matchedRun": 47567404625,
+        "physicalRun": 47572397701,
+        "status": "both CI jobs independently confirmed successful",
+        "meanWallReductionPct": 6.78786,
+        "acceptedNewActions": 0,
+        "actualGameCertified": false,
+        "mainPlannerBlob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134",
+        "successfulPathsRun": 47579149730,
+        "successfulPathsJob": 145859345708,
+        "successfulPathsArtifact": 15956944715,
+        "successfulPathsStatus": "success",
+        "matchedHistoricalSuccesses": [
+          {
+            "id": "STR_MAD_SCRIBBLINGS",
+            "actions": 1
+          },
+          {
+            "id": "STR_LASER_PISTOL_LT",
+            "actions": 4
+          }
+        ],
+        "matchedUnresolved": "STR_ZOMBIE_CARRIE_CORPSE (STR_DOCTOR_X, visit limit 1600)",
+        "pinnedMain": "15eb9fd68c1f3a81b2b09218882eb98d825c1f72",
+        "head": "ac371f96c3a029418238743543f8e784e8afea57"
+      }
     },
     {
       "id": "XPZ-D-0001",
@@ -151,7 +190,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Inspect focused scope CI for 0b27536c; fix only failing assertions using actual source and logs. Locate equivalent detail views or restore required detail coverage before full Pages gate. Audit other stale browser checks. Preserve successful browser artifact run, keep split hold until full integration passes.",
+      "next": "Integrate only after B full current-prefix replay and C latest seed compatibility. PR 175 remains conflicting, publication hold retained; do not repeat archive recovery. Red isolated source validation passed 9/9, not full runtime. D independent mandatory gates remain pending.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -280,15 +319,455 @@
         "runs": [
           {
             "id": 47549421011,
-            "name": "Validate A-0003 comparison scopes",
-            "status": "in_progress",
-            "conclusion": null
+            "jobId": 145765435966,
+            "status": "completed",
+            "conclusion": "success",
+            "commit": "0b27536c494c05c220c9d5c96c46506b5280343a",
+            "combined": 20625,
+            "originalAdmissions": 173,
+            "birthOrigins": 72,
+            "scopes": [
+              "combined",
+              "complete",
+              "birth",
+              "conditional",
+              "all"
+            ],
+            "errors": []
           }
         ],
-        "status": "trigger observed",
+        "status": "success",
         "publication": false,
         "limitations": "Full Pages gate retains old detail/captain assertions; current comparison UI lacks required detail panels. Other modern browser smoke also references retired controls."
+      },
+      "integration": {
+        "mainSnapshot": "8e924e746e6e9c87dd551158e6ffa626ec930591",
+        "priorWorker": "0b27536c494c05c220c9d5c96c46506b5280343a",
+        "mergeCommit": "61ac41a40ac70e75c78851cb9dfe22fc2d802f5f",
+        "tree": "a7da45be8afa2c347e84e7354687a412680f3bac",
+        "workerPaths": 17,
+        "mainPaths": 30,
+        "overlap": [],
+        "verifiedAgainstBothParents": true,
+        "workflowCommit": "9f0263b789c37d256db05f74cffc9f99e0395137",
+        "runId": 47551908300,
+        "status": "failure",
+        "pr": 175,
+        "draft": true,
+        "published": false,
+        "retry": {
+          "runId": 47553034462,
+          "commit": "d7b8de087446eec5e0db4fb2d165669805bf3e93",
+          "chort": {
+            "jobId": 145776831321,
+            "status": "success",
+            "sources": 42
+          },
+          "functional": {
+            "jobId": 145776831333,
+            "passed": 31,
+            "total": 42
+          },
+          "static": {
+            "jobId": 145776831332,
+            "cause": "missing js-yaml after origin-candidates passed, 4513 replays passed"
+          },
+          "completion": {
+            "jobId": 145776831113,
+            "cause": "missing detail panels"
+          },
+          "modern": {
+            "jobId": 145776831406,
+            "cause": "obsolete zero-completion assertion"
+          }
+        },
+        "remaining": {
+          "researchFix": "c6798310ff55d272988b813b1161c64803875fda",
+          "dependencyFix": "001c5662b848c2a4ccb2e2bc16ec7382c61402d3",
+          "workflowCommit": "f038b9419d431e17aca6d1b727039000cf0699b2",
+          "workflow": ".github/workflows/validate-a-0003-remaining.yml",
+          "status": "success",
+          "runId": 47557749955,
+          "staticJob": 145791771259,
+          "researchJobs": [
+            145791771510,
+            145791771578,
+            145791771582,
+            145791771622,
+            145791771629,
+            145791771633,
+            145791771637,
+            145791771728
+          ],
+          "passedJobs": 9,
+          "totalJobs": 9,
+          "unitTests": {
+            "items": 5,
+            "tech": 4,
+            "planner": 58
+          },
+          "sourceCounts": {
+            "research": 4629,
+            "manufacture": 2175
+          },
+          "completionSummary": {
+            "complete": 173,
+            "conditional": 15543,
+            "unique": 15507,
+            "terminalPlans": 28,
+            "financedScenarios": 60
+          }
+        },
+        "recovery": {
+          "fixCommit": "e4369a87ed54ea1dda4dcff6b1ca7537cc8f0215",
+          "status": "success",
+          "mandatoryRegistryGzipOnly": true,
+          "scenarios": 8,
+          "workflow": ".github/workflows/validate-a-0003-soldier-recovery.yml",
+          "workflowCommit": "251314d311eb27ead0ccf43a7a810fc333641956",
+          "workflowBlob": "5e1ff54adeba5a5b269e5917cb86e036b926b882",
+          "runs": [
+            {
+              "id": 47560926859,
+              "status": "completed",
+              "conclusion": "success",
+              "jobs": [
+                145801772829,
+                145801773019,
+                145801773031,
+                145801773050,
+                145801773055,
+                145801773062,
+                145801773064,
+                145801773108
+              ],
+              "passed": 8,
+              "total": 8
+            }
+          ]
+        },
+        "terminalDetails": {
+          "commit": "f7f5dd6ed07d84539065bff00becba71ff395115",
+          "runId": 47562394264,
+          "status": "success",
+          "moduleBlob": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+          "source": "existing app.js renderer extracted into shared module",
+          "remoteReadback": true,
+          "assertionsPreserved": true,
+          "browserVerified": true,
+          "published": false,
+          "fullGateVerified": true,
+          "failedAssertion": "check-atlas-completion-browser.mjs:145 #bsCareerScope original terminal goal",
+          "jobId": 145806418347,
+          "finalRunId": 47573120069,
+          "finalJobId": 145840271944,
+          "verifiedCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+          "errors": []
+        },
+        "captain": {
+          "commit": "997e1150a58349ef61128497b4674e894fe77860",
+          "runId": 47567415972,
+          "jobId": 145822226250,
+          "status": "success",
+          "terminalGoals": 5,
+          "originalAdmissions": 173,
+          "actualGame": 0
+        },
+        "performance": {
+          "runId": 47567421375,
+          "jobId": 145822243285,
+          "static": "success",
+          "benchmark": "success",
+          "mobilePassed": 13,
+          "mobileTotal": 13,
+          "failure": "research HTTP 404 deployment-only soldier-source-catalog.json.gz",
+          "fixCommit": "f97fbd30fa417cc067317410a92534bee14fac61",
+          "focusedRunId": 47571074986,
+          "focusedJobId": 145833783331,
+          "focusedStatus": "success",
+          "fullRunId": 47571080424,
+          "status": "success",
+          "finalRunId": 47573124635,
+          "finalJobId": 145840285900,
+          "verifiedCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+          "functionalPassed": 47,
+          "functionalTotal": 47,
+          "latestRunId": 47577399452,
+          "latestStatus": "success"
+        },
+        "trainingDeepLink": {
+          "commit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
+          "previousSource": "f97fbd30fa417cc067317410a92534bee14fac61",
+          "issue": "legacy training URL forwarded filter but omitted trainingDetail required by mountRouteTable",
+          "remoteReadback": true,
+          "browserVerified": true,
+          "workflow": ".github/workflows/validate-a-0003-training-link.yml",
+          "runs": [
+            {
+              "id": 47572764127,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47572759149,
+              "name": "Validate A-0003 training deep link (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "success",
+          "jobId": 145839121644,
+          "runId": 47572759149,
+          "trainingId": "STR_BASIC_FIREARMS_TRAINING",
+          "chronologyStatus": "conditional-replayed",
+          "errors": []
+        },
+        "sourceIdentity": {
+          "commit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+          "remoteReadback": true,
+          "browserVerified": true,
+          "workflow": ".github/workflows/validate-a-0003-source-identity.yml",
+          "cases": [
+            "catalog-version",
+            "catalog-hash",
+            "origin-proof"
+          ],
+          "runs": [
+            {
+              "id": 47573124635,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47573120069,
+              "name": "Validate A-0003 restored terminal details (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47573120080,
+              "name": "Validate A-0003 source identity rejection (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "success",
+          "runId": 47573120080,
+          "jobId": 145840271928,
+          "passed": 3,
+          "total": 3,
+          "errors": []
+        },
+        "modernBirthTable": {
+          "commit": "4122e17121747cb8f70a630cef0af0292bff8de5",
+          "remoteReadback": true,
+          "browserVerified": true,
+          "runs": [
+            {
+              "id": 47575806174,
+              "name": "Validate A-0003 current birth table controls (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "success",
+          "scope": "exact source vectors and totals, birth min/max, paging, sorting, selection, mobile horizontal scroll; legacy gate retained",
+          "runId": 47575806174,
+          "jobId": 145848727742,
+          "verifiedCells": 1872,
+          "origins": 72,
+          "paging": true,
+          "sorting": true,
+          "selection": true,
+          "mobileNameWidth": 110,
+          "fixCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
+          "fixReadback": true,
+          "fixRuns": [
+            {
+              "id": 47576151847,
+              "name": "Validate A-0003 current birth table controls (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47576151855,
+              "name": "Validate A-0003 restored terminal details (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "finalRunId": 47576151847,
+          "finalJobId": 145849814549,
+          "stickyVerified": true
+        },
+        "candidateIntegrity": {
+          "commit": "03403cbdf272205d556dfa8d5b83b17bacc76cf9",
+          "runId": 47576799499,
+          "jobId": 145851860752,
+          "status": "success",
+          "failure": "encoded JSON string passed as json object, causing double encoding and earlier version gate",
+          "fixCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
+          "fixReadback": true,
+          "runs": [
+            {
+              "id": 47577399452,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47577393435,
+              "name": "Validate A-0003 origin candidate integrity (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "browserVerified": true,
+          "finalRunId": 47577393435,
+          "finalJobId": 145853736196,
+          "passed": 2,
+          "total": 2
+        },
+        "latestArtifactRecovery": {
+          "sourceRunId": 47536866057,
+          "artifactId": 15940458604,
+          "zipBytes": 165542318,
+          "zipSha256": "b19ad4a1c9270fea35193dda30bd68e911566bcca20feb9616c6b374ad36afbc",
+          "checkpointArtifactId": 15940507278,
+          "alt4ArtifactId": 15939694796,
+          "commit": "8095a53280841626a1ef73ee2e5f225d12e2018d",
+          "remoteReadback": true,
+          "runs": [
+            {
+              "id": 47579708564,
+              "name": "Large DB browser performance",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47579705059,
+              "name": "Recover A-0003 latest production archive (no publication)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "status": "success",
+          "byteIdentityVerified": true,
+          "published": false,
+          "jobId": 145861106330,
+          "fixCommit": "481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+          "verificationRunId": 47583209943,
+          "verificationJobId": 145872190914,
+          "verifiedPreservation": true,
+          "uploadVerified": true,
+          "recoveredArtifact": {
+            "id": 15959636696,
+            "bytes": 165543289,
+            "zipSha256": "cba0ab1617db12c02bbe871a3e2737787c78ad27cf53857de642dfb6e7741024",
+            "expiresAt": "2027-01-04T23:36:25Z"
+          },
+          "gzipBytes": 165542132,
+          "gzipSha256": "1237d057c149dce15d11df675968a5170e3a76a8c93680d10c8a1ea2549d675b",
+          "partBytes": [
+            67108864,
+            67108864,
+            31324404
+          ],
+          "counts": {
+            "rows": 479,
+            "attempts": 2,
+            "carryover": 20144
+          },
+          "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+          "countsEvidence": "prior run handoff; corrected run completed all steps; no independent download of new artifact"
+        },
+        "alt4Snapshot": {
+          "commit": "4065426fea3a24056c883f58080524288f49b3e6",
+          "artifactId": 15939694796,
+          "sourceRunId": 47536866057,
+          "runs": [
+            {
+              "id": 47579863370,
+              "name": "Inspect A-0003 preserved ALT4 checkpoint (read only)",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "remoteReadback": true,
+          "status": "success_reported_in_handoff",
+          "freshReplay": false,
+          "runId": 47579863370,
+          "jobId": 145861622089,
+          "actions": 2108,
+          "discoveredResearch": 1414,
+          "deltaActions": 0,
+          "deltaResearch": 0,
+          "researchLost": 0,
+          "actionPrefixMatch": true,
+          "activeFinalGoals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR"
+          ],
+          "inactiveFinalGoals": [
+            "STR_MARS_CAPSULE",
+            "STR_TEC_190",
+            "STR_ZAN_01",
+            "STR_DOCTOR_X_KNIGHT_60"
+          ],
+          "actualGameCertified": false,
+          "finalAdmission": false
+        },
+        "currentMainAlt4": {
+          "path": "public/data/soldier-career-normalized-v1-direct.js",
+          "blob": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+          "previousBlob": "e8d7bf731baca63dcb54f453c5fab15726784efd",
+          "previousActions": 2108,
+          "actions": 2110,
+          "previousResearch": 1414,
+          "discoveredResearch": 1416,
+          "strictPrefixCompared": true,
+          "addedActions": 2,
+          "newResearch": [
+            "STR_ZOMBIE_SADAKO_CORPSE",
+            "ZOMBIE_SADAKO_ARMOR"
+          ],
+          "goalCountActive": 2,
+          "goalCountTotal": 6,
+          "actualGameCertified": false,
+          "finalAdmission": false,
+          "freshReplay": false,
+          "sourceCommit": "15fd50823aa99ba0cf497ad0e0838e90695d1435",
+          "note": "Directly compared all original action objects; extension replay fields read from stored source, not newly executed. Preserve 2108 artifact as historical."
+        }
       }
+    },
+    {
+      "id": "XPZ-D-0002",
+      "worker": "D",
+      "status": "review_pending",
+      "attempt": 1,
+      "base": "2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68",
+      "branch": "worker/d-0002",
+      "scope": [
+        "docs/parallel-development/evidence/D/XPZ-D-0002-attempt-1.md",
+        "tools/test-parallel-XPZ-D-0002.mjs",
+        ".github/workflows/validate-d-0002.yml"
+      ],
+      "goal": "Bounded independent replay/admission validation using existing engine; no shared engine, acquisition or storage changes.",
+      "cohort": {
+        "group": "8b2885766a3562d58f439f20b80248bef6d5bc443e31a4522ee0e9c1f84f61ad",
+        "representatives": [
+          "175732ed0b5c7d68d8711d7c04cd8bef744e7910280bda4652d4975adee1275a",
+          "cab99d8a9beb06e43bcca5f2872364b4b2117a80e3f73ee5db81fc2387cda149",
+          "2cc7559b4fff1aeb558de2de6de0a67c70d9117c0279cf72486036e1be8debbb"
+        ]
+      },
+      "acceptance": "Reconcile current IDs, source hashes and active production scope; exclude completed or active units. At most three independent unresolved representatives. Existing builder/replay/admission only; read-only task CI allowed. Record exact prefix, first blocker, rule IDs, actual replay and admission result, measured delta, run ID and immutable evidence PR. Prove state equality before prefix sharing. If independence or bounded replay unavailable, submit blocker evidence. No full producer dispatch, new producer, PC compute, shared ledger/main edits, fabricated grants or conditional certification.",
+      "next": "Use current 2110-action main checkpoint; verify mandatory target gates and source-bound vampire essence/ZAN specimens, avoid duplicate B work and resolve PR conflict.",
+      "pr": 177,
+      "draft": true
     }
   ],
   "history": [
@@ -331,6 +810,167 @@
       "actor": "A",
       "taskId": "XPZ-A-0003",
       "notes": "Both Chromium jobs succeeded. Current routeStatus filter smoke committed; old detail checks retained as explicit publication blocker. No production rerun."
+    },
+    {
+      "event": "scope-pass-and-merge-main-into-worker",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "notes": "Scope CI 47549421011 success. Main snapshot and worker changes disjoint; verified merge both directions. Draft PR 175, read-only independent static + four browser gate CI 47551908300 started. No main integration or publication."
+    },
+    {
+      "event": "assigned",
+      "actor": "A",
+      "taskId": "XPZ-D-0002",
+      "attempt": 1,
+      "reason": "D-0001 merged; branch verified at assigned base; independent bounded replay reservation",
+      "evidenceRef": "docs/parallel-development/evidence/D/XPZ-D-0001-attempt-1.md",
+      "base": "2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68",
+      "branch": "worker/d-0002"
+    },
+    {
+      "event": "remaining-checks-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "Chort pass; functional 31/42; static passed 4513 replays then missing dependency; install fix and independent remaining CI committed.",
+      "evidenceRef": "47553034462",
+      "sourceCommit": "f038b9419d431e17aca6d1b727039000cf0699b2"
+    },
+    {
+      "event": "remaining-checks-pass",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "All 9 jobs in 47557749955 completed successfully; preserve these results; recovery test source committed, execution pending.",
+      "evidenceRef": "47557749955"
+    },
+    {
+      "event": "recovery-ci-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "Eight distinct previously unverified recovery cases, independent read-only CI; committed and re-read workflow.",
+      "sourceCommit": "251314d311eb27ead0ccf43a7a810fc333641956"
+    },
+    {
+      "event": "recovery-ci-pass",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "reason": "All eight independent registry failure and raw JSON recovery browser jobs passed.",
+      "evidenceRef": "47560926859"
+    },
+    {
+      "event": "terminal-details-restored-ci-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "f7f5dd6ed07d84539065bff00becba71ff395115",
+      "evidenceRef": "47562394264",
+      "reason": "Existing terminal/economy renderer shared by both entrypoints; remote readback verified; browser CI in progress; no production or publication."
+    },
+    {
+      "event": "detail-captain-mobile-focused-pass",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "f97fbd30fa417cc067317410a92534bee14fac61",
+      "evidenceRef": "47562394264,47567415972,47567421375,47571074986,47571080424",
+      "reason": "Detail assertions reached final captain failure; focused captain exact count check passed. Mobile 12/13, sole failed research case now passed after gzip preparation. Full performance CI still active. No production or publication."
+    },
+    {
+      "event": "training-deep-link-restored",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "ab9ad815e27cf36cde14102f74939660fa81fa47",
+      "reason": "Actual legacy training URL dropped trainingDetail; restore forwarding through both redirects and focused browser test. Source readback passed; browser result pending; no production or publication."
+    },
+    {
+      "event": "training-deep-link-pass-source-identity-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+      "evidenceRef": "47572759149",
+      "reason": "Training actual chronology conditional-replayed, zero page errors; source identity gate now rejects before mount, focused three-case CI staged; remote source readback verified, browser checks pending; no production or publication."
+    },
+    {
+      "event": "integration-three-passes-birth-table-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "4122e17121747cb8f70a630cef0af0292bff8de5",
+      "evidenceRef": "47573124635,47573120080,47573120069",
+      "reason": "Same source a333898: mobile 13/13, functional 47/47, source rejection 3/3, full detail/captain pass. Added isolated current birth table regression, no production source changes or legacy gate removal."
+    },
+    {
+      "event": "birth-stats-pass-mobile-origin-visibility-fix",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "b0065c454ead6d23380252f82b0734cd88d41e96",
+      "evidenceRef": "47575806174",
+      "reason": "1872 exact cells and table controls passed, but log revealed hidden origin width 0px; restored mobile origin display and strengthened sticky visibility assertions. New browser verification pending."
+    },
+    {
+      "event": "mobile-visibility-pass-candidate-fixture-fix",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
+      "evidenceRef": "47576151847,47576151855,47576799499",
+      "reason": "Mobile width 110px and sticky assertion passed, 1872 exact cells; candidate fixture failed earlier version gate due to double JSON encoding, corrected fixture only; targeted browser result pending."
+    },
+    {
+      "event": "candidate-integrity-pass-latest-archive-recovery-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "8095a53280841626a1ef73ee2e5f225d12e2018d",
+      "evidenceRef": "47577393435,47577399452,47536866057,15940458604",
+      "reason": "Candidate integrity 2/2 and latest performance passed. Latest preserved production artifact pinned by digest; isolated split/restore workflow committed, with independent recovery artifact output. No production or publication; actual byte equality pending."
+    },
+    {
+      "event": "alt4-snapshot-inspection-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "4065426fea3a24056c883f58080524288f49b3e6",
+      "evidenceRef": "15939694796,47579705059",
+      "reason": "Archive recovery still active. Added read-only pinned ALT4 checkpoint inspection with digest, history consistency and base prefix comparison; no production."
+    },
+    {
+      "event": "latest-archive-recovery-preserved",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "sourceCommit": "481661c25f5336a9635b2ae51a5acbe5ce5fded1",
+      "evidenceRef": "47583209943,15959636696",
+      "reason": "Corrected CI completed all steps including isolated byte comparison, preserved split byte comparison and artifact upload. ALT4 snapshot counts from handoff, no fresh replay or publication."
+    },
+    {
+      "event": "alt4-focused-worker-reconciliation",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "evidenceRef": "PR 172,170,177; runs 47567404625,47572397701",
+      "reason": "Confirmed actual PRs, branch evidence and C CI success. B assigned narrow db-runtime scope for red route projection repair, C no repeat benchmark, D prioritize ALT4 validation; no integration or production claimed."
+    },
+    {
+      "event": "alt4-main-prefix-and-success-paths-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "evidenceRef": "main direct blob a2b534fcefcae84626c7fd4eda1c73944af75ff1; run 47579149730",
+      "reason": "All 2108 prior actions exactly match main prefix, +2 stored actions/+2 stored research, no fresh replay. C successful-path logs verified, two matched positives and one unresolved, no new production. B prison diagnostic 4 steps/4 research not full replay. Updated worker instructions to 2110."
+    },
+    {
+      "event": "red-runtime-source-independent-guard-check",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "evidenceRef": "PR 172 db-runtime.js blob ddb120b0c7def5a639116e9c085799013ae7a819; PR 170; main ledger rev26",
+      "reason": "Executed exact extracted red restoration function on synthetic fixtures: 9/9 (six routes, idempotence, wrong version/hash, missing gate, wrong count, missing coproduct, research award, wrong script); all seven rejected inputs unchanged. Full module graph, current prefix replay and production not executed. Both B/C mergeable, A/D conflicting. Old red suffix receipt sourceIndex 2109 must be regenerated against current prefix."
     }
   ]
 }
