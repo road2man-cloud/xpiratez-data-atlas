@@ -1,0 +1,349 @@
+{
+  "schema": "XPZ_B_GDX_DIFFICULTY_GATE_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "at": 543,
+  "originalEvent": {
+    "type": "eventResearch",
+    "research": "STR_CLOAKING_DEVICE",
+    "event": "STR_ENJOYING_THE_DREAM",
+    "script": "STR_ENJOYING_THE_DREAM",
+    "assumeOutcome": true
+  },
+  "directReceiptRefs": 0,
+  "start": {
+    "actions": 543,
+    "research": 642,
+    "month": 20,
+    "funds": 40000,
+    "pending": null,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "targets": [
+      {
+        "id": "STR_SHADOWS",
+        "done": true,
+        "stock": 0,
+        "missing": [
+          "STR_HIGHWAYMEN_ORGANIZATION",
+          "STR_GODS_SUMMARY"
+        ]
+      },
+      {
+        "id": "STR_CAPTAINS_RANK_03",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_CAPTAINS_RANK_04",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_NEWSPAPER",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_ANY_BASIC_TROPHY_UNLOCKED",
+        "done": false,
+        "stock": 0,
+        "missing": [
+          "STR_TROPHY_GAMBLER",
+          "STR_TROPHY_TARGET_150_JACK",
+          "STR_TROPHY_TARGET_200_JACK",
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
+        ]
+      },
+      {
+        "id": "STR_TROPHY_GAMBLER_PREQ",
+        "done": true,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_GAMBLER",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_150_JACK",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_200_JACK",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_CLOAKING_DEVICE",
+        "done": false,
+        "stock": 0,
+        "missing": [
+          "STR_CAPTAINS_RANK_04"
+        ]
+      }
+    ],
+    "trophyMaterials": {
+      "STR_GLAMOUR": 131,
+      "STR_MELON": 0,
+      "STR_EGGPLANT": 0,
+      "STR_BANANAS": 0,
+      "STR_PUMPKIN": 0,
+      "STR_RED_PEPPER": 0,
+      "STR_GRAPES": 0,
+      "STR_ORANGE": 0
+    }
+  },
+  "end": {
+    "actions": 544,
+    "research": 642,
+    "month": 20,
+    "funds": 40000,
+    "pending": null,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "targets": [
+      {
+        "id": "STR_SHADOWS",
+        "done": true,
+        "stock": 0,
+        "missing": [
+          "STR_HIGHWAYMEN_ORGANIZATION",
+          "STR_GODS_SUMMARY"
+        ]
+      },
+      {
+        "id": "STR_CAPTAINS_RANK_03",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_CAPTAINS_RANK_04",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_NEWSPAPER",
+        "done": false,
+        "stock": 1,
+        "missing": []
+      },
+      {
+        "id": "STR_ANY_BASIC_TROPHY_UNLOCKED",
+        "done": false,
+        "stock": 0,
+        "missing": [
+          "STR_TROPHY_GAMBLER",
+          "STR_TROPHY_TARGET_150_JACK",
+          "STR_TROPHY_TARGET_200_JACK",
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE"
+        ]
+      },
+      {
+        "id": "STR_TROPHY_GAMBLER_PREQ",
+        "done": true,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_GAMBLER",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_150_JACK",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_200_JACK",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+        "done": false,
+        "stock": 0,
+        "missing": []
+      },
+      {
+        "id": "STR_CLOAKING_DEVICE",
+        "done": false,
+        "stock": 0,
+        "missing": [
+          "STR_CAPTAINS_RANK_04"
+        ]
+      }
+    ],
+    "trophyMaterials": {
+      "STR_GLAMOUR": 131,
+      "STR_MELON": 0,
+      "STR_EGGPLANT": 0,
+      "STR_BANANAS": 0,
+      "STR_PUMPKIN": 0,
+      "STR_RED_PEPPER": 0,
+      "STR_GRAPES": 0,
+      "STR_ORANGE": 0
+    }
+  },
+  "log": [
+    {
+      "index": 543,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_03",
+        "event": "STR_CAPTAINS_RANK_03",
+        "script": "STR_CAPTAINS_RANK_03",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_ANY_BASIC_TROPHY_UNLOCKED",
+      "added": []
+    },
+    {
+      "index": 544,
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 20
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "index": 544,
+      "step": {
+        "type": "research",
+        "id": "STR_NEWSPAPER"
+      },
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+      "added": []
+    },
+    {
+      "index": 544,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_04",
+        "event": "STR_CAPTAINS_RANK_04",
+        "script": "STR_CAPTAINS_RANK_04",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_NEWSPAPER; 필수 연구 미완료: STR_CAPTAINS_RANK_03",
+      "added": []
+    },
+    {
+      "index": 544,
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CAPTAINS_RANK_04",
+      "added": []
+    }
+  ],
+  "alternativeCloakAcquired": false,
+  "newActions": [
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_NEWSPAPER": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+      "mapLootEvidence": {
+        "item": "STR_NEWSPAPER",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_ATTACK_BANDIT_RAID",
+        "deploymentRow": 4,
+        "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+        "script": "recurringTerrorNoPenalty1",
+        "race": "STR_BANDIT",
+        "wave": 2,
+        "month": 20
+      }
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

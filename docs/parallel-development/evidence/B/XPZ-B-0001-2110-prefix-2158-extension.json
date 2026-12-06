@@ -1,0 +1,454 @@
+{
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "prefix": {
+    "actions": 2110,
+    "initial": {
+      "research": 1416,
+      "month": 30,
+      "blessings": 1,
+      "complaint": 1,
+      "offering": 0,
+      "credit": 50,
+      "pendingFree": null,
+      "redOccurrences": 0
+    },
+    "stateDiff": [],
+    "soldierDiff": [],
+    "fullPrefixReplayed": true
+  },
+  "prison": {
+    "ok": true,
+    "after": {
+      "research": 1420,
+      "month": 30,
+      "blessings": 1,
+      "complaint": 1,
+      "offering": 0,
+      "credit": 50,
+      "pendingFree": null,
+      "redOccurrences": 0
+    }
+  },
+  "red": {
+    "receipts": [
+      {
+        "sourceIndex": 2115,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1"
+      },
+      {
+        "sourceIndex": 2118,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "script": "STR_CAPTAIN_RED_EVENTS_2"
+      },
+      {
+        "sourceIndex": 2121,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "script": "STR_CAPTAIN_RED_EVENTS_3"
+      },
+      {
+        "sourceIndex": 2124,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "script": "STR_CAPTAIN_RED_EVENTS_1"
+      },
+      {
+        "sourceIndex": 2127,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "script": "STR_CAPTAIN_RED_EVENTS_2"
+      },
+      {
+        "sourceIndex": 2130,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "script": "STR_CAPTAIN_RED_EVENTS_3"
+      },
+      {
+        "sourceIndex": 2133,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "script": "STR_CAPTAIN_RED_EVENTS_1"
+      },
+      {
+        "sourceIndex": 2136,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "script": "STR_CAPTAIN_RED_EVENTS_2"
+      },
+      {
+        "sourceIndex": 2139,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "script": "STR_CAPTAIN_RED_EVENTS_3"
+      },
+      {
+        "sourceIndex": 2142,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "script": "STR_CAPTAIN_RED_EVENTS_1"
+      },
+      {
+        "sourceIndex": 2145,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "script": "STR_CAPTAIN_RED_EVENTS_2"
+      },
+      {
+        "sourceIndex": 2148,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "script": "STR_CAPTAIN_RED_EVENTS_3"
+      },
+      {
+        "sourceIndex": 2151,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "script": "STR_CAPTAIN_RED_EVENTS_1"
+      },
+      {
+        "sourceIndex": 2154,
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "script": "STR_CAPTAIN_RED_EVENTS_2"
+      }
+    ],
+    "duplicateRejected": 14
+  },
+  "result": {
+    "actions": 2158,
+    "addedActions": 48,
+    "final": {
+      "research": 1421,
+      "month": 44,
+      "blessings": 2,
+      "complaint": 43,
+      "offering": 1,
+      "credit": 350,
+      "pendingFree": null,
+      "redOccurrences": 14
+    },
+    "addedResearch": [
+      "STR_ADVANCED_MEDICINE_PREQ",
+      "STR_GDX_005",
+      "STR_GDX_007",
+      "STR_LOC_GDX_PRISON_DONE",
+      "STR_OFFERING_TO_PURPLE_BLOOM"
+    ],
+    "lostResearch": [],
+    "failures": [],
+    "actualGameCertified": false,
+    "productionChanged": false
+  },
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "assumption": true,
+      "reason": "원본 지도 표본 회수 조건부 가정: GDX 감옥",
+      "items": {
+        "STR_GDX_005": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "mapLootEvidence": {
+        "item": "STR_GDX_005",
+        "terrain": "GDX_PRISON",
+        "block": "ABASE_03",
+        "deployment": "STR_LOC_GDX_PRISON",
+        "mission": "STR_LOC_GDX_PRISON",
+        "script": "gdxPrisonMission",
+        "month": 30
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_005"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GDX_005",
+      "research": "STR_LOC_GDX_PRISON_DONE",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_007"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 31
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2115,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 32
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2118,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 33
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2121,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 34
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2124,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 35
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2127,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 36
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2130,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 37
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2133,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 38
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2136,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 39
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2139,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 40
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2142,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 41
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2145,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 42
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2148,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 43
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2151,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 44
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2154,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+    }
+  ]
+}

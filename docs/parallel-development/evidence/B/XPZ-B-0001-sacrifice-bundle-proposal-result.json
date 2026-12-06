@@ -1,0 +1,118 @@
+{
+  "schema": "XPZ_B_SACRIFICE_BUNDLE_PROPOSAL_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "baseline": {
+    "actions": 2137,
+    "research": 1426,
+    "month": 30,
+    "stateHash": "518e2d16e74c2fcc000a2b5272e8bde99479fd492103fc3806e751ee159f7fc1",
+    "historyHash": "0bc7b27f7239ecf45ff02a52da858d5a8f5495b5ff89a8de5b65f682e7cc324c",
+    "fixedReceiptHash": "6ee5902b068fa4a227b331c38b43d90e34dbf43757d7f4604bc492902104a191"
+  },
+  "legacyPrefixIdentical": true,
+  "results": [
+    {
+      "id": "STR_CREDIT_CHIP_D",
+      "chipQty": 20,
+      "blessQty": 5,
+      "combined": true,
+      "split": true,
+      "legacyReceiptKey": "event:STR_SACRIFICES:run:2"
+    },
+    {
+      "id": "STR_CREDIT_CHIP_M",
+      "chipQty": 12,
+      "blessQty": 3,
+      "combined": true,
+      "split": true,
+      "legacyReceiptKey": "event:STR_SACRIFICES:run:2"
+    },
+    {
+      "id": "STR_CREDIT_CHIP_00",
+      "chipQty": 7,
+      "blessQty": 2,
+      "combined": true,
+      "split": true,
+      "legacyReceiptKey": "event:STR_SACRIFICES:run:2"
+    },
+    {
+      "id": "STR_CREDIT_CHIP_01",
+      "chipQty": 3,
+      "blessQty": 1,
+      "combined": true,
+      "split": true,
+      "legacyReceiptKey": "event:STR_SACRIFICES:run:2"
+    }
+  ],
+  "negative": [
+    "missing outcome STR_CREDIT_CHIP_D",
+    "wrong index STR_CREDIT_CHIP_D",
+    "wrong script STR_CREDIT_CHIP_D",
+    "wrong event STR_CREDIT_CHIP_D",
+    "duplicate STR_CREDIT_CHIP_D",
+    "alternate after combined STR_CREDIT_CHIP_D",
+    "duplicate split STR_CREDIT_CHIP_D",
+    "alternate after split STR_CREDIT_CHIP_D",
+    "missing outcome STR_CREDIT_CHIP_M",
+    "wrong index STR_CREDIT_CHIP_M",
+    "wrong script STR_CREDIT_CHIP_M",
+    "wrong event STR_CREDIT_CHIP_M",
+    "duplicate STR_CREDIT_CHIP_M",
+    "alternate after combined STR_CREDIT_CHIP_M",
+    "duplicate split STR_CREDIT_CHIP_M",
+    "alternate after split STR_CREDIT_CHIP_M",
+    "missing outcome STR_CREDIT_CHIP_00",
+    "wrong index STR_CREDIT_CHIP_00",
+    "wrong script STR_CREDIT_CHIP_00",
+    "wrong event STR_CREDIT_CHIP_00",
+    "duplicate STR_CREDIT_CHIP_00",
+    "alternate after combined STR_CREDIT_CHIP_00",
+    "duplicate split STR_CREDIT_CHIP_00",
+    "alternate after split STR_CREDIT_CHIP_00",
+    "missing outcome STR_CREDIT_CHIP_01",
+    "wrong index STR_CREDIT_CHIP_01",
+    "wrong script STR_CREDIT_CHIP_01",
+    "wrong event STR_CREDIT_CHIP_01",
+    "duplicate STR_CREDIT_CHIP_01",
+    "alternate after combined STR_CREDIT_CHIP_01",
+    "duplicate split STR_CREDIT_CHIP_01",
+    "alternate after split STR_CREDIT_CHIP_01",
+    "blessing quantity is not a selector",
+    "unknown selector",
+    "unearned split key",
+    "wrong source hash",
+    "wrong version",
+    "missing source catalog item",
+    "wrong co-product count",
+    "wrong blessing count",
+    "wrong pool size",
+    "unexpected pool member",
+    "second occurrence duplicate"
+  ],
+  "repeat": {
+    "firstAccepted": 2140,
+    "secondIndex": 2141,
+    "firstKey": "event:STR_SACRIFICES:run:2",
+    "secondKey": "event:STR_SACRIFICES:run:3",
+    "blessings": 14
+  },
+  "end": {
+    "actions": 2143,
+    "research": 1426,
+    "month": 32
+  },
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "remainingFixedProjectionGap": true
+}
