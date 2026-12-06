@@ -1,0 +1,38 @@
+name: Inspect ALT4 final goal frontier (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-alt4-goal-frontier.mjs'
+      - '.github/workflows/inspect-a-0003-alt4-goal-frontier.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: inspect-a-0003-alt4-goal-frontier
+  cancel-in-progress: false
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify registry artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16002665497/zip" > "$RUNNER_TEMP/registry.zip"
+          echo "962242c4b57e12da0d12d7abafc980613903c340cb3c82dcc77f4be7f1209077  $RUNNER_TEMP/registry.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/registry.zip" alt4-candidate-registry.json > "$RUNNER_TEMP/registry.json"
+      - name: Extract real prerequisite frontier and probe gates
+        run: node tools/test-parallel-XPZ-A-0003-alt4-goal-frontier.mjs "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/frontier.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-final-goal-frontier
+          path: ${{ runner.temp }}/frontier.json
+          if-no-files-found: warn

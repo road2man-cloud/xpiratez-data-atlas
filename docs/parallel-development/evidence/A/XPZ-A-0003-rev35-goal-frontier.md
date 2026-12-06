@@ -1,0 +1,5 @@
+# Revision 35 recovery and final goal frontier
+
+Prepared commit 28e92941da97d35adf5f0dbdf8b6dbf7e674a465 was verified to modify only docs/parallel-development/ledger.json; parent 9b4fdf1779b640990111a1d6b051d3ef7ff4414d, all five other task objects and prior history unchanged. Existing commit connected to main with expected-head check, success returned, remote readback revision35 blob d37175e1d942ab453342804a6ae6a157f328ff42 confirmed. No duplicate ledger commit. Existing candidate branch and successful matrix/registry preserved.
+
+New diagnostic verifies registry artifact 16002665497 SHA256 before restoring each exact route solely to obtain new goal frontier evidence. Reads actual active/disabled dependencies, requires, sample stock, base functions, researchAvailability reasons, and bounded reversible lab probe; lists protected award sources with current conditions. No new acquisitions, no B/D supply audit duplication, no rule relaxation. Output conditional only. Next inspect new CI result, then select A-owned integration opportunities and hand source-bound blockers to B/D. Do not claim frontier results before execution. No production or publication.
