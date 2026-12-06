@@ -1,0 +1,56 @@
+name: Inspect A-0003 preserved ALT4 checkpoint (read only)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/inspect-a-0003-alt4-checkpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and inspect pinned checkpoint without production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/alt4-inspect"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15939694796" > "$work/meta.json"
+          jq -e '.id==15939694796 and .expired==false and .workflow_run.id==47536866057 and .workflow_run.head_branch=="main" and .digest=="sha256:ffaab1c23a8606b913a23309869266f31982fc2a2b2610faebbb2d4f371ac4e4"' "$work/meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15939694796/zip" > "$work/archive.zip"
+          echo "ffaab1c23a8606b913a23309869266f31982fc2a2b2610faebbb2d4f371ac4e4  $work/archive.zip" | sha256sum -c
+          unzip -p "$work/archive.zip" alt4-direct-next.js > "$work/next.js"
+          node --input-type=module - "$work/next.js" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          function read(file){
+            const s=readFileSync(file,'utf8'),marker='export const directCareerRows = ';
+            const meta=s.match(/export const directCareerMetadata = "([a-f0-9]+)";/);
+            assert(meta&&s.includes(marker));
+            const rows=JSON.parse(s.slice(s.indexOf(marker)+marker.length).trim().replace(/;$/,''));
+            const [key,row]=Object.entries(rows).filter(([k,v])=>k.startsWith('alternating:ALT4:')&&v.extensionReplay?.incrementalCheckpoint).sort((a,b)=>b[1].actions.length-a[1].actions.length)[0];
+            const c=row.extensionReplay.incrementalCheckpoint;
+            assert.equal(c.sourceMetadataSha256,meta[1]);
+            assert.equal(c.actionCount,row.actions.length);
+            assert.deepEqual(c.chronologicalHistory.map(x=>x.step),row.actions);
+            assert(Array.isArray(c.state.researched));
+            assert.equal(new Set(c.state.researched).size,row.extensionReplay.discoveredResearchCount);
+            return {key,row,c,metadata:meta[1]};
+          }
+          const base=read('public/data/soldier-career-normalized-v1-direct.js'),next=read(process.argv[2]);
+          assert.equal(next.metadata,base.metadata);
+          assert.equal(next.key,base.key);
+          const prefix=base.row.actions.every((a,i)=>JSON.stringify(a)===JSON.stringify(next.row.actions[i]));
+          const previous=new Set(base.c.state.researched),discovered=new Set(next.c.state.researched);
+          const summary={artifactId:15939694796,sourceRunId:47536866057,key:next.key,sourceMetadataSha256:next.metadata,baseActions:base.row.actions.length,actions:next.row.actions.length,strictBasePrefix:prefix,baseResearch:previous.size,research:discovered.size,newResearch:[...discovered].filter(id=>!previous.has(id)).length,lostResearch:[...previous].filter(id=>!discovered.has(id)).length,goals:next.c.goalResearch,unresolvedGoals:next.c.unresolvedGoals,actualGameCertified:next.row.actualGameCertified,finalAdmission:next.row.finalAdmission,verification:'stored checkpoint identity and action-history consistency; not fresh engine replay'};
+          console.log('A0003_ALT4_SNAPSHOT '+JSON.stringify(summary));
+          JS

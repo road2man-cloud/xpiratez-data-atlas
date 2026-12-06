@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import {chromium} from 'playwright-core';
+const root=path.resolve('public');
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.gz':'application/octet-stream'};
+const server=http.createServer((req,res)=>{try{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f))throw Error('404');res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)}catch{res.writeHead(404).end('not found')}});
+await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+const base='http://127.0.0.1:'+server.address().port+'/';
+const chrome=[process.env.EDGE_PATH,'/usr/bin/google-chrome','/usr/bin/chromium',chromium.executablePath()].find(x=>x&&fs.existsSync(x));
+let browser;
+try{
+ assert(chrome,'browser required');
+ browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const id='STR_BASIC_FIREARMS_TRAINING';
+ await page.goto(base+'trainings/?training='+id,{waitUntil:'domcontentloaded'});
+ await page.waitForURL(u=>u.pathname.endsWith('/soldiers/modern/')&&u.searchParams.get('trainingDetail')===id,{timeout:30000});
+ await page.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='validated',null,{timeout:90000});
+ const dialog=page.locator('#routeResearchDialog[open]'),out=dialog.locator('[data-training-chronology-output]');
+ await out.waitFor({timeout:90000});
+ await page.waitForFunction(()=>['conditional-replayed','unresolved'].includes(document.querySelector('#routeResearchDialog [data-training-chronology-output]')?.dataset.logicalResearchStatus),null,{timeout:90000});
+ const status=await out.getAttribute('data-logical-research-status');
+ assert.equal(await out.locator('ol.dialog-list').count(),1,'Actual shared chronology required, not a placeholder');
+ assert((await dialog.innerText()).includes('기본 총기 훈련'));
+ assert.equal(await dialog.locator('details').filter({hasText:'원본 훈련 조건 및 효과'}).count()>0,true);
+ assert.equal(await page.locator('#trainingTable,input[type=file]').count(),0);
+ await page.locator('#routeResearchClose').click();
+ assert.equal(await page.locator('#routeResearchDialog[open]').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log('A0003_TRAINING_DEEPLINK '+JSON.stringify({id,status,chronology:true,errors}));
+}finally{await browser?.close();await new Promise(ok=>server.close(ok))}
