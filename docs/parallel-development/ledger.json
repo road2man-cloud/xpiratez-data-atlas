@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 32,
+  "revision": 33,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Combined A/B/C read-only CI 47602522632 is active; do not duplicate. Inspect final job and actual artifact; exact comparison against B evidence and C regression must pass, then review TEC051 month30 ordering and actual mission/RNG gates. If failure, inspect first failed step and fix only the cause on isolated candidate. No production dispatch or publication.",
+      "next": "Combined CI 47602522632 passed exact B 2158/1421 equality and C regression; do not repeat. TEC051 join workflow committed 77c4b59f; query its push run before any rerun. It inserts four existing conditional event steps at month30 before prison/red, derives receipts dynamically, tests 2162/1425 with no loss. Excludes disputed TEC040/041 mission cascade pending D/local audit. B early GDX branch advanced to pupil/school rejoin at month9, 275 actions/357 studies with conditional funding; do not duplicate B work. No admission or publication.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -771,7 +771,7 @@
         },
         "aFilesPreserved": 46,
         "checkpointUnchanged": true,
-        "runtimeVerified": false,
+        "runtimeVerified": true,
         "admitted": false,
         "published": false,
         "validation": {
@@ -780,11 +780,28 @@
           "workflowBlob": "47f990e9384c1ee64b959ec79dbc60fe5748f86d",
           "runId": 47602522632,
           "jobId": 145933744852,
-          "status": "in_progress",
-          "resultVerified": false,
+          "status": "success",
+          "resultVerified": true,
           "expectedActions": 2158,
-          "expectedResearch": 1421
+          "expectedResearch": 1421,
+          "actions": 2158,
+          "research": 1421,
+          "artifactId": 15967781416,
+          "artifactBytes": 3652,
+          "artifactDigest": "sha256:dd51f7cba3d639c72f7fdc63a2b6b986ccac1d3bc8377f04e9eeac23c38f28ec",
+          "stateDiff": 0,
+          "soldierDiff": 0,
+          "artifactDownloadVerified": false
         }
+      },
+      "tecJoin": {
+        "commit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
+        "workflow": ".github/workflows/validate-a-0003-tec051-join.yml",
+        "workflowBlob": "9b8889f9eb32317da5f54b4f820a5e5c6655b0d4",
+        "status": "committed_run_not_yet_observed",
+        "targetActions": 2162,
+        "targetResearch": 1425,
+        "verified": false
       }
     },
     {
@@ -1052,6 +1069,14 @@
       "sourceCommit": "297c616f42ad342b3d9e1ac196f8b440f16c2435",
       "evidenceRef": "47602522632 / 145933744852",
       "reason": "Existing candidate unchanged except new read-only workflow. Pinned B replay and evidence, C regression and source blobs; strict deep equality of six evidence fields and zero state drift required. GitHub run observed active, checkout underway. No result claimed, no production, no publication."
+    },
+    {
+      "event": "a-b-c-replay-pass-tec051-join-staged",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
+      "evidenceRef": "47602522632 / 145933744852 / 15967781416",
+      "reason": "All combined CI steps succeeded; actual log confirms 2110 prefix, zero state and soldier drift, 72 bound origins, no missing fetched inputs, exact 2158/1421 equality and C regression. Artifact metadata verified, not downloaded. New month30 TEC051 join workflow stages four existing event witnesses before prison/red and checks shifted receipts; target only, run not yet observed. TEC040/041 conditional mission diagnostic excluded pending rule audit. No production or publication."
     }
   ]
 }
