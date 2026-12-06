@@ -1,0 +1,77 @@
+name: Diagnose ALT4 rank04 before cloaking (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths: ['.github/workflows/validate-a-0003-rank04-prefix.yml']
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-rank04-prefix
+  cancel-in-progress: false
+jobs:
+  prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore pinned replay harness and construct independent prefix probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin 66687faa5a0a5c161ac630b7976c689391994487
+          test "$(git rev-parse 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs)" = 3ed677dd6dfd1a504478baf8854faf490dd5fd56
+          git show 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs > tools/rank04-prefix-probe.mjs
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='tools/rank04-prefix-probe.mjs';
+          const c=fs.readFileSync(p,'utf8');
+          const marker='const s=newForwardSession(data,{contextual:true});';
+          assert.equal(c.split(marker).length,2);
+          fs.writeFileSync(p,c.split(marker)[0]+String.raw`
+          assert.equal(row.actions[508].research,'STR_CLOAKING_DEVICE');
+          assert.equal(row.actions[880].recipe,'STR_TROPHY_GAMBLER');
+          assert.equal(row.actions[1638].research,'STR_CAPTAINS_RANK_04');
+          const make=()=>{
+            const s=newForwardSession(data,{contextual:true});
+            for(const [i,a] of row.actions.slice(0,508).entries()){
+              const r=s.append(a); if(!r.ok)throw Error('prefix '+i+': '+JSON.stringify(r.reason));
+            }
+            assert.equal(s.actionCount(),508);
+            assert.equal(s.current().month,20);
+            return s;
+          };
+          const ids=['STR_GLAMOUR','STR_MELON','STR_EGGPLANT','STR_BANANAS','STR_PUMPKIN','STR_RED_PEPPER','STR_GRAPES','STR_ORANGE','STR_CREDIT_CHIP_M','STR_TROPHY_CREDIT_JACK','STR_TROPHY_TARGET_50_JACK','STR_NEWSPAPER'];
+          const snapshot=s=>({actions:s.actionCount(),month:s.current().month,items:Object.fromEntries(ids.map(k=>[k,s.current().items[k]??0])),research:Object.fromEntries(['STR_TROPHY_GAMBLER_PREQ','STR_ANY_BASIC_TROPHY_UNLOCKED','STR_MESS_HALL','STR_NEWSPAPER','STR_SHADOWS','STR_CAPTAINS_RANK_03','STR_CAPTAINS_RANK_04','STR_CLOAKING_DEVICE'].map(k=>[k,s.current().researched.has(k)]))});
+          const s=make(), baseline=snapshot(s), probes=[];
+          const attempt=(session,index,step=row.actions[index])=>{
+            const before=snapshot(session),r=session.append(step);
+            probes.push({index,step,ok:r.ok,reason:r.reason??null,before,after:snapshot(session)});
+            if(!r.ok)assert.deepEqual(snapshot(session),before,'rejected probe mutated state');
+            return r.ok;
+          };
+          assert.equal(attempt(make(),508,{type:'research',id:'STR_CLOAKING_DEVICE'}),false);
+          attempt(make(),1636);
+          // Reuse only existing source-bound witnesses. Stop on first rejection.
+          const order=[815,801,811,810,865,...Array.from({length:19},(_,i)=>861+i).filter(i=>i!==865),880,881,882,1636,1638];
+          for(const i of order){if(!attempt(s,i))break;}
+          if(s.current().researched.has('STR_CAPTAINS_RANK_04'))attempt(s,508,{type:'research',id:'STR_CLOAKING_DEVICE'});
+          const report={baseline,probes,final:snapshot(s),actualGameCertified:false,productionChanged:false,fullReplay:false};
+          fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n');
+          console.log(JSON.stringify(report));
+          `);
+          NODE
+          node --check tools/rank04-prefix-probe.mjs
+      - name: Execute isolated rank04 prefix diagnostics
+        run: node tools/rank04-prefix-probe.mjs "$RUNNER_TEMP/rank04-prefix.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-rank04-prefix-diagnostics
+          path: ${{ runner.temp }}/rank04-prefix.json
+          if-no-files-found: warn
