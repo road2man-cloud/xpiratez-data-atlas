@@ -1,0 +1,65 @@
+name: Validate A-B-C integrated ALT4 replay (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths: ['.github/workflows/validate-a-0003-bc-replay.yml']
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-bc-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify combined source pins and restore immutable test evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:public/db-runtime.js)" = ddb120b0c7def5a639116e9c085799013ae7a819
+          test "$(git rev-parse HEAD:public/soldiers/modern/specimen-supply.js)" = 09d50354f298399314a1948975908f3ba3ba3820
+          test "$(git rev-parse HEAD:public/soldiers/modern/logical-research-route.js)" = 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
+          test "$(git rev-parse HEAD:public/data/soldier-career-normalized-v1-direct.js)" = a2b534fcefcae84626c7fd4eda1c73944af75ff1
+          git fetch origin 66687faa5a0a5c161ac630b7976c689391994487 ac371f96c3a029418238743543f8e784e8afea57
+          test "$(git rev-parse 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs)" = 3ed677dd6dfd1a504478baf8854faf490dd5fd56
+          test "$(git rev-parse 66687faa5a0a5c161ac630b7976c689391994487:docs/parallel-development/evidence/B/XPZ-B-0001-2110-prefix-2158-extension.json)" = 6514e3a31da29938556310bc9bb2389057884212
+          test "$(git rev-parse ac371f96c3a029418238743543f8e784e8afea57:tools/test-parallel-XPZ-C-0001.mjs)" = aae68f293475156fb95da5059ce065160de41d31
+          git show 66687faa5a0a5c161ac630b7976c689391994487:tools/test-parallel-XPZ-B-0001-current-prefix.mjs > tools/test-parallel-XPZ-B-0001-current-prefix.mjs
+          git show 66687faa5a0a5c161ac630b7976c689391994487:docs/parallel-development/evidence/B/XPZ-B-0001-2110-prefix-2158-extension.json > "$RUNNER_TEMP/expected.json"
+          git show ac371f96c3a029418238743543f8e784e8afea57:tools/test-parallel-XPZ-C-0001.mjs > tools/test-parallel-XPZ-C-0001.mjs
+      - name: Execute actual combined module and prefix plus suffix replay
+        run: node tools/test-parallel-XPZ-B-0001-current-prefix.mjs "$RUNNER_TEMP/actual.json"
+      - name: Require exact B evidence equality and no state drift
+        shell: bash
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=n=>JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+n+'.json','utf8'));
+          const expected=read('expected'),actual=read('actual');
+          for(const field of ['source','prefix','prison','red','result','suffix']) assert.deepEqual(actual[field],expected[field],field);
+          assert.deepEqual(actual.prefix.stateDiff,[]);
+          assert.deepEqual(actual.prefix.soldierDiff,[]);
+          assert.equal(actual.result.actions,2158);
+          assert.equal(actual.result.final.research,1421);
+          assert.equal(actual.result.actualGameCertified,false);
+          assert.equal(actual.result.productionChanged,false);
+          console.log('PASS exact combined ALT4 2158/1421 evidence equality; no certification');
+          NODE
+      - name: Verify C optimization behavior on combined modules
+        run: node --test tools/test-parallel-XPZ-C-0001.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abc-alt4-replay-evidence
+          path: |
+            ${{ runner.temp }}/actual.json
+            ${{ runner.temp }}/expected.json
+          if-no-files-found: warn
