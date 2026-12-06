@@ -1,0 +1,1798 @@
+{
+  "schema": "XPZ_B_GDX_SCHOOLBUS_GNOME_V1",
+  "source": {
+    "main": "28e92941da97d35adf5f0dbdf8b6dbf7e674a465",
+    "a": "1dc9fd58a15e691b9927186f50e49bf9040c1984",
+    "b": "c4fa528ff501bfd7f06c234a93f6164924557b7b",
+    "priorSha256": "1fc76f1e9a2ab249e5e9f1d6aea26dfc5cb9ca599c1267cc43861cf65ae3f5f6",
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "policy": "known-gates-first",
+  "scriptHistory": [
+    {
+      "index": 4,
+      "month": 0,
+      "script": "STR_CAPTAIN_PERSONALITY_TEST",
+      "event": "STR_CAPTAIN_PERSONALITY_TEST"
+    },
+    {
+      "index": 161,
+      "month": 1,
+      "script": "STR_CAPTAINS_RANK_01",
+      "event": "STR_CAPTAINS_RANK_01"
+    },
+    {
+      "index": 168,
+      "month": 2,
+      "script": "STR_CAPTAINS_RANK_02",
+      "event": "STR_CAPTAINS_RANK_02"
+    },
+    {
+      "index": 171,
+      "month": 2,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 173,
+      "month": 2,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 175,
+      "month": 2,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 178,
+      "month": 2,
+      "script": "STR_BLACKMARCH_GNOME_EVENT_1",
+      "event": "STR_BLACKMARCH_GNOME_EVENT"
+    },
+    {
+      "index": 200,
+      "month": 4,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 202,
+      "month": 4,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 208,
+      "month": 4,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 210,
+      "month": 4,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 221,
+      "month": 5,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 224,
+      "month": 6,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 231,
+      "month": 7,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 235,
+      "month": 8,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 238,
+      "month": 9,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 240,
+      "month": 10,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 242,
+      "month": 11,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 244,
+      "month": 12,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 246,
+      "month": 13,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 248,
+      "month": 14,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 250,
+      "month": 15,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 253,
+      "month": 16,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 257,
+      "month": 17,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 259,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 316,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 319,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 323,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 326,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 329,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 333,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 336,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 339,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 340,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 343,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 346,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 349,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 356,
+      "month": 18,
+      "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT"
+    },
+    {
+      "index": 357,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 358,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 361,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 366,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 368,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 370,
+      "month": 18,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WAY_OF_THE_SWORD"
+    },
+    {
+      "index": 375,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 376,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 380,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 382,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 386,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 389,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 393,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 395,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 398,
+      "month": 18,
+      "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT"
+    },
+    {
+      "index": 401,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 403,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 405,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 407,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 409,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 411,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 415,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 417,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 419,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 422,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 424,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 426,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 428,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 430,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 431,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_COOKING_EVENT_RECIPES"
+    },
+    {
+      "index": 433,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 435,
+      "month": 18,
+      "script": "STR_AIR_BANDITS_EVENT",
+      "event": "STR_AIR_BANDITS_EVENT"
+    },
+    {
+      "index": 436,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 439,
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "event": "STR_GNOME_TECH_EVENT"
+    },
+    {
+      "index": 472,
+      "month": 18,
+      "script": "STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT",
+      "event": "STR_DOUBLEGRAY_SEE_THE_WORLD"
+    },
+    {
+      "index": 483,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 488,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 491,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 493,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 495,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 497,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 500,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 502,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 504,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 506,
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 512,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 515,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 517,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 519,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 521,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 523,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    },
+    {
+      "index": 525,
+      "month": 20,
+      "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+      "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3"
+    },
+    {
+      "index": 527,
+      "month": 20,
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "event": "STR_GAMBLING_NIGHT_WIN"
+    },
+    {
+      "index": 532,
+      "month": 20,
+      "script": "STR_KNOCK_KNOCK_0",
+      "event": "STR_KNOCK_KNOCK_CATGIRL"
+    },
+    {
+      "index": 537,
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES"
+    }
+  ],
+  "rawGnome": "  - name: STR_GNOME\n    requiresBaseFunc: [CPU]\n    cost: 25\n    points: 25\n    needItem: true\n    getOneFree:\n      - STR_SHADOWS\n      - STR_OLD_BOOKS\n      - STR_MARSEC\n      - STR_NINJA\n      - STR_HISTORY_001\n      - STR_HISTORY_002\n      - STR_HISTORY_003\n      - STR_HISTORY_004\n      - STR_HISTORY_005\n      - STR_HISTORY_006\n      - STR_HISTORY_007\n      - STR_HISTORY_008\n      - STR_HISTORY_009\n      - STR_HISTORY_010\n      - STR_HISTORY_011\n      - STR_HISTORY_016\n      - STR_HISTORY_019\n      - STR_GNOME_TOME_3\n      - STR_GNOME_TOME_5\n      - STR_GNOME_TOME_6\n      - STR_GNOME_TOME_9\n      - STR_GNOME_TOME_13\n      - STR_WEIRDNESS\n      - STR_STUN_BATON\n      - STR_WRENCH\n      - STR_FAN\n      - STR_SUPER_STAPLER\n      - STR_ARC_WELDER\n      - STR_MACHINEGUN_LIGHT\n      - STR_DYNAMITE\n      - STR_PARTS_WEAPON_ADV\n      - STR_PARTS_WEAPON_MC\n      - STR_PARTS_GAUSS_CAPACITOR\n      - STR_PARTS_GAUSS_COIL\n      - STR_PARTS_LASER_CRYSTAL\n      - STR_PARTS_LASER_LENS\n      - STR_PARTS_HEAVY_COUPLINGS\n      - STR_ROBOTIC_SPIDERS\n      - STR_ADVANCED_WEAPONS\n      - STR_SMALL_MEDIPACK\n      - STR_SC_WIRE\n      - STR_ELERIUM_115\n      - STR_ALIEN_ALLOYS\n      - STR_SECURITY_CORPSE\n      - STR_MUTON_CORPSE\n      - STR_YELLOW_GEM\n      - STR_BLUE_GEM\n      - STR_GREEN_GEM\n      - STR_RED_GEM\n      - STR_DIAMOND\n      - STR_SILVER_BAR\n      - STR_ORE\n      - STR_LIQUID_METALS\n      - STR_HC_BS_AMMO\n      - STR_SSRL\n      - PILLBOX_ARMOR\n      - FIELD_GUN_ARMOR\n      - STR_TURRET_MINIGUN_ARMOR\n      - STR_VIPER_LAUNCHER_DAMAGED\n      - STR_SHROOM_BROWN\n      - STR_SHROOM_RED\n      - STR_SHROOM_WHITE\n      - STR_CHOCOLATE\n      - STR_PINK_DESERTS\n      - STR_UNDERGROUND_ANOMALY\n      - STR_GRAVBALL_LEAGUE\n      - STR_JILLSVILLE\n      - STR_RIMRIDERS\n      - STR_PEREGRINES\n      - STR_HELLERIUM_ECONOMY\n      - STR_CAR_CORPSE\n      - STR_SECRET_SOCIETIES\n      - STR_GNOME_MINING_SUIT\n      - STR_FROG_INTERCEPTOR\n      - STR_ECLIPSE_INTERCEPTOR\n      - STR_X35_INTERCEPTOR\n      - STR_MIG_INTERCEPTOR\n      - STR_RED_BARON_INTERCEPTOR\n      - STR_HURICANE_INTERCEPTOR\n      - STR_PINUP_113\n      - STR_PINUP_118\n      - STR_PINUP_125\n      - STR_PINUP_133\n      - STR_PINUP_134\n      - STR_PINUP_135\n      - STR_PINUP_138\n      - STR_PINUP_140\n      - STR_PINUP_141\n      - STR_PINUP_144\n      - STR_PINUP_146\n      - STR_PINUP_153\n      - STR_PINUP_156\n      - STR_PINUP_161\n      - STR_VIP_008\n      - STR_VIP_010\n      - STR_POETRY_001\n      - STR_POETRY_002\n      - STR_POETRY_003\n    getOneFreeProtected:\n      STR_OLD_BOOKS:\n        - STR_SCHOOL_BOOKS_ITEM\n      STR_CLOAKING_DEVICE:\n        - STR_SHADOWTECH\n      STR_THE_UNDERGROUND_FACILITY_QUEST:\n        - STR_TENTACLEHIVE_TERRORIST",
+  "rawSchool": "  - name: STR_SCHOOLBUS_EVENT\n    description: STR_SCHOOLBUS_EVENT_DESCRIPTION\n    background: CURSED_BUS_BACKGROUND.SCR\n    everyItemList: [STR_SCHOOLBUS_ITEM, STR_GNOME, STR_GNOME, STR_GNOME, STR_GNOME, STR_GNOME, STR_GNOME, STR_GNOME, STR_HUMAN_NOBLEWOMAN, STR_OLD_BOOKS, STR_SCHOOL_BOOKS_ITEM, STR_LONGEVITY_SERUM, STR_LONGEVITY_SERUM, STR_LONGEVITY_SERUM]\n    music: STRATEGIST_DEVILMAN\n    timer: 20000\n    timerRandom: 15000",
+  "rawSchoolScript": "  - type: STR_SCHOOLBUS_EVENT\n    oneTimeRandomEvents:\n      STR_SCHOOLBUS_EVENT: 100\n    firstMonth: 0\n    researchTriggers:\n       STR_REJECT_THE_POWER: true\n    executionOdds: 75",
+  "start": {
+    "actions": 539,
+    "research": 639,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "gnomeStock": 0,
+    "stock": {
+      "STR_SCHOOLBUS_ITEM": 0,
+      "STR_GNOME": 0,
+      "STR_HUMAN_NOBLEWOMAN": 0,
+      "STR_OLD_BOOKS": 0,
+      "STR_SCHOOL_BOOKS_ITEM": 0,
+      "STR_LONGEVITY_SERUM": 0
+    },
+    "gnomeResearch": true,
+    "cpu": true,
+    "embrace": true,
+    "reject": false
+  },
+  "supplyState": {
+    "actions": 541,
+    "research": 639,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "gnomeStock": 1,
+    "stock": {
+      "STR_SCHOOLBUS_ITEM": 0,
+      "STR_GNOME": 1,
+      "STR_HUMAN_NOBLEWOMAN": 0,
+      "STR_OLD_BOOKS": 0,
+      "STR_SCHOOL_BOOKS_ITEM": 0,
+      "STR_LONGEVITY_SERUM": 0
+    },
+    "gnomeResearch": true,
+    "cpu": true,
+    "embrace": true,
+    "reject": false
+  },
+  "end": {
+    "actions": 547,
+    "research": 643,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "gnomeStock": 1,
+    "stock": {
+      "STR_SCHOOLBUS_ITEM": 0,
+      "STR_GNOME": 1,
+      "STR_HUMAN_NOBLEWOMAN": 0,
+      "STR_OLD_BOOKS": 0,
+      "STR_SCHOOL_BOOKS_ITEM": 0,
+      "STR_LONGEVITY_SERUM": 0
+    },
+    "gnomeResearch": true,
+    "cpu": true,
+    "embrace": true,
+    "reject": false
+  },
+  "originEvidence": [
+    {
+      "index": 180,
+      "step": {
+        "type": "research",
+        "id": "STR_GNOME"
+      }
+    },
+    {
+      "index": 181,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SHADOWS",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 183,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      }
+    },
+    {
+      "index": 184,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SC_WIRE",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 188,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      }
+    },
+    {
+      "index": 189,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SCHOOL_BOOKS_ITEM",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 190,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      }
+    },
+    {
+      "index": 191,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_CHOCOLATE",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 192,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DATA_DISK_B",
+        "recipe": "STR_GNOME_RECRUITMENT",
+        "count": 1
+      }
+    },
+    {
+      "index": 206,
+      "step": {
+        "type": "research",
+        "id": "STR_GNOME_TECH"
+      }
+    },
+    {
+      "index": 253,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ALIEN_ALLOYS",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 257,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_LASER_CRYSTAL",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 259,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_LASER_LENS",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 290,
+      "step": {
+        "type": "research",
+        "id": "STR_GNOME_EXPERIMENT_OUTFIT"
+      }
+    },
+    {
+      "index": 316,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ARC_WELDER",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 323,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_PARTS_WEAPON_ADV",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 326,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SECURITY_CORPSE",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 339,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_ELERIUM_115",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 357,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SMALL_MEDIPACK",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 361,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_SSRL",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 375,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_DYNAMITE",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 436,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_CAR_CORPSE",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 439,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_MACHINEGUN_LIGHT",
+        "assumeOutcome": true
+      }
+    }
+  ],
+  "sourceAudit": [
+    {
+      "event": "STR_BLACKMARCH_GNOME_EVENT",
+      "script": "STR_BLACKMARCH_GNOME_EVENT_1",
+      "kind": "blocked",
+      "blocked": [
+        "이벤트 종료: 3개월, 현재 20개월"
+      ],
+      "pending": [],
+      "unknown": [
+        "기지 국가 보유 상태 미확인: STR_GERMANY"
+      ],
+      "firstMonth": 2,
+      "lastMonth": 3,
+      "executionOdds": 100,
+      "rawScript": "  - type: STR_BLACKMARCH_GNOME_EVENT_1\n    eventWeights:\n      0:\n        STR_BLACKMARCH_GNOME_EVENT: 100\n    firstMonth: 2\n    lastMonth: 3\n    xcomBaseInCountryTriggers:\n       STR_GERMANY: true\n    executionOdds: 100",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_BLACKMARCH_GNOME_EVENT",
+      "script": "STR_BLACKMARCH_GNOME_EVENT_2",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 7%의 무작위 통과 필요"
+      ],
+      "unknown": [
+        "기지 국가 보유 상태 미확인: STR_GERMANY"
+      ],
+      "firstMonth": 4,
+      "lastMonth": null,
+      "executionOdds": 7,
+      "rawScript": "  - type: STR_BLACKMARCH_GNOME_EVENT_2\n    eventWeights:\n      0:\n        STR_BLACKMARCH_GNOME_EVENT: 100\n    firstMonth: 4\n    xcomBaseInCountryTriggers:\n       STR_GERMANY: true\n    executionOdds: 7",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_SCHOOLBUS_EVENT",
+      "script": "STR_SCHOOLBUS_EVENT",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_REJECT_THE_POWER"
+      ],
+      "pending": [
+        "실행 확률 75%의 무작위 통과 필요",
+        "일회성 이벤트 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 75,
+      "rawScript": "  - type: STR_SCHOOLBUS_EVENT\n    oneTimeRandomEvents:\n      STR_SCHOOLBUS_EVENT: 100\n    firstMonth: 0\n    researchTriggers:\n       STR_REJECT_THE_POWER: true\n    executionOdds: 75",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_DUMBLAZY_AT_SEANS_RABID_FANS",
+      "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_1",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAIN_DUMBLAZY"
+      ],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_DUMBLAZY_EVENTS_1\n    eventWeights: &DumblazyEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_PRO: 50\n        STR_OPERATION_BROKEN_WAGON: 100\n        STR_DUMBLAZY_SEDUCTION: 100\n        STR_DUMBLAZY_EROTIC_ADVENTURE: 100\n        STR_DUMBLAZY_CARING_CAPTAIN: 100\n        STR_DUMBLAZY_HARDWORKING_CAPTAIN: 100\n        STR_DUMBLAZY_AT_SEANS_RABID_FANS: 150\n        STR_DUMBLAZY_PIRATEZ: 100\n        STR_DUMBLAZY_DONATION: 70\n        STR_DUMBLAZY_LOVE_IS_STRONGER: 100\n        STR_DUMBLAZY_CHERRYPICKING: 100\n        STR_DUMBLAZY_PICKING_BRAINS: 100\n        STR_DUMBASS_LALATINA: 30\n        STR_GOLD_SCORED: 100\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n    executionOdds: 20",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_DUMBLAZY_AT_SEANS_RABID_FANS",
+      "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_2",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAIN_DUMBLAZY"
+      ],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_DUMBLAZY_EVENTS_2\n    eventWeights: *DumblazyEvents\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_DUMBLAZY_EVENTS_1\n    eventWeights: &DumblazyEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_PRO: 50\n        STR_OPERATION_BROKEN_WAGON: 100\n        STR_DUMBLAZY_SEDUCTION: 100\n        STR_DUMBLAZY_EROTIC_ADVENTURE: 100\n        STR_DUMBLAZY_CARING_CAPTAIN: 100\n        STR_DUMBLAZY_HARDWORKING_CAPTAIN: 100\n        STR_DUMBLAZY_AT_SEANS_RABID_FANS: 150\n        STR_DUMBLAZY_PIRATEZ: 100\n        STR_DUMBLAZY_DONATION: 70\n        STR_DUMBLAZY_LOVE_IS_STRONGER: 100\n        STR_DUMBLAZY_CHERRYPICKING: 100\n        STR_DUMBLAZY_PICKING_BRAINS: 100\n        STR_DUMBASS_LALATINA: 30\n        STR_GOLD_SCORED: 100\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n    executionOdds: 20"
+    },
+    {
+      "event": "STR_DUMBLAZY_AT_SEANS_RABID_FANS",
+      "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_3",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAIN_DUMBLAZY"
+      ],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_DUMBLAZY_EVENTS_3\n    eventWeights: *DumblazyEvents\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_DUMBLAZY_EVENTS_1\n    eventWeights: &DumblazyEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_PRO: 50\n        STR_OPERATION_BROKEN_WAGON: 100\n        STR_DUMBLAZY_SEDUCTION: 100\n        STR_DUMBLAZY_EROTIC_ADVENTURE: 100\n        STR_DUMBLAZY_CARING_CAPTAIN: 100\n        STR_DUMBLAZY_HARDWORKING_CAPTAIN: 100\n        STR_DUMBLAZY_AT_SEANS_RABID_FANS: 150\n        STR_DUMBLAZY_PIRATEZ: 100\n        STR_DUMBLAZY_DONATION: 70\n        STR_DUMBLAZY_LOVE_IS_STRONGER: 100\n        STR_DUMBLAZY_CHERRYPICKING: 100\n        STR_DUMBLAZY_PICKING_BRAINS: 100\n        STR_DUMBASS_LALATINA: 30\n        STR_GOLD_SCORED: 100\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n    executionOdds: 20"
+    },
+    {
+      "event": "STR_DUMBLAZY_AT_SEANS_RABID_FANS",
+      "script": "STR_CBT_CHAMP_CHAMP",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_DUMBASS_CBT_CHAMPION"
+      ],
+      "pending": [
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 100,
+      "rawScript": "  - type: STR_CBT_CHAMP_CHAMP\n    eventWeights:\n      0:\n        STR_KNOCK_KNOCK_WILLING_SLAVE: 100\n        STR_GOLD_AT_SEANS_NEW_FACES: 100\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_DUMBLAZY_AT_SEANS_RABID_FANS: 100\n    researchTriggers:\n       STR_DUMBASS_CBT_CHAMPION: true\n    executionOdds: 100",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_SAINTS_REINFORCEMENTS",
+      "script": "STR_SAINT_EVENTS",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAIN_SAINT"
+      ],
+      "pending": [
+        "실행 확률 44%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 44,
+      "rawScript": "  - type: STR_SAINT_EVENTS\n    eventWeights: &SaintEvents\n      0:\n        STR_OMNIVENDER: 10\n        STR_SAINTS_REINFORCEMENTS: 100\n        STR_EXPERIMENTAL_NUDITY: 25\n    researchTriggers:\n       STR_CAPTAIN_SAINT: true\n    executionOdds: 44",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_SAINTS_REINFORCEMENTS",
+      "script": "STR_SAINT_EVENTS2",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAIN_SAINT"
+      ],
+      "pending": [
+        "실행 확률 44%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 44,
+      "rawScript": "  - type: STR_SAINT_EVENTS2\n    eventWeights: *SaintEvents\n    researchTriggers:\n       STR_CAPTAIN_SAINT: true\n    executionOdds: 44\n    itemTriggers:\n       STR_LIZARDMAN_STATUE: false",
+      "rawAnchor": "  - type: STR_SAINT_EVENTS\n    eventWeights: &SaintEvents\n      0:\n        STR_OMNIVENDER: 10\n        STR_SAINTS_REINFORCEMENTS: 100\n        STR_EXPERIMENTAL_NUDITY: 25\n    researchTriggers:\n       STR_CAPTAIN_SAINT: true\n    executionOdds: 44"
+    },
+    {
+      "event": "STR_FORTUNA_ANOMALY_EVENT",
+      "script": "STR_FORTUNA_ANOMALY_EVENT",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_FORTUNA_ANOMALY",
+        "필수 연구 미완료: STR_ANOMALY_DEP",
+        "아이템 필요: STR_FORTUNA_ANOMALY"
+      ],
+      "pending": [],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 100,
+      "rawScript": "  - type: STR_FORTUNA_ANOMALY_EVENT\n    eventWeights:\n      0:\n        STR_FORTUNA_ANOMALY_EVENT: 100\n    researchTriggers:\n       STR_FORTUNA_ANOMALY: true\n       STR_ANOMALY_DEP: true\n       STR_ANOMALY_DEP2: false\n    itemTriggers:\n       STR_FORTUNA_ANOMALY: true\n    executionOdds: 100",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_1_LADY",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A60"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_1_LADY\n    eventWeights: &GudrunEventsRomanceLady\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 200\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 200\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_2_LADY",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A60"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_2_LADY\n    eventWeights: *GudrunEventsRomanceLady\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_LADY\n    eventWeights: &GudrunEventsRomanceLady\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 200\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 200\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_3_LADY",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A60"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_3_LADY\n    eventWeights: *GudrunEventsRomanceLady\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_LADY\n    eventWeights: &GudrunEventsRomanceLady\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 200\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 200\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_4_LADY",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A60"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_4_LADY\n    eventWeights: *GudrunEventsRomanceLady\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_LADY\n    eventWeights: &GudrunEventsRomanceLady\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 200\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 200\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A60: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A70"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_1_SORCERESS\n    eventWeights: &GudrunEventsRomanceSorceress\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 150\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 150\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 150\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A70"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_2_SORCERESS\n    eventWeights: *GudrunEventsRomanceSorceress\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_SORCERESS\n    eventWeights: &GudrunEventsRomanceSorceress\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 150\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 150\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 150\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A70"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_3_SORCERESS\n    eventWeights: *GudrunEventsRomanceSorceress\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_SORCERESS\n    eventWeights: &GudrunEventsRomanceSorceress\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 150\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 150\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 150\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+      "kind": "blocked",
+      "blocked": [
+        "아이템 필요: STR_DOCTOR_X_A70"
+      ],
+      "pending": [
+        "실행 확률 27%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 27,
+      "rawScript": "  - type: STR_GDX_EVENT_ROMANCE_4_SORCERESS\n    eventWeights: *GudrunEventsRomanceSorceress\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27",
+      "rawAnchor": "  - type: STR_GDX_EVENT_ROMANCE_1_SORCERESS\n    eventWeights: &GudrunEventsRomanceSorceress\n      0:\n        STR_GDX_EVENT_ROMANCE_GIFTS: 100\n        STR_GDX_EVENT_ROMANCE_DISK: 100\n        STR_GDX_EVENT_ROMANCE_RATS: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 150\n        STR_GDX_EVENT_ROMANCE_TOMATOES: 100\n        STR_GDX_EVENT_ROMANCE_QUIPS: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_ROMANCE_SUBMISSIVE: 100\n        STR_GDX_EVENT_ROMANCE_DIPLOMACY: 150\n        STR_GDX_EVENT_ROMANCE_GLAMOUR: 150\n        STR_GDX_EVENT_ROMANCE_TOPLESS_BEACH: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 150\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 75\n    itemTriggers:\n       STR_DOCTOR_X_A70: true\n    executionOdds: 27"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_GDX_067",
+        "아이템 필요: STR_DOCTOR_X_VAMPIRE"
+      ],
+      "pending": [
+        "실행 확률 36%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 36,
+      "rawScript": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_1\n    eventWeights: &GudrunEventsVampirePrincess\n      0:\n        STR_GDX_EVENT_VAMPIRE_RAMPAGE: 100\n        STR_GDX_EVENT_VAMPIRE_DOMINATION: 150\n        STR_GDX_EVENT_VAMPIRE_BLOODLUST: 100\n        STR_GDX_EVENT_VAMPIRE_KISS: 100\n        STR_GDX_EVENT_VAMPIRE_DANCE: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 175\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_GDX_067",
+        "아이템 필요: STR_DOCTOR_X_VAMPIRE"
+      ],
+      "pending": [
+        "실행 확률 36%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 36,
+      "rawScript": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_2\n    eventWeights: *GudrunEventsVampirePrincess\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36",
+      "rawAnchor": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_1\n    eventWeights: &GudrunEventsVampirePrincess\n      0:\n        STR_GDX_EVENT_VAMPIRE_RAMPAGE: 100\n        STR_GDX_EVENT_VAMPIRE_DOMINATION: 150\n        STR_GDX_EVENT_VAMPIRE_BLOODLUST: 100\n        STR_GDX_EVENT_VAMPIRE_KISS: 100\n        STR_GDX_EVENT_VAMPIRE_DANCE: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 175\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_GDX_067",
+        "아이템 필요: STR_DOCTOR_X_VAMPIRE"
+      ],
+      "pending": [
+        "실행 확률 36%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 36,
+      "rawScript": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_3\n    eventWeights: *GudrunEventsVampirePrincess\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36",
+      "rawAnchor": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_1\n    eventWeights: &GudrunEventsVampirePrincess\n      0:\n        STR_GDX_EVENT_VAMPIRE_RAMPAGE: 100\n        STR_GDX_EVENT_VAMPIRE_DOMINATION: 150\n        STR_GDX_EVENT_VAMPIRE_BLOODLUST: 100\n        STR_GDX_EVENT_VAMPIRE_KISS: 100\n        STR_GDX_EVENT_VAMPIRE_DANCE: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 175\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36"
+    },
+    {
+      "event": "STR_GDX_EVENT_GNOME",
+      "script": "STR_GDX_EVENT_VAMPIRE_ROUTE_4",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_GDX_067",
+        "아이템 필요: STR_DOCTOR_X_VAMPIRE"
+      ],
+      "pending": [
+        "실행 확률 36%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 36,
+      "rawScript": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_4\n    eventWeights: *GudrunEventsVampirePrincess\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36",
+      "rawAnchor": "  - type: STR_GDX_EVENT_VAMPIRE_ROUTE_1\n    eventWeights: &GudrunEventsVampirePrincess\n      0:\n        STR_GDX_EVENT_VAMPIRE_RAMPAGE: 100\n        STR_GDX_EVENT_VAMPIRE_DOMINATION: 150\n        STR_GDX_EVENT_VAMPIRE_BLOODLUST: 100\n        STR_GDX_EVENT_VAMPIRE_KISS: 100\n        STR_GDX_EVENT_VAMPIRE_DANCE: 100\n        STR_GDX_EVENT_ROMANCE_BOOK: 100\n        STR_GDX_EVENT_ROMANCE_SLUT: 100\n        STR_GDX_EVENT_MAGIC: 100\n        STR_GDX_EVENT_GNOME: 50\n        STR_GDX_EVENT_ABYSS_SHUNT: 50\n        STR_GDX_EVENT_MONSTER_IN_MY_BED: 175\n    researchTriggers:\n       STR_GDX_067: true\n    itemTriggers:\n       STR_DOCTOR_X_VAMPIRE: true\n    executionOdds: 36"
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_2\n    eventWeights: *JackdumbEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20"
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_3\n    eventWeights: *JackdumbEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20"
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_TROUBLESEEKING_2",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 1,
+      "lastMonth": null,
+      "executionOdds": 23,
+      "rawScript": "  - type: STR_TROUBLESEEKING_2\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 125\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_JACKDUMB: true",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_TROUBLESEEKING_3",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 1,
+      "lastMonth": null,
+      "executionOdds": 23,
+      "rawScript": "  - type: STR_TROUBLESEEKING_3\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 150\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_JACKDUMB: true",
+      "rawAnchor": null
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_TROUBLESEEKING_4",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01",
+        "필수 연구 미완료: STR_CAPTAIN_DUMBASS",
+        "필수 연구 미완료: STR_CAPTAIN_SAINT"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "firstMonth": 1,
+      "lastMonth": null,
+      "executionOdds": 23,
+      "rawScript": "  - type: STR_TROUBLESEEKING_4\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 125\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 125\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 125\n        STR_TROUBLESEEKING_FINE: 100\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_DUMBASS: true\n       STR_CAPTAIN_SAINT: true",
+      "rawAnchor": null
+    }
+  ],
+  "recipeAudit": [
+    {
+      "id": "STR_GNOME_ARMORED_EXTRACTION",
+      "requiredItems": {
+        "STR_GNOME_ARMORED": 1
+      },
+      "missingItems": [
+        [
+          "STR_GNOME_ARMORED",
+          1
+        ]
+      ],
+      "missingResearch": [
+        "STR_GNOME_ARMORED"
+      ],
+      "missingFunctions": [],
+      "cost": 0
+    },
+    {
+      "id": "STR_GNOME_MAD_SALVAGE",
+      "requiredItems": {
+        "STR_GNOME_MAD": 1,
+        "STR_CHOCOLATE": 9,
+        "STR_NOOSE": 8,
+        "STR_MOONSHINE": 7,
+        "STR_COINS": 6
+      },
+      "missingItems": [
+        [
+          "STR_GNOME_MAD",
+          1
+        ],
+        [
+          "STR_CHOCOLATE",
+          9
+        ],
+        [
+          "STR_NOOSE",
+          8
+        ],
+        [
+          "STR_MOONSHINE",
+          7
+        ],
+        [
+          "STR_COINS",
+          6
+        ]
+      ],
+      "missingResearch": [
+        "STR_GNOME_MAD",
+        "STR_PERSUASION"
+      ],
+      "missingFunctions": [],
+      "cost": 800
+    },
+    {
+      "id": "STR_LOOTBOX_SMUGGLER_EX",
+      "requiredItems": {
+        "STR_LOOTBOX_SMUGGLER": 1
+      },
+      "missingItems": [
+        [
+          "STR_LOOTBOX_SMUGGLER",
+          1
+        ]
+      ],
+      "missingResearch": [
+        "STR_LOOTBOX_SMUGGLER"
+      ],
+      "missingFunctions": [
+        "WORKS"
+      ],
+      "cost": null
+    },
+    {
+      "id": "STR_PRINCES_GIFT_OPEN",
+      "requiredItems": {
+        "STR_PRINCES_GIFT": 1
+      },
+      "missingItems": [
+        [
+          "STR_PRINCES_GIFT",
+          1
+        ]
+      ],
+      "missingResearch": [
+        "STR_PRINCES_GIFT"
+      ],
+      "missingFunctions": [],
+      "cost": null
+    },
+    {
+      "id": "STR_GOLDEN_APPLE_USE",
+      "requiredItems": {
+        "STR_GOLDEN_APPLE": 1
+      },
+      "missingItems": [
+        [
+          "STR_GOLDEN_APPLE",
+          1
+        ]
+      ],
+      "missingResearch": [
+        "STR_GOLDEN_APPLE"
+      ],
+      "missingFunctions": [],
+      "cost": null
+    },
+    {
+      "id": "STR_CINDERELLA_PROJECT",
+      "requiredItems": {
+        "STR_BOOT": 1
+      },
+      "missingItems": [
+        [
+          "STR_BOOT",
+          1
+        ]
+      ],
+      "missingResearch": [
+        "STR_CINDERELLA_PROJECT"
+      ],
+      "missingFunctions": [],
+      "cost": null
+    }
+  ],
+  "negative": [
+    "schoolbus event blocked",
+    "schoolbus receipt blocked",
+    "duplicate receipt blocked"
+  ],
+  "pairSteps": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_FROG_INTERCEPTOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_MIG_INTERCEPTOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_X35_INTERCEPTOR",
+      "assumeOutcome": true
+    }
+  ],
+  "allPairs": true,
+  "pairBlock": null,
+  "log": [
+    {
+      "tag": "negative original schoolbus event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SCHOOLBUS_EVENT",
+        "script": "STR_SCHOOLBUS_EVENT",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_REJECT_THE_POWER",
+      "added": [],
+      "beforeActions": 539,
+      "afterActions": 539,
+      "beforeStock": 0,
+      "afterStock": 0
+    },
+    {
+      "tag": "negative original schoolbus receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_SCHOOLBUS_EVENT",
+        "sourceIndex": 539,
+        "script": "STR_SCHOOLBUS_EVENT",
+        "receiptKey": "event:STR_SCHOOLBUS_EVENT",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 539,
+      "afterActions": 539,
+      "beforeStock": 0,
+      "afterStock": 0
+    },
+    {
+      "tag": "alternative specimen event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ALLY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 539,
+      "afterActions": 540,
+      "beforeStock": 0,
+      "afterStock": 0
+    },
+    {
+      "tag": "source-bound gnome receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ALLY",
+        "sourceIndex": 539,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GNOME",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ALLY",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 540,
+      "afterActions": 541,
+      "beforeStock": 0,
+      "afterStock": 1
+    },
+    {
+      "tag": "negative duplicate receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ALLY",
+        "sourceIndex": 539,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GNOME",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ALLY",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 541,
+      "afterActions": 541,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 1",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 541,
+      "afterActions": 542,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 2",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_FROG_INTERCEPTOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_FROG_INTERCEPTOR"
+      ],
+      "beforeActions": 542,
+      "afterActions": 543,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 3",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 543,
+      "afterActions": 544,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 4",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_MIG_INTERCEPTOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_HYPERJET_PREQ",
+        "STR_MIG_INTERCEPTOR"
+      ],
+      "beforeActions": 544,
+      "afterActions": 545,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 5",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 545,
+      "afterActions": 546,
+      "beforeStock": 1,
+      "afterStock": 1
+    },
+    {
+      "tag": "original gnome pair 6",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_X35_INTERCEPTOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_X35_INTERCEPTOR"
+      ],
+      "beforeActions": 546,
+      "afterActions": 547,
+      "beforeStock": 1,
+      "afterStock": 1
+    }
+  ],
+  "added": [
+    "STR_FROG_INTERCEPTOR",
+    "STR_HYPERJET_PREQ",
+    "STR_MIG_INTERCEPTOR",
+    "STR_X35_INTERCEPTOR"
+  ],
+  "lost": [],
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ALLY",
+      "sourceIndex": 539,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GNOME",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ALLY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_FROG_INTERCEPTOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_MIG_INTERCEPTOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_X35_INTERCEPTOR",
+      "assumeOutcome": true
+    }
+  ],
+  "skippedOriginalIndices": [
+    539,
+    540
+  ],
+  "missingOptionalGzip": [
+    "public/data/soldiers-modern-index.json.gz"
+  ],
+  "actualGameCertified": false,
+  "fullCampaignReplayed": false,
+  "productionChanged": false,
+  "limitations": [
+    "Only source-bound immediate gnome pairs tested; other schoolbus rewards not replaced.",
+    "Prefix may contain preexisting conditional external inputs; their gameplay acquisition not newly certified.",
+    "Sufficient funds assumed; no funding or real clock certification."
+  ]
+}
