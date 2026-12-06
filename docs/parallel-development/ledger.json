@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 31,
+  "revision": 32,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Isolated A/B/C source candidate e3dd3b58 exists; do not recreate. Run targeted actual combined module/ALT4 regression and compare against B 2158 evidence, then check C planner equivalence and TEC051 month30 ordering. This is a source-only overlay, not full PR merges; retain worker test/evidence branches and publication hold. A/B/C file overlaps zero; PR mergeability stale or unresolved; do not force merge.",
+      "next": "Combined A/B/C read-only CI 47602522632 is active; do not duplicate. Inspect final job and actual artifact; exact comparison against B evidence and C regression must pass, then review TEC051 month30 ordering and actual mission/RNG gates. If failure, inspect first failed step and fix only the cause on isolated candidate. No production dispatch or publication.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -773,7 +773,18 @@
         "checkpointUnchanged": true,
         "runtimeVerified": false,
         "admitted": false,
-        "published": false
+        "published": false,
+        "validation": {
+          "workflow": ".github/workflows/validate-a-0003-bc-replay.yml",
+          "commit": "297c616f42ad342b3d9e1ac196f8b440f16c2435",
+          "workflowBlob": "47f990e9384c1ee64b959ec79dbc60fe5748f86d",
+          "runId": 47602522632,
+          "jobId": 145933744852,
+          "status": "in_progress",
+          "resultVerified": false,
+          "expectedActions": 2158,
+          "expectedResearch": 1421
+        }
       }
     },
     {
@@ -1033,6 +1044,14 @@
       "taskId": "XPZ-A-0003",
       "evidenceRef": "e3dd3b58c1ff7cb76c6c8d5493b15202bbbca13f",
       "reason": "Compared all 81 changed files across A/B/C; no overlap. Main since A common ancestor only ledger. Created separate two-parent candidate with A and current main, exact B runtime/supply and C planner blobs. Remote readback four exact blobs, 46/46 A diff signatures preserved, 49 files vs main, unchanged ALT4 checkpoint. Original draft branches untouched. No runtime CI, certification or deployment."
+    },
+    {
+      "event": "a-b-c-combined-replay-ci-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "297c616f42ad342b3d9e1ac196f8b440f16c2435",
+      "evidenceRef": "47602522632 / 145933744852",
+      "reason": "Existing candidate unchanged except new read-only workflow. Pinned B replay and evidence, C regression and source blobs; strict deep equality of six evidence fields and zero state drift required. GitHub run observed active, checkout underway. No result claimed, no production, no publication."
     }
   ]
 }
