@@ -1,0 +1,9 @@
+# ALT4 difficulty split: static reorder impact
+
+Main pinned 9b4fdf1779b640990111a1d6b051d3ef7ff4414d; ledger revision 34 blob e1f78dc1ea42142e1dabe6ef2e56716109c784c4. Prior trophy audit commit 8b0a94a51ad221eb2451d17dccd110a12db9eb42 preserved. Current direct route blob 71f85d93e0228a9c0f36434e60fc47677962b049, first ALT4 row alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0, parsed 2110 actions. No full comparison with old blob performed.
+
+Modern index 270fd95ec03e1c8b64d6d538173afec6f86fb1ed: no direct references to four alternative trophy IDs in missionResearchSources, eventResearchSources, commendationIndex, resourceDetails. Original faction reward rules unavailable in inspected tree; absence not proof of impossibility. Retain Gambler as witnessed candidate.
+
+Research index 3469de6013a0e8ae963889fbbe83be84de4b6a5e: 14 direct consumers of CLOAKING_DEVICE via dependencies/requires; 1603 nodes including four roots in reverse transitive closure (overapproximation, not actual lost studies; ignores alternative unlock semantics). Before rank04 exactly three direct consumers in parsed row: 509 GOLDHAWK_PROCUREMENT, 640 SAKURABUS_PROCUREMENT, 645 SHADOWBAT_PROCUREMENT. Event cloak at 508; Gambler manufacture 880, research 881, receipt 1852 refers to 881; newspaper externalInputs 1636 assumes map recovery, rank04 1638, rank05 1639. No game certification.
+
+Next implement isolated replay-based deferred-action scheduler from before 508, preserve old candidate, use actual engine acceptance rather than graph closure as mandatory prerequisites, regenerate receipt indices by original identity, never synthesize rank or items, track deferred/rejected actions and lost/gained research. First compare new and pinned old ALT4 action arrays before changing integration checkpoint. No B/C/D scope changes, no production or publication. Static audit only; scheduler and replay not implemented.
