@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 35,
+  "revision": 36,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Difficulty 1–4 2163/1425 conditional matrix and isolated registry verified; do not repeat. Preserve difficulty0 2158/1421 and B alternative 2196/1427 month30. A next: verify registry artifact digest and extract active/disabled prerequisites and resource states for four unmet goals; reconcile latest main checkpoint and C state-scoped seed identities. Do not duplicate B GDX supply or D specimen audit; no final admission or publication.",
+      "next": "Preserve all verified candidates. Early pupil 2134/1427 month30 difficulty1 and space survival frontier CI completed; no repeat. A next: coordinate duplicate mapLootEvidence claim guard with C (B 4da2513c; duplicate accepted then undone), verify undo/restore and legacy compatibility. Reconcile main direct/seed metadata per C ff263f50 (+299 historical tries); B owns GDX supply, D specimen audit. Integrate source-bound witnesses only; no production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -908,6 +908,44 @@
           "actualGameCertified": false,
           "finalAdmission": false,
           "productionChanged": false
+        },
+        "earlyPupil": {
+          "commit": "1dc9fd58a15e691b9927186f50e49bf9040c1984",
+          "runId": 47688342897,
+          "jobId": 146204912206,
+          "artifactId": 16003883711,
+          "digest": "sha256:953b9e8d62a1c35995ddf94cabf12b8e598b789acfcd96a0e4bb4e5ebbd63371",
+          "difficulty": 1,
+          "actions": 2134,
+          "research": 1427,
+          "month": 30,
+          "receipts": 326,
+          "lostResearch": 0,
+          "actualGameCertified": false,
+          "finalAdmission": false
+        },
+        "spaceSurvivalFrontier": {
+          "commit": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
+          "runId": 47717830363,
+          "jobId": 146298195638,
+          "artifactId": 16016530663,
+          "digest": "sha256:a7c821b51b5d54d861440c9d9f19ef3e3b4d03bb821edcba99488d7f87311003",
+          "baselineUnchanged": true,
+          "missing": [
+            "STR_SPACE_SURVIVAL_PREQ",
+            "STR_UBER_BELTER",
+            "STR_GDX_LAB"
+          ],
+          "zeroStock": [
+            "STR_UBER_BELTER",
+            "STR_SMUGGLER_NEGOTIATOR",
+            "STR_GDX_LAB_BLUEPRINT",
+            "STR_DOCTOR_X_HIRE",
+            "STR_GDXCAR_ITEM"
+          ],
+          "persuasionActive": true,
+          "actualGameCertified": false,
+          "finalAdmission": false
         }
       }
     },
@@ -1200,6 +1238,14 @@
       "sourceCommit": "05d749ec6926c8f9ff05e38389ac735e697aafae",
       "evidenceRef": "47682471660 / 47683780101 / 47684366219 / artifact 16002665497",
       "reason": "Completed CI logs verify four independent 2163/1425 month44 variants, zero loss, 14 duplicate receipt rejections each, distinct candidate identities, body/order and negative tests. Two of six goals active. Matrix digest checked; registry artifact metadata only. Other tasks unchanged. No production or final admission."
+    },
+    {
+      "event": "early-pupil-space-survival-frontier-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
+      "evidenceRef": "47688342897 / 16003883711; 47717830363 / 16016530663; B 4da2513c; C ff263f50",
+      "reason": "Actual CI confirms 2134 actions, 1427 research, month30, 326 receipts, zero research loss; SPACE_SURVIVAL direct prerequisites 4/5 active; Belter and Lab missing, zero relevant stock; reversible probes preserve baseline. No admission or publication. Other tasks unchanged."
     }
   ]
 }
