@@ -1,0 +1,40 @@
+name: Inspect ALT4 space survival integration frontier (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-alt4-space-survival-frontier.mjs'
+      - '.github/workflows/validate-a-0003-alt4-space-survival-frontier.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-alt4-space-survival-frontier
+  cancel-in-progress: false
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore immutable successful candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16003883711/zip" > "$RUNNER_TEMP/pupil.zip"
+          echo "953b9e8d62a1c35995ddf94cabf12b8e598b789acfcd96a0e4bb4e5ebbd63371  $RUNNER_TEMP/pupil.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/pupil.zip" early-pupil.json > "$RUNNER_TEMP/pupil.json"
+      - name: Syntax check
+        run: node --check tools/test-parallel-XPZ-A-0003-alt4-space-survival-frontier.mjs
+      - name: Inspect actual candidate state and reversible lab probes
+        run: node tools/test-parallel-XPZ-A-0003-alt4-space-survival-frontier.mjs "$RUNNER_TEMP/pupil.json" "$RUNNER_TEMP/frontier.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-space-survival-frontier
+          path: ${{ runner.temp }}/frontier.json
+          if-no-files-found: warn
