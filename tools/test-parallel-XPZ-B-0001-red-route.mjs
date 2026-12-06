@@ -1,6 +1,7 @@
-// Read-only candidate projection diagnostic. Never installs the candidate in production.
+// Read-only regression of the installed v.o2 runtime projection repair.
 // Run from repository checkout: node tools/test-parallel-XPZ-B-0001-red-route.mjs
 import fs from 'node:fs';
+import {restoreRedWanderingItemEventRoutes} from '../public/db-runtime.js';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {eventScriptVerdict} from '../public/soldiers/modern/event-chronology.js';
@@ -41,15 +42,41 @@ function verifyRedSupply(data,row,api,clone){
  const step={type:'eventItem',event,script:ids[0],assumeOutcome:true};
  eq(itemOnlyEventIndex(data).filter(r=>r.event===event).length,0,'baseline route count');
  ok(!applyItemOnlyEvent(initial,step,data,eventScriptVerdict,clone).ok,'baseline rejected');
- // Only an in-memory candidate projection. No game rule or production data write.
- const patched={...data,itemSupply:{...data.itemSupply}};
+ // Exercise the installed runtime repair, not a parallel hand-built projection.
+ const patched=clone(data);
  for(const [id,s,g] of matches){
   ok(s.exists,'item must exist');
   eq(g.grants,[{mode:'everyMulti',count:row.raw.everyMultiItemList[id]}],'matching grant');
   eq(g.scriptIds,ids,'matching indexed IDs');
   ok(!g.directResearchAwards?.length&&!g.scriptRoutes?.length,'unexpected competing projection');
-  patched.itemSupply[id]={...s,eventGrants:s.eventGrants.map(x=>x===g?{...g,directResearchAwards:[],scriptRoutes:routes}:x)};
  }
+ eq(restoreRedWanderingItemEventRoutes(patched),6,'installed route records');
+ for(const id of [blessing,complaint]){
+  const g=patched.itemSupply[id].eventGrants.find(g=>g.event===event);
+  eq(g.scriptRoutes,routes,'exact original projected routes');
+  eq(g.directResearchAwards,[],'no research awards');
+ }
+ eq(restoreRedWanderingItemEventRoutes(patched),0,'idempotence');
+ const guards=[
+  d=>d.meta.mod.version='wrong',d=>d.meta.source.metadataSha256='wrong',
+  d=>delete d.researchRules[gate],d=>d.itemSupply[complaint].exists=false,
+  d=>d.itemSupply[complaint].eventGrants=d.itemSupply[complaint].eventGrants.filter(g=>g.event!==event),
+  d=>d.itemSupply[complaint].eventGrants.find(g=>g.event===event).grants[0].count=4,
+  d=>d.itemSupply[blessing].eventGrants.find(g=>g.event===event).scriptIds.pop(),
+  d=>d.itemSupply[complaint].eventGrants.find(g=>g.event===event).directResearchAwards=['STR_GDX_190'],
+  d=>d.itemSupply[blessing].eventGrants.find(g=>g.event===event).scriptRoutes=[{script:ids[0],executionOdds:99}],
+  d=>d.eventResearchSources.TEST=[{event}],
+  d=>d.itemSupply[blessing].eventGrants.push(clone(d.itemSupply[blessing].eventGrants.find(g=>g.event===event))),
+  d=>d.itemSupply[complaint].eventGrants.find(g=>g.event===event).scriptRoutes=[{script:'WRONG'}]
+ ];
+ for(const mutate of guards){const d=clone(data);mutate(d);const before=JSON.stringify(d);
+  eq(restoreRedWanderingItemEventRoutes(d),0,'negative source guard');
+  eq(JSON.stringify(d),before,'atomic refusal');
+ }
+ const partial=clone(data);
+ partial.itemSupply[blessing].eventGrants.find(g=>g.event===event).scriptRoutes=[clone(routes[0])];
+ eq(restoreRedWanderingItemEventRoutes(partial),5,'partial route completion');
+ eq(partial.itemSupply[blessing].eventGrants.find(g=>g.event===event).scriptRoutes,routes,'partial route preserved');
  eq(itemOnlyEventIndex(patched).filter(r=>r.event===event).length,3,'repaired route count');
  const neg=[
   {...initial,researched:new Set([blessing])},
@@ -83,6 +110,6 @@ function verifyRedSupply(data,row,api,clone){
  const short=verifyCampaignSequence({...w,items:{...w.items,[blessing]:66}},[manufacture],patched);eq(short.trace[0].kind,'blocked','insufficient materials');
  const noCult=verifyCampaignSequence({...w,baseFunctions:new Set()},[manufacture],patched);ok(noCult.trace[0].kind!=='applied','missing CULT accepted');
  const result=verifyCampaignSequence(w,[manufacture],patched);eq(result.trace[0].kind,'applied','manufacture');eq(result.world.items[blessing],2,'remaining blessings');eq(result.world.items.STR_OFFERING_TO_PURPLE_BLOOM,1,'offering');eq(result.world.items.STR_TROPHY_CREDIT_MUTANT_ALLIANCE,300,'credit');eq(result.world.items[complaint],42,'co-products preserved');eq(result.world.funds,0,'funds');
- return {baselineRoutes:0,candidateRoutes:3,occurrences,duplicatesRejected:duplicates,negativeEventCases:6,uniqueReceipts:sourceKeys.length,diagnosticActions:history.length+1,stockBefore:1,stockAfter13:66,stockAfter14:71,stockAfterManufacture:2,complaints:42,offering:1,credits:300,finalMonth:w.month,scoreNotModeled:200,fullCheckpointReplayed:false,actualGameCertified:false,productionDataChanged:false};
+ return {baselineRoutes:0,candidateRoutes:3,occurrences,duplicatesRejected:duplicates,negativeEventCases:6,negativeSourceCases:guards.length,uniqueReceipts:sourceKeys.length,diagnosticActions:history.length+1,stockBefore:1,stockAfter13:66,stockAfter14:71,stockAfterManufacture:2,complaints:42,offering:1,credits:300,finalMonth:w.month,scoreNotModeled:200,fullCheckpointReplayed:false,actualGameCertified:false,productionDataChanged:false};
 }
 console.log(JSON.stringify(verifyRedSupply(data,row,{eventScriptVerdict,itemOnlyEventIndex,applyItemOnlyEvent,availableItemRewards,applyItemReward,verifyCampaignSequence},structuredClone)));
