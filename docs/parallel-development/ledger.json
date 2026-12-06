@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 24,
+  "revision": 25,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -57,15 +57,20 @@
     {
       "id": "XPZ-B-0001",
       "worker": "B",
-      "status": "assigned",
+      "status": "in_progress",
       "attempt": 1,
       "base": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
       "branch": "worker/b-0001",
       "scope": [
-        "public/soldiers/modern/specimen-supply.js"
+        "public/soldiers/modern/specimen-supply.js",
+        "public/soldiers/modern/db-runtime.js"
       ],
       "goal": "Audit shared specimen/mission acquisition root blockers; implement only source-bound fixes and focused regression tests in worker-owned paths.",
-      "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants."
+      "acceptance": "Rule IDs, source metadata, affected goals, negative tests, exact diff and replay evidence; no fabricated grants.",
+      "pr": 172,
+      "draft": true,
+      "next": "Restore only source-bound red item-only event script routes in existing db-runtime.js; verify both fixed co-products and exact source identity, execute existing focused Node diagnostic and full immutable 2108-action prefix replay with explicit month advances and actual receipt numbering. Target offering manufacture and downstream ALT4 blockers. No fabricated grants, no gray repair until missing coproduct resolved, no production dispatch. Coordinate with A before integration.",
+      "evidence": "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-7.md"
     },
     {
       "id": "XPZ-C-0001",
@@ -83,7 +88,16 @@
       "draft": true,
       "verificationRun": 47401325720,
       "verificationStatus": "failure (prior handoff; cause not verified)",
-      "next": "Inspect failure and verify equivalent replay before merge."
+      "next": "Do not repeat successful matched and physical replacement experiments. Verify successful extension path equivalence and current source/active production before integration; prioritize ALT4 blockers. Preserve failure signature semantics.",
+      "latestEvidence": {
+        "matchedRun": 47567404625,
+        "physicalRun": 47572397701,
+        "status": "both CI jobs independently confirmed successful",
+        "meanWallReductionPct": 6.78786,
+        "acceptedNewActions": 0,
+        "actualGameCertified": false,
+        "mainPlannerBlob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+      }
     },
     {
       "id": "XPZ-D-0001",
@@ -151,7 +165,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Reconcile B/C/D PRs and ALT4 latest checkpoint; prioritize four unresolved final goals and strict action-prefix extensions. Independent recovery artifact uploaded; main storage, legacy modern browser gate, draft PR 175 integration, and Pages live verification remain pending. Do not repeat production or recovery without a new need.",
+      "next": "Review B red route source repair and genuine prefix extension, C successful-path equivalence, D ALT4 evidence. Integrate only validated changes on current main; retain recovery and publication hold. No duplicate recovery or matched benchmark.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -685,7 +699,7 @@
     {
       "id": "XPZ-D-0002",
       "worker": "D",
-      "status": "assigned",
+      "status": "review_pending",
       "attempt": 1,
       "base": "2ac2d080b94cd6bbc844c9af7da2eaf1e3adea68",
       "branch": "worker/d-0002",
@@ -704,7 +718,9 @@
         ]
       },
       "acceptance": "Reconcile current IDs, source hashes and active production scope; exclude completed or active units. At most three independent unresolved representatives. Existing builder/replay/admission only; read-only task CI allowed. Record exact prefix, first blocker, rule IDs, actual replay and admission result, measured delta, run ID and immutable evidence PR. Prove state equality before prefix sharing. If independence or bounded replay unavailable, submit blocker evidence. No full producer dispatch, new producer, PC compute, shared ledger/main edits, fabricated grants or conditional certification.",
-      "next": "Inspect latest production and reconcile reserved representatives against current worklist; run eligible independent units and submit PR. A owns archive recovery; B acquisition; C engine optimization."
+      "next": "Resolve merge conflict without overwriting main; prioritize independent validation of ALT4 four unresolved final goals, coordinate with B/C; no duplicated replay or production.",
+      "pr": 177,
+      "draft": true
     }
   ],
   "history": [
@@ -885,6 +901,14 @@
       "sourceCommit": "481661c25f5336a9635b2ae51a5acbe5ce5fded1",
       "evidenceRef": "47583209943,15959636696",
       "reason": "Corrected CI completed all steps including isolated byte comparison, preserved split byte comparison and artifact upload. ALT4 snapshot counts from handoff, no fresh replay or publication."
+    },
+    {
+      "event": "alt4-focused-worker-reconciliation",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "attempt": 1,
+      "evidenceRef": "PR 172,170,177; runs 47567404625,47572397701",
+      "reason": "Confirmed actual PRs, branch evidence and C CI success. B assigned narrow db-runtime scope for red route projection repair, C no repeat benchmark, D prioritize ALT4 validation; no integration or production claimed."
     }
   ]
 }
