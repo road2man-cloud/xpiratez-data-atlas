@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 33,
+  "revision": 34,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Combined CI 47602522632 passed exact B 2158/1421 equality and C regression; do not repeat. TEC051 join workflow committed 77c4b59f; query its push run before any rerun. It inserts four existing conditional event steps at month30 before prison/red, derives receipts dynamically, tests 2162/1425 with no loss. Excludes disputed TEC040/041 mission cascade pending D/local audit. B early GDX branch advanced to pupil/school rejoin at month9, 275 actions/357 studies with conditional funding; do not duplicate B work. No admission or publication.",
+      "next": "Preserve successful difficulty-0 2158/1421 candidate; do not rerun failed TEC join or weaken difficulty gate. Separate difficulty>=1 branch: audit source conditions for rank04 and possible earlier legitimate acquisition; normal CLOAKING_DEVICE needs SHADOWS (index180) and rank04 (1638), while direct consumers occur at 509/640/645. Replan from before index508 with dependencies and receipts regenerated, no arbitrary rank grant. Compare lost/gained studies and replay before admission. If not viable retain separate difficulty-specific TEC candidate. B owns GDX; no duplicate. No publication.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -798,10 +798,64 @@
         "commit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
         "workflow": ".github/workflows/validate-a-0003-tec051-join.yml",
         "workflowBlob": "9b8889f9eb32317da5f54b4f820a5e5c6655b0d4",
-        "status": "committed_run_not_yet_observed",
+        "status": "failed-difficulty-conflict",
         "targetActions": 2162,
         "targetResearch": 1425,
-        "verified": false
+        "verified": false,
+        "runId": 47602857208,
+        "jobId": 145934795231,
+        "sourceCommit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
+        "prefixActions": 2110,
+        "prefixResearch": 1416,
+        "stateDiff": [],
+        "soldierDiff": [],
+        "conflict": {
+          "lower": {
+            "index": 2110,
+            "event": "STR_WASTELAND_SORCERESS",
+            "script": "STR_WASTELAND_SORCERESS_ACCEL",
+            "min": 1,
+            "max": 4
+          },
+          "upper": {
+            "index": 508,
+            "event": "STR_ENJOYING_THE_DREAM",
+            "research": "STR_CLOAKING_DEVICE",
+            "min": 0,
+            "max": 0
+          }
+        },
+        "alternativeAudit": {
+          "routeBlob": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+          "researchBlob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+          "normalResearch": "STR_CLOAKING_DEVICE",
+          "cost": 20,
+          "dependencies": [
+            "STR_SHADOWS",
+            "STR_CAPTAINS_RANK_04"
+          ],
+          "dependencyWitnessIndices": [
+            180,
+            1638
+          ],
+          "earlyConsumers": [
+            {
+              "index": 509,
+              "id": "STR_GOLDHAWK_PROCUREMENT"
+            },
+            {
+              "index": 640,
+              "id": "STR_SAKURABUS_PROCUREMENT"
+            },
+            {
+              "index": 645,
+              "id": "STR_SHADOWBAT_PROCUREMENT"
+            }
+          ],
+          "verified": "static actual route and research index cross-check, not replay",
+          "actualGameCertified": false
+        },
+        "productionChanged": false
       }
     },
     {
@@ -1077,6 +1131,14 @@
       "sourceCommit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
       "evidenceRef": "47602522632 / 145933744852 / 15967781416",
       "reason": "All combined CI steps succeeded; actual log confirms 2110 prefix, zero state and soldier drift, 72 bound origins, no missing fetched inputs, exact 2158/1421 equality and C regression. Artifact metadata verified, not downloaded. New month30 TEC051 join workflow stages four existing event witnesses before prison/red and checks shifted receipts; target only, run not yet observed. TEC040/041 conditional mission diagnostic excluded pending rule audit. No production or publication."
+    },
+    {
+      "event": "tec051-join-rejected-alternative-prerequisite-audit",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "77c4b59f6a2839c7c95e198174ea0aca6b398a8e",
+      "evidenceRef": "47602857208 / 145934795231; route blob a2b534fcefcae84626c7fd4eda1c73944af75ff1; research blob 3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+      "reason": "Verified actual failure log and exact stored route indices. Normal cloaking research is a potential replacement but rank04 is first obtained at index1638, after three direct consumers; one-step substitution invalid. Preserve previous success, separate difficulty branches and replan from before 508. No engine modification, replay success or publication claimed."
     }
   ]
 }
