@@ -1,0 +1,752 @@
+{
+  "schema": "XPZ_B_GDX_NOBLEWOMAN_SUPPLY_V1",
+  "source": {
+    "main": "28e92941da97d35adf5f0dbdf8b6dbf7e674a465",
+    "a": "1dc9fd58a15e691b9927186f50e49bf9040c1984",
+    "b": "0fbba711bf6281e4b3a56a497826c0e0fb025455",
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "gnomeReportSha256": "786acec42b093b3a417d5c8a4eda2724cc1c1f23de4ba101a197736fcf29ca2e"
+  },
+  "start": {
+    "actions": 547,
+    "research": 643,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "nobleResearch": true,
+    "nobleStock": 0,
+    "prizeResearch": false,
+    "prizePreq": false,
+    "prizeStock": 0,
+    "trophyCredit": 0,
+    "rank2": true,
+    "embrace": true,
+    "reject": false,
+    "gnomeStock": 1,
+    "outputs": {
+      "STR_GOVT_CORPSE": 0,
+      "STR_MEDALLION": 1,
+      "STR_RING": 1,
+      "STR_LINGERIE": 2,
+      "STR_CREDIT_CHIP_M": 0
+    }
+  },
+  "afterSupply": {
+    "actions": 549,
+    "research": 643,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "nobleResearch": true,
+    "nobleStock": 1,
+    "prizeResearch": false,
+    "prizePreq": false,
+    "prizeStock": 0,
+    "trophyCredit": 0,
+    "rank2": true,
+    "embrace": true,
+    "reject": false,
+    "gnomeStock": 1,
+    "outputs": {
+      "STR_GOVT_CORPSE": 0,
+      "STR_MEDALLION": 1,
+      "STR_RING": 1,
+      "STR_LINGERIE": 2,
+      "STR_CREDIT_CHIP_M": 0
+    }
+  },
+  "end": {
+    "actions": 550,
+    "research": 643,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "nobleResearch": true,
+    "nobleStock": 0,
+    "prizeResearch": false,
+    "prizePreq": false,
+    "prizeStock": 0,
+    "trophyCredit": 0,
+    "rank2": true,
+    "embrace": true,
+    "reject": false,
+    "gnomeStock": 1,
+    "outputs": {
+      "STR_GOVT_CORPSE": 2,
+      "STR_MEDALLION": 2,
+      "STR_RING": 2,
+      "STR_LINGERIE": 5,
+      "STR_CREDIT_CHIP_M": 100
+    }
+  },
+  "added": [],
+  "lost": [],
+  "negative": [
+    "no specimen: manufacture rejected",
+    "purchase unavailable before prize",
+    "duplicate receipt rejected",
+    "second manufacture without specimen rejected"
+  ],
+  "log": [
+    {
+      "tag": "no specimen: manufacture rejected",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_CREDIT_CHIP_M",
+        "recipe": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 제조 재료 부족: STR_HUMAN_NOBLEWOMAN",
+      "added": [],
+      "before": {
+        "actions": 547,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 547,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      }
+    },
+    {
+      "tag": "purchase unavailable before prize",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_HUMAN_NOBLEWOMAN",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "구매 선행 연구 미완료/폐쇄: STR_BOUNTY_HUNTING_PRIZE_SAYA",
+      "added": [],
+      "before": {
+        "actions": 547,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 547,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      }
+    },
+    {
+      "tag": "alternate specimen event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "before": {
+        "actions": 547,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 548,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      }
+    },
+    {
+      "tag": "source-bound specimen receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 547,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+        "randomItem": "STR_HUMAN_NOBLEWOMAN",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "before": {
+        "actions": 548,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 549,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 1,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      }
+    },
+    {
+      "tag": "duplicate receipt rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 547,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+        "randomItem": "STR_HUMAN_NOBLEWOMAN",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "before": {
+        "actions": 549,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 1,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 549,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 1,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      }
+    },
+    {
+      "tag": "original manufacture recipe",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_CREDIT_CHIP_M",
+        "recipe": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "before": {
+        "actions": 549,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 1,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 0,
+          "STR_MEDALLION": 1,
+          "STR_RING": 1,
+          "STR_LINGERIE": 2,
+          "STR_CREDIT_CHIP_M": 0
+        }
+      },
+      "after": {
+        "actions": 550,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 2,
+          "STR_MEDALLION": 2,
+          "STR_RING": 2,
+          "STR_LINGERIE": 5,
+          "STR_CREDIT_CHIP_M": 100
+        }
+      }
+    },
+    {
+      "tag": "second manufacture without specimen rejected",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_CREDIT_CHIP_M",
+        "recipe": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 제조 재료 부족: STR_HUMAN_NOBLEWOMAN",
+      "added": [],
+      "before": {
+        "actions": 550,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 2,
+          "STR_MEDALLION": 2,
+          "STR_RING": 2,
+          "STR_LINGERIE": 5,
+          "STR_CREDIT_CHIP_M": 100
+        }
+      },
+      "after": {
+        "actions": 550,
+        "research": 643,
+        "month": 20,
+        "difficulty": 1,
+        "pending": null,
+        "nobleResearch": true,
+        "nobleStock": 0,
+        "prizeResearch": false,
+        "prizePreq": false,
+        "prizeStock": 0,
+        "trophyCredit": 0,
+        "rank2": true,
+        "embrace": true,
+        "reject": false,
+        "gnomeStock": 1,
+        "outputs": {
+          "STR_GOVT_CORPSE": 2,
+          "STR_MEDALLION": 2,
+          "STR_RING": 2,
+          "STR_LINGERIE": 5,
+          "STR_CREDIT_CHIP_M": 100
+        }
+      }
+    }
+  ],
+  "audit": [
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": null,
+      "occupied": true,
+      "odds": 20,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 1335
+      }
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_2\n    eventWeights: *JackdumbEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "occupied": false,
+      "odds": 20,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 1335
+      }
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_3\n    eventWeights: *JackdumbEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "rawAnchor": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+      "occupied": false,
+      "odds": 20,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 1335
+      }
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_TROUBLESEEKING_2",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_TROUBLESEEKING_2\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 125\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_JACKDUMB: true",
+      "rawAnchor": null,
+      "occupied": false,
+      "odds": 23,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 525
+      }
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_TROUBLESEEKING_3",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_TROUBLESEEKING_3\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 150\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_JACKDUMB: true",
+      "rawAnchor": null,
+      "occupied": false,
+      "odds": 23,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 550
+      }
+    },
+    {
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_TROUBLESEEKING_4",
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CAPTAINS_LOG_01",
+        "필수 연구 미완료: STR_CAPTAIN_DUMBASS",
+        "필수 연구 미완료: STR_CAPTAIN_SAINT"
+      ],
+      "pending": [
+        "실행 확률 23%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+      "rawScript": "  - type: STR_TROUBLESEEKING_4\n    eventWeights:\n      0:\n        STR_TROUBLESEEKING: 125\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 125\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 125\n        STR_TROUBLESEEKING_FINE: 100\n    firstMonth: 1\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAINS_LOG_01: true\n       STR_CAPTAIN_DUMBASS: true\n       STR_CAPTAIN_SAINT: true",
+      "rawAnchor": null,
+      "occupied": false,
+      "odds": 23,
+      "weight": {
+        "month": 0,
+        "weight": 50,
+        "totalWeight": 675
+      }
+    }
+  ],
+  "chosen": {
+    "event": "STR_TROUBLESEEKING_ENEMY",
+    "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+    "kind": "conditional",
+    "blocked": [],
+    "pending": [
+      "실행 확률 20%의 무작위 통과 필요",
+      "월간 이벤트 가중치 추첨에서 선택되어야 함"
+    ],
+    "unknown": [],
+    "rawEvent": "  - name: STR_TROUBLESEEKING_ENEMY\n    description: STR_TROUBLESEEKING_ENEMY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_HUMAN_SHARP_GUY, STR_HUMAN_NOBLEWOMAN, STR_NAZI_SOLDIER, STR_NAZI_SS, STR_NAZI_LEADER, STR_NAZI_KKK, STR_HUMAN_NOMAD, STR_SMUGGLER_GOON, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_CAPTAIN, STR_NINJA_GAL, STR_NINJA_WARRIOR, STR_BANDIT_RATMAN_LEADER, STR_BANDIT_BOY, STR_BANDIT_HIGHWAYMAN, STR_BANDIT_DRIFTER, STR_BANDIT_RUFFIAN, STR_BANDIT_TROUBLEMAKER, STR_BANDIT_DUDE, STR_BANDIT_FUSSBALLER, STR_BANDIT_PUNK, STR_BANDIT_HITMAN, STR_BANDIT_TOMB_RUNNER, STR_OGRE_KONVIKT, STR_BANDIT_GHOUL, STR_RET_HYBRID, STR_RET_SECTOGRE, STR_RAIDER_SCOUT, STR_RAIDER_THUG, STR_RAIDER_HUMONGOUS, STR_SPARTAN_SCOUT, STR_SPARTAN_RIFLEMAN, STR_GOVT_AGENT, STR_GUILD_ATTENDANT, STR_GUILD_EXTERMINATOR, STR_GUILD_PILOT, STR_GUILD_SOLDIER, STR_GUILD_TEAM_LEADER, STR_OSIRON_LAD, STR_ACADEMY_STUDENT, STR_ACADEMY_NURSE, STR_SECTOID_SOLDIER, STR_SECTOID_EXPLORER, STR_CHURCH_SOLDIER, STR_ACADEMY_THRALL, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_CHURCH_MAIDEN, STR_MUTON_SOLDIER, STR_GOVT_MP, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_GUILD_GUARD, STR_MARSEC_SECURITY, STR_SECTOID_NAVIGATOR, STR_CHURCH_NAVIGATOR, STR_RAIDER_BUZZARD, STR_SPARTAN_HEAVY, STR_SECTOID_MEDIC, STR_GUILD_MEDIC, STR_CHURCH_ENGINEER, STR_GUILD_ENGINEER, STR_SECTOID_ENGINEER, STR_SMUGGLER_ENGINEER, STR_HUMAN_SOLDIER_COMMANDO, STR_MEGAPOL_DETECTIVE, STR_RAIDER_BOSS, STR_RAIDER_MISTRESS, STR_GUILD_LEADER, STR_ACADEMY_COUNSELLOR, STR_SECTOID_LEADER, STR_CHURCH_PRIEST, STR_CHURCH_LEADER]\n    timer: 60\n    timerRandom: 43400",
+    "rawScript": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_2\n    eventWeights: *JackdumbEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+    "rawAnchor": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+    "occupied": false,
+    "odds": 20,
+    "weight": {
+      "month": 0,
+      "weight": 50,
+      "totalWeight": 1335
+    }
+  },
+  "scriptHistory": [
+    {
+      "index": 539,
+      "month": 20,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "event": "STR_TROUBLESEEKING_ALLY"
+    }
+  ],
+  "rawNobleResearch": "  - name: STR_HUMAN_NOBLEWOMAN\n    cost: 7\n    points: 66\n    needItem: true\n    destroyItem: true\n    unlocks:\n      - STR_ALIEN_ORIGINS\n      - STR_HIDDEN_DESIRES_PREQ\n    getOneFree:\n      - STR_ARISTOCRACY\n      - STR_PSI_LAB\n      - STR_LAPUTA\n      - STR_CANADA\n      - STR_ITALY\n      - STR_INDIA\n      - STR_USA\n      - STR_HUMANS\n      - STR_SHADOWS\n      - STR_MARSEC\n      - STR_SWORD_MDV\n      - STR_DB_SHOTGUN\n      - STR_SPORTS_RIFLE\n      - STR_OLD_BOOKS\n      - STR_ARCANE_BOOK\n      - STR_ALIEN_ENTERTAINMENT\n      - STR_MIND_PROBE\n      - STR_VAMPIRE_BLOOD\n      - STR_LINGERIE\n      - STR_NIGHTGOWN_UC\n      - STR_FAN\n      - STR_MEDALLION\n      - STR_RING\n      - STR_CROWN\n      - STR_GOLDEN_CROSS\n      - STR_GOLDEN_CUP\n      - STR_ANKH\n      - STR_CRYSTAL_SKULL\n      - STR_MONEY_PURSE\n      - STR_CASH_BAG\n      - STR_TREASURE_BAG\n      - STR_TREASURE_CHEST\n      - STR_CONSUMER_GOODS\n      - STR_GOVT_CORPSE\n      - STR_GUILD_CORPSE\n      - STR_SILVER_BAR\n      - STR_BLUE_GEM\n      - STR_YELLOW_GEM\n      - STR_RED_GEM\n      - STR_GREEN_GEM\n      - STR_DIAMOND\n      - STR_CRACK\n      - STR_SECTOWEED\n      - STR_SAKE\n      - STR_ART_PIECE\n      - STR_LONGEVITY_SERUM\n      - STR_LASER_PISTOL_MINI\n      - STR_NINJA\n      - STR_APOCALYPSE_CULT\n      - STR_DOOM_HUMAN_AUTOPSY\n      - GHOST_0_ARMOR\n      - STR_LOOTBOX_ARCANE\n      - STR_BLACK_CAT\n      - STR_SENSOSPHERE\n      - STR_RETEGES\n      - STR_DISRUPTOR_MYSTICISM\n      - STR_HUMAN_MASTER\n      - STR_SLAVE\n      - STR_SLAVE_MAID\n      - STR_SLAVE_BRUTE\n      - STR_SLAVE_SKILLED\n      - STR_SLAVE_MANAGER\n      - STR_PINK_DESERTS\n      - STR_MARS_BACKGROUND\n      - STR_ROBOTIC_SPIDERS\n      - STR_ROBOT_MAID\n      - STR_NEKOMIMI\n      - STR_PEREGRINES\n      - STR_GOLDEN_GUNS\n      - STR_SECRET_SOCIETIES\n      - STR_HISTORY_001\n      - STR_HISTORY_002\n      - STR_HISTORY_003\n      - STR_HISTORY_004\n      - STR_HISTORY_005\n      - STR_HISTORY_006\n      - STR_HISTORY_007\n      - STR_HISTORY_008\n      - STR_HISTORY_009\n      - STR_HISTORY_010\n      - STR_HISTORY_011\n      - STR_HISTORY_016\n      - STR_HISTORY_019\n      - STR_PINUP_035\n      - STR_PINUP_041\n      - STR_PINUP_069\n      - STR_PINUP_081\n      - STR_PINUP_084\n      - STR_PINUP_089\n      - STR_PINUP_097\n      - STR_PINUP_100\n      - STR_PINUP_101\n      - STR_PINUP_114\n      - STR_PINUP_115\n      - STR_PINUP_117\n      - STR_PINUP_120\n      - STR_PINUP_124\n      - STR_PINUP_125\n      - STR_PINUP_130\n      - STR_PINUP_133\n      - STR_PINUP_140\n      - STR_PINUP_149\n      - STR_VIP_005\n      - STR_VIP_010\n    getOneFreeProtected:\n      STR_SHADOW_CHASING_DEP:\n        - STR_SHADOW_DESCENT\n      STR_GDX_000:\n        - STR_GDX_006\n      STR_CHURCH_LEADER:\n        - STR_CHURCH_RECRUITMENT\n      STR_ORDER_OF_HERMES_PREQ:\n        - STR_ORDER_OF_HERMES\n      STR_THE_YIG:\n        - STR_YIG_XCOM_PACT",
+  "rawRecipe": "  - name: STR_HUMAN_NOBLEWOMAN_ROBBERY\n    category: STR_ROBBERY\n    requires:\n      - STR_HUMAN_NOBLEWOMAN\n    space: 0\n    time: 5\n    cost: 0\n    requiredItems:\n      STR_HUMAN_NOBLEWOMAN: 1\n    producedItems:\n      STR_GOVT_CORPSE: 2\n      STR_MEDALLION: 1\n      STR_RING: 1\n      STR_LINGERIE: 3\n      STR_CREDIT_CHIP_M: 100\n    refund: true",
+  "rawPrizeResearch": "  - name: STR_BOUNTY_HUNTING_PRIZE_SAYA\n    cost: 3\n    points: -500\n    needItem: true\n    destroyItem: true\n    disables:\n      - STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ",
+  "rawPrizeBlocks": [
+    "  - name: STR_BOUNTY_HUNTING_PRIZE_SAYA\n    cost: 3\n    points: -500\n    needItem: true\n    destroyItem: true\n    disables:\n      - STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ",
+    "  - name: STR_BOUNTY_HUNTING_PRIZE_SAYA\n    category: STR_TROPHIES\n    requires:\n      - STR_BOUNTY_HUNTING_PRIZE_SAYA_PREQ\n    space: 0\n    time: 5\n    cost: 0\n    requiredItems:\n      STR_TROPHY_CREDIT_MUTANT_ALLIANCE: 3750\n    refund: true"
+  ],
+  "rawItemBlocks": [],
+  "outputs": {
+    "STR_GOVT_CORPSE": 2,
+    "STR_MEDALLION": 1,
+    "STR_RING": 1,
+    "STR_LINGERIE": 3,
+    "STR_CREDIT_CHIP_M": 100
+  },
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 547,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "randomItem": "STR_HUMAN_NOBLEWOMAN",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_CREDIT_CHIP_M",
+      "recipe": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+      "count": 1
+    }
+  ],
+  "missingOptionalGzip": [
+    "public/data/soldiers-modern-index.json.gz"
+  ],
+  "actualGameCertified": false,
+  "fullCampaignReplayed": false,
+  "productionChanged": false,
+  "limitations": [
+    "Source-bound random item outcome is a conditional assumption, not observed gameplay.",
+    "Chosen different recorded monthly script from Gnome acquisition; later monthly scheduler conflicts unverified.",
+    "Sufficient funds assumed; locked purchase still rejected.",
+    "Manufacturing time and refund behavior not simulated.",
+    "Only targeted supply and manufacture tested; relocation of the original later manufacture and downstream receipt identities belongs to integration."
+  ]
+}
