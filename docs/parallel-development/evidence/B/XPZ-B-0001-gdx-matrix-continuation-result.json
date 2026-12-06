@@ -1,0 +1,735 @@
+{
+  "schema": "XPZ_B_GDX_MATRIX_CONTINUATION_V1",
+  "source": {
+    "main": "9b4fdf1779b640990111a1d6b051d3ef7ff4414d",
+    "a": "05d749ec6926c8f9ff05e38389ac735e697aafae",
+    "b": "ffb62a932686e15b7ef0ce3f5ae769c6dd033615",
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "plannerDifference": "local main planner 1cd4b199 differs from A matrix planner 7eb6d075; actual baseline restored and counts verified",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "rawRules": {
+    "STR_REJECT_THE_POWER": "  - name: STR_REJECT_THE_POWER\n    cost: 1\n    points: 200\n    dependencies:\n      - STR_QUESTION_OF_DRILL\n    disables:\n      - STR_EMBRACE_THE_POWER\n      - STR_TINY_DRILL_INVESTIGATION\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+    "STR_EMBRACE_THE_POWER": "  - name: STR_EMBRACE_THE_POWER\n    cost: 1\n    points: 25\n    dependencies:\n      - STR_QUESTION_OF_DRILL\n    disables:\n      - STR_REJECT_THE_POWER",
+    "STR_SHADOW_CHASING": "  - name: STR_SHADOW_CHASING\n    cost: 15\n    points: 100\n    dependencies:\n      - STR_SHADOWTECH\n      - STR_SHADOWS\n      - STR_LOKNAR_RECRUITMENT\n      - STR_LOKNAR_ORIGINS\n      - STR_EMBRACE_THE_POWER\n    unlocks:\n      - STR_SHADOW_CHASING_DEP",
+    "STR_SHADOW_CHASING_DEP": "  - name: STR_SHADOW_CHASING_DEP\n    dependencies:\n      - STR_SHADOW_CHASING\n      - STR_DARK_STAR",
+    "STR_DARK_STAR": "  - name: STR_DARK_STAR\n    cost: 8\n    points: 100\n    dependencies:\n      - STR_WASTELAND_PRIESTESS_4\n    unlocks:\n      - STR_SHADOW_CHASING_DEP",
+    "STR_CODEX_GOLD": "  - name: STR_CODEX_GOLD\n    requiresBaseFunc: [CPU]\n    cost: 6\n    points: 100\n    needItem: true\n    lookup: STR_QUEEN_GOLD\n    unlocks:\n      - STR_CODEX_REDGOLD\n      - STR_CODEX_GR_GD\n      - STR_CODEX_GY_GD\n      - STR_CODEX_GOLD_EXP\n      - STR_CODEX_GRAY_EXP\n      - STR_CODEX_GREEN_EXP\n      - STR_CROWNING_UC\n    disables:\n      - STR_CODEX_GRAY\n      - STR_CODEX_GREEN\n      - STR_CODEX_RED\n    getOneFree:\n        - STR_SHADOW_PLOT\n    getOneFreeProtected:\n      STR_SHADOW_PLOT:\n        - STR_GODS_E8\n        - STR_GODS_E1\n        - STR_GODS_E2\n      STR_SHADOW_CHASING:\n        - STR_DARK_STAR",
+    "STR_GDX_008": "  - name: STR_GDX_008\n    cost: 50\n    points: 100\n    dependencies:\n      - STR_GDX_007\n      - STR_GDX_190",
+    "STR_GDX_190": "  - name: STR_GDX_190\n    points: 500\n    cost: 1\n    dependencies:\n      - STR_GDX_005\n      - STR_GDX_190_PREQ\n    unlocks:\n      - STR_HONOR\n      - STR_CREATIVITY\n      - STR_JUSTICE",
+    "STR_SCHOOL_BOOKS": "  - name: STR_SCHOOL_BOOKS\n    cost: 10\n    points: 50\n    dependencies:\n      - STR_GDX_005\n      - STR_CONTACT_MUTANT_ALLIANCE\n    getOneFree:\n      - STR_SCHOOL_BOOKS_ITEM\n    disables:\n      - STR_GDX_190_PREQ",
+    "STR_HOSTAGE_LOVER_OF_DR_X": "  - name: STR_HOSTAGE_LOVER_OF_DR_X\n    cost: 15\n    points: 100\n    needItem: true\n    destroyItem: true\n    lookup: STR_GDX_010\n    dependencies:\n      - STR_HYPERWAVE_MYSTICISM\n      - STR_SLAVE_MAGICAL\n      - STR_HIDDEN_DESIRES\n      - STR_GDX_009"
+  },
+  "rawScripts": {
+    "STR_BLESSINGS": "  - type: STR_BLESSINGS\n    eventWeights:\n      0:\n        STR_BLESSINGS: 100\n    minDifficulty: 1\n    firstMonth: 0\n    researchTriggers:\n       STR_WASTELAND_PRIESTESS: false\n    executionOdds: 23",
+    "STR_BLESSINGS_ACCEL": "  - type: STR_BLESSINGS_ACCEL\n    eventWeights:\n      0:\n        STR_BLESSINGS: 100\n    minDifficulty: 1\n    firstMonth: 5\n    researchTriggers:\n       STR_WASTELAND_PRIESTESS: false\n    executionOdds: 33",
+    "STR_SIVALINGA_RESURRECTION_EVENT": "  - type: STR_SIVALINGA_RESURRECTION_EVENT\n    eventWeights:\n      0:\n        STR_SIVALINGA_RESURRECTION_EVENT: 100\n    firstMonth: 2\n    researchTriggers:\n       STR_WASTELAND_PRIESTESS: true\n       STR_PSI_LAB: true\n       STR_SIVALINGA: true\n       STR_SHADOWS: true\n       STR_GODS_E2: true\n       STR_OFFERING_TO_PURPLE_BLOOM: true\n       STR_SIVALINGA_RESURRECTION: false\n    executionOdds: 69",
+    "STR_BLESSINGS_2": "  - type: STR_BLESSINGS_2\n    eventWeights:\n      0:\n        STR_WASTELAND_PRIESTESS_2: 100\n    minDifficulty: 1\n    firstMonth: 1\n    researchTriggers:\n       STR_WASTELAND_PRIESTESS: true\n       STR_REJECT_THE_POWER: true\n       STR_SHADOWTECH: true\n       STR_CHRONICLES_001: true\n       STR_MONSTER_HUNT: true\n       STR_SIVALINGA_RESURRECTION: true\n       STR_CAPTAIN_DOUBLEGREEN: false\n       STR_WASTELAND_PRIESTESS_2: false\n    itemTriggers:\n       STR_LIZARDMAN_STATUE: false\n    executionOdds: 42",
+    "STR_BLESSINGS_2B": "  - type: STR_BLESSINGS_2B\n    eventWeights:\n      0:\n        STR_WASTELAND_PRIESTESS_2: 100\n    minDifficulty: 1\n    firstMonth: 1\n    researchTriggers:\n       STR_WASTELAND_PRIESTESS: true\n       STR_REJECT_THE_POWER: true\n       STR_SHADOWTECH: true\n       STR_CHRONICLES_001: true\n       STR_MONSTER_HUNT: true\n       STR_SIVALINGA_RESURRECTION: true\n       STR_CAPTAIN_DOUBLEGREEN: true\n       STR_WASTELAND_PRIESTESS_2: false\n    itemTriggers:\n       STR_LIZARDMAN_STATUE: false\n    executionOdds: 77"
+  },
+  "missingOptionalGzip": [
+    "public/data/soldiers-modern-index.json.gz"
+  ],
+  "start": {
+    "actions": 2163,
+    "research": 1425,
+    "month": 44,
+    "difficulty": 1,
+    "pending": null,
+    "targets": {
+      "STR_GDX_190_PREQ": {
+        "active": false,
+        "disabled": true,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_190": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_190_PREQ"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_007": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_008": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_190"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_009": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_008"
+        ],
+        "missingFunctions": []
+      },
+      "STR_SCHOOL_BOOKS": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_SORCERESS": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_HIDDEN_DESIRES": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SLAVE_MAGICAL": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SIVALINGA": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_OFFERING_TO_PURPLE_BLOOM": {
+        "active": true,
+        "disabled": false,
+        "stock": 1,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SIVALINGA_RESURRECTION": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_2": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_3": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_2"
+        ],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_4": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ],
+        "missingFunctions": []
+      },
+      "STR_REJECT_THE_POWER": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_EMBRACE_THE_POWER": {
+        "active": false,
+        "disabled": true,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SHADOW_CHASING": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_EMBRACE_THE_POWER"
+        ],
+        "missingFunctions": []
+      },
+      "STR_DARK_STAR": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_4"
+        ],
+        "missingFunctions": []
+      },
+      "STR_SHADOW_CHASING_DEP": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_SHADOW_CHASING",
+          "STR_DARK_STAR"
+        ],
+        "missingFunctions": []
+      },
+      "STR_HYPERWAVE_MYSTICISM": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_SHADOW_CHASING_DEP"
+        ],
+        "missingFunctions": []
+      },
+      "STR_HOSTAGE_LOVER_OF_DR_X": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_HYPERWAVE_MYSTICISM",
+          "STR_SLAVE_MAGICAL",
+          "STR_HIDDEN_DESIRES",
+          "STR_GDX_009"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_010": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_DOCTOR_X": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_011": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_DOCTOR_X"
+        ],
+        "missingFunctions": []
+      },
+      "STR_CODEX_GOLD": {
+        "active": true,
+        "disabled": false,
+        "stock": 1,
+        "missing": [],
+        "missingFunctions": []
+      }
+    },
+    "lizardmanStatue": 0
+  },
+  "end": {
+    "actions": 2166,
+    "research": 1427,
+    "month": 45,
+    "difficulty": 1,
+    "pending": null,
+    "targets": {
+      "STR_GDX_190_PREQ": {
+        "active": false,
+        "disabled": true,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_190": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_190_PREQ"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_007": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_008": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_190"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_009": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_GDX_008"
+        ],
+        "missingFunctions": []
+      },
+      "STR_SCHOOL_BOOKS": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_SORCERESS": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_HIDDEN_DESIRES": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SLAVE_MAGICAL": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SIVALINGA": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_OFFERING_TO_PURPLE_BLOOM": {
+        "active": true,
+        "disabled": false,
+        "stock": 1,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SIVALINGA_RESURRECTION": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_2": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_3": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_2"
+        ],
+        "missingFunctions": []
+      },
+      "STR_WASTELAND_PRIESTESS_4": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ],
+        "missingFunctions": []
+      },
+      "STR_REJECT_THE_POWER": {
+        "active": true,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_EMBRACE_THE_POWER": {
+        "active": false,
+        "disabled": true,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_SHADOW_CHASING": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_EMBRACE_THE_POWER"
+        ],
+        "missingFunctions": []
+      },
+      "STR_DARK_STAR": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_4"
+        ],
+        "missingFunctions": []
+      },
+      "STR_SHADOW_CHASING_DEP": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_SHADOW_CHASING",
+          "STR_DARK_STAR"
+        ],
+        "missingFunctions": []
+      },
+      "STR_HYPERWAVE_MYSTICISM": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_SHADOW_CHASING_DEP"
+        ],
+        "missingFunctions": []
+      },
+      "STR_HOSTAGE_LOVER_OF_DR_X": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_HYPERWAVE_MYSTICISM",
+          "STR_SLAVE_MAGICAL",
+          "STR_GDX_009"
+        ],
+        "missingFunctions": []
+      },
+      "STR_GDX_010": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_DOCTOR_X": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [],
+        "missingFunctions": []
+      },
+      "STR_GDX_011": {
+        "active": false,
+        "disabled": false,
+        "stock": 0,
+        "missing": [
+          "STR_DOCTOR_X"
+        ],
+        "missingFunctions": []
+      },
+      "STR_CODEX_GOLD": {
+        "active": true,
+        "disabled": false,
+        "stock": 1,
+        "missing": [],
+        "missingFunctions": []
+      }
+    },
+    "lizardmanStatue": 0
+  },
+  "added": [
+    "STR_HIDDEN_DESIRES",
+    "STR_WASTELAND_PRIESTESS"
+  ],
+  "lost": [],
+  "log": [
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_190"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_190_PREQ",
+      "added": [],
+      "beforeActions": 2163,
+      "afterActions": 2163,
+      "month": 44
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_008"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_190",
+      "added": [],
+      "beforeActions": 2163,
+      "afterActions": 2163,
+      "month": 44
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_009"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_008",
+      "added": [],
+      "beforeActions": 2163,
+      "afterActions": 2163,
+      "month": 44
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_HIDDEN_DESIRES"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_HIDDEN_DESIRES"
+      ],
+      "beforeActions": 2163,
+      "afterActions": 2164,
+      "month": 44
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAGICAL"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SLAVE_MAGICAL",
+      "added": [],
+      "beforeActions": 2164,
+      "afterActions": 2164,
+      "month": 44
+    },
+    {
+      "tag": "next monthly scheduling opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 45
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2164,
+      "afterActions": 2165,
+      "month": 45
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS_ACCEL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_WASTELAND_PRIESTESS"
+      ],
+      "beforeActions": 2165,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_SIVALINGA"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SIVALINGA",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_SIVALINGA_RESURRECTION",
+        "event": "STR_SIVALINGA_RESURRECTION_EVENT",
+        "script": "STR_SIVALINGA_RESURRECTION_EVENT",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_SIVALINGA",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_WASTELAND_PRIESTESS_2",
+        "event": "STR_WASTELAND_PRIESTESS_2",
+        "script": "STR_BLESSINGS_2",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_SIVALINGA_RESURRECTION",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_EMBRACE_THE_POWER"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_EMBRACE_THE_POWER",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_SHADOW_CHASING"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_EMBRACE_THE_POWER",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_DARK_STAR"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_WASTELAND_PRIESTESS_4",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_HYPERWAVE_MYSTICISM"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SHADOW_CHASING_DEP",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_HYPERWAVE_MYSTICISM; 필수 dependencies 미완료: STR_SLAVE_MAGICAL; 필수 dependencies 미완료: STR_GDX_009; 필수 실물 미확인: STR_HOSTAGE_LOVER_OF_DR_X",
+      "added": [],
+      "beforeActions": 2166,
+      "afterActions": 2166,
+      "month": 45
+    }
+  ],
+  "reenable": [],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_HIDDEN_DESIRES"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 45
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_WASTELAND_PRIESTESS",
+      "event": "STR_BLESSINGS",
+      "script": "STR_BLESSINGS_ACCEL",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "fullDifficultyMatrixExtended": false,
+  "limitations": [
+    "User assumes sufficient funds; no funding or construction-time certification.",
+    "Single difficulty-1 suffix replay only; event outcomes conditional.",
+    "No modifications to either original candidate.",
+    "No permission to replace the existing Reject choice with Embrace in this witness."
+  ]
+}
