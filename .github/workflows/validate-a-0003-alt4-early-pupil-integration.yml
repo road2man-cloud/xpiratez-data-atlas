@@ -1,0 +1,47 @@
+name: Integrate ALT4 early pupil and difficulty repair (no publication)
+on:
+  push:
+    branches: [worker/a-0003-bc-integration-candidate]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-alt4-early-pupil-integration.mjs'
+      - '.github/workflows/validate-a-0003-alt4-early-pupil-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-alt4-early-pupil-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore immutable B reports and prior A repair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin 20f4a71373ef078c20f36798b1d1cf31639601c5
+          mkdir "$RUNNER_TEMP/b"
+          for name in XPZ-B-0001-gdx-early-continuation-report.json XPZ-B-0001-gdx-persuasion-probe-report.json XPZ-B-0001-gdx-pupil-school-rejoin-report.json XPZ-B-0001-gdx-rejoin-month30-report.json; do
+            git show "20f4a71373ef078c20f36798b1d1cf31639601c5:docs/parallel-development/evidence/B/$name" > "$RUNNER_TEMP/b/$name"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16001128430/zip" > "$RUNNER_TEMP/repair.zip"
+          echo "b77a9e2c4a4f27da2cf20774e21cefa670180cbdf55ab6994a89d8d7d8a7faf3  $RUNNER_TEMP/repair.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/repair.zip" alt4-difficulty-repair.json > "$RUNNER_TEMP/repair.json"
+      - name: Syntax check
+        run: node --check tools/test-parallel-XPZ-A-0003-alt4-early-pupil-integration.mjs
+      - name: Replay distinct early-pupil difficulty variant
+        run: node tools/test-parallel-XPZ-A-0003-alt4-early-pupil-integration.mjs "$RUNNER_TEMP/b" "$RUNNER_TEMP/repair.json" "$RUNNER_TEMP/early-pupil.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alt4-early-pupil-difficulty-integration
+          path: ${{ runner.temp }}/early-pupil.json
+          if-no-files-found: warn
