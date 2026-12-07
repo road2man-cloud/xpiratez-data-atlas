@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 51,
+  "revision": 52,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not rerun CI47850094500 (6/6, artifact16071844059 separately hash-verified). Restore A2126/1408 month34 difficulty1 with projected stateKey 2799fb279c0908a3b1420eaaea1d0a4377876f3cd5ef00f2bcb8b308ea0e7f80 and inherited three map projections. STR_SPACE_SURVIVAL now active without UBER_BELTER; no facility construction necessary for this research. Mars probe rejects solely missing STR_KEYCARD_RED (11/12 dependencies met). Highest priority trace and replay STR_PERSON_OF_CULTURE_TRAINING (raw Piratez.rul line145320 cost10, dependencies LIBRARY, CHRONICLES_001, CONTACT_GNOME_MUSEUM, AMMO_MANUFACTURING_1, METAL_ARMOR, MOST_COMMON_POWER, NEPOTISM, SOCIALIZING, LINGERIE, BIKINI_PRODUCTION), then DIPLOMACY, CONTACT_MERCENARIES, VIP_KIDNAPPING; purchase STR_SECTOID_COMMANDER for 100000000 using actual source gate and funds, research with PERSUASION, validate INTERROGATION-protected free ACADEMY_COM_KNOWHOW ticket and zero pending awards, research KEYCARD_RED and MARS_CAPSULE. Recompute exact remaining dependencies, no arbitrary supplies or assumptions beyond indexed conditional source; preserve prior active research and all routes. B emancipation/knight, C residence patch review and UI rollout remain separate; do not merge unreviewed patch. C f4f0e64a legacy research/facility targeted 8/8 verified per evidence. No production/admission/native certification.",
+      "next": "Do not rerun successful CI47851946756 (5/5, artifact16073282827 independently downloaded and SHA-256 verified). Restore A2138/1423 month34 difficulty1 with exact inherited overlay identity 471f3bde... and projected stateKey 58e4baa27e013115fc7d20ae133d4de64053137e54ed92c0260e7dcee473c368. Preserve all earlier routes including beforeCommander. Three mandatory goals active (CYDONIA_OR_BUST, BASIC_INTERCEPTOR, MARS_CAPSULE). Next prioritize A full residence integration using C2a04f4ba shared alternative, not B forward-only replacements: review exact virtual supply/campaign-proof/common-origin bytes, scoped B46c7d06b mission and book projections, native source provenance, verify new acquisition version and overlay identity; first replay entire 2138 prefix under chosen engine, reject any lost research or changed stock/receipts, then replay exact eight B residence steps, confirm one book consumed, one sword retained, GDX064 active, same-world direct/forward agreement and undo/restore, negative duplicate/cross-month/post-success cases, no stacked bounty. C owns remaining common guard/asset rollout and review, B owns emancipation/knight search, D other mandatory TEC190/ZAN01 source work: recheck heads and coordinate before further search. New culture/museum/diplomacy gates active may help B emancipation; do not duplicate B exploration. No production/admission/native certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1770,6 +1770,108 @@
         "finalAdmission": false,
         "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-space-survival-integration.md",
         "limitations": "No new source overlay, supplies or functions. Existing three projections retained. Native rule source audited, no native gameplay or facility construction."
+      },
+      "marsRedIntegration": {
+        "status": "isolated_projected_witness_ci_success_mars_acquired",
+        "branch": "worker/a-0003-mars-red-integration",
+        "commit": "cfcbd5743e7dd06819f3db6a3ca9ef5dd1374b19",
+        "sourceArtifact": 16071844059,
+        "runId": 47851946756,
+        "jobId": 146742642673,
+        "artifactId": 16073282827,
+        "artifactBytes": 333329,
+        "artifactSha256": "8ec69d965258ac6d8df2a71bc21239acd01340c3e23a810dcb4a7bc5b516e554",
+        "jsonSha256": "6ae34a8d21bfccc1ab52ae5006d74f4e91f0bf6be499ec75870be6ca6ad5a690",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 5,
+          "total": 5
+        },
+        "acceptedActions": 12,
+        "acceptedTransactions": 9,
+        "after": {
+          "actions": 2138,
+          "research": 1423,
+          "month": 34,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "a82268e30a42d7dbd9620864166e25193207f97dc4b94e0076b692da51a6ef18",
+          "projectedWitnessStateKey": "58e4baa27e013115fc7d20ae133d4de64053137e54ed92c0260e7dcee473c368",
+          "mapClaims": 23,
+          "distinctClaims": 23,
+          "gnomeStock": 1,
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR",
+            "STR_MARS_CAPSULE"
+          ]
+        },
+        "projectedWitnessVersion": "471f3bde26622e4e9026c87070dccf3ee2d8c22c3af475498895417c9fd498d7",
+        "projectionSha256": "cbbb4aa2078215faeb6346fb23aead54c377b81d8fcbb4e916e23a9e6eaef810",
+        "routeLengths": {
+          "month30": 2062,
+          "phase1": 2065,
+          "beforeChoice": 2101,
+          "knight": 2106,
+          "a40": 2106,
+          "lab": 2111,
+          "knightKnowledge": 2125,
+          "beforeSpace": 2125,
+          "space": 2126,
+          "beforeRed": 2126,
+          "beforeCommander": 2133,
+          "mars": 2138
+        },
+        "added": [
+          "STR_ACADEMY_COM_KNOWHOW",
+          "STR_CINDERELLA_PROJECT_PREQ",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_CONTACT_MERCENARIES",
+          "STR_CONTACT_MERCENARIES_ZZZ",
+          "STR_CONTACT_RETICULANS_PREQ",
+          "STR_DIPLOMACY",
+          "STR_GNOME_TOME_3",
+          "STR_KEYCARD_RED",
+          "STR_MARS_CAPSULE",
+          "STR_PERSON_OF_CULTURE_TRAINING",
+          "STR_SECTOID_COMMANDER",
+          "STR_VIP_KIDNAPPING",
+          "STR_ZERO_ZERO_PREQ2",
+          "STR_ZERO_ZERO_PREQ3"
+        ],
+        "lostActive": [],
+        "lost": [],
+        "marsAcquired": true,
+        "redAcquired": true,
+        "marsMissing": [],
+        "gnomeFreeTicket": {
+          "id": "STR_GNOME_TOME_3",
+          "ticketCount": 1,
+          "totalTickets": 57,
+          "conditional": true
+        },
+        "commander": {
+          "cost": 100000000,
+          "initialFunds": 622531150,
+          "remainingFunds": 522531150,
+          "stock": 0,
+          "ticket": {
+            "id": "STR_ACADEMY_COM_KNOWHOW",
+            "ticketCount": 1,
+            "totalTickets": 27,
+            "conditional": true,
+            "direct": false,
+            "guards": [
+              "STR_INTERROGATION"
+            ]
+          }
+        },
+        "independentFullReplay": true,
+        "actualGameCertified": false,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-mars-red-integration.md",
+        "limitations": "No new external inputs or map projections, but historical prefix includes abstract funding and inherited three map projections; shop availability and two free draws conditional, no transfer/time simulation or native gameplay."
       }
     },
     {
@@ -2189,6 +2291,14 @@
       "sourceCommit": "23d3b441c0e263827701937bccfcae9725a1cc17",
       "evidenceRef": "47850094500 / 146736187798 / artifact 16071844059",
       "reason": "CI 6/6, independent ZIP SHA-256 and JSON verified, 2126/1408 month34. Native unlock bypass and source action index2110 confirmed. Direct SPACE_SURVIVAL adds one action, no new supplies/functions or research loss, 23 distinct claims. Mars rejects solely KEYCARD_RED, probe rollback preserved state. Next culture training -> diplomacy -> mercenary contact -> VIP kidnapping -> commander purchase/research -> protected knowhow -> red card -> Mars. No production or native certification."
+    },
+    {
+      "event": "mars-red-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "cfcbd5743e7dd06819f3db6a3ca9ef5dd1374b19",
+      "evidenceRef": "47851946756 / 146742642673 / artifact 16073282827",
+      "reason": "CI 5/5, separate ZIP digest and JSON verified. 12 actions, 15 new research, 2138/1423 month34, no losses, 23 claims. Gnome tome3 1/57 unlocks Cinderella PREQ without rejecting power; culture/diplomacy/mercenary/VIP unlock conditional commander purchase 100M, protected knowhow 1/27, red card and Mars acquired. Three mandatory goals active. No added external inputs; historical funding assumptions retained. Next review and integrate scoped shared residence proposal without stacked bounty, coordinate B/C/D."
     }
   ]
 }
