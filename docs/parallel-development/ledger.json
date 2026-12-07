@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 47,
+  "revision": 48,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not duplicate active CI 47802220400 / 146570920305. Inspect actual result and artifact digest; verify unmodified runtime rejection, exact scoped projection and distinct witness identity, B suffix acceptance, retained GNOME and GDX011, no research loss or exclusive ending selection. Preserve previous candidates. B continues GDX013/knight path, C common guard compatibility remains separate; coordinate an audited index correction before any ordinary production admission. Red card and space survival remain unresolved. No production or actual gameplay certification.",
+      "next": "Do not repeat successful CI47802220400. Preserve projected 2062/1380 month30 witness artifact16052286426 with exact three source overlays and distinct projected identity; preserve earlier branches. B75487948 independently verified phase1(3 actions) and phase2(41 actions) to A40/1395 research month34 on older A route. Next integrate only exact saved 44 actions on newer A 2062 prefix, rebind all 14 receipts from actual source actions (static offset +2, not blind acceptance), retain separate month30 pre-choice and new month34 knight-oriented candidate. Static prefix comparison verified 2052 identical actions plus two GNOME actions, no month30 Red1/2/3 or LFS001/002 conflicts, one prior Red event. Check all gates, 13 distinct new event slots, fixed manufacture stock and free ticket, intentional GDX013 closures, no lost active research beyond explicit choice, full replay with exact overlay. Conditional RNG witness not expected timing. C common guard and permanent source-index correction require review; B continues GDX121/knight, D specimen work separate. Red card/space survival unresolved. No production, admission or actual game certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1387,7 +1387,7 @@
         }
       },
       "doctorDuelIntegration": {
-        "status": "ci_in_progress",
+        "status": "isolated_projected_witness_ci_success",
         "branch": "worker/a-0003-doctor-duel-integration",
         "base": "c0f433e889c6a43b20fdec8778f693be778dee47",
         "commit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
@@ -1403,7 +1403,75 @@
         "scope": "exact B eight-action suffix on newest month30 Embrace; isolated three fixed-map month projections; separate projected witness identity",
         "productionChanged": false,
         "actualGameCertified": false,
-        "finalAdmission": false
+        "finalAdmission": false,
+        "regression": {
+          "passed": 7,
+          "total": 7
+        },
+        "artifactId": 16052286426,
+        "artifactSha256": "991db367b0a50708e525ca4b94f167f1316ef7f8604dfcd755a9c66c9d05a50d",
+        "artifactDigestIndependentlyVerified": true,
+        "baseAcquisitionVersion": "6f4b65b88a498d27f451f66db480733adc68a23cb776253e876759689390d4a3",
+        "projectionSha256": "cbbb4aa2078215faeb6346fb23aead54c377b81d8fcbb4e916e23a9e6eaef810",
+        "projectedWitnessVersion": "471f3bde26622e4e9026c87070dccf3ee2d8c22c3af475498895417c9fd498d7",
+        "after": {
+          "actions": 2062,
+          "research": 1380,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "c26b4c1e46163188c0f301b08ebbfc7117e6eaff350c1e2ff69520ca5860689a",
+          "projectedWitnessStateKey": "26d0cbd12e54149c968ef1d9b24ad2e9c45585f2c0ca101e2efd33427feb309f",
+          "mapClaims": 23,
+          "distinctClaims": 23,
+          "gnomeStock": 1
+        },
+        "acceptedActions": 8,
+        "added": [
+          "STR_DOCTOR_X",
+          "STR_GDX_011",
+          "STR_LOC_GDX_DUEL_DONE"
+        ],
+        "lost": [],
+        "lostActive": [],
+        "unprojectedRejected": true,
+        "independentFullReplay": true,
+        "projection": {
+          "scope": "three cloned fixed-map source rows, month30 constant weight only",
+          "items": [
+            "STR_GDXCAR_ITEM",
+            "STR_LINGERIE",
+            "STR_GRAVBALL_OUTFIT"
+          ],
+          "productionIndexCorrected": false
+        },
+        "endingSelection": null,
+        "mandatoryGoals": [
+          "STR_CYDONIA_OR_BUST",
+          "STR_BASIC_INTERCEPTOR"
+        ],
+        "nextBReconciliation": {
+          "commit": "75487948055488e92addac910eaa45183cf21acd",
+          "phase1Blob": "cfdb31c752436fb7a3d00d8fee0dcc60c32f13e2",
+          "phase2Blob": "cc082d96283d9c17424b39e6c3b677929ebe7041",
+          "phase1Actions": 3,
+          "phase2Actions": 41,
+          "bEnd": {
+            "actions": 2104,
+            "research": 1395,
+            "month": 34,
+            "difficulty": 1
+          },
+          "staticPrefixVerified": true,
+          "actualPrefixLength": 2052,
+          "extraGnomeActions": 2,
+          "sourceIndexOffset": 2,
+          "receiptRemapCount": 14,
+          "redEventPriorOccurrences": 1,
+          "month30RelevantScriptConflicts": [],
+          "integrated": false,
+          "limitations": "13 conditional Red wandering monster draws are highly optimistic; verify each actual receipt, do not equate month34 to expected game timing."
+        }
       }
     },
     {
@@ -1791,6 +1859,14 @@
       "sourceCommit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
       "evidenceRef": "47802220400 / 146570920305",
       "reason": "Rev46 read back, worker heads unchanged. B exact report and script inspected; five local raw-rule hashes independently matched. Integration test saved, syntax passed and CI started; no new accepted actions or research claimed before actual run. Original candidates and other workers preserved."
+    },
+    {
+      "event": "doctor-duel-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+      "evidenceRef": "47802220400 / 146570920305 / artifact 16052286426",
+      "reason": "Actual CI 7/7, artifact independently hash-verified, 2062/1380 month30, eight exact B actions, three research added, no loss, GNOME retained, 23 distinct claims. Unmodified data rejects fixed-map month30; isolated 3-row overlay and projected identities recorded, no permanent correction. B newer A40 results inspected; static old2052 prefix identical and +2 GNOME offset, 14 receipt remaps required, no relevant month30 script conflicts; actual next integration pending. All prior candidates preserved."
     }
   ]
 }
