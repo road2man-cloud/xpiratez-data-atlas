@@ -1,0 +1,1032 @@
+{
+  "schema": "XPZ_B_GDX_HIDDEN_DESIRES_CONTINUATION_V1",
+  "source": {
+    "main": "bbc579217dd117fb3a30b9a4c4247d70464b960b",
+    "a": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
+    "b": "f70f62a1eee261be13edd4ed8304de4234dd7d20",
+    "ledger": 38,
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "hyperReportSha256": "fdfa1100fde79f1e3c0473b11ed27f5e1fa36bbbf5433037c7f3852425573eb5"
+  },
+  "start": {
+    "actions": 566,
+    "research": 656,
+    "month": 22,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 589,
+    "research": 672,
+    "month": 22,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_BOOK_OF_SERMONS",
+    "STR_HIDDEN_DESIRES",
+    "STR_MEIDO_OUTFIT",
+    "STR_MOST_COMMON_POWER",
+    "STR_MUTANT_BLESSINGS",
+    "STR_PEASANT_MEIDO_UC",
+    "STR_PERSUASION",
+    "STR_PILLOW_BOOK_REPORT",
+    "STR_PLOTTING",
+    "STR_RIBBON",
+    "STR_SISTER_VICTIM",
+    "STR_SISTER_VICTIM_RECRUITMENT",
+    "STR_SLAVE_MAGICAL",
+    "STR_SLAVE_MAID",
+    "STR_SLAVE_MAID_SUPER",
+    "STR_WASTELAND_SORCERESS"
+  ],
+  "lost": [],
+  "negative": [
+    "Hidden Desires before prerequisites",
+    "Blessings without specimen",
+    "duplicate receipt STR_MUTANT_BLESSINGS",
+    "duplicate receipt STR_SISTER_VICTIM",
+    "magical specimen absent",
+    "duplicate free magical research",
+    "hostage remains source and GDX gated"
+  ],
+  "log": [
+    {
+      "tag": "Hidden Desires before prerequisites",
+      "step": {
+        "type": "research",
+        "id": "STR_HIDDEN_DESIRES"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_PERSUASION; 필수 dependencies 미완료: STR_PLOTTING; 필수 dependencies 미완료: STR_WASTELAND_SORCERESS; 필수 dependencies 미완료: STR_SLAVE_MAID_SUPER",
+      "added": [],
+      "beforeActions": 566,
+      "afterActions": 566,
+      "month": 22
+    },
+    {
+      "tag": "Blessings without specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_MUTANT_BLESSINGS"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_MUTANT_BLESSINGS",
+      "added": [],
+      "beforeActions": 566,
+      "afterActions": 566,
+      "month": 22
+    },
+    {
+      "tag": "source event STR_MUTANT_BLESSINGS",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 566,
+      "afterActions": 567,
+      "month": 22
+    },
+    {
+      "tag": "source receipt STR_MUTANT_BLESSINGS",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 566,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 567,
+      "afterActions": 568,
+      "month": 22
+    },
+    {
+      "tag": "duplicate receipt STR_MUTANT_BLESSINGS",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 566,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 568,
+      "afterActions": 568,
+      "month": 22
+    },
+    {
+      "tag": "blessings lab",
+      "step": {
+        "type": "research",
+        "id": "STR_MUTANT_BLESSINGS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MUTANT_BLESSINGS"
+      ],
+      "beforeActions": 568,
+      "afterActions": 569,
+      "month": 22
+    },
+    {
+      "tag": "ribbon lab",
+      "step": {
+        "type": "research",
+        "id": "STR_RIBBON"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_RIBBON"
+      ],
+      "beforeActions": 569,
+      "afterActions": 570,
+      "month": 22
+    },
+    {
+      "tag": "common power lab",
+      "step": {
+        "type": "research",
+        "id": "STR_MOST_COMMON_POWER"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MOST_COMMON_POWER"
+      ],
+      "beforeActions": 570,
+      "afterActions": 571,
+      "month": 22
+    },
+    {
+      "tag": "plotting lab",
+      "step": {
+        "type": "research",
+        "id": "STR_PLOTTING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PILLOW_BOOK_REPORT",
+        "STR_PLOTTING"
+      ],
+      "beforeActions": 571,
+      "afterActions": 572,
+      "month": 22
+    },
+    {
+      "tag": "event research STR_WASTELAND_SORCERESS",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_WASTELAND_SORCERESS",
+        "script": "STR_WASTELAND_SORCERESS",
+        "research": "STR_WASTELAND_SORCERESS",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_WASTELAND_SORCERESS"
+      ],
+      "beforeActions": 572,
+      "afterActions": 573,
+      "month": 22
+    },
+    {
+      "tag": "source event STR_SISTER_VICTIM",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_KNOCK_KNOCK_CASTAWAYS",
+        "script": "STR_KNOCK_KNOCK_0",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 573,
+      "afterActions": 574,
+      "month": 22
+    },
+    {
+      "tag": "source receipt STR_SISTER_VICTIM",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_KNOCK_KNOCK_CASTAWAYS",
+        "sourceIndex": 573,
+        "script": "STR_KNOCK_KNOCK_0",
+        "receiptKey": "event:STR_KNOCK_KNOCK_CASTAWAYS",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 574,
+      "afterActions": 575,
+      "month": 22
+    },
+    {
+      "tag": "duplicate receipt STR_SISTER_VICTIM",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_KNOCK_KNOCK_CASTAWAYS",
+        "sourceIndex": 573,
+        "script": "STR_KNOCK_KNOCK_0",
+        "receiptKey": "event:STR_KNOCK_KNOCK_CASTAWAYS",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 575,
+      "afterActions": 575,
+      "month": 22
+    },
+    {
+      "tag": "sister research",
+      "step": {
+        "type": "research",
+        "id": "STR_SISTER_VICTIM"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SISTER_VICTIM",
+        "STR_SISTER_VICTIM_RECRUITMENT"
+      ],
+      "beforeActions": 575,
+      "afterActions": 576,
+      "month": 22
+    },
+    {
+      "tag": "socializing repeat",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 576,
+      "afterActions": 577,
+      "month": 22
+    },
+    {
+      "tag": "source free STR_MEIDO_OUTFIT",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_MEIDO_OUTFIT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MEIDO_OUTFIT",
+        "STR_PEASANT_MEIDO_UC"
+      ],
+      "beforeActions": 577,
+      "afterActions": 578,
+      "month": 22
+    },
+    {
+      "tag": "event research STR_SLAVE_MAID",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_SLAVE_MAID",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_MAID"
+      ],
+      "beforeActions": 578,
+      "afterActions": 579,
+      "month": 22
+    },
+    {
+      "tag": "super maid lab",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAID_SUPER"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_MAID_SUPER"
+      ],
+      "beforeActions": 579,
+      "afterActions": 580,
+      "month": 22
+    },
+    {
+      "tag": "expedition purchase",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "구매 기준 자금 부족",
+      "added": [],
+      "beforeActions": 580,
+      "afterActions": 580,
+      "month": 22
+    },
+    {
+      "tag": "user funding assumption",
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 50000,
+        "assumption": true,
+        "reason": "User assumption sufficient funds; pinned expedition purchase price only"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 580,
+      "afterActions": 581,
+      "month": 22
+    },
+    {
+      "tag": "expedition purchase with funds",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 581,
+      "afterActions": 582,
+      "month": 22
+    },
+    {
+      "tag": "expedition debrief",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 582,
+      "afterActions": 583,
+      "month": 22
+    },
+    {
+      "tag": "conditional book reward",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_BOOK_OF_SERMONS",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "count": 1,
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 583,
+      "afterActions": 584,
+      "month": 22
+    },
+    {
+      "tag": "book lab",
+      "step": {
+        "type": "research",
+        "id": "STR_BOOK_OF_SERMONS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_BOOK_OF_SERMONS"
+      ],
+      "beforeActions": 584,
+      "afterActions": 585,
+      "month": 22
+    },
+    {
+      "tag": "persuasion lab",
+      "step": {
+        "type": "research",
+        "id": "STR_PERSUASION"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PERSUASION"
+      ],
+      "beforeActions": 585,
+      "afterActions": 586,
+      "month": 22
+    },
+    {
+      "tag": "Hidden Desires lab",
+      "step": {
+        "type": "research",
+        "id": "STR_HIDDEN_DESIRES"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_HIDDEN_DESIRES"
+      ],
+      "beforeActions": 586,
+      "afterActions": 587,
+      "month": 22
+    },
+    {
+      "tag": "magical specimen absent",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAGICAL"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SLAVE_MAGICAL",
+      "added": [],
+      "beforeActions": 587,
+      "afterActions": 587,
+      "month": 22
+    },
+    {
+      "tag": "event research STR_SMUGGLER_CATGIRL",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_CATGIRL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 587,
+      "afterActions": 588,
+      "month": 22
+    },
+    {
+      "tag": "source free STR_SLAVE_MAGICAL",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CATGIRL",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_MAGICAL"
+      ],
+      "beforeActions": 588,
+      "afterActions": 589,
+      "month": 22
+    },
+    {
+      "tag": "duplicate free magical research",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CATGIRL",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_SMUGGLER_CATGIRL",
+      "added": [],
+      "beforeActions": 589,
+      "afterActions": 589,
+      "month": 22
+    },
+    {
+      "tag": "hostage remains source and GDX gated",
+      "step": {
+        "type": "research",
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_009; 필수 실물 미확인: STR_HOSTAGE_LOVER_OF_DR_X",
+      "added": [],
+      "beforeActions": 589,
+      "afterActions": 589,
+      "month": 22
+    }
+  ],
+  "eventEvidence": [
+    {
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 22,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      },
+      "rawScript": "  - type: STR_CAPTAIN_RED_EVENTS_1\n    eventWeights: &RedEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_DUEL: 100\n        STR_RED_REIGN_AND_RULE: 100\n        STR_RED_OLD_MINES_RATS: 100\n        STR_RED_DOCTOR_AWAY: 50\n        STR_RED_THIEF: 50\n        STR_RED_WAY_OF_THE_SWORD: 175\n        STR_RED_WANDERING_MONSTERS: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n    researchTriggers:\n       STR_CAPTAIN_RED: true\n    executionOdds: 15",
+      "rawAnchor": null,
+      "priorOccupied": []
+    },
+    {
+      "event": "STR_WASTELAND_SORCERESS",
+      "script": "STR_WASTELAND_SORCERESS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 23%의 무작위 통과 필요"
+        ],
+        "unknown": [],
+        "month": 22,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      },
+      "rawScript": "  - type: STR_WASTELAND_SORCERESS\n    eventWeights:\n      0:\n        STR_WASTELAND_SORCERESS: 100\n    minDifficulty: 1\n    firstMonth: 5\n    researchTriggers:\n       STR_WEIRDNESS: true\n       STR_WASTELAND_SORCERESS: false\n    executionOdds: 23",
+      "rawAnchor": null,
+      "priorOccupied": []
+    },
+    {
+      "event": "STR_KNOCK_KNOCK_CASTAWAYS",
+      "script": "STR_KNOCK_KNOCK_0",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 23%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 22,
+        "weight": 10,
+        "totalWeight": 1618,
+        "eligibleIfConditionsMet": true
+      },
+      "rawScript": "  - type: STR_KNOCK_KNOCK_0\n    eventWeights: &EventWeightsKnockKnock\n      0:\n        STR_KNOCK_KNOCK_WILLING_SLAVE: 10\n        STR_KNOCK_KNOCK_ARTISANS: 50\n        STR_KNOCK_KNOCK_SUICIDER_BOMBER: 50\n        STR_KNOCK_KNOCK_YOUNG_UBER: 250\n        STR_KNOCK_KNOCK_GNOME_MAD: 50\n        STR_KNOCK_KNOCK_WANDERER: 100\n        STR_KNOCK_KNOCK_CASTAWAYS: 100\n        STR_KNOCK_KNOCK_BRAD_AND_JANET: 100\n        STR_KNOCK_KNOCK_JESTERS: 100\n        STR_KNOCK_KNOCK_STUDENT: 125\n        STR_KNOCK_KNOCK_FREAK: 75\n        STR_KNOCK_KNOCK_HUNTER: 100\n        STR_KNOCK_KNOCK_ALCHEMIST: 100\n        STR_KNOCK_KNOCK_PENITENT: 50\n        STR_KNOCK_KNOCK_PROTESTERS: 50\n        STR_KNOCK_KNOCK_ARTIFICIER: 75\n        STR_KNOCK_KNOCK_GIFTMASTERS: 10\n        STR_KNOCK_KNOCK_STORYTELLER: 50\n        STR_KNOCK_KNOCK_OGRE_WORKER: 10\n        STR_KNOCK_KNOCK_CATGIRL: 100\n        STR_KNOCK_KNOCK_HYBRID_OF_TWILIGHT: 25\n      4:\n        STR_KNOCK_KNOCK_WILLING_SLAVE: 100\n        STR_KNOCK_KNOCK_ARTISANS: 100\n        STR_KNOCK_KNOCK_SUICIDER_BOMBER: 100\n        STR_KNOCK_KNOCK_YOUNG_UBER: 200\n        STR_KNOCK_KNOCK_GNOME_MAD: 50\n        STR_KNOCK_KNOCK_WANDERER: 100\n        STR_KNOCK_KNOCK_CASTAWAYS: 50\n        STR_KNOCK_KNOCK_BRAD_AND_JANET: 100\n        STR_KNOCK_KNOCK_JESTERS: 100\n        STR_KNOCK_KNOCK_STUDENT: 100\n        STR_KNOCK_KNOCK_FREAK: 75\n        STR_KNOCK_KNOCK_HUNTER: 100\n        STR_KNOCK_KNOCK_ALCHEMIST: 100\n        STR_KNOCK_KNOCK_PENITENT: 50\n        STR_KNOCK_KNOCK_PROTESTERS: 75\n        STR_KNOCK_KNOCK_ARTIFICIER: 50\n        STR_KNOCK_KNOCK_GIFTMASTERS: 15\n        STR_KNOCK_KNOCK_STORYTELLER: 50\n        STR_KNOCK_KNOCK_OGRE_WORKER: 25\n        STR_KNOCK_KNOCK_CATGIRL: 100\n        STR_KNOCK_KNOCK_HYBRID_OF_TWILIGHT: 25\n      12:\n        STR_KNOCK_KNOCK_WILLING_SLAVE: 100\n        STR_KNOCK_KNOCK_ARTISANS: 150\n        STR_KNOCK_KNOCK_SUICIDER_BOMBER: 150\n        STR_KNOCK_KNOCK_YOUNG_UBER: 150\n        STR_KNOCK_KNOCK_GNOME_MAD: 50\n        STR_KNOCK_KNOCK_WANDERER: 100\n        STR_KNOCK_KNOCK_CASTAWAYS: 10\n        STR_KNOCK_KNOCK_BRAD_AND_JANET: 75\n        STR_KNOCK_KNOCK_JESTERS: 100\n        STR_KNOCK_KNOCK_STUDENT: 75\n        STR_KNOCK_KNOCK_FREAK: 75\n        STR_KNOCK_KNOCK_HUNTER: 75\n        STR_KNOCK_KNOCK_ALCHEMIST: 100\n        STR_KNOCK_KNOCK_PENITENT: 50\n        STR_KNOCK_KNOCK_PROTESTERS: 100\n        STR_KNOCK_KNOCK_ARTIFICIER: 25\n        STR_KNOCK_KNOCK_GIFTMASTERS: 25\n        STR_KNOCK_KNOCK_STORYTELLER: 50\n        STR_KNOCK_KNOCK_OGRE_WORKER: 33\n        STR_KNOCK_KNOCK_CATGIRL: 100\n        STR_KNOCK_KNOCK_HYBRID_OF_TWILIGHT: 25\n    firstMonth: 0\n    executionOdds: 23\n    researchTriggers:\n       STR_CAPTAIN_SOREASS: false",
+      "rawAnchor": null,
+      "priorOccupied": []
+    },
+    {
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 22,
+        "weight": 150,
+        "totalWeight": 995,
+        "eligibleIfConditionsMet": true
+      },
+      "rawScript": "  - type: STR_CAPTAIN_GOLD_EVENTS_2\n    eventWeights: *GoldEvents\n    researchTriggers:\n       STR_CAPTAIN_GOLD: true\n    executionOdds: 15",
+      "rawAnchor": "  - type: STR_CAPTAIN_GOLD_EVENTS_1\n    eventWeights: &GoldEvents\n      0:\n        STR_GOLD_AT_SEANS_NEW_FACES: 150\n        STR_GOLD_MYSTERIOUS_CAVE_STORAGE: 100\n        STR_GOLD_CHARM: 100\n        STR_GOLD_LUCKY_FIND: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_NOBLE_SAVAGE: 50\n        STR_GOLD_SCORED: 100\n        STR_DUMBLAZY_MUSIC_NIGHT: 70\n        STR_SEASONAL_FESTIVAL: 125\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_COOKING_EVENT_RECIPES: 75\n    researchTriggers:\n       STR_CAPTAIN_GOLD: true\n    executionOdds: 15",
+      "priorOccupied": [
+        "STR_CAPTAIN_GOLD_EVENTS_1"
+      ]
+    },
+    {
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 22,
+        "weight": 150,
+        "totalWeight": 995,
+        "eligibleIfConditionsMet": true
+      },
+      "rawScript": "  - type: STR_CAPTAIN_GOLD_EVENTS_3\n    eventWeights: *GoldEvents\n    researchTriggers:\n       STR_CAPTAIN_GOLD: true\n    executionOdds: 15",
+      "rawAnchor": "  - type: STR_CAPTAIN_GOLD_EVENTS_1\n    eventWeights: &GoldEvents\n      0:\n        STR_GOLD_AT_SEANS_NEW_FACES: 150\n        STR_GOLD_MYSTERIOUS_CAVE_STORAGE: 100\n        STR_GOLD_CHARM: 100\n        STR_GOLD_LUCKY_FIND: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_NOBLE_SAVAGE: 50\n        STR_GOLD_SCORED: 100\n        STR_DUMBLAZY_MUSIC_NIGHT: 70\n        STR_SEASONAL_FESTIVAL: 125\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_COOKING_EVENT_RECIPES: 75\n    researchTriggers:\n       STR_CAPTAIN_GOLD: true\n    executionOdds: 15",
+      "priorOccupied": [
+        "STR_CAPTAIN_GOLD_EVENTS_1",
+        "STR_CAPTAIN_GOLD_EVENTS_2"
+      ]
+    }
+  ],
+  "rewardTickets": [
+    {
+      "source": "STR_SOCIALIZING",
+      "id": "STR_MEIDO_OUTFIT",
+      "ticketCount": 1,
+      "totalTickets": 36,
+      "probability": 0.027777777777777776,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    },
+    {
+      "source": "STR_SMUGGLER_CATGIRL",
+      "id": "STR_SLAVE_MAGICAL",
+      "ticketCount": 1,
+      "totalTickets": 65,
+      "probability": 0.015384615384615385,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    }
+  ],
+  "rawNewRules": {
+    "STR_MUTANT_BLESSINGS": "  - name: STR_MUTANT_BLESSINGS\n    cost: 2\n    points: 20\n    needItem: true",
+    "STR_RIBBON": "  - name: STR_RIBBON\n    cost: 1\n    points: 20\n    dependencies:\n      - STR_SURVIVAL\n      - STR_GLAMOUR\n      - STR_MUTANT_BLESSINGS",
+    "STR_MOST_COMMON_POWER": "  - name: STR_MOST_COMMON_POWER\n    cost: 10\n    points: 75\n    dependencies:\n      - STR_OLD_EARTH_VOODOO\n      - STR_MUTANT_ABILITIES\n      - STR_HUMANS\n      - STR_PARTY_DEP\n      - STR_YOUNG_UBER_RECRUITMENT\n      - STR_RIBBON",
+    "STR_BOOK_OF_SERMONS": "  - name: STR_BOOK_OF_SERMONS\n    cost: 4\n    points: 25\n    needItem: true\n    destroyItem: true",
+    "STR_PERSUASION": "  - name: STR_PERSUASION\n    requiresBaseFunc: [CULT]\n    cost: 20\n    points: 200\n    dependencies:\n      - STR_SALVAGE\n      - STR_CEREMONY_DEP\n      - STR_MOST_COMMON_POWER\n      - STR_WENCH_OUTFIT\n      - STR_COMMUNICATIONS\n      - STR_NEPOTISM\n      - STR_SOCIALIZING\n      - STR_BOOK_OF_SERMONS",
+    "STR_PLOTTING": "  - name: STR_PLOTTING\n    requiresBaseFunc: [CULT]\n    cost: 10\n    points: 100\n    dependencies:\n      - STR_MOST_COMMON_POWER\n      - STR_WENCH_OUTFIT\n      - STR_LIBRARY\n      - STR_CONSUMER_GOODS\n      - STR_GAMBLING",
+    "STR_WASTELAND_SORCERESS": "  - name: STR_WASTELAND_SORCERESS\n    points: -100\n    needItem: true",
+    "STR_SISTER_VICTIM": "  - name: STR_SISTER_VICTIM\n    cost: 3\n    points: 30\n    needItem: true\n    destroyItem: false\n    lookup: STR_SISTER_VICTIM_RECRUITMENT\n    dependencies:\n      - STR_LOOT_DISTRIBUTION",
+    "STR_SISTER_VICTIM_RECRUITMENT": "  - name: STR_SISTER_VICTIM_RECRUITMENT\n    dependencies:\n      - STR_SISTER_VICTIM",
+    "STR_SLAVE_MAID": "  - name: STR_SLAVE_MAID\n    cost: 5\n    points: 75\n    needItem: true\n    destroyItem: true",
+    "STR_MEIDO_OUTFIT": "  - name: STR_MEIDO_OUTFIT\n    cost: 5\n    points: 50\n    needItem: true\n    destroyItem: true\n    unlocks:\n      - STR_LINGERIE_DEP",
+    "STR_SLAVE_MAID_SUPER": "  - name: STR_SLAVE_MAID_SUPER\n    cost: 20\n    points: 50\n    dependencies:\n      - STR_SISTER_VICTIM_RECRUITMENT\n      - STR_SALVAGE\n      - STR_WENCH_OUTFIT\n      - STR_SLAVE_MAID\n      - STR_MEIDO_OUTFIT",
+    "STR_HIDDEN_DESIRES": "  - name: STR_HIDDEN_DESIRES\n    requiresBaseFunc: [CULT]\n    cost: 25\n    points: 100\n    dependencies:\n      - STR_PERSUASION\n      - STR_PLOTTING\n      - STR_SOULSENSE\n      - STR_BEASTMEN\n      - STR_HUMANS\n      - STR_WASTELAND_SORCERESS\n      - STR_SLAVE_MAID_SUPER\n      - STR_TIGER_TOURS\n      - STR_HIDDEN_DESIRES_PREQ",
+    "STR_SLAVE_MAGICAL": "  - name: STR_SLAVE_MAGICAL\n    cost: 12\n    points: 300\n    needItem: true\n    destroyItem: true",
+    "STR_HOSTAGE_LOVER_OF_DR_X": "  - name: STR_HOSTAGE_LOVER_OF_DR_X\n    cost: 15\n    points: 100\n    needItem: true\n    destroyItem: true\n    lookup: STR_GDX_010\n    dependencies:\n      - STR_HYPERWAVE_MYSTICISM\n      - STR_SLAVE_MAGICAL\n      - STR_HIDDEN_DESIRES\n      - STR_GDX_009",
+    "STR_SOCIALIZING": "  - name: STR_SOCIALIZING\n    cost: 9\n    points: 100\n    dependencies:\n      - STR_ALIEN_ORIGINS\n      - STR_PARTY_DEP\n      - STR_CUNNING\n      - STR_GOVT_CORPSE\n      - STR_PORN\n      - STR_LINGERIE_DEP\n      - STR_VODKA\n      - STR_BEER\n    getOneFree:\n      - STR_HUMANS\n      - STR_BEASTMEN\n      - STR_NUNITY\n      - STR_TROLLETARIAT\n      - STR_POSTRAPTURE\n      - STR_ARISTOCRACY\n      - STR_GOVT_AGENT\n      - STR_HUMAN_MALE_3\n      - STR_HUMAN_FEMALE_4\n      - STR_HUMAN_FATMAN\n      - STR_HUMAN_CITY_GIRL\n      - STR_HUMAN_HOE\n      - STR_HUMAN_LABOURER\n      - STR_HUMAN_LABOURER_FEM\n      - STR_HUMAN_SHARP_GUY\n      - STR_HUMAN_GOLDEN_BOY\n      - STR_BANDIT_BOY\n      - STR_BANDIT_DRIFTER\n      - STR_RET_HYBRID\n      - CIVILIAN_YOUNG_UBER\n      - STR_GUILD_ATTENDANT\n      - STR_GUILD_SOLDIER\n      - STR_ACADEMY_STUDENT\n      - STR_CHURCH_BOY\n      - STR_CHURCH_HANDMAID\n      - STR_GOVT_MP\n      - STR_GOVT_DETECTIVE\n      - STR_GOVT_ENFORCER\n      - STR_GOVT_PILOT\n      - STR_ROYAL_GUARD\n      - STR_MEGAPOL_WOLFMAN\n      - STR_SMUGGLER_GOON\n      - MALE_CIVILIAN\n      - FEMALE_CIVILIAN\n      - CIVILIAN_MUT_3\n      - CIVILIAN_MUT_4\n      - CIVILIAN_MUT_5\n      - CIVILIAN_MUT_7\n      - CIVILIAN_DORF\n      - STR_SWIMSUIT\n      - STR_BIKINI\n      - STR_LINGERIE\n      - STR_MEIDO_OUTFIT\n      - STR_PARTY_DRESS\n      - STR_SECTOWEED\n      - STR_CRACK\n      - STR_FAN\n      - STR_STOP_SIGN\n    getOneFreeProtected:\n      STR_CONTACT_SHIP_JUNKYARD:\n        - STR_FROG_INTERCEPTOR\n        - STR_ECLIPSE_INTERCEPTOR\n        - STR_X35_INTERCEPTOR\n        - STR_MIG_INTERCEPTOR\n        - STR_RED_BARON_INTERCEPTOR\n        - STR_HURICANE_INTERCEPTOR\n      STR_MUTANT_ORIGINS:\n        - STR_CIVILIAN_UBER_COWBOY\n      STR_PILOT_PLUS:\n        - STR_SMUGGLER\n      STR_BOUNTY_HUNTING:\n        - CIV_ARMOR_LOKNAR_2\n        - STR_GOVT_EXTERMINATOR\n        - STR_VIP_001\n        - STR_VIP_009\n        - STR_VIP_010\n      STR_SEA_TRANSPORT:\n        - ARMOR_PIRATE_CIV\n        - ARMOR_BRUTE_SAILOR\n      STR_PIRATEZ_HIERARCHY:\n        - STR_HUMAN_CLERK\n        - STR_HUMAN_SHARP_GIRL\n        - STR_HUMAN_NOBLEWOMAN\n        - STR_GOVT_ELITE\n        - STR_GOVT_ROGUE_COLONEL\n        - STR_GOVT_GENERAL\n        - STR_GUILD_MEDIC\n        - STR_ROBOT_MAID\n        - STR_VIP_002\n        - STR_VIP_005\n        - STR_VIP_006\n        - STR_VIP_020\n        - STR_SAKE\n      STR_CONTACT_SMUGGLERS:\n        - STR_SMUGGLER_CATGIRL\n        - STR_SMUGGLER_ENGINEER\n        - STR_SMUGGLER_CAPTAIN\n        - STR_PRIZE_NEKOMIMI_001\n        - STR_VIP_021\n        - STR_LASLOCK_SHOTGUN\n      STR_MUTANT_ALLIANCE_LORE:\n        - REBEL_ARMOR_1\n        - REBEL_ARMOR_2\n        - REBEL_ARMOR_3\n        - REBEL_ARMOR_4\n        - REBEL_ARMOR_5\n      STR_OGRE_RECRUITMENT_PREQ:\n        - STR_OGRE_KONVIKT\n      STR_TEC_100X:\n        - STR_TEC_172\n        - STR_TEC_173\n        - STR_TEC_174\n      STR_VIP_013:\n        - STR_VIP_014\n        - STR_VIP_016\n        - STR_VIP_017\n      STR_VIP_014:\n        - STR_VIP_018\n      STR_VIP_015:\n        - STR_PINUP_199\n      STR_VIP_016:\n        - STR_THE_SEA_OF_SHADOWS\n        - STR_HEDONIA\n      STR_ORDER_OF_HERMES_PREQ_SOCIALIZING:\n        - STR_ORDER_OF_HERMES\n      STR_SECRET_SOCIETIES_PREQ:\n        - STR_SECRET_SOCIETIES\n      STR_POSTRAPTURE:\n        - STR_BLOOD_DOG_TERRORIST\n      CIVILIAN_MUT_4:\n        - STR_LAMIA_ENCLAVES\n      STR_LAMIA_ENCLAVES:\n        - LAMIA_MAN_ARMOR\n      STR_JACKS_DUNGEON:\n        - STR_NIGHTGOWN_UC\n        - STR_PEASANT_BONDAGE_GEAR_UC\n        - STR_JILLSVILLE\n        - STR_GODS_E1\n        - STR_GODS_E2\n        - STR_GODS_E3\n        - STR_GODS_E4\n        - STR_GODS_E5\n        - STR_GODS_E6\n        - STR_GODS_E7\n        - STR_GODS_E8\n        - STR_MYTH_001\n        - STR_MYTH_002\n        - STR_MYTH_003\n        - STR_MYTH_004\n        - STR_MYTH_005\n        - STR_MYTH_006\n        - STR_MYTH_008\n        - STR_MYTH_010\n        - STR_MYTH_011\n        - STR_MYTH_061\n        - STR_MEDALLION\n        - STR_RING\n        - STR_GOLDEN_CROSS\n        - STR_GOLDEN_CUP\n        - STR_ANKH\n        - STR_CROWN\n        - STR_YELLOW_GEM\n        - STR_BLUE_GEM\n        - STR_GREEN_GEM\n        - STR_RED_GEM\n        - STR_DIAMOND\n        - STR_SQUIRE\n        - STR_SLAVE\n        - STR_SLAVE_MAID\n        - STR_SLAVE_MANAGER\n        - STR_SLAVE_BRUTE\n        - STR_SLAVE_GLADIATRIX\n        - AUX_SEDUCTION\n        - STR_PINUP_007\n        - STR_PINUP_014\n        - STR_PINUP_017\n        - STR_PINUP_022\n        - STR_PINUP_035\n        - STR_PINUP_037\n        - STR_PINUP_039\n        - STR_PINUP_058\n        - STR_PINUP_063\n        - STR_PINUP_066\n        - STR_PINUP_069\n        - STR_PINUP_082\n        - STR_PINUP_111\n        - STR_PINUP_112\n        - STR_PINUP_116\n        - STR_PINUP_131\n        - STR_PINUP_133\n        - STR_PINUP_135\n        - STR_PINUP_140\n        - STR_PINUP_147\n        - STR_PINUP_148\n      STR_NEKOMIMI:\n        - STR_PEREGRINES\n        - STR_NEKO_STS\n        - STR_ORANGE_ROBE\n      STR_SOLDIER_TYPE_NEKOMIMI:\n        - STR_WAY_OF_PAIN\n        - STR_WAY_OF_DEATH\n        - STR_WAY_OF_CLAW\n        - STR_WAY_OF_SHADOW\n        - STR_WAY_OF_SUNLIGHT\n        - STR_WAY_OF_BEAST\n        - STR_WAY_OF_MISSED_STRIKE\n        - STR_CATGIRL_VICTIM\n      STR_FIREFOX_TRANSPORT:\n        - STR_NEKOMIMI_GUNSHIP\n      STR_GOLDEN_GUNS_PREQ:\n        - STR_GOLDEN_GUNS\n      STR_LAPUTA:\n        - STR_RODELHIA\n        - STR_BLOBBERS\n        - STR_ASTRONAUGHTS\n        - STR_CLICKORS\n        - STR_QUIRIANS\n        - STR_SPACE_JUNKERS\n        - STR_VIP_022\n      STR_SPACE_JUNKERS:\n        - STR_MARSEC_HYPERCUTTER\n        - STR_MARSEC_HYPERCORVETTE\n      STR_ROMANICA_HISTORY:\n        - STR_HISTORY_080\n      STR_CANADA:\n        - STR_RCF_TROOPER\n        - STR_RCF_VETERAN\n      STR_USA:\n        - STR_CONFEDERATE_AIRBORNE\n      STR_CHINA:\n        - STR_CP_VOLUNTEER\n      STR_CP_VOLUNTEER:\n        - STR_RIFLE_AK_SMG\n      STR_GERMANY:\n        - STR_BLACKMARCH_JAEGER\n      STR_BRAZIL:\n        - STR_DARK_TROOPER\n      STR_LATIN_EMPIRE:\n        - STR_IMPERIAL_LEGIONARY\n      STR_NCR:\n        - STR_HUBBOLOGIST\n      STR_RUSSIA:\n        - STR_EA_PEACEKEER\n        - STR_BOLSHOY_GUARD\n      STR_UK:\n        - STR_REDCOAT\n      STR_EGYPT:\n        - STR_THEBAN_CLONE\n      STR_SPAIN:\n        - STR_NORDFED_GUARD\n      STR_VENEZUELA:\n        - STR_RED_VANGUARD\n      STR_CHILE:\n        - STR_STEEL_SOLDIER\n      STR_NIGERIA:\n        - STR_EXPANSE_CHEMTROOPER\n      STR_FRANCE:\n        - STR_ES_AGENT",
+    "STR_SMUGGLER_CATGIRL": "  - name: STR_SMUGGLER_CATGIRL\n    cost: 5\n    points: 33\n    needItem: true\n    destroyItem: true\n    unlocks:\n      - STR_ALIEN_ORIGINS\n      - STR_INTERSTELLAR_TRAVEL_SUMMARY\n      - STR_SMUGGLER\n      - STR_NEKOMIMI\n    getOneFree:\n      - STR_NEKO_STS\n      - STR_MRSHAN_PISTOL\n      - STR_MRSHAN_SHOTGUN\n      - STR_MISSION_SMUGGLING\n      - STR_LAPUTA\n      - STR_SLAVE\n      - STR_SLAVE_MAID\n      - STR_SLAVE_BRUTE\n      - STR_SLAVE_SKILLED\n      - STR_SLAVE_GLADIATRIX\n      - STR_SLAVE_MANAGER\n      - STR_SLAVE_MAGICAL\n      - STR_SHADOWS\n      - STR_KATANA\n      - STR_THROWING_STARS\n      - STR_FUSO_KNIVES\n      - STR_FAN\n      - STR_CAT_PAWS\n      - STR_CRACK\n      - STR_VODKA\n      - STR_BEER\n      - STR_PADD\n      - STR_MEIDO_OUTFIT\n      - STR_YELLOW_GEM\n      - STR_BLUE_GEM\n      - STR_GREEN_GEM\n      - STR_RED_GEM\n      - STR_DIAMOND\n      - STR_TREASURE_BAG\n      - STR_TREASURE_CHEST\n      - STR_CASH_BAG\n      - STR_CONSUMER_GOODS\n      - STR_MONEY_PURSE\n      - STR_LOOTBOX_SMUGGLER\n      - STR_GOVT_CORPSE\n      - STR_SILVER_BAR\n      - STR_NINJA\n      - STR_PEREGRINES\n      - STR_GOLDEN_GUNS\n      - STR_SPACE_JUNKERS\n      - STR_RODELHIA\n      - STR_RIMRIDERS\n      - STR_ANIMATRONS\n      - STR_ASTRONAUGHTS\n      - STR_BLOBBERS\n      - STR_CLICKORS\n      - STR_QUIRIANS\n      - STR_CEREBRALA\n      - STR_TOGUA\n      - STR_ERIDIAN\n      - STR_NUBIRAN\n      - STR_ALIEN_ABDUCTION_PIR\n      - STR_SMUGGLED_ELECTRONICS\n      - STR_PARADISE_WORLDS\n      - STR_THE_SILENCE\n      - STR_GRAVBALL_LEAGUE\n      - STR_WAY_OF_PAIN\n      - STR_WAY_OF_DEATH\n      - STR_WAY_OF_CLAW\n      - STR_WAY_OF_SHADOW\n      - STR_WAY_OF_SUNLIGHT\n      - STR_WAY_OF_BEAST\n      - STR_WAY_OF_MISSED_STRIKE\n      - STR_NEKOMIMI_GUNSHIP\n      - STR_NEKOMIMI_BATTLESHIP\n      - STR_PINUP_069\n      - STR_PINUP_087\n      - STR_PINUP_113\n      - STR_PINUP_118\n      - STR_PINUP_122\n      - STR_PINUP_130\n      - STR_PINUP_133\n      - STR_PINUP_134\n      - STR_PINUP_137\n      - STR_PINUP_147\n      - STR_PINUP_152\n      - STR_PINUP_153\n      - STR_PINUP_154\n      - STR_PINUP_155\n      - STR_PINUP_156\n      - STR_VIP_007\n      - STR_VIP_020\n      - STR_VIP_021\n      - STR_VIP_022"
+  },
+  "rawNewEvents": {
+    "STR_RED_WANDERING_MONSTERS": "  - name: STR_RED_WANDERING_MONSTERS\n    description: STR_RED_WANDERING_MONSTERS_DESCRIPTION\n    background: MONSTERSLAYER_BACKGROUND.SCR\n    music: GMINTER08\n    points: 200\n    everyMultiItemList:\n      STR_MUTANT_BLESSINGS: 5\n      STR_MUTANT_COMPLAINT: 3\n    timer: 60\n    timerRandom: 43400",
+    "STR_KNOCK_KNOCK_CASTAWAYS": "  - name: STR_KNOCK_KNOCK_CASTAWAYS\n    description: STR_KNOCK_KNOCK_CASTAWAYS_DESCRIPTION\n    background: DOOR_BACKGROUND.SCR\n    everyItemList: [STR_SISTER_VICTIM, STR_SISTER_VICTIM]\n    timer: 60\n    timerRandom: 43400",
+    "STR_WASTELAND_SORCERESS": "  - name: STR_WASTELAND_SORCERESS\n    description: STR_WASTELAND_SORCERESS_DESCRIPTION\n    background: BLESSINGS_BACKGROUND.SCR\n    researchList: [STR_WASTELAND_SORCERESS]\n    everyItemList: [STR_QUARTERSTAFF, STR_MONEY_PURSE, STR_ESOTERICA, STR_MEDALLION, STR_MAGE_ROBE, STR_LINGERIE]\n    music: SUIKO_12_ESCAPE\n    interruptResearch: STR_WASTELAND_SORCERESS\n    timer: 60\n    timerRandom: 43400",
+    "STR_GOLD_AT_SEANS_NEW_FACES": "  - name: STR_GOLD_AT_SEANS_NEW_FACES\n    description: STR_GOLD_AT_SEANS_NEW_FACES_DESCRIPTION\n    background: WILD_PARTY_BACKGROUND.SCR\n    music: CAMEL_BY_CAMEL\n    everyMultiItemList:\n      STR_GLAMOUR: 5\n    researchList: [STR_HUMANS, STR_BEASTMEN, STR_NUNITY, STR_TROLLETARIAT, STR_POSTRAPTURE, STR_GOVT_AGENT, STR_HUMAN_MALE_3, STR_HUMAN_FEMALE_4, STR_HUMAN_FATMAN, STR_HUMAN_CITY_GIRL, STR_HUMAN_HOE, STR_HUMAN_LABOURER, STR_HUMAN_LABOURER_FEM, STR_HUMAN_SHARP_GUY, STR_BANDIT_BOY, STR_BANDIT_DRIFTER, STR_RET_HYBRID, CIVILIAN_YOUNG_UBER, STR_GUILD_ATTENDANT, STR_GUILD_SOLDIER, STR_ACADEMY_STUDENT, STR_CHURCH_BOY, STR_CHURCH_HANDMAID, STR_GOVT_MP, STR_GOVT_DETECTIVE, STR_GOVT_ENFORCER, STR_ROYAL_GUARD, STR_MEGAPOL_WOLFMAN, STR_SMUGGLER_GOON, MALE_CIVILIAN, FEMALE_CIVILIAN, CIVILIAN_MUT_3, CIVILIAN_MUT_4, CIVILIAN_MUT_5, CIVILIAN_MUT_7, STR_SWIMSUIT, STR_BIKINI, STR_LINGERIE, STR_MEIDO_OUTFIT, STR_PARTY_DRESS, STR_SECTOWEED, STR_CRACK, STR_FAN, STR_GOVT_PILOT, STR_SMUGGLER, CIV_ARMOR_LOKNAR_2, STR_GOVT_EXTERMINATOR, STR_VIP_001, STR_VIP_009, STR_VIP_010, ARMOR_PIRATE_CIV, ARMOR_BRUTE_SAILOR, STR_HUMAN_CLERK, STR_HUMAN_SHARP_GIRL, STR_HUMAN_MASTER, STR_HUMAN_NOBLEWOMAN, STR_GOVT_ELITE, STR_GOVT_GENERAL, STR_GUILD_MEDIC, STR_ROBOT_MAID, STR_VIP_002, STR_VIP_005, STR_VIP_006, STR_VIP_020, STR_SAKE, STR_SMUGGLER_CATGIRL, STR_SMUGGLER_ENGINEER, STR_SMUGGLER_CAPTAIN, STR_VIP_021, REBEL_ARMOR_1, REBEL_ARMOR_2, REBEL_ARMOR_3, REBEL_ARMOR_4, REBEL_ARMOR_5, STR_VIP_016, STR_VIP_018, STR_VIP_017, STR_VIP_014, STR_NIGHTGOWN_UC, STR_PEASANT_BONDAGE_GEAR_UC, STR_JILLSVILLE, STR_GODS_E1, STR_GODS_E2, STR_GODS_E3, STR_GODS_E4, STR_GODS_E5, STR_GODS_E6, STR_GODS_E7, STR_GODS_E8, STR_SQUIRE, STR_SLAVE, STR_SLAVE_MAID, STR_SLAVE_MANAGER, STR_SLAVE_BRUTE, STR_SLAVE_GLADIATRIX, STR_RCF_TROOPER, STR_RCF_VETERAN, STR_CONFEDERATE_AIRBORNE, STR_CP_VOLUNTEER, STR_BLACKMARCH_JAEGER, STR_DARK_TROOPER, STR_IMPERIAL_LEGIONARY, STR_HUBBOLOGIST, STR_EA_PEACEKEER, STR_NORDFED_GUARD, STR_REDCOAT, STR_THEBAN_CLONE, STR_RED_VANGUARD, STR_STEEL_SOLDIER, STR_EXPANSE_CHEMTROOPER]\n    timer: 60\n    timerRandom: 43400"
+  },
+  "rawExpBuy": "  - type: STR_EXPEDITION_RESEARCH\n    categories: [STR_BAT_CAT_INTELLIGENCE]\n    requiresBuy:\n      - STR_EXPEDITION_RESEARCH_INCOMPLETE\n    size: 75\n    costBuy: 50000\n    costSell: 0\n    transferTime: 960\n    listOrder: 999",
+  "rawDebrief": "  - name: STR_EXPEDITION_DEBRIEF\n    category: STR_DISASSEMBLY\n    requires:\n      - STR_EXPEDITIONS\n    space: 0\n    time: 20\n    cost: 0\n    requiredItems:\n      STR_EXPEDITION_RESEARCH: 1\n    producedItems:\n      STR_EXPEDITION_REPORTS: 1\n      STR_LOOTBOX_EXPEDITION: 1\n    randomProducedItems:\n      - [20, {}]\n      - [12, {STR_LOOTBOX_EXPEDITION: 1}]\n      - [6, {STR_LOOTBOX_EXPEDITION: 2}]\n      - [2, {STR_LOOTBOX_EXPEDITION: 3}]\n      - [3, {STR_LOOTBOX_EXPEDITION: 1, STR_WANDERER_VICTIM: 1}]\n      - [2, {STR_WANDERER_VICTIM: 1}]\n      - [1, {STR_LOOTBOX_EXPEDITION: 3, STR_WANDERER_VICTIM: 1}]\n      - [3, {STR_LOOTBOX_EXPEDITION: 1, STR_DAMSEL_VICTIM: 1}]\n      - [1, {STR_DAMSEL_VICTIM: 1}]\n      - [2, {STR_LOOTBOX_EXPEDITION: 2, STR_BUGEYE_VICTIM: 1}]\n      - [3, {STR_LOOTBOX_EXPEDITION: 1, CIVILIAN_YOUNG_UBER: 1}]\n      - [2, {CIVILIAN_YOUNG_UBER: 1}]\n      - [1, {STR_GNOME_MAD: 1}]\n    refund: true\n    listOrder: 998",
+  "rawOpen": "  - name: STR_LOOTBOX_EXPEDITION_EX\n    category: STR_EXTRACTION\n    requires:\n      - STR_EXPEDITIONS\n    space: 0\n    time: 5\n    cost: 0\n    requiredItems:\n      STR_LOOTBOX_EXPEDITION: 1\n    producedItems:\n      STR_SCRAP_METAL: 1\n    randomProducedItems:\n      - [3, {STR_APPLE: 10, STR_POTATO: 25, STR_LEEK: 15}]\n      - [2, {STR_ORANGE: 15, STR_BANANAS: 15, STR_RED_PEPPER: 15, STR_BIG_BONE: 1}]\n      - [2, {STR_SHROOM_BROWN: 15, STR_SHROOM_RED: 15, STR_SHROOM_WHITE: 15}]\n      - [1, {STR_SECTOWEED: 20, STR_MELON: 20}]\n      - [1, {STR_SECFLOWER: 1, STR_PEAR: 20, STR_PUMPKIN: 20}]\n      - [3, {STR_RUSTY_BLADE: 1, STR_AMPHORE: 3, STR_ANKH: 1}]\n      - [1, {STR_MEDALLION: 3, STR_COINS: 3, STR_BOOK_OF_SERMONS: 1}]\n      - [1, {STR_RAIDER_CORPSE: 3, STR_ELERIUM_115: 1, STR_ORE: 1}]\n      - [1, {STR_DOLLAR_BRIEFCASE: 1, STR_BOOT: 1, STR_PORN: 3}]\n      - [1, {STR_OLD_BOOKS: 1, STR_DOLLAR_BRIEFCASE: 1, STR_BOOT: 1}]\n      - [1, {STR_GOLD_BAR: 1, STR_SILVER_BAR: 1, STR_MEDALLION: 1}]\n      - [1, {STR_MEGASCORPION_CORPSE: 10}]\n      - [1, {STR_GIANTSPIDER_CORPSE: 5}]\n      - [1, {STR_GIANT_BEETLE_CORPSE: 10}]\n      - [1, {STR_PARROT: 1, STR_CUTLASS: 1}]\n    refund: true\n    listOrder: 999",
+  "debriefProjection": {
+    "id": "STR_EXPEDITION_DEBRIEF",
+    "quantity": 1,
+    "implicit": false,
+    "requires": [
+      "STR_EXPEDITIONS"
+    ],
+    "requiresBaseFunc": [],
+    "requiredItems": {
+      "STR_EXPEDITION_RESEARCH": 1
+    },
+    "cost": 0
+  },
+  "randomCoproductAudit": [
+    {
+      "id": "STR_SCRAP_METAL",
+      "rawExpected": 1,
+      "actual": 0,
+      "omitted": 1
+    },
+    {
+      "id": "STR_MEDALLION",
+      "rawExpected": 3,
+      "actual": 0,
+      "omitted": 3
+    },
+    {
+      "id": "STR_COINS",
+      "rawExpected": 3,
+      "actual": 0,
+      "omitted": 3
+    },
+    {
+      "id": "STR_BOOK_OF_SERMONS",
+      "rawExpected": 1,
+      "actual": 1,
+      "omitted": 0
+    }
+  ],
+  "frontier": [
+    {
+      "id": "STR_GDX_190_PREQ",
+      "active": false,
+      "disabled": true,
+      "stock": 0,
+      "missing": [
+        "STR_GDX_000"
+      ]
+    },
+    {
+      "id": "STR_GDX_190",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_GDX_005",
+        "STR_GDX_190_PREQ"
+      ]
+    },
+    {
+      "id": "STR_GDX_009",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_GDX_008"
+      ]
+    },
+    {
+      "id": "STR_HIDDEN_DESIRES",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SLAVE_MAGICAL",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_HOSTAGE_LOVER_OF_DR_X",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_GDX_009"
+      ]
+    },
+    {
+      "id": "STR_GDX_010",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_DOCTOR_X",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_011",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_DOCTOR_X"
+      ]
+    }
+  ],
+  "magicSources": [
+    {
+      "id": "STR_SMUGGLER_CATGIRL",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SMUGGLER_CAPTAIN",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_PILLOW_BOOK",
+      "active": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_ARCANE_BOOK",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    }
+  ],
+  "initialClosure": [
+    "STR_MUTANT_BLESSINGS",
+    "STR_RIBBON",
+    "STR_MOST_COMMON_POWER",
+    "STR_BOOK_OF_SERMONS",
+    "STR_PERSUASION",
+    "STR_PLOTTING",
+    "STR_WASTELAND_SORCERESS",
+    "STR_SISTER_VICTIM",
+    "STR_SISTER_VICTIM_RECRUITMENT",
+    "STR_SLAVE_MAID",
+    "STR_MEIDO_OUTFIT",
+    "STR_SLAVE_MAID_SUPER",
+    "STR_HIDDEN_DESIRES"
+  ],
+  "startStock": {
+    "STR_MUTANT_BLESSINGS": 0,
+    "STR_BOOK_OF_SERMONS": 0,
+    "STR_SISTER_VICTIM": 0,
+    "STR_SLAVE_MAID": 0,
+    "STR_MEIDO_OUTFIT": 0,
+    "STR_SLAVE_MAGICAL": 0,
+    "STR_EXPEDITION_RESEARCH": 0,
+    "STR_LOOTBOX_EXPEDITION": 0
+  },
+  "endStock": {
+    "STR_MUTANT_BLESSINGS": 5,
+    "STR_BOOK_OF_SERMONS": 0,
+    "STR_SISTER_VICTIM": 2,
+    "STR_SLAVE_MAID": 0,
+    "STR_MEIDO_OUTFIT": 0,
+    "STR_SLAVE_MAGICAL": 0,
+    "STR_EXPEDITION_RESEARCH": 0,
+    "STR_LOOTBOX_EXPEDITION": 0,
+    "STR_EXPEDITION_REPORTS": 1
+  },
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 566,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_BLESSINGS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RIBBON"
+    },
+    {
+      "type": "research",
+      "id": "STR_MOST_COMMON_POWER"
+    },
+    {
+      "type": "research",
+      "id": "STR_PLOTTING"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_WASTELAND_SORCERESS",
+      "script": "STR_WASTELAND_SORCERESS",
+      "research": "STR_WASTELAND_SORCERESS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_CASTAWAYS",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_CASTAWAYS",
+      "sourceIndex": 573,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_CASTAWAYS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SISTER_VICTIM"
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_MEIDO_OUTFIT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_SLAVE_MAID",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SLAVE_MAID_SUPER"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 50000,
+      "assumption": true,
+      "reason": "User assumption sufficient funds; pinned expedition purchase price only"
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "count": 1
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_BOOK_OF_SERMONS",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_BOOK_OF_SERMONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSUASION"
+    },
+    {
+      "type": "research",
+      "id": "STR_HIDDEN_DESIRES"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_SMUGGLER_CATGIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CATGIRL",
+      "research": "STR_SLAVE_MAGICAL",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "fullCampaignReplayed": false,
+  "productionChanged": false,
+  "limitations": [
+    "Conditional event rolls and free/random manufacturing awards.",
+    "Isolated raw-backed fixed report coproduct projection; random box verifier credits selected item only, other coproducts omitted, no fabricated stock.",
+    "Purchase transfer 960h and manufacturing time not simulated.",
+    "Previous map receipt issue remains A/C scope; one original trophy claim only.",
+    "Full suffix integration, timing and latest main data admission not performed."
+  ]
+}
