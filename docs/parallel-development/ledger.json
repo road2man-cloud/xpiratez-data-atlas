@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 45,
+  "revision": 46,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not duplicate active CI 47800911561 / 146566444930. Inspect actual result, verify artifact digest, exact commander/free ticket and GNOME receipt if accepted, month30 and later route state keys and preserved research. B b38c39ab has Doctor X capture/GDX011 on older A witness with scoped projections; coordinate integration onto refreshed Embrace without repeating B supply work, avoid hire/sale that closes knight path. C 20d54ac7 verified actual canonical replay of virtual common guard; C owns remaining compatibility. D mandatory specimen audit separate. No production or final admission.",
+      "next": "Do not repeat CI47800911561 or unchanged month31-33 item-event probes. Preserve Embrace 2054/1377 month30 with GNOME1 and separate 2057/1377 month33 artifact16050233134; preserve Reject 2140/1430 and original candidates. Red card blocker is commander stock0, indexed item-event sources0. Exact base index and original Reject history identify purchase 100000000 gated by VIP_KIDNAPPING, itself gated by CONTACT_MERCENARIES/DIPLOMACY chain; trace PERSON_OF_CULTURE_TRAINING/SCHOOLING_2 dependencies and alternative runtime-indexed capture/manufacture sources before purchasing. A priority: integrate B b38c39ab exact Doctor X duel/GDX011 suffix and scoped source projections onto refreshed month30 Embrace, without redoing B acquisition search or choosing hire/sale; coordinate B on later knight path. C common guard adoption and D mandatory specimens remain separate. No production, admission or actual gameplay certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1302,7 +1302,7 @@
         ]
       },
       "redKeycardSourceRecovery": {
-        "status": "ci_in_progress",
+        "status": "isolated_candidate_ci_success_gnome_recovered_red_blocked",
         "branch": "worker/a-0003-red-keycard-source-recovery",
         "base": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
         "commit": "c0f433e889c6a43b20fdec8778f693be778dee47",
@@ -1317,7 +1317,74 @@
         "scope": "source-bound unused indexed event scripts and outstanding receipts; month30 and isolated months31-33; no unchanged planner rerun",
         "productionChanged": false,
         "actualGameCertified": false,
-        "finalAdmission": false
+        "finalAdmission": false,
+        "regression": {
+          "passed": 4,
+          "total": 4
+        },
+        "artifactId": 16050233134,
+        "artifactSha256": "3e9cca2134d9ebdb7f76d5010753eec21cff9a0a74a052719b8795716314fdcd",
+        "artifactDigestIndependentlyVerified": true,
+        "acquisitionVersion": "6f4b65b88a498d27f451f66db480733adc68a23cb776253e876759689390d4a3",
+        "month30": {
+          "actions": 2054,
+          "research": 1377,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "stateKey": "3a8e7aeeb52d485bcee140db5f7e864bd30a7656371f9cdada22df5940f6595f",
+          "gnomeStock": 1,
+          "commanderStock": 0,
+          "red": false,
+          "gdx010": true,
+          "mapClaims": 17
+        },
+        "later": {
+          "actions": 2057,
+          "research": 1377,
+          "month": 33,
+          "difficulty": 1,
+          "pendingFree": false,
+          "stateKey": "cdb13218b4e4047d377dc65602a069d62bac119d084b97990788b8cb4dd11778",
+          "gnomeStock": 1,
+          "commanderStock": 0,
+          "red": false,
+          "gdx010": true,
+          "mapClaims": 17
+        },
+        "gnomeReceipt": {
+          "source": "STR_TROUBLESEEKING_ALLY",
+          "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+          "sourceIndex": 2052,
+          "receiptKey": "event:STR_TROUBLESEEKING_ALLY:run:5",
+          "randomItem": "STR_GNOME",
+          "choices": 24
+        },
+        "failedProbes": 4,
+        "eventAuditCount": 24,
+        "commanderItemEventSources": 0,
+        "remainingMars": [
+          "STR_SPACE_SURVIVAL",
+          "STR_KEYCARD_RED"
+        ],
+        "lostActive": [],
+        "bothFullReplays": true,
+        "followupStatic": {
+          "sourceBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+          "commanderBuyCost": 100000000,
+          "buyRequires": [
+            "STR_VIP_KIDNAPPING"
+          ],
+          "knowhowFreeGuard": "STR_INTERROGATION",
+          "commanderResearchDependency": "STR_PERSUASION",
+          "buyDependencyChain": [
+            "STR_CONTACT_MERCENARIES",
+            "STR_DIPLOMACY"
+          ],
+          "originalRejectPurchaseIndex": 1813,
+          "originalRejectAwardIndex": 1815,
+          "executionVerified": false
+        }
       }
     },
     {
@@ -1689,6 +1756,14 @@
       "sourceCommit": "c0f433e889c6a43b20fdec8778f693be778dee47",
       "evidenceRef": "47800911561 / 146566444930",
       "reason": "Rev44 read back; identified original commander free award and red card sequence. Independent targeted event/receipt recovery test saved, syntax passed, CI started. Previous candidates and other workers preserved. No result or new research claimed before actual execution."
+    },
+    {
+      "event": "red-keycard-source-recovery-verified-gnome-only",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "c0f433e889c6a43b20fdec8778f693be778dee47",
+      "evidenceRef": "47800911561 / 146566444930 / artifact 16050233134",
+      "reason": "Actual CI 4/4 and independently checked artifact digest; unused month30 event adds GNOME1 via source-indexed random receipt, +2 actions, no added/lost research. Month31-33 attempts add only calendar actions, red card remains blocked by commander stock0. Static exact index/original Reject history identifies purchase gate and price; purchase not tested on Embrace. Both candidates fully replay, GDX010 retained. Prior candidates and other workers preserved."
     }
   ]
 }
