@@ -1,0 +1,43 @@
+name: Validate A-0003 Hyperwave and GDX frontier integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-hyperwave-frontier-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-hyperwave-frontier.mjs'
+      - '.github/workflows/validate-a-0003-hyperwave-frontier.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-hyperwave-frontier
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact successful A route and B report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16003883711/zip" > "$RUNNER_TEMP/pupil.zip"
+          echo "953b9e8d62a1c35995ddf94cabf12b8e598b789acfcd96a0e4bb4e5ebbd63371  $RUNNER_TEMP/pupil.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/pupil.zip" early-pupil.json > "$RUNNER_TEMP/pupil.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-hyperwave-continuation-result.json?ref=f70f62a1eee261be13edd4ed8304de4234dd7d20" > "$RUNNER_TEMP/b-hyperwave.json"
+      - name: Execute source-bound A frontier extension
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-hyperwave-frontier.mjs
+          node tools/test-parallel-XPZ-A-0003-hyperwave-frontier.mjs "$RUNNER_TEMP/pupil.json" "$RUNNER_TEMP/b-hyperwave.json" "$RUNNER_TEMP/hyperwave-frontier.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-hyperwave-frontier
+          path: ${{ runner.temp }}/hyperwave-frontier.json
+          if-no-files-found: warn
