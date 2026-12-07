@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 41,
+  "revision": 42,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not duplicate active Embrace reconciliation CI 47783751395/job 146508743178. Read completion, verify actual report and digest, quantify all lost/blocked actions and research, source receipt remapping, mandatory goal status and source-bound B bridges. Preserve original Reject 2137/1429 and B Embrace 589/672 candidates separately; diagnostic success is not final admission. Latest main direct 6d30b4a4 and seed d3e0e001 remain to reconcile separately. C a376f773 owns non-forward guard review and B owns supply; no production or final admission.",
+      "next": "Preserve Reject 2137/1429 artifact16038711537 and Embrace 2044/1371 artifact16043431797 separately. Do not repeat CI47783751395. Embrace successfully completes Hyperwave, magical slave, hostage and GDX_010 but loses 68 prior topics; not lossless replacement. A next: refresh both pinned alternatives with latest main direct/seed blobs (6d30b4a4/d3e0e001 observed), verify real identities and quantify branch-specific recoverable losses; prioritize alternative GNOME/data disk and Mars keycard/tunnel paths without duplicating B Doctor X acquisition or C common guard review or D specimen audit. Coordinate B using actual GDX_010 witness; no arbitrary grants, forced reenable, production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1130,7 +1130,7 @@
         }
       },
       "embraceGdxReconciliation": {
-        "status": "ci_in_progress",
+        "status": "isolated_candidate_ci_success_with_branch_losses",
         "branch": "worker/a-0003-embrace-gdx-reconciliation",
         "base": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
         "commit": "8971f1a10458b94e9051959b2dedd334c705f23f",
@@ -1151,7 +1151,59 @@
         "previousCandidatePreserved": true,
         "productionChanged": false,
         "finalAdmission": false,
-        "actualGameCertified": false
+        "actualGameCertified": false,
+        "regression": {
+          "passed": 5,
+          "total": 5
+        },
+        "artifactId": 16043431797,
+        "artifactSha256": "9b5b436efcf84b35431ce640133572a71f4969cba2122272252a20a780b54e86",
+        "artifactDigestIndependentlyVerified": true,
+        "mappedOriginal": 2037,
+        "blockedOriginalActions": 100,
+        "blockedGroups": 75,
+        "receiptRemaps": 289,
+        "bridgeActions": 7,
+        "lostResearchCount": 68,
+        "lostActiveCount": 68,
+        "addedResearch": [
+          "STR_DARK_STAR",
+          "STR_DAZZLING_DISC",
+          "STR_EMBRACE_THE_POWER",
+          "STR_GDX_010",
+          "STR_HOSTAGE_LOVER_OF_DR_X",
+          "STR_HYPERWAVE_MYSTICISM",
+          "STR_LIBER_OCCULTIS_TRANSLATED_PREQ",
+          "STR_SHADOW_CHASING",
+          "STR_SHADOW_CHASING_DEP",
+          "STR_SLAVE_MAGICAL"
+        ],
+        "after": {
+          "actions": 2044,
+          "research": 1371,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "hostageStock": 0,
+          "stateKey": "518c00bf9584319ce5db69b66bd2edd48bbdac262e49daf7ea3e367af8e384e6",
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR"
+          ]
+        },
+        "mapClaims": {
+          "total": 17,
+          "distinct": 17
+        },
+        "independentFullReplay": true,
+        "firstBlock": "STR_SCHOOLBUS_EVENT requires STR_REJECT_THE_POWER",
+        "doctorXStock": 0,
+        "remainingMarsDependencies": [
+          "STR_SPACE_SURVIVAL",
+          "STR_MARS_TUNNELS",
+          "STR_KEYCARD_BLUE",
+          "STR_KEYCARD_RED"
+        ]
       }
     },
     {
@@ -1491,6 +1543,14 @@
       "sourceCommit": "8971f1a10458b94e9051959b2dedd334c705f23f",
       "evidenceRef": "47783751395 / 146508743178",
       "reason": "Rev40 and current refs rechecked; previous fork branch existed without implementation. New independent test, workflow and evidence saved, remote syntax succeeds, CI running. Original Reject path unchanged; old verified input intentionally isolates choice, new main refresh pending. B magical research and C common guard evidence acknowledged, not repeated. No new research claimed."
+    },
+    {
+      "event": "embrace-gdx-reconciliation-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "8971f1a10458b94e9051959b2dedd334c705f23f",
+      "evidenceRef": "47783751395 / 146508743178 / artifact 16043431797",
+      "reason": "Actual CI 5/5, artifact digest independently checked, 2037 mapped original actions, 100 blocked, 289 receipt remaps, 7 bridge actions; independent 2044/1371 month30 difficulty1 replay. Hyperwave, magical research, hostage and GDX_010 active. 68 lost and 10 added topics vs Reject; 17 distinct map claims. Two mandatory goals preserved; not lossless, no actual-game certification or production. Latest main refresh pending."
     }
   ]
 }
