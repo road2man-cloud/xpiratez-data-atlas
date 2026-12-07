@@ -1,0 +1,43 @@
+name: Validate A-0003 Doctor duel integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-doctor-duel-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-doctor-duel-integration.mjs'
+      - '.github/workflows/validate-a-0003-doctor-duel-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-doctor-duel-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact A recovery candidate and B duel report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16050233134/zip" > "$RUNNER_TEMP/recovery.zip"
+          echo "3e9cca2134d9ebdb7f76d5010753eec21cff9a0a74a052719b8795716314fdcd  $RUNNER_TEMP/recovery.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/recovery.zip" red-recovery.json > "$RUNNER_TEMP/recovery.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-doctor-duel-continuation-result.json?ref=b38c39ab49035ae66623efa5f5e01a849de9d205" > "$RUNNER_TEMP/b-duel.json"
+      - name: Replay exact B suffix on newest A route under scoped projection
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-doctor-duel-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-doctor-duel-integration.mjs "$RUNNER_TEMP/recovery.json" "$RUNNER_TEMP/b-duel.json" "$RUNNER_TEMP/doctor-duel.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-doctor-duel-integration
+          path: ${{ runner.temp }}/doctor-duel.json
+          if-no-files-found: warn
