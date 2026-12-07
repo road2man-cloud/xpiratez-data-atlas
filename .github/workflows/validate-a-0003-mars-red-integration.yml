@@ -1,0 +1,42 @@
+name: Validate A-0003 Mars red keycard integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-mars-red-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-mars-red-integration.mjs'
+      - '.github/workflows/validate-a-0003-mars-red-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-mars-red-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact previous A witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16071844059/zip" > "$RUNNER_TEMP/space.zip"
+          echo "dd9c85cdd5afd8175e7ec242c8b0956db7246d60a3cd7215c01dcd677f649c11  $RUNNER_TEMP/space.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/space.zip" space-survival.json > "$RUNNER_TEMP/space.json"
+      - name: Replay bounded red keycard route and Mars
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-mars-red-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-mars-red-integration.mjs "$RUNNER_TEMP/space.json" "$RUNNER_TEMP/mars-red.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-mars-red-integration
+          path: ${{ runner.temp }}/mars-red.json
+          if-no-files-found: warn
