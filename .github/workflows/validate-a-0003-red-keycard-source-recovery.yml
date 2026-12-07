@@ -1,0 +1,42 @@
+name: Validate A-0003 red keycard source recovery (no publication)
+on:
+  push:
+    branches: [worker/a-0003-red-keycard-source-recovery]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-red-keycard-source-recovery.mjs'
+      - '.github/workflows/validate-a-0003-red-keycard-source-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-red-keycard-source-recovery
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact refreshed dual route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16046913545/zip" > "$RUNNER_TEMP/dual.zip"
+          echo "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d  $RUNNER_TEMP/dual.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/dual.zip" dual-refresh.json > "$RUNNER_TEMP/dual.json"
+      - name: Audit and replay unused sources, isolate later-month candidate
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-red-keycard-source-recovery.mjs
+          node tools/test-parallel-XPZ-A-0003-red-keycard-source-recovery.mjs "$RUNNER_TEMP/dual.json" "$RUNNER_TEMP/red-recovery.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-red-keycard-source-recovery
+          path: ${{ runner.temp }}/red-recovery.json
+          if-no-files-found: warn
