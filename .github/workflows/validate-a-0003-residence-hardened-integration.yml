@@ -1,0 +1,47 @@
+name: Validate A-0003 Residence hardened integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-residence-hardened-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-residence-hardened-integration.mjs'
+      - '.github/workflows/validate-a-0003-residence-hardened-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-residence-hardened-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact residence witness and B source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16076320289/zip" > "$RUNNER_TEMP/residence.zip"
+          echo "2ffcb9f7454ea3c77f279b28018263a8b4724aa48fb48f89a175bc0a740e18b0  $RUNNER_TEMP/residence.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/residence.zip" residence.json > "$RUNNER_TEMP/residence.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-residence-princess-probe-result.json?ref=46c7d06b9b18536c4d72e919a211efe0e70b841f" > "$RUNNER_TEMP/b-residence.json"
+      - name: Compare exact prior and hardened full candidate
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-residence-hardened-integration.mjs
+          node --check tools/apply-test-XPZ-A-0003-residence-hardened-patch.mjs
+          node tools/apply-test-XPZ-A-0003-residence-shared-patch.mjs
+          node tools/test-parallel-XPZ-A-0003-residence-hardened-integration.mjs shared "$RUNNER_TEMP/residence.json" "$RUNNER_TEMP/prior.json" "$RUNNER_TEMP/prior.json"
+          node tools/apply-test-XPZ-A-0003-residence-hardened-patch.mjs "$RUNNER_TEMP/b-residence.json"
+          node tools/test-parallel-XPZ-A-0003-residence-hardened-integration.mjs hardened "$RUNNER_TEMP/residence.json" "$RUNNER_TEMP/prior.json" "$RUNNER_TEMP/hardened.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-residence-hardened-integration
+          path: ${{ runner.temp }}/hardened.json
+          if-no-files-found: warn
