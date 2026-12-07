@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 49,
+  "revision": 50,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not rerun CI47825898321 (4/4; independently downloaded and hashed artifact16061463888). Restore exact A2106/1395 month34 knight witness with three existing projections and projected stateKey 35ad37dfad1c6fb96bdba191b5d6951ad60e5ddead984e4bacabcad4c731e4e4; preserve month30, phase1 and pre-choice routes. Recheck current B head and retrieve exact intermediate GDX106/GDX121 lab report and newer knight knowledge report (B121d9546, 2123/1407 month34). Integrate only verified suffix in dependency order, rebind any receipts to live source actions, preserve prior active research and 23 distinct claims, verify actual lab acquisition vs blueprint. No extra overlay, random item injection, or exclusive branch switches. Residence mission/sword/book still unresolved per B report. C common guard and production index correction remain separate; red keycard and space survival unresolved. No admission, production or native game certification.",
+      "next": "Do not rerun successful CI47845804521 (4/4; independently downloaded and hash-verified artifact16071233919). Restore exact A2125/1407 month34 witness with projected stateKey ec7b99e4bd33c5c77efafea30c6c595a7704737214c20bb28599433f0d6fe7af and inherited three map projections. Preserve earlier routes. Prioritize separate A space survival / UBER_BELTER supply route now STR_SPACE_SURVIVAL_PREQ active; distinguish actual facility construction from blueprint and research (GDX_LAB blueprint1, funds622531150, cost8500000, layout/construction unverified), no artificial function or specimen. Review B46c7d06b residence report and exact two narrowly scoped engine patch replacements, mission/map projections and native bounty evidence with C before separate integration. Verify trigger, staged completion, one book/one sword, duplicate and cross-month rejection, full replay identity including new patch and overlay; no generic bounty assumption. B owns emancipation/knight chain; C owns common guard rollout (latest 8464cd30 targeted research/manufacture browser 5/5, production unchanged). Red keycard and Mars remain unresolved. No native game certification, admission or deployment.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1565,6 +1565,107 @@
         "productionChanged": false,
         "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-a40-integration.md",
         "limitations": "Three inherited month30 map projections only; thirteen conditional Red event successes and conditional free research do not certify native game timing or RNG."
+      },
+      "labKnightIntegration": {
+        "status": "isolated_projected_witness_ci_success",
+        "branch": "worker/a-0003-lab-knight-integration",
+        "commit": "9af635a2f8d43524f6185448d5fd6da902d032b6",
+        "bSource": "46c7d06b9b18536c4d72e919a211efe0e70b841f",
+        "sourceArtifact": 16061463888,
+        "runId": 47845804521,
+        "jobId": 146721122100,
+        "artifactId": 16071233919,
+        "artifactBytes": 201645,
+        "artifactSha256": "922ab068bcda942e0783c7c992d620de8f035dbfe9e4a118339e7842fe203330",
+        "jsonSha256": "634b479bff06c244d751b985e6cbdba9ed138605ab39affaa7e61e563e5b58d8",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 4,
+          "total": 4
+        },
+        "acceptedActions": 19,
+        "receiptRemaps": 1,
+        "freeDraws": 8,
+        "after": {
+          "actions": 2125,
+          "research": 1407,
+          "month": 34,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "953522f6cb6b8dd7ff5851b45106784424e4629f5b241b88694f141a3561a4b0",
+          "projectedWitnessStateKey": "ec7b99e4bd33c5c77efafea30c6c595a7704737214c20bb28599433f0d6fe7af",
+          "mapClaims": 23,
+          "distinctClaims": 23,
+          "gnomeStock": 1,
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR"
+          ]
+        },
+        "projectedWitnessVersion": "471f3bde26622e4e9026c87070dccf3ee2d8c22c3af475498895417c9fd498d7",
+        "projectionSha256": "cbbb4aa2078215faeb6346fb23aead54c377b81d8fcbb4e916e23a9e6eaef810",
+        "routeLengths": {
+          "month30": 2062,
+          "phase1": 2065,
+          "beforeChoice": 2101,
+          "knight": 2106,
+          "a40": 2106,
+          "lab": 2111,
+          "knightKnowledge": 2125
+        },
+        "added": [
+          "STR_GDX_102",
+          "STR_GDX_103",
+          "STR_GDX_104",
+          "STR_GDX_106",
+          "STR_GDX_107",
+          "STR_GDX_108",
+          "STR_GDX_109",
+          "STR_GDX_110",
+          "STR_GDX_121",
+          "STR_GDX_LAB",
+          "STR_GDX_LAB_BLUEPRINT",
+          "STR_SPACE_SURVIVAL_PREQ"
+        ],
+        "lost": [],
+        "lostActive": [],
+        "blueprintReceipt": {
+          "source": "STR_GDX_121",
+          "bIndex": 2106,
+          "aIndex": 2108,
+          "receiptKey": "research:STR_GDX_121"
+        },
+        "facility": {
+          "id": "STR_GDX_LAB",
+          "requires": [
+            "STR_GDX_LAB",
+            "STR_SURGERY_ROOM"
+          ],
+          "missing": [],
+          "cost": 8500000,
+          "availableFunds": 622531150,
+          "blueprintCost": 1,
+          "blueprintStock": 1,
+          "days": 42,
+          "maintenance": 70000,
+          "labCapacity": 10,
+          "functions": [
+            "LAB",
+            "CPU",
+            "MED",
+            "BIO",
+            "SUR",
+            "PSION"
+          ],
+          "layoutVerified": false,
+          "constructed": false
+        },
+        "independentFullReplay": true,
+        "actualGameCertified": false,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-lab-knight-integration.md",
+        "limitations": "Existing three map-month projections only; conditional free draws and deliveries. Facility construction and layout not simulated; no new base function. B residence proposal not adopted."
       }
     },
     {
@@ -1968,6 +2069,14 @@
       "sourceCommit": "fad3f9efa190ec3a3f4f257970ef52bb3807aa7b",
       "evidenceRef": "47825898321 / 146652038332 / artifact 16061463888",
       "reason": "CI 4/4 and separate download SHA-256 verified; 44 accepted actions, 14 receipts, 2106/1395 month34, no prior research loss, 23 distinct claims, GNOME and A40 retained. Four routes preserved; GDX013 exclusive closures recorded. Next reconcile B lab and knight knowledge exact suffix. No production/admission/native certification."
+    },
+    {
+      "event": "lab-knight-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "9af635a2f8d43524f6185448d5fd6da902d032b6",
+      "evidenceRef": "47845804521 / 146721122100 / artifact 16071233919",
+      "reason": "CI 4/4, separate ZIP SHA-256 and JSON verified; 19 actions, 12 research, 8 free draws, one rebound blueprint receipt, 2125/1407 month34, no active research loss, 23 distinct claims. Blueprint and research gates verified; no facility construction. Preserve prior routes. Next space survival and review isolated B residence proposal; no production/admission/native certification."
     }
   ]
 }
