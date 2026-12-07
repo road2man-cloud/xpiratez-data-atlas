@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 36,
+  "revision": 37,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Preserve all verified candidates. Early pupil 2134/1427 month30 difficulty1 and space survival frontier CI completed; no repeat. A next: coordinate duplicate mapLootEvidence claim guard with C (B 4da2513c; duplicate accepted then undone), verify undo/restore and legacy compatibility. Reconcile main direct/seed metadata per C ff263f50 (+299 historical tries); B owns GDX supply, D specimen audit. Integrate source-bound witnesses only; no production or final admission.",
+      "next": "Do not repeat successful isolated forward map claim guard CI 47729182713 unless source changes. Preserve original A branch and all successful candidates. Review guard with C; verify other difficulty/month candidates and broader origin-witness/planner caller coverage before integrating guard. A next: reconcile latest main direct/seed metadata per C ff263f50 (+299 historical tries), preserve signatures and verify actual acquisitionVersion/state identity on refreshed guard candidate. B owns GDX supply, D specimen audit. No production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -947,6 +947,43 @@
           "actualGameCertified": false,
           "finalAdmission": false
         }
+      },
+      "mapClaimGuard": {
+        "status": "isolated_candidate_ci_success",
+        "branch": "worker/a-0003-map-claim-guard",
+        "base": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
+        "commit": "1c81ceba9ffa68d7b9817526420e62490188fd66",
+        "engineBlob": "229444f907104e9767b6c16a2f77a59d1f44e639",
+        "testBlob": "39302907535f8c4a4716e638acd0ed535ee2f5b0",
+        "workflowBlob": "9f15637b273f97b1f93e194b7791525b100c735c",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-map-claim-guard.md",
+        "runId": 47729182713,
+        "jobId": 146334351715,
+        "artifactId": 16019714978,
+        "artifactSha256": "0cad22b54b8a9b7c46df319df18e7732715812adfc106c1cc6be389c73e6b553",
+        "artifactDigestIndependentlyVerified": true,
+        "sourceArtifactId": 16003883711,
+        "sourceArtifactHashVerifiedInCI": true,
+        "syntaxChecks": "success (local exact remote bytes and CI)",
+        "regression": {
+          "passed": 12,
+          "total": 12
+        },
+        "baseline": {
+          "actions": 2134,
+          "research": 1427,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "mapClaims": 20,
+          "distinctMapClaims": 20,
+          "exportedRouteUnchanged": true
+        },
+        "scope": "forward session guard only; not broader origin-witness or planner callers",
+        "originalCandidatePreserved": true,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "actualGameCertified": false
       }
     },
     {
@@ -1246,6 +1283,14 @@
       "sourceCommit": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
       "evidenceRef": "47688342897 / 16003883711; 47717830363 / 16016530663; B 4da2513c; C ff263f50",
       "reason": "Actual CI confirms 2134 actions, 1427 research, month30, 326 receipts, zero research loss; SPACE_SURVIVAL direct prerequisites 4/5 active; Belter and Lab missing, zero relevant stock; reversible probes preserve baseline. No admission or publication. Other tasks unchanged."
+    },
+    {
+      "event": "forward-map-claim-guard-isolated-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "1c81ceba9ffa68d7b9817526420e62490188fd66",
+      "evidenceRef": "47729182713 / 146334351715 / artifact 16019714978",
+      "reason": "Actual isolated guard implementation and 12/12 regression checks successful; pinned 2134/1427/month30 difficulty1 route unchanged, 20/20 distinct map claims; duplicate, rejection state, undo and restore tested. Artifact digest independently checked. Original A branch, other tasks and production preserved. Main integration, other candidates and broader engine callers not certified."
     }
   ]
 }
