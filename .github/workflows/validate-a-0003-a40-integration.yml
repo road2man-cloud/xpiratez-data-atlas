@@ -1,0 +1,45 @@
+name: Validate A-0003 A40 integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-a40-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-a40-integration.mjs'
+      - '.github/workflows/validate-a-0003-a40-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-a40-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain immutable A and B inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16052286426/zip" > "$RUNNER_TEMP/duel.zip"
+          echo "991db367b0a50708e525ca4b94f167f1316ef7f8604dfcd755a9c66c9d05a50d  $RUNNER_TEMP/duel.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/duel.zip" doctor-duel.json > "$RUNNER_TEMP/duel.json"
+          for name in gdx-a40-continuation gdx-offering-supply; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-$name-result.json?ref=75487948055488e92addac910eaa45183cf21acd" > "$RUNNER_TEMP/$name.json"
+          done
+      - name: Replay A40 suffix
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-a40-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-a40-integration.mjs "$RUNNER_TEMP/duel.json" "$RUNNER_TEMP/gdx-a40-continuation.json" "$RUNNER_TEMP/gdx-offering-supply.json" "$RUNNER_TEMP/a40.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-a40-integration
+          path: ${{ runner.temp }}/a40.json
+          if-no-files-found: warn
