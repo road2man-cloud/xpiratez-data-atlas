@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 42,
+  "revision": 43,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Preserve Reject 2137/1429 artifact16038711537 and Embrace 2044/1371 artifact16043431797 separately. Do not repeat CI47783751395. Embrace successfully completes Hyperwave, magical slave, hostage and GDX_010 but loses 68 prior topics; not lossless replacement. A next: refresh both pinned alternatives with latest main direct/seed blobs (6d30b4a4/d3e0e001 observed), verify real identities and quantify branch-specific recoverable losses; prioritize alternative GNOME/data disk and Mars keycard/tunnel paths without duplicating B Doctor X acquisition or C common guard review or D specimen audit. Coordinate B using actual GDX_010 witness; no arbitrary grants, forced reenable, production or final admission.",
+      "next": "Do not duplicate active dual refresh CI 47793220936. Inspect completion and artifact digest, actual identities, B magical suffix acceptance, bounded Embrace recovery attempts and losses. Preserve original Reject/Embrace artifacts. C common guard proposal and B Doctor capture work remain separate; no production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1204,6 +1204,29 @@
           "STR_KEYCARD_BLUE",
           "STR_KEYCARD_RED"
         ]
+      },
+      "dualFrontierRefresh": {
+        "status": "ci_in_progress",
+        "branch": "worker/a-0003-dual-frontier-refresh",
+        "base": "8971f1a10458b94e9051959b2dedd334c705f23f",
+        "commit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+        "mainInput": "5ed6e15c88f3d890e908ffb16aca079cfe431e8f",
+        "directBlob": "6d30b4a4bbacb5c06d3b6226ce26136eb4ccb89c",
+        "seedBlob": "d3e0e001e9ea2ead5fe92a8847875b93d8b9146d",
+        "sourceArtifacts": [
+          16038711537,
+          16043431797
+        ],
+        "bSource": "258cb84bdac828db94ffe54140892a0c5ce18cb2",
+        "cSource": "fecb6fe9424e35d8f864526cc89ed80c79d652e9",
+        "runId": 47793220936,
+        "jobId": 146540417274,
+        "syntaxChecks": "success",
+        "observedHistoricalTries": 12030,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-dual-frontier-refresh.md",
+        "productionChanged": false,
+        "actualGameCertified": false,
+        "finalAdmission": false
       }
     },
     {
@@ -1551,6 +1574,14 @@
       "sourceCommit": "8971f1a10458b94e9051959b2dedd334c705f23f",
       "evidenceRef": "47783751395 / 146508743178 / artifact 16043431797",
       "reason": "Actual CI 5/5, artifact digest independently checked, 2037 mapped original actions, 100 blocked, 289 receipt remaps, 7 bridge actions; independent 2044/1371 month30 difficulty1 replay. Hyperwave, magical research, hostage and GDX_010 active. 68 lost and 10 added topics vs Reject; 17 distinct map claims. Two mandatory goals preserved; not lossless, no actual-game certification or production. Latest main refresh pending."
+    },
+    {
+      "event": "dual-frontier-refresh-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+      "evidenceRef": "47793220936 / 146540417274",
+      "reason": "Exact new main data blobs integrated in isolated branch, 12030 historical tries observed; test and syntax verified, CI started. B deterministic magical supply and C common guard proposal acknowledged without repeating their work. Actual refreshed replay pending."
     }
   ]
 }
