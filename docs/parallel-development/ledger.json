@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 44,
+  "revision": 45,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not repeat successful CI 47793220936. Preserve refreshed dual artifact 16046913545 (Reject 2140/1430, Embrace 2052/1377). Share Embrace GDX_010 witness with B for source-bound Doctor capture; C common map guard remains separate. A next: inspect alternative unused eligible event scripts and exact monthly scheduling for GNOME and red keycard prerequisite ACADEMY_COM_KNOWHOW, using new Embrace prefix and preserving all active research. If a future month is necessary, isolate a separate candidate and verify actual source gates/receipt provenance; do not relax same-month repeat admission or rerun unchanged search. Prioritize Mars remaining SPACE_SURVIVAL_PREQ and KEYCARD_RED, coordinate D mandatory specimens. No production, final admission or actual gameplay certification.",
+      "next": "Do not duplicate active CI 47800911561 / 146566444930. Inspect actual result, verify artifact digest, exact commander/free ticket and GNOME receipt if accepted, month30 and later route state keys and preserved research. B b38c39ab has Doctor X capture/GDX011 on older A witness with scoped projections; coordinate integration onto refreshed Embrace without repeating B supply work, avoid hire/sale that closes knight path. C 20d54ac7 verified actual canonical replay of virtual common guard; C owns remaining compatibility. D mandatory specimen audit separate. No production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1300,6 +1300,24 @@
           "STR_CYDONIA_OR_BUST",
           "STR_BASIC_INTERCEPTOR"
         ]
+      },
+      "redKeycardSourceRecovery": {
+        "status": "ci_in_progress",
+        "branch": "worker/a-0003-red-keycard-source-recovery",
+        "base": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+        "commit": "c0f433e889c6a43b20fdec8778f693be778dee47",
+        "sourceArtifact": 16046913545,
+        "sourceArtifactSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+        "bSource": "b38c39ab49035ae66623efa5f5e01a849de9d205",
+        "cSource": "20d54ac70a04bea4b756e2fa5cbe599b17355f92",
+        "runId": 47800911561,
+        "jobId": 146566444930,
+        "syntaxChecks": "success (exact remote bytes)",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-red-keycard-source-recovery.md",
+        "scope": "source-bound unused indexed event scripts and outstanding receipts; month30 and isolated months31-33; no unchanged planner rerun",
+        "productionChanged": false,
+        "actualGameCertified": false,
+        "finalAdmission": false
       }
     },
     {
@@ -1663,6 +1681,14 @@
       "sourceCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
       "evidenceRef": "47793220936 / 146540417274 / artifact 16046913545",
       "reason": "Actual CI 6/6 and independent digest verified. Exact latest main inputs, 12030 historical tries and 463 unchanged seed paths. Reject 2140/1430 and Embrace 2052/1377 independently replayed, +8 actions and six recovered topics without further research loss; GNOME and red keycard blocked by same-month script policy. Both mandatory goals preserved; original candidates retained, no production or admission."
+    },
+    {
+      "event": "red-keycard-source-recovery-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "c0f433e889c6a43b20fdec8778f693be778dee47",
+      "evidenceRef": "47800911561 / 146566444930",
+      "reason": "Rev44 read back; identified original commander free award and red card sequence. Independent targeted event/receipt recovery test saved, syntax passed, CI started. Previous candidates and other workers preserved. No result or new research claimed before actual execution."
     }
   ]
 }
