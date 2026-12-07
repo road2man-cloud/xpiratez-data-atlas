@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 40,
+  "revision": 41,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not repeat CI 47771589028. Preserve new A 2137/1429 month30 difficulty1 Reject candidate artifact 16038711537 and B Embrace witness separately. A next: design and verify a separate branch-aware reconciliation of early pupil/GDX with Embrace and B Hyperwave path; quantify lost/blocked Reject-only research/events and preserve receipt provenance, no forced reenable or arbitrary grants. Coordinate B magical-slave supply and D specimen work, C additional engine callers. Hostage stock 1 in Reject candidate, but research blocked by Hyperwave and magical slave. No production or final admission.",
+      "next": "Do not duplicate active Embrace reconciliation CI 47783751395/job 146508743178. Read completion, verify actual report and digest, quantify all lost/blocked actions and research, source receipt remapping, mandatory goal status and source-bound B bridges. Preserve original Reject 2137/1429 and B Embrace 589/672 candidates separately; diagnostic success is not final admission. Latest main direct 6d30b4a4 and seed d3e0e001 remain to reconcile separately. C a376f773 owns non-forward guard review and B owns supply; no production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1128,6 +1128,30 @@
           ],
           "STR_SLAVE_MAGICAL": "stock 0; B owns supply audit"
         }
+      },
+      "embraceGdxReconciliation": {
+        "status": "ci_in_progress",
+        "branch": "worker/a-0003-embrace-gdx-reconciliation",
+        "base": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
+        "commit": "8971f1a10458b94e9051959b2dedd334c705f23f",
+        "testBlob": "bec77d83625a4728c5cc3fc6722bca335ab096eb",
+        "workflowBlob": "d556f0d1350bd23b61bb71eba4689f4dc16c0e05",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-embrace-gdx.md",
+        "evidenceBlob": "fe20ef5d201f32d92feac505316cb593cdb545a9",
+        "sourceArtifact": 16038711537,
+        "sourceArtifactSha256": "6f0df88542154953440996fab7c8eda3611dae5234fca666211af449d8b792ae",
+        "bSource": "5e92630a1d6ef2601d10aa1fd2db431cf883b9f5",
+        "bReportBlob": "c45810f33bf102f6d89797c6bb77b78814e8afa5",
+        "observedMain": "774755aa10f160b7e6356819c9113c9a0d892d31",
+        "latestMainInputsIntegrated": false,
+        "runId": 47783751395,
+        "jobId": 146508743178,
+        "syntaxChecks": "success (exact remote bytes)",
+        "forkIndex": 428,
+        "previousCandidatePreserved": true,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "actualGameCertified": false
       }
     },
     {
@@ -1459,6 +1483,14 @@
       "sourceCommit": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
       "evidenceRef": "47771589028 / 146469082209 / artifact 16038711537",
       "reason": "Actual CI success 4/4 and independently verified artifact SHA256. Three accepted actions add GDX_009, indexed hostage receipt (stock1), Hidden Desires; 2137/1429 month30 difficulty1, exact prior prefix and no research loss, independently reproduced live state. Hyperwave remains blocked by Shadow Chasing DEP; Reject disables Embrace. Magical slave stock0. Preserve separate branch witnesses; not final admission or production."
+    },
+    {
+      "event": "embrace-gdx-independent-reconciliation-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "8971f1a10458b94e9051959b2dedd334c705f23f",
+      "evidenceRef": "47783751395 / 146508743178",
+      "reason": "Rev40 and current refs rechecked; previous fork branch existed without implementation. New independent test, workflow and evidence saved, remote syntax succeeds, CI running. Original Reject path unchanged; old verified input intentionally isolates choice, new main refresh pending. B magical research and C common guard evidence acknowledged, not repeated. No new research claimed."
     }
   ]
 }
