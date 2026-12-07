@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 52,
+  "revision": 53,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not rerun successful CI47851946756 (5/5, artifact16073282827 independently downloaded and SHA-256 verified). Restore A2138/1423 month34 difficulty1 with exact inherited overlay identity 471f3bde... and projected stateKey 58e4baa27e013115fc7d20ae133d4de64053137e54ed92c0260e7dcee473c368. Preserve all earlier routes including beforeCommander. Three mandatory goals active (CYDONIA_OR_BUST, BASIC_INTERCEPTOR, MARS_CAPSULE). Next prioritize A full residence integration using C2a04f4ba shared alternative, not B forward-only replacements: review exact virtual supply/campaign-proof/common-origin bytes, scoped B46c7d06b mission and book projections, native source provenance, verify new acquisition version and overlay identity; first replay entire 2138 prefix under chosen engine, reject any lost research or changed stock/receipts, then replay exact eight B residence steps, confirm one book consumed, one sword retained, GDX064 active, same-world direct/forward agreement and undo/restore, negative duplicate/cross-month/post-success cases, no stacked bounty. C owns remaining common guard/asset rollout and review, B owns emancipation/knight search, D other mandatory TEC190/ZAN01 source work: recheck heads and coordinate before further search. New culture/museum/diplomacy gates active may help B emancipation; do not duplicate B exploration. No production/admission/native certification.",
+      "next": "Do not rerun successful CI47853956098 on unchanged bytes (9/9, artifact16076320289 independently downloaded and SHA-256 verified). Preserve exact A2146/1429 month34 difficulty1, GDX064 and Mars active, 24 unique map claims, book consumed, sword/A40/blueprint/gnome each1. Shared prior engine acquisitionVersion b6493319a0b0b529913c3ac18fb213c6525c77f44a3339b4306a3ee2325f9218, combined overlay 4a6a45bb564754ddcc8719cacdc60828df5d9f8e829b928a1147fcba8481ab22, witness 52222f3d99bd836656620fe2cca253d2351953f46eab2c61b5f1db7e5e8bee2d. Highest priority before final admission: integrate exact C f973bb8f strengthened package validation on separate isolated branch; reproduce proposed supply/campaign bytes 818530649330018a2731985ab25ea6b33bff9077 / dd18606f2102e564cfbafb52052210cdafbded6c; compare complete valid candidate world and 24 receipts against current verified result, reject malformed/missing package and nonboolean victory outcome, recompute acquisitionVersion and witness identity, preserve prior routes. C already tested 34/34 malformed operations on reduced fixture; do not repeat unchanged fixture, verify full candidate compatibility on changed bytes only. No B forward bounty stacking. B owns emancipation and knight; relay latest blockers CIVILIZATION missing SCHOOLING_2_B, GOVT_HACKING, MINING_SHIP_ADVANCE, PIRATEY_LINGERIE, ACADEMY_LEGACY, PIRATE_HAT, CIGAR, JUDICAL_EDUCATION, SIMPLETON_TRAINING; SLAVE_SKILLED_TRAINING missing SLAVE_SKILLED. D owns TEC190/ZAN01; TEC190 missing GDX_053, TEC_177, WIZ_081, TEC_183_DEP, FAMILY_TIES_AURORA. Recheck heads, coordinate, no duplicate exploration. C owns final asset graph/cache review and remaining UI pages. No production/admission/native certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1872,6 +1872,129 @@
         "finalAdmission": false,
         "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-mars-red-integration.md",
         "limitations": "No new external inputs or map projections, but historical prefix includes abstract funding and inherited three map projections; shop availability and two free draws conditional, no transfer/time simulation or native gameplay."
+      },
+      "residenceSharedIntegration": {
+        "status": "isolated_shared_residence_witness_ci_success_admission_pending",
+        "branch": "worker/a-0003-residence-shared-integration",
+        "commit": "643ba2c3336c0e1344b461c2b42010d2a7f24940",
+        "sourceArtifact": 16073282827,
+        "bSource": "46c7d06b9b18536c4d72e919a211efe0e70b841f",
+        "cSource": "2a04f4baf92a07fe54dc333ef622424e0964b10d",
+        "runId": 47853956098,
+        "jobId": 146749748275,
+        "artifactId": 16076320289,
+        "artifactBytes": 380237,
+        "artifactSha256": "2ffcb9f7454ea3c77f279b28018263a8b4724aa48fb48f89a175bc0a740e18b0",
+        "jsonSha256": "78ca1235c9d2c3f26a5033150ab60f3058796f6f4b662092b9beb19c2607fdc0",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 9,
+          "total": 9
+        },
+        "acceptedActions": 8,
+        "after": {
+          "actions": 2146,
+          "research": 1429,
+          "month": 34,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "e59686e1e9ac6149171376fd8aae23cf5483efd91768c53df6398da791987ac3",
+          "projectedWitnessStateKey": "52222f3d99bd836656620fe2cca253d2351953f46eab2c61b5f1db7e5e8bee2d",
+          "mapClaims": 24,
+          "distinctClaims": 24,
+          "gnomeStock": 1,
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR",
+            "STR_MARS_CAPSULE"
+          ]
+        },
+        "before": {
+          "actions": 2138,
+          "research": 1423,
+          "worldDigest": "b10e7e5e2d9edff6d6d3b3eca2288a1b23fdf4cc4e986707be1ee5c65c3525b6",
+          "baseFormulaStateKey": "6a4ffab91c3a390eed29559ca8bf9a455c00b1a9ae243395ad8fd84fae8eee41",
+          "projectedWitnessStateKey": "e70ebbb889f40302645e43bc7527030188ecf9a361803b575c9bebe8b25fb65a"
+        },
+        "acquisitionVersion": "b6493319a0b0b529913c3ac18fb213c6525c77f44a3339b4306a3ee2325f9218",
+        "engineBlobs": {
+          "origin": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+          "supply": "24a4dd4aea710f5053cfe985ef149e1667488972",
+          "campaign": "98891782f16e3c7723ac2e585fa6f93ccd525268",
+          "forward": "229444f907104e9767b6c16a2f77a59d1f44e639"
+        },
+        "projectionSha256": "cbbb4aa2078215faeb6346fb23aead54c377b81d8fcbb4e916e23a9e6eaef810",
+        "combinedProjectionSha256": "4a6a45bb564754ddcc8719cacdc60828df5d9f8e829b928a1147fcba8481ab22",
+        "projectedWitnessVersion": "196bff83749bea755e2611575a5768a4e8f55437d9e9c4315bc0d96b5117989b",
+        "routeLengths": {
+          "month30": 2062,
+          "phase1": 2065,
+          "beforeChoice": 2101,
+          "knight": 2106,
+          "a40": 2106,
+          "lab": 2111,
+          "knightKnowledge": 2125,
+          "beforeSpace": 2125,
+          "space": 2126,
+          "beforeRed": 2126,
+          "beforeCommander": 2133,
+          "mars": 2138,
+          "beforeResidence": 2138,
+          "princess": 2146
+        },
+        "added": [
+          "STR_BLACK_SUN_CULT",
+          "STR_BOOK_OF_SORCERY",
+          "STR_FOWLER_SWORD",
+          "STR_GDX_064",
+          "STR_GDX_064_PREQ",
+          "STR_LOC_GDX_HOUSE_DONE"
+        ],
+        "lost": [],
+        "lostActive": [],
+        "princessAcquired": true,
+        "stocks": {
+          "book": 0,
+          "sword": 1,
+          "a40": 1,
+          "blueprint": 1
+        },
+        "freeTickets": [
+          {
+            "id": "STR_BLACK_SUN_CULT",
+            "ticketCount": 1,
+            "totalTickets": 4,
+            "guard": "STR_LOC_GDX_HOUSE_DONE"
+          },
+          {
+            "id": "STR_GDX_064",
+            "ticketCount": 1,
+            "totalTickets": 4,
+            "guard": "STR_GDX_064_PREQ"
+          }
+        ],
+        "negativeCases": 8,
+        "bookKey": "[\"STR_BOOK_OF_SORCERY\",\"GDX_HOUSE\",\"GDX_HOUSE\",\"STR_LOC_GDX_HOUSE\",\"STR_LOC_GDX_CANYON_OF_DEATH\",\"gdxResidenceMission\",null]",
+        "independentFullReplay": true,
+        "actualGameCertified": false,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-residence-shared-integration.md",
+        "limitations": "Exact prior C shared alternative and pinned complete B overlay only. Actual combat/recovery conditional; direct origin checked per new step, not entire old receipt-bearing route. New C rev52 malformed-package admission audit is a separate unresolved hardening requirement.",
+        "admissionReview": {
+          "commit": "f973bb8fab9423c964840f0f6ab43ff80c2176de",
+          "evidence": "docs/parallel-development/evidence/C/XPZ-C-0001-rev52-residence-projection-admission.md",
+          "status": "review_pending",
+          "reportedChecks": "9/9",
+          "oldMalformedOperationsAccepted": 28,
+          "oldMalformedOperationsRejected": 6,
+          "newMalformedOperationsRejected": 34,
+          "totalMalformedOperations": 34,
+          "proposedSupply": "818530649330018a2731985ab25ea6b33bff9077",
+          "proposedCampaign": "dd18606f2102e564cfbafb52052210cdafbded6c",
+          "packageCanonicalSha256": "d5841d464b4525352566112c15bc5b67c0a7ad1e46c3ea0b28a5a250d9eea3d6",
+          "fullCandidateReplay": false
+        }
       }
     },
     {
@@ -2299,6 +2422,14 @@
       "sourceCommit": "cfcbd5743e7dd06819f3db6a3ca9ef5dd1374b19",
       "evidenceRef": "47851946756 / 146742642673 / artifact 16073282827",
       "reason": "CI 5/5, separate ZIP digest and JSON verified. 12 actions, 15 new research, 2138/1423 month34, no losses, 23 claims. Gnome tome3 1/57 unlocks Cinderella PREQ without rejecting power; culture/diplomacy/mercenary/VIP unlock conditional commander purchase 100M, protected knowhow 1/27, red card and Mars acquired. Three mandatory goals active. No added external inputs; historical funding assumptions retained. Next review and integrate scoped shared residence proposal without stacked bounty, coordinate B/C/D."
+    },
+    {
+      "event": "residence-shared-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "643ba2c3336c0e1344b461c2b42010d2a7f24940",
+      "evidenceRef": "47853956098 / 146749748275 / artifact 16076320289",
+      "reason": "CI 9/9 and independent artifact ZIP/JSON verified; 2146/1429 month34, eight exact actions, six added research, GDX064 and Mars active, zero losses, 24 distinct claims, one book consumed and one sword retained. Existing 2138 prefix world matches excluding new persisted claim keys; eight negative cases rejected. New C f973bb8f review finds stricter whole-package admission gaps; record prior success separately, integrate changed strengthened bytes before final admission. No deployment/native certification."
     }
   ]
 }
