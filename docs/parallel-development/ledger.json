@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 38,
+  "revision": 39,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Latest input integration CI 47729661272 passed 8/8, exact main direct/seed blobs, historical tries +299, both canonical and guarded pupil live state identities verified. Do not repeat unchanged tests. C aff187b4 has independently completed static map-claim audit (752 arrays/96923 action records, 19 distinct canonical claims, no collisions); C owns additional saved-route and non-forward caller review. A next: inspect B f70f62a1 Hyperwave continuation and reconcile actual eligible actions against refreshed 2134-action difficulty1 candidate; only source-bound replay, no duplicate B supply search. Preserve every original candidate. No production, final admission or deployment.",
+      "next": "Do not duplicate in-progress CI 47771589028 (job 146469082209) on A Hyperwave frontier branch. Inspect actual completion, logs and artifact; record accepted/blocked suffix, independent artifact digest, live stateKey and no-loss replay. Do not claim Hyperwave completion from B's incompatible branch or CI success alone. Preserve A Reject and B Embrace candidates separately; B owns magical-slave/GDX supply audit, C owns non-forward caller review, D independent specimen audit. Use actual remaining frontier for next integration; no production or final admission.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1040,6 +1040,37 @@
         "productionChanged": false,
         "finalAdmission": false,
         "actualGameCertified": false
+      },
+      "hyperwaveFrontierIntegration": {
+        "status": "ci_in_progress",
+        "branch": "worker/a-0003-hyperwave-frontier-integration",
+        "base": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+        "commit": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
+        "bSource": "f70f62a1eee261be13edd4ed8304de4234dd7d20",
+        "bReportBlob": "c4eaf0f1762b8f09acbd93628a729ceb6ee152f8",
+        "bReportSha256": "fdfa1100fde79f1e3c0473b11ed27f5e1fa36bbbf5433037c7f3852425573eb5",
+        "bReportDigestIndependentlyVerified": true,
+        "testBlob": "a76c8e117b7c108b2861f820f36c15af76d78ff6",
+        "workflowBlob": "45ee577da6df9b03a0a196df67c7171255580ec0",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-hyperwave-frontier.md",
+        "evidenceBlob": "dfb8a3253d0c341be2f1d6b17c789668a0711431",
+        "sourceArtifact": 16003883711,
+        "runId": 47771589028,
+        "jobId": 146469082209,
+        "syntaxChecks": "success (exact remote bytes)",
+        "lastObservedStep": "Execute source-bound A frontier extension",
+        "existingRecordedActions": {
+          "STR_REJECT_THE_POWER": 428,
+          "STR_UK": 698,
+          "STR_ANUS": 1027,
+          "STR_SOULSENSE": 1271,
+          "STR_GDX_008": 2129
+        },
+        "newAcceptedActions": null,
+        "newResearch": null,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "actualGameCertified": false
       }
     },
     {
@@ -1355,6 +1386,14 @@
       "sourceCommit": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
       "evidenceRef": "47729661272 / 146335875674 / artifact 16020852393; C aff187b4",
       "reason": "Actual CI 8/8; exact main inputs, 11874 historical tries (+299), 463 unchanged seed paths, 2110/1416 canonical full world equality, 2134/1427 difficulty1 route unchanged, new acquisitionVersion and live state keys, reversible identity, artifact hash independently verified. Historical signatures not relabeled. C static audit already done. Other tasks, production and existing candidates preserved. No admission or deployment."
+    },
+    {
+      "event": "hyperwave-frontier-integration-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
+      "evidenceRef": "47771589028 / 146469082209",
+      "reason": "Rev38 read back; reconciled B report with actual A artifact and verified B SHA256, skipped prior SoulSense/ANUS/UK actions, preserved branch choice; created isolated source-bound integration gate and passed syntax, CI running. No new research or accepted action claimed before execution. Existing candidates, other tasks and production unchanged."
     }
   ]
 }
