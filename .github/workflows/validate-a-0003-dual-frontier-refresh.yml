@@ -1,0 +1,50 @@
+name: Validate A-0003 dual frontier refresh (no publication)
+on:
+  push:
+    branches: [worker/a-0003-dual-frontier-refresh]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-dual-frontier-refresh.mjs'
+      - '.github/workflows/validate-a-0003-dual-frontier-refresh.yml'
+      - 'public/data/soldier-career-normalized-v1-direct.js'
+      - 'public/soldiers/modern/precomputed-research-seeds-v10.js'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-dual-frontier-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch immutable previous inputs and two branch artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/public/data/soldier-career-normalized-v1-direct.js?ref=8971f1a10458b94e9051959b2dedd334c705f23f" > "$RUNNER_TEMP/old-direct.js"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/public/soldiers/modern/precomputed-research-seeds-v10.js?ref=8971f1a10458b94e9051959b2dedd334c705f23f" > "$RUNNER_TEMP/old-seed.js"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16038711537/zip" > "$RUNNER_TEMP/reject.zip"
+          echo "6f0df88542154953440996fab7c8eda3611dae5234fca666211af449d8b792ae  $RUNNER_TEMP/reject.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/reject.zip" hyperwave-frontier.json > "$RUNNER_TEMP/reject.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16043431797/zip" > "$RUNNER_TEMP/embrace.zip"
+          echo "9b5b436efcf84b35431ce640133572a71f4969cba2122272252a20a780b54e86  $RUNNER_TEMP/embrace.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/embrace.zip" embrace-gdx.json > "$RUNNER_TEMP/embrace.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-reject-magical-supply-result.json?ref=258cb84bdac828db94ffe54140892a0c5ce18cb2" > "$RUNNER_TEMP/b.json"
+      - name: Verify new input identities and bounded branch recovery
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-dual-frontier-refresh.mjs
+          node tools/test-parallel-XPZ-A-0003-dual-frontier-refresh.mjs "$RUNNER_TEMP/old-direct.js" "$RUNNER_TEMP/old-seed.js" "$RUNNER_TEMP/reject.json" "$RUNNER_TEMP/embrace.json" "$RUNNER_TEMP/b.json" "$RUNNER_TEMP/dual-refresh.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-dual-frontier-refresh
+          path: ${{ runner.temp }}/dual-refresh.json
+          if-no-files-found: warn
