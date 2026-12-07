@@ -1,0 +1,42 @@
+name: Validate A-0003 Space survival integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-space-survival-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-space-survival-integration.mjs'
+      - '.github/workflows/validate-a-0003-space-survival-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-space-survival-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact previous A witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16071233919/zip" > "$RUNNER_TEMP/lab-knight.zip"
+          echo "922ab068bcda942e0783c7c992d620de8f035dbfe9e4a118339e7842fe203330  $RUNNER_TEMP/lab-knight.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/lab-knight.zip" lab-knight.json > "$RUNNER_TEMP/lab-knight.json"
+      - name: Replay direct space survival and probe Mars gate
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-space-survival-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-space-survival-integration.mjs "$RUNNER_TEMP/lab-knight.json" "$RUNNER_TEMP/space-survival.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-space-survival-integration
+          path: ${{ runner.temp }}/space-survival.json
+          if-no-files-found: warn
