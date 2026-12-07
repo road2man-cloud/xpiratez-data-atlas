@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 37,
+  "revision": 38,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not repeat successful isolated forward map claim guard CI 47729182713 unless source changes. Preserve original A branch and all successful candidates. Review guard with C; verify other difficulty/month candidates and broader origin-witness/planner caller coverage before integrating guard. A next: reconcile latest main direct/seed metadata per C ff263f50 (+299 historical tries), preserve signatures and verify actual acquisitionVersion/state identity on refreshed guard candidate. B owns GDX supply, D specimen audit. No production or final admission.",
+      "next": "Latest input integration CI 47729661272 passed 8/8, exact main direct/seed blobs, historical tries +299, both canonical and guarded pupil live state identities verified. Do not repeat unchanged tests. C aff187b4 has independently completed static map-claim audit (752 arrays/96923 action records, 19 distinct canonical claims, no collisions); C owns additional saved-route and non-forward caller review. A next: inspect B f70f62a1 Hyperwave continuation and reconcile actual eligible actions against refreshed 2134-action difficulty1 candidate; only source-bound replay, no duplicate B supply search. Preserve every original candidate. No production, final admission or deployment.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -984,6 +984,62 @@
         "productionChanged": false,
         "finalAdmission": false,
         "actualGameCertified": false
+      },
+      "latestInputIntegration": {
+        "status": "isolated_candidate_ci_success",
+        "branch": "worker/a-0003-latest-input-integration",
+        "base": "1c81ceba9ffa68d7b9817526420e62490188fd66",
+        "commit": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+        "mainInput": "d3483003c76219cd04467642ae5c112b07a0af6a",
+        "directBlob": "2140a395e8ddfae6d430045b84b185a51a78cc22",
+        "seedBlob": "ea427199777c68d207c7ae6fe3e471c39cfb94ab",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-latest-input-integration.md",
+        "runId": 47729661272,
+        "jobId": 146335875674,
+        "artifactId": 16020852393,
+        "artifactSha256": "eb94df12e00ad33a72f058b772c638035a53067582b956deab05124a9963035b",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 8,
+          "total": 8
+        },
+        "attempts": {
+          "old": 11575,
+          "latest": 11874,
+          "delta": 299,
+          "targets": 935,
+          "pendingCascade": 30,
+          "historicalSignatureCount": 267,
+          "historicalSignaturesMatchingNewLiveKey": 0
+        },
+        "seedRows": 463,
+        "acquisitionVersion": "4d40c505fbd53335e6ce8bc2a196ab58356083054aa8a3f4b07987f32b8b3d4a",
+        "previousGuardVersion": "4904bf6411d0c03312c336ec676bb64d23f679456ecfb0ea750356aa5ddb74c8",
+        "canonical": {
+          "actions": 2110,
+          "research": 1416,
+          "month": 30,
+          "difficulty": null,
+          "pendingFree": false,
+          "stateKey": "a5250a90795ca97e85a3c705071b4cd22894f0deb7a05584d03b5325f8ffde95",
+          "previousVersionKeyOnSameWorld": "d51a6579bf02c203cc9fbbf93d02075d96da6527a4a7048948b71251605d3946",
+          "serializedWorldDiffFields": []
+        },
+        "candidate": {
+          "actions": 2134,
+          "research": 1427,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "stateKey": "20bf55215967f65b79f502e4f086dd79ba434bddd7acd50770c81314f46c15ec",
+          "previousVersionKeyOnSameWorld": "241d4812776c67334d0b1bd4275acec282e63134e9a35d36aa00bd907b85cd21",
+          "exportedRouteUnchanged": true
+        },
+        "missingFetchPaths": [],
+        "undoReappendIdentity": true,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "actualGameCertified": false
       }
     },
     {
@@ -1291,6 +1347,14 @@
       "sourceCommit": "1c81ceba9ffa68d7b9817526420e62490188fd66",
       "evidenceRef": "47729182713 / 146334351715 / artifact 16019714978",
       "reason": "Actual isolated guard implementation and 12/12 regression checks successful; pinned 2134/1427/month30 difficulty1 route unchanged, 20/20 distinct map claims; duplicate, rejection state, undo and restore tested. Artifact digest independently checked. Original A branch, other tasks and production preserved. Main integration, other candidates and broader engine callers not certified."
+    },
+    {
+      "event": "latest-main-input-integration-live-identity-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+      "evidenceRef": "47729661272 / 146335875674 / artifact 16020852393; C aff187b4",
+      "reason": "Actual CI 8/8; exact main inputs, 11874 historical tries (+299), 463 unchanged seed paths, 2110/1416 canonical full world equality, 2134/1427 difficulty1 route unchanged, new acquisitionVersion and live state keys, reversible identity, artifact hash independently verified. Historical signatures not relabeled. C static audit already done. Other tasks, production and existing candidates preserved. No admission or deployment."
     }
   ]
 }
