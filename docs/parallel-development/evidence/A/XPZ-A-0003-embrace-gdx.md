@@ -1,0 +1,7 @@
+# XPZ-A-0003 independent Embrace reconciliation
+
+Rev40; original Reject 2137/1429 month30 artifact 16038711537 preserved. Fork at index428 after early pupil and books. Replay same-month groups, retain free draws atomically and remap actual indexed receipts, at most three passes per month. Quantify all skipped original actions and lost research. Try only source-bound lab and B free award pairs, never grant missing specimens or reenable a closed branch. Replay new route independently. Diagnostic CI success alone does not certify target completion or lossless replacement.
+
+B 5e92630a1d6ef2601d10aa1fd2db431cf883b9f5: magical research by source-bound free award, not physical specimen. C a376f773cae64bacc17fc61f0f035f5986f2abc5 owns common guard gap. No duplication of their work. New main 774755aa10f160b7e6356819c9113c9a0d892d31 direct 6d30b4a4bbacb5c06d3b6226ce26136eb4ccb89c, seed d3e0e001e9ea2ead5fe92a8847875b93d8b9146d; intentionally isolate branch choice on previous verified input, new main refresh pending. No production, final admission or gameplay certification.
+
+Next: inspect real CI and artifact, retain alternative and loss list; distinguish incomplete mandatory goals and branch-specific unavailable events. Reconcile updated main inputs and coordinate B/C/D, never overwrite previous successful candidates.

@@ -1,0 +1,43 @@
+name: Validate A-0003 Embrace GDX reconciliation (no publication)
+on:
+  push:
+    branches: [worker/a-0003-embrace-gdx-reconciliation]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-embrace-gdx.mjs'
+      - '.github/workflows/validate-a-0003-embrace-gdx.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-embrace-gdx
+  cancel-in-progress: false
+jobs:
+  reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain immutable A route and B report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16038711537/zip" > "$RUNNER_TEMP/reject.zip"
+          echo "6f0df88542154953440996fab7c8eda3611dae5234fca666211af449d8b792ae  $RUNNER_TEMP/reject.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/reject.zip" hyperwave-frontier.json > "$RUNNER_TEMP/reject.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-hidden-desires-continuation-result.json?ref=5e92630a1d6ef2601d10aa1fd2db431cf883b9f5" > "$RUNNER_TEMP/b-magic.json"
+      - name: Replay branch and quantify losses
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-embrace-gdx.mjs
+          node tools/test-parallel-XPZ-A-0003-embrace-gdx.mjs "$RUNNER_TEMP/reject.json" "$RUNNER_TEMP/b-magic.json" "$RUNNER_TEMP/embrace-gdx.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-embrace-gdx
+          path: ${{ runner.temp }}/embrace-gdx.json
+          if-no-files-found: warn
