@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 46,
+  "revision": 47,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not repeat CI47800911561 or unchanged month31-33 item-event probes. Preserve Embrace 2054/1377 month30 with GNOME1 and separate 2057/1377 month33 artifact16050233134; preserve Reject 2140/1430 and original candidates. Red card blocker is commander stock0, indexed item-event sources0. Exact base index and original Reject history identify purchase 100000000 gated by VIP_KIDNAPPING, itself gated by CONTACT_MERCENARIES/DIPLOMACY chain; trace PERSON_OF_CULTURE_TRAINING/SCHOOLING_2 dependencies and alternative runtime-indexed capture/manufacture sources before purchasing. A priority: integrate B b38c39ab exact Doctor X duel/GDX011 suffix and scoped source projections onto refreshed month30 Embrace, without redoing B acquisition search or choosing hire/sale; coordinate B on later knight path. C common guard adoption and D mandatory specimens remain separate. No production, admission or actual gameplay certification.",
+      "next": "Do not duplicate active CI 47802220400 / 146570920305. Inspect actual result and artifact digest; verify unmodified runtime rejection, exact scoped projection and distinct witness identity, B suffix acceptance, retained GNOME and GDX011, no research loss or exclusive ending selection. Preserve previous candidates. B continues GDX013/knight path, C common guard compatibility remains separate; coordinate an audited index correction before any ordinary production admission. Red card and space survival remain unresolved. No production or actual gameplay certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1385,6 +1385,25 @@
           "originalRejectAwardIndex": 1815,
           "executionVerified": false
         }
+      },
+      "doctorDuelIntegration": {
+        "status": "ci_in_progress",
+        "branch": "worker/a-0003-doctor-duel-integration",
+        "base": "c0f433e889c6a43b20fdec8778f693be778dee47",
+        "commit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+        "sourceArtifact": 16050233134,
+        "bSource": "b38c39ab49035ae66623efa5f5e01a849de9d205",
+        "bReportBlob": "65da46520fac6b185a89e586da4bb4e61f895bc2",
+        "rawRuleHashesIndependentlyVerified": true,
+        "rawRuleFileCount": 5,
+        "runId": 47802220400,
+        "jobId": 146570920305,
+        "syntaxChecks": "success (exact remote bytes)",
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-doctor-duel-integration.md",
+        "scope": "exact B eight-action suffix on newest month30 Embrace; isolated three fixed-map month projections; separate projected witness identity",
+        "productionChanged": false,
+        "actualGameCertified": false,
+        "finalAdmission": false
       }
     },
     {
@@ -1764,6 +1783,14 @@
       "sourceCommit": "c0f433e889c6a43b20fdec8778f693be778dee47",
       "evidenceRef": "47800911561 / 146566444930 / artifact 16050233134",
       "reason": "Actual CI 4/4 and independently checked artifact digest; unused month30 event adds GNOME1 via source-indexed random receipt, +2 actions, no added/lost research. Month31-33 attempts add only calendar actions, red card remains blocked by commander stock0. Static exact index/original Reject history identifies purchase gate and price; purchase not tested on Embrace. Both candidates fully replay, GDX010 retained. Prior candidates and other workers preserved."
+    },
+    {
+      "event": "doctor-duel-integration-started",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+      "evidenceRef": "47802220400 / 146570920305",
+      "reason": "Rev46 read back, worker heads unchanged. B exact report and script inspected; five local raw-rule hashes independently matched. Integration test saved, syntax passed and CI started; no new accepted actions or research claimed before actual run. Original candidates and other workers preserved."
     }
   ]
 }
