@@ -1,0 +1,45 @@
+name: Validate A-0003 Lab and knight knowledge integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-lab-knight-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-lab-knight-integration.mjs'
+      - '.github/workflows/validate-a-0003-lab-knight-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-lab-knight-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain immutable A and B inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16061463888/zip" > "$RUNNER_TEMP/a40.zip"
+          echo "6857ef8cd5ed8135ffec5bf46483c336aff9723de2e67917d7b03e2b0b9e703f  $RUNNER_TEMP/a40.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/a40.zip" a40.json > "$RUNNER_TEMP/a40.json"
+          for name in gdx-lab-blueprint gdx-knight-knowledge; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-$name-result.json?ref=46c7d06b9b18536c4d72e919a211efe0e70b841f" > "$RUNNER_TEMP/$name.json"
+          done
+      - name: Replay lab and knowledge suffix
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-lab-knight-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-lab-knight-integration.mjs "$RUNNER_TEMP/a40.json" "$RUNNER_TEMP/gdx-lab-blueprint.json" "$RUNNER_TEMP/gdx-knight-knowledge.json" "$RUNNER_TEMP/lab-knight.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-lab-knight-integration
+          path: ${{ runner.temp }}/lab-knight.json
+          if-no-files-found: warn
