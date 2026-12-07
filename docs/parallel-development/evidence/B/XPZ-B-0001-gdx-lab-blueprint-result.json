@@ -1,0 +1,502 @@
+{
+  "schema": "XPZ_B_GDX_LAB_BLUEPRINT_V1",
+  "source": {
+    "main": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+    "b": "75487948055488e92addac910eaa45183cf21acd",
+    "ledger": 48,
+    "aArtifact": 16046913545,
+    "aSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+    "aCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+    "priorReportSha256": "cc7f4f4616ba35acfe9025d98cbb1bc07f49ec1b175c4f16315910efdb8737b4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "aGuard": "229444f907104e9767b6c16a2f77a59d1f44e639"
+  },
+  "start": {
+    "actions": 2104,
+    "research": 1395,
+    "month": 34,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2109,
+    "research": 1400,
+    "month": 34,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_GDX_106",
+    "STR_GDX_121",
+    "STR_GDX_LAB",
+    "STR_GDX_LAB_BLUEPRINT",
+    "STR_SPACE_SURVIVAL_PREQ"
+  ],
+  "lost": [],
+  "negative": [
+    "blueprint source before inventor",
+    "no blueprint specimen",
+    "no pending reward",
+    "hire excluded by GDX013",
+    "wrong free source",
+    "duplicate inventor reward",
+    "wrong blueprint origin",
+    "duplicate blueprint receipt"
+  ],
+  "log": [
+    {
+      "tag": "blueprint source before inventor",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_121"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_106",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "no blueprint specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_LAB_BLUEPRINT"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_GDX_LAB_BLUEPRINT",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "no pending reward",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_106",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "hire excluded by GDX013",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_012"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_012",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2105,
+      "month": 34
+    },
+    {
+      "tag": "wrong free source",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_GDX_106",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_GNOME",
+      "added": [],
+      "beforeActions": 2105,
+      "afterActions": 2105,
+      "month": 34
+    },
+    {
+      "tag": "inventor knowledge",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_106",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_106"
+      ],
+      "beforeActions": 2105,
+      "afterActions": 2106,
+      "month": 34
+    },
+    {
+      "tag": "duplicate inventor reward",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_106",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2106,
+      "afterActions": 2106,
+      "month": 34
+    },
+    {
+      "tag": "GDX121 research",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_121"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_121"
+      ],
+      "beforeActions": 2106,
+      "afterActions": 2107,
+      "month": 34
+    },
+    {
+      "tag": "wrong blueprint origin",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_121",
+        "sourceIndex": 2105,
+        "receiptKey": "research:STR_GDX_121",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 2107,
+      "afterActions": 2107,
+      "month": 34
+    },
+    {
+      "tag": "one-hour research transfer receipt (conditional delivery)",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_121",
+        "sourceIndex": 2106,
+        "receiptKey": "research:STR_GDX_121",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2107,
+      "afterActions": 2108,
+      "month": 34
+    },
+    {
+      "tag": "duplicate blueprint receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_121",
+        "sourceIndex": 2106,
+        "receiptKey": "research:STR_GDX_121",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 2108,
+      "afterActions": 2108,
+      "month": 34
+    },
+    {
+      "tag": "blueprint research",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_LAB_BLUEPRINT"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_LAB",
+        "STR_GDX_LAB_BLUEPRINT",
+        "STR_SPACE_SURVIVAL_PREQ"
+      ],
+      "beforeActions": 2108,
+      "afterActions": 2109,
+      "month": 34
+    }
+  ],
+  "ticket": {
+    "id": "STR_GDX_106",
+    "ticketCount": 1,
+    "totalTickets": 9,
+    "probability": 0.1111111111111111,
+    "conditional": true,
+    "sequential": false,
+    "provenanceKnown": true,
+    "direct": true,
+    "guards": []
+  },
+  "receipt": {
+    "type": "collectItemReward",
+    "sourceType": "research",
+    "source": "STR_GDX_121",
+    "sourceIndex": 2106,
+    "receiptKey": "research:STR_GDX_121",
+    "assumeDelivery": true
+  },
+  "rawNew": {
+    "STR_DOCTOR_X_A40": "  - name: STR_DOCTOR_X_A40\n    lookup: STR_GDX_031\n    points: 25\n    cost: 10\n    needItem: true\n    dependencies:\n      - STR_GDX_013\n    getOneFree:\n      - STR_OCCULAR\n      - STR_GDXCAR_ITEM\n      - STR_HUMANIST_ORIGINS\n      - STR_CHRYSSALID_LEGACY\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_104\n      - STR_GDX_105\n      - STR_GDX_106\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_LOC_GDX_HOUSE_DONE:\n        - STR_BLACK_SUN_CULT\n      STR_GDX_064_PREQ:\n        - STR_GDX_064\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES",
+    "STR_GDX_106": "  - name: STR_GDX_106\n    points: 100\n    needItem: true",
+    "STR_GDX_121": "  - name: STR_GDX_121\n    cost: 75\n    points: -1000\n    dependencies:\n      - STR_GDX_105\n      - STR_GDX_106\n    spawnedItem: STR_GDX_LAB_BLUEPRINT",
+    "STR_GDX_LAB_BLUEPRINT": "  - name: STR_GDX_LAB_BLUEPRINT\n    lookup: STR_GDX_LAB\n    cost: 15\n    needItem: true\n    destroyItem: false",
+    "STR_GDX_LAB": "  - name: STR_GDX_LAB\n    points: 150\n    needItem: true\n    unlocks:\n      - STR_SPACE_SURVIVAL_PREQ",
+    "STR_SURGERY_ROOM": "  - name: STR_SURGERY_ROOM\n    cost: 40\n    points: 100\n    requiresBaseFunc: [MED]\n    dependencies:\n      - STR_ALIEN_SURGERY\n      - STR_SCHOOLING_2\n      - STR_HEALER_PLUS\n      - STR_NURSE_OUTFIT\n      - STR_PATIENT_OUTFIT\n      - STR_PEG_LEG",
+    "STR_SPACE_SURVIVAL_PREQ": "  - name: STR_SPACE_SURVIVAL_PREQ\n    dependencies:\n      - STR_UBER_BELTER\n      - STR_GDX_LAB",
+    "STR_SPACE_SURVIVAL": "  - name: STR_SPACE_SURVIVAL\n    cost: 50\n    points: 100\n    dependencies:\n      - STR_SPACE_SURVIVAL_PREQ\n      - STR_ALIEN_FOOD\n      - STR_MUTANT_PHYSIOLOGY\n      - STR_EXOSUITS\n      - STR_SPACE_MISSIONS"
+  },
+  "rawFacility": "  - type: STR_GDX_LAB\n    spriteShape: 1\n    spriteFacility: 385\n    placeSound: 311\n    destroyedFacility: STR_RUBBLE\n    buildCost: 8500000\n    buildTime: 42\n    monthlyCost: 70000\n    refundValue: 6500000\n    labs: 10\n    provideBaseFunc: [LAB, CPU, MED, BIO, SUR, PSION]\n    requires:\n      - STR_GDX_LAB\n      - STR_SURGERY_ROOM\n    buildCostItems:\n      STR_GDX_LAB_BLUEPRINT:\n        build: 1\n        refund: 1\n    mapName: XBR_02\n    missileAttraction: 0\n    listOrder: 9960",
+  "nativeSections": {
+    "Savegame/SavedGame.cpp": {
+      "sha256": "ea740bca12f3fc678f4122bedcb1c14c8c4f0f1ad3cb3494805723125d747bd5",
+      "spans": [
+        {
+          "start": 3382,
+          "end": 3388,
+          "text": "\t\tRuleItem* spawnedItem = mod->getItem(myResearchRule->getSpawnedItem());\n\t\tif (spawnedItem)\n\t\t{\n\t\t\tTransfer* t = new Transfer(1);\n\t\t\tt->setItems(spawnedItem, std::max(1, myResearchRule->getSpawnedItemCount()));\n\t\t\tbase->getTransfers()->push_back(t);\n\t\t}"
+        }
+      ]
+    },
+    "Basescape/BuildFacilitiesState.cpp": {
+      "sha256": "65bc0fd133e26387995921bb77cb40922e9f3362479d99da3b2ca593b365d464",
+      "spans": [
+        {
+          "start": 116,
+          "end": 125,
+          "text": "\t\t\t|| !_game->getSavedGame()->isResearched(rule->getRequirements()))\n\t\t{\n\t\t\tcontinue;\n\t\t}\n\t\tif (_base->isMaxAllowedLimitReached(rule))\n\t\t{\n\t\t\t_disabledFacilities.push_back(rule);\n\t\t\tcontinue;\n\t\t}\n\t\tRuleBaseFacilityFunctions req = rule->getRequireBaseFunc();"
+        }
+      ]
+    },
+    "Basescape/PlaceFacilityState.cpp": {
+      "sha256": "9f96e1c8aded83a46e874083cf4442dc5a455093ecea8c63f865791b067566a3",
+      "spans": [
+        {
+          "start": 289,
+          "end": 306,
+          "text": "\t\telse if (_game->getSavedGame()->getFunds() < (_rule->getBuildCost() - refundValueTemp))\n\t\t{\n\t\t\t_game->popState();\n\t\t\t_game->pushState(new ErrorMessageState(tr(\"STR_NOT_ENOUGH_MONEY\"), _palette, _game->getMod()->getInterface(\"placeFacility\")->getElement(\"errorMessage\")->color, \"BACK01.SCR\", _game->getMod()->getInterface(\"placeFacility\")->getElement(\"errorPalette\")->color));\n\t\t}\n\t\telse\n\t\t{\n\t\t\tfor (const auto& item: _rule->getBuildCostItems())\n\t\t\t{\n\t\t\t\tint needed = (item.second.first - refundItemsTemp[item.first]) - _base->getStorageItems()->getItem(item.first);\n\t\t\t\tif (needed > 0)\n\t\t\t\t{\n\t\t\t\t\t_game->popState();\n\t\t\t\t\t_game->pushState(new ErrorMessageState(tr(\"STR_NOT_ENOUGH_ITEMS\").arg(tr(item.first)).arg(needed), _palette, _game->getMod()->getInterface(\"placeFacility\")->getElement(\"errorMessage\")->color, \"BACK01.SCR\", _game->getMod()->getInterface(\"placeFacility\")->getElement(\"errorPalette\")->color));\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t}\n\t\t\t// Remove any facilities we're building over"
+        },
+        {
+          "start": 362,
+          "end": 385,
+          "text": "\t\t\tfac->setBuildTime(_rule->getBuildTime());\n\t\t\tif (buildingOver)\n\t\t\t{\n\t\t\t\tfac->setIfHadPreviousFacility(true);\n\t\t\t\treducedBuildTime = reducedBuildTime * _game->getMod()->getBuildTimeReductionScaling() / 100.0;\n\t\t\t\tint reducedBuildTimeRounded = (int)std::round(reducedBuildTime);\n\t\t\t\tfac->setBuildTime(std::max(1, fac->getBuildTime() - reducedBuildTimeRounded));\n\t\t\t}\n\t\t\t_base->getFacilities()->push_back(fac);\n\t\t\tif (fac->getRules()->getPlaceSound() != Mod::NO_SOUND)\n\t\t\t{\n\t\t\t\t_game->getMod()->getSound(\"GEO.CAT\", fac->getRules()->getPlaceSound())->play();\n\t\t\t}\n\t\t\tif (Options::allowBuildingQueue)\n\t\t\t{\n\t\t\t\tif (_view->isQueuedBuilding(_rule)) fac->setBuildTime(INT_MAX);\n\t\t\t\t_view->reCalcQueuedBuildings();\n\t\t\t}\n\t\t\t_view->setBase(_base);\n\t\t\t_game->getSavedGame()->setFunds(_game->getSavedGame()->getFunds() - _rule->getBuildCost());\n\t\t\tfor (const auto& item: _rule->getBuildCostItems())\n\t\t\t{\n\t\t\t\t_base->getStorageItems()->removeItem(item.first, item.second.first);\n\t\t\t}"
+        }
+      ]
+    },
+    "Mod/RuleBaseFacility.cpp": {
+      "sha256": "f8a3340b05de7888651c5bd88f4ab67ea8ac046a59571f352b8091f18051010f",
+      "spans": [
+        {
+          "start": 409,
+          "end": 442,
+          "text": "int RuleBaseFacility::getBuildCost() const\n{\n\treturn _buildCost;\n}\n\n/**\n * Gets the amount that is refunded when the facility\n * is dismantled.\n * @return The refund value.\n */\nint RuleBaseFacility::getRefundValue() const\n{\n\treturn _refundValue;\n}\n\n/**\n * Gets the amount of items that this facility require to build on a base or amount of items returned after dismantling.\n * @return The building cost in items.\n */\nconst std::map<std::string, std::pair<int, int> >& RuleBaseFacility::getBuildCostItems() const\n{\n\treturn _buildCostItems;\n}\n\n/**\n * Gets the amount of time that this facility takes\n * to be constructed since placement.\n * @return The time in days.\n */\nint RuleBaseFacility::getBuildTime() const\n{\n\treturn _buildTime;\n}\n"
+        }
+      ]
+    }
+  },
+  "facility": {
+    "id": "STR_GDX_LAB",
+    "requires": [
+      "STR_GDX_LAB",
+      "STR_SURGERY_ROOM"
+    ],
+    "missing": [],
+    "cost": 8500000,
+    "availableFunds": 622531150,
+    "blueprintCost": 1,
+    "blueprintStock": 1,
+    "days": 42,
+    "maintenance": 70000,
+    "labCapacity": 10,
+    "functions": [
+      "LAB",
+      "CPU",
+      "MED",
+      "BIO",
+      "SUR",
+      "PSION"
+    ],
+    "layoutVerified": false,
+    "constructed": false
+  },
+  "frontier": [
+    {
+      "id": "STR_GDX_LAB",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SURGERY_ROOM",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_UBER_BELTER",
+      "active": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SPACE_SURVIVAL_PREQ",
+      "active": true,
+      "stock": 0,
+      "missing": [
+        "STR_UBER_BELTER"
+      ]
+    },
+    {
+      "id": "STR_ALIEN_FOOD",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_MUTANT_PHYSIOLOGY",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_EXOSUITS",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SPACE_MISSIONS",
+      "active": true,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_SPACE_SURVIVAL",
+      "active": false,
+      "stock": 0,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_064_PREQ",
+      "active": false,
+      "stock": 0,
+      "missing": [
+        "STR_LOC_GDX_HOUSE_DONE",
+        "STR_BOOK_OF_SORCERY",
+        "STR_FOWLER_SWORD",
+        "STR_BLACK_SUN_CULT",
+        "STR_GDX_102",
+        "STR_GDX_103",
+        "STR_GDX_107",
+        "STR_GDX_108",
+        "STR_GDX_109",
+        "STR_GDX_110"
+      ]
+    },
+    {
+      "id": "STR_GDX_066",
+      "active": false,
+      "stock": 0,
+      "missing": [
+        "STR_GDX_064",
+        "STR_EMANCIPATION"
+      ]
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": false,
+      "stock": 0,
+      "missing": [
+        "STR_CIVILIZATION",
+        "STR_SLAVE_SKILLED_TRAINING"
+      ]
+    },
+    {
+      "id": "STR_FOWLER_SWORD",
+      "active": false,
+      "stock": 0,
+      "missing": []
+    }
+  ],
+  "stockBefore": {
+    "a40": 1,
+    "blueprint": 0
+  },
+  "stockAfter": {
+    "a40": 1,
+    "blueprint": 1
+  },
+  "suffix": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_106",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_121"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_GDX_121",
+      "sourceIndex": 2106,
+      "receiptKey": "research:STR_GDX_121",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_LAB_BLUEPRINT"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "limitations": [
+    "Restored prior 2104-step B route, not A newest projected integration which A owns.",
+    "Conditional free draw and delivery, actual time not simulated.",
+    "Facility construction not supported by this replay; only source-backed resource and research gates checked, no new facility or function injected.",
+    "Space survival readiness reported to A; not duplicate A Mars integration."
+  ]
+}
