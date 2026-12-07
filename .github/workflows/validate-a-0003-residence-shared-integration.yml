@@ -1,0 +1,46 @@
+name: Validate A-0003 Residence shared integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-residence-shared-integration]
+    paths:
+      - 'tools/test-parallel-XPZ-A-0003-residence-shared-integration.mjs'
+      - '.github/workflows/validate-a-0003-residence-shared-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-residence-shared-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact Mars witness and B residence source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16073282827/zip" > "$RUNNER_TEMP/mars.zip"
+          echo "8ec69d965258ac6d8df2a71bc21239acd01340c3e23a810dcb4a7bc5b516e554  $RUNNER_TEMP/mars.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/mars.zip" mars-red.json > "$RUNNER_TEMP/mars.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/parallel-development/evidence/B/XPZ-B-0001-gdx-residence-princess-probe-result.json?ref=46c7d06b9b18536c4d72e919a211efe0e70b841f" > "$RUNNER_TEMP/b-residence.json"
+      - name: Compare original and scoped shared engines on full candidate
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-residence-shared-integration.mjs
+          node --check tools/apply-test-XPZ-A-0003-residence-shared-patch.mjs
+          node tools/test-parallel-XPZ-A-0003-residence-shared-integration.mjs baseline "$RUNNER_TEMP/mars.json" "$RUNNER_TEMP/b-residence.json" "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/baseline.json"
+          node tools/apply-test-XPZ-A-0003-residence-shared-patch.mjs
+          node tools/test-parallel-XPZ-A-0003-residence-shared-integration.mjs shared "$RUNNER_TEMP/mars.json" "$RUNNER_TEMP/b-residence.json" "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/residence.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-residence-shared-integration
+          path: ${{ runner.temp }}/residence.json
+          if-no-files-found: warn
