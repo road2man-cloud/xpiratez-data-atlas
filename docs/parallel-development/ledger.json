@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 48,
+  "revision": 49,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not repeat successful CI47802220400. Preserve projected 2062/1380 month30 witness artifact16052286426 with exact three source overlays and distinct projected identity; preserve earlier branches. B75487948 independently verified phase1(3 actions) and phase2(41 actions) to A40/1395 research month34 on older A route. Next integrate only exact saved 44 actions on newer A 2062 prefix, rebind all 14 receipts from actual source actions (static offset +2, not blind acceptance), retain separate month30 pre-choice and new month34 knight-oriented candidate. Static prefix comparison verified 2052 identical actions plus two GNOME actions, no month30 Red1/2/3 or LFS001/002 conflicts, one prior Red event. Check all gates, 13 distinct new event slots, fixed manufacture stock and free ticket, intentional GDX013 closures, no lost active research beyond explicit choice, full replay with exact overlay. Conditional RNG witness not expected timing. C common guard and permanent source-index correction require review; B continues GDX121/knight, D specimen work separate. Red card/space survival unresolved. No production, admission or actual game certification.",
+      "next": "Do not rerun CI47825898321 (4/4; independently downloaded and hashed artifact16061463888). Restore exact A2106/1395 month34 knight witness with three existing projections and projected stateKey 35ad37dfad1c6fb96bdba191b5d6951ad60e5ddead984e4bacabcad4c731e4e4; preserve month30, phase1 and pre-choice routes. Recheck current B head and retrieve exact intermediate GDX106/GDX121 lab report and newer knight knowledge report (B121d9546, 2123/1407 month34). Integrate only verified suffix in dependency order, rebind any receipts to live source actions, preserve prior active research and 23 distinct claims, verify actual lab acquisition vs blueprint. No extra overlay, random item injection, or exclusive branch switches. Residence mission/sword/book still unresolved per B report. C common guard and production index correction remain separate; red keycard and space survival unresolved. No admission, production or native game certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1469,9 +1469,102 @@
           "receiptRemapCount": 14,
           "redEventPriorOccurrences": 1,
           "month30RelevantScriptConflicts": [],
-          "integrated": false,
+          "integrated": true,
           "limitations": "13 conditional Red wandering monster draws are highly optimistic; verify each actual receipt, do not equate month34 to expected game timing."
         }
+      },
+      "a40Integration": {
+        "status": "isolated_projected_witness_ci_success",
+        "branch": "worker/a-0003-a40-integration",
+        "commit": "fad3f9efa190ec3a3f4f257970ef52bb3807aa7b",
+        "sourceArtifact": 16052286426,
+        "bSource": "75487948055488e92addac910eaa45183cf21acd",
+        "runId": 47825898321,
+        "jobId": 146652038332,
+        "artifactId": 16061463888,
+        "artifactBytes": 126695,
+        "artifactSha256": "6857ef8cd5ed8135ffec5bf46483c336aff9723de2e67917d7b03e2b0b9e703f",
+        "jsonSha256": "830ef38c010e3fd4294436579e744576dd9be327254db92b1bb858a8273d0710",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 4,
+          "total": 4
+        },
+        "acceptedActions": 44,
+        "receiptRemaps": 14,
+        "redEvents": 13,
+        "blessings": {
+          "initial": 6,
+          "beforeManufacture": 71,
+          "after": 2
+        },
+        "mutantCreditDelta": 300,
+        "a40Stock": 1,
+        "offeringStock": 1,
+        "freeTicket": {
+          "id": "STR_GDX_105",
+          "ticketCount": 1,
+          "totalTickets": 10,
+          "conditional": true
+        },
+        "after": {
+          "actions": 2106,
+          "research": 1395,
+          "month": 34,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "559ffdc1aa6c138f7205dfafb206f693d2bc6c29bd16d8bb7d177a6eb79e33a7",
+          "projectedWitnessStateKey": "35ad37dfad1c6fb96bdba191b5d6951ad60e5ddead984e4bacabcad4c731e4e4",
+          "mapClaims": 23,
+          "distinctClaims": 23,
+          "gnomeStock": 1,
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR"
+          ]
+        },
+        "projectedWitnessVersion": "471f3bde26622e4e9026c87070dccf3ee2d8c22c3af475498895417c9fd498d7",
+        "projectionSha256": "cbbb4aa2078215faeb6346fb23aead54c377b81d8fcbb4e916e23a9e6eaef810",
+        "routeLengths": {
+          "month30": 2062,
+          "phase1": 2065,
+          "beforeChoice": 2101,
+          "knight": 2106
+        },
+        "added": [
+          "STR_CLOAKING_DEVICE_INVESTIGATION",
+          "STR_DOCTOR_X_A40",
+          "STR_GDXCAR_EX_PREQ",
+          "STR_GDXCAR_ITEM",
+          "STR_GDX_013",
+          "STR_GDX_030",
+          "STR_GDX_031",
+          "STR_GDX_105",
+          "STR_LFS_001",
+          "STR_LFS_002",
+          "STR_LINGERIE_SET",
+          "STR_OCCULAR",
+          "STR_OFFERING_TO_PURPLE_BLOOM",
+          "STR_VOID_PALM",
+          "STR_WHITE_DRESS"
+        ],
+        "lost": [],
+        "lostActive": [],
+        "disabledAdded": [
+          "STR_GDX_012",
+          "STR_GDX_014",
+          "STR_GDX_015",
+          "STR_GDX_016",
+          "STR_GDX_017",
+          "STR_WIZ_112",
+          "STR_WIZ_181"
+        ],
+        "independentFullReplay": true,
+        "actualGameCertified": false,
+        "finalAdmission": false,
+        "productionChanged": false,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-a40-integration.md",
+        "limitations": "Three inherited month30 map projections only; thirteen conditional Red event successes and conditional free research do not certify native game timing or RNG."
       }
     },
     {
@@ -1867,6 +1960,14 @@
       "sourceCommit": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
       "evidenceRef": "47802220400 / 146570920305 / artifact 16052286426",
       "reason": "Actual CI 7/7, artifact independently hash-verified, 2062/1380 month30, eight exact B actions, three research added, no loss, GNOME retained, 23 distinct claims. Unmodified data rejects fixed-map month30; isolated 3-row overlay and projected identities recorded, no permanent correction. B newer A40 results inspected; static old2052 prefix identical and +2 GNOME offset, 14 receipt remaps required, no relevant month30 script conflicts; actual next integration pending. All prior candidates preserved."
+    },
+    {
+      "event": "a40-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "fad3f9efa190ec3a3f4f257970ef52bb3807aa7b",
+      "evidenceRef": "47825898321 / 146652038332 / artifact 16061463888",
+      "reason": "CI 4/4 and separate download SHA-256 verified; 44 accepted actions, 14 receipts, 2106/1395 month34, no prior research loss, 23 distinct claims, GNOME and A40 retained. Four routes preserved; GDX013 exclusive closures recorded. Next reconcile B lab and knight knowledge exact suffix. No production/admission/native certification."
     }
   ]
 }
