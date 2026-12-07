@@ -1,0 +1,46 @@
+name: Validate A-0003 latest input integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-latest-input-integration]
+    paths:
+      - 'public/data/soldier-career-normalized-v1-direct.js'
+      - 'public/soldiers/modern/precomputed-research-seeds-v10.js'
+      - 'tools/test-parallel-XPZ-A-0003-latest-input-integration.mjs'
+      - '.github/workflows/validate-a-0003-latest-input-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-latest-input-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact original inputs and immutable successful route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/public/data/soldier-career-normalized-v1-direct.js?ref=1c81ceba9ffa68d7b9817526420e62490188fd66" > "$RUNNER_TEMP/old-direct.js"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/public/soldiers/modern/precomputed-research-seeds-v10.js?ref=1c81ceba9ffa68d7b9817526420e62490188fd66" > "$RUNNER_TEMP/old-seed.js"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16003883711/zip" > "$RUNNER_TEMP/pupil.zip"
+          echo "953b9e8d62a1c35995ddf94cabf12b8e598b789acfcd96a0e4bb4e5ebbd63371  $RUNNER_TEMP/pupil.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/pupil.zip" early-pupil.json > "$RUNNER_TEMP/pupil.json"
+      - name: Syntax and real producer identity gate
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          node --check tools/test-parallel-XPZ-A-0003-latest-input-integration.mjs
+          node tools/test-parallel-XPZ-A-0003-latest-input-integration.mjs "$RUNNER_TEMP/old-direct.js" "$RUNNER_TEMP/old-seed.js" "$RUNNER_TEMP/pupil.json" "$RUNNER_TEMP/latest-input.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-latest-input-integration
+          path: ${{ runner.temp }}/latest-input.json
+          if-no-files-found: warn

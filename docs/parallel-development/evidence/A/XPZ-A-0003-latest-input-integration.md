@@ -1,0 +1,7 @@
+# XPZ-A-0003 latest main input integration candidate
+
+Rev37; main d3483003c76219cd04467642ae5c112b07a0af6a; guard base 1c81ceba9ffa68d7b9817526420e62490188fd66; C ff263f5005162d98fee4b958568a782d747fbef6; B f70f62a1eee261be13edd4ed8304de4234dd7d20 adds separate Hyperwave witness (566/656 month22, not integrated). Use exact existing main direct blob 2140a395e8ddfae6d430045b84b185a51a78cc22 and seed blob ea427199777c68d207c7ae6fe3e471c39cfb94ab in new isolated branch; no source modification to these blobs, original candidate/guard branch retained.
+
+New gate checks source blobs, preserved historical attempts and checkpoint, 463 seed paths, actual producer loading and exact acquisitionVersion/stateKey expressions, live canonical 2110 and independent 2134 replay under refreshed guarded source, old signatures preserved, undo/reappend identity. Do not rewrite attempt signatures; a version change is not new research. CI pending until independently confirmed. No production, publication, admission or actual gameplay certification.
+
+Next: inspect actual CI artifact. If replay mismatch, keep previous candidates and isolate error rather than altering input or weakening gate. If verified, record both identity values and attempt preservation; review other difficulty/month variants and broader engine call paths with C, then integrate source-bound B/D new witnesses only.
