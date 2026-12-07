@@ -1,0 +1,51 @@
+// A-only forward session receipt regression. No production admission.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {loadRuntime} from '../public/db-runtime.js';
+import {prepareForwardData,newForwardSession,restoreForwardSession} from '../public/research-v2/forward/forward-core.js';
+import {bindOriginSources} from '../public/research-v2/forward/registered-routes.js';
+import {mapSpecimenClaimKey} from '../public/soldiers/modern/specimen-supply.js';
+const [input,out]=process.argv.slice(2);assert(input&&out);
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const blob=p=>{const b=fs.readFileSync(p);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
+const pins={'public/data/soldiers-modern-index.json':'270fd95ec03e1c8b64d6d538173afec6f86fb1ed','public/soldiers/modern/specimen-supply.js':'09d50354f298399314a1948975908f3ba3ba3820','public/soldiers/modern/origin-witness.js':'ec0c405197f3ecdf476c0b046d04297541a4ef43'};
+const report={schema:'XPZ_A_FORWARD_MAP_CLAIM_GUARD_V1',base:'c4336f17ceadb92a2c2464d1887e26abf41df3a4',sourceArtifact:16003883711,pins,checks:[],actualGameCertified:false,productionChanged:false,finalAdmission:false};
+const check=(label,fn)=>{fn();report.checks.push(label);console.log('PASS '+label)};
+const same=(s,before,route,n)=>{assert.equal(s.current(),before);assert.deepEqual(s.exportRoute(),route);assert.equal(s.actionCount(),n)};
+const deny=(s,step,pattern)=>{const before=s.current(),route=s.exportRoute(),n=s.actionCount(),result=s.append(step);assert.equal(result.ok,false);if(pattern)assert.match(result.reason,pattern);same(s,before,route,n)};
+const accept=(s,step)=>{const r=s.append(step);assert.equal(r.ok,true,r.reason)};
+const claim=(e,n=1)=>({type:'externalInputs',items:{[e.item]:n},functions:[],funds:0,assumption:true,reason:'conditional indexed test receipt',mapLootEvidence:e});
+try{
+ for(const [p,h] of Object.entries(pins))assert.equal(blob(p),h,p);
+ const path=(script='SCRIPT')=>({deployment:'MISSION',mission:'MISSION',script,race:'RACE',wave:1,executionOdds:100,firstMonth:0,lastMonth:null,monthWeights:[{month:0,weight:100},{month:1,weight:100}],raceWeights:[{month:0,weight:100}],researchPositive:[],researchNegative:[],itemPositive:[],itemNegative:[]});
+ const equip=(bounded=false)=>({placement:'deploymentItemSet',deployment:'MISSION',deploymentRow:1,count:1,itemLevels:[0,1,2,3,4],...(bounded?{oncePerCampaign:true}:{}),missionPaths:[path(),path('ALT')]});
+ const fixed={placement:'fixedOnBlock',terrain:'TERRAIN',block:'BLOCK',count:2,missionPaths:[path()]};
+ const data={meta:{source:{rules:{fixture:'test-only'}}},researchRules:{},transformations:[],profiles:[],itemSupply:{ITEM:{exists:true,mapLoot:{sources:[equip()]}},BOUNDED:{exists:true,mapLoot:{sources:[equip(true)]}},FIXED:{exists:true,mapLoot:{sources:[fixed]}}}};
+ const e=(item,extra={})=>({item,placement:'deploymentItemSet',deployment:'MISSION',deploymentRow:1,mission:'MISSION',script:'SCRIPT',race:'RACE',wave:1,month:0,...extra});
+ const a=claim(e('ITEM')), b=claim(e('BOUNDED',{oncePerCampaign:true})), f=claim({item:'FIXED',terrain:'TERRAIN',block:'BLOCK',deployment:'MISSION',mission:'MISSION',script:'SCRIPT',month:0},2);
+ const s=newForwardSession(data);
+ check('failed source does not reserve claim',()=>deny(s,claim(e('ITEM',{deploymentRow:2})),/출처/));
+ check('first valid receipt accepted',()=>{accept(s,a);assert.equal(s.current().items.ITEM,1)});
+ check('duplicate exact evidence rejected without mutation',()=>deny(s,a,/이미 회수/));
+ check('irrelevant terrain decoration cannot bypass key',()=>deny(s,claim(e('ITEM',{terrain:'OTHER',block:'OTHER'})),/이미 회수/));
+ check('separate legal receipt accepted',()=>{accept(s,b);assert.equal(s.current().items.BOUNDED,1);assert.equal(s.current().items.ITEM,1)});
+ check('bounded alternate script cannot bypass key',()=>deny(s,claim(e('BOUNDED',{oncePerCampaign:true,script:'ALT'})),/이미 회수/));
+ check('undo unrelated receipt retains first claim',()=>{s.undo();assert.equal(s.current().items.BOUNDED,undefined);deny(s,a,/이미 회수/);accept(s,b)});
+ check('undo own receipt permits valid resubmission',()=>{s.undo();s.undo();assert.equal(s.actionCount(),0);accept(s,a);assert.equal(s.current().items.ITEM,1)});
+ check('save/restore retains claim and route; duplicated saved route rejected',()=>{const route=JSON.parse(JSON.stringify(s.exportRoute())),restored=restoreForwardSession(data,route);assert.deepEqual(restored.current(),s.current());deny(restored,a,/이미 회수/);assert.throws(()=>restoreForwardSession(data,{...route,steps:[...route.steps,a]}),/이미 회수/);restored.undo();accept(restored,a)});
+ check('legacy fixed receipt and explicit placement share key',()=>{accept(s,f);assert.equal(s.current().items.FIXED,2);deny(s,{...f,mapLootEvidence:{...f.mapLootEvidence,placement:'fixedOnBlock'}},/이미 회수/);deny(s,f,/이미 회수/)});
+ check('mixed facility and map evidence rejected',()=>deny(s,{...b,facilityEvidence:{}},/혼합/));
+ const old=read(input);assert.equal(old.ok,true);assert.equal(old.fullReplay,true);assert.equal(old.actualGameCertified,false);
+ assert.equal(old.result.actions,2134);assert.equal(old.result.research,1427);assert.equal(old.result.month,30);assert.equal(old.difficulty,1);
+ const originalClaims=old.route.steps.filter(x=>x.type==='externalInputs'&&Object.hasOwn(x,'mapLootEvidence')).map(x=>mapSpecimenClaimKey(x.mapLootEvidence));
+ report.candidateClaims={total:originalClaims.length,distinct:new Set(originalClaims).size};
+ assert.equal(originalClaims.length,new Set(originalClaims).size,'existing candidate has repeated receipt keys; preserve and quarantine, do not silently rewrite');
+ const raw=read('public/data/soldiers-modern-index.json'),cat=read('public/data/soldier-source-catalog.json'),pack=read('public/research-v2/forward/registered-routes.json');
+ const bound=await bindOriginSources(prepareForwardData(raw,cat),cat,pack),missing=[];
+ globalThis.fetch=async u=>{const p=String(u).split('?')[0];if(!fs.existsSync(p)){missing.push(p);return new Response(null,{status:404});}return new Response(fs.readFileSync(p));};
+ const runtime={...prepareForwardData(await loadRuntime('public/data/soldiers-modern-index.json'),cat),originRows:bound.originRows};
+ check('immutable 2134-action candidate replays under new guard',()=>{const restored=restoreForwardSession(runtime,old.route),w=restored.current();assert.equal(restored.actionCount(),2134);assert.equal(w.researched.size,1427);assert.equal(w.month,30);assert.equal(w.difficulty,1);assert(!w.pendingFree);assert.deepEqual(restored.exportRoute(),old.route);assert.deepEqual(missing,[]);report.baseline={actions:restored.actionCount(),research:w.researched.size,month:w.month,difficulty:w.difficulty,pendingFree:false}});
+ report.ok=true;
+}catch(error){report.ok=false;report.error=String(error.stack??error);process.exitCode=1}
+finally{fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log('RESULT '+JSON.stringify(report))}

@@ -1,6 +1,7 @@
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261204-random-one';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1';
+import {mapSpecimenClaimKey} from '../../soldiers/modern/specimen-supply.js?v=20261201-map-condition-1';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261204-random-receipt';
@@ -81,7 +82,10 @@ export function forwardLabCandidates(index,w){
   return result;
 }
 export function newForwardSession(data,{contextual=false}={}){
-  const snapshots=[{world:foundationWorld(),step:null,trace:null}];
+  const snapshots=[{world:foundationWorld(),step:null,trace:null,mapClaimKey:null}];
+  // Only accepted steps own receipts. Rebuilding the session replays this set;
+  // undo releases exactly the popped receipt, not an earlier claim.
+  const mapClaims=new Set();
   const current=()=>snapshots.at(-1).world;
   function append(step){
     if(!step||!(allowed.has(step.type)||contextual&&contextTypes.has(step.type))||step.id==='STR_UNAVAILABLE'||step.research==='STR_UNAVAILABLE')
@@ -94,6 +98,12 @@ export function newForwardSession(data,{contextual=false}={}){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
+    const hasMapClaim=step.type==='externalInputs'&&Object.hasOwn(step,'mapLootEvidence');
+    if(hasMapClaim&&Object.hasOwn(step,'facilityEvidence'))
+      return {ok:false,reason:'지도 표본과 시설 증거를 같은 단계에 혼합할 수 없음'};
+    const mapClaimKey=hasMapClaim?mapSpecimenClaimKey(step.mapLootEvidence):null;
+    if(mapClaimKey!==null&&mapClaims.has(mapClaimKey))
+      return {ok:false,reason:'이미 회수한 지도 표본 증거: '+mapClaimKey};
     const contextualTransform=step.type==='transform'&&(step.flatRoll!=null||step.lifecycle!=null);
     const before=current(),result=step.type==='eventItem'?applyItemOnlyEvent(before,step,data):contextualTransform?applyContextualTransformStep(before,step,data):CAREER_CONTEXT_TYPES.has(step.type)
       ?applyConditionalCareerStep(before,step,data,{allowDefaultRanks:true})
@@ -102,10 +112,15 @@ export function newForwardSession(data,{contextual=false}={}){
     const after=result.world,trace={added:diff(after.researched,before.researched),
       removed:diff(before.researched,after.researched),closed:diff(after.disabled,before.disabled),
       reopened:diff(before.disabled,after.disabled),conditional:result.assumed===true,notes:result.notes||[]};
-    snapshots.push({world:after,step:structuredClone(step),trace,chronology:result.chronology||[]});
+    snapshots.push({world:after,step:structuredClone(step),trace,chronology:result.chronology||[],mapClaimKey});
+    if(mapClaimKey!==null)mapClaims.add(mapClaimKey);
     return {ok:true,trace};
   }
-  function undo(){if(snapshots.length>1)snapshots.pop();}
+  function undo(){
+    if(snapshots.length<=1)return;
+    const {mapClaimKey}=snapshots.pop();
+    if(mapClaimKey!==null)mapClaims.delete(mapClaimKey);
+  }
   function itemRewards(randomItem=null){return availableItemRewards(data,snapshots.slice(1),current(),randomItem);}
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),

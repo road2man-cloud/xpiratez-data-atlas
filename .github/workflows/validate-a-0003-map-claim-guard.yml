@@ -1,0 +1,43 @@
+name: Validate A-0003 map receipt guard (no publication)
+on:
+  push:
+    branches: [worker/a-0003-map-claim-guard]
+    paths:
+      - 'public/research-v2/forward/forward-core.js'
+      - 'tools/test-parallel-XPZ-A-0003-map-claim-guard.mjs'
+      - '.github/workflows/validate-a-0003-map-claim-guard.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: validate-a-0003-map-claim-guard
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore immutable successful candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16003883711/zip" > "$RUNNER_TEMP/pupil.zip"
+          echo "953b9e8d62a1c35995ddf94cabf12b8e598b789acfcd96a0e4bb4e5ebbd63371  $RUNNER_TEMP/pupil.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/pupil.zip" early-pupil.json > "$RUNNER_TEMP/pupil.json"
+      - name: Syntax checks
+        run: |
+          node --check public/research-v2/forward/forward-core.js
+          node --check tools/test-parallel-XPZ-A-0003-map-claim-guard.mjs
+      - name: Verify duplicate, undo, restore and legacy replay
+        run: node tools/test-parallel-XPZ-A-0003-map-claim-guard.mjs "$RUNNER_TEMP/pupil.json" "$RUNNER_TEMP/map-guard.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a-0003-map-claim-guard
+          path: ${{ runner.temp }}/map-guard.json
+          if-no-files-found: warn
