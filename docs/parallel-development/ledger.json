@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 43,
+  "revision": 44,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not duplicate active dual refresh CI 47793220936. Inspect completion and artifact digest, actual identities, B magical suffix acceptance, bounded Embrace recovery attempts and losses. Preserve original Reject/Embrace artifacts. C common guard proposal and B Doctor capture work remain separate; no production or final admission.",
+      "next": "Do not repeat successful CI 47793220936. Preserve refreshed dual artifact 16046913545 (Reject 2140/1430, Embrace 2052/1377). Share Embrace GDX_010 witness with B for source-bound Doctor capture; C common map guard remains separate. A next: inspect alternative unused eligible event scripts and exact monthly scheduling for GNOME and red keycard prerequisite ACADEMY_COM_KNOWHOW, using new Embrace prefix and preserving all active research. If a future month is necessary, isolate a separate candidate and verify actual source gates/receipt provenance; do not relax same-month repeat admission or rerun unchanged search. Prioritize Mars remaining SPACE_SURVIVAL_PREQ and KEYCARD_RED, coordinate D mandatory specimens. No production, final admission or actual gameplay certification.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1206,7 +1206,7 @@
         ]
       },
       "dualFrontierRefresh": {
-        "status": "ci_in_progress",
+        "status": "isolated_candidate_ci_success_partial_recovery",
         "branch": "worker/a-0003-dual-frontier-refresh",
         "base": "8971f1a10458b94e9051959b2dedd334c705f23f",
         "commit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
@@ -1226,7 +1226,80 @@
         "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-dual-frontier-refresh.md",
         "productionChanged": false,
         "actualGameCertified": false,
-        "finalAdmission": false
+        "finalAdmission": false,
+        "regression": {
+          "passed": 6,
+          "total": 6
+        },
+        "artifactId": 16046913545,
+        "artifactSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+        "artifactDigestIndependentlyVerified": true,
+        "acquisitionVersion": "6f4b65b88a498d27f451f66db480733adc68a23cb776253e876759689390d4a3",
+        "inputDelta": {
+          "triesOld": 11874,
+          "triesNew": 12030,
+          "targets": 935,
+          "cascade": 30,
+          "seedRows": 463,
+          "changedSeedRows": 0,
+          "seedPrefixIndexUnchanged": true,
+          "historicalSignatureMatches": 0
+        },
+        "canonical": {
+          "actions": 2110,
+          "research": 1416,
+          "stateKey": "77faba36590ffc71e1f9e74b764736ac5f15bcb9a304434e0d468324b46c5610",
+          "fullWorldUnchanged": true
+        },
+        "rejectExtended": {
+          "actions": 2140,
+          "research": 1430,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "stateKey": "f5b877e39ffcfeece389d5630d3f45e494f6061d643a69f38f3900c24278963e",
+          "hostageStock": 1,
+          "mapClaims": 20,
+          "distinctClaims": 20
+        },
+        "embraceExtended": {
+          "actions": 2052,
+          "research": 1377,
+          "month": 30,
+          "difficulty": 1,
+          "pendingFree": false,
+          "stateKey": "98ff32011e5c7241da10714fa594925be955c1b5e4d0718ce85002cb5070c2ea",
+          "hostageStock": 0,
+          "mapClaims": 17,
+          "distinctClaims": 17
+        },
+        "recoveredOldLosses": [
+          "ETHEREAL_ARMOR2",
+          "STR_ETHEREAL_COMMANDER",
+          "STR_KEYCARD_BLUE",
+          "STR_MARS_TUNNELS",
+          "STR_NEURAL_SCANNER",
+          "STR_SUBSPACE"
+        ],
+        "embraceLostActive": [],
+        "recovery": {
+          "acceptedTargets": [
+            "STR_DATA_DISK_B",
+            "STR_MARS_TUNNELS",
+            "STR_KEYCARD_BLUE"
+          ],
+          "blockedTargets": [
+            "STR_GNOME",
+            "STR_KEYCARD_RED"
+          ],
+          "blockedReason": "new same-month event script repeat; conservative admission policy, not proof of game impossibility",
+          "addedActions": 8
+        },
+        "bothFullReplays": true,
+        "mandatoryGoals": [
+          "STR_CYDONIA_OR_BUST",
+          "STR_BASIC_INTERCEPTOR"
+        ]
       }
     },
     {
@@ -1582,6 +1655,14 @@
       "sourceCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
       "evidenceRef": "47793220936 / 146540417274",
       "reason": "Exact new main data blobs integrated in isolated branch, 12030 historical tries observed; test and syntax verified, CI started. B deterministic magical supply and C common guard proposal acknowledged without repeating their work. Actual refreshed replay pending."
+    },
+    {
+      "event": "dual-frontier-refresh-partial-recovery-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+      "evidenceRef": "47793220936 / 146540417274 / artifact 16046913545",
+      "reason": "Actual CI 6/6 and independent digest verified. Exact latest main inputs, 12030 historical tries and 463 unchanged seed paths. Reject 2140/1430 and Embrace 2052/1377 independently replayed, +8 actions and six recovered topics without further research loss; GNOME and red keycard blocked by same-month script policy. Both mandatory goals preserved; original candidates retained, no production or admission."
     }
   ]
 }
