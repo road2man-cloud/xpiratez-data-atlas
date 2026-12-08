@@ -1,0 +1,240 @@
+{
+  "schema": "XPZ_C_REV54_FORWARD_FAST_BROWSER_V1",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "acb59a92c1832d812582809bc26e3828f00e67a0",
+  "fastNow": "970433441735c38380d637410493edee2e185b63",
+  "c": "84f82219343c4b230685dbef9e70ff18486da3fb",
+  "planBlob": "ba45859b50b0fb3424b7618e471faf17eb8b5071",
+  "token": "xpz-c-whole-candidate-54-2",
+  "staleBlob": "e82a28e422381fcd213f561e612c74b32512e6c2",
+  "currentBlob": "35830376189b02e0aa208da8e9d68ddef79483ef",
+  "comparison": {
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      "docs/parallel-development/evidence/A/forward-fast-20261208/NEXT-raw-tec-zan.md",
+      "docs/parallel-development/evidence/A/forward-fast-20261208/forward-raw-tec-zan-result.json",
+      "docs/parallel-development/evidence/A/forward-fast-20261208/test-forward-raw-tec-zan.mjs"
+    ]
+  },
+  "checks": [
+    "prior exact v2 module remains cached at unversioned URL",
+    "real forward page loads exact versioned v3 core and frontier, JS MIME, no unversioned fetch",
+    "three production importers resolve to same versioned core URL",
+    "one real-rule research step, undo, reappend match full scan in browser"
+  ],
+  "productionChanged": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "finalAdmission": false,
+  "browser": "158.0.4370.33",
+  "first": {
+    "summary": "원본 연구 4654개 · 현재 완료 0개 · 배제 0개 · 0단계 · 0개월차",
+    "count": "현재 모형의 연구실/무료지급 후보 3개 / 조건부 포함 1228개 · 검색 3개 · 직전 단계로 새로 열린 후보 0개",
+    "message": "2.1 연구 재생 원본 출처 해시 일치. 시작 상태는 연구 0개의 조건부 모형입니다."
+  },
+  "inbound": [
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "resolved": "http://127.0.0.1:6521/research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-2"
+    },
+    {
+      "from": "public/research-v2/forward/registered-routes.js",
+      "resolved": "http://127.0.0.1:6521/research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-2"
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "resolved": "http://127.0.0.1:6521/research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-2"
+    }
+  ],
+  "short": {
+    "id": "STR_JACKSTOWN_SCOUTING",
+    "actions": 1,
+    "pending": true,
+    "initial": {
+      "count": 1011,
+      "ready": 3,
+      "stats": {
+        "eligibleRules": 2614,
+        "lastGateChecks": 2614,
+        "totalGateChecks": 2614
+      }
+    },
+    "after": {
+      "count": 0,
+      "ready": 0,
+      "stats": {
+        "eligibleRules": 2614,
+        "lastGateChecks": 2614,
+        "totalGateChecks": 2614
+      }
+    },
+    "undone": {
+      "count": 1011,
+      "ready": 3,
+      "stats": {
+        "eligibleRules": 2614,
+        "lastGateChecks": 0,
+        "totalGateChecks": 2614
+      }
+    },
+    "replay": {
+      "count": 0,
+      "ready": 0,
+      "stats": {
+        "eligibleRules": 2614,
+        "lastGateChecks": 0,
+        "totalGateChecks": 2614
+      }
+    },
+    "trace": {
+      "added": [],
+      "removed": [],
+      "closed": [],
+      "reopened": [],
+      "conditional": true,
+      "notes": [
+        "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1"
+      ]
+    }
+  },
+  "ok": true,
+  "refsBefore": {
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "970433441735c38380d637410493edee2e185b63",
+    "refs/heads/worker/c-0001": "84f82219343c4b230685dbef9e70ff18486da3fb"
+  },
+  "refsAfter": {
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "84f82219343c4b230685dbef9e70ff18486da3fb"
+  },
+  "refsUnchanged": false,
+  "requests": [
+    {
+      "phase": "warm",
+      "p": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "",
+      "blob": "e82a28e422381fcd213f561e612c74b32512e6c2",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/index.html",
+      "query": "",
+      "blob": "5cc2cd1682b893ce8e9c7f8128ab534ea574a5cd",
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-app.js",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "blob": "0424b5dce757a943eebe3c88bc92917cb23b3899",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/db-runtime.js",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "blob": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "blob": "12c5037078432770f90e28d863ec1ef5a26a4f9f",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "blob": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "mime": "text/javascript; charset=utf-8"
+    }
+  ],
+  "cdpResponses": [
+    {
+      "phase": "warm",
+      "path": "/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "",
+      "mime": "text/javascript",
+      "status": 200,
+      "fromDiskCache": false,
+      "servedFromCache": false
+    },
+    {
+      "phase": "stale-control",
+      "path": "/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "",
+      "mime": "text/javascript",
+      "status": 200,
+      "fromDiskCache": false,
+      "servedFromCache": true
+    },
+    {
+      "phase": "proposal",
+      "path": "/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "mime": "text/javascript",
+      "status": 200,
+      "fromDiskCache": false,
+      "servedFromCache": false
+    },
+    {
+      "phase": "proposal",
+      "path": "/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "?v=xpz-c-whole-candidate-54-2",
+      "mime": "text/javascript",
+      "status": 200,
+      "fromDiskCache": false,
+      "servedFromCache": false
+    }
+  ],
+  "requestCount": 45,
+  "objectsVerified": 44,
+  "rolloutAssetsVerified": 13,
+  "notFound": [
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "serverErrors": [],
+  "capture": "Structured copy of actual tool stdout RESULT JSON; no repeated successful browser trial. App uses JSON fallback when deployment-only catalog gzip is absent.",
+  "postRunComparison": {
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "filename": "docs/parallel-development/evidence/A/forward-fast-20261208/NEXT-zan-gates.md",
+        "sha": "cb149a6113eea2ae21b59fbab42927d3d1cab0d3",
+        "status": "added"
+      },
+      {
+        "filename": "docs/parallel-development/evidence/A/forward-fast-20261208/forward-zan-gates-result.json",
+        "sha": "2af5f5d686b679db51bec71b559114b4940edeb0",
+        "status": "added"
+      },
+      {
+        "filename": "docs/parallel-development/evidence/A/forward-fast-20261208/test-forward-zan-gates.mjs",
+        "sha": "d9c50a8a56e992297681d132694d6391b7205641",
+        "status": "added"
+      }
+    ],
+    "productionDelta": false
+  },
+  "firstAttempt": {
+    "status": "fixture setup failed before browser launch",
+    "cause": "virtual patch input omitted original forward-core.js read pin",
+    "resolution": "provide pinned old core bytes for patch script only; candidate rollout remains v3"
+  }
+}
