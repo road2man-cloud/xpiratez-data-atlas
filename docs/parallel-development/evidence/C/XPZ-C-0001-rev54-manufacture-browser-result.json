@@ -1,0 +1,819 @@
+{
+  "schema": "XPZ_C_REV54_LEGACY_MANUFACTURE_BROWSER_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "fe12e61a44e11f8bb7e246308e29e68901c624db",
+  "planBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "token": "xpz-c-residence-hardened-53-1",
+  "recipe": {
+    "id": "STR_BARBARIAN_ARMOR",
+    "name": "야만인 갑옷",
+    "english": "Barbarian Armor",
+    "role": "production",
+    "roleKo": "일반 생산",
+    "time": 200,
+    "cost": 0,
+    "space": 0,
+    "directRequires": [
+      "STR_SURVIVAL"
+    ],
+    "requiresBaseFunc": [
+      "SHOP"
+    ],
+    "requiredItems": [
+      {
+        "id": "STR_SCRAP_METAL",
+        "qty": 2
+      },
+      {
+        "id": "STR_MUTANT_MEAT",
+        "qty": 1
+      }
+    ],
+    "sourceFiles": [
+      "Piratez.rul"
+    ],
+    "outcomeScope": "production outcome tied to the source recipe; no game-time success probability"
+  },
+  "sourceVersion": "v.o1.1.1",
+  "sourceMetadataSha256": "b2f262211bc83e1d78e0cd4431b50736935881cb399eb0d083f147ee22521c14",
+  "stock": {
+    "STR_SCRAP_METAL": 2,
+    "STR_MUTANT_MEAT": 1
+  },
+  "names": {
+    "STR_SCRAP_METAL": "고철",
+    "STR_MUTANT_MEAT": "돌연변이 고기"
+  },
+  "checks": [
+    "old actual legacy manufacture UI verifies both stock quantities and no target manufacture",
+    "new actual UI, full detail and negative cases exactly equal baseline",
+    "new URLs for all loaded affected modules, exact response hashes, unaffected resources reused from cache",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "detailDigest": "ee3ec45bdb6323fd91c41d6fd22b1e39cbe5297b3c6cc4878672a5d9896b6214",
+      "detail": {
+        "status": "conditional-replayed",
+        "external": "no-external-item-injection",
+        "acquisition": "no-external-item-injection",
+        "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)제조 연구와 명시 재료를 동일 원장에서 검사합니다. 목표 제조식의 실행·재료 소비·시설·자금은 별도이며, 실물 확보 가정은 실제 입수 인증이 아닙니다.제조식 동시 활성 연구 요구 · 생존 · 연구·명시 재료 충족 (조건부 재생) · 행동 #1–12목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)연구 완료 순서기록된 완료 18회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.19/19개 완료·상태 항목 · 12/12개 행동 · 기록된 완료 18회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 (STR_CYBERDISC_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #3 · 자동 연구 완료 · 우주 신의 물건 (STR_ETHEREAL_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #4 · 자동 연구 완료 · 합성근육 (STR_MUTON_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #5 · 자동 연구 완료 · 스마트 장치 (STR_SECTOID_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #7 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거완료 #8 · 연구 완료 · 회의 소집 (STR_WAT_DO)행동 #3 근거완료 #9 · 연결 연구 완료 · 해적이다 우리는 (STR_PIRATE_LIFE) ← 회의 소집행동 #3 근거완료 #10 · 연구 완료 · 해적 스타일 (STR_PIRATE_STYLE)행동 #4 근거완료 #11 · 자동 연구 완료 · 선원 제복 (STR_SAILOR_UNIFORM) ← 해적 스타일 · 조건부행동 #4 근거완료 #12 · 연구 완료 · 우리의 문화 (STR_KULTUR)행동 #5 근거완료 #13 · 자동 연구 완료 · 해적 (STR_CLOTHING_UC) ← 우리의 문화 · 조건부행동 #5 근거완료 #14 · 자동 연구 완료 · 전투 깃발 (STR_PIRATE_FLAG) ← 우리의 문화 · 조건부행동 #5 근거완료 #15 · 연구 완료 · 생존 (STR_SURVIVAL)행동 #6 근거완료 #16 · 자동 연구 완료 · 응급치료 키트 (STR_FIRST_AID_KIT) ← 생존 · 조건부행동 #6 근거완료 #17 · 자동 연구 완료 · 생존(연관) (STR_SURVIVAL_ZZZ) ← 생존 · 조건부행동 #6 근거완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 (STR_UK) ← 국가: 아이언 부족행동 #11 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #9 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #10 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #11 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #12 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #13 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #14 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #15 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #16 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 생존기록 완료 #17 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 생존 · 생존(연관)처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_MUTANT_MEAT행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_MUTANT_MEAT ×1 · 기본 구매가 합계 2000실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_SCRAP_METAL행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_SCRAP_METAL ×1 · 기본 구매가 합계 250실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부기록 완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 · STR_UK ← 국가: 아이언 부족행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 아이언 부족처리 근거 및 조건 (2)기지 국가 보유 상태 미확인: STR_UK이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부처리 근거 및 조건 (2)원천 STR_START_COUNTRY_UK_EVENT의 색인된 아이템 보상: STR_SCRAP_METAL ×50, STR_NECROPLANE_PARTS ×30, STR_JUNK_PILE ×8, STR_CHEMICALS ×50보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함제조 1회분 · 연구 및 명시 재료 동시 보유 조건부 재생 성공",
+        "ledger": [
+          {
+            "title": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부",
+            "text": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1"
+          },
+          {
+            "title": "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부",
+            "text": "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          },
+          {
+            "title": "행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO",
+            "text": "행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #9 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE"
+          },
+          {
+            "title": "행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부",
+            "text": "행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #10 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #11 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE"
+          },
+          {
+            "title": "행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부",
+            "text": "행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #12 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #13 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #14 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR"
+          },
+          {
+            "title": "행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부",
+            "text": "행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #15 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #16 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 생존기록 완료 #17 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 생존 · 생존(연관)처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL"
+          },
+          {
+            "title": "행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부",
+            "text": "행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_MUTANT_MEAT"
+          },
+          {
+            "title": "행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부",
+            "text": "행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_MUTANT_MEAT ×1 · 기본 구매가 합계 2000실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+          },
+          {
+            "title": "행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부",
+            "text": "행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_SCRAP_METAL"
+          },
+          {
+            "title": "행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부",
+            "text": "행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_SCRAP_METAL ×1 · 기본 구매가 합계 250실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+          },
+          {
+            "title": "행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부",
+            "text": "행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부기록 완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 · STR_UK ← 국가: 아이언 부족행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 아이언 부족처리 근거 및 조건 (2)기지 국가 보유 상태 미확인: STR_UK이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+          },
+          {
+            "title": "행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부",
+            "text": "행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부처리 근거 및 조건 (2)원천 STR_START_COUNTRY_UK_EVENT의 색인된 아이템 보상: STR_SCRAP_METAL ×50, STR_NECROPLANE_PARTS ×30, STR_JUNK_PILE ×8, STR_CHEMICALS ×50보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+          }
+        ],
+        "milestones": [
+          {
+            "status": "ready",
+            "acquisition": "no-external-item-injection",
+            "text": "제조식 동시 활성 연구 요구 · 생존 · 연구·명시 재료 충족 (조건부 재생) · 행동 #1–12목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)",
+            "paragraphs": [
+              "목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)"
+            ]
+          }
+        ],
+        "dossier": "기술개발도 열람주제: 야만인 갑옷제조요구되는 연구:생존Survival · STR_SURVIVAL요구되는 재료:고철Scrap Metal · STR_SCRAP_METAL 돌연변이 고기Mutant Meat · STR_MUTANT_MEAT유닛 당 비용:0작업 시간:200 기술자-시간생산된 물품:야만인 갑옷Barbarian Armor · STR_BARBARIAN_ARMOR ×1랜덤 산출:0개 후보요구 시설 기능:아무 작업실Barbarian Armor · STR_BARBARIAN_ARMOR",
+        "links": [
+          {
+            "href": "../research/#research=STR_SURVIVAL",
+            "text": "생존Survival · STR_SURVIVAL"
+          },
+          {
+            "href": "../items/#item=STR_SCRAP_METAL",
+            "text": "고철Scrap Metal · STR_SCRAP_METAL"
+          },
+          {
+            "href": "../items/#item=STR_MUTANT_MEAT",
+            "text": "돌연변이 고기Mutant Meat · STR_MUTANT_MEAT"
+          },
+          {
+            "href": "../items/#item=STR_BARBARIAN_ARMOR",
+            "text": "야만인 갑옷Barbarian Armor · STR_BARBARIAN_ARMOR"
+          }
+        ],
+        "notice": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 제조 실행 미포함 · 제조 1회분 명시 재료의 동시 보유를 검사합니다. 제조 실행·소비·시설·자금은 별도입니다.",
+        "heading": "제조 연구·재료 동시 확보까지 시간순 경로",
+        "negative": {
+          "mismatchedResearch": {
+            "status": "unresolved",
+            "text": "미해결 경로: 제조식 직접 요구 연구와 구버전 원본 불일치",
+            "actions": 0
+          },
+          "stock": {
+            "STR_SCRAP_METAL": 2,
+            "STR_MUTANT_MEAT": 1
+          },
+          "zeroQty": {
+            "rejected": true,
+            "reason": "제조 재료 ID 또는 수량 미확인: STR_SCRAP_METAL"
+          },
+          "unknownId": {
+            "rejected": true,
+            "reason": "제조 재료 ID 또는 수량 미확인: STR_C_TEST_UNKNOWN"
+          },
+          "fractionalQty": {
+            "rejected": true,
+            "reason": "requiredItems 형식 또는 수량 미지원 · 제조 재료 미해결"
+          }
+        }
+      },
+      "affected": [
+        {
+          "p": "public/manufacture/app.js",
+          "query": "?v=20261201-shared-manufacture-stock-1",
+          "transferSize": 19500
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=20261201-shared-manufacture-stock-1",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 281770
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10640
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "cachedUnaffected": [],
+      "otherVersionResources": []
+    },
+    {
+      "phase": "proposal",
+      "detailDigest": "ee3ec45bdb6323fd91c41d6fd22b1e39cbe5297b3c6cc4878672a5d9896b6214",
+      "detail": {
+        "status": "conditional-replayed",
+        "external": "no-external-item-injection",
+        "acquisition": "no-external-item-injection",
+        "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)제조 연구와 명시 재료를 동일 원장에서 검사합니다. 목표 제조식의 실행·재료 소비·시설·자금은 별도이며, 실물 확보 가정은 실제 입수 인증이 아닙니다.제조식 동시 활성 연구 요구 · 생존 · 연구·명시 재료 충족 (조건부 재생) · 행동 #1–12목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)연구 완료 순서기록된 완료 18회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.19/19개 완료·상태 항목 · 12/12개 행동 · 기록된 완료 18회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 (STR_CYBERDISC_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #3 · 자동 연구 완료 · 우주 신의 물건 (STR_ETHEREAL_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #4 · 자동 연구 완료 · 합성근육 (STR_MUTON_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #5 · 자동 연구 완료 · 스마트 장치 (STR_SECTOID_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #7 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거완료 #8 · 연구 완료 · 회의 소집 (STR_WAT_DO)행동 #3 근거완료 #9 · 연결 연구 완료 · 해적이다 우리는 (STR_PIRATE_LIFE) ← 회의 소집행동 #3 근거완료 #10 · 연구 완료 · 해적 스타일 (STR_PIRATE_STYLE)행동 #4 근거완료 #11 · 자동 연구 완료 · 선원 제복 (STR_SAILOR_UNIFORM) ← 해적 스타일 · 조건부행동 #4 근거완료 #12 · 연구 완료 · 우리의 문화 (STR_KULTUR)행동 #5 근거완료 #13 · 자동 연구 완료 · 해적 (STR_CLOTHING_UC) ← 우리의 문화 · 조건부행동 #5 근거완료 #14 · 자동 연구 완료 · 전투 깃발 (STR_PIRATE_FLAG) ← 우리의 문화 · 조건부행동 #5 근거완료 #15 · 연구 완료 · 생존 (STR_SURVIVAL)행동 #6 근거완료 #16 · 자동 연구 완료 · 응급치료 키트 (STR_FIRST_AID_KIT) ← 생존 · 조건부행동 #6 근거완료 #17 · 자동 연구 완료 · 생존(연관) (STR_SURVIVAL_ZZZ) ← 생존 · 조건부행동 #6 근거완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 (STR_UK) ← 국가: 아이언 부족행동 #11 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #9 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #10 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #11 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #12 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #13 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #14 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #15 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #16 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 생존기록 완료 #17 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 생존 · 생존(연관)처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_MUTANT_MEAT행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_MUTANT_MEAT ×1 · 기본 구매가 합계 2000실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_SCRAP_METAL행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_SCRAP_METAL ×1 · 기본 구매가 합계 250실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부기록 완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 · STR_UK ← 국가: 아이언 부족행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 아이언 부족처리 근거 및 조건 (2)기지 국가 보유 상태 미확인: STR_UK이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부처리 근거 및 조건 (2)원천 STR_START_COUNTRY_UK_EVENT의 색인된 아이템 보상: STR_SCRAP_METAL ×50, STR_NECROPLANE_PARTS ×30, STR_JUNK_PILE ×8, STR_CHEMICALS ×50보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함제조 1회분 · 연구 및 명시 재료 동시 보유 조건부 재생 성공",
+        "ledger": [
+          {
+            "title": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부",
+            "text": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1"
+          },
+          {
+            "title": "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부",
+            "text": "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          },
+          {
+            "title": "행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO",
+            "text": "행동 #3 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #9 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE"
+          },
+          {
+            "title": "행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부",
+            "text": "행동 #4 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #10 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #11 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE"
+          },
+          {
+            "title": "행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부",
+            "text": "행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #12 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #13 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #14 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR"
+          },
+          {
+            "title": "행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부",
+            "text": "행동 #6 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #15 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #16 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 생존기록 완료 #17 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 생존 · 생존(연관)처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_SURVIVAL조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL"
+          },
+          {
+            "title": "행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부",
+            "text": "행동 #7 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_MUTANT_MEAT"
+          },
+          {
+            "title": "행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부",
+            "text": "행동 #8 · 조건부 상점 구매 · 돌연변이 고기 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_MUTANT_MEAT ×1 · 기본 구매가 합계 2000실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+          },
+          {
+            "title": "행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부",
+            "text": "행동 #9 · 필요 실물·기지 기능 외부 확보 가정 ·  · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 표본 구매의 논리적 자금 조건: STR_SCRAP_METAL"
+          },
+          {
+            "title": "행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부",
+            "text": "행동 #10 · 조건부 상점 구매 · 고철 ×1 · 조건부처리 근거 및 조건 (2)색인 구매 조건 충족: STR_SCRAP_METAL ×1 · 기본 구매가 합계 250실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+          },
+          {
+            "title": "행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부",
+            "text": "행동 #11 · 이벤트 지급 가정 · 아이언 부족 · STR_UK · 조건부기록 완료 #18 · 이벤트 지급 연구 완료 · 아이언 부족 · STR_UK ← 국가: 아이언 부족행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 아이언 부족처리 근거 및 조건 (2)기지 국가 보유 상태 미확인: STR_UK이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음"
+          },
+          {
+            "title": "행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부",
+            "text": "행동 #12 · 아이템 보상 · 국가: 아이언 부족 · 조건부처리 근거 및 조건 (2)원천 STR_START_COUNTRY_UK_EVENT의 색인된 아이템 보상: STR_SCRAP_METAL ×50, STR_NECROPLANE_PARTS ×30, STR_JUNK_PILE ×8, STR_CHEMICALS ×50보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+          }
+        ],
+        "milestones": [
+          {
+            "status": "ready",
+            "acquisition": "no-external-item-injection",
+            "text": "제조식 동시 활성 연구 요구 · 생존 · 연구·명시 재료 충족 (조건부 재생) · 행동 #1–12목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)",
+            "paragraphs": [
+              "목표 시점 필요 실물: 돌연변이 고기 ×1 / 고철 ×2 · 동시 보유 조건 충족 (목표 제조·소비 미실행)"
+            ]
+          }
+        ],
+        "dossier": "기술개발도 열람주제: 야만인 갑옷제조요구되는 연구:생존Survival · STR_SURVIVAL요구되는 재료:고철Scrap Metal · STR_SCRAP_METAL 돌연변이 고기Mutant Meat · STR_MUTANT_MEAT유닛 당 비용:0작업 시간:200 기술자-시간생산된 물품:야만인 갑옷Barbarian Armor · STR_BARBARIAN_ARMOR ×1랜덤 산출:0개 후보요구 시설 기능:아무 작업실Barbarian Armor · STR_BARBARIAN_ARMOR",
+        "links": [
+          {
+            "href": "../research/#research=STR_SURVIVAL",
+            "text": "생존Survival · STR_SURVIVAL"
+          },
+          {
+            "href": "../items/#item=STR_SCRAP_METAL",
+            "text": "고철Scrap Metal · STR_SCRAP_METAL"
+          },
+          {
+            "href": "../items/#item=STR_MUTANT_MEAT",
+            "text": "돌연변이 고기Mutant Meat · STR_MUTANT_MEAT"
+          },
+          {
+            "href": "../items/#item=STR_BARBARIAN_ARMOR",
+            "text": "야만인 갑옷Barbarian Armor · STR_BARBARIAN_ARMOR"
+          }
+        ],
+        "notice": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 제조 실행 미포함 · 제조 1회분 명시 재료의 동시 보유를 검사합니다. 제조 실행·소비·시설·자금은 별도입니다.",
+        "heading": "제조 연구·재료 동시 확보까지 시간순 경로",
+        "negative": {
+          "mismatchedResearch": {
+            "status": "unresolved",
+            "text": "미해결 경로: 제조식 직접 요구 연구와 구버전 원본 불일치",
+            "actions": 0
+          },
+          "stock": {
+            "STR_SCRAP_METAL": 2,
+            "STR_MUTANT_MEAT": 1
+          },
+          "zeroQty": {
+            "rejected": true,
+            "reason": "제조 재료 ID 또는 수량 미확인: STR_SCRAP_METAL"
+          },
+          "unknownId": {
+            "rejected": true,
+            "reason": "제조 재료 ID 또는 수량 미확인: STR_C_TEST_UNKNOWN"
+          },
+          "fractionalQty": {
+            "rejected": true,
+            "reason": "requiredItems 형식 또는 수량 미지원 · 제조 재료 미해결"
+          }
+        }
+      },
+      "affected": [
+        {
+          "p": "public/manufacture/app.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 19494
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 281803
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 10655
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11413
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 34597
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9434
+        }
+      ],
+      "cachedUnaffected": [
+        {
+          "p": "public/manufacture/styles.css",
+          "query": "?v=20261017-game-list-v2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.css",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.js",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.js",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-runtime.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/play-guide/manufacture.teasers.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-chunks/0.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-editorial-chunks/0.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/facilities/legacy-acquisition-tech.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/acquisition-index.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-index.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "?v=20261201-shared-manufacture-stock-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/data/manifest.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-free-order-0-7.json",
+          "query": "?v=20261130-free-order-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-free-order-8-f.json",
+          "query": "?v=20261130-free-order-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/0.json.gz",
+          "query": "?v=99088ceebf422e93",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/1.json.gz",
+          "query": "?v=f4d64016786d6bb7",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/2.json.gz",
+          "query": "?v=e2dd8fc208f7abd6",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/3.json.gz",
+          "query": "?v=85ab10dea6a2c63f",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/4.json.gz",
+          "query": "?v=0bc34fddf6de1d0f",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/5.json.gz",
+          "query": "?v=d7537236376076ea",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/6.json.gz",
+          "query": "?v=3e0eecfc92df3155",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/7.json.gz",
+          "query": "?v=ed560ee207fd803b",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/8.json.gz",
+          "query": "?v=68ce132f00a47d51",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/9.json.gz",
+          "query": "?v=2275375332b3e77f",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/a.json.gz",
+          "query": "?v=d3fc8b78b6812e9b",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/b.json.gz",
+          "query": "?v=e7800e3b642a9992",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/c.json.gz",
+          "query": "?v=33da619eb2917092",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/d.json.gz",
+          "query": "?v=fa38278eb6ad5318",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/e.json.gz",
+          "query": "?v=242038c56ff082f9",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/event-chunks/f.json.gz",
+          "query": "?v=48059a2c85ae73e1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-index.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "otherVersionResources": []
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 79,
+  "verifiedAssets": 104,
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/items/data/manifest.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items/data/manifest.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "relevantRequests": [
+    {
+      "phase": "old",
+      "p": "public/manufacture/index.html",
+      "query": "",
+      "blob": "9cb231014b271d2ed66ec5e2740d66039721478e"
+    },
+    {
+      "phase": "old",
+      "p": "public/manufacture/app.js",
+      "query": "?v=20261201-shared-manufacture-stock-1",
+      "blob": "91542378d6dd6e301fe732c84f3b8e95e8063363"
+    },
+    {
+      "phase": "old",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=20261201-shared-manufacture-stock-1",
+      "blob": "013ac0e3d0c2fa31cd998f1c7ec689e5a26d1f5e"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261204-logical-funding",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=20261130-context-transform-1",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261201-map-condition-1",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261130-event-timeline-5",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/manufacture/index.html",
+      "query": "",
+      "blob": "963872f0d78a5b5cd18950ada410cbc1d0c64557"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/manufacture/app.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "8781934d086762902b1e1d55cb878c98bb9bb5bd"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "09833b29ffef1261dc196503cf6fc77cd0c0a9ad"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "d27ae3c17daf57cd38a681e13780e74b048d0357"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "6a952f67d09e886340377a5d7703e0b6539b5c88"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "01b895411bd7bf0a25d13cc87c383e00b85b6417"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "089ddec9f48519683aa55785507458805232fb18"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "f3db929dfcc72818d1f372bb4e9aa120f1ace0f0"
+    }
+  ]
+}
