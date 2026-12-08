@@ -1,0 +1,58 @@
+{
+  "schema": "XPZ_A_FORWARD_FULL_ROUTE_PARITY_V2",
+  "sourceArtifact": 16080087626,
+  "sourceCommit": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "actions": 2146,
+  "research": 1429,
+  "month": 34,
+  "claims": 24,
+  "worldDigest": "6138813277b573fc42bd25058bdff5dd6fe3f13706bb7f8e45dadb2cf921bc44",
+  "parity": 2149,
+  "fullGateChecks": 4799304,
+  "fastGateChecks": 14627,
+  "fullMs": 22260.339499999835,
+  "fastMs": 23827.631599999637,
+  "speedup": 0.9342237564223619,
+  "elapsedMs": 84774.02769999999,
+  "readyCounts": [
+    {
+      "step": 0,
+      "candidates": 1011,
+      "ready": 3
+    },
+    {
+      "step": 500,
+      "candidates": 0,
+      "ready": 0
+    },
+    {
+      "step": 1000,
+      "candidates": 950,
+      "ready": 67
+    },
+    {
+      "step": 1500,
+      "candidates": 931,
+      "ready": 75
+    },
+    {
+      "step": 2000,
+      "candidates": 925,
+      "ready": 117
+    },
+    {
+      "step": 2146,
+      "candidates": 930,
+      "ready": 128
+    },
+    {
+      "step": 2146,
+      "candidates": 930,
+      "ready": 128
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "performanceGate": "FAIL: full candidate structuredClone overhead; keep v2 as evidence only"
+}

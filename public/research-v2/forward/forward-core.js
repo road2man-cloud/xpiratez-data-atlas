@@ -1,3 +1,4 @@
+import {createLabFrontier} from './incremental-lab-frontier.mjs';
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261204-random-one';
 // Forward explorer: use the same chronological replay as the soldier atlas.
 import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1';
@@ -65,22 +66,38 @@ export function forwardGrantCandidates(index,w,{researchId=null,includeMissions=
   return result;
 }
 // Shared with target-route acquisition; no second lab eligibility model.
+function evaluateLabCandidate(index,w,id){
+  const {rules,unlockers}=index,r=rules[id];
+  const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
+  if(gate.reasons.length)return null;
+  const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
+  return {id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
+    missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
+    ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
+    step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}};
+}
+// Full scan remains available for differential diagnostics.
+export function forwardLabCandidatesFull(index,w){
+  if(w.pendingFree)return [];
+  return Object.keys(index.rules).filter(id=>id!=='STR_UNAVAILABLE'&&index.rules[id].cost>0).map(id=>evaluateLabCandidate(index,w,id)).filter(Boolean);
+}
+// The lab candidate schema is JSON-like with these known nested fields.
+function copyLabCandidate(c){
+  const deps=c.dependencies.slice(),e=c.eligibility,sources=c.sources.slice();
+  return {...c,sources,dependencies:deps,
+    missing:{items:{...c.missing.items},functions:c.missing.functions.slice()},
+    eligibility:{...e,dependencies:deps,unlockSources:sources,requires:e.requires.slice()},
+    ...(c.conditions?{conditions:c.conditions.slice()}:{}),step:{...c.step}};
+}
+const labFrontiers=new WeakMap();
 export function forwardLabCandidates(index,w){
   if(w.pendingFree)return [];
-  const {rules,unlockers}=index;
-  const result=[];
-  for(const [id,r] of Object.entries(rules)){
-    if(id==='STR_UNAVAILABLE'||!(r.cost>0))continue;
-    const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
-    if(gate.reasons.length)continue;
-    const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
-    result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
-      missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
-      ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
-      step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
-  }
-  return result;
+  let frontier=labFrontiers.get(index);
+  if(!frontier){frontier=createLabFrontier(index,evaluateLabCandidate,copyLabCandidate);labFrontiers.set(index,frontier);}
+  return frontier.update(w);
 }
+export function invalidateForwardLabCandidates(index){labFrontiers.delete(index);}
+export function forwardLabCandidateStats(index){return labFrontiers.get(index)?.stats()??null;}
 export function newForwardSession(data,{contextual=false}={}){
   const snapshots=[{world:foundationWorld(),step:null,trace:null,mapClaimKey:null}];
   // Only accepted steps own receipts. Rebuilding the session replays this set;
