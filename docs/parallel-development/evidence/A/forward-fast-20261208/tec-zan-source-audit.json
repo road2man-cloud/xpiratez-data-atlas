@@ -1,0 +1,738 @@
+{
+  "schema": "XPZ_A_TEC_ZAN_SOURCE_AUDIT_V1",
+  "priorReportSha256": "66049c6f1952f1360778d67ca7b9b2e46a3717d10930c8da4c3e4bd14e0462c0",
+  "sourceCommit": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "sourceBlobs": {
+    "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "public/data/items-v2-index.json": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+    "public/data/manufacture-v2-index.json": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984",
+    "public/data/enemy-force-support.json.gz": "08b448738653706fddae484453c74b4bf443cca2"
+  },
+  "graph": [
+    {
+      "id": "STR_GDX_066",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_064",
+          "STR_DOCTOR_X_A40",
+          "STR_EMANCIPATION",
+          "STR_HONOR"
+        ],
+        "disables": [
+          "STR_GDX_065",
+          "STR_GDX_067",
+          "STR_TEC_081"
+        ],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_066",
+        "requiresBaseFunc": [],
+        "cost": 3
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_081",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_TEC_080"
+        ],
+        "disables": [
+          "STR_TEC_082",
+          "STR_TEC_046",
+          "STR_GDX_066",
+          "STR_WIZ_181"
+        ],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_081",
+        "requiresBaseFunc": [],
+        "cost": 1
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_100X",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_TEC_081",
+          "STR_TEC_100"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_100X",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_172",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_172",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [
+        {
+          "source": "STR_SOCIALIZING",
+          "kind": "protected",
+          "guard": "STR_TEC_100X"
+        }
+      ],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_173",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_MISSION_SEA_DREAM_TOWER_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_173",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [
+        {
+          "source": "STR_SOCIALIZING",
+          "kind": "protected",
+          "guard": "STR_TEC_100X"
+        }
+      ],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_174",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_174",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [
+        {
+          "source": "STR_SOCIALIZING",
+          "kind": "protected",
+          "guard": "STR_TEC_100X"
+        }
+      ],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_176_PREQ",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_TEC_172",
+          "STR_TEC_173",
+          "STR_TEC_174"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_176_PREQ",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_176",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_176",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "inbound": [],
+      "events": [
+        {
+          "event": "STR_TEC_176",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_TEC_176"
+          ],
+          "scripts": [
+            {
+              "script": "STR_TEC_176",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_TEC_176_PREQ"
+              ],
+              "researchNegative": [
+                "STR_TEC_176"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_178",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_TEC_176"
+        ],
+        "disables": [
+          "STR_TEC_169",
+          "STR_TEC_179"
+        ],
+        "reenables": [],
+        "unlocks": [
+          "STR_TEC_182_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_178",
+        "requiresBaseFunc": [],
+        "cost": 1
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_GDX_018",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_011",
+          "STR_TEC_168"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_GDXCAR_EX_PREQ"
+        ],
+        "lookup": "STR_GDX_053",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_018",
+        "requiresBaseFunc": [],
+        "cost": 1
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    },
+    {
+      "id": "STR_TEC_168",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_TEC_172"
+        ],
+        "disables": [
+          "STR_TEC_169",
+          "STR_GDX_012",
+          "STR_GDX_013",
+          "STR_GDX_014",
+          "STR_GDX_015",
+          "STR_GDX_016",
+          "STR_GDX_017"
+        ],
+        "reenables": [],
+        "unlocks": [
+          "STR_TEC_180_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_TEC_168",
+        "requiresBaseFunc": [],
+        "cost": 1
+      },
+      "inbound": [],
+      "events": [],
+      "missions": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "STR_TEC_001",
+      "item": {
+        "id": "STR_TEC_001",
+        "koName": "어둠기술 방해기",
+        "enName": "Shadowtech Disruptor",
+        "sourceFiles": [
+          "Piratez.rul"
+        ],
+        "fields": {
+          "categories": [
+            "STR_BAT_CAT_ARTIFACT"
+          ],
+          "size": 0.1,
+          "weight": 8,
+          "costSell": 225000,
+          "armor": 35,
+          "costThrow": {
+            "energy": 6,
+            "time": 40
+          },
+          "supportedInventorySections": [
+            "STR_RIGHT_HAND",
+            "STR_LEFT_HAND",
+            "STR_BELT",
+            "STR_RIGHT_LEG",
+            "STR_LEFT_LEG",
+            "STR_RIGHT_SHOULDER",
+            "STR_LEFT_SHOULDER",
+            "STR_BACK_PACK",
+            "STR_QD_SLOT"
+          ],
+          "invWidth": 2
+        }
+      },
+      "supply": null,
+      "manufacture": [],
+      "supportMatches": []
+    },
+    {
+      "id": "STR_ZAN_01",
+      "item": {
+        "id": "STR_ZAN_01",
+        "koName": "잔더의 자료",
+        "enName": "Zander's Database",
+        "sourceFiles": [
+          "Piratez.rul"
+        ],
+        "fields": {
+          "categories": [
+            "STR_BAT_CAT_DOCUMENT"
+          ],
+          "size": 0.2,
+          "costSell": 1500000,
+          "supportedInventorySections": [
+            "STR_RIGHT_HAND",
+            "STR_LEFT_HAND",
+            "STR_BELT",
+            "STR_RIGHT_LEG",
+            "STR_LEFT_LEG",
+            "STR_RIGHT_SHOULDER",
+            "STR_LEFT_SHOULDER",
+            "STR_BACK_PACK",
+            "STR_QD_SLOT"
+          ]
+        }
+      },
+      "supply": null,
+      "manufacture": [],
+      "supportMatches": []
+    },
+    {
+      "id": "STR_WIZ_081",
+      "item": {
+        "id": "STR_WIZ_081",
+        "koName": "사이버좀비 자료",
+        "enName": "Cyberzombie Database",
+        "sourceFiles": [
+          "Piratez.rul"
+        ],
+        "fields": {
+          "battleType": 10,
+          "categories": [
+            "STR_BAT_CAT_DOCUMENT"
+          ],
+          "size": 0.2,
+          "weight": 8,
+          "costSell": 350000,
+          "power": 13,
+          "armor": 40,
+          "costThrow": {
+            "energy": 16,
+            "time": 40
+          },
+          "supportedInventorySections": [
+            "STR_RIGHT_HAND",
+            "STR_LEFT_HAND",
+            "STR_BELT",
+            "STR_RIGHT_LEG",
+            "STR_LEFT_LEG",
+            "STR_RIGHT_SHOULDER",
+            "STR_LEFT_SHOULDER",
+            "STR_BACK_PACK",
+            "STR_QD_SLOT"
+          ],
+          "invWidth": 2,
+          "invHeight": 2
+        }
+      },
+      "supply": null,
+      "manufacture": [],
+      "supportMatches": []
+    },
+    {
+      "id": "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+      "item": {
+        "id": "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+        "koName": "기사 거드런의 시체",
+        "enName": "Gudrun the Knight's Body",
+        "sourceFiles": [
+          "Piratez_Factions.rul"
+        ],
+        "fields": {
+          "battleType": 11,
+          "categories": [
+            "STR_BAT_CAT_CORPSE"
+          ],
+          "size": 0.5,
+          "weight": 40,
+          "costSell": 250000,
+          "armor": 70,
+          "costThrow": {
+            "energy": 20,
+            "time": 40
+          },
+          "supportedInventorySections": [
+            "STR_RIGHT_HAND",
+            "STR_LEFT_HAND",
+            "STR_BELT",
+            "STR_RIGHT_LEG",
+            "STR_LEFT_LEG",
+            "STR_RIGHT_SHOULDER",
+            "STR_LEFT_SHOULDER",
+            "STR_BACK_PACK",
+            "STR_QD_SLOT"
+          ],
+          "invWidth": 2,
+          "invHeight": 3
+        }
+      },
+      "supply": null,
+      "manufacture": [],
+      "supportMatches": []
+    },
+    {
+      "id": "STR_TEC_183",
+      "item": {
+        "id": "STR_TEC_183",
+        "koName": "매달린 공주 오로라",
+        "enName": "Aurora the Hanged Princess",
+        "sourceFiles": [
+          "Piratez.rul"
+        ],
+        "fields": {
+          "categories": [
+            "STR_BAT_CAT_PEOPLE"
+          ],
+          "size": 0,
+          "costSell": 1000000
+        }
+      },
+      "supply": {
+        "exists": true,
+        "buyCost": 0,
+        "buyRequires": [],
+        "buyRequirements": [],
+        "buyRequiresBaseFunc": [],
+        "buyRequiresCountry": null,
+        "generalRequires": [],
+        "manufacture": [
+          {
+            "id": "STR_TEC_110_183",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_TEC_110_183"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_TEC_110": 1
+            },
+            "cost": 0
+          }
+        ],
+        "randomManufacture": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapLoot": {
+          "sources": [],
+          "sourceCount": 0,
+          "possiblyTruncated": false
+        }
+      },
+      "manufacture": [
+        {
+          "id": "STR_TEC_110_183",
+          "koName": "오로라를 쉘에서 해방",
+          "enName": "Free Aurora from Shell",
+          "sourceFiles": [
+            "Piratez.rul"
+          ],
+          "fields": {
+            "category": "STR_SPECIAL_PROJECT",
+            "requires": [
+              "STR_TEC_110_183"
+            ],
+            "requiredItems": {
+              "STR_TEC_110": 1
+            },
+            "producedItems": {
+              "STR_TEC_110A": 1,
+              "STR_TEC_183": 1
+            },
+            "time": 100,
+            "cost": 0,
+            "space": 0,
+            "refund": true
+          },
+          "links": {
+            "prerequisiteResearch": [
+              "STR_TEC_110_183"
+            ],
+            "unlockedByResearch": [],
+            "requiredItems": [
+              "STR_TEC_110"
+            ],
+            "producedItems": [
+              "STR_TEC_110A",
+              "STR_TEC_183"
+            ],
+            "unresolvedItemRefs": []
+          }
+        }
+      ],
+      "supportMatches": []
+    },
+    {
+      "id": "STR_DREAM_SEED",
+      "item": null,
+      "supply": null,
+      "manufacture": [],
+      "supportMatches": []
+    }
+  ],
+  "alternate": [
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_50_REVIVE",
+      "koName": "기사 거드런 부활",
+      "enName": "Revive Gudrun The Knight",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "category": "STR_COMBAT_UNIT",
+        "requires": [
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+          "STR_JADE_URN",
+          "STR_VAMPIRE_ESSENCE"
+        ],
+        "requiresBaseFunc": [
+          "PSION"
+        ],
+        "requiredItems": {
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO": 1,
+          "STR_JADE_URN": 12,
+          "STR_VAMPIRE_ESSENCE": 1
+        },
+        "producedItems": {
+          "STR_DOCTOR_X_KNIGHT_50": 1
+        },
+        "time": 3000,
+        "cost": 10000,
+        "space": 0,
+        "listOrder": 1960,
+        "refund": true
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+          "STR_JADE_URN",
+          "STR_VAMPIRE_ESSENCE"
+        ],
+        "unlockedByResearch": [],
+        "requiredItems": [
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+          "STR_JADE_URN",
+          "STR_VAMPIRE_ESSENCE"
+        ],
+        "producedItems": [
+          "STR_DOCTOR_X_KNIGHT_50"
+        ],
+        "unresolvedItemRefs": []
+      }
+    },
+    {
+      "id": "STR_KNIGHT_DR_X",
+      "koName": "닥터 X에게 작위수여",
+      "enName": "Knight Dr. X",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "category": "STR_SPECIAL_PROJECT",
+        "requires": [
+          "STR_GDX_066"
+        ],
+        "requiredItems": {
+          "STR_DOCTOR_X_A40": 1,
+          "STR_FOWLER_SWORD": 1
+        },
+        "producedItems": {
+          "STR_DOCTOR_X_KNIGHT_50": 1
+        },
+        "time": 10,
+        "cost": 0,
+        "space": 0,
+        "refund": true
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_066"
+        ],
+        "unlockedByResearch": [],
+        "requiredItems": [
+          "STR_DOCTOR_X_A40",
+          "STR_FOWLER_SWORD"
+        ],
+        "producedItems": [
+          "STR_DOCTOR_X_KNIGHT_50"
+        ],
+        "unresolvedItemRefs": []
+      }
+    }
+  ],
+  "scope": "exact strings/keys in pinned enemy-force support only, not all tactical deployments, map files, enemy chunks or original rules",
+  "actualGameCertified": false
+}
