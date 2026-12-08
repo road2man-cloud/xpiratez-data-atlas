@@ -1,0 +1,124 @@
+{
+  "schema": "XPZ_B_KNIGHT_LASER_GAUSS_V1",
+  "ledger": 54,
+  "priorSha": "f83c1841a6618ad0430e24ac87964cafe49ae3ee395277b910a6123c1c4f85d7",
+  "start": {
+    "actions": 2189,
+    "research": 1466
+  },
+  "end": {
+    "actions": 2189,
+    "research": 1466,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [],
+  "lost": [],
+  "logs": [],
+  "negative": [],
+  "tickets": [],
+  "projections": [],
+  "laserAudit": [
+    {
+      "script": "technocracySmugglerLair",
+      "positive": [
+        [
+          "STR_TEC_005",
+          false
+        ]
+      ],
+      "negative": [
+        [
+          "STR_SMUGGLER_NEGOTIATOR",
+          false
+        ]
+      ]
+    },
+    {
+      "script": "technocracySmugglerLairLate",
+      "positive": [
+        [
+          "STR_TEC_005",
+          false
+        ],
+        [
+          "STR_SMUGGLER_NEGOTIATOR",
+          false
+        ]
+      ],
+      "negative": []
+    },
+    {
+      "script": "gnomeLair",
+      "positive": [
+        [
+          "STR_BOUNTY_HUNTING_B_PASS",
+          false
+        ]
+      ],
+      "negative": []
+    },
+    {
+      "script": "gnomeLairChallenge",
+      "positive": [
+        [
+          "STR_BOUNTY_HUNTING_CHALLENGE_BANK",
+          false
+        ]
+      ],
+      "negative": []
+    }
+  ],
+  "eventAudit": [],
+  "gaussLookup": {
+    "raw": "  - name: STR_GAUSS_CANNON_PARTS\n    cost: 25\n    points: 20\n    lookup: STR_GAUSS_CANNON\n    needItem: true\n    destroyItem: true\n    requiresBaseFunc: [STUDY, WORKS]\n    unlocks:\n      - STR_CANNONS_ASSEMBLY_2_PREQ",
+    "nativeSha": "1a2f7181917954c750c1cd6b54b3f55ffd55e8a025c120133cb84b8887ff3027",
+    "nativeEvidence": "\t\t\tif (const RuleResearch* lookupResearch = research->getLookup())\n\t\t\t\taddResearchDiaryEntryForBase(lookupResearch, DiscoverySourceType::BASE, xbase, nullptr);\n\t\t\t// 3c. handle getonefrees (topic+lookup)\n\t\t\tif ((bonus = saveGame->selectGetOneFree(research)))\n\t\t\t{\n\t\t\t\taddResearchDiaryEntryForBase(bonus, DiscoverySourceType::FREE_FROM, nullptr, research);\n\t\t\t\tsaveGame->addFinishedResearch(bonus, mod, xbase);\n\t\t\t\tif (const RuleResearch* bonusLookup = bonus->getLookup())\n\t\t\t\t{\n\t\t\t\t\taddResearchDiaryEntryForBase(bonusLookup, DiscoverySourceType::FREE_FROM, nullptr, research);\n\t\t\t\t\tsaveGame->addFinishedResearch(bonusLookup, mod, xbase);\n\t\t\t\t}\n\t\t\t}\n\t\t\t// 3d. determine and remember if the ufopedia article should pop up again or not\n\t\t\t// Note: because different topics may lead to the same lookup\n\t\t\tconst RuleResearch *newResearch = research;\n\t\t\tif (saveGame->isResearched(research->getLookup() ? research->getLookup() : research, false))\n\t\t\t{\n\t\t\t\tnewResearch = 0;\n\t\t\t}\n\t\t\t// 3e. handle core research (topic+lookup)\n\t\t\tsaveGame->addFinishedResearch(research, mod, xbase);\n\t\t\tif (research->getLookup())\n\t\t\t{\n\t\t\t\tsaveGame->addFinishedResearch(research->getLookup(), mod, xbase);\n\t\t\t}\n\t\t\t// 3e. handle cutscene",
+    "indexed": {
+      "requires": [],
+      "dependencies": [],
+      "disables": [],
+      "reenables": [],
+      "unlocks": [
+        "STR_CANNONS_ASSEMBLY_2_PREQ"
+      ],
+      "lookup": "STR_GAUSS_CANNON",
+      "getOneFree": [],
+      "getOneFreeProtected": {},
+      "sequentialGetOneFree": false,
+      "repeatable": false,
+      "needItem": true,
+      "destroyItem": true,
+      "returnsItem": false,
+      "neededItem": "STR_GAUSS_CANNON_PARTS",
+      "requiresBaseFunc": [
+        "STUDY",
+        "WORKS"
+      ],
+      "cost": 25
+    },
+    "partsActive": false,
+    "gaussActive": false
+  },
+  "stocks": {
+    "STR_LASER_PISTOL_PIR": 0,
+    "STR_DATA_DISK": 0,
+    "STR_DATA_DISK_B": 0,
+    "STR_GAUSS_CANNON_PARTS": 0,
+    "STR_GAUSS_CANNON": 0,
+    "STR_DOCTOR_X_KNIGHT_50": 1
+  },
+  "remaining": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_GAUSS_CANNON",
+    "STR_ELECTRICS",
+    "STR_SHIELDS_ENERGY_CIRCUITS",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "suffix": [],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Restore source-bound projections before suffix. Resolve remaining blocked laser/gauss sources, then armor materials."
+}
