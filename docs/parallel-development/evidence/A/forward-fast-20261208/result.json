@@ -1,0 +1,23 @@
+{
+  "schema": "XPZ_A_FORWARD_FRONTIER_BENCH_V1",
+  "pin": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "blobs": {
+    "data": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "event": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "forward": "229444f907104e9767b6c16a2f77a59d1f44e639"
+  },
+  "ruleCount": 4654,
+  "states": 244,
+  "labRules": 2614,
+  "fullGateChecks": 480976,
+  "incrementalGateChecks": 6006,
+  "fullMs": 2474.4696,
+  "incrementalMs": 111.58390000000009,
+  "speedup": 22.175865873123254,
+  "exactCandidateParity": 244,
+  "unchangedGateChecks": 0,
+  "actualGameCertified": false,
+  "fixture": "deterministic mutations of pinned real rule IDs; not a legal campaign replay",
+  "productionChanged": false,
+  "finalAdmission": false
+}
