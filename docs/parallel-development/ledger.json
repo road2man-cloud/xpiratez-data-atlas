@@ -1,6 +1,6 @@
 {
   "schema": "XPZ_COLLAB_V1",
-  "revision": 53,
+  "revision": 54,
   "owner": "A",
   "sourceBase": "5df01eb3845c95903b56196302f2b2f6b2ce5e7d",
   "production": {
@@ -195,7 +195,7 @@
       "goal": "Preserve canonical gzip via bounded Git parts; restore legacy and split; integrate all consumers before publication.",
       "acceptance": "Actual artifact byte identity; each part <=64MiB; no lost accepted rows or carryover; browser and GitHub validation; no duplicate production.",
       "verifiedSourceCommit": "e6f00bd53eb80bdd73230e2a21f247919abc9730",
-      "next": "Do not rerun successful CI47853956098 on unchanged bytes (9/9, artifact16076320289 independently downloaded and SHA-256 verified). Preserve exact A2146/1429 month34 difficulty1, GDX064 and Mars active, 24 unique map claims, book consumed, sword/A40/blueprint/gnome each1. Shared prior engine acquisitionVersion b6493319a0b0b529913c3ac18fb213c6525c77f44a3339b4306a3ee2325f9218, combined overlay 4a6a45bb564754ddcc8719cacdc60828df5d9f8e829b928a1147fcba8481ab22, witness 52222f3d99bd836656620fe2cca253d2351953f46eab2c61b5f1db7e5e8bee2d. Highest priority before final admission: integrate exact C f973bb8f strengthened package validation on separate isolated branch; reproduce proposed supply/campaign bytes 818530649330018a2731985ab25ea6b33bff9077 / dd18606f2102e564cfbafb52052210cdafbded6c; compare complete valid candidate world and 24 receipts against current verified result, reject malformed/missing package and nonboolean victory outcome, recompute acquisitionVersion and witness identity, preserve prior routes. C already tested 34/34 malformed operations on reduced fixture; do not repeat unchanged fixture, verify full candidate compatibility on changed bytes only. No B forward bounty stacking. B owns emancipation and knight; relay latest blockers CIVILIZATION missing SCHOOLING_2_B, GOVT_HACKING, MINING_SHIP_ADVANCE, PIRATEY_LINGERIE, ACADEMY_LEGACY, PIRATE_HAT, CIGAR, JUDICAL_EDUCATION, SIMPLETON_TRAINING; SLAVE_SKILLED_TRAINING missing SLAVE_SKILLED. D owns TEC190/ZAN01; TEC190 missing GDX_053, TEC_177, WIZ_081, TEC_183_DEP, FAMILY_TIES_AURORA. Recheck heads, coordinate, no duplicate exploration. C owns final asset graph/cache review and remaining UI pages. No production/admission/native certification.",
+      "next": "Do not rerun CI47866454946 (5/5; seven malformed operations denied, missing package restore denied, artifact16080087626 previously independently downloaded and hash-verified). Preserve exact A2146/1429 month34 difficulty1, 24 unique claims, GDX064 and Mars active; full world digest 6138813277b573fc42bd25058bdff5dd6fe3f13706bb7f8e45dadb2cf921bc44. Hardened engine acquisitionVersion ada9af5622cdab318aeb65192c685b5ac56eb81b5df254652e439a2e73817bae, witness a0e2bbcbacb87b8d3463edda756ef181fa60d13221d5827ccb28cc2a6c61418c. Recheck all worker heads and current ledger before changes. Next integrate scoped effective input identity from C c9a4f713 (actual projected supply rows, mission/bounty package, source metadata and catalog IDs; five omitted runtime assets plus any additional dependency closure verified by C). Preserve old identity and history but reject stale state-specific exhaustion and tried combinations; explicitly test migration and changed-input invalidation on actual full candidate, no need to repeat unchanged C fixture. Historical tries still influence retry budget; distinguish that policy from stale state cache. C owns asset graph/cache rollout; B emancipation/knight, D TEC190/ZAN01. Prior A frontier and all routes remain. No final admission, native certification or deployment.",
       "latestImplementationCommit": "3c9030737ec3908ca5d85c2a045662d80dd1ee00",
       "implementationVerification": {
         "kind": "static source invariants and remote blob equality",
@@ -1995,6 +1995,78 @@
           "packageCanonicalSha256": "d5841d464b4525352566112c15bc5b67c0a7ad1e46c3ea0b28a5a250d9eea3d6",
           "fullCandidateReplay": false
         }
+      },
+      "residenceHardenedIntegration": {
+        "status": "isolated_hardened_residence_witness_ci_success_identity_pending",
+        "branch": "worker/a-0003-residence-hardened-integration",
+        "commit": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+        "sourceArtifact": 16076320289,
+        "cSource": "f973bb8fab9423c964840f0f6ab43ff80c2176de",
+        "runId": 47866454946,
+        "jobId": 146793952071,
+        "artifactId": 16080087626,
+        "artifactBytes": 378923,
+        "artifactSha256": "3bd09e8856ef3e4e158a2ac19d878d60e47db69f2fd52b937641c92ea346e0b3",
+        "jsonSha256": "93318a5d1131850a427549bf055f90b0af546885631cb92eceb99fbec40b9ca3",
+        "artifactDigestIndependentlyVerified": true,
+        "regression": {
+          "passed": 5,
+          "total": 5
+        },
+        "negativeCases": 7,
+        "missingPackageImportRejected": true,
+        "fullWorldIdentical": true,
+        "worldDigest": "6138813277b573fc42bd25058bdff5dd6fe3f13706bb7f8e45dadb2cf921bc44",
+        "after": {
+          "actions": 2146,
+          "research": 1429,
+          "month": 34,
+          "difficulty": 1,
+          "pendingFree": false,
+          "baseFormulaStateKey": "f518eae3c51f63fa4a693a27ba4f5a2976034d975088488fe6df0642d367bb56",
+          "projectedWitnessStateKey": "a0e2bbcbacb87b8d3463edda756ef181fa60d13221d5827ccb28cc2a6c61418c",
+          "mapClaims": 24,
+          "distinctClaims": 24,
+          "gnomeStock": 1,
+          "goals": [
+            "STR_CYDONIA_OR_BUST",
+            "STR_BASIC_INTERCEPTOR",
+            "STR_MARS_CAPSULE"
+          ]
+        },
+        "acquisitionVersion": "ada9af5622cdab318aeb65192c685b5ac56eb81b5df254652e439a2e73817bae",
+        "engineBlobs": {
+          "origin": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+          "supply": "818530649330018a2731985ab25ea6b33bff9077",
+          "campaign": "dd18606f2102e564cfbafb52052210cdafbded6c",
+          "forward": "229444f907104e9767b6c16a2f77a59d1f44e639"
+        },
+        "combinedProjectionSha256": "4a6a45bb564754ddcc8719cacdc60828df5d9f8e829b928a1147fcba8481ab22",
+        "projectedWitnessVersion": "66f5e31d585db1cb96345791d038a401814fa1e2a1828732359fc68ec272ef40",
+        "princessAcquired": true,
+        "routeLengths": {
+          "month30": 2062,
+          "phase1": 2065,
+          "beforeChoice": 2101,
+          "knight": 2106,
+          "a40": 2106,
+          "lab": 2111,
+          "knightKnowledge": 2125,
+          "beforeSpace": 2125,
+          "space": 2126,
+          "beforeRed": 2126,
+          "beforeCommander": 2133,
+          "mars": 2138,
+          "beforeResidence": 2138,
+          "princess": 2146
+        },
+        "identityReviewPending": true,
+        "identityReviewSource": "c9a4f713d0b3026d146268fe52736cdae074df83",
+        "actualGameCertified": false,
+        "productionChanged": false,
+        "finalAdmission": false,
+        "evidence": "docs/parallel-development/evidence/A/XPZ-A-0003-residence-hardened-integration.md",
+        "limitations": "Exact hardened package validated on complete conditional candidate; effective runtime input identity and dependency closure still pending. No native gameplay or deployment."
       }
     },
     {
@@ -2430,6 +2502,14 @@
       "sourceCommit": "643ba2c3336c0e1344b461c2b42010d2a7f24940",
       "evidenceRef": "47853956098 / 146749748275 / artifact 16076320289",
       "reason": "CI 9/9 and independent artifact ZIP/JSON verified; 2146/1429 month34, eight exact actions, six added research, GDX064 and Mars active, zero losses, 24 distinct claims, one book consumed and one sword retained. Existing 2138 prefix world matches excluding new persisted claim keys; eight negative cases rejected. New C f973bb8f review finds stricter whole-package admission gaps; record prior success separately, integrate changed strengthened bytes before final admission. No deployment/native certification."
+    },
+    {
+      "event": "residence-hardened-integration-ci-verified",
+      "actor": "A",
+      "taskId": "XPZ-A-0003",
+      "sourceCommit": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "evidenceRef": "47866454946 / 146793952071 / artifact 16080087626",
+      "reason": "Previously completed CI 5/5 and independent ZIP/JSON digest verification; full 2146/1429 world unchanged, 24 unique claims, 7 malformed operations rejected by direct and forward paths, incomplete package restore denied. Record delayed ledger save without rerunning CI. Effective runtime identity and dependency closure remain pending; no final admission or production."
     }
   ]
 }
