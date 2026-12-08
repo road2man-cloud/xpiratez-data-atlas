@@ -234859,9 +234859,9 @@ export const directCareerRows = {
         "baseActions": 2110,
         "targets": {
           "STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 132,
+            "tries": 134,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -235510,9 +235510,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ZAN_01": {
-            "tries": 123,
+            "tries": 124,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -235898,9 +235898,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_AQUAMAN_CORPSE": {
-            "tries": 45,
+            "tries": 47,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": false,
@@ -236144,9 +236144,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_AQUATOID_MEDIC": {
-            "tries": 22,
+            "tries": 23,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -236221,9 +236221,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_BANDIT_GHOUL_SCI": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -237623,9 +237623,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_DEEP_ONE_9_CORPSE_BATTLE": {
-            "tries": 29,
+            "tries": 30,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -237751,9 +237751,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_EXPERIMENT_VICTIM": {
-            "tries": 30,
+            "tries": 31,
             "lastBase": 2110,
-            "stateSignature": "bf48ea87d7432d285a3a26084dc7cc2179fae01903fbedd0bb196da4c0d0ae8f",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -238239,9 +238239,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_129": {
-            "tries": 26,
+            "tries": 28,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -238892,9 +238892,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GDX_LAB": {
-            "tries": 43,
+            "tries": 45,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -240994,9 +240994,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_GUILD_NAVIGATOR": {
-            "tries": 87,
+            "tries": 88,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -241147,9 +241147,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_GUILD_SHIP_OFFICER": {
-            "tries": 86,
+            "tries": 87,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -241886,9 +241886,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_MAIDEN_VICTIM": {
-            "tries": 86,
+            "tries": 87,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -242581,9 +242581,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARSEC_TROOPER": {
-            "tries": 86,
+            "tries": 87,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -246229,13 +246229,13 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_NAZI_STORMTROOPER": {
-            "tries": 95,
+            "tries": 97,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
-            "deadlineStopped": false,
+            "deadlineStopped": true,
             "strictReason": "부분 목표 진행",
             "strictErrors": [
               "외부 표본 주입 없이 확보할 경로 미해결: STR_MAGICAL_GIRL_CORPSE",
@@ -246296,175 +246296,6 @@ export const directCareerRows = {
               "strict": {
                 "points": [
                   {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_FORTUNA_ANOMALY\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,2,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,2,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"method\",\"STR_ANOMALY_DEP\",null,[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "[\"event\",\"STR_FORTUNA_ANOMALY_TENSION_EVENT\",null,\"STR_FORTUNA_ANOMALY_TENSION_EVENT\",[\"STR_FORTUNA_ANOMALY\"]]",
-                    "alternatives": [
-                      "[\"event\",\"STR_FORTUNA_ANOMALY_TENSION_EVENT\",null,\"STR_FORTUNA_ANOMALY_TENSION_EVENT\",[\"STR_FORTUNA_ANOMALY\"]]",
-                      "[\"event\",\"STR_FUEGO_ANOMALY_TENSION_EVENT\",null,\"STR_FUEGO_ANOMALY_TENSION_EVENT\",[\"STR_FUEGO_ANOMALY\"]]",
-                      "[\"event\",\"STR_METALLO_ANOMALY_TENSION_EVENT\",null,\"STR_METALLO_ANOMALY_TENSION_EVENT\",[\"STR_METALLO_ANOMALY\"]]",
-                      "[\"event\",\"STR_VENTURA_ANOMALY_TENSION_EVENT\",null,\"STR_VENTURA_ANOMALY_TENSION_EVENT\",[\"STR_VENTURA_ANOMALY\"]]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANOMALY_DEP\",\"[\\\"event\\\",\\\"STR_FORTUNA_ANOMALY_TENSION_EVENT\\\",null,\\\"STR_FORTUNA_ANOMALY_TENSION_EVENT\\\",[\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "[\"STR_FORTUNA_ANOMALY\"]",
-                    "alternatives": [
-                      "[\"STR_FORTUNA_ANOMALY\"]",
-                      "[\"script-items\",[\"STR_FORTUNA_ANOMALY\"],0]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_FORTUNA_ANOMALY\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_FORTUNA_ANOMALY\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FORTUNA_ANOMALY\",\"[\\\"STR_USE_DRILL_GRAY\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FORTUNA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANOMALY_DEP\",\"[\\\"event\\\",\\\"STR_FUEGO_ANOMALY_TENSION_EVENT\\\",null,\\\"STR_FUEGO_ANOMALY_TENSION_EVENT\\\",[\\\"STR_FUEGO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "[\"STR_FUEGO_ANOMALY\"]",
-                    "alternatives": [
-                      "[\"STR_FUEGO_ANOMALY\"]",
-                      "[\"script-items\",[\"STR_FUEGO_ANOMALY\"],0]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_FUEGO_ANOMALY\",\"[\\\"STR_USE_DRILL_GOLD\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FUEGO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_FUEGO_ANOMALY\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FUEGO_ANOMALY\",\"[\\\"STR_USE_DRILL_GOLD\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FUEGO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_FUEGO_ANOMALY\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_FUEGO_ANOMALY\",\"[\\\"STR_USE_DRILL_GOLD\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FUEGO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_FUEGO_ANOMALY\",\"[\\\"STR_USE_DRILL_GOLD\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_FUEGO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANOMALY_DEP\",\"[\\\"event\\\",\\\"STR_METALLO_ANOMALY_TENSION_EVENT\\\",null,\\\"STR_METALLO_ANOMALY_TENSION_EVENT\\\",[\\\"STR_METALLO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "[\"STR_METALLO_ANOMALY\"]",
-                    "alternatives": [
-                      "[\"STR_METALLO_ANOMALY\"]",
-                      "[\"script-items\",[\"STR_METALLO_ANOMALY\"],0]"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_METALLO_ANOMALY\",\"[\\\"STR_USE_DRILL_RED\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_METALLO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_METALLO_ANOMALY\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_METALLO_ANOMALY\",\"[\\\"STR_USE_DRILL_RED\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_METALLO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_METALLO_ANOMALY\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_METALLO_ANOMALY\",\"[\\\"STR_USE_DRILL_RED\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_METALLO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "research|facility",
-                    "alternatives": [
-                      "research|facility",
-                      "materials|research|facility",
-                      "facility|materials|research"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"specimen-prefetch-material\",\"STR_METALLO_ANOMALY\",\"[\\\"STR_USE_DRILL_RED\\\",1,3,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_METALLO_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "STR_TINY_DRILL",
-                    "alternatives": [
-                      "STR_TINY_DRILL",
-                      "STR_MENACING_HULL"
-                    ]
-                  },
-                  {
-                    "key": "[\"\",\"dependency-order\",\"STR_ANOMALY_DEP\",\"[\\\"event\\\",\\\"STR_VENTURA_ANOMALY_TENSION_EVENT\\\",null,\\\"STR_VENTURA_ANOMALY_TENSION_EVENT\\\",[\\\"STR_VENTURA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\"]]",
-                    "selected": "[\"STR_VENTURA_ANOMALY\"]",
-                    "alternatives": [
-                      "[\"STR_VENTURA_ANOMALY\"]",
-                      "[\"script-items\",[\"STR_VENTURA_ANOMALY\"],0]"
-                    ]
-                  },
-                  {
                     "key": "[\"\",\"specimen-manufacture-gates\",\"STR_VENTURA_ANOMALY\",\"[\\\"STR_USE_DRILL_GREEN\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_VENTURA_ANOMALY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\",\"STR_ANOMALY_DEP\",\"STR_VENTURA_ANOMALY\"]]",
                     "selected": "research|facility",
                     "alternatives": [
@@ -246496,6 +246327,327 @@ export const directCareerRows = {
                     "alternatives": [
                       "STR_TINY_DRILL",
                       "STR_MENACING_HULL"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_DATA_DISK\",\"[1,1,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "[\"manufacture\",\"STR_PADD_DA\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_PADD_DA\"]",
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]",
+                      "[\"manufacture\",\"STR_POLTERGEIST_EMBODIMENT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_PADD\",\"[5,2,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_PADD\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "[\"manufacture\",\"STR_BANDIT_TOMB_RUNNER_ROBBERY\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_BANDIT_TOMB_RUNNER_ROBBERY\"]",
+                      "[\"manufacture\",\"STR_CASINO_KUPON_1_RECLAIM\"]",
+                      "[\"manufacture\",\"STR_WASTELANDER_BACKPACK_EX\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_BANDIT_TOMB_RUNNER\",\"[5,3,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\",\\\"STR_PADD\\\",\\\"STR_BANDIT_TOMB_RUNNER\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_CAPTAIN_JACKDUMB_EVENTS_1\"]",
+                    "alternatives": [
+                      "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_CAPTAIN_JACKDUMB_EVENTS_1\"]",
+                      "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_CAPTAIN_JACKDUMB_EVENTS_2\"]",
+                      "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_CAPTAIN_JACKDUMB_EVENTS_3\"]",
+                      "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_TROUBLESEEKING_2\"]",
+                      "[\"eventItem\",\"STR_TROUBLESEEKING_ENEMY\",\"STR_TROUBLESEEKING_3\"]",
+                      "finish"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"free\",\"STR_DATA_DISK_B\",\"STR_CRY_GRENADE\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "STR_CRY_GRENADE",
+                    "alternatives": [
+                      "STR_CRY_GRENADE",
+                      "STR_LONGEVITY_SERUM",
+                      "STR_LARGE_SCOUT_BLUEPRINT",
+                      "STR_HARVESTER_BLUEPRINT",
+                      "STR_SUPPLY_SHIP_BLUEPRINT",
+                      "STR_ABDUCTOR_BLUEPRINT",
+                      "STR_TERROR_SHIP_BLUEPRINT",
+                      "STR_BATTLESHIP_BLUEPRINT",
+                      "STR_VESSEL_BOARDING_TORPEDO_BLUEPRINT",
+                      "STR_VESSEL_BREAKER_BLUEPRINT",
+                      "STR_VESSEL_ASSAULT_TRANSPORT_BLUEPRINT",
+                      "STR_VESSEL_HOPPER_BLUEPRINT",
+                      "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+                      "STR_VESSEL_COURIER_BLUEPRINT",
+                      "STR_VESSEL_MESSENGER",
+                      "STR_VESSEL_FREIGHTER_BLUEPRINT",
+                      "STR_VESSEL_MILITARY_TRANSPORT_BLUEPRINT",
+                      "STR_VESSEL_ESCORT_BLUEPRINT",
+                      "STR_VESSEL_GUNSHIP_BLUEPRINT",
+                      "STR_VESSEL_HEAVY_GUNSHIP_BLUEPRINT",
+                      "STR_VESSEL_CORVETTE_BLUEPRINT",
+                      "STR_VESSEL_DESTROYER_BLUEPRINT",
+                      "STR_VESSEL_SOTL_BLUEPRINT",
+                      "STR_VESSEL_BOMBER_BLUEPRINT",
+                      "STR_VESSEL_GOVSHIP",
+                      "STR_VESSEL_RAIDER_FIGHTER",
+                      "STR_VESSEL_VIPER_FIGHTER_BLUEPRINT",
+                      "STR_VESSEL_SNAKEBOAT",
+                      "STR_VESSEL_HOTROD",
+                      "STR_VESSEL_PROBE",
+                      "STR_VESSEL_FOOT_PATROL",
+                      "STR_VESSEL_POL_PATROL"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CRYO_PRISON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_PRISON\\\",\\\"STR_ENGINEER_PLUS\\\",\\\"STR_HEALER_PLUS\\\",\\\"STR_PHARMACOLOGY\\\",\\\"STR_ALIEN_HABITAT\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_CRYO_PRISON\"]]",
+                    "selected": "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ALIEN_HABITAT\"]",
+                    "alternatives": [
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ALIEN_HABITAT\"]",
+                      "[\"STR_ALIEN_HABITAT\",\"STR_PHARMACOLOGY\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_PRISON\"]",
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_HEALER_PLUS\",\"STR_ALIEN_HABITAT\"]",
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ALIEN_HABITAT\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_HEALER_PLUS\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_PRISON\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_PHARMACOLOGY\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ALIEN_HABITAT\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_PHARMACOLOGY\",\"STR_ALIEN_HABITAT\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_ENGINEER_PLUS\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_PRISON\",\"STR_HEALER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_PHARMACOLOGY\",\"STR_ENGINEER_PLUS\"]",
+                      "[\"STR_PRISON\",\"STR_PHARMACOLOGY\",\"STR_ENGINEER_PLUS\",\"STR_HEALER_PLUS\",\"STR_ALIEN_HABITAT\"]",
+                      "[\"STR_PRISON\",\"STR_PHARMACOLOGY\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\",\"STR_HEALER_PLUS\"]",
+                      "[\"STR_PRISON\",\"STR_PHARMACOLOGY\",\"STR_HEALER_PLUS\",\"STR_ENGINEER_PLUS\",\"STR_ALIEN_HABITAT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_PRISON\",\"[\\\"lab\\\",null,null,null,[\\\"STR_GENERAL_STORES_LARGE\\\",\\\"STR_MEDICINE\\\",\\\"STR_AIR_FILTRATION\\\",\\\"STR_FLAK_TOWER\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_CRYO_PRISON\",\"STR_PRISON\"]]",
+                    "selected": "[\"STR_GENERAL_STORES_LARGE\",\"STR_MEDICINE\",\"STR_AIR_FILTRATION\",\"STR_FLAK_TOWER\"]",
+                    "alternatives": [
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_MEDICINE\",\"STR_AIR_FILTRATION\",\"STR_FLAK_TOWER\"]",
+                      "[\"STR_FLAK_TOWER\",\"STR_AIR_FILTRATION\",\"STR_MEDICINE\",\"STR_GENERAL_STORES_LARGE\"]",
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_MEDICINE\",\"STR_FLAK_TOWER\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_AIR_FILTRATION\",\"STR_MEDICINE\",\"STR_FLAK_TOWER\"]",
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_AIR_FILTRATION\",\"STR_FLAK_TOWER\",\"STR_MEDICINE\"]",
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\",\"STR_MEDICINE\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\",\"STR_AIR_FILTRATION\",\"STR_MEDICINE\"]",
+                      "[\"STR_MEDICINE\",\"STR_GENERAL_STORES_LARGE\",\"STR_AIR_FILTRATION\",\"STR_FLAK_TOWER\"]",
+                      "[\"STR_MEDICINE\",\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_MEDICINE\",\"STR_AIR_FILTRATION\",\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\"]",
+                      "[\"STR_MEDICINE\",\"STR_AIR_FILTRATION\",\"STR_FLAK_TOWER\",\"STR_GENERAL_STORES_LARGE\"]",
+                      "[\"STR_MEDICINE\",\"STR_FLAK_TOWER\",\"STR_GENERAL_STORES_LARGE\",\"STR_AIR_FILTRATION\"]",
+                      "[\"STR_MEDICINE\",\"STR_FLAK_TOWER\",\"STR_AIR_FILTRATION\",\"STR_GENERAL_STORES_LARGE\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_GENERAL_STORES_LARGE\",\"STR_MEDICINE\",\"STR_FLAK_TOWER\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\",\"STR_MEDICINE\"]",
+                      "[\"STR_AIR_FILTRATION\",\"STR_MEDICINE\",\"STR_GENERAL_STORES_LARGE\",\"STR_FLAK_TOWER\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_FLAK_TOWER\",\"[\\\"lab\\\",null,null,null,[\\\"STR_EXCAVATION\\\",\\\"STR_BASIC_ELECTRONICS\\\",\\\"STR_PRIMITIVE_WEAPONS_2\\\",\\\"STR_FLINTLOCKS_PRODUCTION\\\",\\\"STR_FLAK_TOWER_PREQ\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_CRYO_PRISON\",\"STR_PRISON\",\"STR_FLAK_TOWER\"]]",
+                    "selected": "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_FLAK_TOWER_PREQ\"]",
+                    "alternatives": [
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_FLAK_TOWER_PREQ\"]",
+                      "[\"STR_FLAK_TOWER_PREQ\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_BASIC_ELECTRONICS\",\"STR_EXCAVATION\"]",
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLAK_TOWER_PREQ\",\"STR_FLINTLOCKS_PRODUCTION\"]",
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLAK_TOWER_PREQ\"]",
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_FLAK_TOWER_PREQ\",\"STR_PRIMITIVE_WEAPONS_2\"]",
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLINTLOCKS_PRODUCTION\"]",
+                      "[\"STR_EXCAVATION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_PRIMITIVE_WEAPONS_2\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_BASIC_ELECTRONICS\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_FLAK_TOWER_PREQ\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\",\"STR_FLINTLOCKS_PRODUCTION\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_FLAK_TOWER_PREQ\",\"STR_BASIC_ELECTRONICS\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLAK_TOWER_PREQ\",\"STR_BASIC_ELECTRONICS\",\"STR_FLINTLOCKS_PRODUCTION\"]",
+                      "[\"STR_EXCAVATION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLAK_TOWER_PREQ\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_BASIC_ELECTRONICS\"]",
+                      "[\"STR_EXCAVATION\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_BASIC_ELECTRONICS\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_FLAK_TOWER_PREQ\"]",
+                      "[\"STR_EXCAVATION\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\",\"STR_PRIMITIVE_WEAPONS_2\"]",
+                      "[\"STR_EXCAVATION\",\"STR_FLINTLOCKS_PRODUCTION\",\"STR_PRIMITIVE_WEAPONS_2\",\"STR_BASIC_ELECTRONICS\",\"STR_FLAK_TOWER_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_LONGEVITY_SERUM\",null,[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_LONGEVITY_SERUM\"]]",
+                    "selected": "[\"lab\",null,null,null,[]]",
+                    "alternatives": [
+                      "[\"lab\",null,null,null,[]]",
+                      "[\"free\",\"STR_SECTOID_COMMANDER\",null,null,[\"STR_SECTOID_COMMANDER\"]]",
+                      "[\"free\",\"STR_SECTOID_LEADER\",null,null,[\"STR_SECTOID_LEADER\"]]",
+                      "[\"free\",\"STR_SECTOID_ENGINEER\",null,null,[\"STR_SECTOID_ENGINEER\"]]",
+                      "[\"free\",\"STR_SECTOID_MEDIC\",null,null,[\"STR_SECTOID_MEDIC\"]]",
+                      "[\"free\",\"STR_HUMAN_SHARP_GIRL\",null,null,[\"STR_HUMAN_SHARP_GIRL\"]]",
+                      "[\"free\",\"STR_HUMAN_MASTER\",null,null,[\"STR_HUMAN_MASTER\"]]",
+                      "[\"free\",\"STR_HUMAN_NOBLEWOMAN\",null,null,[\"STR_HUMAN_NOBLEWOMAN\"]]",
+                      "[\"free\",\"STR_NAZI_LEADER\",null,null,[\"STR_NAZI_LEADER\"]]",
+                      "[\"free\",\"STR_SMUGGLER_CAPTAIN\",null,null,[\"STR_SMUGGLER_CAPTAIN\"]]",
+                      "[\"free\",\"STR_RET_HYBRID_BANDIT\",null,null,[\"STR_RET_HYBRID_BANDIT\"]]",
+                      "[\"free\",\"STR_RAIDER_SLUDGEBRINGER\",null,null,[\"STR_RAIDER_SLUDGEBRINGER\"]]",
+                      "[\"free\",\"STR_RAIDER_MISTRESS\",null,null,[\"STR_RAIDER_MISTRESS\"]]",
+                      "[\"free\",\"STR_RAIDER_FIREBAT\",null,null,[\"STR_RAIDER_FIREBAT\"]]",
+                      "[\"free\",\"STR_BUGEYE_VICTIM\",null,null,[\"STR_BUGEYE_VICTIM\"]]",
+                      "[\"free\",\"STR_ACADEMY_THRALL\",null,null,[\"STR_ACADEMY_THRALL\"]]",
+                      "[\"free\",\"STR_ACADEMY_PIONEER\",null,null,[\"STR_ACADEMY_PIONEER\"]]",
+                      "[\"free\",\"STR_GUILD_MEDIC\",null,null,[\"STR_GUILD_MEDIC\"]]",
+                      "[\"free\",\"STR_CHURCH_MATRON\",null,null,[\"STR_CHURCH_MATRON\"]]",
+                      "[\"free\",\"STR_ACADEMY_SCIENTIST\",null,null,[\"STR_ACADEMY_SCIENTIST\"]]",
+                      "[\"free\",\"STR_HUMAN_SOLDIER_COMMANDO\",null,null,[\"STR_HUMAN_SOLDIER_COMMANDO\"]]",
+                      "[\"free\",\"STR_MEGAPOL_DETECTIVE\",null,null,[\"STR_MEGAPOL_DETECTIVE\"]]",
+                      "[\"free-protected\",\"STR_GUILD_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_GUILD_LEADER\"]]",
+                      "[\"free\",\"STR_ACADEMY_COUNSELLOR\",null,null,[\"STR_ACADEMY_COUNSELLOR\"]]",
+                      "[\"free-protected\",\"STR_CHURCH_LEADER\",\"STR_PERSUASION\",null,[\"STR_PERSUASION\",\"STR_CHURCH_LEADER\"]]",
+                      "[\"free\",\"STR_GOVT_ROGUE_COLONEL\",null,null,[\"STR_GOVT_ROGUE_COLONEL\"]]",
+                      "[\"free\",\"STR_GOVT_GENERAL\",null,null,[\"STR_GOVT_GENERAL\"]]",
+                      "[\"free\",\"STR_ETHEREAL_NOVICE\",null,null,[\"STR_ETHEREAL_NOVICE\"]]",
+                      "[\"free\",\"STR_DATA_DISK_B\",null,null,[\"STR_DATA_DISK_B\"]]",
+                      "[\"free\",\"STR_NINJA_MEDIC\",null,null,[\"STR_NINJA_MEDIC\"]]",
+                      "[\"free\",\"STR_ILLEGAL_DATA\",null,null,[\"STR_ILLEGAL_DATA\"]]",
+                      "[\"event\",\"STR_NORED_YESGRAY_DRINKING_CONTEST\",null,\"STR_NORED_YESGREY_EVENTS\",[\"STR_CAPTAIN_YESGRAY_NORED\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_GHOUL_EXPERIMENTS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_BANDIT_GHOUL_SCI\\\",\\\"STR_DAMSEL_VICTIM\\\",\\\"STR_PHARMACOLOGY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_GHOUL_EXPERIMENTS\"]]",
+                    "selected": "[\"STR_BANDIT_GHOUL_SCI\",\"STR_DAMSEL_VICTIM\",\"STR_PHARMACOLOGY\"]",
+                    "alternatives": [
+                      "[\"STR_BANDIT_GHOUL_SCI\",\"STR_DAMSEL_VICTIM\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_PHARMACOLOGY\",\"STR_DAMSEL_VICTIM\",\"STR_BANDIT_GHOUL_SCI\"]",
+                      "[\"STR_BANDIT_GHOUL_SCI\",\"STR_PHARMACOLOGY\",\"STR_DAMSEL_VICTIM\"]",
+                      "[\"STR_DAMSEL_VICTIM\",\"STR_BANDIT_GHOUL_SCI\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_DAMSEL_VICTIM\",\"STR_PHARMACOLOGY\",\"STR_BANDIT_GHOUL_SCI\"]",
+                      "[\"STR_PHARMACOLOGY\",\"STR_BANDIT_GHOUL_SCI\",\"STR_DAMSEL_VICTIM\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-source\",\"STR_DATA_DISK\",\"[1,1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "finish",
+                    "alternatives": [
+                      "finish",
+                      "[\"research\",\"STR_SCHOOLING_1\"]",
+                      "[\"eventResearch\",\"STR_ANOMALY_DEP2\",\"STR_FORTUNA_ANOMALY_EVENT\",\"STR_FORTUNA_ANOMALY_EVENT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-seed\",\"STR_DATA_DISK\",\"[1,1,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\",\\\"STR_DATA_DISK\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "search",
+                    "alternatives": [
+                      "search",
+                      "seed"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-seed\",\"STR_DATA_DISK_B\",\"[1,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "search",
+                    "alternatives": [
+                      "search",
+                      "seed"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"method\",\"STR_NAZI_STORMTROOPER\",null,[\"STR_NAZI_STORMTROOPER\"]]",
+                    "selected": "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                    "alternatives": [
+                      "[\"free\",\"STR_MAGICAL_GIRL\",null,null,[\"STR_MAGICAL_GIRL\"]]",
+                      "[\"free\",\"STR_CODE_NAZI\",null,null,[\"STR_CODE_NAZI\"]]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-manufacture-gates\",\"STR_MAGICAL_GIRL\",\"[\\\"STR_MAGICAL_GIRL_REVIVE\\\",1,0,0,[\\\"STR_MAGICAL_GIRL\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "research|facility",
+                    "alternatives": [
+                      "research|facility",
+                      "facility|research",
+                      "materials|research|facility",
+                      "materials|facility|research",
+                      "research|materials|facility",
+                      "facility|materials|research"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"facility-provider\",\"CLON\",1,[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\"]]",
+                    "selected": "STR_BODY_FARM",
+                    "alternatives": [
+                      "STR_BODY_FARM",
+                      "STR_CLONING_CENTRE"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BODY_SWAP\",\"[\\\"lab\\\",null,null,null,[\\\"STR_CLONING_CENTRE\\\",\\\"STR_ZOMBI_REVIVAL\\\",\\\"STR_HERMIT_OUTFIT\\\",\\\"STR_MIND_PROBE\\\",\\\"STR_NINJA_CLONING_POD\\\",\\\"STR_MAGITECH_SUMMARY\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\"]]",
+                    "selected": "[\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                    "alternatives": [
+                      "[\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_MAGITECH_SUMMARY\",\"STR_NINJA_CLONING_POD\",\"STR_MIND_PROBE\",\"STR_HERMIT_OUTFIT\",\"STR_ZOMBI_REVIVAL\",\"STR_CLONING_CENTRE\"]",
+                      "[\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\",\"STR_CLONING_CENTRE\"]",
+                      "[\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\",\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\"]",
+                      "[\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\",\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\"]",
+                      "[\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\",\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\"]",
+                      "[\"STR_MAGITECH_SUMMARY\",\"STR_CLONING_CENTRE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\"]",
+                      "[\"STR_ZOMBI_REVIVAL\",\"STR_CLONING_CENTRE\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_HERMIT_OUTFIT\",\"STR_ZOMBI_REVIVAL\",\"STR_CLONING_CENTRE\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_MIND_PROBE\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_CLONING_CENTRE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_NINJA_CLONING_POD\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_CLONING_CENTRE\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_MAGITECH_SUMMARY\",\"STR_ZOMBI_REVIVAL\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_CLONING_CENTRE\"]",
+                      "[\"STR_CLONING_CENTRE\",\"STR_HERMIT_OUTFIT\",\"STR_ZOMBI_REVIVAL\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_CLONING_CENTRE\",\"STR_MIND_PROBE\",\"STR_HERMIT_OUTFIT\",\"STR_ZOMBI_REVIVAL\",\"STR_NINJA_CLONING_POD\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_CLONING_CENTRE\",\"STR_NINJA_CLONING_POD\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_ZOMBI_REVIVAL\",\"STR_MAGITECH_SUMMARY\"]",
+                      "[\"STR_CLONING_CENTRE\",\"STR_MAGITECH_SUMMARY\",\"STR_HERMIT_OUTFIT\",\"STR_MIND_PROBE\",\"STR_NINJA_CLONING_POD\",\"STR_ZOMBI_REVIVAL\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_CLONING_CENTRE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_ADVANCED_MEDICINE\\\",\\\"STR_SLEEPING_BEAUTY_PROJECT\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\"]]",
+                    "selected": "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                    "alternatives": [
+                      "[\"STR_ADVANCED_MEDICINE\",\"STR_SLEEPING_BEAUTY_PROJECT\"]",
+                      "[\"STR_SLEEPING_BEAUTY_PROJECT\",\"STR_ADVANCED_MEDICINE\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_ADVANCED_MEDICINE\",\"[\\\"lab\\\",null,null,null,[\\\"STR_SCHOOLING_2_B\\\",\\\"STR_BIOCHEMISTRY_PROTECTIONS\\\",\\\"STR_ALIEN_REPRODUCTION\\\",\\\"STR_ALIEN_FOOD\\\",\\\"STR_CRYO_PRISON\\\",\\\"STR_SURGERY_ROOM\\\",\\\"STR_PSIONIC_LABORATORY\\\",\\\"STR_HEALING_GEL\\\",\\\"STR_RETICULAN_GENETICS\\\",\\\"STR_SOLDIER_TYPE_SS\\\",\\\"STR_SOLDIER_TYPE_PEA\\\",\\\"STR_LONGEVITY_SERUM\\\",\\\"STR_GHOUL_EXPERIMENTS\\\",\\\"STR_ADVANCED_MEDICINE_PREQ\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\"]]",
+                    "selected": "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                    "alternatives": [
+                      "[\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_GHOUL_EXPERIMENTS\",\"STR_LONGEVITY_SERUM\",\"STR_SOLDIER_TYPE_PEA\",\"STR_SOLDIER_TYPE_SS\",\"STR_RETICULAN_GENETICS\",\"STR_HEALING_GEL\",\"STR_PSIONIC_LABORATORY\",\"STR_SURGERY_ROOM\",\"STR_CRYO_PRISON\",\"STR_ALIEN_FOOD\",\"STR_ALIEN_REPRODUCTION\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\"]",
+                      "[\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\"]",
+                      "[\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\"]",
+                      "[\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\"]",
+                      "[\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\"]",
+                      "[\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\"]",
+                      "[\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\"]",
+                      "[\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\"]",
+                      "[\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\"]",
+                      "[\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\"]",
+                      "[\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\"]",
+                      "[\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\"]",
+                      "[\"STR_ADVANCED_MEDICINE_PREQ\",\"STR_SCHOOLING_2_B\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\"]",
+                      "[\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_SCHOOLING_2_B\",\"STR_ALIEN_REPRODUCTION\",\"STR_ALIEN_FOOD\",\"STR_CRYO_PRISON\",\"STR_SURGERY_ROOM\",\"STR_PSIONIC_LABORATORY\",\"STR_HEALING_GEL\",\"STR_RETICULAN_GENETICS\",\"STR_SOLDIER_TYPE_SS\",\"STR_SOLDIER_TYPE_PEA\",\"STR_LONGEVITY_SERUM\",\"STR_GHOUL_EXPERIMENTS\",\"STR_ADVANCED_MEDICINE_PREQ\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"dependency-order\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"[\\\"lab\\\",null,null,null,[\\\"STR_MUTANT_PHYSIOLOGY\\\",\\\"STR_CRY_GRENADE\\\",\\\"STR_PHARMACOLOGY\\\",\\\"STR_PATIENT_OUTFIT\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\"]]",
+                    "selected": "[\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\",\"STR_CRY_GRENADE\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                    "alternatives": [
+                      "[\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\",\"STR_CRY_GRENADE\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_CRY_GRENADE\",\"STR_PHARMACOLOGY\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_CRY_GRENADE\",\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_PHARMACOLOGY\",\"STR_CRY_GRENADE\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_PHARMACOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_CRY_GRENADE\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_CRY_GRENADE\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\",\"STR_CRY_GRENADE\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PHARMACOLOGY\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_PHARMACOLOGY\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_PHARMACOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_PATIENT_OUTFIT\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PHARMACOLOGY\"]",
+                      "[\"STR_CRY_GRENADE\",\"STR_PATIENT_OUTFIT\",\"STR_PHARMACOLOGY\",\"STR_MUTANT_PHYSIOLOGY\"]",
+                      "[\"STR_PHARMACOLOGY\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_CRY_GRENADE\",\"STR_PATIENT_OUTFIT\"]",
+                      "[\"STR_PHARMACOLOGY\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\",\"STR_CRY_GRENADE\"]",
+                      "[\"STR_PHARMACOLOGY\",\"STR_CRY_GRENADE\",\"STR_MUTANT_PHYSIOLOGY\",\"STR_PATIENT_OUTFIT\"]"
+                    ]
+                  },
+                  {
+                    "key": "[\"\",\"specimen-finish\",\"STR_DATA_DISK_B\",\"[1,0,0,[\\\"STR_MAGICAL_GIRL\\\",\\\"STR_DATA_DISK_B\\\"]]\",[\"STR_NAZI_STORMTROOPER\",\"STR_MAGICAL_GIRL\",\"STR_BODY_SWAP\",\"STR_CLONING_CENTRE\",\"STR_ADVANCED_MEDICINE\",\"STR_BIOCHEMISTRY_PROTECTIONS\",\"STR_CRY_GRENADE\",\"STR_DATA_DISK_B\"]]",
+                    "selected": "[\"manufacture\",\"STR_DATA_DISK_B\"]",
+                    "alternatives": [
+                      "[\"manufacture\",\"STR_DATA_DISK_B\"]",
+                      "[\"manufacture\",\"STR_DATA_DISK_MINING\"]",
+                      "[\"manufacture\",\"STR_GNOME_RECRUITMENT\"]",
+                      "[\"manufacture\",\"STR_GNOME_RECRUITMENT_SCI\"]"
                     ]
                   }
                 ],
@@ -250261,9 +250413,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_SKYFORGE_BOOK": {
-            "tries": 66,
+            "tries": 67,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -250305,9 +250457,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPARTAN_CAPTAIN": {
-            "tries": 29,
-            "lastBase": 1794,
-            "stateSignature": "8d81080776cc0d288f02fb8d41923092deb19fe01acdc2069b425e8a44fb2eab",
+            "tries": 30,
+            "lastBase": 2110,
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -250330,11 +250482,23 @@ export const directCareerRows = {
             "choiceFrontiers": {
               "strict": {
                 "points": [],
-                "tried": []
+                "tried": [],
+                "combinations": {
+                  "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16}]": [
+                    "dcc6ef657a94b5b55d2603bc494177e527123db3c59521d9f5ef784d3c27b5e9"
+                  ]
+                },
+                "lastScope": "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16}]"
               },
               "map": {
                 "points": [],
-                "tried": []
+                "tried": [],
+                "combinations": {
+                  "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16},false]": [
+                    "dcc6ef657a94b5b55d2603bc494177e527123db3c59521d9f5ef784d3c27b5e9"
+                  ]
+                },
+                "lastScope": "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16},false]"
               }
             },
             "targetCount": 1,
@@ -250420,9 +250584,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_STAR_GOD_PUBLIC_ENEMY": {
-            "tries": 45,
+            "tries": 46,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -250464,9 +250628,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_001": {
-            "tries": 37,
+            "tries": 38,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -250508,9 +250672,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_080": {
-            "tries": 46,
+            "tries": 48,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -250638,9 +250802,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TEC_110": {
-            "tries": 21,
+            "tries": 22,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -251032,9 +251196,9 @@ export const directCareerRows = {
             "accepted": false
           },
           "STR_TEC_183": {
-            "tries": 49,
+            "tries": 51,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -251110,9 +251274,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_TECHNOCRACY_MEK_LEADER": {
-            "tries": 67,
+            "tries": 68,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -251242,9 +251406,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "STR_UAC_ROCKET_LAUNCHER": {
-            "tries": 27,
+            "tries": 29,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -251382,9 +251546,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_UBER_BELTER": {
-            "tries": 36,
+            "tries": 38,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -251502,9 +251666,9 @@ export const directCareerRows = {
             "accepted": true
           },
           "STR_WIZ_081": {
-            "tries": 112,
+            "tries": 113,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -258102,9 +258266,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_ENGINEER": {
-            "tries": 100,
+            "tries": 101,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -258146,9 +258310,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MUTON_LEADER": {
-            "tries": 86,
+            "tries": 87,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -263201,9 +263365,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_TLETH_BIOCOMPUTER": {
-            "tries": 29,
+            "tries": 30,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -264896,9 +265060,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_MARS_CAPSULE": {
-            "tries": 134,
+            "tries": 136,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -268690,9 +268854,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL_PREQ": {
-            "tries": 54,
+            "tries": 56,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -273294,9 +273458,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DREAM_SEED": {
-            "tries": 66,
+            "tries": 68,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": false,
@@ -274147,9 +274311,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "STR_SPACE_SURVIVAL": {
-            "tries": 124,
+            "tries": 126,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -280675,9 +280839,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_005": {
-            "tries": 24,
+            "tries": 25,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -282451,9 +282615,9 @@ export const directCareerRows = {
             "affectedCount": 0
           },
           "stock:STR_DOCTOR_X_A40": {
-            "tries": 88,
+            "tries": 90,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -290333,9 +290497,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DOCTOR_X_VAMPIRE": {
-            "tries": 85,
+            "tries": 87,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -300897,9 +301061,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "stock:STR_MUTON_ENGINEER": {
-            "tries": 52,
+            "tries": 53,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -301916,9 +302080,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_NAVIGATOR": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -301960,9 +302124,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GUILD_SHIP_OFFICER": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -302091,9 +302255,9 @@ export const directCareerRows = {
             "affectedCount": 90
           },
           "stock:STR_MARSEC_TROOPER": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -302135,9 +302299,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_MUTON_LEADER": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -304289,9 +304453,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_NAZI_STORMTROOPER": {
-            "tries": 46,
+            "tries": 47,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -304333,9 +304497,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GOVT_ROGUE_COLONEL": {
-            "tries": 10,
-            "lastBase": 1284,
-            "stateSignature": "285404d6d0c755e3bc21fef483b9545655334477ad872b7ce7df66923c2cc321",
+            "tries": 11,
+            "lastBase": 2110,
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -304353,16 +304517,28 @@ export const directCareerRows = {
             "choiceFrontiers": {
               "strict": {
                 "points": [],
-                "tried": []
+                "tried": [],
+                "combinations": {
+                  "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16}]": [
+                    "dcc6ef657a94b5b55d2603bc494177e527123db3c59521d9f5ef784d3c27b5e9"
+                  ]
+                },
+                "lastScope": "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16}]"
               },
               "map": {
                 "points": [],
-                "tried": []
+                "tried": [],
+                "combinations": {
+                  "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16},false]": [
+                    "dcc6ef657a94b5b55d2603bc494177e527123db3c59521d9f5ef784d3c27b5e9"
+                  ]
+                },
+                "lastScope": "[1,{\"maxAttempts\":500,\"maxVisits\":1600,\"maxDepth\":40,\"maxMethods\":24,\"maxChoiceRetries\":3,\"maxDependencyOrders\":16},false]"
               }
             },
             "targetCount": 1,
             "taskType": "stock",
-            "affectedCount": 2
+            "affectedCount": 1
           },
           "stock:STR_SPARTAN_CAPTAIN": {
             "tries": 12,
@@ -305957,9 +306133,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_UBER_BELTER": {
-            "tries": 31,
+            "tries": 32,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -307966,9 +308142,9 @@ export const directCareerRows = {
             "affectedCount": 4
           },
           "stock:STR_TEC_110": {
-            "tries": 36,
+            "tries": 37,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -308029,9 +308205,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_TEC_183": {
-            "tries": 39,
+            "tries": 41,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -308105,9 +308281,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_GDX_005": {
-            "tries": 29,
+            "tries": 30,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -308159,9 +308335,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_AQUAMAN_CORPSE": {
-            "tries": 93,
+            "tries": 95,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": false,
@@ -330920,9 +331096,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_A60": {
-            "tries": 79,
+            "tries": 81,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -338032,9 +338208,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_VAMPIRE": {
-            "tries": 96,
+            "tries": 98,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -338555,9 +338731,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_SADAKO_TERRORIST": {
-            "tries": 30,
+            "tries": 31,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -340274,9 +340450,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_TOMB_GUARDIAN": {
-            "tries": 39,
+            "tries": 40,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -340318,9 +340494,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_ZOMBIE_BUSTER_TERRORIST": {
-            "tries": 43,
+            "tries": 44,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -340362,9 +340538,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_SENTINEL_REMAINS": {
-            "tries": 40,
+            "tries": 41,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -340406,9 +340582,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_TROOPER_2": {
-            "tries": 39,
+            "tries": 40,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -340450,9 +340626,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_DOCTOR_X_C100": {
-            "tries": 43,
+            "tries": 45,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -340918,9 +341094,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_CORPSE_DOCTOR_X_VAMPIRE_GEO": {
-            "tries": 44,
+            "tries": 45,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -342022,9 +342198,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "event:STR_LAZYASS_ZOMBIE_EXPERIMENTS": {
-            "tries": 7,
+            "tries": 8,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -342075,9 +342251,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_KNIGHT_60": {
-            "tries": 88,
+            "tries": 90,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -344518,9 +344694,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES": {
-            "tries": 21,
+            "tries": 23,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -347616,9 +347792,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_DOCTOR_X_C100": {
-            "tries": 70,
+            "tries": 72,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -348102,9 +348278,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_VAMPIRE_ESSENCE": {
-            "tries": 35,
+            "tries": 37,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -348630,9 +348806,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_C75": {
-            "tries": 68,
+            "tries": 70,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -349025,9 +349201,9 @@ export const directCareerRows = {
             "affectedCount": 7
           },
           "stock:STR_WIZ_128": {
-            "tries": 39,
+            "tries": 41,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -351269,9 +351445,9 @@ export const directCareerRows = {
             "affectedCount": 10
           },
           "stock:STR_VAMPIRE_BLOOD": {
-            "tries": 52,
+            "tries": 54,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -352432,9 +352608,9 @@ export const directCareerRows = {
             "affectedCount": 12
           },
           "STR_GDX_007": {
-            "tries": 60,
+            "tries": 62,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -353869,9 +354045,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "stock:STR_ZOMBIE_ESSENCE": {
-            "tries": 22,
+            "tries": 24,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -354318,9 +354494,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_DOCTOR_X_C70": {
-            "tries": 29,
+            "tries": 31,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -355506,9 +355682,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GDX_107": {
-            "tries": 28,
+            "tries": 30,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -355883,9 +356059,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "STR_ZOMBIE_SENTINEL_REMAINS": {
-            "tries": 9,
-            "lastBase": 2108,
-            "stateSignature": "f80b5a0849917fe5691dde397f190dc1c5def48df3342f5b96e62321c0478572",
+            "tries": 10,
+            "lastBase": 2110,
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -355924,7 +356100,7 @@ export const directCareerRows = {
             },
             "targetCount": 1,
             "taskType": "research",
-            "affectedCount": 3
+            "affectedCount": 1
           },
           "STR_ZOMBIE_TROOPER_2": {
             "tries": 9,
@@ -356092,9 +356268,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_FUEGO_ANOMALY": {
-            "tries": 13,
+            "tries": 15,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -356184,9 +356360,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_METALLO_ANOMALY": {
-            "tries": 11,
+            "tries": 13,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -356276,9 +356452,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VENTURA_ANOMALY": {
-            "tries": 11,
+            "tries": 13,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -357713,9 +357889,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD": {
-            "tries": 30,
+            "tries": 32,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -358598,9 +358774,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_BOUNTY_HUNTING_PRIZE_LUNAR_WARD": {
-            "tries": 25,
+            "tries": 27,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -359509,9 +359685,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_TROPHY_CREDIT_WIZ_BIZ": {
-            "tries": 15,
+            "tries": 17,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -359934,9 +360110,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_WIZ_128": {
-            "tries": 16,
+            "tries": 18,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -360822,9 +360998,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VAMPIRE_BAT_TERRORIST": {
-            "tries": 27,
+            "tries": 28,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -360866,9 +361042,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VAMPIRE_KNIGHT": {
-            "tries": 17,
+            "tries": 18,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -361183,9 +361359,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "event:STR_GDX_EVENT_MONSTER_IN_MY_BED": {
-            "tries": 11,
+            "tries": 13,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -362264,9 +362440,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_VAMPIRE_BAT_CORPSE": {
-            "tries": 6,
+            "tries": 7,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -362308,9 +362484,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VAMPIRE_CORPSE": {
-            "tries": 33,
+            "tries": 35,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -362730,9 +362906,9 @@ export const directCareerRows = {
             "affectedCount": 5
           },
           "stock:STR_HOSTAGE_LOVER_OF_DR_X": {
-            "tries": 32,
+            "tries": 34,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": false,
@@ -362935,9 +363111,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "stock:STR_VAMPIRE_DUDE": {
-            "tries": 9,
+            "tries": 11,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -363341,9 +363517,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VAMPIRE_GAL": {
-            "tries": 8,
+            "tries": 10,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -363747,9 +363923,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_DOCTOR_X_C65": {
-            "tries": 25,
+            "tries": 27,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -364337,9 +364513,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "stock:STR_SLAVE_X": {
-            "tries": 30,
+            "tries": 32,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -365018,9 +365194,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_DOCTOR_X_C65": {
-            "tries": 22,
+            "tries": 24,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -365608,9 +365784,9 @@ export const directCareerRows = {
             "affectedCount": 3
           },
           "STR_DOCTOR_X_C70": {
-            "tries": 23,
+            "tries": 25,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -367209,9 +367385,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_GDX_105": {
-            "tries": 28,
+            "tries": 30,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -368292,9 +368468,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_008": {
-            "tries": 30,
+            "tries": 32,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -368745,9 +368921,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_SLAVE_X": {
-            "tries": 14,
+            "tries": 16,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -369352,9 +369528,9 @@ export const directCareerRows = {
             "affectedCount": 6
           },
           "STR_SLAVE_X_PREQ": {
-            "tries": 14,
+            "tries": 16,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -369765,9 +369941,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_CARRIE_CORPSE": {
-            "tries": 8,
+            "tries": 10,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -370920,9 +371096,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_ANG_001": {
-            "tries": 8,
+            "tries": 9,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -370983,9 +371159,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_VAMPIRE_GAL": {
-            "tries": 9,
+            "tries": 11,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -371457,9 +371633,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_ZOMBIE_SADAKO_CORPSE": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
@@ -371520,9 +371696,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "stock:STR_VAMPIRE_KNIGHT_CORPSE": {
-            "tries": 8,
+            "tries": 10,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -371594,9 +371770,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_VAMPIRE_KNIGHT_CORPSE": {
-            "tries": 8,
+            "tries": 10,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": true,
             "mapTried": true,
@@ -371689,9 +371865,9 @@ export const directCareerRows = {
             "affectedCount": 1
           },
           "STR_GDX_071": {
-            "tries": 11,
+            "tries": 13,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 2,
             "strictTried": false,
             "mapTried": false,
@@ -372313,9 +372489,9 @@ export const directCareerRows = {
             "affectedCount": 2
           },
           "STR_VAMPIRE_KNIGHT": {
-            "tries": 5,
+            "tries": 6,
             "lastBase": 2110,
-            "stateSignature": "614c1a358883bc2ce19f75d13514f703fe3d9e7fd95df12995b44c20b42f662d",
+            "stateSignature": "e0fcd5d35768b534d39dbd2e64eb6de117c58607426f102152283713a6dc829b",
             "stateTries": 1,
             "strictTried": true,
             "mapTried": true,
