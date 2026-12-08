@@ -1,0 +1,2654 @@
+{
+  "worldHash": "6cfb98937ec85813822c8f1293b763a72e9e34c1a3a311d3512a652d4516cd15",
+  "actions": 2454,
+  "research": 1801,
+  "functions": [
+    "CPU",
+    "LIB",
+    "CULT",
+    "SHOP",
+    "DEN",
+    "MED",
+    "LAB",
+    "STUDY",
+    "WORKS",
+    "WELL",
+    "ALKO",
+    "GAMB",
+    "PSION",
+    "SPA",
+    "DOJO",
+    "SUR",
+    "ANAL",
+    "PRINT",
+    "WAVE",
+    "WAVE2"
+  ],
+  "rows": [
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_60",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [
+          "STR_ARMOR_DOCTOR_X_KNIGHT"
+        ],
+        "getOneFreeProtected": {
+          "STR_GDX_070": [
+            "STR_TENTACLEHIVE_TERRORIST"
+          ],
+          "STR_GDX_110": [
+            "STR_SHADOW_DESCENT"
+          ],
+          "STR_BLACK_SUN_ORDERS": [
+            "STR_GDX_132"
+          ],
+          "STR_GDX_112": [
+            "STR_GDX_113"
+          ],
+          "STR_BLACK_SUN_DATABASE_ZZZ": [
+            "STR_GDX_133"
+          ],
+          "STR_GDX_129_PREQ": [
+            "STR_GDX_129"
+          ],
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO": [
+            "STR_GDX_100"
+          ],
+          "STR_GDX_134_PREQ": [
+            "STR_GDX_134"
+          ],
+          "STR_GDX_103": [
+            "STR_ORDER_OF_HERMES"
+          ],
+          "STR_ZAN_01": [
+            "STR_GDX_136"
+          ]
+        },
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DOCTOR_X_KNIGHT_60",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_DOCTOR_X_KNIGHT_60",
+          "requiredItems": {
+            "STR_DOCTOR_X_KNIGHT_50": 1,
+            "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+          },
+          "requiredResearch": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "keys": [
+          "exists",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_50",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_GUDRUN_AUX"
+        ],
+        "lookup": "STR_GDX_126",
+        "getOneFree": [
+          "STR_GDX_130"
+        ],
+        "getOneFreeProtected": {
+          "STR_GDX_070": [
+            "STR_TENTACLEHIVE_TERRORIST"
+          ],
+          "STR_GDX_110": [
+            "STR_SHADOW_DESCENT"
+          ],
+          "STR_GDX_111_PREQ": [
+            "STR_GDX_111"
+          ],
+          "STR_BLACK_SUN_ORDERS": [
+            "STR_GDX_132"
+          ],
+          "STR_GDX_112": [
+            "STR_GDX_113"
+          ],
+          "STR_BLACK_SUN_DATABASE_ZZZ": [
+            "STR_GDX_133"
+          ],
+          "STR_GDX_129_PREQ": [
+            "STR_GDX_129"
+          ],
+          "STR_CORPSE_DOCTOR_X_KNIGHT_GEO": [
+            "STR_GDX_100"
+          ],
+          "STR_GDX_134_PREQ": [
+            "STR_GDX_134"
+          ],
+          "STR_GDX_103": [
+            "STR_ORDER_OF_HERMES"
+          ],
+          "STR_ZAN_01": [
+            "STR_GDX_136"
+          ]
+        },
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DOCTOR_X_KNIGHT_50",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_DOCTOR_X_KNIGHT_50_REVIVE",
+          "requiredItems": {
+            "STR_CORPSE_DOCTOR_X_KNIGHT_GEO": 1,
+            "STR_JADE_URN": 12,
+            "STR_VAMPIRE_ESSENCE": 1
+          },
+          "requiredResearch": [
+            "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+            "STR_JADE_URN",
+            "STR_VAMPIRE_ESSENCE"
+          ],
+          "requiresBaseFunc": [
+            "PSION"
+          ],
+          "cost": 10000
+        },
+        {
+          "id": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+          "requiredItems": {
+            "STR_DOCTOR_X_KNIGHT_60": 1
+          },
+          "requiredResearch": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_KNIGHT_DR_X",
+          "requiredItems": {
+            "STR_DOCTOR_X_A40": 1,
+            "STR_FOWLER_SWORD": 1
+          },
+          "requiredResearch": [
+            "STR_GDX_066"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "keys": [
+          "exists",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": "STR_GDX_099",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CORPSE_DOCTOR_X_KNIGHT_GEO",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_JADE_URN",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_JADE_URN",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_BURN_FUNGUS_OUTBREAK",
+          "requiredItems": {
+            "STR_FUNGUS_OUTBREAK": 1,
+            "STR_CODEX_RED": 1
+          },
+          "requiredResearch": [
+            "STR_KILL_IT_WITH_FIRE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_GDX_EVENT_ABYSS_SHUNT",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 3
+              }
+            ],
+            "scriptIds": [
+              "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+            ]
+          }
+        ],
+        "mapSources": 10,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [
+        {
+          "event": "STR_GDX_EVENT_MAGIC",
+          "scripts": [
+            "STR_GDX_EVENT_ROMANCE_1",
+            "STR_GDX_EVENT_ROMANCE_2",
+            "STR_GDX_EVENT_ROMANCE_3",
+            "STR_GDX_EVENT_ROMANCE_1_LADY",
+            "STR_GDX_EVENT_ROMANCE_2_LADY",
+            "STR_GDX_EVENT_ROMANCE_3_LADY",
+            "STR_GDX_EVENT_ROMANCE_4_LADY",
+            "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+          ]
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "STR_VAMPIRE_ESSENCE",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_ALCHEMY",
+          "STR_ZOMBIE_ESSENCE"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_VAMPIRE_ESSENCE",
+        "requiresBaseFunc": [
+          "MED"
+        ],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_VAMPIRE_ESSENCE",
+          "requiredItems": {
+            "STR_VAMPIRE_BLOOD": 3
+          },
+          "requiredResearch": [
+            "STR_VAMPIRE_BLOOD",
+            "STR_VAMPIRE_ESSENCE"
+          ],
+          "requiresBaseFunc": [
+            "ALKO"
+          ],
+          "cost": 50
+        },
+        {
+          "id": "STR_ZOMBIE_CARRIE_TERRORIST_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_CARRIE_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_CARRIE_TERRORIST"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 2000
+        },
+        {
+          "id": "STR_ZOMBIE_BUSTER_CORPSE_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_BUSTER_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_BUSTER_CORPSE"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 300
+        },
+        {
+          "id": "STR_ZOMBIE_BUSTER_TERRORIST_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_BUSTER_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_BUSTER_TERRORIST"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 300
+        },
+        {
+          "id": "STR_ZOMBIE_TROOPER_CORPSE_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_TROOPER_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_TROOPER_CORPSE"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "MED"
+          ],
+          "cost": 500
+        },
+        {
+          "id": "STR_ZOMBIE_TROOPER_2_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_TROOPER_2": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_TROOPER_2"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "MED"
+          ],
+          "cost": 600
+        },
+        {
+          "id": "STR_ZOMBIE_SENTINEL_REMAINS_EXTRACTION",
+          "requiredItems": {
+            "STR_ZOMBIE_SENTINEL_REMAINS": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_ZOMBIE_SENTINEL_REMAINS"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "MED"
+          ],
+          "cost": 1000
+        },
+        {
+          "id": "STR_TOMB_GUARDIAN_CORPSE_EXTRACTION",
+          "requiredItems": {
+            "STR_TOMB_GUARDIAN_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_TOMB_GUARDIAN_CORPSE"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 250
+        },
+        {
+          "id": "STR_TOMB_GUARDIAN_EXTRACTION",
+          "requiredItems": {
+            "STR_TOMB_GUARDIAN": 1
+          },
+          "requiredResearch": [
+            "STR_ZOMBIE",
+            "STR_TOMB_GUARDIAN"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 2000
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_GDX_EVENT_VAMPIRE_BLOODLUST",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 3
+              }
+            ],
+            "scriptIds": [
+              "STR_GDX_EVENT_VAMPIRE_1",
+              "STR_GDX_EVENT_VAMPIRE_2",
+              "STR_GDX_EVENT_VAMPIRE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+            ]
+          },
+          {
+            "event": "STR_GDX_EVENT_VAMPIRE_DOMINATION",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ],
+            "scriptIds": [
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+            ]
+          }
+        ],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [
+        {
+          "event": "STR_GDX_EVENT_MAGIC",
+          "scripts": [
+            "STR_GDX_EVENT_ROMANCE_1",
+            "STR_GDX_EVENT_ROMANCE_2",
+            "STR_GDX_EVENT_ROMANCE_3",
+            "STR_GDX_EVENT_ROMANCE_1_LADY",
+            "STR_GDX_EVENT_ROMANCE_2_LADY",
+            "STR_GDX_EVENT_ROMANCE_3_LADY",
+            "STR_GDX_EVENT_ROMANCE_4_LADY",
+            "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+            "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+          ]
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "STR_ARMOR_DOCTOR_X_KNIGHT",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_126",
+          "STR_POWER_SUIT",
+          "STR_PIR_STORM_ARMOR",
+          "STR_GLITTER_ARMOR",
+          "STR_CYBERNETIC_INTERFACE"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [
+        {
+          "id": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+          "requiredItems": {
+            "STR_DOCTOR_X_KNIGHT_60": 1
+          },
+          "requiredResearch": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_ARMOR_DOCTOR_X_KNIGHT",
+          "requiredItems": {
+            "STR_RED_GEM": 1,
+            "STR_ELECTRONIC_PIECES": 10,
+            "STR_GRAV_CORPSE": 4,
+            "STR_ELERIUM_115": 10,
+            "STR_ALIEN_ALLOYS": 10,
+            "STR_SC_WIRE": 10,
+            "STR_POWER_SUIT_WRECKED": 3
+          },
+          "requiredResearch": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 50000
+        }
+      ],
+      "supply": {
+        "keys": [
+          "exists",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GDX_126",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_126",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GLITTER_ARMOR",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_METAL_ARMOR",
+          "STR_LASER_FIST",
+          "STR_SHIELDS_ENERGY_CIRCUITS",
+          "STR_OPTRONICS_BASICS",
+          "STR_HEATVISION",
+          "STR_NIGHT_OPS_ARMOR"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GLITTER_ARMOR",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [
+        {
+          "id": "STR_GLITTER_ARMOR_UP",
+          "requiredItems": {
+            "STR_METAL_ARMOR": 1,
+            "STR_LASER_FIST": 1,
+            "STR_RED_GEM": 1,
+            "STR_ELECTRONIC_PIECES": 4,
+            "STR_ELERIUM_115": 2
+          },
+          "requiredResearch": [
+            "STR_GLITTER_ARMOR"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 2500
+        },
+        {
+          "id": "STR_GLITTER_ARMOR",
+          "requiredItems": {
+            "STR_ALIEN_ALLOYS": 2,
+            "STR_GUILD_CORPSE": 4,
+            "STR_LASER_FIST": 1,
+            "STR_RED_GEM": 1,
+            "STR_ELECTRONIC_PIECES": 4,
+            "STR_ELERIUM_115": 2
+          },
+          "requiredResearch": [
+            "STR_GLITTER_ARMOR"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 3000
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_LASER_FIST",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SHOTGUN_FIST",
+          "STR_LASER_WEAPONS",
+          "STR_LASER_PISTOL_MINI",
+          "STR_LASER_PISTOL_LT",
+          "STR_LASER_PISTOL_PIR"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_LASER_FIST",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [
+        {
+          "id": "STR_LASER_FIST",
+          "requiredItems": {
+            "STR_PARTS_WEAPON_ADV": 1,
+            "STR_PARTS_LASER_LENS": 1,
+            "STR_SC_WIRE": 3,
+            "STR_ALIEN_ALLOYS": 1
+          },
+          "requiredResearch": [
+            "STR_LASER_FIST"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 8000
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_LASER_PISTOL_PIR",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_ADVANCED_WEAPONS",
+          "STR_LASER_KNOWLEDGE"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_LASER_PISTOL_PIR",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 1,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [
+        {
+          "event": "STR_LAZYSORE_GUN_RESEARCH",
+          "scripts": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3"
+          ]
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "STR_SHIELDS_ENERGY_CIRCUITS",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SHIELDS_RED",
+          "STR_ELECTRICS",
+          "STR_GEMOLOGY",
+          "STR_MAGNETOHARMONICS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SHIELDS_ENERGY_CIRCUITS",
+        "requiresBaseFunc": [],
+        "cost": 50
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_ELECTRICS",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_MINI_POWER_SOURCE",
+          "STR_POWER_TOOLS",
+          "STR_EP_MUNITIONS",
+          "STR_ELECTRIC_NET",
+          "STR_SNAKEMAN",
+          "STR_CHURCH_CORPSE",
+          "STR_GAUSS_CANNON"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_ELECTRICS",
+        "requiresBaseFunc": [],
+        "cost": 75
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_EP_MUNITIONS",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_AMMO_MANUFACTURING_2",
+          "STR_SC_WIRE_USE",
+          "STR_ELECTRIC_WEAPONS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EP_MUNITIONS",
+        "requiresBaseFunc": [],
+        "cost": 50
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GAUSS_CANNON",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GAUSS_CANNON",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "recipes": [
+        {
+          "id": "STR_GAUSS_CANNON",
+          "requiredItems": {
+            "STR_PARTS_WEAPON_ADV": 10,
+            "STR_PARTS_GAUSS_COIL": 4,
+            "STR_PARTS_GAUSS_CAPACITOR": 4,
+            "STR_PARTS_HEAVY_COUPLINGS": 2,
+            "STR_ACADEMY_CORPSE": 3,
+            "STR_ALIEN_ALLOYS": 10
+          },
+          "requiredResearch": [
+            "STR_GAUSS_CANNON",
+            "STR_RAILGUN"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 70000
+        },
+        {
+          "id": "STR_GAUSS_CANNON_A",
+          "requiredItems": {
+            "STR_GAUSS_CANNON_PARTS": 3
+          },
+          "requiredResearch": [
+            "STR_GAUSS_CANNON_PARTS",
+            "STR_CANNONS_ASSEMBLY_2"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 30000
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GRAV_CORPSE",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_GRAV_CORPSE",
+        "requiresBaseFunc": [
+          "STUDY"
+        ],
+        "cost": 30
+      },
+      "recipes": [
+        {
+          "id": "STR_HELLERIUM_REVITALIZER_DA",
+          "requiredItems": {
+            "STR_HELLERIUM_REVITALIZER": 1
+          },
+          "requiredResearch": [
+            "STR_HELLERIUM_REVITALIZER"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "CPU"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_GRAV_CORPSE",
+          "requiredItems": {
+            "STR_ALIEN_ALLOYS": 1,
+            "STR_SC_WIRE": 4,
+            "STR_ELECTRONIC_PIECES": 1
+          },
+          "requiredResearch": [
+            "STR_GRAVITY_PHYSICS"
+          ],
+          "requiresBaseFunc": [
+            "PRINT"
+          ],
+          "cost": 5000
+        },
+        {
+          "id": "STR_ADRONE_TERRORIST_DISASSEMBLY",
+          "requiredItems": {
+            "STR_ADRONE_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_ADRONE_TERRORIST",
+            "STR_ROBOT_DISASSEMBLY"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 100
+        },
+        {
+          "id": "STR_MARSEC_HUNTER_DRONE_TERRORIST_DISASSEMBLY",
+          "requiredItems": {
+            "STR_MARSEC_HUNTER_DRONE_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_MARSEC_HUNTER_DRONE_TERRORIST",
+            "STR_ROBOT_DISASSEMBLY"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 200
+        },
+        {
+          "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+          "requiredItems": {
+            "STR_CYBERDISC_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_CYBERDISC_CORPSE"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "cost": 200
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+          "requiredItems": {
+            "STR_ACADEMY_SCIENTIST": 1
+          },
+          "requiredResearch": [
+            "STR_ACADEMY_SCIENTIST"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_ACADEMY_PIONEER_ROBBERY",
+          "requiredItems": {
+            "STR_ACADEMY_PIONEER": 1
+          },
+          "requiredResearch": [
+            "STR_ACADEMY_PIONEER"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_ROBBERY",
+          "requiredItems": {
+            "STR_SECTOID_COMMANDER": 1
+          },
+          "requiredResearch": [
+            "STR_SECTOID_COMMANDER"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_GUILD_EXTERMINATOR_ROBBERY",
+          "requiredItems": {
+            "STR_GUILD_EXTERMINATOR": 1
+          },
+          "requiredResearch": [
+            "STR_GUILD_EXTERMINATOR"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_ROBBERY",
+          "requiredItems": {
+            "STR_GUILD_SPACEMAN": 1
+          },
+          "requiredResearch": [
+            "STR_GUILD_SPACEMAN"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MARSEC_TROOPER_ROBBERY",
+          "requiredItems": {
+            "STR_MARSEC_TROOPER": 1
+          },
+          "requiredResearch": [
+            "STR_MARSEC_TROOPER"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MARSEC_MARINE_ROBBERY",
+          "requiredItems": {
+            "STR_MARSEC_MARINE": 1
+          },
+          "requiredResearch": [
+            "STR_MARSEC_MARINE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MARSEC_MI_ROBBERY",
+          "requiredItems": {
+            "STR_MARSEC_MI": 1
+          },
+          "requiredResearch": [
+            "STR_MARSEC_MI"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_CHURCH_ELITE_ROBBERY",
+          "requiredItems": {
+            "STR_CHURCH_ELITE": 1
+          },
+          "requiredResearch": [
+            "STR_CHURCH_ELITE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MUTON_NAVIGATOR_ROBBERY",
+          "requiredItems": {
+            "STR_MUTON_NAVIGATOR": 1
+          },
+          "requiredResearch": [
+            "STR_MUTON_NAVIGATOR"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MUTON_COMMANDER_ROBBERY",
+          "requiredItems": {
+            "STR_MUTON_COMMANDER": 1
+          },
+          "requiredResearch": [
+            "STR_MUTON_COMMANDER"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_ROBBERY",
+          "requiredItems": {
+            "STR_NINJA_ASSAULT": 1
+          },
+          "requiredResearch": [
+            "STR_NINJA_ASSAULT"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MEGAPOL_ENFORCER_ROBBERY",
+          "requiredItems": {
+            "STR_MEGAPOL_ENFORCER": 1
+          },
+          "requiredResearch": [
+            "STR_MEGAPOL_ENFORCER"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MEGAPOL_APEMAN_ROBBERY",
+          "requiredItems": {
+            "STR_MEGAPOL_APEMAN": 1
+          },
+          "requiredResearch": [
+            "STR_MEGAPOL_APEMAN"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_GOVT_ROGUE_COLONEL_ROBBERY",
+          "requiredItems": {
+            "STR_GOVT_ROGUE_COLONEL": 1
+          },
+          "requiredResearch": [
+            "STR_GOVT_ROGUE_COLONEL"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_NAZI_BLACK_KNIGHT_ROBBERY",
+          "requiredItems": {
+            "STR_NAZI_BLACK_KNIGHT": 1
+          },
+          "requiredResearch": [
+            "STR_NAZI_BLACK_KNIGHT"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+          "requiredItems": {
+            "STR_ACADEMY_SCIENTIST": 1
+          },
+          "requiredResearch": [
+            "STR_ACADEMY_SCIENTIST",
+            "STR_PERSUASION"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_ACADEMY_PIONEER_SALVAGE",
+          "requiredItems": {
+            "STR_ACADEMY_PIONEER": 1
+          },
+          "requiredResearch": [
+            "STR_ACADEMY_PIONEER",
+            "STR_GLAMOUR"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_SALVAGE",
+          "requiredItems": {
+            "STR_SECTOID_COMMANDER": 1
+          },
+          "requiredResearch": [
+            "STR_SECTOID_COMMANDER",
+            "STR_GLAMOUR"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 5000
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_SALVAGE",
+          "requiredItems": {
+            "STR_GUILD_SPACEMAN": 1
+          },
+          "requiredResearch": [
+            "STR_GUILD_SPACEMAN",
+            "STR_SALVAGE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_GUILD_EXTERMINATOR_SALVAGE",
+          "requiredItems": {
+            "STR_GUILD_EXTERMINATOR": 1,
+            "STR_PORN": 1
+          },
+          "requiredResearch": [
+            "STR_GUILD_EXTERMINATOR",
+            "STR_PERSUASION"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_CHURCH_ELITE_SALVAGE",
+          "requiredItems": {
+            "STR_CHURCH_ELITE": 1
+          },
+          "requiredResearch": [
+            "STR_CHURCH_ELITE",
+            "STR_PERSUASION"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_SALVAGE",
+          "requiredItems": {
+            "STR_NINJA_ASSAULT": 1,
+            "STR_LINGERIE": 1,
+            "STR_PORN": 3
+          },
+          "requiredResearch": [
+            "STR_NINJA_ASSAULT",
+            "STR_SLAVE_MAID_SUPER",
+            "STR_PERSUASION",
+            "STR_GODS_SUMMARY",
+            "STR_NINJA_HQ_DONE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_MEGAPOL_ENFORCER_SALVAGE",
+          "requiredItems": {
+            "STR_MEGAPOL_ENFORCER": 1
+          },
+          "requiredResearch": [
+            "STR_MEGAPOL_ENFORCER",
+            "STR_BEASTMEN_TAMING"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_MEGAPOL_APEMAN_SALVAGE",
+          "requiredItems": {
+            "STR_MEGAPOL_APEMAN": 1
+          },
+          "requiredResearch": [
+            "STR_MEGAPOL_APEMAN",
+            "STR_BEASTMEN_TAMING"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "buyCost": 50000,
+        "buyRequires": [
+          "STR_MARKET_OF_WISHING"
+        ],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 13,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_NAZI_BLACK_KNIGHT",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [
+          "STR_EM_JAMMER",
+          "STR_LONG_KNIFE",
+          "STR_SWORD_MDV",
+          "STR_GOTHIC_HAMMER",
+          "STR_RAIDER_SUBCONTRACTING",
+          "STR_HUMANIST_ORIGINS",
+          "STR_LIBER_OCCULTIS",
+          "STR_BLACK_SUN_CULT",
+          "STR_SECRET_SOCIETIES",
+          "STR_CYBERDOG_TERRORIST",
+          "STR_HISTORY_001",
+          "STR_HISTORY_002",
+          "STR_HISTORY_003",
+          "STR_HISTORY_004",
+          "STR_HISTORY_005",
+          "STR_HISTORY_006",
+          "STR_HISTORY_007",
+          "STR_HISTORY_008",
+          "STR_HISTORY_009",
+          "STR_HISTORY_010",
+          "STR_HISTORY_011",
+          "STR_HISTORY_016",
+          "STR_HISTORY_019",
+          "STR_PINUP_011",
+          "STR_PINUP_041",
+          "STR_PINUP_042",
+          "STR_PINUP_064",
+          "STR_PINUP_066",
+          "STR_PINUP_078",
+          "STR_PINUP_088",
+          "STR_PINUP_098",
+          "STR_PINUP_116",
+          "STR_PINUP_125",
+          "STR_PINUP_140",
+          "STR_PINUP_141",
+          "STR_PINUP_145",
+          "STR_PINUP_149",
+          "STR_PINUP_153",
+          "STR_PINUP_154",
+          "STR_PINUP_155",
+          "STR_PINUP_162",
+          "STR_PINUP_165",
+          "STR_VIP_008",
+          "STR_VIP_009"
+        ],
+        "getOneFreeProtected": {
+          "STR_SHADOW_CHASING_DEP": [
+            "STR_SHADOW_DESCENT"
+          ],
+          "STR_THE_YIG": [
+            "STR_YIG_XCOM_PACT"
+          ]
+        },
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_NAZI_BLACK_KNIGHT",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [
+        {
+          "event": "STR_GDX_EVENT_ROMANCE_GLAMOUR",
+          "scripts": [
+            "STR_GDX_EVENT_ROMANCE_1_LADY",
+            "STR_GDX_EVENT_ROMANCE_2_LADY",
+            "STR_GDX_EVENT_ROMANCE_3_LADY",
+            "STR_GDX_EVENT_ROMANCE_4_LADY",
+            "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_4_SORCERESS"
+          ]
+        },
+        {
+          "event": "STR_GDX_EVENT_ROMANCE_DIPLOMACY",
+          "scripts": [
+            "STR_GDX_EVENT_ROMANCE_1_LADY",
+            "STR_GDX_EVENT_ROMANCE_2_LADY",
+            "STR_GDX_EVENT_ROMANCE_3_LADY",
+            "STR_GDX_EVENT_ROMANCE_4_LADY",
+            "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+            "STR_GDX_EVENT_ROMANCE_4_SORCERESS"
+          ]
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "id": "STR_POWER_SUIT_WRECKED",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_PBA_TRAINING"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_POWER_SUIT_WRECKED",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_POWER_SUIT_WRECKED",
+          "requiredItems": {
+            "STR_PBA_CORPSE": 1,
+            "STR_GUILD_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_POWER_SUIT_WRECKED"
+          ],
+          "requiresBaseFunc": [
+            "SHOP"
+          ],
+          "cost": 50
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_ROGUE_FIELDS_ARMOR_EVENT",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ],
+            "scriptIds": [
+              "STR_ROGUE_FIELDS_ARMOR_EVENT"
+            ]
+          },
+          {
+            "event": "STR_SECRET_DOOR_CYBERKNIGHT",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ],
+            "scriptIds": [
+              "STR_SECRET_DOOR_VERY_EARLY",
+              "STR_SECRET_DOOR_EARLY",
+              "STR_SECRET_DOOR_LATE",
+              "STR_SECRET_DOOR_JACKLAZY",
+              "STR_SECRET_DOOR_EXCAVATION"
+            ]
+          }
+        ],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_CORPSE",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": null,
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DOCTOR_X_A40",
+      "active": true,
+      "disabled": false,
+      "stock": 1,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_013"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": "STR_GDX_031",
+        "getOneFree": [
+          "STR_OCCULAR",
+          "STR_GDXCAR_ITEM",
+          "STR_HUMANIST_ORIGINS",
+          "STR_CHRYSSALID_LEGACY",
+          "STR_GDX_102",
+          "STR_GDX_103",
+          "STR_GDX_104",
+          "STR_GDX_105",
+          "STR_GDX_106",
+          "STR_GDX_107",
+          "STR_GDX_108",
+          "STR_GDX_109",
+          "STR_GDX_110"
+        ],
+        "getOneFreeProtected": {
+          "STR_GDX_070": [
+            "STR_TENTACLEHIVE_TERRORIST"
+          ],
+          "STR_GDX_110": [
+            "STR_SHADOW_DESCENT"
+          ],
+          "STR_LOC_GDX_HOUSE_DONE": [
+            "STR_BLACK_SUN_CULT"
+          ],
+          "STR_GDX_064_PREQ": [
+            "STR_GDX_064"
+          ],
+          "STR_GDX_103": [
+            "STR_ORDER_OF_HERMES"
+          ]
+        },
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DOCTOR_X_A40",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_APPEASE_DR_X",
+          "requiredItems": {
+            "STR_DOCTOR_X_A35": 1,
+            "STR_OCCULAR": 1,
+            "STR_ACADEMY_CORPSE": 1,
+            "STR_AY_GOGGLES": 1,
+            "STR_LINGERIE": 2
+          },
+          "requiredResearch": [
+            "STR_GDX_030"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapSources": 0,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_FOWLER_SWORD",
+      "active": true,
+      "disabled": false,
+      "stock": 1,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_FOWLER_SWORD",
+        "requiresBaseFunc": [
+          "LIB"
+        ],
+        "cost": 15
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GDX_LAB_BLUEPRINT",
+      "active": true,
+      "disabled": false,
+      "stock": 1,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": "STR_GDX_LAB",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_LAB_BLUEPRINT",
+        "requiresBaseFunc": [],
+        "cost": 15
+      },
+      "recipes": [
+        {
+          "id": "STR_GDX_LAB_BLUEPRINT",
+          "requiredItems": {
+            "STR_DOCTOR_X_HIRE": 1,
+            "STR_GDXCAR_ITEM": 1
+          },
+          "requiredResearch": [
+            "STR_DOCTOR_X_HIRE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 2500000
+        }
+      ],
+      "supply": {
+        "researchGrants": [
+          {
+            "research": "STR_GDX_121",
+            "count": 1
+          }
+        ],
+        "keys": [
+          "exists",
+          "researchGrants",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GDX_190_PREQ",
+      "active": false,
+      "disabled": true,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_000"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_190_PREQ",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DOCTOR_X_C75",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_VAMPIRISM"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": "STR_GDX_044",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DOCTOR_X_C75",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "recipes": [],
+      "supply": {
+        "researchGrants": [
+          {
+            "research": "STR_DOCTOR_X_C70",
+            "count": 1
+          }
+        ],
+        "keys": [
+          "exists",
+          "researchGrants"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_VAMPIRISM",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_DEMONIC_ESSENCE",
+          "STR_VAMPIRE_ESSENCE",
+          "STR_LIBER_OCCULTIS_TRANSLATED",
+          "STR_MOST_COMMON_POWER",
+          "STR_VAMPIRE_BLOOD",
+          "STR_MUTANT_SHIELDS",
+          "STR_INDIA",
+          "STR_VAMPIRE_CORPSE",
+          "STR_DARK_STAR"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_VAMPIRISM",
+        "requiresBaseFunc": [],
+        "cost": 66
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_LIBER_OCCULTIS_TRANSLATED",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [
+          "STR_LIBER_OCCULTIS_TRANSLATED_PREQ"
+        ],
+        "reenables": [],
+        "unlocks": [
+          "STR_PSI_LAB_PREQ",
+          "STR_RETICULAN",
+          "STR_DEMONIC_ESSENCE_PREQ_2",
+          "STR_ESOTERICA_PLUS"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_LIBER_OCCULTIS_TRANSLATED",
+        "requiresBaseFunc": [],
+        "cost": 40
+      },
+      "recipes": [
+        {
+          "id": "STR_LIBER_OCCULTIS_TRANSLATED",
+          "requiredItems": {
+            "STR_LIBER_OCCULTIS": 1,
+            "STR_CHURCH_LEADER": 1
+          },
+          "requiredResearch": [
+            "STR_LIBER_OCCULTIS_TRANSLATED_PREQ"
+          ],
+          "requiresBaseFunc": [
+            "LIB"
+          ],
+          "cost": 250
+        }
+      ],
+      "supply": {
+        "keys": [
+          "exists",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DOCTOR_X_C100",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": "STR_GDX_045",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_DOCTOR_X_C100",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "recipes": [
+        {
+          "id": "STR_VAMPIRIZE_DR_X",
+          "requiredItems": {
+            "STR_DOCTOR_X_C75": 1,
+            "STR_DEMONIC_ESSENCE": 12,
+            "STR_VAMPIRE_ESSENCE": 12,
+            "STR_GLAMOUR": 60
+          },
+          "requiredResearch": [
+            "STR_GDX_044"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 20000
+        }
+      ],
+      "supply": {
+        "keys": [
+          "exists",
+          "manufacture"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_DEMONIC_ESSENCE",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_PSI_LAB",
+          "STR_ALCHEMY",
+          "STR_DEMONIC_ESSENCE_PREQ_2"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DEMONIC_ESSENCE",
+        "requiresBaseFunc": [],
+        "cost": 30
+      },
+      "recipes": [
+        {
+          "id": "STR_HAREM_COLLAR_EX",
+          "requiredItems": {
+            "STR_HAREM_COLLAR": 1
+          },
+          "requiredResearch": [
+            "STR_HAREM_COLLAR",
+            "STR_GLAMOUR_USE",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [
+            "SUMM"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_SLIME_EDUCATION",
+          "requiredItems": {
+            "STR_SLIME_INFESTATION": 1
+          },
+          "requiredResearch": [
+            "STR_SLIME_EDUCATION"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 12000
+        },
+        {
+          "id": "STR_HELL_KNUCKLES_EX",
+          "requiredItems": {
+            "STR_HELL_KNUCKLES": 1
+          },
+          "requiredResearch": [
+            "STR_HELL_KNUCKLES"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_HELL_PISTOL_EX",
+          "requiredItems": {
+            "STR_HELL_PISTOL": 4
+          },
+          "requiredResearch": [
+            "STR_HELL_PISTOL"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_HELL_SMG_EX",
+          "requiredItems": {
+            "STR_HELL_SMG": 2
+          },
+          "requiredResearch": [
+            "STR_HELL_SMG"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_HELL_SHOTGUN_EX",
+          "requiredItems": {
+            "STR_HELL_SHOTGUN": 1
+          },
+          "requiredResearch": [
+            "STR_HELL_SHOTGUN"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_HELL_RIFLE_EX",
+          "requiredItems": {
+            "STR_HELL_RIFLE": 1
+          },
+          "requiredResearch": [
+            "STR_HELL_RIFLE"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_HELL_CHAINGUN_EX",
+          "requiredItems": {
+            "STR_HELL_CHAINGUN": 1
+          },
+          "requiredResearch": [
+            "STR_HELL_CHAINGUN"
+          ],
+          "requiresBaseFunc": [
+            "WORKS",
+            "PSION"
+          ],
+          "cost": 0
+        },
+        {
+          "id": "STR_SUCCUBUS_CORPSE_EXTRACTION",
+          "requiredItems": {
+            "STR_SUCCUBUS_CORPSE": 1
+          },
+          "requiredResearch": [
+            "STR_SUCCUBUS_CORPSE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        },
+        {
+          "id": "STR_DOOM_SOLDIER_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_SOLDIER": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_SOLDIER",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 1000
+        },
+        {
+          "id": "STR_DOOM_SARGE_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_SARGE": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_SARGE",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 1000
+        },
+        {
+          "id": "STR_DOOM_GUNNER_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_GUNNER": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_GUNNER",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 1000
+        },
+        {
+          "id": "STR_DOOM_IMP_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_IMP_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_IMP_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 2000
+        },
+        {
+          "id": "STR_DOOM_DEMON_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_DEMON_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_DEMON_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 2000
+        },
+        {
+          "id": "STR_DOOM_SPECTRE_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_SPECTRE_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_SPECTRE_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 3000
+        },
+        {
+          "id": "STR_DOOM_CACODEMON_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_CACODEMON_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_CACODEMON_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 5000
+        },
+        {
+          "id": "STR_DOOM_HELL_BARON_EXTRACTION",
+          "requiredItems": {
+            "STR_DOOM_HELL_BARON_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_DOOM_HELL_BARON_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 20000
+        },
+        {
+          "id": "STR_BOGEYMAN_EXTRACTION",
+          "requiredItems": {
+            "STR_BOGEYMAN_TERRORIST": 1
+          },
+          "requiredResearch": [
+            "STR_BOGEYMAN_TERRORIST",
+            "STR_DEMONIC_ESSENCE"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 2000
+        },
+        {
+          "id": "STR_YEOMAN_TRAINING",
+          "requiredItems": {
+            "STR_SQUIRE": 1,
+            "STR_CHAINSAW": 1,
+            "STR_DOOMGUY_ARMOR": 1,
+            "STR_JADE_URN": 1
+          },
+          "requiredResearch": [
+            "STR_YEOMAN_TRAINING"
+          ],
+          "requiresBaseFunc": [
+            "PSION"
+          ],
+          "cost": 1000
+        },
+        {
+          "id": "STR_DEMONIC_RITUALS_E5",
+          "requiredItems": {
+            "STR_LOST_SOUL": 1
+          },
+          "requiredResearch": [
+            "STR_DEMONIC_RITUALS",
+            "STR_GODS_E5"
+          ],
+          "requiresBaseFunc": [
+            "SUMM"
+          ],
+          "cost": 666
+        },
+        {
+          "id": "STR_DEMONIC_RITUALS_E5_2",
+          "requiredItems": {
+            "STR_SKULL": 80,
+            "STR_SKULL_BIG": 8
+          },
+          "requiredResearch": [
+            "STR_DEMONIC_RITUALS",
+            "STR_GODS_E5"
+          ],
+          "requiresBaseFunc": [
+            "SUMM"
+          ],
+          "cost": 666
+        },
+        {
+          "id": "STR_TRANSFIGURATION_RITUALS_A",
+          "requiredItems": {
+            "STR_SLAVE": 1
+          },
+          "requiredResearch": [
+            "STR_TRANSFIGURATION_RITUALS"
+          ],
+          "requiresBaseFunc": [
+            "PSION"
+          ],
+          "cost": 7777
+        },
+        {
+          "id": "STR_TRANSFIGURATION_RITUALS_B",
+          "requiredItems": {
+            "STR_SLAVE_MAID": 1
+          },
+          "requiredResearch": [
+            "STR_TRANSFIGURATION_RITUALS"
+          ],
+          "requiresBaseFunc": [
+            "PSION"
+          ],
+          "cost": 7777
+        },
+        {
+          "id": "STR_DEMONIC_ESSENCE_PRIZE",
+          "requiredItems": {
+            "STR_TROPHY_CREDIT_WIZ_BIZ": 33
+          },
+          "requiredResearch": [
+            "STR_BOUNTY_HUNTING_PRIZE_WIZ_RESOURCES"
+          ],
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      ],
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_NO_SURVIVAL_PRIZE",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 6
+              }
+            ],
+            "scriptIds": [
+              "STR_NO_SURVIVAL_PRIZE"
+            ]
+          },
+          {
+            "event": "STR_LAZYASS_SADIST",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 1
+              }
+            ],
+            "scriptIds": [
+              "STR_CAPTAIN_LAZYASS_EVENTS_1",
+              "STR_CAPTAIN_LAZYASS_EVENTS_2",
+              "STR_CAPTAIN_LAZYASS_EVENTS_3",
+              "STR_CAPTAIN_LAZYASS_EVENTS_4"
+            ]
+          },
+          {
+            "event": "STR_GDX_EVENT_MAGIC",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ],
+            "scriptIds": [
+              "STR_GDX_EVENT_ROMANCE_1",
+              "STR_GDX_EVENT_ROMANCE_2",
+              "STR_GDX_EVENT_ROMANCE_3",
+              "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+            ]
+          },
+          {
+            "event": "STR_GDX_EVENT_ABYSS_SHUNT",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 6
+              },
+              {
+                "mode": "randomOneOf",
+                "choices": 3
+              }
+            ],
+            "scriptIds": [
+              "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_1",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_2",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_3",
+              "STR_GDX_EVENT_VAMPIRE_ROUTE_4"
+            ]
+          },
+          {
+            "event": "STR_CODEX_BONUS_G7B",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 13
+              }
+            ],
+            "scriptIds": [
+              "STR_CODEX_BONUS_G7"
+            ]
+          }
+        ],
+        "mapSources": 54,
+        "keys": [
+          "exists",
+          "buyCost",
+          "buyRequires",
+          "buyRequirements",
+          "buyRequiresBaseFunc",
+          "buyRequiresCountry",
+          "generalRequires",
+          "manufacture",
+          "randomManufacture",
+          "researchGrants",
+          "eventGrants",
+          "mapLoot"
+        ]
+      },
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": true,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CIVILIZATION",
+          "STR_SLAVE_SKILLED_TRAINING",
+          "STR_CROWNING_UC"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EMANCIPATION",
+        "requiresBaseFunc": [
+          "CULT"
+        ],
+        "cost": 20
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    },
+    {
+      "id": "STR_GDX_044",
+      "active": false,
+      "disabled": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_044",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "recipes": [],
+      "supply": null,
+      "events": [],
+      "receipts": []
+    }
+  ]
+}
