@@ -1,0 +1,134 @@
+{
+  "schema": "ALT4_JACKASS_EVENT_CADENCE_V1",
+  "sourceCount": 408,
+  "unresolved": [],
+  "repeatSlots": 23,
+  "repeatExcess": 314,
+  "scriptCumulativeExcess": 218,
+  "firstScriptExcess": {
+    "index": 404,
+    "month": 18,
+    "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+    "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+    "type": "eventResearch",
+    "research": "STR_VIP_002",
+    "possible": [
+      "repeatable"
+    ],
+    "scriptCumulative": 20,
+    "scriptUpper": 19,
+    "scriptExcess": true,
+    "eventCumulative": 24,
+    "monthlyEventUpper": 76,
+    "monthlyEventExcess": false
+  },
+  "monthlyEventExcess": 48,
+  "firstMonthlyEventExcess": {
+    "index": 639,
+    "month": 20,
+    "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+    "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+    "type": "eventResearch",
+    "research": "STR_HUMAN_MALE_3",
+    "possible": [
+      "repeatable"
+    ],
+    "scriptCumulative": 83,
+    "scriptUpper": 21,
+    "scriptExcess": true,
+    "eventCumulative": 85,
+    "monthlyEventUpper": 84,
+    "monthlyEventExcess": true
+  },
+  "largestSlots": [
+    {
+      "month": 20,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "count": 87,
+      "events": [
+        "STR_GOLD_AT_SEANS_NEW_FACES",
+        "STR_GOLD_CHARM",
+        "STR_GOLD_MYSTERIOUS_CAVE_STORAGE"
+      ]
+    },
+    {
+      "month": 20,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "count": 79,
+      "events": [
+        "STR_HYBRID_OF_TWILIGHT_EVENT",
+        "STR_TRAIN_YOUR_BODY_EVENT",
+        "STR_TROUBLESEEKING_ALLY",
+        "STR_JACKDUMB_SEDUCTION",
+        "STR_GOLD_SCORED",
+        "STR_TROUBLESEEKING_FRIENDS",
+        "STR_TROUBLESEEKING_ENEMY",
+        "STR_JACKDUMB_PIRATEZ"
+      ]
+    },
+    {
+      "month": 18,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "count": 44,
+      "events": [
+        "STR_GOLD_AT_SEANS_NEW_FACES",
+        "STR_COOKING_EVENT_RECIPES"
+      ]
+    },
+    {
+      "month": 20,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "count": 20,
+      "events": [
+        "STR_RED_WAY_OF_THE_SWORD"
+      ]
+    },
+    {
+      "month": 20,
+      "script": "STR_TURAN_MONEYLOSS_EVENT",
+      "count": 19,
+      "events": [
+        "STR_TURAN_MONEYLOSS_EVENT"
+      ]
+    },
+    {
+      "month": 30,
+      "script": "STR_TURAN_MONEYLOSS_EVENT",
+      "count": 11,
+      "events": [
+        "STR_TURAN_MONEYLOSS_EVENT"
+      ]
+    },
+    {
+      "month": 18,
+      "script": "STR_GNOME_TECH_EVENT",
+      "count": 10,
+      "events": [
+        "STR_GNOME_TECH_EVENT"
+      ]
+    },
+    {
+      "month": 24,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "count": 9,
+      "events": [
+        "STR_TROUBLESEEKING_ENEMY"
+      ]
+    }
+  ],
+  "scriptExcessById": {
+    "STR_CAPTAIN_GOLD_EVENTS_1": 131,
+    "STR_CAPTAIN_RED_EVENTS_1": 1,
+    "STR_CAPTAIN_JACKDUMB_EVENTS_1": 86
+  },
+  "limitations": [
+    "Cumulative bound allows delayed delivery and ignores trigger eligibility, so over-counting capacity is intentional",
+    "Script attribution is fixed in route; alternate scripts may repair it",
+    "Global monthly bound excludes non-monthly research/instant spawns; no universal impossibility claim",
+    "No chronological repair or native gameplay executed"
+  ],
+  "actualGameCertified": false,
+  "finalCombination": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0
+}
