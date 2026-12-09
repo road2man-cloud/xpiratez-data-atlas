@@ -2,7 +2,7 @@
 // Every projected 11-stat raw/bonus/effective vector is compared to the
 // original SHA-256-verified candidate; game rules and research remain unchanged.
 import {STAT_KEYS,initialState,bonusStats,statChangeEngineEstimate} from './eligibility.js';
-import {WITNESS_STATS} from './origin-witness.js';
+import {WITNESS_STATS} from './origin-witness.js?v=xpz-c-whole-candidate-54-4';
 
 export const DISPLAY_STATS=Object.freeze([
   'tu','stamina','health','bravery','reactions','firing','throwing',

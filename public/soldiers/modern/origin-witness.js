@@ -1,8 +1,8 @@
 import {applyFacilityCapability} from './facility-capability.js';
-import {applySpecimenPurchase,checkMapSpecimenAssumption} from './specimen-supply.js?v=20261201-map-condition-1';
+import {applySpecimenPurchase,checkMapSpecimenAssumption,mapSpecimenClaimKey} from './specimen-supply.js?v=xpz-c-whole-candidate-54-4';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
-import {verifyCampaignSequence} from './campaign-proof.js?v=20261201-coproduct-1';
+import {verifyCampaignSequence} from './campaign-proof.js?v=xpz-c-whole-candidate-54-4';
 import {initialState,bonusStats,STAT_KEYS} from './eligibility.js';
 import {eventScriptVerdict} from './event-chronology.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261105-campaign-context-1';
@@ -87,10 +87,14 @@ export function applyOriginWitnessStep(input,step,data){
       return {ok:true,world,assumed:true,notes:['게임 시작 난이도 '+step.difficulty+'로 고정한 조건부 시나리오']};
     }
     if(step.type==='externalInputs'){
+      const hasMapClaim=Object.hasOwn(step,'mapLootEvidence');
+      if(hasMapClaim&&Object.hasOwn(step,'facilityEvidence'))throw Error('map/facility evidence mixed');
       if(Object.hasOwn(step,'facilityEvidence'))return applyFacilityCapability(input,step,data);
       if(step.assumption!==true||!step.reason)throw Error('미확보 자원 가정을 명시해야 함');
       const mapCheck=Object.hasOwn(step,'mapLootEvidence')?checkMapSpecimenAssumption(world,step,data):null;
       if(mapCheck&&!mapCheck.ok)throw Error(mapCheck.reason);
+      const claimKey=hasMapClaim?mapSpecimenClaimKey(step.mapLootEvidence):null;
+      if(claimKey!==null&&world.mapClaimKeys?.includes(claimKey))throw Error('duplicate map claim: '+claimKey);
       for(const [id,n] of Object.entries(step.items||{})){
         if((!data.itemSupply?.[id]&&!data.sourceItemIds?.has(id))||!Number.isSafeInteger(n)||n<1||n>1000000)
           throw Error('원본에 없는 물품/잘못된 수량: '+id);
@@ -99,6 +103,7 @@ export function applyOriginWitnessStep(input,step,data){
       const known=knownBaseFunctions(data);
       for(const id of step.functions||[]){if(!known.has(id))throw Error('알 수 없는 기지 기능: '+id);world.baseFunctions.add(id);}
       if(step.funds!=null){if(!Number.isSafeInteger(step.funds)||step.funds<0||step.funds>1000000000)throw Error('자금 가정 범위 오류');world.funds+=step.funds;}
+      if(claimKey!==null)world.mapClaimKeys=[...(world.mapClaimKeys||[]),claimKey];
       return {ok:true,world,assumed:true,notes:['외부 획득 미검증: '+step.reason,...(mapCheck?.notes||[])]};
     }
     if(step.type==='recruit')return {ok:true,...recruit(world,step,data)};

@@ -1,7 +1,7 @@
 // Branch-scoped fork of context-v2. Separate source preserves existing replay fingerprints.
 // Goal-directed planning from ZERO completed research. This only selects
 // actions; origin-witness -> campaign-proof owns all research state changes.
-import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js';
+import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=xpz-c-whole-candidate-54-4';
 import {auditOriginCampaignContext} from './origin-campaign-context.js';
 import {advanceResearchGoals} from './research-progress-core.mjs';
 const arr=x=>Array.isArray(x)?x:[];
