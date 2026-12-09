@@ -1,14 +1,14 @@
-import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-8';
+import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-9';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-8';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-9';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
-import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-8';
-import {mountTerminalCareerDetails} from './terminal-career-details.js?v=xpz-c-whole-candidate-54-8';
-import {projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-8';
+import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-9';
+import {mountTerminalCareerDetails} from './terminal-career-details.js?v=xpz-c-whole-candidate-54-9';
+import {projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-9';
 import {auditOriginCampaignContext} from './origin-campaign-context.js';
-import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-8';
-import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-8';
+import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-9';
+import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-9';
 const $=id=>document.getElementById(id);
 const vector=s=>statKeys.every(k=>Number.isFinite(s?.[k]))?statKeys.map(k=>s[k]):null;
 const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -137,7 +137,7 @@ async function init(){
  const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
  const proofPanel=$('routePruningEvidence');
  if($('originMaxima').dataset.validation==='validated'&&archive.pruningSource){
-  const loadProof=async()=>{if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return;proofPanel.dataset.pruningStatus='loading';try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-8');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}};
+  const loadProof=async()=>{if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return;proofPanel.dataset.pruningStatus='loading';try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-9');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}};
   proofPanel.addEventListener('toggle',loadProof);void loadProof();
  }else{proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';}
  $('search').addEventListener('input',()=>table.searchChanged());

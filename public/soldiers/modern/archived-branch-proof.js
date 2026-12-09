@@ -1,5 +1,5 @@
-import {replayOriginWitness} from './origin-witness.js?v=xpz-c-whole-candidate-54-8';
-import {researchBranchEvidence} from './origin-branch-evidence.js?v=xpz-c-whole-candidate-54-8';
+import {replayOriginWitness} from './origin-witness.js?v=xpz-c-whole-candidate-54-9';
+import {researchBranchEvidence} from './origin-branch-evidence.js?v=xpz-c-whole-candidate-54-9';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
 // An archive checksum is not a proof that the saved branch chronology is true.

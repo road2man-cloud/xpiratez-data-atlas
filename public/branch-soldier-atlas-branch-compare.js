@@ -1,5 +1,5 @@
-import {compareBranches,diffSets,unpackOptions,sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-8';
-import {routeUrl,branchUrl} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-8';
+import {compareBranches,diffSets,unpackOptions,sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-9';
+import {routeUrl,branchUrl} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-9';
 const root=new URL('./',import.meta.url),$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const fmt=n=>n.toLocaleString('ko-KR');

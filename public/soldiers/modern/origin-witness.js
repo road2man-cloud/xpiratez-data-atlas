@@ -1,8 +1,8 @@
 import {applyFacilityCapability} from './facility-capability.js';
-import {applySpecimenPurchase,checkMapSpecimenAssumption,mapSpecimenClaimKey} from './specimen-supply.js?v=xpz-c-whole-candidate-54-8';
+import {applySpecimenPurchase,checkMapSpecimenAssumption,mapSpecimenClaimKey} from './specimen-supply.js?v=xpz-c-whole-candidate-54-9';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
-import {verifyCampaignSequence} from './campaign-proof.js?v=xpz-c-whole-candidate-54-8';
+import {verifyCampaignSequence} from './campaign-proof.js?v=xpz-c-whole-candidate-54-9';
 import {initialState,bonusStats,STAT_KEYS} from './eligibility.js';
 import {eventScriptVerdict} from './event-chronology.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261105-campaign-context-1';

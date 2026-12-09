@@ -1,4 +1,4 @@
-import {statKeys,filterRows,sum} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-8';
+import {statKeys,filterRows,sum} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-9';
 const validList=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');
 export function unpackOptions(raw,metadata){
  if(raw.schema!=='ATLAS_BRANCH_OPTIONS_V1'||raw.sourceMetadataSha256!==metadata)throw Error('분기 자료 버전 불일치');

@@ -12,7 +12,8 @@
 <details><summary>현재 완료 / 배제된 연구</summary><h3>완료</h3><pre id="completed"></pre><h3>배제</h3><pre id="disabled"></pre></details></section>
 <details class="forward-panel"><summary>보조 근거 · 기존 등록 경로 따라가기</summary><p>기존 병종 육성 이력에서 선별한 원본 시간순 연구경로입니다. 연구에 영향을 줄 수 있는 모집·시술·제조·자원 단계는 삭제하지 않습니다. 각 단계를 시작부터 다시 재생합니다.</p>
 <button id="registered-load" type="button">배포된 등록 경로 불러오기</button><label>생성기 JSON 파일 <input id="registered-file" type="file" accept=".json,application/json"></label>
-<label>경로 <select id="registered-select"></select></label><button id="guide-start" disabled>연구 0개부터 안내</button>
+<label>경로 <select id="registered-select"></select></label><button id="guide-start" disabled>연구 0개부터 안내</button> <button id="registered-verify" type="button" disabled>선택 경로 전체 독립 검증</button>
+<p id="registered-audit-message" aria-live="polite">독립 검증 전에는 저장된 연구 발견 시점과 종료 상태를 표시하지 않습니다.</p>
 <p id="coverage-status" aria-live="polite">등록 경로 묶음 미로딩</p><div id="target-results"></div>
 <p id="guide-status" aria-live="polite"></p><button id="guide-next" disabled>다음 등록 단계 실행</button> <button id="guide-stop" disabled>안내 종료하고 자유 탐색</button></details>
 <section class="forward-panel" id="live-research-controls"><h2>연구 트리의 다음 분기 검색</h2>
@@ -23,4 +24,4 @@
 <section class="forward-panel"><h2>경로 저장 및 재개</h2><p>출처 해시와 순서가 동일한 연구 전용 JSON 이력만 가져올 수 있습니다. 다른 버전 또는 실패한 단계는 건너뛰지 않고 거부합니다. 모집·시술이 포함된 경로는 등록 출생 원본 묶음을 먼저 로드해야 합니다. 세이브 파일은 수정하지 않습니다.</p>
 <label>내보내기<textarea id="export" readonly rows="8"></textarea></label><button id="copy">JSON 선택 / 복사</button>
 <label>가져오기<textarea id="import" rows="6" placeholder="위에서 내보낸 JSON"></textarea></label><button id="import-button">처음부터 재생</button></section></div></main>
-<script type="module" src="./forward-app.js?v=xpz-c-whole-candidate-54-8"></script></body></html>
+<script type="module" src="./forward-app.js?v=xpz-c-whole-candidate-54-9"></script></body></html>
