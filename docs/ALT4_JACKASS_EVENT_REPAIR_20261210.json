@@ -1,0 +1,105 @@
+{
+  "schema": "ALT4_JACKASS_EVENT_REPAIR_V1",
+  "checkpoint": {
+    "index": 404,
+    "month": 18,
+    "original": {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_VIP_002",
+      "assumeOutcome": true
+    },
+    "alternative": {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_VIP_002",
+      "assumeOutcome": true
+    },
+    "verdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 15%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 18,
+      "weight": 150,
+      "totalWeight": 995,
+      "eligibleIfConditionsMet": true
+    },
+    "priorAltExecutions": 5,
+    "optimisticAltCapacity": 19,
+    "beforeHash": "bc0fdc0273aeedfb8e99712120bc6e71b8d407c116c8a23d3f2999a459aa6689",
+    "source": {
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "mode": "weighted",
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 150,
+          "totalWeight": 995
+        }
+      ],
+      "oneTimeEarlier": [],
+      "oneTimeWeight": null,
+      "oneTimeTotal": null,
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 15,
+      "researchPositive": [
+        "STR_CAPTAIN_GOLD"
+      ],
+      "researchNegative": [],
+      "itemPositive": [],
+      "itemNegative": [],
+      "facilityPositive": [],
+      "facilityNegative": [],
+      "soldierTypePositive": [],
+      "soldierTypeNegative": [],
+      "regionPositive": [],
+      "regionNegative": [],
+      "countryPositive": [],
+      "countryNegative": [],
+      "pactPositive": [],
+      "pactNegative": [],
+      "otherConditions": {}
+    },
+    "eventAccepted": true,
+    "receiptAccepted": true,
+    "sameWorldAfterReceipt": true
+  },
+  "accepted": 2497,
+  "firstFailure": null,
+  "research": 1834,
+  "disabled": 63,
+  "month": 34,
+  "digest": "67c7352fa528b9040bcfc78d7e9d8a55fa232944160e5b3cd920bddd40ff1d06",
+  "originalDigest": "67c7352fa528b9040bcfc78d7e9d8a55fa232944160e5b3cd920bddd40ff1d06",
+  "sameWorld": true,
+  "routeDelta": {
+    "source": "ALT4_JACKASS_BASELINE_VECTOR_20261209.json",
+    "removeOriginalIndex": 16,
+    "birth": {
+      "index": 1,
+      "band": "max",
+      "assumeBirthBand": true
+    },
+    "replaceScriptAtOriginalIndices": [
+      404,
+      405
+    ],
+    "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+    "remapRewardSourceIndices": true
+  },
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0,
+  "limitations": [
+    "Single attribution repair only; optimistic cumulative slack does not prove actual monthly spawn eligibility or allocation",
+    "Other cadence violations remain",
+    "No native gameplay executed"
+  ]
+}
