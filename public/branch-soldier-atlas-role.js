@@ -1,4 +1,4 @@
-import {roles,roleAxes,recommend} from './branch-soldier-atlas-role-core.js?v=xpz-c-whole-candidate-54-4';
+import {roles,roleAxes,recommend} from './branch-soldier-atlas-role-core.js?v=xpz-c-whole-candidate-54-5';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 export function setupRole({labels,change}){

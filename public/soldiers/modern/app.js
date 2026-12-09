@@ -1,28 +1,28 @@
 // Read-only, source-first Soldier DB. Local save comparison never modifies a save.
-import {loadRuntime} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-4';
-import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=xpz-c-whole-candidate-54-4';
+import {loadRuntime} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-5';
+import {trainingDetailHtml,mountCanonicalRuleCatalog} from './canonical-rules-v170.js?v=xpz-c-whole-candidate-54-5';
 
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-4';
-import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-4';
-import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-4';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-5';
+import {loadExplorationRows,statKeys,exactCareerUrl,branchUrl,completionSummaryText} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-5';
+import {bodyCareerSummary} from '../../branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-5';
 import {loadBranchSoldierResults,buildOriginGrowthIndex,buildBodyGrowthIndex,registryCoverage} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
 import {evidenceLabel} from '../../branch-soldier-maxima.js';
 import {mergeAllOriginRows,mergeOriginExtensionRows,allOriginCoverageText,originCapButton,renderAllOriginCap,renderOriginExtension} from '../../branch-soldier-origin-cap.js?v=20261124-origin-extension-1';
 import {populationCoverageText,populationOriginMarkup,populationUnlockOriginMarkup,populationEventOriginMarkup,populationPreboundOriginMarkup} from '../../branch-soldier-population.js?v=20261126-coverage-40-unified';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
-import {mountTerminalCareerDetails} from './terminal-career-details.js?v=xpz-c-whole-candidate-54-4';
+import {mountTerminalCareerDetails} from './terminal-career-details.js?v=xpz-c-whole-candidate-54-5';
 import {renderResearchRelations,researchRelations} from '../../research-relations.js';
-import {replayOriginWitness,WITNESS_STATS} from './origin-witness.js?v=xpz-c-whole-candidate-54-4';
+import {replayOriginWitness,WITNESS_STATS} from './origin-witness.js?v=xpz-c-whole-candidate-54-5';
 import {auditOriginCampaignContext,candidateMatchesCampaign} from './origin-campaign-context.js?v=20261105-campaign-context-1';
 import {researchBranchEvidence} from './origin-branch-evidence.js';
-import {DISPLAY_STATS,displayTotal,projectBirthStats,projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-4';
-import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-4';
-import {educationBranchReport,auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-4';
-import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transformationCount,excludedTrainingCount} from './origin-route-tiebreak.js?v=xpz-c-whole-candidate-54-4';
+import {DISPLAY_STATS,displayTotal,projectBirthStats,projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-5';
+import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-5';
+import {educationBranchReport,auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-5';
+import {preferredOriginCandidate,routeTieEvidence,sameRouteStatVector,transformationCount,excludedTrainingCount} from './origin-route-tiebreak.js?v=xpz-c-whole-candidate-54-5';
 import {SHARED_TERMINALS,originRankingCandidates,sharedTerminalCandidates,sharedTerminalSourceAudit} from './shared-terminal-targets.js?v=20261106-chort-separated-1';
 import {renderAcquisitionPaths} from './acquisition-paths.js?v=20261105-compact-supply-1';
 import {buildAcquisitionTree,buildAcquisitionSubtree,renderAcquisitionTree} from './acquisition-condition-tree.js?v=20261105-compact-supply-1';
-import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=xpz-c-whole-candidate-54-4';
+import {mountAcquisitionTechViewer} from './acquisition-tech-view.js?v=xpz-c-whole-candidate-54-5';
 import {routeCandidate,routeNumbers,routeDifference,routeEvidence,routeOnly} from './route-table-compare.js';
 import {newbornDistribution,newbornPairChance,newbornTailChance,newbornRawPairs} from './birth-rng-math.js';
 import {conditionBirthPairs} from './birth-selection.js';
@@ -1304,7 +1304,7 @@ function mountOriginChronology(details,steps){
   const run=()=>{
     if(!details.open||started||!output.isConnected)return;
     started=true;output.dataset.logicalResearchStatus='loading';output.textContent='선택한 원장의 공통 시간순 재생 중…';
-    import('./logical-research-route.js?v=xpz-c-whole-candidate-54-4').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
+    import('./logical-research-route.js?v=xpz-c-whole-candidate-54-5').then(({prepareForwardData,repairLogicalResearchRoute,renderLogicalResearchRoute})=>{
       if(!output.isConnected)return;
       const data=prepareForwardData(DATA,CATALOG);
       const result=repairLogicalResearchRoute(steps,data,{contextual:true});
@@ -1317,13 +1317,13 @@ function mountTrainingResearch(detail,training){
   const output=detail.querySelector('[data-training-chronology-output]');
   if(!output)return;
   output.dataset.logicalResearchStatus='loading';
-  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-4').then(({mountLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-5').then(({mountLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     mountLogicalResearchRoute(output,DATA,[{label:(training.koName||training.id)+' 직접 요구 연구',ids:training.requires||[]}],name,CATALOG);
   }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
 }
 function showLogicalResearchOutput(output,id){
-  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-4').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
+  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-5').then(({getLogicalResearchRoute,renderLogicalResearchRoute})=>{
     if(!output.isConnected)return;
     const {result,rules}=getLogicalResearchRoute(DATA,id,CATALOG);
     renderLogicalResearchRoute(output,result,name,rules);

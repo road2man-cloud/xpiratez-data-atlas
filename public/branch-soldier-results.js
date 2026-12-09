@@ -3,10 +3,10 @@
 import {buildBranchRouteIndex,parseTargets,matchesTargets,modelProfiles,profileWitnessIds} from "./branch-soldier-query.js?v=20261124-exact-resources-1";
 import {independentMaxima,registryCandidate,evidenceLabel} from "./branch-soldier-maxima.js";
 import {loadBranchSoldierResults,routeActionCount,registeredRouteDepths,buildBodyGrowthIndex} from "./branch-soldier-catalog.js?v=20261128-economy-codec-108";
-import {loadRuntime} from "./db-runtime.js?v=xpz-c-whole-candidate-54-4";
-import {loadCareerRows,statKeys,sum,exactCareerUrl,routeObjective,routeThreshold,completionSummaryText} from "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-4";
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from "./branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-4";
-import {bodyCareerSummary,indexCareerBranches,branchCareerRows,writeStatMinimums} from "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-4";
+import {loadRuntime} from "./db-runtime.js?v=xpz-c-whole-candidate-54-5";
+import {loadCareerRows,statKeys,sum,exactCareerUrl,routeObjective,routeThreshold,completionSummaryText} from "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-5";
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from "./branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-5";
+import {bodyCareerSummary,indexCareerBranches,branchCareerRows,writeStatMinimums} from "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-5";
 import {branchOriginBaselineMarkup} from "./branch-soldier-origin-baseline.js?v=20261124-population-1";
 import {populationCoverageText,populationBranchMarkup,populationBoundMarkup} from "./branch-soldier-population.js?v=20261126-coverage-40-unified";
 import {allOriginCoverageText} from "./branch-soldier-origin-cap.js?v=20261124-all-origin-4324-fix1";
@@ -81,7 +81,7 @@ if(ROOT){
   d.dataset.started="true";output.textContent="공통 순방향 연구경로 재생 중…";
   try{
    if(!branchChronologyInputs)branchChronologyInputs=Promise.all([
-    import("./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-4"),
+    import("./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-5"),
     loadRuntime(new URL("./data/soldier-source-catalog.json",import.meta.url).href),
     modern||loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href)
    ]).catch(e=>{branchChronologyInputs=null;throw e;});

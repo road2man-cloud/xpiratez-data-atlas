@@ -104,7 +104,7 @@
     controls.detailFields.replaceChildren();
     controls.detailResearch.replaceChildren();
     const routeHost=addText(controls.detailResearch,'div','공통 시간순 연구경로 준비 중…');
-    import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-4').then(({mountItemResearchChronology})=>{
+    import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-5').then(({mountItemResearchChronology})=>{
       if(!routeHost.isConnected)return;
       mountItemResearchChronology(routeHost,{item,meta:s.meta});
     }).catch(error=>{

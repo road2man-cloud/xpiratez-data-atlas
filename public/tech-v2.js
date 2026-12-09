@@ -32,7 +32,7 @@
   const routeStatus=id=>!state.coverage?'unknown':!state.coverage.targets.has(id)?'outside':state.coverage.hits.has(id)?'stored':'missing';
   async function loadCoverage(){
     try{
-      const {RESEARCH_SEED_PACK:p}=await import(new URL('soldiers/modern/precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-4',root).href);
+      const {RESEARCH_SEED_PACK:p}=await import(new URL('soldiers/modern/precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-5',root).href);
       const hash=state.meta.sourceFiles?.find(f=>f.path==='metadata.yml')?.sha256,i=p.prefixIndex;
       if(!hash||p.sourceVersion!=='v.o2'||p.sourceMetadataSha256!==hash||i?.sourceMetadataSha256!==hash||i.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||i.requiresCurrentReplay!==true)throw Error('공통 원장 출처 불일치');
       const targets=new Set(p.targets),hits=new Map();
@@ -148,7 +148,7 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    import(new URL('tech-research-chronology.js?v=xpz-c-whole-candidate-54-4',root).href).then(({mountTechResearchChronology})=>{
+    import(new URL('tech-research-chronology.js?v=xpz-c-whole-candidate-54-5',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected||$('detail').hidden)return;
       chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
