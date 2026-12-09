@@ -1,6 +1,6 @@
 // Import existing published chronological witnesses without dropping context.
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
-import {newForwardSession,FORWARD_SCHEMA} from './forward-core.js?v=xpz-c-whole-candidate-54-9';
+import {newForwardSession,FORWARD_SCHEMA} from './forward-core.js?v=xpz-c-whole-candidate-54-10';
 export const REGISTERED_SCHEMA='XPZ_VO2_REGISTERED_FORWARD_V2';
 const LEGACY_SCHEMA='XPZ_VO2_REGISTERED_FORWARD_V1';
 export async function shaJSON(value){

@@ -2,7 +2,7 @@
 // population-scalar-upper-bound.mjs and population-chronological-career-core.mjs.
 // No grant of research and no actual-game certification.
 import {STAT_KEYS} from './eligibility.js';
-import {applyOriginWitnessStep} from './origin-witness.js?v=xpz-c-whole-candidate-54-9';
+import {applyOriginWitnessStep} from './origin-witness.js?v=xpz-c-whole-candidate-54-10';
 export const CAREER_CONTEXT_TYPES=new Set(['conditionalCapGrowth','conditionalPromotion','conditionalMedal']);
 // Existing source-backed policy: tools/population-frontier-default-rank.mjs.
 // Custom rank lists/refNode and promotion prohibition always take precedence.

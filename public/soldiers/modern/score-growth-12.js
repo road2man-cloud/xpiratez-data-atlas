@@ -4,7 +4,7 @@
 import {STAT_KEYS,initialState,bonusStats} from './eligibility.js';
 import {createStatEnvelope,advanceStatEnvelope} from './stat-envelope.js?v=20261103-stamina-bound-fix-1';
 import {growStatEnvelope} from './growth-envelope.js';
-import {DISPLAY_STATS,displayTotal} from './score-12.js?v=xpz-c-whole-candidate-54-9';
+import {DISPLAY_STATS,displayTotal} from './score-12.js?v=xpz-c-whole-candidate-54-10';
 
 function futureGrowth(bounds,state,data){
   const physical=growStatEnvelope(bounds,state,data,'@PHYS_TRAINING');

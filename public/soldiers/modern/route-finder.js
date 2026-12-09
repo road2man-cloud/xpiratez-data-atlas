@@ -4,7 +4,7 @@
 // an exhaustive proof of all future game outcomes. A missing witness is NEVER
 // a permanent exclusion. Random/event outcomes are kept in a separate
 // conditional search; no save or personal data is transmitted.
-import {verifyCampaignSequence} from "./campaign-proof.js?v=xpz-c-whole-candidate-54-9";
+import {verifyCampaignSequence} from "./campaign-proof.js?v=xpz-c-whole-candidate-54-10";
 import {reachableSoldierTypes,structuralTransformationVerdict}
   from "./eligibility.js";
 const arr=x=>Array.isArray(x)?x:[];

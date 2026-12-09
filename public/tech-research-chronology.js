@@ -1,6 +1,6 @@
 import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from './research/legacy-free-order.js?v=20261201-legacy-prefix-state-1';
 // Version-isolated research chronology for manufacture and tech detail pages.
-import {loadRuntime} from './db-runtime.js?v=xpz-c-whole-candidate-54-9';
+import {loadRuntime} from './db-runtime.js?v=xpz-c-whole-candidate-54-10';
 const root=new URL('./',import.meta.url),arr=x=>Array.isArray(x)?x:typeof x==='string'?[x]:[];
 const unique=x=>[...new Set(arr(x).filter(v=>typeof v==='string'&&v))];
 // Do not silently turn malformed source conditions into an empty gate set.
@@ -76,7 +76,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-9');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();
    if(facilityGate){

@@ -1,4 +1,4 @@
-import {statKeys} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-9';
+import {statKeys} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
 // Explicit player preferences, not inferred engine damage or combat formulas.
 export const roles={
  shooter:{name:'사격수',axes:['firing','tu','reactions','stamina']},

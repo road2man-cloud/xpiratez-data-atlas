@@ -1,14 +1,14 @@
-import {yieldToBrowser} from './db-runtime.js?v=xpz-c-whole-candidate-54-9';
-import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=xpz-c-whole-candidate-54-9';
+import {yieldToBrowser} from './db-runtime.js?v=xpz-c-whole-candidate-54-10';
+import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=xpz-c-whole-candidate-54-10';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
-import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-9';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-9';
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-9';
-import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-9';
-import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-9';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-10';
+import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-10';
+import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-10';
 import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=20261130-current-replay-filter-1';
 import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-frontier.js?v=82-repeat-compact';
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
@@ -16,8 +16,8 @@ import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
 import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
-import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-9';
-import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-9';
+import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-10';
+import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-10';
 const root=new URL('./',import.meta.url);
 export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
@@ -379,7 +379,7 @@ async function showResearch(r){
  if(r.originWitness){
   const branchHost=el('details');branchHost.dataset.branchProofStatus='idle';
   branchHost.append(el('summary','저장된 연구 분기·폐쇄 시점 검증 (원본 감사)'));content.append(branchHost);
-  const loadBranchProof=async()=>{if(!branchHost.open||branchHost.dataset.branchProofStatus!=='idle')return;branchHost.dataset.branchProofStatus='loading';try{const mod=await import('./soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-9');if(token!==dialogToken||!branchHost.isConnected)return;branchHost.replaceChildren();mod.mountArchivedBranchEvidence(branchHost,{witness:r.originWitness,data:modern,name});}catch(error){if(token===dialogToken&&branchHost.isConnected){branchHost.dataset.branchProofStatus='unresolved';branchHost.append(el('p','저장 분기 검증 미해결: '+error.message));}}};
+  const loadBranchProof=async()=>{if(!branchHost.open||branchHost.dataset.branchProofStatus!=='idle')return;branchHost.dataset.branchProofStatus='loading';try{const mod=await import('./soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-10');if(token!==dialogToken||!branchHost.isConnected)return;branchHost.replaceChildren();mod.mountArchivedBranchEvidence(branchHost,{witness:r.originWitness,data:modern,name});}catch(error){if(token===dialogToken&&branchHost.isConnected){branchHost.dataset.branchProofStatus='unresolved';branchHost.append(el('p','저장 분기 검증 미해결: '+error.message));}}};
   branchHost.addEventListener('toggle',loadBranchProof);
  }
  if(status.kind==='replayed'||status.kind==='repaired'){
