@@ -1,0 +1,56 @@
+{
+  "schema": "ALT4_JACKASS_EVENT_ALLOCATION_V1",
+  "demands": 409,
+  "baseline": {
+    "extra": 0,
+    "matched": 351,
+    "unmatched": 58,
+    "first": {
+      "index": 639,
+      "month": 20,
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "type": "eventResearch",
+      "eligibleSlots": 84
+    },
+    "unmatchedByEvent": {
+      "STR_GOLD_AT_SEANS_NEW_FACES": 45,
+      "STR_GOLD_CHARM": 1,
+      "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 12
+    }
+  },
+  "minimumUniformExtraMonthsRelaxed": 15,
+  "previousMonthTest": {
+    "extra": 14,
+    "matched": 407,
+    "unmatched": 2,
+    "first": {
+      "index": 1565,
+      "month": 20,
+      "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "type": "eventItem",
+      "eligibleSlots": 105
+    },
+    "unmatchedByEvent": {
+      "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 2
+    }
+  },
+  "solution": {
+    "extra": 15,
+    "matched": 409,
+    "unmatched": 0,
+    "first": null,
+    "unmatchedByEvent": {}
+  },
+  "allocationSha": "6c032c7a15b60fe2059c409ccd05096a26fc1424d43112570405c23d5b28a34a",
+  "limitations": [
+    "Optimistic matching only, ignores research/item/facility/country triggers and global one-time uniqueness",
+    "Month0 deadlines fixed; all positive deadlines shifted uniformly; this is not a general minimal repair",
+    "Delayed events permitted without checking actual timer",
+    "No game replay or actual scheduling proof"
+  ],
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0
+}
