@@ -9,6 +9,12 @@ if(!chrome){server?.close();throw Error('Browser required for the deployed catal
 let browser;
 try{
  browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-gpu']});
+ if(process.argv.includes('--comparison-only')){
+  const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
+  const part=process.argv.find(x=>x.startsWith('--comparison-part='))?.split('=')[1]||'all';
+  await checkSoldierComparison(browser,{base,part});
+  console.log('Focused current comparison contract only; NOT full publication certification.');
+ }else{
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  await page.goto(url(''),{waitUntil:'domcontentloaded'});
@@ -561,6 +567,7 @@ try{
  }
  assert.deepEqual(errors,[],errors.join('\n'));
  console.log('PASS source-first read-only Soldier DB browser gate | '+base);
+ }
 }finally{
  await browser?.close();
  if(server){server.closeAllConnections?.();await new Promise(ok=>server.close(ok));}

@@ -1,7 +1,7 @@
 // A matching 12-stat total is not proof of the same soldier performance.
 // Only compare source-replayed routes with the SAME final body and complete
 // 12-stat projection; research/material/growth-time costs remain unranked.
-import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-5';
+import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-6';
 
 export function excludedTrainingCount(candidate){
   // When original v.o2 rules are loaded, count only future options for the

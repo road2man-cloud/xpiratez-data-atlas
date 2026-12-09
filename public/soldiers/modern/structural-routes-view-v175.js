@@ -1,6 +1,6 @@
 // Structural candidate data inside the existing canonical body/training catalog.
-import {mountLogicalResearchRoute} from './logical-research-route.js?v=xpz-c-whole-candidate-54-5';
-import {acquisitionResearchRequest,trainingResearchRequest} from './acquisition-tech-view.js?v=xpz-c-whole-candidate-54-5';
+import {mountLogicalResearchRoute} from './logical-research-route.js?v=xpz-c-whole-candidate-54-6';
+import {acquisitionResearchRequest,trainingResearchRequest} from './acquisition-tech-view.js?v=xpz-c-whole-candidate-54-6';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=x=>Array.isArray(x)?x:[];
 const url=new URL('../../data/soldier-structural-routes-v175.json',import.meta.url);

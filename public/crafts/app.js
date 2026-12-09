@@ -1,4 +1,4 @@
-import {loadRuntime,debounce} from "../db-runtime.js?v=xpz-c-whole-candidate-54-5";
+import {loadRuntime,debounce} from "../db-runtime.js?v=xpz-c-whole-candidate-54-6";
 let DATA=null;
 let sort={key:"soldiers",dir:-1};
 const PLAN_BUCKETS=new Map(),PLAN_CACHE=new Map();
