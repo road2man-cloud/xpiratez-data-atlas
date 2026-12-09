@@ -1,6 +1,6 @@
 // Goal-directed planning from ZERO completed research. This only selects
 // actions; origin-witness -> campaign-proof owns all research state changes.
-import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=xpz-c-whole-candidate-54-7';
+import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=xpz-c-whole-candidate-54-8';
 import {auditOriginCampaignContext} from './origin-campaign-context.js';
 const arr=x=>Array.isArray(x)?x:[];
 const uniq=x=>[...new Set(x.filter(Boolean))];

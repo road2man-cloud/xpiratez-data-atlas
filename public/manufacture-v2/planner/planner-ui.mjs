@@ -183,7 +183,7 @@ function renderResearch(plan){
   const r=plan.research;
   const routeHost=make(parent,'div');
   routeHost.textContent='공통 시간순 연구경로 연결 중…';
-  import('../../tech-research-chronology.js?v=xpz-c-whole-candidate-54-7').then(({mountTechResearchChronology})=>{
+  import('../../tech-research-chronology.js?v=xpz-c-whole-candidate-54-8').then(({mountTechResearchChronology})=>{
     if(!routeHost.isConnected)return;
     routeHost.replaceChildren();
     if(!Array.isArray(r.productionStages)||!r.productionStages.length||r.productionStages.some(g=>!g?.production)){routeHost.textContent='미해결: 제조 단계 원본 정보가 누락되었습니다. 페이지를 새로고침하세요.';return;}

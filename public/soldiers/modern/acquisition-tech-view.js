@@ -66,7 +66,7 @@ function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,na
   const run=()=>{
     if(!output.isConnected)return;
     if(!cache.has(key)){
-      const promise=import('./logical-research-route.js?v=xpz-c-whole-candidate-54-7').then(engine=>{
+      const promise=import('./logical-research-route.js?v=xpz-c-whole-candidate-54-8').then(engine=>{
         if(request.mode==='ledger'){
           const input=engine.prepareForwardData(data,catalog);
           const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
@@ -128,7 +128,7 @@ export function mountTrainingResearchChronology(host,{rule,data,catalog,name=x=>
   const group=trainingResearchRequest(rule);
   if(!group.ids.length&&!Object.keys(group.items).length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='명시 직접 연구·재료 요구 없음 · 훈련 실행 가능 여부는 별도입니다.';return;}
   output.dataset.logicalResearchStatus='loading';output.textContent='공통 시간순 연구경로 생성 중…';
-  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-7').then(engine=>{
+  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-8').then(engine=>{
    if(!output.isConnected)return;
    const {result,rules}=engine.getLogicalResearchGroups(data,[group],catalog);
    engine.renderLogicalResearchRoute(output,result,name,rules);
@@ -137,7 +137,7 @@ export function mountTrainingResearchChronology(host,{rule,data,catalog,name=x=>
 }
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-7');
+  const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-8');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
@@ -164,7 +164,7 @@ function mountMethodResearch(host,request,adapter,name){
   const n=++generation,choice=alternatives[Number(select?.value||0)],window=choice?.eventWindow||request.eventWindow;
   output.dataset.logicalResearchStatus='loading';output.textContent='공통 연구경로 생성 중…';
   Promise.resolve().then(async()=>{
-   const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-7');
+   const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-8');
    const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
    if(!output.isConnected||generation!==n)return;
    const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window,items:request.items}],null);

@@ -1,4 +1,4 @@
-import {mountStructuralRoutes} from './structural-routes-view-v175.js?v=xpz-c-whole-candidate-54-7';
+import {mountStructuralRoutes} from './structural-routes-view-v175.js?v=xpz-c-whole-candidate-54-8';
 // X-Piratez v.o2: single-source soldier/training rule view. No duplicate data.
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
