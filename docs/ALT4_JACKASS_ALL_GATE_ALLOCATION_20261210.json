@@ -1,0 +1,46 @@
+{
+  "schema": "ALT4_ALL_RESEARCH_GATED_ALLOCATION_V1",
+  "baseline": {
+    "extra": 0,
+    "matched": 295,
+    "unmatched": 114,
+    "first": {
+      "index": 244,
+      "month": 9,
+      "event": "STR_GDX_EVENT_ORDERS_2",
+      "script": "STR_GDX_EVENT_ORDERS_2",
+      "type": "eventResearch",
+      "eligibleSlots": 0
+    },
+    "unmatchedByEvent": {
+      "STR_GDX_EVENT_ORDERS_2": 1,
+      "STR_GOLD_AT_SEANS_NEW_FACES": 69,
+      "STR_GOLD_CHARM": 1,
+      "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 12,
+      "STR_TROUBLESEEKING_ENEMY": 19,
+      "STR_TROUBLESEEKING_ALLY": 1,
+      "STR_CAPTAINS_RANK_03": 1,
+      "STR_CATGIRL_FROM_LAPUTA_EVENT": 1,
+      "STR_CAPTAINS_RANK_05": 1,
+      "STR_CAPTAINS_RANK_06": 1,
+      "STR_CAPTAINS_RANK_07": 1,
+      "STR_CAPTAINS_RANK_08": 1,
+      "STR_JACKS_DUNGEON_EVENT": 1,
+      "STR_CAPTAINS_RANK_10": 1,
+      "STR_ALERT_COMMS_DISRUPTION": 1,
+      "STR_LFS_002": 1,
+      "STR_TEC_EVENT_ULTIMATUM": 1
+    }
+  },
+  "gateCount": 415,
+  "scriptCount": 645,
+  "allocationSha": "58b18a672700e5056057c37b5633be21909ff004ebe180f3d4537f9589a6fcf1",
+  "limitations": [
+    "Research gates only; all non-research predicates, global one-time identity and timer relaxed",
+    "Fixed corrected 34-month chronology; no extension search",
+    "Modeled pre-advance states including interpolation, not native captures"
+  ],
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0
+}
