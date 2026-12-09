@@ -1,0 +1,125 @@
+{
+  "schema": "ALT4_JACKASS_LOG2_V1",
+  "raw": {
+    "poor": {
+      "first": 18,
+      "last": 23,
+      "items": {
+        "STR_CULTURAL_WEALTH": 50
+      },
+      "points": 500,
+      "timer": 60,
+      "timerRandom": 8400
+    },
+    "awful": {
+      "first": 24,
+      "last": null,
+      "items": {
+        "STR_CULTURAL_WEALTH": 25
+      },
+      "points": -500,
+      "timer": 60,
+      "timerRandom": 8400
+    },
+    "research": [
+      "STR_CAPTAINS_LOG_02"
+    ],
+    "facility": {
+      "STR_LIBRARY": true
+    }
+  },
+  "before": {
+    "month": 20,
+    "gates": [
+      {
+        "id": "STR_CAPTAINS_LOG_02",
+        "required": false,
+        "active": false
+      },
+      {
+        "id": "STR_CAPTAINS_LOG_01",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_PERSUASION",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_SAT_NETWORK",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_PIRATEZ_HIERARCHY",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_CHRONICLES_001",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_NO_CIVILIAN_TRAFFIC",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_CONTACT_SMUGGLERS",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_BIKINI_PRODUCTION",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_MEIDO_OUTFIT",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_ONSEN",
+        "required": true,
+        "active": true
+      },
+      {
+        "id": "STR_PLOTTING",
+        "required": true,
+        "active": true
+      }
+    ],
+    "globalFacilities": null,
+    "localFacilities": [],
+    "funds": 450031000
+  },
+  "after": {
+    "month": 21,
+    "research": 1205,
+    "hasLog2": true
+  },
+  "alternativeProbe": {
+    "advanceAccepted": true,
+    "advanceReason": null,
+    "eventAccepted": true,
+    "eventReason": null,
+    "month": 24
+  },
+  "inserted": true,
+  "accepted": 2498,
+  "failure": null,
+  "research": 1834,
+  "month": 34,
+  "digest": "67c7352fa528b9040bcfc78d7e9d8a55fa232944160e5b3cd920bddd40ff1d06",
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0,
+  "limitations": [
+    "Only LOG02 month transition tested; other event cadence violations remain",
+    "Native global facility condition and exact timer not certified",
+    "Awful is a local probe only, not a full alternate route"
+  ]
+}
