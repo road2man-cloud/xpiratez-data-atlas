@@ -1,0 +1,3590 @@
+{
+  "schema": "XPZ_A_EXPEDITION_BUNDLE_V1",
+  "priorSha": "03297c80bc8afbc0bda0fdb81a408f473e61e39dc0804b253bad1c27a4288ee4",
+  "oldSaleSha": "e90405a48b2ab202586cc151729e814ed2f442eebf771a0a76064cac44fd78a3",
+  "priorScope": "9cb60e92bebaa236f8c1114bb3c2dd8000635de6af196740043729d84a362600",
+  "scope": "e9bab23c1fc82f26a9a3d35f1ef469f31f1bbd6b7680437ff23e863bc5c0d480",
+  "saleProof": {
+    "item": "STR_LOOTBOX_MRSHAN",
+    "price": 100000,
+    "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "line": 63050
+  },
+  "saleHandlerSha": "56bddb4ad0ff849b53f3176bf607b7052869d966af33f9d3d28db22c3b317ad8",
+  "bundleProof": {
+    "STR_EXPEDITION_DEBRIEF": {
+      "line": 175692,
+      "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+      "requires": [
+        "STR_EXPEDITIONS"
+      ],
+      "cost": 0,
+      "inputs": {
+        "STR_EXPEDITION_RESEARCH": 1
+      },
+      "fixed": {
+        "STR_EXPEDITION_REPORTS": 1,
+        "STR_LOOTBOX_EXPEDITION": 1
+      },
+      "random": [
+        {
+          "weight": 20,
+          "items": {}
+        },
+        {
+          "weight": 12,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          }
+        },
+        {
+          "weight": 6,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 2
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 3
+          }
+        },
+        {
+          "weight": 3,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 1,
+            "STR_WANDERER_VICTIM": 1
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "STR_WANDERER_VICTIM": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 3,
+            "STR_WANDERER_VICTIM": 1
+          }
+        },
+        {
+          "weight": 3,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 1,
+            "STR_DAMSEL_VICTIM": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_DAMSEL_VICTIM": 1
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 2,
+            "STR_BUGEYE_VICTIM": 1
+          }
+        },
+        {
+          "weight": 3,
+          "items": {
+            "STR_LOOTBOX_EXPEDITION": 1,
+            "CIVILIAN_YOUNG_UBER": 1
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "CIVILIAN_YOUNG_UBER": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_GNOME_MAD": 1
+          }
+        }
+      ],
+      "total": 58
+    },
+    "STR_LOOTBOX_EXPEDITION_EX": {
+      "line": 175720,
+      "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+      "requires": [
+        "STR_EXPEDITIONS"
+      ],
+      "cost": 0,
+      "inputs": {
+        "STR_LOOTBOX_EXPEDITION": 1
+      },
+      "fixed": {
+        "STR_SCRAP_METAL": 1
+      },
+      "random": [
+        {
+          "weight": 3,
+          "items": {
+            "STR_APPLE": 10,
+            "STR_POTATO": 25,
+            "STR_LEEK": 15
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "STR_ORANGE": 15,
+            "STR_BANANAS": 15,
+            "STR_RED_PEPPER": 15,
+            "STR_BIG_BONE": 1
+          }
+        },
+        {
+          "weight": 2,
+          "items": {
+            "STR_SHROOM_BROWN": 15,
+            "STR_SHROOM_RED": 15,
+            "STR_SHROOM_WHITE": 15
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_SECTOWEED": 20,
+            "STR_MELON": 20
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_SECFLOWER": 1,
+            "STR_PEAR": 20,
+            "STR_PUMPKIN": 20
+          }
+        },
+        {
+          "weight": 3,
+          "items": {
+            "STR_RUSTY_BLADE": 1,
+            "STR_AMPHORE": 3,
+            "STR_ANKH": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_MEDALLION": 3,
+            "STR_COINS": 3,
+            "STR_BOOK_OF_SERMONS": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_RAIDER_CORPSE": 3,
+            "STR_ELERIUM_115": 1,
+            "STR_ORE": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_DOLLAR_BRIEFCASE": 1,
+            "STR_BOOT": 1,
+            "STR_PORN": 3
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_OLD_BOOKS": 1,
+            "STR_DOLLAR_BRIEFCASE": 1,
+            "STR_BOOT": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_GOLD_BAR": 1,
+            "STR_SILVER_BAR": 1,
+            "STR_MEDALLION": 1
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_MEGASCORPION_CORPSE": 10
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_GIANTSPIDER_CORPSE": 5
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_GIANT_BEETLE_CORPSE": 10
+          }
+        },
+        {
+          "weight": 1,
+          "items": {
+            "STR_PARROT": 1,
+            "STR_CUTLASS": 1
+          }
+        }
+      ],
+      "total": 21
+    }
+  },
+  "campaignHandlerSha": "e71412596e5fb62c8ed2e5450ad4daee842cb6bd743281311d7f0b06156a352b",
+  "indexAudit": {
+    "STR_EXPEDITION_DEBRIEF": [
+      {
+        "item": "CIVILIAN_YOUNG_UBER",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "CIVILIAN_YOUNG_UBER",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 2,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "fixed",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "quantity": 1,
+          "implicit": false,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiresBaseFunc": [],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 12,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 2,
+          "weight": 6,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 3,
+          "weight": 2,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 3,
+          "weight": 1,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 2,
+          "weight": 2,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_GNOME_MAD",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_DAMSEL_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_DAMSEL_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_WANDERER_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_WANDERER_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 2,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_WANDERER_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_BUGEYE_VICTIM",
+        "mode": "random",
+        "r": {
+          "id": "STR_EXPEDITION_DEBRIEF",
+          "count": 1,
+          "weight": 2,
+          "weightTotal": 58,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_EXPEDITION_RESEARCH": 1
+          },
+          "requiresBaseFunc": []
+        }
+      }
+    ],
+    "STR_LOOTBOX_EXPEDITION_EX": [
+      {
+        "item": "STR_APPLE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 10,
+          "weight": 3,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_RAIDER_CORPSE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 3,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_MEDALLION",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 3,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_MEDALLION",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SECTOWEED",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 20,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_PORN",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 3,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_GOLD_BAR",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_LEEK",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 15,
+          "weight": 3,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SHROOM_RED",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SHROOM_WHITE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SHROOM_BROWN",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_ELERIUM_115",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SCRAP_METAL",
+        "mode": "fixed",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 1,
+          "implicit": false,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiresBaseFunc": [],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_SILVER_BAR",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_SECFLOWER",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_ANKH",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 3,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_BIG_BONE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_ORE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_AMPHORE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 3,
+          "weight": 3,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_COINS",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 3,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_OLD_BOOKS",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_MEGASCORPION_CORPSE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 10,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_GIANTSPIDER_CORPSE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 5,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_GIANT_BEETLE_CORPSE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 10,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_BOOT",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_BOOT",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_DOLLAR_BRIEFCASE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_DOLLAR_BRIEFCASE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "count": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": []
+        }
+      },
+      {
+        "item": "STR_BOOK_OF_SERMONS",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 1,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_MELON",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 20,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_BANANAS",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_PUMPKIN",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 20,
+          "weight": 1,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_RED_PEPPER",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      },
+      {
+        "item": "STR_ORANGE",
+        "mode": "random",
+        "r": {
+          "id": "STR_LOOTBOX_EXPEDITION_EX",
+          "quantity": 15,
+          "weight": 2,
+          "weightTotal": 21,
+          "requires": [
+            "STR_EXPEDITIONS"
+          ],
+          "requiredItems": {
+            "STR_LOOTBOX_EXPEDITION": 1
+          },
+          "requiresBaseFunc": [],
+          "cost": 0
+        }
+      }
+    ]
+  },
+  "oldReplayPreserved": true,
+  "final": {
+    "actions": 340,
+    "research": 343,
+    "month": 34,
+    "hash": "8ba9b79cb36c13846dc955d3e7981ef8ade1052da4a5272069382e2a928a4439",
+    "funds": 0,
+    "pendingFree": null,
+    "stock": {
+      "STR_EXPEDITION_REPORTS": 2,
+      "STR_SCRAP_METAL": 17,
+      "STR_APPLE": 9,
+      "STR_POTATO": 25,
+      "STR_LEEK": 15,
+      "STR_SHROOM_RED": 14,
+      "STR_SHROOM_BROWN": 15,
+      "STR_SHROOM_WHITE": 15,
+      "STR_KATANA": 7,
+      "STR_HERO": 7,
+      "STR_QUAD_ARMOR": 7,
+      "STR_LOOTBOX_PREPPER": 7,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 1,
+      "STR_CODEX_GOLD": 1
+    }
+  },
+  "attempts": [
+    {
+      "tag": "no-material",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "bundle material shortage",
+      "trace": null
+    },
+    {
+      "tag": "sale-or-purchase",
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional sale of existing inventory at pinned original costSell",
+        "inventorySaleEvidence": {
+          "mode": "raw-cost-sell-v1",
+          "item": "STR_LOOTBOX_MRSHAN",
+          "price": 100000,
+          "count": 1,
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "Conditional base-store sale at explicit original costSell; market UI/availability not certified"
+        ]
+      }
+    },
+    {
+      "tag": "sale-or-purchase",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "색인 구매 조건 충족: STR_EXPEDITION_RESEARCH ×1 · 기본 구매가 합계 50000",
+          "실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+        ]
+      }
+    },
+    {
+      "tag": "sale-or-purchase",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "색인 구매 조건 충족: STR_EXPEDITION_RESEARCH ×1 · 기본 구매가 합계 50000",
+          "실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+        ]
+      }
+    },
+    {
+      "tag": "bad-row",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 999
+        }
+      },
+      "ok": false,
+      "reason": "production bundle evidence mismatch",
+      "trace": null
+    },
+    {
+      "tag": "batch-count",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 2,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "production bundle evidence mismatch",
+      "trace": null
+    },
+    {
+      "tag": "missing-assumption",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": false,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "production bundle evidence mismatch",
+      "trace": null
+    },
+    {
+      "tag": "bad-source",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "0000000000000000000000000000000000000000000000000000000000000000",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "production bundle evidence mismatch",
+      "trace": null
+    },
+    {
+      "tag": "debrief-1",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "Pinned raw production bundle row 0 20/58"
+        ]
+      }
+    },
+    {
+      "tag": "debrief-2",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "Pinned raw production bundle row 0 20/58"
+        ]
+      }
+    },
+    {
+      "tag": "double-consume",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "bundle material shortage",
+      "trace": null
+    },
+    {
+      "tag": "mixed-output",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "item": "STR_SHROOM_RED",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": false,
+      "reason": "selected target not in bundle",
+      "trace": null
+    },
+    {
+      "tag": "apple-bundle",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "item": "STR_APPLE",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 0
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "Pinned raw production bundle row 0 3/21"
+        ]
+      }
+    },
+    {
+      "tag": "apple-research",
+      "step": {
+        "type": "research",
+        "id": "STR_APPLE"
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [
+          "STR_APPLE"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "무료 지급·자동 연구 처리 전 표본 소모: STR_APPLE ×1 (시체 반환 옵션 별도 미모델링)",
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_APPLE",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+        ]
+      }
+    },
+    {
+      "tag": "shroom-bundle",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "item": "STR_SHROOM_RED",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 2
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "Pinned raw production bundle row 2 2/21"
+        ]
+      }
+    },
+    {
+      "tag": "shroom-research",
+      "step": {
+        "type": "research",
+        "id": "STR_SHROOM_RED"
+      },
+      "ok": true,
+      "reason": null,
+      "trace": {
+        "added": [
+          "STR_SHROOM_RED"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "무료 지급·자동 연구 처리 전 표본 소모: STR_SHROOM_RED ×1 (시체 반환 옵션 별도 미모델링)",
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_SHROOM_RED",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+        ]
+      }
+    },
+    {
+      "tag": "duplicate-extraction",
+      "step": {
+        "type": "manufacture",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "item": "STR_SHROOM_RED",
+        "count": 1,
+        "assumeOutcome": true,
+        "productionBundleEvidence": {
+          "mode": "raw-production-bundle-v1",
+          "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "row": 2
+        }
+      },
+      "ok": false,
+      "reason": "bundle material shortage",
+      "trace": null
+    }
+  ],
+  "addedResearch": [
+    "STR_APPLE",
+    "STR_SHROOM_RED"
+  ],
+  "lostResearch": [],
+  "newlyDisabled": [],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_WE_NEED_MALE_TOUCH_PREQ"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_WE_NEED_MALE_TOUCH_PREQ",
+      "research": "STR_SLAVE_SOLDIERS",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_BOW_H"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_TIGER_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_CADILLAC"
+    },
+    {
+      "type": "research",
+      "id": "STR_BIG_BIRD"
+    },
+    {
+      "type": "research",
+      "id": "STR_DOGE_PROCUREMENT"
+    },
+    {
+      "type": "research",
+      "id": "STR_GUN_SHOPPING"
+    },
+    {
+      "type": "research",
+      "id": "STR_QUESTION_OF_DRILL"
+    },
+    {
+      "type": "research",
+      "id": "STR_REJECT_THE_POWER"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 25,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_SECTOID_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SECTOID_ENGINEER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SECTOID_ENGINEER",
+      "research": "STR_SMALL_SCOUT_BLUEPRINT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ALIEN_ORIGINS"
+    },
+    {
+      "type": "research",
+      "id": "STR_HUMANS"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATE_STYLE"
+    },
+    {
+      "type": "research",
+      "id": "STR_KULTUR"
+    },
+    {
+      "type": "research",
+      "id": "STR_WEIRDNESS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_WEIRDNESS",
+      "research": "STR_LABORATORY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_HARDWARE_SHOPPING"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCHOOLING_1"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 1,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_01",
+      "event": "STR_CAPTAINS_RANK_01",
+      "script": "STR_CAPTAINS_RANK_01",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 2,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_02",
+      "event": "STR_CAPTAINS_RANK_02",
+      "script": "STR_CAPTAINS_RANK_02",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+      "research": "STR_ARISTOCRACY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "sourceIndex": 41,
+      "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+      "randomItem": "STR_OLD_BOOKS",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_OLD_BOOKS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_OLD_BOOKS",
+      "research": "STR_HISTORY_001",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_HUMAN_MALE_3",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MALE_3",
+      "research": "STR_NUNITY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_HUMAN_FEMALE_4",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_BEASTMEN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SS_OPERATIONS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SS_OPERATIONS",
+      "research": "STR_LOOTBOX_PREPPER",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_CUNNING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CUNNING",
+      "research": "STR_GROG_BARREL",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_THE_PHARMACIST"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_GENERAL_SUPPLIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_MASH"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_MASH",
+      "research": "STR_PATIENT_OUTFIT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "CULT",
+        "STR_MED_TRADE"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_MASH",
+      "facilityEvidence": {
+        "facility": "STR_MASH",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "sourceIndex": 58,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "assumeDelivery": true
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "WELL",
+        "SHOP"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Original startingBase STR_WELL retained",
+      "facilityEvidence": {
+        "facility": "STR_WELL",
+        "mode": "starting-base-well-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_INSPECT_MACHINERY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_INSPECT_MACHINERY",
+      "research": "STR_WELL",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SCI_REP"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_JUNK_PILE": 16
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Original startingBase STR_JUNK_PILE retained",
+      "startingInventoryEvidence": {
+        "mode": "starting-junk-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_SC_WIRE",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_SC_WIRE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSONAL_LABS"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "STUDY",
+        "LAB"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_PERSONAL_LABS",
+      "facilityEvidence": {
+        "facility": "STR_PERSONAL_LABS",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_UFO_POWER_SOURCE_SMALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_NO_CIVILIAN_TRAFFIC"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_BLESSINGS",
+      "script": "STR_BLESSINGS",
+      "research": "STR_WASTELAND_PRIESTESS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_BLESSINGS",
+      "sourceIndex": 71,
+      "script": "STR_BLESSINGS",
+      "receiptKey": "event:STR_BLESSINGS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_BLESSINGS"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 3
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 75,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 77,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 4
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 80,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 82,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 5
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 85,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 87,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 6
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 90,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 92,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 7
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 95,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 97,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 8
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 100,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 102,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 9
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 105,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 107,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 10
+    },
+    {
+      "type": "advanceMonth",
+      "month": 11
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "script": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "research": "STR_ORIGINAL_KNIGHTS_OF_CYDONIA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "sourceIndex": 113,
+      "script": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "receiptKey": "event:STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SMGS_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_SURVIVAL"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOWS_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_VIOLENCE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MELEE_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_PRIMITIVE_WEAPONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_FARMING"
+    },
+    {
+      "type": "research",
+      "id": "STR_GLAMOUR"
+    },
+    {
+      "type": "research",
+      "id": "STR_SALVAGE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_ABILITIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_GYMNASTICS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GYMNASTICS",
+      "research": "STR_GYM_OUTFIT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SMITHING"
+    },
+    {
+      "type": "research",
+      "id": "STR_PRIMITIVE_WEAPONS_2"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXPLORE_TUNNELS"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXCAVATION"
+    },
+    {
+      "type": "research",
+      "id": "STR_ANIMAL_TAMING"
+    },
+    {
+      "type": "research",
+      "id": "STR_BEAST_DEN"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_BUILDERS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BASIC_INCENDIARIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_FLINTLOCKS_PRODUCTION"
+    },
+    {
+      "type": "research",
+      "id": "STR_PROTECTIVE_GEAR"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXPEDITIONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_CAMOUFLAGE"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CAMOUFLAGE",
+      "research": "STR_CAMO_PAINT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SKINNING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MONSTER_HUNT"
+    },
+    {
+      "type": "research",
+      "id": "STR_CRAFT_WEAPONS_SUMMARY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CRAFT_WEAPONS_SUMMARY",
+      "research": "STR_CRAFT_PIR_CANNON_UC",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+      "research": "STR_CRAFT_BATTERY_PACK",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_HUMVEE"
+    },
+    {
+      "type": "research",
+      "id": "STR_ARMORED_CORSET"
+    },
+    {
+      "type": "research",
+      "id": "STR_FIRST_AID_KIT_SMALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_ANIMAL_RIDING"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOW_QUIVER_STUN"
+    },
+    {
+      "type": "research",
+      "id": "STR_UNDERGROUND_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_UNDERGROUND_MISSIONS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_UNDERGROUND_MISSIONS",
+      "research": "STR_UNDERGROUND_ANOMALY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SMALL_RADAR_SYSTEM"
+    },
+    {
+      "type": "research",
+      "id": "STR_COMMUNICATIONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOUNTY_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MESS_HALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_TACTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_SEA_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LOGISTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RIBBON"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_BANANAS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 12
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_PUMPKIN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 13
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_RED_PEPPER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 14
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_GRAPES",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 15
+    },
+    {
+      "type": "advanceMonth",
+      "month": 16
+    },
+    {
+      "type": "advanceMonth",
+      "month": 17
+    },
+    {
+      "type": "advanceMonth",
+      "month": 18
+    },
+    {
+      "type": "research",
+      "id": "STR_WE_NEED_CRAFT_WEAPONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BALLISTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_ENGINE_OVERCHARGER"
+    },
+    {
+      "type": "research",
+      "id": "STR_ENGINE_NITRO"
+    },
+    {
+      "type": "research",
+      "id": "STR_CHEM_FUEL_TANK"
+    },
+    {
+      "type": "research",
+      "id": "STR_HULL_REINFORCEMENT_BASIC"
+    },
+    {
+      "type": "research",
+      "id": "STR_GENERAL_STORES_LARGE"
+    },
+    {
+      "type": "research",
+      "id": "STR_ESTABLISHING_HIDEOUTS"
+    },
+    {
+      "type": "research",
+      "id": "STR_TREASURE_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_HUEY"
+    },
+    {
+      "type": "research",
+      "id": "STR_LITTLE_BIRD_ASSEMBLY"
+    },
+    {
+      "type": "research",
+      "id": "STR_BIKES"
+    },
+    {
+      "type": "research",
+      "id": "STR_BASIC_ARMOR"
+    },
+    {
+      "type": "research",
+      "id": "STR_RAIDER_CORPSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MISSION_GUILD_OUTPOST"
+    },
+    {
+      "type": "research",
+      "id": "STR_TRAP_ROOM"
+    },
+    {
+      "type": "research",
+      "id": "STR_CHROMATIC_PSYCHOLOGY"
+    },
+    {
+      "type": "research",
+      "id": "STR_TIGER_TOURS"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_LOGISTICS",
+      "sourceIndex": 160,
+      "receiptKey": "research:STR_LOGISTICS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_GOVT_GENERAL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 192,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HELLERIUM_CHARM"
+    },
+    {
+      "type": "research",
+      "id": "STR_POLAR_OUTFIT"
+    },
+    {
+      "type": "research",
+      "id": "STR_MISSION_SEA_ADVENTURE"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_MISSION_SEA_ADVENTURE",
+      "research": "STR_UNDERWATER_MODE",
+      "assumeOutcome": false
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_RED_WAY_OF_THE_SWORD",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "research": "CHURCH_ARMOR_P2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WAY_OF_THE_SWORD",
+      "sourceIndex": 199,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WAY_OF_THE_SWORD",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_AIR_BANDITS_EVENT",
+      "script": "STR_AIR_BANDITS_EVENT",
+      "research": "STR_VESSEL_RUSTFIGHTER3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HEATVISION"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 20,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_ENFORCER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_ENFORCER",
+      "research": "STR_AUTO_CANNON",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_GAMBLING_NIGHT_WIN",
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GAMBLING_NIGHT_WIN",
+      "sourceIndex": 206,
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "receiptKey": "event:STR_GAMBLING_NIGHT_WIN",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_CATGIRL",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_CATGIRL",
+      "sourceIndex": 208,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_CATGIRL",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "NINJA_ARMOR_3",
+      "event": "STR_RED_WAY_OF_THE_SWORD",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_HYBRID_OF_TWILIGHT_EVENT",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_HYBRID_OF_TWILIGHT_EVENT",
+      "sourceIndex": 211,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "receiptKey": "event:STR_HYBRID_OF_TWILIGHT_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HYBRID_OF_TWILIGHT"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HYBRID_OF_TWILIGHT",
+      "research": "STR_HYBRID_HUMAN_LEGACY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SOLDIER_TYPE_HYBRID"
+    },
+    {
+      "type": "research",
+      "id": "STR_GLAMOUR_RECRUITMENT"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GLAMOUR_RECRUITMENT",
+      "research": "STR_RAIDER_BOSS_ARMOR",
+      "assumeOutcome": false
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 204,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "script": "STR_SECRET_DOOR_JACKLAZY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "sourceIndex": 219,
+      "script": "STR_SECRET_DOOR_JACKLAZY",
+      "receiptKey": "event:STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_NOGREEN_YESRED_ROUNDUP",
+      "script": "STR_NOGREEN_YESRED_EVENTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_NOGREEN_YESRED_ROUNDUP",
+      "sourceIndex": 221,
+      "script": "STR_NOGREEN_YESRED_EVENTS",
+      "receiptKey": "event:STR_NOGREEN_YESRED_ROUNDUP",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_JACKLAZY_PIRATEZ",
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_JACKLAZY_PIRATEZ",
+      "sourceIndex": 223,
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "receiptKey": "event:STR_JACKLAZY_PIRATEZ",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_LOOTBOX_OLD_EARTH_WEAPONS",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_LOOTBOX_OLD_EARTH_WEAPONS"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_HMG",
+      "recipe": "STR_LOOTBOX_OLD_EARTH_WEAPONS_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HMG"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SACRIFICES",
+      "script": "STR_SACRIFICES",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_JACKASS_HAPPY_WARRIOR",
+      "script": "STR_CAPTAIN_JACKASS_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_JACKASS_HAPPY_WARRIOR",
+      "sourceIndex": 230,
+      "script": "STR_CAPTAIN_JACKASS_EVENTS_1",
+      "receiptKey": "event:STR_JACKASS_HAPPY_WARRIOR",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SLAVE_CAUGHT_EVENT",
+      "script": "STR_SLAVE_CAUGHT_EVENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SLAVE_CAUGHT_EVENT",
+      "sourceIndex": 232,
+      "script": "STR_SLAVE_CAUGHT_EVENT",
+      "receiptKey": "event:STR_SLAVE_CAUGHT_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_AXCRAZY_CAPTIVES",
+      "script": "STR_CAPTAIN_JACKSORE_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_AXCRAZY_CAPTIVES",
+      "sourceIndex": 234,
+      "script": "STR_CAPTAIN_JACKSORE_EVENTS_1",
+      "receiptKey": "event:STR_AXCRAZY_CAPTIVES",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MEDALLION"
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_COMPLAINT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LIVING_QUARTERS_SMALL"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_NEWSPAPER": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+      "mapLootEvidence": {
+        "item": "STR_NEWSPAPER",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_ATTACK_BANDIT_RAID",
+        "deploymentRow": 4,
+        "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+        "script": "recurringTerrorNoPenalty1",
+        "race": "STR_BANDIT",
+        "wave": 2,
+        "month": 20
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_EMPTY",
+      "script": "STR_SECRET_DOOR_LATE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_EMPTY",
+      "sourceIndex": 240,
+      "script": "STR_SECRET_DOOR_LATE",
+      "receiptKey": "event:STR_SECRET_DOOR_EMPTY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 21
+    },
+    {
+      "type": "advanceMonth",
+      "month": 22
+    },
+    {
+      "type": "advanceMonth",
+      "month": 23
+    },
+    {
+      "type": "advanceMonth",
+      "month": 24,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 246,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_MEDIC",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "missionResearch",
+      "research": "STR_LOC_RITUAL_CAVE_DONE",
+      "deployment": "STR_LOC_RITUAL_CAVE",
+      "script": "ratmenCache",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_CITY_GIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_CITY_GIRL",
+      "research": "STR_VESSEL_BANDIT_WASP",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 25
+    },
+    {
+      "type": "advanceMonth",
+      "month": 26
+    },
+    {
+      "type": "advanceMonth",
+      "month": 27
+    },
+    {
+      "type": "advanceMonth",
+      "month": 28
+    },
+    {
+      "type": "advanceMonth",
+      "month": 29
+    },
+    {
+      "type": "advanceMonth",
+      "month": 30,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 257,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_CHURCH_LEADER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_EMPTY",
+      "script": "STR_SECRET_DOOR_LATE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_EMPTY",
+      "sourceIndex": 259,
+      "script": "STR_SECRET_DOOR_LATE",
+      "receiptKey": "event:STR_SECRET_DOOR_EMPTY:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_BANDIT_PMC": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_BANDIT_PMC",
+      "mapLootEvidence": {
+        "item": "STR_BANDIT_PMC",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_LOC_BAD_COMPANY",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_BAD_COMPANY",
+        "script": "BadCompanyLate",
+        "race": "STR_BANDIT_ELITE",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_BANDIT_PMC",
+        "captureRank": 4,
+        "month": 30
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_BANDIT_PMC"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BANDIT_PMC",
+      "research": "STR_COMBAT_SHOTGUN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "sourceIndex": 264,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "randomItem": "STR_COIN_CHEST",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_NEWSPAPER_007",
+      "event": "STR_NEWS_FROM_CANADA",
+      "script": "STR_NEWS_FROM_CANADA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MAD_SCRIBBLINGS"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 249,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_WASTELAND_SORCERESS",
+      "script": "STR_WASTELAND_SORCERESS_ACCEL",
+      "research": "STR_WASTELAND_SORCERESS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_TEC_EVENT_FIRST_CONTACT",
+      "script": "STR_TEC_EVENT_FIRST_CONTACT",
+      "research": "STR_PINUP_128",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_SMUGGLER_CATGIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CATGIRL",
+      "research": "STR_SLAVE_MAGICAL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ALLY",
+      "sourceIndex": 273,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "randomItem": "STR_GNOME",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ALLY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 275,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:15",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 277,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:16",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 279,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:17",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_COIN_CHEST"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 31
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 283,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:18",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 285,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:19",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 287,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:20",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 32
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 290,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:21",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 292,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:22",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 294,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:23",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 33
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 297,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:24",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 299,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:25",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 301,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:26",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 34
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 304,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:27",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_SACRIFICE"
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_RECRUITMENT"
+    },
+    {
+      "type": "research",
+      "id": "STR_DUNGEON_MASTER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DUNGEON_MASTER",
+      "research": "STR_DUNGEON",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_LOOTBOX_MRSHAN"
+    },
+    {
+      "type": "research",
+      "id": "STR_RATMEN_AND_DAMSELS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RING"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCAVENGER_OUTFIT"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "WAVE"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_HYPER_WAVE_DECODER",
+      "facilityEvidence": {
+        "facility": "STR_HYPER_WAVE_DECODER",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 315,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_WASTELANDER_BACKPACK"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_MONEY_PURSE",
+      "recipe": "STR_WASTELANDER_BACKPACK_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_CASH_BAG",
+      "recipe": "STR_WASTELANDER_BACKPACK_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MONEY_PURSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_CASH_BAG"
+    },
+    {
+      "type": "research",
+      "id": "STR_GAMBLING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GAMBLING",
+      "research": "STR_TROPHY_TARGET_50_JACK",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_BONDING_CEREMONY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BONDING_CEREMONY",
+      "research": "STR_TRAININGS",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GOVT_CORPSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PORN"
+    },
+    {
+      "type": "research",
+      "id": "STR_LINGERIE"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_ELERIUM_115",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ELERIUM_115"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional sale of existing inventory at pinned original costSell",
+      "inventorySaleEvidence": {
+        "mode": "raw-cost-sell-v1",
+        "item": "STR_LOOTBOX_MRSHAN",
+        "price": 100000,
+        "count": 1,
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_APPLE",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_APPLE"
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_SHROOM_RED",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 2
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_RED"
+    }
+  ],
+  "newSuffix": [
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional sale of existing inventory at pinned original costSell",
+      "inventorySaleEvidence": {
+        "mode": "raw-cost-sell-v1",
+        "item": "STR_LOOTBOX_MRSHAN",
+        "price": 100000,
+        "count": 1,
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_APPLE",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_APPLE"
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_SHROOM_RED",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 2
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_RED"
+    }
+  ],
+  "replayed": true,
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false
+}

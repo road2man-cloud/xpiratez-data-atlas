@@ -1,0 +1,3253 @@
+{
+  "schema": "XPZ_A_EXPEDITION_COUNTRY_V1",
+  "priorSha": "be60a41e1cd10c92b56a07d4cbc9ab0d7d2e13ff9bc4150cb870f86c98231ffe",
+  "scope": "e9bab23c1fc82f26a9a3d35f1ef469f31f1bbd6b7680437ff23e863bc5c0d480",
+  "initial": {
+    "reports": 2,
+    "candidates": [
+      {
+        "id": "STR_GERMANY",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_NCR",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_CHINA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_USA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_BRAZIL",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_AUSTRALIA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_RUSSIA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_FRANCE",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_JAPAN",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_INDIA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_NIGERIA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_INDONESIA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_UK",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_CANADA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_LATIN_EMPIRE",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_SPAIN",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_VENEZUELA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_SOUTH_AFRICA",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_ITALY",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_CHILE",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_TECHNOCRACY",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_EGYPT",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "STR_TURAN",
+        "active": false,
+        "disabled": false
+      }
+    ],
+    "countryContext": {}
+  },
+  "token1": {
+    "source": "STR_EXPEDITION_REPORTS",
+    "choices": [
+      "STR_GERMANY",
+      "STR_NCR",
+      "STR_CHINA",
+      "STR_USA",
+      "STR_BRAZIL",
+      "STR_AUSTRALIA",
+      "STR_RUSSIA",
+      "STR_FRANCE",
+      "STR_JAPAN",
+      "STR_INDIA",
+      "STR_NIGERIA",
+      "STR_INDONESIA",
+      "STR_UK",
+      "STR_CANADA",
+      "STR_LATIN_EMPIRE",
+      "STR_SPAIN",
+      "STR_VENEZUELA",
+      "STR_SOUTH_AFRICA",
+      "STR_ITALY",
+      "STR_CHILE",
+      "STR_TECHNOCRACY",
+      "STR_EGYPT",
+      "STR_TURAN"
+    ],
+    "tickets": [
+      {
+        "id": "STR_GERMANY",
+        "guard": null
+      },
+      {
+        "id": "STR_NCR",
+        "guard": null
+      },
+      {
+        "id": "STR_CHINA",
+        "guard": null
+      },
+      {
+        "id": "STR_USA",
+        "guard": null
+      },
+      {
+        "id": "STR_BRAZIL",
+        "guard": null
+      },
+      {
+        "id": "STR_AUSTRALIA",
+        "guard": null
+      },
+      {
+        "id": "STR_RUSSIA",
+        "guard": null
+      },
+      {
+        "id": "STR_FRANCE",
+        "guard": null
+      },
+      {
+        "id": "STR_JAPAN",
+        "guard": null
+      },
+      {
+        "id": "STR_INDIA",
+        "guard": null
+      },
+      {
+        "id": "STR_NIGERIA",
+        "guard": null
+      },
+      {
+        "id": "STR_INDONESIA",
+        "guard": null
+      },
+      {
+        "id": "STR_UK",
+        "guard": null
+      },
+      {
+        "id": "STR_CANADA",
+        "guard": null
+      },
+      {
+        "id": "STR_LATIN_EMPIRE",
+        "guard": null
+      },
+      {
+        "id": "STR_SPAIN",
+        "guard": null
+      },
+      {
+        "id": "STR_VENEZUELA",
+        "guard": null
+      },
+      {
+        "id": "STR_SOUTH_AFRICA",
+        "guard": null
+      },
+      {
+        "id": "STR_ITALY",
+        "guard": null
+      },
+      {
+        "id": "STR_CHILE",
+        "guard": null
+      },
+      {
+        "id": "STR_TECHNOCRACY",
+        "guard": null
+      },
+      {
+        "id": "STR_EGYPT",
+        "guard": null
+      },
+      {
+        "id": "STR_TURAN",
+        "guard": null
+      }
+    ],
+    "sequential": false,
+    "phase": "before-source",
+    "eligibility": {
+      "kind": "lab",
+      "dependencies": [],
+      "dependenciesMet": true,
+      "unlockSources": [],
+      "requires": []
+    }
+  },
+  "token2": {
+    "source": "STR_EXPEDITION_REPORTS",
+    "choices": [
+      "STR_GERMANY",
+      "STR_NCR",
+      "STR_CHINA",
+      "STR_USA",
+      "STR_BRAZIL",
+      "STR_AUSTRALIA",
+      "STR_RUSSIA",
+      "STR_FRANCE",
+      "STR_JAPAN",
+      "STR_INDIA",
+      "STR_NIGERIA",
+      "STR_INDONESIA",
+      "STR_UK",
+      "STR_CANADA",
+      "STR_LATIN_EMPIRE",
+      "STR_SPAIN",
+      "STR_VENEZUELA",
+      "STR_SOUTH_AFRICA",
+      "STR_ITALY",
+      "STR_CHILE",
+      "STR_TECHNOCRACY",
+      "STR_EGYPT"
+    ],
+    "tickets": [
+      {
+        "id": "STR_GERMANY",
+        "guard": null
+      },
+      {
+        "id": "STR_NCR",
+        "guard": null
+      },
+      {
+        "id": "STR_CHINA",
+        "guard": null
+      },
+      {
+        "id": "STR_USA",
+        "guard": null
+      },
+      {
+        "id": "STR_BRAZIL",
+        "guard": null
+      },
+      {
+        "id": "STR_AUSTRALIA",
+        "guard": null
+      },
+      {
+        "id": "STR_RUSSIA",
+        "guard": null
+      },
+      {
+        "id": "STR_FRANCE",
+        "guard": null
+      },
+      {
+        "id": "STR_JAPAN",
+        "guard": null
+      },
+      {
+        "id": "STR_INDIA",
+        "guard": null
+      },
+      {
+        "id": "STR_NIGERIA",
+        "guard": null
+      },
+      {
+        "id": "STR_INDONESIA",
+        "guard": null
+      },
+      {
+        "id": "STR_UK",
+        "guard": null
+      },
+      {
+        "id": "STR_CANADA",
+        "guard": null
+      },
+      {
+        "id": "STR_LATIN_EMPIRE",
+        "guard": null
+      },
+      {
+        "id": "STR_SPAIN",
+        "guard": null
+      },
+      {
+        "id": "STR_VENEZUELA",
+        "guard": null
+      },
+      {
+        "id": "STR_SOUTH_AFRICA",
+        "guard": null
+      },
+      {
+        "id": "STR_ITALY",
+        "guard": null
+      },
+      {
+        "id": "STR_CHILE",
+        "guard": null
+      },
+      {
+        "id": "STR_TECHNOCRACY",
+        "guard": null
+      },
+      {
+        "id": "STR_EGYPT",
+        "guard": null
+      }
+    ],
+    "sequential": false,
+    "phase": "before-source",
+    "eligibility": {
+      "kind": "lab",
+      "dependencies": [],
+      "dependenciesMet": true,
+      "unlockSources": [],
+      "requires": []
+    }
+  },
+  "repeatOk": true,
+  "final": {
+    "actions": 346,
+    "research": 348,
+    "month": 34,
+    "hash": "1be2a74f5d667547fcc12b91a1faf6b0ea1723399b6d38af32d2597e6bbb9654",
+    "funds": 0,
+    "pendingFree": null,
+    "countryContext": {},
+    "stock": {
+      "STR_EXPEDITION_REPORTS": 0,
+      "STR_POTATO": 25,
+      "STR_LEEK": 15,
+      "STR_SHROOM_BROWN": 14,
+      "STR_SHROOM_WHITE": 14,
+      "STR_KATANA": 7,
+      "STR_HERO": 7,
+      "STR_QUAD_ARMOR": 7,
+      "STR_LOOTBOX_PREPPER": 7,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 1,
+      "STR_CODEX_GOLD": 1
+    },
+    "selected": [
+      "STR_TURAN",
+      "STR_AUSTRALIA"
+    ]
+  },
+  "attempts": [
+    {
+      "tag": "orphan-token",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_TURAN",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_EXPEDITION_REPORTS",
+      "notes": null,
+      "reports": 2,
+      "pending": null
+    },
+    {
+      "tag": "report-first",
+      "step": {
+        "type": "research",
+        "id": "STR_EXPEDITION_REPORTS"
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 1,
+      "pending": {
+        "source": "STR_EXPEDITION_REPORTS",
+        "choices": [
+          "STR_GERMANY",
+          "STR_NCR",
+          "STR_CHINA",
+          "STR_USA",
+          "STR_BRAZIL",
+          "STR_AUSTRALIA",
+          "STR_RUSSIA",
+          "STR_FRANCE",
+          "STR_JAPAN",
+          "STR_INDIA",
+          "STR_NIGERIA",
+          "STR_INDONESIA",
+          "STR_UK",
+          "STR_CANADA",
+          "STR_LATIN_EMPIRE",
+          "STR_SPAIN",
+          "STR_VENEZUELA",
+          "STR_SOUTH_AFRICA",
+          "STR_ITALY",
+          "STR_CHILE",
+          "STR_TECHNOCRACY",
+          "STR_EGYPT",
+          "STR_TURAN"
+        ],
+        "tickets": [
+          {
+            "id": "STR_GERMANY",
+            "guard": null
+          },
+          {
+            "id": "STR_NCR",
+            "guard": null
+          },
+          {
+            "id": "STR_CHINA",
+            "guard": null
+          },
+          {
+            "id": "STR_USA",
+            "guard": null
+          },
+          {
+            "id": "STR_BRAZIL",
+            "guard": null
+          },
+          {
+            "id": "STR_AUSTRALIA",
+            "guard": null
+          },
+          {
+            "id": "STR_RUSSIA",
+            "guard": null
+          },
+          {
+            "id": "STR_FRANCE",
+            "guard": null
+          },
+          {
+            "id": "STR_JAPAN",
+            "guard": null
+          },
+          {
+            "id": "STR_INDIA",
+            "guard": null
+          },
+          {
+            "id": "STR_NIGERIA",
+            "guard": null
+          },
+          {
+            "id": "STR_INDONESIA",
+            "guard": null
+          },
+          {
+            "id": "STR_UK",
+            "guard": null
+          },
+          {
+            "id": "STR_CANADA",
+            "guard": null
+          },
+          {
+            "id": "STR_LATIN_EMPIRE",
+            "guard": null
+          },
+          {
+            "id": "STR_SPAIN",
+            "guard": null
+          },
+          {
+            "id": "STR_VENEZUELA",
+            "guard": null
+          },
+          {
+            "id": "STR_SOUTH_AFRICA",
+            "guard": null
+          },
+          {
+            "id": "STR_ITALY",
+            "guard": null
+          },
+          {
+            "id": "STR_CHILE",
+            "guard": null
+          },
+          {
+            "id": "STR_TECHNOCRACY",
+            "guard": null
+          },
+          {
+            "id": "STR_EGYPT",
+            "guard": null
+          },
+          {
+            "id": "STR_TURAN",
+            "guard": null
+          }
+        ],
+        "sequential": false,
+        "phase": "before-source",
+        "eligibility": {
+          "kind": "lab",
+          "dependencies": [],
+          "dependenciesMet": true,
+          "unlockSources": [],
+          "requires": []
+        }
+      }
+    },
+    {
+      "tag": "unlisted-country",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_ALCHEMY",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_ALCHEMY",
+      "notes": null,
+      "reports": 1,
+      "pending": {
+        "source": "STR_EXPEDITION_REPORTS",
+        "choices": [
+          "STR_GERMANY",
+          "STR_NCR",
+          "STR_CHINA",
+          "STR_USA",
+          "STR_BRAZIL",
+          "STR_AUSTRALIA",
+          "STR_RUSSIA",
+          "STR_FRANCE",
+          "STR_JAPAN",
+          "STR_INDIA",
+          "STR_NIGERIA",
+          "STR_INDONESIA",
+          "STR_UK",
+          "STR_CANADA",
+          "STR_LATIN_EMPIRE",
+          "STR_SPAIN",
+          "STR_VENEZUELA",
+          "STR_SOUTH_AFRICA",
+          "STR_ITALY",
+          "STR_CHILE",
+          "STR_TECHNOCRACY",
+          "STR_EGYPT",
+          "STR_TURAN"
+        ],
+        "tickets": [
+          {
+            "id": "STR_GERMANY",
+            "guard": null
+          },
+          {
+            "id": "STR_NCR",
+            "guard": null
+          },
+          {
+            "id": "STR_CHINA",
+            "guard": null
+          },
+          {
+            "id": "STR_USA",
+            "guard": null
+          },
+          {
+            "id": "STR_BRAZIL",
+            "guard": null
+          },
+          {
+            "id": "STR_AUSTRALIA",
+            "guard": null
+          },
+          {
+            "id": "STR_RUSSIA",
+            "guard": null
+          },
+          {
+            "id": "STR_FRANCE",
+            "guard": null
+          },
+          {
+            "id": "STR_JAPAN",
+            "guard": null
+          },
+          {
+            "id": "STR_INDIA",
+            "guard": null
+          },
+          {
+            "id": "STR_NIGERIA",
+            "guard": null
+          },
+          {
+            "id": "STR_INDONESIA",
+            "guard": null
+          },
+          {
+            "id": "STR_UK",
+            "guard": null
+          },
+          {
+            "id": "STR_CANADA",
+            "guard": null
+          },
+          {
+            "id": "STR_LATIN_EMPIRE",
+            "guard": null
+          },
+          {
+            "id": "STR_SPAIN",
+            "guard": null
+          },
+          {
+            "id": "STR_VENEZUELA",
+            "guard": null
+          },
+          {
+            "id": "STR_SOUTH_AFRICA",
+            "guard": null
+          },
+          {
+            "id": "STR_ITALY",
+            "guard": null
+          },
+          {
+            "id": "STR_CHILE",
+            "guard": null
+          },
+          {
+            "id": "STR_TECHNOCRACY",
+            "guard": null
+          },
+          {
+            "id": "STR_EGYPT",
+            "guard": null
+          },
+          {
+            "id": "STR_TURAN",
+            "guard": null
+          }
+        ],
+        "sequential": false,
+        "phase": "before-source",
+        "eligibility": {
+          "kind": "lab",
+          "dependencies": [],
+          "dependenciesMet": true,
+          "unlockSources": [],
+          "requires": []
+        }
+      }
+    },
+    {
+      "tag": "interleave",
+      "step": {
+        "type": "research",
+        "id": "STR_SHROOM_BROWN"
+      },
+      "ok": false,
+      "reason": "무료 지급 추첨을 처리하기 전 다른 단계 삽입 금지",
+      "notes": null,
+      "reports": 1,
+      "pending": {
+        "source": "STR_EXPEDITION_REPORTS",
+        "choices": [
+          "STR_GERMANY",
+          "STR_NCR",
+          "STR_CHINA",
+          "STR_USA",
+          "STR_BRAZIL",
+          "STR_AUSTRALIA",
+          "STR_RUSSIA",
+          "STR_FRANCE",
+          "STR_JAPAN",
+          "STR_INDIA",
+          "STR_NIGERIA",
+          "STR_INDONESIA",
+          "STR_UK",
+          "STR_CANADA",
+          "STR_LATIN_EMPIRE",
+          "STR_SPAIN",
+          "STR_VENEZUELA",
+          "STR_SOUTH_AFRICA",
+          "STR_ITALY",
+          "STR_CHILE",
+          "STR_TECHNOCRACY",
+          "STR_EGYPT",
+          "STR_TURAN"
+        ],
+        "tickets": [
+          {
+            "id": "STR_GERMANY",
+            "guard": null
+          },
+          {
+            "id": "STR_NCR",
+            "guard": null
+          },
+          {
+            "id": "STR_CHINA",
+            "guard": null
+          },
+          {
+            "id": "STR_USA",
+            "guard": null
+          },
+          {
+            "id": "STR_BRAZIL",
+            "guard": null
+          },
+          {
+            "id": "STR_AUSTRALIA",
+            "guard": null
+          },
+          {
+            "id": "STR_RUSSIA",
+            "guard": null
+          },
+          {
+            "id": "STR_FRANCE",
+            "guard": null
+          },
+          {
+            "id": "STR_JAPAN",
+            "guard": null
+          },
+          {
+            "id": "STR_INDIA",
+            "guard": null
+          },
+          {
+            "id": "STR_NIGERIA",
+            "guard": null
+          },
+          {
+            "id": "STR_INDONESIA",
+            "guard": null
+          },
+          {
+            "id": "STR_UK",
+            "guard": null
+          },
+          {
+            "id": "STR_CANADA",
+            "guard": null
+          },
+          {
+            "id": "STR_LATIN_EMPIRE",
+            "guard": null
+          },
+          {
+            "id": "STR_SPAIN",
+            "guard": null
+          },
+          {
+            "id": "STR_VENEZUELA",
+            "guard": null
+          },
+          {
+            "id": "STR_SOUTH_AFRICA",
+            "guard": null
+          },
+          {
+            "id": "STR_ITALY",
+            "guard": null
+          },
+          {
+            "id": "STR_CHILE",
+            "guard": null
+          },
+          {
+            "id": "STR_TECHNOCRACY",
+            "guard": null
+          },
+          {
+            "id": "STR_EGYPT",
+            "guard": null
+          },
+          {
+            "id": "STR_TURAN",
+            "guard": null
+          }
+        ],
+        "sequential": false,
+        "phase": "before-source",
+        "eligibility": {
+          "kind": "lab",
+          "dependencies": [],
+          "dependenciesMet": true,
+          "unlockSources": [],
+          "requires": []
+        }
+      }
+    },
+    {
+      "tag": "missing-rng-assumption",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_TURAN",
+        "assumeOutcome": false
+      },
+      "ok": false,
+      "reason": "무료 연구 23종 후보 중 RNG 추첨 결과 미증명",
+      "notes": null,
+      "reports": 1,
+      "pending": {
+        "source": "STR_EXPEDITION_REPORTS",
+        "choices": [
+          "STR_GERMANY",
+          "STR_NCR",
+          "STR_CHINA",
+          "STR_USA",
+          "STR_BRAZIL",
+          "STR_AUSTRALIA",
+          "STR_RUSSIA",
+          "STR_FRANCE",
+          "STR_JAPAN",
+          "STR_INDIA",
+          "STR_NIGERIA",
+          "STR_INDONESIA",
+          "STR_UK",
+          "STR_CANADA",
+          "STR_LATIN_EMPIRE",
+          "STR_SPAIN",
+          "STR_VENEZUELA",
+          "STR_SOUTH_AFRICA",
+          "STR_ITALY",
+          "STR_CHILE",
+          "STR_TECHNOCRACY",
+          "STR_EGYPT",
+          "STR_TURAN"
+        ],
+        "tickets": [
+          {
+            "id": "STR_GERMANY",
+            "guard": null
+          },
+          {
+            "id": "STR_NCR",
+            "guard": null
+          },
+          {
+            "id": "STR_CHINA",
+            "guard": null
+          },
+          {
+            "id": "STR_USA",
+            "guard": null
+          },
+          {
+            "id": "STR_BRAZIL",
+            "guard": null
+          },
+          {
+            "id": "STR_AUSTRALIA",
+            "guard": null
+          },
+          {
+            "id": "STR_RUSSIA",
+            "guard": null
+          },
+          {
+            "id": "STR_FRANCE",
+            "guard": null
+          },
+          {
+            "id": "STR_JAPAN",
+            "guard": null
+          },
+          {
+            "id": "STR_INDIA",
+            "guard": null
+          },
+          {
+            "id": "STR_NIGERIA",
+            "guard": null
+          },
+          {
+            "id": "STR_INDONESIA",
+            "guard": null
+          },
+          {
+            "id": "STR_UK",
+            "guard": null
+          },
+          {
+            "id": "STR_CANADA",
+            "guard": null
+          },
+          {
+            "id": "STR_LATIN_EMPIRE",
+            "guard": null
+          },
+          {
+            "id": "STR_SPAIN",
+            "guard": null
+          },
+          {
+            "id": "STR_VENEZUELA",
+            "guard": null
+          },
+          {
+            "id": "STR_SOUTH_AFRICA",
+            "guard": null
+          },
+          {
+            "id": "STR_ITALY",
+            "guard": null
+          },
+          {
+            "id": "STR_CHILE",
+            "guard": null
+          },
+          {
+            "id": "STR_TECHNOCRACY",
+            "guard": null
+          },
+          {
+            "id": "STR_EGYPT",
+            "guard": null
+          },
+          {
+            "id": "STR_TURAN",
+            "guard": null
+          }
+        ],
+        "sequential": false,
+        "phase": "before-source",
+        "eligibility": {
+          "kind": "lab",
+          "dependencies": [],
+          "dependenciesMet": true,
+          "unlockSources": [],
+          "requires": []
+        }
+      }
+    },
+    {
+      "tag": "country-first",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_TURAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 1,
+      "pending": null
+    },
+    {
+      "tag": "duplicate-token",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_TURAN",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_EXPEDITION_REPORTS",
+      "notes": null,
+      "reports": 1,
+      "pending": null
+    },
+    {
+      "tag": "repeat-without-assumption",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_EXPEDITION_REPORTS",
+        "assumeAvailability": false
+      },
+      "ok": false,
+      "reason": "반복 연구실 실행을 명시적으로 가정해야 함",
+      "notes": null,
+      "reports": 1,
+      "pending": null
+    },
+    {
+      "tag": "repeat-with-second-report",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_EXPEDITION_REPORTS",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 0,
+      "pending": {
+        "source": "STR_EXPEDITION_REPORTS",
+        "choices": [
+          "STR_GERMANY",
+          "STR_NCR",
+          "STR_CHINA",
+          "STR_USA",
+          "STR_BRAZIL",
+          "STR_AUSTRALIA",
+          "STR_RUSSIA",
+          "STR_FRANCE",
+          "STR_JAPAN",
+          "STR_INDIA",
+          "STR_NIGERIA",
+          "STR_INDONESIA",
+          "STR_UK",
+          "STR_CANADA",
+          "STR_LATIN_EMPIRE",
+          "STR_SPAIN",
+          "STR_VENEZUELA",
+          "STR_SOUTH_AFRICA",
+          "STR_ITALY",
+          "STR_CHILE",
+          "STR_TECHNOCRACY",
+          "STR_EGYPT"
+        ],
+        "tickets": [
+          {
+            "id": "STR_GERMANY",
+            "guard": null
+          },
+          {
+            "id": "STR_NCR",
+            "guard": null
+          },
+          {
+            "id": "STR_CHINA",
+            "guard": null
+          },
+          {
+            "id": "STR_USA",
+            "guard": null
+          },
+          {
+            "id": "STR_BRAZIL",
+            "guard": null
+          },
+          {
+            "id": "STR_AUSTRALIA",
+            "guard": null
+          },
+          {
+            "id": "STR_RUSSIA",
+            "guard": null
+          },
+          {
+            "id": "STR_FRANCE",
+            "guard": null
+          },
+          {
+            "id": "STR_JAPAN",
+            "guard": null
+          },
+          {
+            "id": "STR_INDIA",
+            "guard": null
+          },
+          {
+            "id": "STR_NIGERIA",
+            "guard": null
+          },
+          {
+            "id": "STR_INDONESIA",
+            "guard": null
+          },
+          {
+            "id": "STR_UK",
+            "guard": null
+          },
+          {
+            "id": "STR_CANADA",
+            "guard": null
+          },
+          {
+            "id": "STR_LATIN_EMPIRE",
+            "guard": null
+          },
+          {
+            "id": "STR_SPAIN",
+            "guard": null
+          },
+          {
+            "id": "STR_VENEZUELA",
+            "guard": null
+          },
+          {
+            "id": "STR_SOUTH_AFRICA",
+            "guard": null
+          },
+          {
+            "id": "STR_ITALY",
+            "guard": null
+          },
+          {
+            "id": "STR_CHILE",
+            "guard": null
+          },
+          {
+            "id": "STR_TECHNOCRACY",
+            "guard": null
+          },
+          {
+            "id": "STR_EGYPT",
+            "guard": null
+          }
+        ],
+        "sequential": false,
+        "phase": "before-source",
+        "eligibility": {
+          "kind": "lab",
+          "dependencies": [],
+          "dependenciesMet": true,
+          "unlockSources": [],
+          "requires": []
+        }
+      }
+    },
+    {
+      "tag": "country-second",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_EXPEDITION_REPORTS",
+        "research": "STR_AUSTRALIA",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 0,
+      "pending": null
+    },
+    {
+      "tag": "repeat-without-report",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_EXPEDITION_REPORTS",
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_EXPEDITION_REPORTS",
+      "notes": null,
+      "reports": 0,
+      "pending": null
+    },
+    {
+      "tag": "produce-research:STR_SHROOM_BROWN",
+      "step": {
+        "type": "research",
+        "id": "STR_SHROOM_BROWN"
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 0,
+      "pending": null
+    },
+    {
+      "tag": "produce-research:STR_SHROOM_WHITE",
+      "step": {
+        "type": "research",
+        "id": "STR_SHROOM_WHITE"
+      },
+      "ok": true,
+      "reason": null,
+      "notes": null,
+      "reports": 0,
+      "pending": null
+    }
+  ],
+  "addedResearch": [
+    "STR_AUSTRALIA",
+    "STR_EXPEDITION_REPORTS",
+    "STR_SHROOM_BROWN",
+    "STR_SHROOM_WHITE",
+    "STR_TURAN"
+  ],
+  "lostResearch": [],
+  "newlyDisabled": [],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_WE_NEED_MALE_TOUCH_PREQ"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_WE_NEED_MALE_TOUCH_PREQ",
+      "research": "STR_SLAVE_SOLDIERS",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_BOW_H"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_TIGER_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_CADILLAC"
+    },
+    {
+      "type": "research",
+      "id": "STR_BIG_BIRD"
+    },
+    {
+      "type": "research",
+      "id": "STR_DOGE_PROCUREMENT"
+    },
+    {
+      "type": "research",
+      "id": "STR_GUN_SHOPPING"
+    },
+    {
+      "type": "research",
+      "id": "STR_QUESTION_OF_DRILL"
+    },
+    {
+      "type": "research",
+      "id": "STR_REJECT_THE_POWER"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 25,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_SECTOID_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SECTOID_ENGINEER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SECTOID_ENGINEER",
+      "research": "STR_SMALL_SCOUT_BLUEPRINT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ALIEN_ORIGINS"
+    },
+    {
+      "type": "research",
+      "id": "STR_HUMANS"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATE_STYLE"
+    },
+    {
+      "type": "research",
+      "id": "STR_KULTUR"
+    },
+    {
+      "type": "research",
+      "id": "STR_WEIRDNESS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_WEIRDNESS",
+      "research": "STR_LABORATORY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_HARDWARE_SHOPPING"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCHOOLING_1"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 1,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_01",
+      "event": "STR_CAPTAINS_RANK_01",
+      "script": "STR_CAPTAINS_RANK_01",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 2,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_02",
+      "event": "STR_CAPTAINS_RANK_02",
+      "script": "STR_CAPTAINS_RANK_02",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+      "research": "STR_ARISTOCRACY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "sourceIndex": 41,
+      "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+      "randomItem": "STR_OLD_BOOKS",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_OLD_BOOKS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_OLD_BOOKS",
+      "research": "STR_HISTORY_001",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_HUMAN_MALE_3",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MALE_3",
+      "research": "STR_NUNITY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_HUMAN_FEMALE_4",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_BEASTMEN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SS_OPERATIONS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SS_OPERATIONS",
+      "research": "STR_LOOTBOX_PREPPER",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_CUNNING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CUNNING",
+      "research": "STR_GROG_BARREL",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_THE_PHARMACIST"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_GENERAL_SUPPLIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_MASH"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_MASH",
+      "research": "STR_PATIENT_OUTFIT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "CULT",
+        "STR_MED_TRADE"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_MASH",
+      "facilityEvidence": {
+        "facility": "STR_MASH",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "sourceIndex": 58,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_BRAD_AND_JANET",
+      "assumeDelivery": true
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "WELL",
+        "SHOP"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Original startingBase STR_WELL retained",
+      "facilityEvidence": {
+        "facility": "STR_WELL",
+        "mode": "starting-base-well-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_INSPECT_MACHINERY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_INSPECT_MACHINERY",
+      "research": "STR_WELL",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SCI_REP"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_JUNK_PILE": 16
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Original startingBase STR_JUNK_PILE retained",
+      "startingInventoryEvidence": {
+        "mode": "starting-junk-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_SC_WIRE",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_SC_WIRE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSONAL_LABS"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "STUDY",
+        "LAB"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_PERSONAL_LABS",
+      "facilityEvidence": {
+        "facility": "STR_PERSONAL_LABS",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_UFO_POWER_SOURCE_SMALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_NO_CIVILIAN_TRAFFIC"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_BLESSINGS",
+      "script": "STR_BLESSINGS",
+      "research": "STR_WASTELAND_PRIESTESS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_BLESSINGS",
+      "sourceIndex": 71,
+      "script": "STR_BLESSINGS",
+      "receiptKey": "event:STR_BLESSINGS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_BLESSINGS"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 3
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 75,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 77,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 4
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 80,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 82,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 5
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 85,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 87,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 6
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 90,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 92,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 7
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 95,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 97,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 8
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 100,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 102,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 9
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 105,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 107,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 10
+    },
+    {
+      "type": "advanceMonth",
+      "month": 11
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "script": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "research": "STR_ORIGINAL_KNIGHTS_OF_CYDONIA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "sourceIndex": 113,
+      "script": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "receiptKey": "event:STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SMGS_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_SURVIVAL"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOWS_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_VIOLENCE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MELEE_SUMMARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_PRIMITIVE_WEAPONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_FARMING"
+    },
+    {
+      "type": "research",
+      "id": "STR_GLAMOUR"
+    },
+    {
+      "type": "research",
+      "id": "STR_SALVAGE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_ABILITIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_GYMNASTICS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GYMNASTICS",
+      "research": "STR_GYM_OUTFIT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SMITHING"
+    },
+    {
+      "type": "research",
+      "id": "STR_PRIMITIVE_WEAPONS_2"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXPLORE_TUNNELS"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXCAVATION"
+    },
+    {
+      "type": "research",
+      "id": "STR_ANIMAL_TAMING"
+    },
+    {
+      "type": "research",
+      "id": "STR_BEAST_DEN"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_BUILDERS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BASIC_INCENDIARIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_FLINTLOCKS_PRODUCTION"
+    },
+    {
+      "type": "research",
+      "id": "STR_PROTECTIVE_GEAR"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXPEDITIONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_CAMOUFLAGE"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CAMOUFLAGE",
+      "research": "STR_CAMO_PAINT",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SKINNING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MONSTER_HUNT"
+    },
+    {
+      "type": "research",
+      "id": "STR_CRAFT_WEAPONS_SUMMARY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CRAFT_WEAPONS_SUMMARY",
+      "research": "STR_CRAFT_PIR_CANNON_UC",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+      "research": "STR_CRAFT_BATTERY_PACK",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_HUMVEE"
+    },
+    {
+      "type": "research",
+      "id": "STR_ARMORED_CORSET"
+    },
+    {
+      "type": "research",
+      "id": "STR_FIRST_AID_KIT_SMALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_ANIMAL_RIDING"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOW_QUIVER_STUN"
+    },
+    {
+      "type": "research",
+      "id": "STR_UNDERGROUND_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_UNDERGROUND_MISSIONS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_UNDERGROUND_MISSIONS",
+      "research": "STR_UNDERGROUND_ANOMALY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SMALL_RADAR_SYSTEM"
+    },
+    {
+      "type": "research",
+      "id": "STR_COMMUNICATIONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BOUNTY_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MESS_HALL"
+    },
+    {
+      "type": "research",
+      "id": "STR_TACTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_SEA_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LOGISTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RIBBON"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_BANANAS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 12
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_PUMPKIN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 13
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_RED_PEPPER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 14
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_GRAPES",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 15
+    },
+    {
+      "type": "advanceMonth",
+      "month": 16
+    },
+    {
+      "type": "advanceMonth",
+      "month": 17
+    },
+    {
+      "type": "advanceMonth",
+      "month": 18
+    },
+    {
+      "type": "research",
+      "id": "STR_WE_NEED_CRAFT_WEAPONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_BALLISTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_ENGINE_OVERCHARGER"
+    },
+    {
+      "type": "research",
+      "id": "STR_ENGINE_NITRO"
+    },
+    {
+      "type": "research",
+      "id": "STR_CHEM_FUEL_TANK"
+    },
+    {
+      "type": "research",
+      "id": "STR_HULL_REINFORCEMENT_BASIC"
+    },
+    {
+      "type": "research",
+      "id": "STR_GENERAL_STORES_LARGE"
+    },
+    {
+      "type": "research",
+      "id": "STR_ESTABLISHING_HIDEOUTS"
+    },
+    {
+      "type": "research",
+      "id": "STR_TREASURE_HUNTING"
+    },
+    {
+      "type": "research",
+      "id": "STR_HUEY"
+    },
+    {
+      "type": "research",
+      "id": "STR_LITTLE_BIRD_ASSEMBLY"
+    },
+    {
+      "type": "research",
+      "id": "STR_BIKES"
+    },
+    {
+      "type": "research",
+      "id": "STR_BASIC_ARMOR"
+    },
+    {
+      "type": "research",
+      "id": "STR_RAIDER_CORPSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_MISSION_GUILD_OUTPOST"
+    },
+    {
+      "type": "research",
+      "id": "STR_TRAP_ROOM"
+    },
+    {
+      "type": "research",
+      "id": "STR_CHROMATIC_PSYCHOLOGY"
+    },
+    {
+      "type": "research",
+      "id": "STR_TIGER_TOURS"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_LOGISTICS",
+      "sourceIndex": 160,
+      "receiptKey": "research:STR_LOGISTICS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_GOVT_GENERAL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 192,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HELLERIUM_CHARM"
+    },
+    {
+      "type": "research",
+      "id": "STR_POLAR_OUTFIT"
+    },
+    {
+      "type": "research",
+      "id": "STR_MISSION_SEA_ADVENTURE"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_MISSION_SEA_ADVENTURE",
+      "research": "STR_UNDERWATER_MODE",
+      "assumeOutcome": false
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_RED_WAY_OF_THE_SWORD",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "research": "CHURCH_ARMOR_P2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WAY_OF_THE_SWORD",
+      "sourceIndex": 199,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WAY_OF_THE_SWORD",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_AIR_BANDITS_EVENT",
+      "script": "STR_AIR_BANDITS_EVENT",
+      "research": "STR_VESSEL_RUSTFIGHTER3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HEATVISION"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 20,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_ENFORCER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_ENFORCER",
+      "research": "STR_AUTO_CANNON",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_GAMBLING_NIGHT_WIN",
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GAMBLING_NIGHT_WIN",
+      "sourceIndex": 206,
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "receiptKey": "event:STR_GAMBLING_NIGHT_WIN",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_CATGIRL",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_CATGIRL",
+      "sourceIndex": 208,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_CATGIRL",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "NINJA_ARMOR_3",
+      "event": "STR_RED_WAY_OF_THE_SWORD",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_HYBRID_OF_TWILIGHT_EVENT",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_HYBRID_OF_TWILIGHT_EVENT",
+      "sourceIndex": 211,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "receiptKey": "event:STR_HYBRID_OF_TWILIGHT_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HYBRID_OF_TWILIGHT"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HYBRID_OF_TWILIGHT",
+      "research": "STR_HYBRID_HUMAN_LEGACY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SOLDIER_TYPE_HYBRID"
+    },
+    {
+      "type": "research",
+      "id": "STR_GLAMOUR_RECRUITMENT"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GLAMOUR_RECRUITMENT",
+      "research": "STR_RAIDER_BOSS_ARMOR",
+      "assumeOutcome": false
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 204,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "script": "STR_SECRET_DOOR_JACKLAZY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "sourceIndex": 219,
+      "script": "STR_SECRET_DOOR_JACKLAZY",
+      "receiptKey": "event:STR_SECRET_DOOR_MEDICAL_SUPPLIES",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_NOGREEN_YESRED_ROUNDUP",
+      "script": "STR_NOGREEN_YESRED_EVENTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_NOGREEN_YESRED_ROUNDUP",
+      "sourceIndex": 221,
+      "script": "STR_NOGREEN_YESRED_EVENTS",
+      "receiptKey": "event:STR_NOGREEN_YESRED_ROUNDUP",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_JACKLAZY_PIRATEZ",
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_JACKLAZY_PIRATEZ",
+      "sourceIndex": 223,
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "receiptKey": "event:STR_JACKLAZY_PIRATEZ",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_LOOTBOX_OLD_EARTH_WEAPONS",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_LOOTBOX_OLD_EARTH_WEAPONS"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_HMG",
+      "recipe": "STR_LOOTBOX_OLD_EARTH_WEAPONS_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_HMG"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SACRIFICES",
+      "script": "STR_SACRIFICES",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_JACKASS_HAPPY_WARRIOR",
+      "script": "STR_CAPTAIN_JACKASS_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_JACKASS_HAPPY_WARRIOR",
+      "sourceIndex": 230,
+      "script": "STR_CAPTAIN_JACKASS_EVENTS_1",
+      "receiptKey": "event:STR_JACKASS_HAPPY_WARRIOR",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SLAVE_CAUGHT_EVENT",
+      "script": "STR_SLAVE_CAUGHT_EVENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SLAVE_CAUGHT_EVENT",
+      "sourceIndex": 232,
+      "script": "STR_SLAVE_CAUGHT_EVENT",
+      "receiptKey": "event:STR_SLAVE_CAUGHT_EVENT",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_AXCRAZY_CAPTIVES",
+      "script": "STR_CAPTAIN_JACKSORE_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_AXCRAZY_CAPTIVES",
+      "sourceIndex": 234,
+      "script": "STR_CAPTAIN_JACKSORE_EVENTS_1",
+      "receiptKey": "event:STR_AXCRAZY_CAPTIVES",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MEDALLION"
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_COMPLAINT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LIVING_QUARTERS_SMALL"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_NEWSPAPER": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+      "mapLootEvidence": {
+        "item": "STR_NEWSPAPER",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_ATTACK_BANDIT_RAID",
+        "deploymentRow": 4,
+        "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+        "script": "recurringTerrorNoPenalty1",
+        "race": "STR_BANDIT",
+        "wave": 2,
+        "month": 20
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_EMPTY",
+      "script": "STR_SECRET_DOOR_LATE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_EMPTY",
+      "sourceIndex": 240,
+      "script": "STR_SECRET_DOOR_LATE",
+      "receiptKey": "event:STR_SECRET_DOOR_EMPTY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 21
+    },
+    {
+      "type": "advanceMonth",
+      "month": 22
+    },
+    {
+      "type": "advanceMonth",
+      "month": 23
+    },
+    {
+      "type": "advanceMonth",
+      "month": 24,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 246,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_MEDIC",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "missionResearch",
+      "research": "STR_LOC_RITUAL_CAVE_DONE",
+      "deployment": "STR_LOC_RITUAL_CAVE",
+      "script": "ratmenCache",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_CITY_GIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_CITY_GIRL",
+      "research": "STR_VESSEL_BANDIT_WASP",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 25
+    },
+    {
+      "type": "advanceMonth",
+      "month": 26
+    },
+    {
+      "type": "advanceMonth",
+      "month": 27
+    },
+    {
+      "type": "advanceMonth",
+      "month": 28
+    },
+    {
+      "type": "advanceMonth",
+      "month": 29
+    },
+    {
+      "type": "advanceMonth",
+      "month": 30,
+      "assumeContinuity": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 257,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_CHURCH_LEADER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_SECRET_DOOR_EMPTY",
+      "script": "STR_SECRET_DOOR_LATE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_SECRET_DOOR_EMPTY",
+      "sourceIndex": 259,
+      "script": "STR_SECRET_DOOR_LATE",
+      "receiptKey": "event:STR_SECRET_DOOR_EMPTY:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_BANDIT_PMC": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_BANDIT_PMC",
+      "mapLootEvidence": {
+        "item": "STR_BANDIT_PMC",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_LOC_BAD_COMPANY",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_BAD_COMPANY",
+        "script": "BadCompanyLate",
+        "race": "STR_BANDIT_ELITE",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_BANDIT_PMC",
+        "captureRank": 4,
+        "month": 30
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_BANDIT_PMC"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BANDIT_PMC",
+      "research": "STR_COMBAT_SHOTGUN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "sourceIndex": 264,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "randomItem": "STR_COIN_CHEST",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_GOLD_MYSTERIOUS_CAVE_STORAGE",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_NEWSPAPER_007",
+      "event": "STR_NEWS_FROM_CANADA",
+      "script": "STR_NEWS_FROM_CANADA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MAD_SCRIBBLINGS"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "sourceIndex": 249,
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_WASTELAND_SORCERESS",
+      "script": "STR_WASTELAND_SORCERESS_ACCEL",
+      "research": "STR_WASTELAND_SORCERESS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_TEC_EVENT_FIRST_CONTACT",
+      "script": "STR_TEC_EVENT_FIRST_CONTACT",
+      "research": "STR_PINUP_128",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_SMUGGLER_CATGIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CATGIRL",
+      "research": "STR_SLAVE_MAGICAL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ALLY",
+      "sourceIndex": 273,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+      "randomItem": "STR_GNOME",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ALLY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 275,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:15",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 277,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:16",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 279,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:17",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_COIN_CHEST"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 31
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 283,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:18",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 285,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:19",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 287,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:20",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 32
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 290,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:21",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 292,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:22",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 294,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:23",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 33
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 297,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:24",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 299,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:25",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 301,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:26",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 34
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 304,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:27",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_SACRIFICE"
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_RECRUITMENT"
+    },
+    {
+      "type": "research",
+      "id": "STR_DUNGEON_MASTER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DUNGEON_MASTER",
+      "research": "STR_DUNGEON",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_LOOTBOX_MRSHAN"
+    },
+    {
+      "type": "research",
+      "id": "STR_RATMEN_AND_DAMSELS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RING"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCAVENGER_OUTFIT"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "WAVE"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_HYPER_WAVE_DECODER",
+      "facilityEvidence": {
+        "facility": "STR_HYPER_WAVE_DECODER",
+        "mode": "logical-capability-v1"
+      }
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 315,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_WASTELANDER_BACKPACK"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_MONEY_PURSE",
+      "recipe": "STR_WASTELANDER_BACKPACK_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_CASH_BAG",
+      "recipe": "STR_WASTELANDER_BACKPACK_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MONEY_PURSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_CASH_BAG"
+    },
+    {
+      "type": "research",
+      "id": "STR_GAMBLING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GAMBLING",
+      "research": "STR_TROPHY_TARGET_50_JACK",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_BONDING_CEREMONY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BONDING_CEREMONY",
+      "research": "STR_TRAININGS",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GOVT_CORPSE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PORN"
+    },
+    {
+      "type": "research",
+      "id": "STR_LINGERIE"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_ELERIUM_115",
+      "recipe": "STR_JUNK_PILE_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ELERIUM_115"
+    },
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional sale of existing inventory at pinned original costSell",
+      "inventorySaleEvidence": {
+        "mode": "raw-cost-sell-v1",
+        "item": "STR_LOOTBOX_MRSHAN",
+        "price": 100000,
+        "count": 1,
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      }
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_APPLE",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 0
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_APPLE"
+    },
+    {
+      "type": "manufacture",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "item": "STR_SHROOM_RED",
+      "count": 1,
+      "assumeOutcome": true,
+      "productionBundleEvidence": {
+        "mode": "raw-production-bundle-v1",
+        "sourceSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "row": 2
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_RED"
+    },
+    {
+      "type": "research",
+      "id": "STR_EXPEDITION_REPORTS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_EXPEDITION_REPORTS",
+      "research": "STR_TURAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_EXPEDITION_REPORTS",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_EXPEDITION_REPORTS",
+      "research": "STR_AUSTRALIA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_BROWN"
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_WHITE"
+    }
+  ],
+  "newSuffix": [
+    {
+      "type": "research",
+      "id": "STR_EXPEDITION_REPORTS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_EXPEDITION_REPORTS",
+      "research": "STR_TURAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_EXPEDITION_REPORTS",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_EXPEDITION_REPORTS",
+      "research": "STR_AUSTRALIA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_BROWN"
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_WHITE"
+    }
+  ],
+  "replayed": true,
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false
+}
