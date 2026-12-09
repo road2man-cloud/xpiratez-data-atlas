@@ -1,0 +1,38 @@
+{
+  "schema": "ALT4_JACKASS_EVENT_GATED_ALLOCATION_V1",
+  "demands": 409,
+  "baseline": {
+    "extra": 0,
+    "matched": 307,
+    "unmatched": 102,
+    "first": {
+      "index": 541,
+      "month": 18,
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "type": "eventResearch",
+      "eligibleSlots": 54
+    },
+    "unmatchedByEvent": {
+      "STR_GOLD_AT_SEANS_NEW_FACES": 69,
+      "STR_GOLD_CHARM": 1,
+      "STR_GOLD_MYSTERIOUS_CAVE_STORAGE": 12,
+      "STR_TROUBLESEEKING_ENEMY": 18,
+      "STR_TROUBLESEEKING_ALLY": 1,
+      "STR_CAP_LOG_2_POOR": 1
+    }
+  },
+  "minimumUniformExtraMonthsRelaxed": null,
+  "previousMonthTest": null,
+  "solution": null,
+  "allocationSha": null,
+  "limitations": [
+    "Four monitored research gates enforced at modeled month start; all other gates and one-time global uniqueness relaxed",
+    "Month0 fixed; uniform positive-month shift model with month0 research available from month1; no native chronology proof",
+    "Delayed events permitted without checking actual timer",
+    "No game replay or actual scheduling proof"
+  ],
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0
+}

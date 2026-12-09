@@ -1,0 +1,589 @@
+{
+  "schema": "ALT4_JACKASS_MONTH_START_V1",
+  "accepted": 2497,
+  "research": 1834,
+  "digest": "67c7352fa528b9040bcfc78d7e9d8a55fa232944160e5b3cd920bddd40ff1d06",
+  "monthCount": 35,
+  "selected": [
+    {
+      "month": 0,
+      "index": 1,
+      "interpolated": false,
+      "active": [],
+      "researchCount": 0,
+      "disabledCount": 0,
+      "funds": 0,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 1,
+      "index": 160,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 236,
+      "disabledCount": 37,
+      "funds": 100000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 2,
+      "index": 167,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 244,
+      "disabledCount": 37,
+      "funds": 100000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 3,
+      "index": 186,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 279,
+      "disabledCount": 37,
+      "funds": 100000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 4,
+      "index": 186,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 279,
+      "disabledCount": 37,
+      "funds": 100000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 5,
+      "index": 222,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 315,
+      "disabledCount": 37,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 6,
+      "index": 225,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 316,
+      "disabledCount": 37,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 7,
+      "index": 232,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 321,
+      "disabledCount": 37,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 8,
+      "index": 236,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 323,
+      "disabledCount": 37,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 9,
+      "index": 239,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 324,
+      "disabledCount": 37,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 10,
+      "index": 277,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 358,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 11,
+      "index": 279,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 359,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 12,
+      "index": 281,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 360,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 13,
+      "index": 283,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 361,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 14,
+      "index": 285,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 362,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 15,
+      "index": 287,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 363,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 16,
+      "index": 290,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 365,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 17,
+      "index": 294,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 367,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 18,
+      "index": 296,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 368,
+      "disabledCount": 38,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 19,
+      "index": 543,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 641,
+      "disabledCount": 39,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 20,
+      "index": 543,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB"
+      ],
+      "researchCount": 641,
+      "disabledCount": 39,
+      "funds": 40000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 21,
+      "index": 1785,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1258,
+      "disabledCount": 51,
+      "funds": 450031000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 22,
+      "index": 1785,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1258,
+      "disabledCount": 51,
+      "funds": 450031000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 23,
+      "index": 1785,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1258,
+      "disabledCount": 51,
+      "funds": 450031000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 24,
+      "index": 1785,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1258,
+      "disabledCount": 51,
+      "funds": 450031000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 25,
+      "index": 1876,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 26,
+      "index": 1876,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 27,
+      "index": 1876,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 28,
+      "index": 1876,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 29,
+      "index": 1876,
+      "interpolated": true,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 30,
+      "index": 1876,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1300,
+      "disabledCount": 51,
+      "funds": 477531000,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 31,
+      "index": 2072,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1385,
+      "disabledCount": 53,
+      "funds": 622531150,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 32,
+      "index": 2079,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1385,
+      "disabledCount": 53,
+      "funds": 622531150,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 33,
+      "index": 2086,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1385,
+      "disabledCount": 53,
+      "funds": 622531150,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    },
+    {
+      "month": 34,
+      "index": 2093,
+      "interpolated": false,
+      "active": [
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "researchCount": 1385,
+      "disabledCount": 53,
+      "funds": 622531150,
+      "difficulty": 1,
+      "globalFacilitiesKnown": false,
+      "otherItemsKnown": true
+    }
+  ],
+  "gateChanges": [
+    {
+      "index": 5,
+      "month": 0,
+      "added": [
+        "STR_CAPTAIN_JACKASS",
+        "STR_CAPTAIN_DOUBLEGRAY",
+        "STR_CAPTAIN_GOLD",
+        "STR_CAPTAIN_GRAY",
+        "STR_CAPTAIN_JACKDUMB",
+        "STR_CAPTAIN_JACKLAZY",
+        "STR_CAPTAIN_JACKSORE",
+        "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+        "STR_CAPTAIN_RED",
+        "STR_CAPTAIN_YESGOLD_NOGREEN",
+        "STR_CAPTAIN_YESRED_NOGREEN",
+        "STR_REPROBATE",
+        "STR_WARRIOR_CULTURE_PREQ",
+        "STR_CREATIVITY",
+        "STR_HONOR",
+        "STR_JUSTICE",
+        "STR_SAVVYNESS",
+        "STR_CAPTAIN_PERSONALITY_TEST_FINISHED"
+      ],
+      "removed": []
+    },
+    {
+      "index": 699,
+      "month": 20,
+      "added": [
+        "STR_CAPTAINS_LOG_01"
+      ],
+      "removed": []
+    }
+  ],
+  "limitations": [
+    "Pre-advance model snapshots, not native save captures",
+    "Skipped months use last known modeled state; no unrecorded activity assumed",
+    "Global items/facilities and geography can remain unknown",
+    "No modified chronology or strict allocation yet"
+  ],
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0
+}
