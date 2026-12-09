@@ -1,0 +1,19 @@
+{
+  "candidate": "5184c7bacc0b4e723481a7af08e58046c1ec400c",
+  "messages": [
+    "DETAIL_START validated birth-mode; previous five-scope pass retained",
+    "DETAIL_CHECK terminal-start",
+    "DETAIL_CHECK terminal-pass",
+    "DETAIL_CHECK economy-pass",
+    "DETAIL_CHECK financed-pass",
+    "DETAIL_CHECK auxiliary-pass",
+    "DETAIL_CHECK codex-pass",
+    "DETAIL_CHECK research-calendar-pass",
+    "DETAIL_CHECK early-economy-pass",
+    "DETAIL_CHECK captain-assertions-reached",
+    "{\"complete\":173,\"referenceOrigins\":72,\"branchView\":\"shared completion registry\",\"errors\":[]}"
+  ],
+  "requests": 184,
+  "serverErrors": [],
+  "httpErrors": []
+}
