@@ -1,10 +1,10 @@
-import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-6';
+import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-7';
 import {renderCompletionPath,mountCompletionSearch} from '../../soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
-import {loadRuntime} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-6';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=xpz-c-whole-candidate-54-6';
-import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=xpz-c-whole-candidate-54-6';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-6';
+import {loadRuntime} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-7';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=xpz-c-whole-candidate-54-7';
+import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=xpz-c-whole-candidate-54-7';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-7';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};

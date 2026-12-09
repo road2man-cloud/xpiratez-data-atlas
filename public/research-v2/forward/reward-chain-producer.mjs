@@ -1,7 +1,7 @@
 // Produce a compact, replayable research witness from a selected existing ancestry.
 // Every new step is applied by the same forward session used by the UI.
 // No speculative grant of item stock is permitted by the chain builder itself.
-import {validateRootPack,rootNodePath,replayRootNode} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-6';
+import {validateRootPack,rootNodePath,replayRootNode} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-7';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const stock=(w,id)=>Number(w.items[id]||0);

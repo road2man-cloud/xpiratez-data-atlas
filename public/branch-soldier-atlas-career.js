@@ -1,14 +1,14 @@
-import {yieldToBrowser} from './db-runtime.js?v=xpz-c-whole-candidate-54-6';
-import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=xpz-c-whole-candidate-54-6';
+import {yieldToBrowser} from './db-runtime.js?v=xpz-c-whole-candidate-54-7';
+import {directCareerRows,directCareerMetadata} from './data/soldier-career-normalized-v1-direct.js?v=xpz-c-whole-candidate-54-7';
 import {completionEvidence} from './soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {tryNormalizedCareer,visibleCareerResult,keepOriginalCompleteScope,acceptsCareerRepair} from './soldiers/modern/normalized-career-replay-v11.js?v=20261201-unified-repeat-repair-1';
 import {loadHeroCareerRows} from './soldiers/modern/hero-career-v171.js?v=20261130-unified-production-1';
 import {createCareerReplayTracker,describeCareerReplay} from './soldiers/modern/career-replay-status-v8.js?v=11';
-import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-6';
-import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-6';
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-6';
-import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-6';
-import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-6';
+import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-7';
+import {ledgers,statKeys,loadCareerRows,loadExplorationRows,routeUrl,branchUrl,readResearchWitness,readCanonicalCareerActions,completionSummaryText,researchActionId,containsOrderedActions} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-7';
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from './branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-7';
+import {sameChoices} from './branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-7';
+import {statValue,filterTable,sortTable,writeStatMinimums,columnValue} from './branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-7';
 import {unifyCareerRows,unifiedStatusRows,groupUnifiedRows,rowStatus} from './branch-soldier-unified-career-core.js?v=20261130-current-replay-filter-1';
 import {maxComparisonRows,careerClass,CHORT_BODY} from './branch-soldier-max-frontier.js?v=82-repeat-compact';
 import {createMaterialIndex,materialComparisonRows} from './branch-soldier-material-frontier-v2.js?v=82-repeat-compact';
@@ -16,8 +16,8 @@ import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
 import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
-import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-6';
-import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-6';
+import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-7';
+import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-7';
 const root=new URL('./',import.meta.url);
 export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};

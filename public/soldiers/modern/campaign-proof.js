@@ -5,7 +5,7 @@
 import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks,freeResearchTickets,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
-import {residenceProjectionVerified} from "./specimen-supply.js?v=xpz-c-whole-candidate-54-6";
+import {residenceProjectionVerified} from "./specimen-supply.js?v=xpz-c-whole-candidate-54-7";
 const arr=x=>Array.isArray(x)?x:[];
 const has=(set,id)=>set instanceof Set?set.has(id):arr(set).includes(id);
 const own=(obj,id)=>Number(obj?.[id]||0);

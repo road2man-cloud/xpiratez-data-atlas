@@ -3,8 +3,8 @@ import {pendingFreeOutcomes,eventTriggerState,incompatibleStartEvent,incompatibl
 import {itemOnlyEventIndex,itemOnlyEventScript,canReplayItemOnlyEvent} from './item-only-event.js?v=20261204-weighted-repeat';
 import {fixedSpecimenEventRoutes,earliestSpecimenEventMonth,specimenGatePlans} from './specimen-event-route.js?v=20261204-gate-order-2';
 import {reviewSeedSupply,upgradeSeedSupply,seedStockConflict,compactSeedResources} from './seed-supply-upgrade.js?v=20261202-batch-compaction-1';
-import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,mapSpecimenClaimKey,isAbstractFundsStep} from './specimen-supply.js?v=xpz-c-whole-candidate-54-6';
-import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-6';
+import {specimenPurchase,indexedFiniteSupply,mapSpecimenRoutes,sameMapSpecimenSource,mapSpecimenClaimKey,isAbstractFundsStep} from './specimen-supply.js?v=xpz-c-whole-candidate-54-7';
+import {RESEARCH_SEED_PACK as BASE_RESEARCH_SEED_PACK} from './precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-7';
 import {PRIORITY_RESEARCH_PREFIXES} from './research-seed-priority-prefixes.js?v=3';
 // Resolve explicit priority routes against canonical steps; native rows always win.
 const priorityRows = {};
@@ -41,14 +41,14 @@ import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-t
 import {completionEvidence,renderCompletionEvidence,mountCompletionSearch,renderCompletionPath} from './research-completion-view-v6.js?v=20261202-primary-completion-2';
 // One source-backed logical route; the existing forward replay is authoritative.
 // Currency, personnel and actual research days are not simulated.
-import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-6';
+import {newForwardSession,restoreForwardSession,prepareForwardData,makeForwardIndex,forwardLabCandidates,forwardGrantCandidates} from '../../research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-7';
 import {repairResearchPrefix} from './research-prefix-repair.js';
-import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=xpz-c-whole-candidate-54-6';
+import {foundationWorld,applyOriginWitnessStep,originEventScript} from './origin-witness.js?v=xpz-c-whole-candidate-54-7';
 import {researchMethodIndex} from '../../research-methods-v173.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261130-item-event-1';
 // Immutable forward snapshots let retry passes reuse the same base context.
 const routeDifficultyMemo=new WeakMap();
-import {indexedFixedProduction} from './campaign-proof.js?v=xpz-c-whole-candidate-54-6';
+import {indexedFixedProduction} from './campaign-proof.js?v=xpz-c-whole-candidate-54-7';
 // A checkpoint is a count, not a request to allocate the entire action ledger.
 const sessionActionCount=session=>typeof session.actionCount==='function'?session.actionCount():session.history().length;
 // Retain established input/reverse priorities, then diversify large sets.
@@ -3275,7 +3275,7 @@ export function mountLogicalResearchRoute(host,data,groups,name=x=>x,catalog=nul
 // The public comparison uses the same 12-stat order and medal exclusion as
 // branch-soldier-stat-comparison-policy.js. No independently optimized axes.
 import {bonusStats} from './eligibility.js';
-import {scalarGrowth} from './career-context-step.js?v=xpz-c-whole-candidate-54-6';
+import {scalarGrowth} from './career-context-step.js?v=xpz-c-whole-candidate-54-7';
 const careerKeys=['tu','stamina','health','bravery','reactions','firing','throwing','strength','psiStrength','psiSkill','melee','mana'];
 export function projectReplayedCareer(world,data){
  const member=world?.soldiers?.find(x=>x.id==='origin'),s=member?.state;
