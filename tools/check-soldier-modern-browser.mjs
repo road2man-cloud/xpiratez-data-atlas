@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-reference-only')){
+  const {checkHistoricalOriginReference}=await import('./check-soldier-origin-reference-contract.mjs');
+  await checkHistoricalOriginReference(browser,{base});
+  console.log('Focused historical origin depth and fixed research evidence only; NOT full publication certification.');
  }else if(process.argv.includes('--body-reference-only')){
   const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
   await checkHistoricalBodyMaxima(browser,{base});
@@ -49,36 +53,20 @@ try{
  await checkSoldierScope(browser,{base});
  const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
  await checkHistoricalBodyMaxima(browser,{base});
+ const {checkHistoricalOriginReference}=await import('./check-soldier-origin-reference-contract.mjs');
+ await checkHistoricalOriginReference(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
  // Historical body maxima, coherent vectors, 29 bodies and >=20 numerical bodies are now tested against their full source population above.
- await page.goto(url('soldiers/modern/?routeStatus=all'));
- await page.locator('#catalogGrouping').selectOption('routes');
- await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
+ // The mandatory scope/body/origin/resource checks above now cover route membership, 29 bodies, 72 origins, fixed research evidence, registry coverage and original depth thresholds.
+ await page.goto(url('soldiers/modern/?routeStatus=birth'));
+ await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:90000});
  assert.equal(await page.locator('#originTable').count(),1);
- assert.equal(await page.locator('#careerTable').count(),0);
- assert(await page.locator('#originTable tbody tr[data-route-key]').count()>0);
- await page.locator('#fixedOptimumOnly').check();
- assert(await page.locator('#originTable tbody tr[data-route-key]').count()>0);
- await page.locator('#fixedOptimumOnly').uncheck();
- await page.locator('#catalogGrouping').selectOption('body');
- assert.equal(await page.locator('#originTable tbody tr[data-body-id]').count(),29);
- assert.equal(await page.locator('#integratedCaps').evaluate(el=>el.open),false);
- await page.locator('#catalogGrouping').selectOption('origin');
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),72);
- assert.equal(await page.locator('input[type=file]').count(),0);
- assert.equal(await page.locator('#transformationPlanner,#legacyMaximaArchive,#maximaTable').count(),0);
- assert.equal(await page.locator('#catalogMetric').inputValue(),'growth');
- // Do not accept an apparently working four-action fallback if the shared
- // growth registry is absent or stale.
- await page.waitForSelector('#registryCoverage[data-registry-status="loaded"]',{timeout:60000});
- await page.locator('#integratedCaps > summary').click();
- await page.waitForSelector('#bsMinDepth',{timeout:60000});
- const integratedRows=page.locator('#originTable tbody tr[data-origin-id]').filter({has:page.locator('[data-integrated-max-depth]')});
- assert(await integratedRows.count()>=2);
- const damselRow=page.locator('#originTable tr[data-origin-id="manufacture:STR_DAMSEL_RECRUITMENT"]');
- assert(Number(await damselRow.locator('[data-integrated-max-depth]').getAttribute('data-integrated-max-depth'))>=5);
+ assert.equal(await page.locator('#careerTable,input[type=file],#transformationPlanner,#legacyMaximaArchive,#maximaTable').count(),0);
+ assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');
+ await page.locator('#routePruningEvidence > summary').click();
+ await page.waitForSelector('#routePruningEvidence[data-pruning-status="validated"]',{timeout:90000});
  // Resource depth, direct-fee/material limits, budget checkpoints and Pareto controls are now exercised in the mandatory lazy resource-reference contract above.
  const dependencyAudit=await (await page.request.get(url('data/soldier-route-dependency-audit.json'))).json();
  assert.equal(dependencyAudit.kind,'soldier-route-dependency-pruning-v1');

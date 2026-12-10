@@ -123,6 +123,7 @@ async function init(){
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
   $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
+  $('historicalOriginReference').dataset.originReferenceStatus='rejected';$('historicalOriginReference').querySelector('[data-origin-reference-content]').textContent='원본 지문 검증 실패: 과거 등록 근거 표시 차단';
   $('historicalBodyMaxima').dataset.bodyReferenceStatus='rejected';$('historicalBodyMaxima').querySelector('[data-historical-body-content]').textContent='원본 지문 검증 실패: 과거 등록 수치 표시 차단';
   $('registeredResourceReader').dataset.resourceReaderStatus='rejected';$('registeredResourceReader').textContent='원본 지문 검증 실패: 등록 자원 원장 표시 차단';
   return;
@@ -159,6 +160,16 @@ async function init(){
  historical.addEventListener('toggle',loadHistorical);
  if(location.hash==='#historicalBodyMaxima'||params.get('scope')==='reference'&&params.get('group')==='body')historical.open=true;
  void loadHistorical();
+ const originReference=$('historicalOriginReference');
+ const loadOriginReference=async()=>{
+  if(!originReference.open||originReference.dataset.originReferenceStatus!=='idle')return;
+  originReference.dataset.originReferenceStatus='loading';
+  try{const m=await import('./origin-depth-reference.js?v=xpz-c-whole-candidate-54-10-origin1');await m.mountOriginReference(originReference,{modern,registry,catalog});}
+  catch(error){originReference.dataset.originReferenceStatus='rejected';originReference.querySelector('[data-origin-reference-content]').textContent='과거 등록 근거 표시 중단: '+error.message;}
+ };
+ originReference.addEventListener('toggle',loadOriginReference);
+ if(location.hash==='#historicalOriginReference')originReference.open=true;
+ void loadOriginReference();
  // Historical registry resource comparison is intentionally independent of
  // current chronological table projections; it opens only on demand.
  const resourcePanel=$('integratedCaps'),resourceReader=$('registeredResourceReader');
