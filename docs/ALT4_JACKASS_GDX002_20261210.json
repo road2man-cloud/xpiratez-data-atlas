@@ -1,0 +1,91 @@
+{
+  "schema": "ALT4_GDX002_MONTH_REPAIR_V1",
+  "accepted": 267,
+  "research": 347,
+  "month": 10,
+  "digest": "ab9bb77964282de058539ec58007a4b26239fb242a959b0d8f253760600a9330",
+  "checks": [
+    {
+      "index": 244,
+      "from": 9,
+      "to": 10,
+      "conditions": [
+        {
+          "id": "STR_GDX_002",
+          "required": false,
+          "active": false
+        },
+        {
+          "id": "STR_GDX_001",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_MEDIC",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_SOLDIER",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_ACADEMY_NURSE",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SCHOOLING_1",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_GOVT_CORPSE",
+          "required": true,
+          "active": true
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "beforeOriginalIndex": 244,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 10
+      }
+    }
+  ],
+  "failure": {
+    "index": 267,
+    "step": {
+      "type": "externalInputs",
+      "assumption": true,
+      "reason": "Source-bound conditional GDX prison map loot recovery",
+      "items": {
+        "STR_GDX_005": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "mapLootEvidence": {
+        "item": "STR_GDX_005",
+        "terrain": "GDX_PRISON",
+        "block": "ABASE_03",
+        "deployment": "STR_LOC_GDX_PRISON",
+        "mission": "STR_LOC_GDX_PRISON",
+        "script": "gdxPrisonMission",
+        "month": 9
+      }
+    },
+    "reason": "지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치"
+  },
+  "sameFinalWorld": false,
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0,
+  "limitations": [
+    "Local research gate repairs only; event slot competition and nonresearch gates not verified",
+    "No native play or actual time cost proof"
+  ]
+}

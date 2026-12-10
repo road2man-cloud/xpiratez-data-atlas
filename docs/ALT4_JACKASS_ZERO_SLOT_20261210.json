@@ -1,0 +1,259 @@
+{
+  "schema": "ALT4_ZERO_SLOT_V1",
+  "count": 409,
+  "zeroCount": 12,
+  "zero": [
+    {
+      "index": 244,
+      "month": 9,
+      "event": "STR_GDX_EVENT_ORDERS_2",
+      "research": "STR_GDX_002",
+      "script": "STR_GDX_EVENT_ORDERS_2",
+      "missingAtDeadline": [
+        {
+          "id": "STR_SECTOID_SOLDIER",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 9,
+        "last": null
+      }
+    },
+    {
+      "index": 1641,
+      "month": 20,
+      "event": "STR_CAPTAINS_RANK_03",
+      "research": "STR_CAPTAINS_RANK_03",
+      "script": "STR_CAPTAINS_RANK_03",
+      "missingAtDeadline": [
+        {
+          "id": "STR_ANY_BASIC_TROPHY_UNLOCKED",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 3,
+        "last": null
+      }
+    },
+    {
+      "index": 1645,
+      "month": 20,
+      "event": "STR_CATGIRL_FROM_LAPUTA_EVENT",
+      "research": "STR_SOLDIER_TYPE_NEKOMIMI_PREQ",
+      "script": "STR_CATGIRL_FROM_LAPUTA",
+      "missingAtDeadline": [
+        {
+          "id": "STR_PRIZE_NEKOMIMI_001",
+          "required": true
+        }
+      ],
+      "firstLater": {
+        "month": 21,
+        "script": "STR_CATGIRL_FROM_LAPUTA",
+        "channels": [
+          "oneTimeRandom"
+        ]
+      },
+      "window": {
+        "first": 0,
+        "last": null
+      }
+    },
+    {
+      "index": 1745,
+      "month": 21,
+      "event": "STR_CAPTAINS_RANK_05",
+      "research": "STR_CAPTAINS_RANK_05",
+      "script": "STR_CAPTAINS_RANK_05",
+      "missingAtDeadline": [
+        {
+          "id": "STR_CAPTAINS_RANK_04",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 5,
+        "last": null
+      }
+    },
+    {
+      "index": 1748,
+      "month": 21,
+      "event": "STR_CAPTAINS_RANK_06",
+      "research": "STR_CAPTAINS_RANK_06",
+      "script": "STR_CAPTAINS_RANK_06",
+      "missingAtDeadline": [
+        {
+          "id": "STR_CAPTAINS_RANK_05",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 6,
+        "last": null
+      }
+    },
+    {
+      "index": 1749,
+      "month": 21,
+      "event": "STR_CAPTAINS_RANK_07",
+      "research": "STR_CAPTAINS_RANK_07",
+      "script": "STR_CAPTAINS_RANK_07",
+      "missingAtDeadline": [
+        {
+          "id": "STR_CAPTAINS_RANK_06",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 7,
+        "last": null
+      }
+    },
+    {
+      "index": 1765,
+      "month": 21,
+      "event": "STR_CAPTAINS_RANK_08",
+      "research": "STR_CAPTAINS_RANK_08",
+      "script": "STR_CAPTAINS_RANK_08",
+      "missingAtDeadline": [
+        {
+          "id": "STR_CAPTAINS_RANK_07",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 8,
+        "last": null
+      }
+    },
+    {
+      "index": 1792,
+      "month": 24,
+      "event": "STR_JACKS_DUNGEON_EVENT",
+      "research": "STR_JACKS_DUNGEON",
+      "script": "STR_JACKS_DUNGEON_EVENT",
+      "missingAtDeadline": [
+        {
+          "id": "STR_LOC_RITUAL_CAVE_DONE",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 0,
+        "last": null
+      }
+    },
+    {
+      "index": 1869,
+      "month": 24,
+      "event": "STR_CAPTAINS_RANK_10",
+      "research": "STR_CAPTAINS_RANK_10",
+      "script": "STR_CAPTAINS_RANK_10",
+      "missingAtDeadline": [
+        {
+          "id": "STR_ACADEMY_ENG_KNOWHOW",
+          "required": true
+        },
+        {
+          "id": "STR_ACADEMY_ARC_KNOWHOW",
+          "required": true
+        },
+        {
+          "id": "STR_TRADERS_ENG_KNOWHOW",
+          "required": true
+        },
+        {
+          "id": "STR_TRADERS_ARC_KNOWHOW",
+          "required": true
+        },
+        {
+          "id": "STR_CHURCH_ARC_KNOWHOW",
+          "required": true
+        },
+        {
+          "id": "STR_CAPTAINS_RANK_09",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 10,
+        "last": null
+      }
+    },
+    {
+      "index": 2033,
+      "month": 30,
+      "event": "STR_ALERT_COMMS_DISRUPTION",
+      "research": "STR_TEC_051",
+      "script": "STR_ALERT_COMMS_DISRUPTION",
+      "missingAtDeadline": [
+        {
+          "id": "STR_WASTELAND_SORCERESS",
+          "required": true
+        },
+        {
+          "id": "STR_TEC_036",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 9,
+        "last": null
+      }
+    },
+    {
+      "index": 2098,
+      "month": 34,
+      "event": "STR_LFS_002",
+      "research": "STR_LFS_002",
+      "script": "STR_LFS_002",
+      "missingAtDeadline": [
+        {
+          "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 12,
+        "last": null
+      }
+    },
+    {
+      "index": 2481,
+      "month": 34,
+      "event": "STR_TEC_EVENT_ULTIMATUM",
+      "research": "STR_TEC_080",
+      "script": "STR_TEC_EVENT_ULTIMATUM",
+      "missingAtDeadline": [
+        {
+          "id": "STR_TEC_041",
+          "required": true
+        }
+      ],
+      "firstLater": null,
+      "window": {
+        "first": 0,
+        "last": null
+      }
+    }
+  ],
+  "limitations": [
+    "Later slots use unchanged route states, including effects of the very event being delayed; null does not imply impossible after repair",
+    "Research gates only; no capacity competition, native timing or nonresearch predicates"
+  ],
+  "actualGameCertified": false,
+  "admittedForPruning": false
+}
