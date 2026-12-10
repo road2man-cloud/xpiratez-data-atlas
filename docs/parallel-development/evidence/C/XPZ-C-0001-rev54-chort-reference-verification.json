@@ -1,0 +1,289 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_REFERENCE_EVIDENCE_V1",
+  "parent": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c",
+  "candidate": "09dfb1ffbe938e6f7144b296f00637aa46cdec39",
+  "tree": "d7ae752d3ea1b12700ffcb327601a90147f90c11",
+  "changes": {
+    "public/soldiers/modern/chort-readiness.html": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+    "public/soldiers/modern/chort-readiness.js": "b52ca1f9ead7842f44c4de3fd992d3221d13acb1",
+    "tools/check-soldier-chort-readiness-browser.mjs": "f70fdd5f728ee482cae0dbe723248240cb74a05a",
+    "tools/check-soldier-modern-browser.mjs": "e17d5bf4036d1acb48c68cdb0aff44e1836f4764",
+    "tools/check-soldier-chort-reference-contract.mjs": "76283794540522f85836bff203baa94eb1031de6",
+    "tools/check-soldier-chort-source-contract.mjs": "3c99bffa2edf5fa8029f02ad12e7f110d42bdd34",
+    "tools/build-soldier-chort-readiness.mjs": "b1e371ea314a1be25bc0957883d30be29adf6c8e",
+    "public/data/soldier-chort-readiness.json": "4a9a8cb348abf5e65aee011ec5488abf95b8a52d"
+  },
+  "sourceResult": "a1ed330ff5e95c30dc551c1fc6e57948f27c0d0f",
+  "uiResult": "132ba33216725f5efc0619bee8edc44ac2376d60",
+  "navigationResult": "fdc598284130057c97d6ba39ba81bc406b02bd69",
+  "sourceAssets": [
+    [
+      "package.json",
+      "29bdb1524150467cfc85a81a07793199a32c3af1"
+    ],
+    [
+      "tools/check-soldier-chort-source-contract.mjs",
+      "3c99bffa2edf5fa8029f02ad12e7f110d42bdd34"
+    ],
+    [
+      "tools/origin-report-codec.mjs",
+      "c93dc84ef0200e452470e7f3c1c465e9b4c6b049"
+    ],
+    [
+      "public/soldiers/modern/shared-terminal-targets.js",
+      "5cb0ef0d96e33955939668331d77e8b081683fa3"
+    ],
+    [
+      "public/soldiers/modern/score-growth-12.js",
+      "3ec1845d4b153a502bf9f0d970fbd2c5b89e0359"
+    ],
+    [
+      "public/soldiers/modern/eligibility.js",
+      "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    ],
+    [
+      "public/soldiers/modern/research-training-locks.js",
+      "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    ],
+    [
+      "public/research-methods-v173.js",
+      "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    ],
+    [
+      "public/soldiers/modern/research-method-choice-v174.js",
+      "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    ],
+    [
+      "public/soldiers/modern/stat-envelope.js",
+      "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    ],
+    [
+      "public/soldiers/modern/growth-envelope.js",
+      "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    ],
+    [
+      "public/soldiers/modern/score-12.js",
+      "8541541d7f74e81c1c3799b33ca08e67b30f748f"
+    ],
+    [
+      "public/soldiers/modern/origin-witness.js",
+      "3db8ddf5ca508448048780c7b7bb28b022cd81e6"
+    ],
+    [
+      "public/soldiers/modern/facility-capability.js",
+      "dad53074154406139ce4c50f10885ff06eee7f4d"
+    ],
+    [
+      "public/soldiers/modern/specimen-supply.js",
+      "818530649330018a2731985ab25ea6b33bff9077"
+    ],
+    [
+      "public/soldiers/modern/campaign-proof.js",
+      "f556af4e6cc39ac8dd117e0c73a264809795b4ef"
+    ],
+    [
+      "public/soldiers/modern/event-chronology.js",
+      "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    ],
+    [
+      "public/soldiers/modern/auto-zero-cascade.js",
+      "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    ],
+    [
+      "public/soldiers/modern/origin-campaign-context.js",
+      "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    ],
+    [
+      "public/soldiers/modern/item-only-event.js",
+      "fb087565c3620f78e597c61c772e563820966ea7"
+    ],
+    [
+      "public/data/soldiers-modern-index.json",
+      "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    ],
+    [
+      "public/data/soldier-chort-readiness.json",
+      "4a9a8cb348abf5e65aee011ec5488abf95b8a52d"
+    ],
+    [
+      "public/data/soldier-origin-candidates.json",
+      "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    ]
+  ],
+  "proofs": [
+    {
+      "origin": "manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT",
+      "count": 27,
+      "total": 2130,
+      "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT:c1843d71ef04802e786b"
+    },
+    {
+      "origin": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+      "count": 26,
+      "total": 2131,
+      "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:b6f71815d00481953550"
+    },
+    {
+      "origin": "event:STR_MRSHAN_FIGHTER_EVENT",
+      "count": 8,
+      "total": 2133,
+      "key": "origin-archive:event:STR_MRSHAN_FIGHTER_EVENT:0c25f76c5c59952bb5d5"
+    }
+  ],
+  "permittedBodies": [
+    {
+      "id": "STR_SOLDIER_X",
+      "name": "괴짜",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_PEASANT",
+      "name": "농부",
+      "sourceOrigins": 9
+    },
+    {
+      "id": "STR_SOLDIER_LOKNAR",
+      "name": "로크'나르",
+      "sourceOrigins": 1
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_O",
+      "name": "무법자 캣걸",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER",
+      "name": "미치광이",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER_V",
+      "name": "숙련병",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER_S",
+      "name": "싸움꾼",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_H",
+      "name": "약초사",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_DAMSEL",
+      "name": "영애",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_DOLL",
+      "name": "영혼 인형",
+      "sourceOrigins": 1
+    },
+    {
+      "id": "STR_SOLDIER_W",
+      "name": "위어드갈",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_SPECTRE",
+      "name": "음영",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_M",
+      "name": "전사",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI",
+      "name": "캣걸",
+      "sourceOrigins": 5
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_W",
+      "name": "캣전사",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_R",
+      "name": "회개자",
+      "sourceOrigins": 0
+    }
+  ],
+  "ui": {
+    "ok": true,
+    "part": "ui",
+    "origins": 42,
+    "bodies": 16,
+    "representedBodies": 12,
+    "unrepresentedBodies": 4,
+    "birthProfiles": 72,
+    "initialPsi": [
+      17,
+      25
+    ],
+    "archive": 61,
+    "proofs": [
+      {
+        "origin": "manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT",
+        "count": 27,
+        "total": 2130,
+        "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT:c1843d71ef04802e786b"
+      },
+      {
+        "origin": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+        "count": 26,
+        "total": 2131,
+        "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:b6f71815d00481953550"
+      },
+      {
+        "origin": "event:STR_MRSHAN_FIGHTER_EVENT",
+        "count": 8,
+        "total": 2133,
+        "key": "origin-archive:event:STR_MRSHAN_FIGHTER_EVENT:0c25f76c5c59952bb5d5"
+      }
+    ],
+    "sourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "table": 980,
+      "shell": 326
+    },
+    "negative": {
+      "tampered": 1,
+      "rejected": true
+    },
+    "navigation": null,
+    "errors": []
+  },
+  "navigation": {
+    "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:b6f71815d00481953550",
+    "origin": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+    "body": "STR_SOLDIER_CHORT",
+    "url": "http://127.0.0.1:1754/soldiers/modern/?q=origin-archive%3Amanufacture%3ASTR_THEBAN_ASSAULT_CLONE%3Ab6f71815d00481953550&origin=manufacture%3ASTR_THEBAN_ASSAULT_CLONE&body=STR_SOLDIER_CHORT&careerClass=chort&routeStatus=all#originMaxima",
+    "status": "conditional",
+    "returned": true
+  },
+  "syntaxPassed": true,
+  "sourcePassed": true,
+  "browserUiPassed": true,
+  "browserNavigationPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "5f6ad6d8f32e23de9b86de627586cb352b42132c",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c"
+  },
+  "remaining": [
+    "Migrate remaining legacy per-origin score12/provisional/current growth and originDetails education/acquisition controls; existing legacy wrapper has not passed",
+    "Migrate remaining Chort detail/alternative/pruning interactions and archived branch-tamper rejection to current controls; do not delete historical assertions until equivalence is tested",
+    "Run actual generator --check when touching the derived snapshot again; source checker already compared all previous fields and new permitted-body list, generator CLI was not run in this session",
+    "A adoption, complete mandatory publication gate and operating Pages verification"
+  ]
+}
