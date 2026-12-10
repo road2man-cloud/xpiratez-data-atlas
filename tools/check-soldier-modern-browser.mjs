@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-chronology-only')){
+ const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
+ await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport,part:process.argv.find(x=>x.startsWith('--chronology-part='))?.split('=')[1]||'all'});
+  console.log('Focused birth/archived branch chronology contract only; NOT full publication certification.');
  }else if(process.argv.includes('--origin-score-reference-only')){
  const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
  const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
@@ -71,6 +75,8 @@ try{
  const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
  const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
  const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
+ const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
+ await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -103,25 +109,8 @@ try{
  const {grown,provisional,birth}=originScore.farmer;
  assert(grown>=provisional&&provisional>birth);
  // Initial score assertions now run against the source-bound reference above.
- await page.locator('#originTable [data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- const detail=await page.locator('#originDetails').innerText();
- const chronology=page.locator('#originDetails [data-origin-chronology]');
- assert.equal(await chronology.count(),1,'Existing birth detail must contain the actual chronological ledger');
- await chronology.locator('summary').click();
- const timeline=chronology.locator('[data-origin-chronology-output]');
- await page.waitForFunction(()=>['conditional-replayed','unresolved'].includes(document.querySelector('#originDetails [data-origin-chronology-output]')?.dataset.logicalResearchStatus),null,{timeout:60000});
- assert(await timeline.locator('ol.dialog-list').count()===1,'Birth ledger must use shared chronological renderer');
- if(await timeline.getAttribute('data-logical-research-status')==='unresolved')assert((await timeline.innerText()).includes('미해결'));
- await chronology.locator('summary').click();
- // Education effects, inherited histories, archived candidate coverage and future options now have their own mandatory all-origin source-backed contract above.
- assert(detail.includes('사전 완료 연구 0개')&&detail.includes('잠정')&&detail.includes('가정'));
- assert(detail.includes('전역 최적성: 미증명'));
- assert(await page.locator('#originDetails [data-exclusion="oneway"]').count()>0);
- assert(await page.locator('#originDetails [data-exclusion="bidirectional"]').count()>0);
- assert(await page.locator('#originDetails [data-closure="new-in-step"]').count()>0);
- assert((await page.locator('#originDetails').textContent()).includes('이 연구 단계에서 새로 폐쇄 확인'),
-   'Directional disable links must distinguish observed closure time from final disabled state');
+ // Birth and exact archived-route chronology, direction/closure and proof rejection now run in checkOriginChronology.
+ // Research relationship modal migration remains mandatory below.
  await page.locator('#originDetails .branch-choice').evaluateAll(nodes=>nodes.forEach(x=>x.open=true));
  await page.locator('#originDetails .branch-choice [data-research-node="STR_CAPTAIN_PUSSY"]').first().click();
  await page.locator('#researchDialog[open]').waitFor();
@@ -391,37 +380,11 @@ try{
  console.log('PASS retired training deep link routes to read-only soldier evidence; no local file-input UI on soldier/captain views');
  if(!external){
    // Stale stats and invalid campaign context now covered by the mandatory current source integrity contract above.
-   const wrongBranch=await browser.newPage();
-   await wrongBranch.route('**/soldier-origin-candidates.json*',async route=>{
-     const response=await route.fetch();const body=decodeOriginReport(await response.json());
-     const record=body.records.find(r=>r.profileId==='direct:STR_SOLDIER_PEASANT');
-     // UI chooses the best 12-stat route, which can differ from the stored
-     // legacy 11-stat bestCandidateId after deep-search improvements. Corrupt
-     // each branch-bearing route so the selected route is always challenged.
-     for(const candidate of record.candidates){
-       if(!candidate.branchChoices[0]?.excludes.length)continue;
-       const edge=candidate.branchChoices[0].excludes[0];
-       edge.closedInStep=!edge.closedInStep;
-       edge.closureTiming=edge.closedInStep?'new-in-step':'closed-after';
-       candidate.resultHash=createHash('sha256').update(JSON.stringify({
-         steps:candidate.steps,raw:candidate.raw,stats:candidate.stats,
-         total:candidate.total,branches:candidate.branchChoices
-       })).digest('hex');
-     }
-     await route.fulfill({response,body:encodeOriginReport(body),contentType:'application/json'});
-   });
-   await wrongBranch.goto(url('soldiers/modern/?scope=reference&group=origin'));
-   await wrongBranch.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='validated',
-     null,{timeout:60000});
-   await wrongBranch.locator('#catalogGrouping').selectOption('origin');
-   await wrongBranch.locator('#originTable [data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
-   await wrongBranch.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',
-     null,{timeout:60000});
-   assert((await wrongBranch.locator('#catalogStatus').innerText()).includes('연구 분기 폐쇄 시점 재생 불일치'));
-   await wrongBranch.close();
+   // Rehashed false branch proof is tested in the actual current route dialog by mandatory checkOriginChronology.
+   // Semantic rejection is scoped to the opened proof, not global archive admission.
    // Both omission mutations are exercised by the mandatory current pruning panel contract above.
    // Cross-version source rejection is covered by the mandatory current source integrity contract above.
-   console.log('PASS retained legacy branch rejection contract');
+   console.log('PASS scoped branch-proof rejection contract (not whole archive semantic admission)');
  }
  assert.deepEqual(errors,[],errors.join('\n'));
  console.log('PASS source-first read-only Soldier DB browser gate | '+base);

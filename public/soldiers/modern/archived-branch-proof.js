@@ -17,6 +17,7 @@ export async function auditArchivedBranchEvidence(witness,data){
 }
 export function mountArchivedBranchEvidence(host,{witness,data,name=id=>id}){
  const add=(p,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;p.append(n);return n;};
+ const researchLink=(p,id)=>{const a=add(p,'a',name(id)+' ('+id+')');a.dataset.branchResearchLink=id;a.href=new URL('../../research-v2/?'+new URLSearchParams({id}),import.meta.url);return a;};
  host.dataset.branchProofStatus='idle';
  const summary=add(host,'summary','저장된 연구 분기·폐쇄 시점 검증 (원본 감사)');
  const content=add(host,'div','펼치면 원본 행동을 독립 재생하여 저장 분기 증거를 검사합니다. 아래의 현재 엔진 시간순 기록과 별도입니다.');
@@ -36,14 +37,15 @@ export function mountArchivedBranchEvidence(host,{witness,data,name=id=>id}){
    const list=add(content,'ol');
    for(const choice of result.choices){
     const li=add(list,'li');li.dataset.archivedBranch=choice.id;li.dataset.branchStep=String(choice.at+1);
-    add(li,'strong',name(choice.id)+' ('+choice.id+') · 행동 #'+(choice.at+1));
+    const heading=add(li,'strong');researchLink(heading,choice.id);heading.append(document.createTextNode(' · 행동 #'+(choice.at+1)));
     const entries=add(li,'ul');
     for(const edge of choice.excludes){
      const item=add(entries,'li');item.dataset.closedResearch=edge.id;
      item.dataset.firstClosedAt=edge.firstClosedAt==null?'':String(edge.firstClosedAt+1);
      item.dataset.reopenedAt=edge.reopenedAt==null?'':String(edge.reopenedAt+1);
      item.dataset.closureTiming=edge.closureTiming;item.dataset.direction=edge.direction;item.dataset.closedAtEnd=String(edge.closedAtEnd);
-     add(item,'span',name(edge.id)+' ('+edge.id+') · '+({self:'자기 폐쇄',bidirectional:'양방향',oneway:'일방향'}[edge.direction]||edge.direction)+' · 최초 폐쇄 '+(edge.firstClosedAt==null?'없음':'#'+(edge.firstClosedAt+1))+' · 마지막 재개방 '+(edge.reopenedAt==null?'없음':'#'+(edge.reopenedAt+1))+' · 종료 시 '+(edge.closedAtEnd?'폐쇄':'미폐쇄')+' · '+({ 'new-in-step':'이번 행동에서 폐쇄','already-closed':'이전부터 폐쇄','closed-after':'나중에 폐쇄','not-closed':'폐쇄되지 않음'}[edge.closureTiming]||edge.closureTiming)+(edge.attribution==='shared-transition'?' · 복수 연구 동시 처리, 개별 원인 미확정':''));
+     item.dataset.attribution=edge.attribution;item.dataset.closedInStep=String(edge.closedInStep);item.dataset.closedBeforeStep=String(edge.closedBeforeStep);item.dataset.actuallyClosed=String(edge.actuallyClosed);
+     researchLink(item,edge.id);add(item,'span',' · '+({self:'자기 폐쇄',bidirectional:'양방향',oneway:'일방향'}[edge.direction]||edge.direction)+' · 최초 폐쇄 '+(edge.firstClosedAt==null?'없음':'#'+(edge.firstClosedAt+1))+' · 마지막 재개방 '+(edge.reopenedAt==null?'없음':'#'+(edge.reopenedAt+1))+' · 종료 시 '+(edge.closedAtEnd?'폐쇄':'미폐쇄')+' · '+({ 'new-in-step':'이 연구 단계에서 새로 폐쇄 확인','already-closed':'이전부터 폐쇄','closed-after':'나중에 폐쇄','not-closed':'폐쇄되지 않음'}[edge.closureTiming]||edge.closureTiming)+(edge.attribution==='shared-transition'?' · 복수 연구 동시 처리, 개별 원인 미확정':''));
     }
    }
    host.dataset.branchProofStatus='matched';

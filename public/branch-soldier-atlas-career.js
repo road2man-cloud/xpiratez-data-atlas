@@ -379,7 +379,7 @@ async function showResearch(r){
  if(r.originWitness){
   const branchHost=el('details');branchHost.dataset.branchProofStatus='idle';
   branchHost.append(el('summary','저장된 연구 분기·폐쇄 시점 검증 (원본 감사)'));content.append(branchHost);
-  const loadBranchProof=async()=>{if(!branchHost.open||branchHost.dataset.branchProofStatus!=='idle')return;branchHost.dataset.branchProofStatus='loading';try{const mod=await import('./soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-10');if(token!==dialogToken||!branchHost.isConnected)return;branchHost.replaceChildren();mod.mountArchivedBranchEvidence(branchHost,{witness:r.originWitness,data:modern,name});}catch(error){if(token===dialogToken&&branchHost.isConnected){branchHost.dataset.branchProofStatus='unresolved';branchHost.append(el('p','저장 분기 검증 미해결: '+error.message));}}};
+  const loadBranchProof=async()=>{if(!branchHost.open||branchHost.dataset.branchProofStatus!=='idle')return;branchHost.dataset.branchProofStatus='loading';try{const mod=await import('./soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-10-chronology1');if(token!==dialogToken||!branchHost.isConnected)return;branchHost.replaceChildren();mod.mountArchivedBranchEvidence(branchHost,{witness:r.originWitness,data:modern,name});}catch(error){if(token===dialogToken&&branchHost.isConnected){branchHost.dataset.branchProofStatus='unresolved';branchHost.append(el('p','저장 분기 검증 미해결: '+error.message));}}};
   branchHost.addEventListener('toggle',loadBranchProof);
  }
  if(status.kind==='replayed'||status.kind==='repaired'){
