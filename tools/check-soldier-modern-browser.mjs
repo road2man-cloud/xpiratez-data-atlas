@@ -9,12 +9,18 @@ if(!chrome){server?.close();throw Error('Browser required for the deployed catal
 let browser;
 try{
  browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-gpu']});
- if(process.argv.includes('--comparison-only')){
+ if(process.argv.includes('--source-integrity-only')){
+  const {checkSoldierSourceIntegrity}=await import('./check-soldier-source-integrity.mjs');
+  await checkSoldierSourceIntegrity(browser,{base,part:process.argv.find(x=>x.startsWith('--source-part='))?.split('=')[1]||'all'});
+  console.log('Focused current source integrity contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--comparison-only')){
   const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
   const part=process.argv.find(x=>x.startsWith('--comparison-part='))?.split('=')[1]||'all';
   await checkSoldierComparison(browser,{base,part});
   console.log('Focused current comparison contract only; NOT full publication certification.');
  }else{
+ const {checkSoldierSourceIntegrity}=await import("./check-soldier-source-integrity.mjs");
+ await checkSoldierSourceIntegrity(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  await page.goto(url(''),{waitUntil:'domcontentloaded'});
@@ -486,30 +492,7 @@ try{
  assert(!requests.some(r=>r.method!=='GET'));
  console.log('PASS retired training deep link routes to read-only soldier evidence; no local file-input UI on soldier/captain views');
  if(!external){
-   const corrupt=await browser.newPage();
-   await corrupt.route('**/soldier-origin-candidates.json*',async route=>{const response=await route.fetch();const body=decodeOriginReport(await response.json());body.records.find(r=>r.candidates.length).candidates[0].stats.health+=999;await route.fulfill({response,body:encodeOriginReport(body),contentType:'application/json'})});
-   await corrupt.goto(url('soldiers/modern/'));
-   await corrupt.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:60000});
-   assert.equal(await corrupt.locator('#originTable tbody tr').count(),0);
-   assert((await corrupt.locator('#catalogStatus').innerText()).includes('표시 중단'));
-   await corrupt.close();
-   // Every origin now has a source-checked conditional route; there is no
-   // unresolved row left in which to inject a fabricated research bottleneck.
-   // Falsify the campaign context instead, so a forged impossible difficulty
-   // can never enter a valid origin comparison.
-   const brokenContext=await browser.newPage();
-   await brokenContext.route('**/soldier-origin-candidates.json*',async route=>{
-     const response=await route.fetch();const body=decodeOriginReport(await response.json());
-     const record=body.records.find(r=>r.profileId==='manufacture:STR_POLTERGEIST_EMBODIMENT');
-     const candidate=record.candidates.find(c=>c.campaignContext.kind==='compatible');
-     candidate.campaignContext.allowedDifficulties=[0];
-     await route.fulfill({response,body:encodeOriginReport(body),contentType:'application/json'});
-   });
-   await brokenContext.goto(url('soldiers/modern/'));
-   await brokenContext.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',
-     null,{timeout:60000});
-   assert.equal(await brokenContext.locator('#originTable tbody tr').count(),0);
-   await brokenContext.close();
+   // Stale stats and invalid campaign context now covered by the mandatory current source integrity contract above.
    const wrongBranch=await browser.newPage();
    await wrongBranch.route('**/soldier-origin-candidates.json*',async route=>{
      const response=await route.fetch();const body=decodeOriginReport(await response.json());
@@ -558,12 +541,8 @@ try{
    await corruptedIterative.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:60000});
    assert.equal(await corruptedIterative.locator('#originTable tbody tr').count(),0);
    await corruptedIterative.close();
-   const wrong=await browser.newPage();
-   await wrong.route('**/soldier-source-catalog.json*',async route=>{const response=await route.fetch();const body=await response.json();body.sourceVersion='v.o1.1.1';await route.fulfill({response,body:JSON.stringify(body),contentType:'application/json'})});
-   await wrong.goto(url('soldiers/modern/'));
-   await wrong.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:60000});
-   assert.equal(await wrong.locator('#originTable tbody tr').count(),0);await wrong.close();
-   console.log('PASS corrupted results or cross-version source fail closed before any provisional values appear');
+   // Cross-version source rejection is covered by the mandatory current source integrity contract above.
+   console.log('PASS legacy branch and omission rejection contracts');
  }
  assert.deepEqual(errors,[],errors.join('\n'));
  console.log('PASS source-first read-only Soldier DB browser gate | '+base);

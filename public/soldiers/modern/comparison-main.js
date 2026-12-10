@@ -19,7 +19,7 @@ function baseRow(profile){
 }
 // Existing signed acquisition/career archive, not an extra table or a new search.
 export async function loadOriginRows(modern,catalog,{report:providedReport=null,evidenceOnly=false}={}){
- let sourceVerified=false,archiveIntegrityVerified=false,pruningSource=null;
+ let sourceVerified=false,archiveIntegrityVerified=false,pruningSource=null,archiveCandidateCount=0,archiveStatVerified=0;
  const errors=[],rows=evidenceOnly?[]:modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
  try{
   let report=providedReport;
@@ -54,11 +54,12 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
     if(!same(context,c.campaignContext)||(context.kind==='compatible')!==accepted)throw Error('캠페인 난이도 공동 조건의 감사 근거 불일치: '+c.id);
    }
   }
-  archiveIntegrityVerified=true;
+  // Candidate hash and context verification alone cannot admit numeric claims.
   const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
    const profile=profiles.get(record.profileId),growthByOrder=new Map();
    for(const candidate of record.candidates||[]){
+    archiveCandidateCount++;
     // Do not monopolize the UI thread while reconstructing archive hints.
     if(typeof document!=='undefined'&&performance.now()-sliceStarted>=12){await yieldToBrowser();sliceStarted=performance.now();}
     const id=candidate.id,key='origin-archive:'+profile.id+':'+id;
@@ -69,7 +70,8 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
     let current=null,cap=null;
     // Archived vectors are only sorting hints; the visible row is reprojected
     // from the current full forward replay, never from these old values.
-    try{current=vector(projectCandidateStats(record,candidate,modern).stats);}catch{}
+    try{current=vector(projectCandidateStats(record,candidate,modern).stats);if(!current)throw Error("12종 벡터 형식 불일치");archiveStatVerified++;}
+    catch(e){throw Error("12종 능력치 원장 재구성 불일치: "+candidate.id+" · "+e.message);}
     // The growth envelope is a function of this profile and the exact
     // transformation sequence, not of the alternative research history.
     // Keep the per-candidate signed current-stat check above unchanged.
@@ -88,9 +90,10 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
    }
   }
   if(rejected)errors.push('출생 원장 형식 불일치 '+rejected+'건');
+  if(!errors.length&&archiveCandidateCount===archiveStatVerified)archiveIntegrityVerified=true;
   if(!errors.length)pruningSource={sourceHash:report.sourceHash,sourceVersion:report.sourceVersion,records:report.records.map(r=>({profileId:r.profileId,candidates:r.candidates||[]}))};
  }catch(e){errors.push('기존 출생·육성 원장 연결 실패: '+e.message);}
- return {rows,errors,sourceVerified,archiveIntegrityVerified,pruningSource};
+ return {rows,errors,sourceVerified,archiveIntegrityVerified,pruningSource,archiveCandidateCount,archiveStatVerified};
 }
 async function init(){
  try{
@@ -122,6 +125,8 @@ async function init(){
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
   return;
  }
+ $('originMaxima').dataset.archiveCandidateCount=String(archive.archiveCandidateCount);
+ $('originMaxima').dataset.archiveStatVerified=String(archive.archiveStatVerified);
  $('originMaxima').dataset.validation=archive.errors.length?'partial':'validated';
  // Preserve origin-source validation before mounting. The larger normalized
  // career archive is optional evidence, loaded by the first actual replay.
