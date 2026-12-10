@@ -19,6 +19,11 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-score-reference-only')){
+ const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
+ const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
+ const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
+  console.log('Focused archived origin score reference only; NOT full publication certification.');
  }else if(process.argv.includes('--education-reference-only')){
  const {checkEducationSource}=await import('./check-soldier-education-source-contract.mjs');
  const {checkEducationReference}=await import('./check-soldier-education-reference-contract.mjs');
@@ -63,6 +68,9 @@ try{
  const {checkEducationSource}=await import('./check-soldier-education-source-contract.mjs');
  const {checkEducationReference}=await import('./check-soldier-education-reference-contract.mjs');
  await checkEducationReference(browser,{base,source:checkEducationSource()});
+ const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
+ const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
+ const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -92,11 +100,9 @@ try{
  console.log('PASS 72 independent origins: '+(expectedSummary.witnesses-61)+' ranked candidates, 61 Chort terminal paths separately retained, 16 permitted bodies, 42 source origins and 12 stats; no save/custom trainer');
  await page.locator('#search').fill('direct:STR_SOLDIER_PEASANT');
  assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
- const grown=(await score12()).total;
- assert(grown>0);
- await page.locator('#catalogMetric').selectOption('provisional');
- const provisional=(await score12()).total;
- assert(provisional>0&&grown>=provisional,'Endgame growth ceiling must not be a birth/ungrown score');
+ const {grown,provisional,birth}=originScore.farmer;
+ assert(grown>=provisional&&provisional>birth);
+ // Initial score assertions now run against the source-bound reference above.
  await page.locator('#originTable [data-open-origin="direct:STR_SOLDIER_PEASANT"]').click();
  await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
  const detail=await page.locator('#originDetails').innerText();
@@ -140,21 +146,8 @@ try{
  assert.equal(await ogreTrace.innerText(),ogreText,'Both entry points must use the same chronological route');
  await page.locator('#acquisitionTraceClose').click();
  await page.locator('#researchSearch').fill('');
- await page.locator('#catalogMetric').selectOption('certified');
- assert.equal((await page.locator('#originTable .score').innerText()).trim(),'—');
- await page.locator('#catalogMetric').selectOption('birth');
- const birth=Number((await page.locator('#originTable .score').innerText()).replaceAll(',',''));
- assert(birth<provisional,'Provisional training must not be conflated with source birth');
- await page.locator('#catalogMetric').selectOption('provisional');
- assert.equal(Number((await page.locator('#originTable .score').innerText()).replaceAll(',','')),provisional);
- await page.locator('#catalogMetric').selectOption('growth');
- assert.equal(Number((await page.locator('#originTable .score').innerText()).replaceAll(',','')),grown);
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('성장 완료 가정'),null,{timeout:60000});
- assert((await page.locator('#originDetails').innerText()).includes('동시 달성'));
- assert((await page.locator('#originDetails [data-growth-stamina-basis]').innerText()).includes('원시 성장캡'),
-   'Growth values must expose the raw rule cap, raw projection, and bonus');
- console.log('PASS one real chronological record replayed; growth-cap ceiling default is distinct from ungrown stats and does not claim actual attainment');
+ // Separate source birth, archived provisional/conditional growth vectors and non-certification are tested in checkOriginScoreReference.
+ // Chronological replay, acquisition and later legacy origin interactions remain mandatory below.
  // Inherited Nightshade conflict is verified by the mandatory education reader contract.
  assert.equal(await page.locator('[data-assault-clone-link]').count(),1);
  await page.locator('#search').fill('');
