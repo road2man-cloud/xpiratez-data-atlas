@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--body-reference-only')){
+  const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
+  await checkHistoricalBodyMaxima(browser,{base});
+  console.log('Focused historical body reference only; NOT full publication certification.');
  }else if(process.argv.includes('--scope-only')){
   const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
   await checkSoldierScope(browser,{base});
@@ -43,20 +47,13 @@ try{
  await checkSoldierPruning(browser,{base});
  const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
  await checkSoldierScope(browser,{base});
+ const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
+ await checkHistoricalBodyMaxima(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
- await page.goto(url('soldiers/modern/?scope=reference&group=body'));
- await page.waitForSelector('#rowCount[data-body-career-status="loaded"]',{timeout:60000});
- assert.equal(await page.locator('#originTable tbody tr[data-body-id]').count(),29);
- const bodyCoverage=await page.locator('#originTable tbody tr[data-body-id]').evaluateAll(rows=>({rows:rows.length,calculated:rows.filter(r=>r.querySelector('td.score')?.textContent.trim()!=='—').length}));
- assert(bodyCoverage.calculated>=20,'Previously calculated final bodies must remain visible');
- assert.equal(await page.locator('#originTable thead th').count(),19);
- const coherent=await page.locator('#originTable tbody tr[data-selected-route]').evaluateAll(rows=>rows.every(r=>Number(r.querySelector('[data-route-total]').dataset.routeTotal)===Array.from(r.querySelectorAll('[data-route-value]')).reduce((n,c)=>n+Number(c.dataset.routeValue),0)));
- assert(coherent,'Displayed total must equal the same route’s 12 values');
- await page.locator('[data-body-sort="firing"]').click();
- assert.equal(await page.locator('[data-body-sort="firing"]').textContent(),'사격 ↓');
- console.log('PASS final-body maxima table: '+JSON.stringify(bodyCoverage));
+ // Historical body maxima, coherent vectors, 29 bodies and >=20 numerical bodies are now tested against their full source population above.
+ await page.goto(url('soldiers/modern/?routeStatus=all'));
  await page.locator('#catalogGrouping').selectOption('routes');
  await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
  assert.equal(await page.locator('#originTable').count(),1);

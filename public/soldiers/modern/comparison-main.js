@@ -123,6 +123,7 @@ async function init(){
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
   $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
+  $('historicalBodyMaxima').dataset.bodyReferenceStatus='rejected';$('historicalBodyMaxima').querySelector('[data-historical-body-content]').textContent='원본 지문 검증 실패: 과거 등록 수치 표시 차단';
   $('registeredResourceReader').dataset.resourceReaderStatus='rejected';$('registeredResourceReader').textContent='원본 지문 검증 실패: 등록 자원 원장 표시 차단';
   return;
  }
@@ -146,6 +147,18 @@ async function init(){
   const loadProof=async()=>{if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return;proofPanel.dataset.pruningStatus='loading';try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}};
   proofPanel.addEventListener('toggle',loadProof);void loadProof();
  }else{proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';}
+ // Historical body maxima use the same source-bound exploration cache as the live table,
+ // but are explicitly not current replay projections. Load the reader only on demand.
+ const historical=$('historicalBodyMaxima');
+ const loadHistorical=async()=>{
+  if(!historical.open||historical.dataset.bodyReferenceStatus!=='idle')return;
+  historical.dataset.bodyReferenceStatus='loading';
+  try{const m=await import('./body-maxima-reference.js?v=xpz-c-whole-candidate-54-10-body1');await m.mountHistoricalBodyMaxima(historical,{modern,registry,catalog});}
+  catch(error){historical.dataset.bodyReferenceStatus='rejected';historical.querySelector('[data-historical-body-content]').textContent='과거 등록 수치 표시 중단: '+error.message;}
+ };
+ historical.addEventListener('toggle',loadHistorical);
+ if(location.hash==='#historicalBodyMaxima'||params.get('scope')==='reference'&&params.get('group')==='body')historical.open=true;
+ void loadHistorical();
  // Historical registry resource comparison is intentionally independent of
  // current chronological table projections; it opens only on demand.
  const resourcePanel=$('integratedCaps'),resourceReader=$('registeredResourceReader');
