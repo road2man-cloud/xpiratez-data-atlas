@@ -133,6 +133,13 @@
       plannerLink.href='./planner/?id='+encodeURIComponent(row.id);
       plannerLink.className='link-chip';
     }
+    if(kind==='research'){
+      const declared=elt($('detail-links'),'section','원본 연구 관계 연결 중…','relation');
+      declared.id='researchV2Relations';declared.dataset.researchRelationsStatus='loading';
+      import(new URL('research-v2-relations.js?v=xpz-c-whole-candidate-54-10-relation1',root).href).then(({mountResearchV2Relations})=>{
+        if(declared.isConnected&&!$('detail').hidden)mountResearchV2Relations(declared,{id:row.id,entries:state.entries,meta:state.meta});
+      }).catch(e=>{if(declared.isConnected){declared.dataset.researchRelationsStatus='rejected';declared.textContent='연구 관계 표시 중단: '+e.message;}});
+    }
     const relations=elt($('detail-links'),'details','','relation');
     elt(relations,'summary','원본 선행·후속·아이템·제조 관계 (실행 순서 아님)');
     for(const [relation,refs] of Object.entries(row.links)){

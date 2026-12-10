@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--research-v2-relations-only')){
+ const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
+ await checkResearchV2Relations(browser,{base});
+  console.log('Focused research-v2 declared relation contract only; NOT full publication certification.');
  }else if(process.argv.includes('--origin-chronology-only')){
  const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
  await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport,part:process.argv.find(x=>x.startsWith('--chronology-part='))?.split('=')[1]||'all'});
@@ -77,6 +81,8 @@ try{
  const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
  const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
  await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport});
+ const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
+ await checkResearchV2Relations(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -110,17 +116,7 @@ try{
  assert(grown>=provisional&&provisional>birth);
  // Initial score assertions now run against the source-bound reference above.
  // Birth and exact archived-route chronology, direction/closure and proof rejection now run in checkOriginChronology.
- // Research relationship modal migration remains mandatory below.
- await page.locator('#originDetails .branch-choice').evaluateAll(nodes=>nodes.forEach(x=>x.open=true));
- await page.locator('#originDetails .branch-choice [data-research-node="STR_CAPTAIN_PUSSY"]').first().click();
- await page.locator('#researchDialog[open]').waitFor();
- const relations=await page.locator('#researchDetail').innerText();
- for(const text of ['좌측 · 이 연구의 조건','우측 · 이 연구의 영향','무조건 필요','조건 충족','직접 해금','필수로 요구됨','조건으로 사용됨','직접 해금함'])assert(relations.includes(text),text);
- await page.locator('#researchDetail .research-extra').evaluate(x=>x.open=true);
- assert((await page.locator('#researchDetail').innerText()).includes('무료 지급 후보'));
- assert((await page.locator('#researchDetail').innerText()).includes('일방향 배제'));
- assert((await page.locator('#researchDetail').innerText()).includes('양방향 배제'));
- await page.locator('#closeResearchDialog').click();
+ // Declared research-v2 incoming/outgoing, reward slots and exclusion directions are tested by checkResearchV2Relations.
  // Exercise the existing research detail and its acquisition entry.
  await page.locator('#researchReference').evaluate(el=>el.open=true);
  await page.locator('#researchSearch').fill('STR_OGRE_RECRUITMENT');
