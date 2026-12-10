@@ -143,14 +143,6 @@ try{
  assert((await page.locator('#catalogStatus').innerText()).includes('완결 조합'));
  assert.equal(await page.locator('#originTable tbody tr[data-career-status="birth"]').count(),72);
  assert.equal(await page.locator('#originTable thead th').count(),35);
- const score12=async()=>{
-   const cells=await page.locator('#originTable tbody tr[data-origin-id] td').allTextContents();
-   assert.equal(cells.length,15);
-   const read=text=>Number(text.trim().replaceAll(',',''));
-   const total=read(cells[2]),stats=cells.slice(3).map(read);
-   assert(stats.every(Number.isInteger));assert.equal(total,stats.reduce((sum,n)=>sum+n,0));
-   return {total,mana:stats[11]};
- };
  console.log('PASS 72 independent origins: '+(expectedSummary.witnesses-61)+' ranked candidates, 61 Chort terminal paths separately retained, 16 permitted bodies, 42 source origins and 12 stats; no save/custom trainer');
  await page.locator('#search').fill('direct:STR_SOLDIER_PEASANT');
  assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
@@ -169,26 +161,7 @@ try{
  // Poltergeist exact archived 12-stat alternatives, difficulty and current replay: checkPoltergeistRoute; source-scoped omission and dependency costs: checkSoldierPruning.
  // Mrshan double-omission count, actual expanded proof and ordinary exclusion remain mandatory in checkSoldierPruning, checkChortPruningLink and checkChortAlternatives.
  // Equal-total/different-vector route navigation and mobile preservation are exercised using two real current-engine rows in the mandatory vector contract above.
- await page.locator('#search').fill('direct:STR_SOLDIER_DOLL');
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails .detail-head h2')?.textContent.includes('영혼 인형'),null,{timeout:60000});
- assert((await page.locator('#originDetails [data-route-efficiency] summary').first().innerText()).includes('시술 1단계'),
-   'Doll must retain its shorter one-training equal-ceiling source route');
- const catgirl=expectedReport.records.find(r=>r.profileId==='manufacture:STR_CATGIRL_WARRIOR_RECRUITMENT');
- const catgirlBest=catgirl?.candidates.find(c=>c.id===catgirl.bestCandidateId);
- assert(catgirlBest&&catgirlBest.total>=620&&catgirlBest.researchCount>=627);
- await page.locator('#search').fill(catgirl.profileId);
- const catgirlGrowth=await score12();
- await page.locator('#catalogMetric').selectOption('provisional');
- const catgirlShown=await score12();
- assert(catgirlGrowth.total>=catgirlShown.total,'Endgame max must not be lower than ungrown witness');
- assert(catgirlShown.total>=660,'New proven growth paths must not lower the original 660-point 12-stat route');
- assert.equal(catgirlShown.mana,40,'A 12-stat growth candidate must preserve and display real Mana');
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- assert((await page.locator('#originDetails').innerText()).includes('전역 최적성: 미증명'));
- console.log('PASS Nekomimi warrior retains '+catgirlShown.total+' ungrown 12-stat score (Mana 40), with separate '+catgirlGrowth.total+' growth ceiling');
- await page.locator('#catalogMetric').selectOption('growth');
+ // Doll shorter same-vector and Nekomimi 12-stat/Mana thresholds are checked in the mandatory all-origin score reader contract above.
  const pending=expectedReport.records.find(r=>!r.candidates.length);
  if(pending){
    await page.locator('#search').fill(pending.profileId);
