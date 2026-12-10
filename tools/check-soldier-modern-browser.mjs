@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--ogre-recruitment-only')){
+ const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
+ await checkOgreRecruitment(browser,{base});
+  console.log('Focused Ogre research and recruitment contract only; NOT full publication certification.');
  }else if(process.argv.includes('--research-v2-relations-only')){
  const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
  await checkResearchV2Relations(browser,{base});
@@ -83,6 +87,8 @@ try{
  await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport});
  const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
  await checkResearchV2Relations(browser,{base});
+ const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
+ await checkOgreRecruitment(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -117,20 +123,7 @@ try{
  // Initial score assertions now run against the source-bound reference above.
  // Birth and exact archived-route chronology, direction/closure and proof rejection now run in checkOriginChronology.
  // Declared research-v2 incoming/outgoing, reward slots and exclusion directions are tested by checkResearchV2Relations.
- // Exercise the existing research detail and its acquisition entry.
- await page.locator('#researchReference').evaluate(el=>el.open=true);
- await page.locator('#researchSearch').fill('STR_OGRE_RECRUITMENT');
- await page.locator('#researchMatches [data-research-node="STR_OGRE_RECRUITMENT"]').click();
- const ogreRoute=page.locator('#researchDetail [data-logical-research-route][data-logical-research-status="conditional-replayed"]');
- await ogreRoute.waitFor({timeout:45000});
- const ogreText=await ogreRoute.innerText();
- assert(ogreText.includes('STR_OGRE_RECRUITMENT'),'Ogre target must be present in the existing chronological route');
- await page.locator('#researchDetail [data-trace-research-root="STR_OGRE_RECRUITMENT"]').click();
- const ogreTrace=page.locator('#acquisitionTraceContent [data-logical-research-route][data-logical-research-status="conditional-replayed"]');
- await ogreTrace.waitFor({timeout:45000});
- assert.equal(await ogreTrace.innerText(),ogreText,'Both entry points must use the same chronological route');
- await page.locator('#acquisitionTraceClose').click();
- await page.locator('#researchSearch').fill('');
+ // Ogre research detail, actual source-bound birth link and both current recruitment entry points are checked by checkOgreRecruitment.
  // Separate source birth, archived provisional/conditional growth vectors and non-certification are tested in checkOriginScoreReference.
  // Chronological replay, acquisition and later legacy origin interactions remain mandatory below.
  // Inherited Nightshade conflict is verified by the mandatory education reader contract.

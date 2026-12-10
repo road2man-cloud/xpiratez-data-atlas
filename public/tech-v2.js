@@ -127,6 +127,12 @@
       const forwardLink=elt($('detail-links'),'a','이 시간순 경로를 재생하고 이어서 연구하기');
       forwardLink.href='./forward/?target='+encodeURIComponent(row.id);
       forwardLink.className='link-chip';
+      const recruitment=elt($('detail-links'),'details','','relation');recruitment.id='researchRecruitmentEntries';recruitment.style.display='block';
+      elt(recruitment,'summary','이 연구를 직접 요구하는 병종 출생·모집 조건');
+      const recruitmentHost=elt(recruitment,'div','펼치면 동일 버전의 출생처 원본을 확인합니다.');recruitmentHost.dataset.recruitmentContent='';recruitmentHost.dataset.recruitmentStatus='idle';
+      recruitment.addEventListener('toggle',()=>{if(!recruitment.open||recruitmentHost.dataset.recruitmentStatus!=='idle')return;recruitmentHost.dataset.recruitmentStatus='loading';recruitmentHost.textContent='출생 원본 확인 중…';
+        import(new URL('research-v2-recruitment.js?v=xpz-c-whole-candidate-54-10-recruitment1',root).href).then(({loadResearchRecruitmentEntries})=>{if(recruitmentHost.isConnected&&!$('detail').hidden)void loadResearchRecruitmentEntries(recruitmentHost,{row,meta:state.meta});}).catch(e=>{if(recruitmentHost.isConnected){recruitmentHost.dataset.recruitmentStatus='rejected';recruitmentHost.textContent='출생처 연결 중단: '+e.message;}});
+      });
     }
     if (kind === 'manufacture') {
       const plannerLink=elt($('detail-links'),'a','이 제조식의 다단계 조달 경로 계산하기');
