@@ -32,6 +32,13 @@ export async function checkResourceReference(browser,{base,log=console.log}={}){
   await root.locator('#bsItem2').selectOption('STR_LEEK');
   await root.locator('#bsItemLimit2').fill('5');
   await root.locator('#bsApplyTargets').click();
+  const selectedAfterApply=await root.locator('#bsRoute').inputValue(),unbound=root.locator('#bsWitness [data-extension-unbound]');
+  assert.equal(await unbound.count(),1,'actual global witness with historical extension must render without inventing a branch');
+  assert((await unbound.textContent()).includes('분기 미연결'));
+  assert.equal(await unbound.locator('[data-branch-chronology-output]').count(),0);
+  assert.equal(await root.locator('#bsWitness .bs-resource-summary').count(),1);
+  result.unbound={chosen:selectedAfterApply,extension:await unbound.getAttribute('data-extension-unbound'),text:(await unbound.textContent()).slice(0,800)};
+  log('RESOURCE_UNBOUND '+JSON.stringify(result.unbound));
   await root.locator('#bsRouteOrder').selectOption('fees');
   const chosen=await root.locator('#bsRoute').inputValue();assert(chosen&&chosen!=='maxima');
   const modelRows=await root.locator('#bsMatchedResources tbody tr').evaluateAll(xs=>xs.map(r=>[...r.cells].map(c=>c.textContent)));
@@ -50,7 +57,7 @@ export async function checkResourceReference(browser,{base,log=console.log}={}){
   result.pareto={pareto,count};log('RESOURCE_PARETO '+JSON.stringify(result.pareto));
   await root.locator('#bsParetoMode').selectOption('requirements');
   const requirements=await root.locator('#bsParetoStatus').textContent();assert(requirements.includes('비교 불가 보존'));
-  result.requirements=requirements;
+  result.requirements=requirements;log('RESOURCE_REQUIREMENTS '+JSON.stringify({requirements}));
   await root.locator('#bsClearTargets').click();
   assert.equal(await root.locator('#bsParetoMode').inputValue(),'off');
   assert.equal(await root.locator('#bsMaxFees').inputValue(),'');assert.equal(await root.locator('#bsItem1').inputValue(),'');assert.equal(await root.locator('#bsItem2').inputValue(),'');

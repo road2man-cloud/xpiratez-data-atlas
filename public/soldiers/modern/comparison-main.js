@@ -154,7 +154,7 @@ async function init(){
   if(!resourcePanel.open||resourceReader.dataset.resourceReaderStatus!=='idle')return;
   resourceReader.dataset.resourceReaderStatus='loading';
   resourceReader.textContent='등록 자원 원장 연결 중…';
-  try{await import('../../branch-soldier-results.js?v=xpz-c-whole-candidate-54-10-resource1');}
+  try{await import('../../branch-soldier-results.js?v=xpz-c-whole-candidate-54-10-resource2');}
   catch(error){resourceReader.dataset.resourceReaderStatus='rejected';resourceReader.textContent='등록 자원 원장 연결 실패: '+error.message;}
  };
  resourcePanel.addEventListener('toggle',loadResourceReference);
