@@ -39,6 +39,8 @@
 .route-table-active #originTable td .pair-tag{color:#d2e7ff;font-weight:750;margin-right:5px}
 .route-table-active #originTable a{color:#a8caff}
 #routeResearchDialog{color:inherit;background:#142238;border:1px solid #526a88;border-radius:8px;max-width:min(760px,96vw);width:100%;max-height:85vh;overflow:auto;padding:14px}
+#routeResearchDialog[data-acquisition-graph-open="true"]{box-sizing:border-box;max-width:min(1200px,96vw);overflow-x:hidden}
+#routeResearchDialog[data-acquisition-graph-open="true"] .dialog-head{z-index:10}
 #routeResearchDialog::backdrop{background:#000a}
 #routeResearchDialog .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#142238}
 #routeResearchDialog .dialog-head h2{font-size:1.1rem}

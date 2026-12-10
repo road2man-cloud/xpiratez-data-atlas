@@ -16,7 +16,7 @@ import {createRepeatComparison} from './branch-soldier-repeat-comparison.js?v=85
 import {mountLiveCareerGuide} from './soldiers/modern/live-career-guide.js?v=69';
 import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccessorRows,loadOvercapEvidence,loadOvercapMaterial} from './branch-soldier-overcap-unified.js?v=111';
 // Mounted only in the existing Soldier DB's originTable. No standalone page.
-import {mountProfileResearchChronology,mountTrainingResearchChronology} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-10';
+import {mountProfileResearchChronology,mountTrainingResearchChronology,mountAcquisitionTechViewer} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-10';
 import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-10';
 const root=new URL('./',import.meta.url);
 export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
@@ -340,7 +340,23 @@ async function appendOvercapMaterials(content,r,token){
   section.append(table,el('p','총소모는 기록된 직접 소비량이며 중간재·자동 연구·환급은 포함하지 않습니다. 재사용 표본은 사용 횟수입니다.','small'),link('전체 재료 원장 JSON','data/'+sourceOf(r).material));
  }catch(e){if(token===dialogToken)section.append(el('p','재료 상세 미연결: '+e.message));}
 }
+let activeAcquisitionGraph=null;
+function disposeAcquisitionGraph(){
+ activeAcquisitionGraph?.dispose();activeAcquisitionGraph=null;
+ const dialog=$('researchDialog');if(dialog.dataset.acquisitionGraphOpen==='true'){delete dialog.dataset.acquisitionGraphOpen;$('researchContent').replaceChildren();}
+}
+function showAcquisitionGraph(r){
+ disposeAcquisitionGraph();++dialogToken;
+ const dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
+ $('researchTitle').textContent=originName(r.origin)+' · 획득 테크뷰어';
+ content.replaceChildren();dialog.dataset.acquisitionGraphOpen='true';if(!dialog.open)dialog.showModal();
+ if(!profile){content.append(el('p','미해결: 출생 프로필 미연결'));return;}
+ const host=el('section');content.append(host);
+ try{activeAcquisitionGraph=mountAcquisitionTechViewer(host,{data:modern,catalog,profile,name,rootLabel:originName(r.origin)});}
+ catch(e){host.replaceChildren(el('p','획득 그래프 미해결: '+e.message));}
+}
 function showTrainingResearch(id){
+ disposeAcquisitionGraph();
  ++dialogToken;const dialog=$('researchDialog'),content=$('researchContent'),rule=modern.transformations.find(t=>t.id===id);
  $('researchTitle').textContent=name(id)+' · 훈련 연구경로';
  content.replaceChildren();if(!dialog.open)dialog.showModal();
@@ -350,6 +366,7 @@ function showTrainingResearch(id){
  const details=el('details');details.append(el('summary','원본 훈련 조건 및 효과'));const body=el('div');body.innerHTML=trainingDetailHtml(rule,modern,names);details.append(body);content.append(details);
 }
 function showBirthResearch(r){
+ disposeAcquisitionGraph();
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
  $('researchTitle').textContent=originName(r.origin)+' · 출생 조건의 시간순 연구경로';
  content.replaceChildren();if(!dialog.open)dialog.showModal();
@@ -358,6 +375,7 @@ function showBirthResearch(r){
  try{mountProfileResearchChronology(host,{profile,data:modern,catalog,name});}catch(e){if(token===dialogToken){host.replaceChildren(el('p','미해결: '+e.message));}}
 }
 async function showAcquisitionSource(r){
+ disposeAcquisitionGraph();
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
  $('researchTitle').textContent=originName(r.origin)+' · 원본 획득 조건';
  content.replaceChildren(el('p','획득 원본 연결 중…'));if(!dialog.open)dialog.showModal();
@@ -381,6 +399,7 @@ async function showAcquisitionSource(r){
  }catch(e){if(token===dialogToken&&dialog.open)content.replaceChildren(el('p','획득 원본 연결 중단: '+e.message));}
 }
 async function showResearch(r){
+ disposeAcquisitionGraph();
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
  content.replaceChildren(el('p','재생 중…'));if(!dialog.open)dialog.showModal();
@@ -474,6 +493,7 @@ function renderRow(r,f){
    if(p.time!=null)div.append(el('span','시간 '+fmt(p.time),'small'));
    const btn=el('button','모집 조건 시간순 경로');btn.type='button';btn.onclick=()=>showBirthResearch(r);div.append(btn);
    const source=el('button','원본 획득 조건 상세');source.type='button';source.dataset.acquisitionSourceButton='';source.onclick=()=>void showAcquisitionSource(r);div.append(source);
+   const graph=el('button','획득 테크뷰어');graph.type='button';graph.dataset.acquisitionGraphButton='';graph.onclick=()=>showAcquisitionGraph(r);div.append(graph);
    d.append(div);td.append(d);filled=true
   }break;
   case 'difficulty':if(r.difficulties.length){td.textContent=r.difficulties.join(', ');filled=true}break;
@@ -614,11 +634,11 @@ $('reset').onclick=()=>{initial=false;minima.clear();researchFilters.clear();for
 $('clearPair').onclick=()=>{$('a').value='';$('b').value='';$('sameChoices').checked=false;populate();page=0;sync();render()};
 $('clearSelection').onclick=()=>{selected.clear();$('selectedOnly').checked=false;page=0;sync();render()};
 $('prev').onclick=()=>{page--;render();$('tableScroll').scrollTop=0};$('next').onclick=()=>{page++;render();$('tableScroll').scrollTop=0};$('pageSize').onchange=()=>{page=0;render()};
-$('researchClose').onclick=()=>{dialogToken++;$('researchDialog').close()};
+$('researchClose').onclick=()=>{dialogToken++;disposeAcquisitionGraph();$('researchDialog').close()};
 // Do not compete with a modal's selected evidence. Keep paused table work
 // available through the existing next-batch control; filter changes can
 // start automatic replay again. Escape must also invalidate dialog work.
-$('researchDialog').addEventListener('cancel',()=>{dialogToken++});
+$('researchDialog').addEventListener('cancel',()=>{dialogToken++;disposeAcquisitionGraph()});
 $('researchDialog').addEventListener('close',()=>{if(!$('researchDialog').open)render(false)});
 async function load(){
  try{
