@@ -1,0 +1,204 @@
+{
+  "schema": "ALT4_GDX005_MONTH_REPAIR_V1",
+  "prison": {
+    "month": 11,
+    "preMonth": 10,
+    "gateGDX004": true,
+    "gatePrisonDone": false,
+    "priorWeights": [
+      {
+        "month": 0,
+        "weight": 100
+      }
+    ],
+    "projectedWeights": [
+      {
+        "month": 0,
+        "weight": 100
+      },
+      {
+        "month": 11,
+        "weight": 100
+      }
+    ],
+    "negativeOldMonth": "지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치",
+    "rawEvidence": {
+      "script": {
+        "from": 32964,
+        "to": 32977
+      },
+      "deployment": {
+        "from": 60386,
+        "to": 60408
+      },
+      "terrain": {
+        "from": 18551,
+        "to": 18562
+      },
+      "block": {
+        "from": 18640,
+        "to": 18648
+      },
+      "selector": {
+        "from": 3010,
+        "to": 3015
+      }
+    },
+    "accepted": true
+  },
+  "accepted": 2498,
+  "research": 1834,
+  "month": 34,
+  "digest": "67c7352fa528b9040bcfc78d7e9d8a55fa232944160e5b3cd920bddd40ff1d06",
+  "checks": [
+    {
+      "index": 244,
+      "from": 9,
+      "to": 10,
+      "conditions": [
+        {
+          "id": "STR_GDX_002",
+          "required": false,
+          "active": false
+        },
+        {
+          "id": "STR_GDX_001",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_MEDIC",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_SOLDIER",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_ACADEMY_NURSE",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SCHOOLING_1",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_GOVT_CORPSE",
+          "required": true,
+          "active": true
+        }
+      ]
+    },
+    {
+      "index": 1739,
+      "from": 20,
+      "to": 21,
+      "conditions": [
+        {
+          "id": "STR_CAPTAINS_LOG_02",
+          "required": false,
+          "active": false
+        },
+        {
+          "id": "STR_CAPTAINS_LOG_01",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PERSUASION",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SAT_NETWORK",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PIRATEZ_HIERARCHY",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_CHRONICLES_001",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_NO_CIVILIAN_TRAFFIC",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_CONTACT_SMUGGLERS",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_BIKINI_PRODUCTION",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_MEIDO_OUTFIT",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_ONSEN",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PLOTTING",
+          "required": true,
+          "active": true
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "beforeOriginalIndex": 244,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 10
+      }
+    },
+    {
+      "beforeOriginalIndex": 267,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 11
+      }
+    },
+    {
+      "removeOriginalIndex": 277,
+      "reason": "already advanced"
+    },
+    {
+      "removeOriginalIndex": 279,
+      "reason": "already advanced"
+    },
+    {
+      "beforeOriginalIndex": 1739,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 21
+      }
+    }
+  ],
+  "failure": null,
+  "sameFinalWorld": true,
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0,
+  "limitations": [
+    "Local research gate repairs only; event slot competition and nonresearch gates not verified",
+    "No native play or actual time cost proof"
+  ]
+}
