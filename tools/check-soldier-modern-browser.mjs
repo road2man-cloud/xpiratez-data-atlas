@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--pruning-only')){
+  const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
+  await checkSoldierPruning(browser,{base,part:process.argv.find(x=>x.startsWith('--pruning-part='))?.split('=')[1]||'all'});
+  console.log('Focused current pruning contract only; NOT full publication certification.');
  }else if(process.argv.includes('--comparison-only')){
   const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
   const part=process.argv.find(x=>x.startsWith('--comparison-part='))?.split('=')[1]||'all';
@@ -31,6 +35,8 @@ try{
  const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);
  const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');
  await checkResourceReference(browser,{base});
+ const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
+ await checkSoldierPruning(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  await page.goto(url(''),{waitUntil:'domcontentloaded'});
@@ -479,28 +485,9 @@ try{
      null,{timeout:60000});
    assert((await wrongBranch.locator('#catalogStatus').innerText()).includes('연구 분기 폐쇄 시점 재생 불일치'));
    await wrongBranch.close();
-   const corruptedDependency=await browser.newPage();
-   await corruptedDependency.route('**/soldier-route-dependency-audit.json*',async route=>{
-     const response=await route.fetch();const body=await response.json();
-     body.findings[0].removedInputs[0].items.STR_GOVT_CORPSE+=1;
-     await route.fulfill({response,body:JSON.stringify(body),contentType:'application/json'});
-   });
-   await corruptedDependency.goto(url('soldiers/modern/'));
-   await corruptedDependency.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:60000});
-   assert.equal(await corruptedDependency.locator('#originTable tbody tr').count(),0);
-   await corruptedDependency.close();
-   const corruptedIterative=await browser.newPage();
-   await corruptedIterative.route('**/soldier-route-iterative-audit.json*',async route=>{
-     const response=await route.fetch();const body=await response.json();
-     body.findings[0].secondTransformIndex+=1;
-     await route.fulfill({response,body:JSON.stringify(body),contentType:'application/json'});
-   });
-   await corruptedIterative.goto(url('soldiers/modern/'));
-   await corruptedIterative.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='rejected',null,{timeout:60000});
-   assert.equal(await corruptedIterative.locator('#originTable tbody tr').count(),0);
-   await corruptedIterative.close();
+   // Both omission mutations are exercised by the mandatory current pruning panel contract above.
    // Cross-version source rejection is covered by the mandatory current source integrity contract above.
-   console.log('PASS legacy branch and omission rejection contracts');
+   console.log('PASS retained legacy branch rejection contract');
  }
  assert.deepEqual(errors,[],errors.join('\n'));
  console.log('PASS source-first read-only Soldier DB browser gate | '+base);
