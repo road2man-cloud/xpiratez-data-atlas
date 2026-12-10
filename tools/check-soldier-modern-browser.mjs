@@ -65,41 +65,14 @@ try{
  assert.equal(await page.locator('#originTable').count(),1);
  assert.equal(await page.locator('#careerTable,input[type=file],#transformationPlanner,#legacyMaximaArchive,#maximaTable').count(),0);
  assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');
- await page.locator('#routePruningEvidence > summary').click();
- await page.waitForSelector('#routePruningEvidence[data-pruning-status="validated"]',{timeout:90000});
- // Resource depth, direct-fee/material limits, budget checkpoints and Pareto controls are now exercised in the mandatory lazy resource-reference contract above.
- const dependencyAudit=await (await page.request.get(url('data/soldier-route-dependency-audit.json'))).json();
- assert.equal(dependencyAudit.kind,'soldier-route-dependency-pruning-v1');
- const iterativeAudit=await (await page.request.get(url('data/soldier-route-iterative-audit.json'))).json();
- assert.equal(iterativeAudit.kind,'soldier-route-iterative-pruning-v1');
- assert.deepEqual([iterativeAudit.stats.priorClaims,iterativeAudit.stats.secondTransformValidated,
-   iterativeAudit.stats.thirdTransformValidated],[28,4,0]);
- assert.deepEqual([dependencyAudit.stats.claims,dependencyAudit.stats.withResearchRemoved,
-   dependencyAudit.stats.withInputAssumptionsRemoved],[28,25,28]);
- assert((await page.locator('#routePruningScope').innerText()).includes('연구·지급 단계 추가 생략 25건'));
+ // Positive/negative pruning checks above verify the same raw kinds and exact 28/25/28 and 4/0 counts.
+ // The existing mandatory standalone Chort browser gate now checks source rules, all 61 archived candidates, 42 origins and exact route links.
  const expectedReport=decodeOriginReport(await (await page.request.get(url('data/soldier-origin-candidates.json'))).json());
  const expectedSummary=expectedReport.summary;
  assert.equal(expectedSummary.profiles,72);
- assert((await page.locator('#catalogSummary').innerText()).includes('완결 조합'));
- const chort=page.locator('#chortTarget[data-target-type="STR_SOLDIER_CHORT"]');
- await chort.locator('..').locator(':scope > summary').click();
- assert.equal(await chort.count(),1,'Chort is a separate terminal body, not a new birth profile');
- const factValues=await chort.locator('.terminal-facts strong').allTextContents();
- assert.deepEqual(factValues,['16','42','17','25']);
- assert((await chort.locator('.terminal-gate').innerText()).includes('Psi 강도 40 이상'));
- await chort.locator('.terminal-source-types > summary').click();
- assert.equal(await chort.locator('.terminal-type-list span').count(),16);
- assert((await chort.locator('.terminal-type-list').innerText()).includes('농부'));
- await chort.locator('.terminal-source-origins > summary').click();
- assert.equal(await chort.locator('.terminal-source-list [data-open-origin]').count(),42);
- assert((await chort.locator('.terminal-source-list').innerText()).includes('20~70'));
- await chort.locator('.terminal-verified-paths > summary').click();
- assert.equal(await chort.locator('[data-open-shared-candidate]').count(),3);
- assert((await chort.locator('.terminal-paths').innerText()).includes('2,131'));
- assert((await page.locator('#catalogSummary').innerText()).includes('전체 출생처'));
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),72);
- assert.deepEqual(await page.locator('#originTable thead th').allTextContents(),
-   ['출생처 / 최초 병종','상태','12종 합계','TU','기력','체력','용기','반응','사격','투척','근접','근력','Psi 강도','Psi 기술','Mana']);
+ assert((await page.locator('#catalogStatus').innerText()).includes('완결 조합'));
+ assert.equal(await page.locator('#originTable tbody tr[data-career-status="birth"]').count(),72);
+ assert.equal(await page.locator('#originTable thead th').count(),35);
  const score12=async()=>{
    const cells=await page.locator('#originTable tbody tr[data-origin-id] td').allTextContents();
    assert.equal(cells.length,15);
