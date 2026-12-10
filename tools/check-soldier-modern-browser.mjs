@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--poltergeist-route-only')){
+ const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
+ await checkPoltergeistRoute(browser,{base});
+  console.log('Focused archived Poltergeist vector and campaign contract only; NOT full publication certification.');
  }else if(process.argv.includes('--chort-pruning-link-only')){
  const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
  await checkChortPruningLink(browser,{base});
@@ -113,6 +117,8 @@ try{
  await checkAcquisitionGraph(browser,{base});
  const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
  await checkChortPruningLink(browser,{base});
+ const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
+ await checkPoltergeistRoute(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -189,42 +195,7 @@ try{
  assert(!(await page.locator('#originDetails .detail-head + p').innerText()).includes('→ 코르트'),
    'A normal origin click must never inherit the special Chort terminal selection');
  console.log('PASS separate Chort body: original 2131-point route openable only from terminal unit, while source birth default is distinct and annotated');
- const poltergeist=expectedReport.records.find(r=>r.profileId==='manufacture:STR_POLTERGEIST_EMBODIMENT');
- const poltergeistBest=poltergeist.candidates.find(c=>c.id===poltergeist.bestCandidateId);
- assert(poltergeistBest&&poltergeistBest.total>=453);
- await page.locator('#search').fill(poltergeist.profileId);
- assert((await score12()).total>poltergeistBest.total,'Mana must actually be included, not a blank 12th column');
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- assert((await page.locator('#originDetails').textContent()).includes('전역 최적성: 미증명'));
- const routeEfficiency=page.locator('#originDetails [data-route-efficiency="true"]');
- assert.equal(await routeEfficiency.count(),1,'Origin detail must expose same-vector route efficiency');
- assert(Number(await routeEfficiency.getAttribute('data-equal-vector-count'))>=2,
-   'Known Poltergeist route has a fully equivalent shorter-step alternative');
- assert((await routeEfficiency.locator('summary').innerText()).includes('시술 3단계'),
-   'Poltergeist default must prefer the 3-stage route over the older 4-stage tie');
- assert((await routeEfficiency.textContent()).includes('연구·재료·시간'),
-   'An efficient recorded route cannot claim unknown resources are optimized');
- assert((await routeEfficiency.textContent()).includes('연구·시술 잠정 합계'),
-   'Equivalent endgame ceilings can differ in immediate power and must expose it');
- assert((await routeEfficiency.textContent()).includes('성장에 필요한 시간'),
-   'Fewer training steps cannot be claimed to minimize unknown growth effort');
- await page.locator('#originDetails .assumptions').evaluate(el=>el.open=true);
- const poltergeistDetail=await page.locator('#originDetails').innerText();
- assert(Number(await page.locator('#originDetails .origin-route-pruning').getAttribute('data-pruning-proofs'))>=1,
-   'A normal non-Chort birth must retain its own independently replayed training-omission evidence');
- await page.locator('#originDetails .origin-route-pruning > summary').click();
- const poltergeistDependency=page.locator('#originDetails [data-dependency-proof]').first();
- assert.equal(await poltergeistDependency.getAttribute('data-research-removed'),'1');
- assert.equal(await poltergeistDependency.getAttribute('data-input-removed'),'1');
- assert((await poltergeistDependency.innerText()).includes('외부 확보 가정'));
- assert((await poltergeistDependency.innerText()).includes('50,000'));
- assert(poltergeistDetail.includes('STR_BLESSINGS'),
-   'The selected compatible route must show its actual difficulty-1 event source');
- assert(!poltergeistDetail.includes('STR_ENJOYING_THE_DREAM'),
-   'The mutually exclusive difficulty-0 event belongs only to archived counterexamples');
- assert(poltergeistDetail.includes('무료 지급 추첨 결과를 가정'));
- console.log('PASS Poltergeist selected route excludes impossible mixed-difficulty event and retains conditional free-research evidence');
+ // Poltergeist exact archived 12-stat alternatives, difficulty and current replay: checkPoltergeistRoute; source-scoped omission and dependency costs: checkSoldierPruning.
  await page.locator('#search').fill('event:STR_MRSHAN_FIGHTER_EVENT');
  assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
  await page.locator('#originTable [data-open-origin]').click();

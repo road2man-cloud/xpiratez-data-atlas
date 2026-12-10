@@ -81,6 +81,12 @@ export function mountOriginScoreReference(panel,{modern,catalog,registry,archive
     if(x){
      const a=el('a','이 등록 경로의 현재 시간순 재생 확인');a.dataset.originScoreRoute=r.key;a.href='./?'+new URLSearchParams({q:r.key,origin:r.origin,body:r.body,careerClass:'ordinary',routeStatus:'all'})+'#originMaxima';
      detail.append(el('p','시술 순서: '+(r.order.map(name).join(' → ')||'없음'),'fine'),a,el('p','사전 완료 연구 0개로 기록된 과거 경로 · 전역 최적성: 미증명','fine'));
+     const context=c.campaignContext,free=c.steps.filter(s=>s.type==='freeResearch'&&s.assumeOutcome===true).length;
+     const audit=el('details');audit.dataset.archiveCampaign='true';audit.dataset.allowedDifficulties=context.allowedDifficulties.join(',');audit.dataset.sourceHash=c.resultHash;audit.dataset.freeAssumptions=String(free);audit.dataset.contextKind=context.kind;
+     audit.append(el('summary','등록 캠페인 조건 · 난이도 '+context.allowedDifficulties.join(', ')+' · 무료 지급 가정 '+fmt(free)+'건'),el('p','과거 원본과 독립 대조된 난이도 공동 조건입니다. 무료 지급 추첨 결과를 가정한 '+fmt(free)+'건은 확정 획득이 아닙니다. 실제 이벤트 발생, 날짜, 자금, 물품 및 전체 재생은 별도입니다.','fine'));
+     const list=el('ol');
+     for(const e of context.evidence){const li=el('li','행동 #'+(e.at+1)+' · '+name(e.source)+' ('+e.source+')'+(e.script?' · '+e.script:'')+' · 난이도 '+e.minDifficulty+'~'+e.maxDifficulty);li.dataset.campaignStep=String(e.at+1);li.dataset.source=e.source;li.dataset.script=e.script||'';li.dataset.minDifficulty=String(e.minDifficulty);li.dataset.maxDifficulty=String(e.maxDifficulty);list.append(li);}
+     audit.append(list);detail.append(audit);
     }
     if(growth){
      const stamina=el('p','기력 상한 근거: 원시 성장캡 '+fmt(body?.statCaps?.stamina)+' · 성장·변신 후 원시 상계 '+fmt(growth.raw.stamina)+' + 영구 특성 '+fmt(growth.bonus.stamina)+' = 조건부 실효 상계 '+fmt(growth.stats.stamina)+'. 전투 종료 보조 성장의 마지막 증가분은 원시 성장캡을 최대 +1 초과할 수 있습니다. 실제 달성·동시 달성은 미검증입니다.','fine');stamina.dataset.growthStaminaBasis='true';detail.append(stamina);
@@ -89,8 +95,8 @@ export function mountOriginScoreReference(panel,{modern,catalog,registry,archive
     const scoreOf=c=>use==='growth'?c.growth?.total:c.display?.total;
     const evidence=x?routeTieEvidence(rows.map(t=>t.candidate),x.candidate,scoreOf,use):{sameVector:[],differentVector:[],equalTotal:[]};
     tie.dataset.metric=use;tie.dataset.exactPeers=String(evidence.sameVector.length);tie.dataset.differentVector=String(evidence.differentVector.length);
-    tie.replaceChildren(el('summary',(use==='growth'?'등록 조건부 상한':'등록 잠정 능력치')+' · 동일 최종 병종·12종 벡터 '+fmt(evidence.sameVector.length)+'개 · 합계만 동일 '+fmt(evidence.differentVector.length)+'개'),el('p','선택 경로를 포함한 과거 원장의 비교입니다. 연구·재료·성장 시간 최적화 및 실제 달성은 미인증입니다.','fine'));
-    for(const c of evidence.sameVector){const peer=rows.find(t=>t.candidate===c);if(!peer||peer===x)continue;const b=el('button','등록 대안 '+peer.candidate.id+' · 시술 '+peer.r.order.length+'회');b.type='button';b.dataset.archivePeer=peer.r.key;b.onclick=()=>{route.value=peer.r.key;safeRenderPath()};tie.append(b);}
+    tie.replaceChildren(el('summary',(use==='growth'?'등록 조건부 상한':'등록 잠정 능력치')+' · 동일 최종 병종·12종 벡터 '+fmt(evidence.sameVector.length)+'개 · 합계만 동일 '+fmt(evidence.differentVector.length)+'개'),el('p','선택 경로를 포함한 과거 원장의 비교입니다. 동일 상한이라도 연구·시술 잠정 합계가 다를 수 있습니다. 연구·재료·시간과 성장에 필요한 시간의 최적화 및 실제 달성은 미인증입니다.','fine'));
+    for(const c of evidence.sameVector){const peer=rows.find(t=>t.candidate===c);if(!peer||peer===x)continue;const b=el('button','등록 대안 '+peer.candidate.id+' · 시술 '+peer.r.order.length+'회 · 잠정 '+fmt(peer.current.total)+' / 상한 '+fmt(peer.cap?.total));b.type='button';b.dataset.archivePeer=peer.r.key;b.dataset.depth=String(peer.r.order.length);b.dataset.provisionalTotal=String(peer.current.total);b.dataset.growthTotal=peer.cap?String(peer.cap.total):'';b.onclick=()=>{route.value=peer.r.key;safeRenderPath()};tie.append(b);}
     for(const c of evidence.differentVector){const peer=rows.find(t=>t.candidate===c);if(!peer)continue;const b=el('button','합계만 동일 · '+name(peer.r.body)+' · '+peer.candidate.id+' · 시술 '+peer.r.order.length+'회');b.type='button';b.dataset.archiveDifferentPeer=peer.r.key;b.onclick=()=>{route.value=peer.r.key;safeRenderPath()};tie.append(b);}
    }
    function safeRenderPath(){try{renderPath()}catch(e){detail.textContent='경로 표시 중단: '+e.message;panel.dataset.originScoreStatus='rejected'}}
