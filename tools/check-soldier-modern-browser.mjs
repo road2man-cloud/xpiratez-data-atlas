@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--assault-acquisition-only')){
+ const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
+ await checkAssaultAcquisition(browser,{base});
+  console.log('Focused assault acquisition source contract only; NOT full publication certification.');
  }else if(process.argv.includes('--ogre-recruitment-only')){
  const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
  await checkOgreRecruitment(browser,{base});
@@ -89,6 +93,8 @@ try{
  await checkResearchV2Relations(browser,{base});
  const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
  await checkOgreRecruitment(browser,{base});
+ const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
+ await checkAssaultAcquisition(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -169,37 +175,7 @@ try{
    'Same-stat alternatives must be selectable without altering their original witnesses');
  assert(!(await page.locator('#originDetails .detail-head + p').innerText()).includes('출생 → 코르트'),
    'Default assault clone goal must remain its own target, never Chort');
- const provenance=page.locator('#originDetails .origin-source-expansion');
- assert.equal(await provenance.count(),1);
- assert.equal(await provenance.evaluate(el=>el.open),false,
-   'Raw source-ID listing must be collapsed by default for general users');
- await provenance.locator(':scope > summary').click();
- const acquisition=provenance.locator('.origin-acquisition');
- assert.equal(await acquisition.count(),1);
- assert((await acquisition.innerText()).includes('최초 생성 방식: 제조를 통한 병사 생성'));
- assert((await acquisition.innerText()).includes('돌격 클론 면허'));
- assert((await acquisition.innerText()).includes('연구 비용 3'));
- await acquisition.locator('[data-required-item="STR_THEBAN_ASSAULT_CLONE_LICENSE"] > summary').click();
- assert((await acquisition.innerText()).includes('구매: 125,000 / 1개'));
- await acquisition.locator('[data-event="STR_START_COUNTRY_EGYPT_EVENT"] > summary').click();
- await acquisition.locator('[data-event="STR_REVOLUTIONARY_SPEECH_THEBES"] > summary').click();
- const acquired=await acquisition.innerText();
- assert(acquired.includes('12개 고정'));
- assert(acquired.includes('3개 고정'));
- assert(acquired.includes('같은 이벤트의 연구 직접 지급'));
- for(const script of ['STR_PROPAGANDA_1','STR_PROPAGANDA_2','STR_PROPAGANDA_3','STR_PROPAGANDA_4'])
-   assert.equal(await acquisition.locator('[data-script="'+script+'"]').count(),1);
- assert.equal(await acquisition.locator('[data-open-origin="manufacture:STR_ROGUE_CLONE_RECRUITMENT"]').count(),1);
- assert.equal(await acquisition.locator('[data-open-origin="manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT"]').count(),1);
- await page.setViewportSize({width:390,height:844});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,
-   'Expanded license sources and alternative origins must fit a mobile viewport');
- await page.setViewportSize({width:1440,height:950});
- await acquisition.locator('.origin-related > summary').click();
- await acquisition.locator('[data-open-origin="manufacture:STR_ROGUE_CLONE_RECRUITMENT"]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.querySelector('[data-acquisition-profile="manufacture:STR_ROGUE_CLONE_RECRUITMENT"]')!==null,{timeout:60000});
- assert((await page.locator('#originDetails').innerText()).includes('외톨이 클론'));
- console.log('PASS assault-clone acquisition: store license 125000, Egypt 12, Theban speech 3+research, four OR scripts, sibling births, mobile details');
+ // Direct acquisition, license sources, script conditions and actual sibling navigation are tested by checkAssaultAcquisition.
  await page.locator('#chortTarget [data-open-shared-candidate]').first().click();
  await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 별도 병종 경로'),null,{timeout:60000});
  const chortDetails=await page.locator('#originDetails').innerText();

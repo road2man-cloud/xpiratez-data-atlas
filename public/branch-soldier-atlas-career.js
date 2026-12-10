@@ -357,6 +357,29 @@ function showBirthResearch(r){
  const host=el('section');content.append(host);
  try{mountProfileResearchChronology(host,{profile,data:modern,catalog,name});}catch(e){if(token===dialogToken){host.replaceChildren(el('p','미해결: '+e.message));}}
 }
+async function showAcquisitionSource(r){
+ const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
+ $('researchTitle').textContent=originName(r.origin)+' · 원본 획득 조건';
+ content.replaceChildren(el('p','획득 원본 연결 중…'));if(!dialog.open)dialog.showModal();
+ if(!profile){content.replaceChildren(el('p','미해결: 출생 프로필 미연결'));return;}
+ try{
+  const {renderAcquisitionPaths}=await import('./soldiers/modern/acquisition-paths.js?v=xpz-c-whole-candidate-54-10-acquisition1');
+  if(token!==dialogToken||!dialog.open)return;
+  const host=el('section');host.innerHTML=renderAcquisitionPaths(profile,modern,{name,fmt});
+  for(const button of host.querySelectorAll('button[data-open-origin],button[data-research-node],button[data-trace-research-root]')){
+   const origin=button.dataset.openOrigin,id=button.dataset.researchNode||button.dataset.traceResearchRoot;
+   if(origin){
+    if(!profiles.has(origin)){button.disabled=true;continue;}
+    const a=link(button.textContent,'soldiers/modern/?'+new URLSearchParams({routeStatus:'birth',origin,careerClass:'ordinary'}));
+    a.dataset.openOrigin=origin;button.replaceWith(a);
+   }else if(id){
+    const a=link(button.textContent,'research-v2/?'+new URLSearchParams({id}));
+    a.dataset.acquisitionResearch=id;button.replaceWith(a);
+   }
+  }
+  content.replaceChildren(host);
+ }catch(e){if(token===dialogToken&&dialog.open)content.replaceChildren(el('p','획득 원본 연결 중단: '+e.message));}
+}
 async function showResearch(r){
  const token=++dialogToken,dialog=$('researchDialog'),content=$('researchContent');
  $('researchTitle').textContent=originName(r.origin)+' · 시간순 연구·육성 경로';
@@ -450,6 +473,7 @@ function renderRow(r,f){
    if(p.cost!=null)div.append(el('span','비용 '+fmt(p.cost),'small'));
    if(p.time!=null)div.append(el('span','시간 '+fmt(p.time),'small'));
    const btn=el('button','모집 조건 시간순 경로');btn.type='button';btn.onclick=()=>showBirthResearch(r);div.append(btn);
+   const source=el('button','원본 획득 조건 상세');source.type='button';source.dataset.acquisitionSourceButton='';source.onclick=()=>void showAcquisitionSource(r);div.append(source);
    d.append(div);td.append(d);filled=true
   }break;
   case 'difficulty':if(r.difficulties.length){td.textContent=r.difficulties.join(', ');filled=true}break;
