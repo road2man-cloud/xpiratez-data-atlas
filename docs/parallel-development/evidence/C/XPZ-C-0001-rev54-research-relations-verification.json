@@ -1,0 +1,211 @@
+{
+  "schema": "XPZ_C_REV54_RESEARCH_RELATIONS_EVIDENCE_V1",
+  "parent": "94c697a901ecc7cdba627201db63f30e52c6d3f8",
+  "candidate": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de",
+  "tree": "bb09b8cfbb0f5fc02911ff4b9a603457d0595753",
+  "changes": {
+    "public/research-v2/index.html": "d6a2b3d62db134bcc2e9661dc110e7848ea1a091",
+    "public/manufacture-v2/index.html": "054c2b9a07941dc9be4cdec6b71435324aad1b56",
+    "public/tech-v2.js": "d4622847400b0f1299c2aac84a5e1ca2618ba34d",
+    "tools/check-soldier-modern-browser.mjs": "e393981bb488c2bf3a8ef3ccc9a63507f946f163",
+    "public/research-v2-relations.js": "6e3430c509a362b88a81027d505078c952f3f988",
+    "public/research-v2-relations.css": "e67fc97c145be4302c4faf41f0d28b49636b9277",
+    "tools/check-research-v2-relations-contract.mjs": "589a721f09637efebf35b28961cb72ef6c468356"
+  },
+  "stageResult": "a3a63b4defcfdb33dcf414da01f25956033f7853",
+  "browserResult": "cab88afadd32212ccb374b15c30cb2f516387f76",
+  "sourceScope": {
+    "schema": "XPZ_C_REV54_DECLARED_RESEARCH_SCOPE_V1",
+    "candidate": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de",
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "rawBlob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+    "engineBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "declaredCount": 4629,
+    "engineCount": 4654,
+    "declaredFields": {
+      "requires": 0,
+      "dependencies": 2748,
+      "unlocks": 771,
+      "disables": 164,
+      "getOneFree": 401,
+      "getOneFreeProtected": 102,
+      "lookup": 203,
+      "reenables": 0
+    },
+    "engineOnly": [
+      "STR_CELATID_AUTOPSY",
+      "STR_SILACOID_AUTOPSY",
+      "STR_CHRYSSALID_AUTOPSY",
+      "STR_REAPER_AUTOPSY",
+      "STR_SECTOPOD_AUTOPSY",
+      "STR_CELATID",
+      "STR_SILACOID",
+      "STR_CHRYSSALID",
+      "STR_REAPER",
+      "STR_SECTOPOD",
+      "STR_CYBERDISC",
+      "STR_ALIEN_RESEARCH",
+      "STR_ALIEN_HARVEST",
+      "STR_ALIEN_ABDUCTION",
+      "STR_ALIEN_INFILTRATION",
+      "STR_ALIEN_TERROR",
+      "STR_ALIEN_SUPPLY",
+      "STR_SMALL_SCOUT",
+      "STR_MEDIUM_SCOUT",
+      "STR_LARGE_SCOUT",
+      "STR_HARVESTER",
+      "STR_ABDUCTOR",
+      "STR_TERROR_SHIP",
+      "STR_BATTLESHIP",
+      "STR_SUPPLY_SHIP"
+    ],
+    "differences": [
+      {
+        "id": "STR_ETHEREAL_LEADER",
+        "field": "unlocks",
+        "declared": null,
+        "engine": [
+          "STR_LEADER_PLUS",
+          "STR_ALIEN_ORIGINS",
+          "STR_PSI_LAB"
+        ]
+      }
+    ],
+    "policy": "Mod-declared research index only; do not silently merge engine scope or infer absent fields."
+  },
+  "browser": {
+    "ok": true,
+    "sourceCount": 4629,
+    "cases": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "links": 27,
+        "missing": 0,
+        "freeSlots": 0,
+        "outgoingSlots": 0,
+        "protected": 0,
+        "excludes": [
+          {
+            "id": "STR_CAPTAIN_JACKASS",
+            "direction": "bidirectional"
+          },
+          {
+            "id": "STR_CAPTAIN_DUMBASS",
+            "direction": "bidirectional"
+          },
+          {
+            "id": "STR_CAPTAIN_LAZYASS",
+            "direction": "bidirectional"
+          },
+          {
+            "id": "STR_CAPTAIN_SOREASS",
+            "direction": "bidirectional"
+          },
+          {
+            "id": "STR_BULK_EXCAVATION",
+            "direction": "oneway"
+          },
+          {
+            "id": "STR_DUNGEON_MASTER",
+            "direction": "oneway"
+          },
+          {
+            "id": "STR_TACTICAL_CENTER",
+            "direction": "oneway"
+          },
+          {
+            "id": "STR_HOTEL",
+            "direction": "oneway"
+          }
+        ]
+      },
+      {
+        "id": "STR_ANIMATRON_MARAUDER",
+        "links": 40,
+        "missing": 0,
+        "freeSlots": 2,
+        "outgoingSlots": 28,
+        "protected": 1,
+        "excludes": []
+      },
+      {
+        "id": "STR_NEKOMIMI",
+        "links": 40,
+        "missing": 0,
+        "freeSlots": 31,
+        "outgoingSlots": 0,
+        "protected": 0,
+        "excludes": []
+      },
+      {
+        "id": "STR_2_GIRLS_1_PANTIES_GRAY",
+        "links": 6,
+        "missing": 0,
+        "freeSlots": 0,
+        "outgoingSlots": 1,
+        "protected": 1,
+        "excludes": []
+      },
+      {
+        "id": "STR_VIP_015_QUEST_ADVICE",
+        "links": 6,
+        "missing": 0,
+        "freeSlots": 1,
+        "outgoingSlots": 0,
+        "protected": 0,
+        "excludes": []
+      },
+      {
+        "id": "CIVILIAN_YOUNG_UBER",
+        "links": 72,
+        "missing": 1,
+        "freeSlots": 2,
+        "outgoingSlots": 67,
+        "protected": 0,
+        "excludes": []
+      },
+      {
+        "id": "STR_ETHEREAL_LEADER",
+        "links": 60,
+        "missing": 0,
+        "freeSlots": 0,
+        "outgoingSlots": 41,
+        "protected": 3,
+        "excludes": []
+      }
+    ],
+    "links": 251,
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "columns": 330.1875,
+      "panel": 330,
+      "grid": "330.188px"
+    },
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "links": 0
+    },
+    "navigation": "STR_ETHEREAL_NOVICE",
+    "errors": []
+  },
+  "requests": 88,
+  "verifiedAssets": 47,
+  "syntaxPassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "1b0ce6359b13c4cd32efc4a0edeac128b1c99ca9",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "94c697a901ecc7cdba627201db63f30e52c6d3f8"
+  },
+  "remaining": [
+    "Earliest retained obsolete researchReference/researchSearch block: migrate STR_OGRE_RECRUITMENT research chronology and same-path acquisition entry to supported current views; preserve actual equality and unresolved states.",
+    "Migrate assault clone acquisition filters, source fee/time/items/events/condition tree, and training redirects; keep later legacy tests until equivalent current consumers are tested.",
+    "Remaining route-specific same-vector, pruning, Chort, source and whole publication gates; actual positive reopening remains unobserved, no global archive semantic admission claimed.",
+    "A adoption, complete mandatory CI and operating Pages verification remain incomplete."
+  ]
+}
