@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--clone-route-reference-only')){
+ const {checkCloneRouteReference}=await import('./check-clone-route-reference-contract.mjs');
+ await checkCloneRouteReference(browser,{base});
+  console.log('Focused clone archived route contract only; NOT full publication certification.');
  }else if(process.argv.includes('--assault-acquisition-only')){
  const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
  await checkAssaultAcquisition(browser,{base});
@@ -95,6 +99,8 @@ try{
  await checkOgreRecruitment(browser,{base});
  const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
  await checkAssaultAcquisition(browser,{base});
+ const {checkCloneRouteReference}=await import('./check-clone-route-reference-contract.mjs');
+ await checkCloneRouteReference(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -133,48 +139,7 @@ try{
  // Separate source birth, archived provisional/conditional growth vectors and non-certification are tested in checkOriginScoreReference.
  // Chronological replay, acquisition and later legacy origin interactions remain mandatory below.
  // Inherited Nightshade conflict is verified by the mandatory education reader contract.
- assert.equal(await page.locator('[data-assault-clone-link]').count(),1);
- await page.locator('#search').fill('');
- await page.locator('#family').selectOption('origin:manufacture:STR_THEBAN_ASSAULT_CLONE');
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1,
-   'Assault Clone must have its own selectable acquisition entry');
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').first().getAttribute('data-origin-id'),
-   'manufacture:STR_THEBAN_ASSAULT_CLONE');
- await page.locator('#family').selectOption('');
- await page.locator('#search').fill('manufacture:STR_THEBAN_ASSAULT_CLONE');
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
- assert.notEqual(Number((await page.locator('#originTable .score').innerText()).replaceAll(',','')),provisional);
- assert((await page.locator('#originTable tbody tr[data-origin-id="manufacture:STR_THEBAN_ASSAULT_CLONE"]').innerText()).includes('코르트 변환 상한 2,131 · 기본 비교 제외'));
- assert.notEqual((await page.locator('#originTable tbody tr[data-origin-id="manufacture:STR_THEBAN_ASSAULT_CLONE"] .score').innerText()).trim(),'2,131',
-   'Shared Chort cap must not overwrite assault clone own final-type ranking');
- const longestPath=expectedReport.records.find(r=>r.profileId==='manufacture:STR_THEBAN_ASSAULT_CLONE')
-   .candidates.filter(c=>c.finalSoldierType!=='STR_SOLDIER_CHORT')
-   .sort((a,b)=>b.transforms.length-a.transforms.length)[0];
- assert(longestPath.transforms.length>=7,'Assault Clone must expose a replayed path beyond four transformations');
- assert.equal(await page.locator('#originTable [data-replayed-max-depth]').getAttribute('data-replayed-max-depth'),
-   String(longestPath.transforms.length));
- await page.locator('#originTable [data-open-longest]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- assert((await page.locator('#originDetails').innerText()).includes('꿈연결 훈련'));
- assert((await page.locator('#originDetails [data-origin-search-coverage]').innerText()).includes('최장 '+longestPath.transforms.length+'단계'));
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- const coverage=await page.locator('#originDetails [data-origin-search-coverage]').innerText();
- const cloneRecord=expectedReport.records.find(x=>x.profileId==='manufacture:STR_THEBAN_ASSAULT_CLONE');
- assert(coverage.includes('경로 '+cloneRecord.candidates.length+'개'));
- assert(coverage.includes('전체 경로 완전탐색 및 실제 게임 완주 인증은 아직 없습니다'));
- assert.equal(await page.locator('#originDetails [data-excluded-terminal="STR_SOLDIER_CHORT"]').count(),1);
- assert((await page.locator('#originDetails [data-excluded-terminal="STR_SOLDIER_CHORT"]').innerText()).includes('2,131'));
- const cloneEfficiency=page.locator('#originDetails .origin-route-efficiency');
- assert.equal(await cloneEfficiency.count(),1);
- assert.equal(await cloneEfficiency.getAttribute('data-exact-peers'),'2');
- assert.equal(await cloneEfficiency.getAttribute('data-different-vector'),'0');
- await cloneEfficiency.locator('summary').click();
- assert((await cloneEfficiency.innerText()).includes('시술 2단계'));
- assert.equal(await cloneEfficiency.locator('button[data-candidate]').count(),1,
-   'Same-stat alternatives must be selectable without altering their original witnesses');
- assert(!(await page.locator('#originDetails .detail-head + p').innerText()).includes('출생 → 코르트'),
-   'Default assault clone goal must remain its own target, never Chort');
+ // Current clone filters, archived depth/score/equal-vector alternatives and exact route navigation are checked by checkCloneRouteReference.
  // Direct acquisition, license sources, script conditions and actual sibling navigation are tested by checkAssaultAcquisition.
  await page.locator('#chortTarget [data-open-shared-candidate]').first().click();
  await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 별도 병종 경로'),null,{timeout:60000});

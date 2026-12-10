@@ -166,7 +166,7 @@ async function init(){
  const loadScoreReference=async()=>{
   if(!scoreReference.open||scoreReference.dataset.originScoreStatus!=='idle')return;
   scoreReference.dataset.originScoreStatus='loading';
-  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-score1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-route-reference1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
   catch(error){scoreReference.dataset.originScoreStatus='rejected';scoreReference.querySelector('[data-origin-score-content]').textContent='출생 점수 표시 중단: '+error.message;}
  };
  scoreReference.addEventListener('toggle',loadScoreReference);
