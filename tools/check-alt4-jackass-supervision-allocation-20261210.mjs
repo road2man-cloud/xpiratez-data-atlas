@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const src=readFileSync('tools/check-alt4-jackass-event-allocation-20261210.mjs');
+assert.equal(sha(src),'31fe84386f8f4d9efbb5d17c3baa4ce9fbbd739ea81eb2340a95a9328d2ecb76');
+const data=readFileSync('docs/ALT4_JACKASS_SUPERVISION_GATES_20261210.json');
+assert.equal(sha(data),'86213790c1a105d184357776029cadd027acdddb7a81408b07c63dd3722126a8');
+let s=src.toString();
+const start=s.indexOf('let month=0;const demands=[];'),end=s.indexOf('const wanted=new Set');
+assert(start>0&&end>start);
+s=s.slice(0,start)+`const state=JSON.parse(readFileSync('docs/ALT4_JACKASS_SUPERVISION_GATES_20261210.json'));const demands=state.eventDemands;assert.equal(demands.length,409);assert.equal(state.monthRows.length,35);assert(state.monthRows.every((r,i)=>r.month===i));const gateIndex=new Map(state.gateIds.map((id,i)=>[id,i]));function gate(r,m){return Object.entries(r.researchTriggers??{}).every(([id,v])=>{assert(gateIndex.has(id));return (state.monthRows[m].active[gateIndex.get(id)]==='1')===v;});}
+`+s.slice(end);
+const condition='||(r.executionOdds??100)<=0)continue;';
+assert.equal(s.split(condition).length,2);s=s.replace(condition,'||(r.executionOdds??100)<=0||!gate(r,m))continue;');
+s=s.replace('allocations};','allocations,zeroSlots:demands.filter((d,i)=>edges[i].length===0),unmatchedRows:unmatched};');
+const tail=s.indexOf('const baseline=solve(0);');assert(tail>0);
+s=s.slice(0,tail)+`const {allocations,...baseline}=solve(0);const report={schema:'ALT4_SUPERVISION_ALLOCATION_V1',baseline,allocations,gateCount:state.gateIds.length,scriptCount:state.scriptCount,allocationSha:sha(JSON.stringify(allocations)),actualGameCertified:false,admittedForPruning:false,limitations:['Fixed chronology; research gates only; queued earlier events allowed; one-time global uniqueness and nonresearch constraints relaxed']};const fs=await import('node:fs');fs.writeFileSync('docs/ALT4_JACKASS_SUPERVISION_ALLOCATION_20261210.json',JSON.stringify(report,null,2)+'\\n',{flag:'wx'});console.log(JSON.stringify({matched:baseline.matched,unmatched:baseline.unmatched,zeroSlots:baseline.zeroSlots,unmatchedByEvent:baseline.unmatchedByEvent,first:baseline.first}));`;
+s=s.replace("import yaml from 'js-yaml';","import {createRequire} from 'node:module'; const yaml=createRequire(process.cwd()+'/package.json')('js-yaml');");
+await import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'));
