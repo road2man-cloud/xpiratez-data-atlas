@@ -87,7 +87,7 @@ function renderWitnesses(d){
   $('#witnessSummary').textContent=rows.length+'개 출생처 · 과거 조건부 경로 '+num(d.summary.chronologyWitnesses)+'건 · 현재 엔진 재생 및 전역 최고 미인증';
   $('#witnessOrigins').innerHTML=rows.map(s=>'<li data-witness-origin="'+escape(s.id)+'" data-witness-count="'+s.replayedChortCandidates+'" data-best-growth="'+s.bestConditionalGrowth+'">'+
     '<strong>'+escape(s.source)+'</strong> · '+num(s.replayedChortCandidates)+'건 · 등록 조건부 성장 상한 '+num(s.bestConditionalGrowth)+' · '+
-    '<a data-chort-witness="'+escape(witnessKey(s))+'" href="'+escape(witnessLink(s))+'">대표 경로 현재 재생 확인</a> · <a data-chort-pruning-link="'+escape(s.id)+'" href="'+escape('./?'+new URLSearchParams({routeStatus:'birth',pruningOrigin:s.id,pruningTarget:'chort'})+'#routePruningEvidence')+'">등록 훈련 생략 근거</a></li>').join('');
+    '<a data-chort-witness="'+escape(witnessKey(s))+'" href="'+escape(witnessLink(s))+'">대표 경로 현재 재생 확인</a> · <a data-chort-pruning-link="'+escape(s.id)+'" href="'+escape('./?'+new URLSearchParams({routeStatus:'birth',pruningOrigin:s.id,pruningTarget:'chort'})+'#routePruningEvidence')+'">등록 훈련 생략 근거</a> · <a data-chort-alternatives-link="'+escape(s.id)+'" href="'+escape('./?'+new URLSearchParams({routeStatus:'birth',origin:s.id,careerClass:'ordinary'})+'#chortArchiveReference')+'">등록 코르트 대안 비교</a></li>').join('');
 }
 function renderTable(d){
   const query=$('#filter').value.trim().toLocaleLowerCase('ko');

@@ -123,6 +123,7 @@ async function init(){
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
   $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
+  $('chortArchiveReference').dataset.chortArchiveStatus='rejected';$('chortArchiveReference').querySelector('[data-chort-archive-content]').textContent='출생 원본 검증 실패: 코르트 등록 경로 표시 차단';
   $('originScoreReference').dataset.originScoreStatus='rejected';$('originScoreReference').querySelector('[data-origin-score-content]').textContent='원본 지문 검증 실패: 출생·등록 수치 표시 차단';
   $('educationReference').dataset.educationReferenceStatus='rejected';$('educationReference').querySelector('[data-education-reference-content]').textContent='원본 지문 검증 실패: 교육 근거 표시 차단';
   $('historicalOriginReference').dataset.originReferenceStatus='rejected';$('historicalOriginReference').querySelector('[data-origin-reference-content]').textContent='원본 지문 검증 실패: 과거 등록 근거 표시 차단';
@@ -187,6 +188,16 @@ async function init(){
  historical.addEventListener('toggle',loadHistorical);
  if(location.hash==='#historicalBodyMaxima'||params.get('scope')==='reference'&&params.get('group')==='body')historical.open=true;
  void loadHistorical();
+ const chortReference=$('chortArchiveReference');
+ const loadChortReference=async()=>{
+  if(!chortReference.open||chortReference.dataset.chortArchiveStatus!=='idle')return;
+  chortReference.dataset.chortArchiveStatus='loading';
+  try{const m=await import('./chort-archive-reference.js?v=xpz-c-whole-candidate-54-10-chort-alternatives1');m.mountChortArchiveReference(chortReference,{modern,catalog,registry,archive,initialOrigin:params.get('origin'),initialCandidate:params.get('q'),openPruningEvidence});}
+  catch(error){chortReference.dataset.chortArchiveStatus='rejected';chortReference.querySelector('[data-chort-archive-content]').textContent='코르트 등록 원장 표시 중단: '+error.message;}
+ };
+ chortReference.addEventListener('toggle',loadChortReference);
+ if(location.hash==='#chortArchiveReference')chortReference.open=true;
+ void loadChortReference();
  const scoreReference=$('originScoreReference');
  const loadScoreReference=async()=>{
   if(!scoreReference.open||scoreReference.dataset.originScoreStatus!=='idle')return;

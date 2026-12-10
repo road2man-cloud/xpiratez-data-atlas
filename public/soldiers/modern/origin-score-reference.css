@@ -11,3 +11,12 @@
 #originScoreTable th,#originScoreTable td{display:table-cell;position:static;padding:6px 9px;background:#142238;border-right:1px solid #405573;border-bottom:1px solid #405573;min-width:65px;white-space:nowrap;text-align:right}
 #originScoreTable thead th{background:#223550}
 #originScoreTable tr>th:first-child{position:sticky;left:0;z-index:2;min-width:95px;max-width:125px;text-align:left;background:#223550}
+#chortArchiveReference,#chortArchiveReference [data-chort-archive-content],#chortArchiveReference [data-chort-archive-detail]{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#chortArchiveReference label{display:grid;gap:5px;margin:10px 0;min-width:0;max-width:100%}
+#chortArchiveReference select{box-sizing:border-box;min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+#chortArchiveReference .origin-score-scroll{max-width:100%;overflow:auto;border:1px solid #405573;border-radius:5px}
+#chortArchiveReference .origin-score-scroll table{min-width:100%;width:max-content;table-layout:auto}
+#chortArchiveReference .origin-score-scroll th,#chortArchiveReference .origin-score-scroll td{display:table-cell;position:static;padding:6px 9px;white-space:nowrap;text-align:right}
+#chortArchiveReference .origin-score-scroll th:first-child{text-align:left}
+#chortArchiveReference .origin-score-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#chortArchiveReference .origin-score-actions>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}

@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--chort-alternatives-only')){
+ const {checkChortAlternatives}=await import('./check-chort-alternatives-contract.mjs');
+ await checkChortAlternatives(browser,{base});
+  console.log('Focused historical Chort alternatives and scoped pruning navigation only; NOT full publication certification.');
  }else if(process.argv.includes('--poltergeist-route-only')){
  const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
  await checkPoltergeistRoute(browser,{base});
@@ -119,6 +123,8 @@ try{
  await checkChortPruningLink(browser,{base});
  const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
  await checkPoltergeistRoute(browser,{base});
+ const {checkChortAlternatives}=await import('./check-chort-alternatives-contract.mjs');
+ await checkChortAlternatives(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
@@ -159,63 +165,9 @@ try{
  // Inherited Nightshade conflict is verified by the mandatory education reader contract.
  // Current clone filters, archived depth/score/equal-vector alternatives and exact route navigation are checked by checkCloneRouteReference.
  // Direct acquisition, license sources, script conditions and actual sibling navigation are tested by checkAssaultAcquisition.
- await page.locator('#chortTarget [data-open-shared-candidate]').first().click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 별도 병종 경로'),null,{timeout:60000});
- const chortDetails=await page.locator('#originDetails').innerText();
- assert.equal(await page.locator('#originDetails [data-education-endgame]').count(),0,
-   'Independent Chort view must not link incompatible pre-Chort education candidates');
- assert(chortDetails.includes('코르트')&&chortDetails.includes('출생처 기본 비교에서 제외된 변신 증거'));
- const chortPruning=page.locator('#originDetails .origin-route-pruning');
- assert(Number(await chortPruning.getAttribute('data-pruning-proofs'))>=1,
-   'The independent Chort catalog must expose chronologically replayed training-omission evidence');
- await chortPruning.locator(':scope > summary').click();
- assert.equal(await chortPruning.locator('[data-dependency-proof]').count(),
-   Number(await chortPruning.getAttribute('data-pruning-proofs')),
-   'Each Chort training omission must include its own research and material audit');
- assert((await chortPruning.innerText()).includes('캠페인 재생 및 성장 상한 12종 일치'));
- assert.equal(await page.locator('#originDetails .shared-terminal-origin-note').count(),1);
- assert((await page.locator('#originDetails .detail-head + p').innerText()).includes('코르트'),
-   'Chort path remains fully viewable from its own separate Soldier unit');
- const chortAlternatives=page.locator('#originDetails [data-candidate]');
- assert(await chortAlternatives.count()>0);
- const chortIds=new Set(expectedReport.records.flatMap(r=>r.candidates.filter(c=>
-   c.finalSoldierType==='STR_SOLDIER_CHORT').map(c=>c.id)));
- const displayedIds=await chortAlternatives.evaluateAll(nodes=>nodes.map(x=>x.dataset.candidate));
- assert(displayedIds.every(id=>chortIds.has(id)),
-   'The separate Chort view must compare ONLY source-validated Chort terminal alternatives: '+
-     JSON.stringify(displayedIds.filter(id=>!chortIds.has(id)).slice(0,5)));
- await chortAlternatives.last().evaluate(el=>{el.closest('details').open=true});
- await chortAlternatives.last().click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 별도 병종 경로'),null,{timeout:60000});
- assert((await page.locator('#originDetails .detail-head + p').innerText()).includes('→ 코르트'),
-   'Switching Chort candidates must remain within the separate terminal record');
- await page.locator('#search').fill('manufacture:STR_THEBAN_ASSAULT_CLONE');
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 변신은 별도 병종으로 비교합니다'),null,{timeout:60000});
- assert(!(await page.locator('#originDetails .detail-head + p').innerText()).includes('→ 코르트'),
-   'A normal origin click must never inherit the special Chort terminal selection');
- console.log('PASS separate Chort body: original 2131-point route openable only from terminal unit, while source birth default is distinct and annotated');
+ // Independent Chort-only candidates, actual alternative navigation, ordinary scope and proof groups are mandatory in checkChortAlternatives; existing source and scoped pruning contracts remain mandatory.
  // Poltergeist exact archived 12-stat alternatives, difficulty and current replay: checkPoltergeistRoute; source-scoped omission and dependency costs: checkSoldierPruning.
- await page.locator('#search').fill('event:STR_MRSHAN_FIGHTER_EVENT');
- assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- assert.equal(await page.locator('#originDetails [data-iterative-proof]').count(),0,
-   'Chort-only dual omissions must never leak into the normal birth ranking');
- await page.locator('#chortTarget [data-open-shared-candidate][data-shared-origin="event:STR_MRSHAN_FIGHTER_EVENT"]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('코르트 별도 병종 경로'),null,{timeout:60000});
- const iterativeProofs=page.locator('#originDetails [data-iterative-proof]');
- assert.equal(await iterativeProofs.count(),4,
-   'Only the four separately replayed two-training omissions may be published');
- await page.locator('#originDetails .origin-route-pruning > summary').click();
- await iterativeProofs.first().locator('summary').click();
- assert((await iterativeProofs.first().innerText()).includes('2개 훈련을 함께 생략'));
- assert((await iterativeProofs.first().innerText()).includes('원래 시술 4 → 2단계'));
- await page.setViewportSize({width:390,height:844});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,
-   'Expanded double-pruning proof must not overflow mobile viewport');
- await page.setViewportSize({width:1440,height:950});
- console.log('PASS iterative second-training omission: 4 replayed double cuts for one origin, no third cut, 390px detail');
+ // Mrshan double-omission count, actual expanded proof and ordinary exclusion remain mandatory in checkSoldierPruning, checkChortPruningLink and checkChortAlternatives.
  // Equal-total/different-vector route navigation and mobile preservation are exercised using two real current-engine rows in the mandatory vector contract above.
  await page.locator('#search').fill('direct:STR_SOLDIER_DOLL');
  await page.locator('#originTable [data-open-origin]').click();
