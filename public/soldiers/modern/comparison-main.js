@@ -123,6 +123,7 @@ async function init(){
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
   $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
+  $('educationReference').dataset.educationReferenceStatus='rejected';$('educationReference').querySelector('[data-education-reference-content]').textContent='원본 지문 검증 실패: 교육 근거 표시 차단';
   $('historicalOriginReference').dataset.originReferenceStatus='rejected';$('historicalOriginReference').querySelector('[data-origin-reference-content]').textContent='원본 지문 검증 실패: 과거 등록 근거 표시 차단';
   $('historicalBodyMaxima').dataset.bodyReferenceStatus='rejected';$('historicalBodyMaxima').querySelector('[data-historical-body-content]').textContent='원본 지문 검증 실패: 과거 등록 수치 표시 차단';
   $('registeredResourceReader').dataset.resourceReaderStatus='rejected';$('registeredResourceReader').textContent='원본 지문 검증 실패: 등록 자원 원장 표시 차단';
@@ -160,6 +161,16 @@ async function init(){
  historical.addEventListener('toggle',loadHistorical);
  if(location.hash==='#historicalBodyMaxima'||params.get('scope')==='reference'&&params.get('group')==='body')historical.open=true;
  void loadHistorical();
+ const educationReference=$('educationReference');
+ const loadEducation=async()=>{
+  if(!educationReference.open||educationReference.dataset.educationReferenceStatus!=='idle')return;
+  educationReference.dataset.educationReferenceStatus='loading';
+  try{const m=await import('./education-reference.js?v=xpz-c-whole-candidate-54-10-education1');m.mountEducationReference(educationReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  catch(error){educationReference.dataset.educationReferenceStatus='rejected';educationReference.querySelector('[data-education-reference-content]').textContent='교육 근거 표시 중단: '+error.message;}
+ };
+ educationReference.addEventListener('toggle',loadEducation);
+ if(location.hash==='#educationReference')educationReference.open=true;
+ void loadEducation();
  const originReference=$('historicalOriginReference');
  const loadOriginReference=async()=>{
   if(!originReference.open||originReference.dataset.originReferenceStatus!=='idle')return;
