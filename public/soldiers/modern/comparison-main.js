@@ -123,6 +123,7 @@ async function init(){
   $('catalogStatus').textContent='원본 검증 실패 · 표시 중단: '+sourceErrors.join(' / ');
   $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
   $('routePruningEvidence').dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';
+  $('registeredResourceReader').dataset.resourceReaderStatus='rejected';$('registeredResourceReader').textContent='원본 지문 검증 실패: 등록 자원 원장 표시 차단';
   return;
  }
  $('originMaxima').dataset.archiveCandidateCount=String(archive.archiveCandidateCount);
@@ -145,6 +146,20 @@ async function init(){
   const loadProof=async()=>{if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return;proofPanel.dataset.pruningStatus='loading';try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}};
   proofPanel.addEventListener('toggle',loadProof);void loadProof();
  }else{proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';}
+ // Historical registry resource comparison is intentionally independent of
+ // current chronological table projections; it opens only on demand.
+ const resourcePanel=$('integratedCaps'),resourceReader=$('registeredResourceReader');
+ resourceReader.dataset.sourceMetadataSha256=modern.meta.source.metadataSha256;
+ const loadResourceReference=async()=>{
+  if(!resourcePanel.open||resourceReader.dataset.resourceReaderStatus!=='idle')return;
+  resourceReader.dataset.resourceReaderStatus='loading';
+  resourceReader.textContent='등록 자원 원장 연결 중…';
+  try{await import('../../branch-soldier-results.js?v=xpz-c-whole-candidate-54-10-resource1');}
+  catch(error){resourceReader.dataset.resourceReaderStatus='rejected';resourceReader.textContent='등록 자원 원장 연결 실패: '+error.message;}
+ };
+ resourcePanel.addEventListener('toggle',loadResourceReference);
+ if(location.hash==='#integratedCaps'||params.has('route')||params.has('exactLabel'))resourcePanel.open=true;
+ void loadResourceReference();
  $('search').addEventListener('input',()=>table.searchChanged());
  for(const [id,dir] of [['scrollStatsLeft',-1],['scrollStatsRight',1]])$(id).onclick=()=>$('originTableScroll').scrollBy({left:260*dir,behavior:'smooth'});
  }catch(e){$('originMaxima').dataset.validation='error';$('catalogStatus').textContent='비교표 연결 실패: '+e.message;console.error(e);}

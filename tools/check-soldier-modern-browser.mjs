@@ -13,6 +13,12 @@ try{
   const {checkSoldierSourceIntegrity}=await import('./check-soldier-source-integrity.mjs');
   await checkSoldierSourceIntegrity(browser,{base,part:process.argv.find(x=>x.startsWith('--source-part='))?.split('=')[1]||'all'});
   console.log('Focused current source integrity contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--vector-resource-only')){
+  const part=process.argv.find(x=>x.startsWith('--vector-resource-part='))?.split('=')[1]||'all';
+  assert(['all','vector','resource'].includes(part));
+  if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
+  if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
+  console.log('Focused vector/resource contract only; NOT full publication certification.');
  }else if(process.argv.includes('--comparison-only')){
   const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
   const part=process.argv.find(x=>x.startsWith('--comparison-part='))?.split('=')[1]||'all';
@@ -21,6 +27,10 @@ try{
  }else{
  const {checkSoldierSourceIntegrity}=await import("./check-soldier-source-integrity.mjs");
  await checkSoldierSourceIntegrity(browser,{base});
+ const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');
+ const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);
+ const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');
+ await checkResourceReference(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  await page.goto(url(''),{waitUntil:'domcontentloaded'});
@@ -67,39 +77,7 @@ try{
  assert(await integratedRows.count()>=2);
  const damselRow=page.locator('#originTable tr[data-origin-id="manufacture:STR_DAMSEL_RECRUITMENT"]');
  assert(Number(await damselRow.locator('[data-integrated-max-depth]').getAttribute('data-integrated-max-depth'))>=5);
- await page.locator('#bsMinDepth').selectOption('5');
- await page.locator('#bsRouteOrder').selectOption('long');
- assert.notEqual(await page.locator('#bsRoute').inputValue(),'maxima');
- assert((await page.locator('#bsRouteCount').innerText()).includes('5회 이상'));
- await page.locator('#bsMinDepth').selectOption('0');
- await page.locator('#bsTargetPanel > summary').click();
- await page.locator('#bsMaxFees').fill('25000');
- await page.locator('#bsItem1').selectOption('STR_MUTANT_FISH');
- await page.locator('#bsItemLimit1').fill('5');
- await page.locator('#bsItem2').selectOption('STR_LEEK');
- await page.locator('#bsItemLimit2').fill('5');
- await page.locator('#bsApplyTargets').click();
- await page.locator('#bsRouteOrder').selectOption('fees');
- assert.notEqual(await page.locator('#bsRoute').inputValue(),'maxima');
- assert(await page.locator('#bsMatchedResources tbody tr').count()>0);
- assert.equal(await page.locator('#bsBudgetCheckpoints tbody tr').count(),10);
- assert((await page.locator('.bs-resource-summary').innerText()).includes('직접 지출'));
- await page.locator('#bsParetoAxes').selectOption('health');
- await page.locator('#bsParetoMode').selectOption('fees');
- assert((await page.locator('#bsParetoStatus').innerText()).includes('비지배'));
- assert.notEqual(await page.locator('#bsRoute').inputValue(),'maxima');
- assert((await page.locator('#bsRouteCount').innerText()).includes('비지배 필터 표시'));
- await page.locator('#bsClearTargets').click();
- assert.equal(await page.locator('#bsParetoMode').inputValue(),'off');
- if((await page.locator('#bsStatFeeCoverage').innerText()).includes('신규')){
-  await page.locator('#bsStatFeeOnly').check();
-  assert.notEqual(await page.locator('#bsRoute').inputValue(),'maxima');
-  assert((await page.locator('#bsRoute option:checked').innerText()).includes('5단계 비용 전선'));
-  await page.locator('#bsClearTargets').click();
-  assert.equal(await page.locator('#bsStatFeeOnly').isChecked(),false);
- }
- await page.locator('#bsTargetPanel > summary').click();
- await page.locator('#bsRouteOrder').selectOption('evidence');
+ // Resource depth, direct-fee/material limits, budget checkpoints and Pareto controls are now exercised in the mandatory lazy resource-reference contract above.
  const dependencyAudit=await (await page.request.get(url('data/soldier-route-dependency-audit.json'))).json();
  assert.equal(dependencyAudit.kind,'soldier-route-dependency-pruning-v1');
  const iterativeAudit=await (await page.request.get(url('data/soldier-route-iterative-audit.json'))).json();
@@ -396,27 +374,7 @@ try{
    'Expanded double-pruning proof must not overflow mobile viewport');
  await page.setViewportSize({width:1440,height:950});
  console.log('PASS iterative second-training omission: 4 replayed double cuts for one origin, no third cut, 390px detail');
- await page.locator('#search').fill('manufacture:STR_APOSTATE_OF_APOCALYPSE_RECRUITMENT');
- assert((await page.locator('#originTable .origin-route-tie').innerText()).includes('능력치·병종 다름 1'));
- await page.locator('#originTable [data-open-origin]').click();
- await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('등록 능력치 원장 재생 완료'),null,{timeout:60000});
- const mixedVector=page.locator('#originDetails .origin-route-efficiency');
- assert.equal(await mixedVector.getAttribute('data-different-vector'),'1');
- await mixedVector.locator(':scope > summary').click();
- assert((await mixedVector.textContent()).includes('동등한 육성 결과로 합치지 않았습니다'));
- const tradeoff=page.locator('#originDetails [data-same-total-different-vector]');
- assert.equal(await tradeoff.count(),1,'Different 12-stat vectors at equal sum must be shown separately');
- assert(Number(await tradeoff.getAttribute('data-same-total-different-vector'))>=1);
- assert((await tradeoff.textContent()).includes('능력치')&&await tradeoff.locator('button[data-candidate]').count()>0,
-   'Stat allocation tradeoff must link to its original candidate witness');
- await tradeoff.locator(':scope > summary').click();
- assert((await tradeoff.innerText()).includes('동등한 육성 결과로 합치지 않았습니다'),
-   'Expanded stat-tradeoff disclaimer must be visible');
- await page.setViewportSize({width:390,height:844});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,
-   'Detailed stat-tradeoff alternatives must not create mobile horizontal overflow');
- await page.setViewportSize({width:1440,height:950});
- console.log('PASS same-score different body/stat tradeoffs stay distinct and navigable on mobile');
+ // Equal-total/different-vector route navigation and mobile preservation are exercised using two real current-engine rows in the mandatory vector contract above.
  await page.locator('#search').fill('direct:STR_SOLDIER_DOLL');
  await page.locator('#originTable [data-open-origin]').click();
  await page.waitForFunction(()=>document.querySelector('#originDetails .detail-head h2')?.textContent.includes('영혼 인형'),null,{timeout:60000});

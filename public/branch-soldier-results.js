@@ -707,6 +707,6 @@ if(ROOT){
   loadCareerRows(modern,db,{includeWitnesses:true}).then(result=>{careerState=result;indexed=indexCareerBranches(result.rows);draw()}).catch(e=>{careerState={rows:[],errors:[e.message]};draw()});
  }
  async function load(){return loadBranchSoldierResults();}
- const init=async()=>{db=await load();if(db.schemaVersion!==1)throw Error("데이터 형식 불일치");if(ROOT.dataset.branchSoldierResults==="soldier")mountSoldier();else{modern=await loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href);mountBranch();}};
- init().catch(e=>{ROOT.textContent="통합 연구 결과를 불러오지 못했습니다: "+e.message;});
+ const init=async()=>{db=await load();if(db.schemaVersion!==1)throw Error("데이터 형식 불일치");if(ROOT.dataset.branchSoldierResults==="soldier"){if(ROOT.dataset.sourceMetadataSha256&&db.sourceMetadataSha256!==ROOT.dataset.sourceMetadataSha256)throw Error("등록 자원 원장 출처 불일치");mountSoldier();ROOT.dataset.resourceReaderStatus="loaded";}else{modern=await loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href);mountBranch();}};
+ init().catch(e=>{if(ROOT.dataset.branchSoldierResults==="soldier")ROOT.dataset.resourceReaderStatus="rejected";ROOT.textContent="통합 연구 결과를 불러오지 못했습니다: "+e.message;});
 }
