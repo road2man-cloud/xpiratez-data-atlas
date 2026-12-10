@@ -1,0 +1,30 @@
+[
+  {
+    "id": 48518230346,
+    "conclusion": "failure",
+    "headSha": "c3059fb3bc52c3f2b3c2d318246c8ecce93c2d6c",
+    "name": "Large DB browser performance",
+    "status": "completed",
+    "lines": [
+      "benchmark\tUNKNOWN STEP\t2026-12-10T09:49:34.3141533Z > npm run check:no-legacy-rules && npm run check:core && npm run check:site && npm run check:public-gzip && npm run check:starting && npm run check:item-research && npm run check:item-usage && npm run check:editorials && npm run check:research-decisions && npm run check:manufacture && npm run check:events && npm run check:enemy-forces && npm run check:craft-weapons && npm run check:soldiers && npm run check:soldiers:modern && npm run check:trainings && npm run check:play-guide && npm run check:progression && npm run check:choices && npm run check:facilities && npm run check:facilities-frontend && npm run check:armors && npm run check:weapons && npm run check:standard && npm run check:db-runtime && npm run check:reference && npm run check:research-relations && npm run check:research:tech && npm run check:items:tech && npm run check:facilities:tech && npm run check:origin-candidates && npm run check:items:v2 && npm run check:tech:v2 && npm run check:manufacture:planner:v2",
+      "benchmark\tUNKNOWN STEP\t2026-12-10T09:58:54.0106264Z > xpiratez-data-atlas@1.0.0 check:items:v2",
+      "benchmark\tUNKNOWN STEP\t2026-12-10T09:58:54.0345072Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);",
+      "benchmark\tUNKNOWN STEP\t2026-12-10T09:58:54.0346177Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'js-yaml' imported from /home/runner/work/xpiratez-data-atlas/xpiratez-data-atlas/tools/build-v2-items.mjs",
+      "benchmark\tUNKNOWN STEP\t2026-12-10T09:58:54.0349770Z   code: 'ERR_MODULE_NOT_FOUND'"
+    ]
+  },
+  {
+    "id": 48614124263,
+    "conclusion": "failure",
+    "headSha": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "name": "Large DB browser performance",
+    "status": "completed",
+    "lines": [
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T18:18:57.8008186Z > npm run check:no-legacy-rules && npm run check:core && npm run check:site && npm run check:public-gzip && npm run check:starting && npm run check:item-research && npm run check:item-usage && npm run check:editorials && npm run check:research-decisions && npm run check:manufacture && npm run check:events && npm run check:enemy-forces && npm run check:craft-weapons && npm run check:soldiers && npm run check:soldiers:modern && npm run check:trainings && npm run check:play-guide && npm run check:progression && npm run check:choices && npm run check:facilities && npm run check:facilities-frontend && npm run check:armors && npm run check:weapons && npm run check:standard && npm run check:db-runtime && npm run check:reference && npm run check:research-relations && npm run check:research:tech && npm run check:items:tech && npm run check:facilities:tech && npm run check:origin-candidates && npm run check:items:v2 && npm run check:tech:v2 && npm run check:manufacture:planner:v2",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T18:31:13.3544730Z > xpiratez-data-atlas@1.0.0 check:items:v2",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T18:31:13.3834830Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T18:31:13.3836509Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'js-yaml' imported from /home/runner/work/xpiratez-data-atlas/xpiratez-data-atlas/tools/build-v2-items.mjs",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T18:31:13.3842466Z   code: 'ERR_MODULE_NOT_FOUND'"
+    ]
+  }
+]
