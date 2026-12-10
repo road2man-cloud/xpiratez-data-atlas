@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--scope-only')){
+  const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
+  await checkSoldierScope(browser,{base});
+  console.log('Focused current source admission and comparison scope only; NOT full publication certification.');
  }else if(process.argv.includes('--pruning-only')){
   const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
   await checkSoldierPruning(browser,{base,part:process.argv.find(x=>x.startsWith('--pruning-part='))?.split('=')[1]||'all'});
@@ -37,16 +41,11 @@ try{
  await checkResourceReference(browser,{base});
  const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
  await checkSoldierPruning(browser,{base});
+ const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
+ await checkSoldierScope(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
- await page.goto(url(''),{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('a.card[href="./soldiers/"]').count(),1);
- assert.equal(await page.locator('a[href="./trainings/"]').count(),0);
- await page.locator('a.card[href="./soldiers/"]').click();
- await page.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='validated',null,{timeout:60000});
- await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:60000});
- assert.match(await page.locator('#rowCount').innerText(),/0개 완결 조합/);
- assert.equal(await page.locator('#originTable tbody tr[data-route-key]').count(),0);
+ // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
  await page.goto(url('soldiers/modern/?scope=reference&group=body'));
  await page.waitForSelector('#rowCount[data-body-career-status="loaded"]',{timeout:60000});
  assert.equal(await page.locator('#originTable tbody tr[data-body-id]').count(),29);
