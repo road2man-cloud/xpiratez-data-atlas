@@ -1,0 +1,215 @@
+{
+  "schema": "XPZ_A_SHADOW_COMMUNICATOR_MAP_RECOVERY_V1",
+  "priorSha": "62a33a8c2cf68f87b3ccce6206fed4c9a3145f6fb01dafd319d0159aa37611c2",
+  "engine": {
+    "repo": "repos/MeridianOXC/OpenXcom",
+    "ref": "f0134ef8065799c7723953d64b565f7832bfd782",
+    "files": [
+      {
+        "path": "src/Mod/MapDataSet.cpp",
+        "blob": "d02fd01e4e3e2c78f8eae574939a9d810d6d02bf",
+        "sha256": "1fd2713de426549baf4a0042cfffb322ca9226a9a9dc3ecb3f854cbdd62ab18d",
+        "checks": [
+          "unsigned char Target_Type;",
+          "setSpecialType((int)mcd.Target_Type, (TilePart)mcd.Tile_Type)"
+        ]
+      },
+      {
+        "path": "src/Mod/MapData.h",
+        "blob": "cc5ca0cf89f7fc141776d26b3f03f0a96d58fc67",
+        "sha256": "8003fb920c41d36b34a2871252db9849a26296ae625f87aa0ca6a2baf9c6cd03",
+        "checks": [
+          "DEATH_TRAPS=200"
+        ]
+      },
+      {
+        "path": "src/Mod/RuleTerrain.cpp",
+        "blob": "928304530971babc10ad7f22b15d9e713bed89ac",
+        "sha256": "6ba1f39b5b209d3306b9ec31330d2d8f9597677bfc27edbfe0d7365627447a87",
+        "checks": [
+          "if (*id < mdf->getSize())",
+          "*id -= mdf->getSize();",
+          "return mdf->getObject(*id);"
+        ]
+      },
+      {
+        "path": "src/Battlescape/BattlescapeGenerator.cpp",
+        "blob": "1951ba749e09ae276ef76f1e3e93ce2fc25accf1",
+        "sha256": "9eb4f99363741d102b97f3de21534a6e68a46b2cb3e1c7106578f50f41f27b35",
+        "checks": [
+          "terrainObjectID = ((unsigned char)value[part])",
+          "unsigned int mapDataID = terrainObjectID",
+          "terrain->getMapData(&mapDataID, &mapDataSetID)",
+          "z += sizez - 1;"
+        ]
+      },
+      {
+        "path": "src/Battlescape/DebriefingState.cpp",
+        "blob": "0631f32eeb3383866a324de9c7628d34918fe8ff",
+        "sha256": "6a3e7f9033762137cea9244bfccbe5b6599c0ba90e35d73e910a602badc1f63d",
+        "checks": [
+          "rule->getSpecialType() > 1 && rule->getSpecialType() < DEATH_TRAPS",
+          "_recoveryStats[rule->getSpecialType()] = item",
+          "specialType != nonRecoverType",
+          "addStat(_recoveryStats[specialType]->name, 1, _recoveryStats[specialType]->value);"
+        ]
+      }
+    ],
+    "versionLimitation": "Upstream OXCE-plus source, not verified identical to installed custom binary"
+  },
+  "rawHashes": {
+    "main": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "planet": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "factions": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "mapscripts": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+  },
+  "item": {
+    "id": "STR_SHADOW_COMMUNICATOR",
+    "line": 61962,
+    "specialType": 102
+  },
+  "sets": [
+    {
+      "name": "BLANKS",
+      "count": 2,
+      "sha256": "e3a9aa26a2a354b1c80e083460b61be871a4d17c2e9d778320f9fd57a6a356f5",
+      "special102": []
+    },
+    {
+      "name": "WHITEBASES01",
+      "count": 87,
+      "sha256": "34b457e4102fd4f031a911e8221b1273af37cf1c62139c89d4ad3f03d70c79c9",
+      "special102": []
+    },
+    {
+      "name": "WHITEBASES02",
+      "count": 42,
+      "sha256": "dfe3139602b9e5cf30689f35a70228daad2ea1e8c6acfa82bd064fedd7ddc283",
+      "special102": []
+    },
+    {
+      "name": "WHITEBASES03",
+      "count": 37,
+      "sha256": "fe0195e9acb51632b1575d6e1d482115f28a42f8d43d0308a2ac1779790b0fa6",
+      "special102": []
+    },
+    {
+      "name": "WHITEBASES04",
+      "count": 43,
+      "sha256": "3c5a663c302771c9a867ca5492dbf2e2a1d3bdbeb2678b8b8f41608671f54c01",
+      "special102": [
+        20
+      ]
+    },
+    {
+      "name": "WHITEBASES05",
+      "count": 42,
+      "sha256": "aad64da1c356dac739dbe176287877b8494bd7a295323896d5a7dde8f533becd",
+      "special102": []
+    },
+    {
+      "name": "WHITEBITS",
+      "count": 39,
+      "sha256": "bf306ef095fcd8f43719a108a8a10acf711c724f421ab386b32d1cfe9a868c09",
+      "special102": []
+    }
+  ],
+  "tileKey": 188,
+  "hits": [
+    {
+      "name": "WHITEBASE_13.MAP",
+      "sha256": "2bbbcc3e7a97d21a03c97e59496e522dc672b1e9a128051e998b99a3c089779f",
+      "mapDimensions": [
+        10,
+        10,
+        2
+      ],
+      "tile": 33,
+      "part": 3,
+      "x": 3,
+      "y": 3,
+      "z": 1
+    }
+  ],
+  "padding": [
+    {
+      "name": "WHITEBASE_03.MAP",
+      "trailingBytes": 1
+    },
+    {
+      "name": "WHITEBASE_18.MAP",
+      "trailingBytes": 1
+    }
+  ],
+  "terrain": {
+    "line": 27672,
+    "id": "WHITEBASE_INFLIL1",
+    "group": 7,
+    "block": "WHITEBASE_13"
+  },
+  "selector": {
+    "line": 5138,
+    "command": [
+      "    - type: addBlock #shadow comms",
+      "      groups: 7"
+    ]
+  },
+  "deployment": {
+    "id": "- type: STR_LOC_SMUGGLER_BASE",
+    "line": 64585,
+    "startingCondition": "STR_STARCON_NOHELMET",
+    "objectiveType102": false
+  },
+  "mission": {
+    "line": 34894,
+    "id": "STR_LOC_SMUGGLER_BASE"
+  },
+  "scripts": [
+    {
+      "line": 33634,
+      "lines": [
+        "  - type: SmugglerHideout",
+        "    missionWeights:",
+        "      0:",
+        "        STR_LOC_SMUGGLER_BASE: 100",
+        "    regionWeights:",
+        "      0:",
+        "        REGION_SMUGGLER_BASE: 100",
+        "    researchTriggers:",
+        "      STR_TEC_006: true",
+        "      STR_TEC_007: false",
+        "    itemTriggers:",
+        "       STR_SMUGGLER_NEGOTIATOR: false",
+        "       STR_SMUGGLER_NEGOTIATOR_BROKEN: false",
+        "    useTable: false",
+        "    executionOdds: 40",
+        "    startDelay: 1000",
+        "    randomDelay: 40000",
+        ""
+      ]
+    },
+    {
+      "line": 33652,
+      "lines": [
+        "  - type: SmugglerHideoutLate",
+        "    missionWeights:",
+        "      0:",
+        "        STR_LOC_SMUGGLER_BASE: 100",
+        "    regionWeights:",
+        "      0:",
+        "        REGION_SMUGGLER_BASE: 100",
+        "    researchTriggers:",
+        "      STR_TEC_007: true",
+        "    useTable: false",
+        "    executionOdds: 15",
+        "    startDelay: 1000",
+        "    randomDelay: 40000",
+        ""
+      ]
+    }
+  ],
+  "quantity": 1,
+  "recoveryCondition": "Conditional non-aborted completed mission with surviving special tile, not explicit ground item; candidate map selection and engine version require validation",
+  "routeExtended": false,
+  "actualGameCertified": false
+}
