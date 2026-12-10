@@ -1,0 +1,77 @@
+{
+  "schema": "XPZ_C_REV54_CLONE_ROUTE_VERIFICATION_V1",
+  "candidate": "bfaf4582c50f7e33a1058b64e4dc43719d6ac849",
+  "tree": "17be9c8ca2967a600b574b211b06584869b01ba0",
+  "changed": {
+    "public/soldiers/modern/comparison-main.js": "048e89d40f2e19858727e7d7f7cea9b1c9fd8976",
+    "public/soldiers/modern/index.html": "9766edfb9599c2f767d84e739f2a36f725deccc0",
+    "public/soldiers/modern/origin-score-reference.js": "66cade93811887ba212bf5c28f290733f7d2f845",
+    "tools/check-clone-route-reference-contract.mjs": "086b290b4cba363d9cfdb057e611340dc56b12e3",
+    "tools/check-soldier-modern-browser.mjs": "5f6d04a07c00468460cb3d2e7382fafda5de70a7"
+  },
+  "exactRequests": 218,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 103,
+  "verifiedAssets": 104,
+  "testFinishedAt": "2026-12-10T18:24:17.319Z",
+  "test": {
+    "ok": true,
+    "profile": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+    "archives": 116,
+    "ordinary": 90,
+    "chort": 26,
+    "chortMax": 2131,
+    "maxGrowth": 1254,
+    "maxCurrent": 1000,
+    "longest": 7,
+    "longestKey": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:bd5c9804440d1e3960e2",
+    "longestSteps": [
+      "STR_GLADIATOR_TRAINING",
+      "STR_CAPTAINS_11",
+      "STR_SIMPLETON_TRAINING",
+      "STR_PERSONAL_ATTENTION",
+      "STR_BASIC_FIREARMS_TRAINING",
+      "STR_GUN_KATA_TRAINING",
+      "STR_DREAMLINK_TRAINING"
+    ],
+    "peers": [
+      {
+        "id": "8c79255e8a3cea6e633b",
+        "depth": 2
+      },
+      {
+        "id": "d2822d225abd9ab677bc",
+        "depth": 2
+      }
+    ],
+    "differentVector": 0,
+    "defaultKey": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:8c79255e8a3cea6e633b",
+    "actualNavigation": true,
+    "liveReplayCertified": false,
+    "mobile": {
+      "viewport": 1440,
+      "page": 1440
+    },
+    "errors": []
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "acf48345506f3842897070908b41866ea7189445"
+  },
+  "activeAtPublication": [
+    {
+      "head_sha": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+      "id": 48614124263,
+      "name": "Large DB browser performance",
+      "status": "in_progress"
+    }
+  ],
+  "activePolicy": "PR 170 on previous evidence branch remains untouched; candidate branch has no open PR; evidence stored in separate no-PR pending ref; no cancellation or dispatch",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "initialPublishBlockedByOpenPR": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T18:27:05.366Z"
+}
