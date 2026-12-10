@@ -1,6 +1,6 @@
 import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-10';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-graph1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-pruning-link1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-10';
@@ -144,12 +144,37 @@ async function init(){
  if($('originMaxima').dataset.validation==='validated'){
   if(!mountTerminalCareerDetails({host:$('terminalResearchProgress'),modern,catalog,registry}))$('terminalResearchProgress').textContent='기존 상세 원장 자료 미연결';
  }else $('terminalResearchProgress').textContent='원본 지문 검증 실패: 상세 원장 표시 차단';
- const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});
- const proofPanel=$('routePruningEvidence');
+ const proofPanel=$('routePruningEvidence');let proofPromise=null,focusGeneration=0;
+ const loadProof=()=>{
+  if(proofPromise)return proofPromise;
+  if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return Promise.resolve();
+  proofPanel.dataset.pruningStatus='loading';
+  proofPromise=(async()=>{try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}})();
+  return proofPromise;
+ };
+ async function openPruningEvidence({origin,target,candidate=''}){
+  const profile=modern.profiles.find(p=>p.id===origin);
+  if(!profile||!['origin','chort'].includes(target))return;
+  const generation=++focusGeneration;proofPanel.open=true;await loadProof();if(generation!==focusGeneration||proofPanel.dataset.pruningStatus!=='validated')return;
+  const host=$('routePruningEvidenceContent'),groups=[...host.querySelectorAll('details[data-pruning-origin]')];
+  const selected=groups.find(g=>g.dataset.pruningOrigin===origin&&g.dataset.pruningTarget===target);
+  for(const g of groups)g.open=g===selected;
+  let count=0;
+  for(const li of host.querySelectorAll('[data-pruning-proof]')){
+   const match=!!selected&&selected.contains(li)&&(!candidate||li.dataset.sourceCandidate===candidate);
+   if(match){li.dataset.pruningMatch='true';count++;}else delete li.dataset.pruningMatch;
+  }
+  let focus=host.querySelector('[data-pruning-focus]');if(!focus){focus=document.createElement('p');focus.dataset.pruningFocus='true';focus.tabIndex=-1;host.prepend(focus);}
+  focus.dataset.origin=origin;focus.dataset.target=target;focus.dataset.candidate=candidate;focus.dataset.matches=String(count);
+  focus.textContent=(profile.sourceKoName||origin)+' · '+(target==='chort'?'코르트 별도 경로':'일반 출생 경로')+(candidate?' · 등록 후보 '+candidate:'')+' · '+(count?'해당 생략 근거 '+count+'건':'해당 범위에 등록 생략 근거 없음 (불가능 판정 아님)');
+  focus.focus({preventScroll:true});focus.scrollIntoView({block:'nearest'});
+ }
  if($('originMaxima').dataset.validation==='validated'&&archive.pruningSource){
-  const loadProof=async()=>{if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return;proofPanel.dataset.pruningStatus='loading';try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}};
-  proofPanel.addEventListener('toggle',loadProof);void loadProof();
+  proofPanel.addEventListener('toggle',loadProof);
+  if(location.hash==='#routePruningEvidence'){proofPanel.open=true;void openPruningEvidence({origin:params.get('pruningOrigin'),target:params.get('pruningTarget')});}
+  void loadProof();
  }else{proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='출생 원본 검증 실패: 근거 표시 차단';}
+ const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized,openPruningEvidence});
  // Historical body maxima use the same source-bound exploration cache as the live table,
  // but are explicitly not current replay projections. Load the reader only on demand.
  const historical=$('historicalBodyMaxima');

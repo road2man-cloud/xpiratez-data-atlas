@@ -19,6 +19,10 @@ try{
   if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
   if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
   console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--chort-pruning-link-only')){
+ const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
+ await checkChortPruningLink(browser,{base});
+  console.log('Focused source-bound Chort pruning navigation only; NOT full publication certification.');
  }else if(process.argv.includes('--acquisition-graph-only')){
  const {checkAcquisitionGraph}=await import('./check-acquisition-graph-contract.mjs');
  await checkAcquisitionGraph(browser,{base});
@@ -107,6 +111,8 @@ try{
  await checkCloneRouteReference(browser,{base});
  const {checkAcquisitionGraph}=await import('./check-acquisition-graph-contract.mjs');
  await checkAcquisitionGraph(browser,{base});
+ const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
+ await checkChortPruningLink(browser,{base});
  const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.

@@ -48,7 +48,7 @@ export async function checkChortReference(browser,{base,source,part='all',log=co
   assert.equal(tampered,1);
   async function navigate(){
   const proof=links.find(p=>p.origin==='manufacture:STR_THEBAN_ASSAULT_CLONE');
-  await page.locator('#witnessOrigins li[data-witness-origin="manufacture:STR_THEBAN_ASSAULT_CLONE"] a').click();
+  await page.locator('#witnessOrigins li[data-witness-origin="manufacture:STR_THEBAN_ASSAULT_CLONE"] a[data-chort-witness]').click();
   await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:90000});assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');
   assert.equal(await page.locator('#careerClass').inputValue(),'chort');assert.equal(await page.locator('#body').inputValue(),'STR_SOLDIER_CHORT');assert.equal(await page.locator('#origin').inputValue(),proof.origin);
   const row=page.locator('#originTable tbody tr[data-route-key="'+proof.key+'"]');assert.equal(await row.count(),1);assert.equal(await page.locator('#originTable tbody tr[data-route-key]').count(),1);

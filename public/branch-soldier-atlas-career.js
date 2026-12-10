@@ -19,7 +19,7 @@ import {overcapSource,overcapSuccessorSource,loadOvercapRows,loadOvercapSuccesso
 import {mountProfileResearchChronology,mountTrainingResearchChronology,mountAcquisitionTechViewer} from './soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-10';
 import {trainingDetailHtml} from './soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-10';
 const root=new URL('./',import.meta.url);
-export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null}){
+export function mountRouteTable({modern,catalog,registry,isActive,group=()=> 'routes',legacyRows=()=>[],initialErrors=[],normalized=null,loadNormalized=null,openPruningEvidence=null}){
 const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};
 const $=id=>id==='head'?document.querySelector('#originTable thead'):id==='results'?document.querySelector('#originTable tbody'):document.getElementById(aliases[id]||id);
 const params=new URLSearchParams(location.search);
@@ -304,6 +304,11 @@ async function replayVisible(list,f,generation){
  // Recompute counts and expose the next page of pending candidates for replay.
  if(refresh&&generation===viewGeneration)render(false);
 }
+function appendPruningEntry(host,r){
+ if(!openPruningEvidence||!r.origin||!(r.birthOnly||r.originWitness))return;
+ const b=el('button','등록 훈련 생략 근거','small');b.type='button';b.dataset.pruningEntry='';
+ b.onclick=()=>void openPruningEvidence({origin:r.origin,target:r.body==='STR_SOLDIER_CHORT'?'chort':'origin',candidate:r.originWitness?.id||''});host.append(b);
+}
 function displayRow(r,f){
  if(r.birthOnly)return renderRow(r,f);
  const status=canReplay(r)?statusFor(r):{kind:'unavailable'};
@@ -315,7 +320,7 @@ function displayRow(r,f){
  if(canReplay(r)){
   const btn=el('button',['pending','running'].includes(status.kind)?'시간순 재생 및 확인':status.kind==='repaired'?'복구된 시간순 경로':'중단 지점 및 재생된 경로');btn.type='button';btn.onclick=()=>showResearch(r);td.append(btn);
  }
- tr.append(td);return tr;
+ appendPruningEntry(td,r);tr.append(td);return tr;
 }
 ;
 function actionLabel(a){
@@ -500,7 +505,7 @@ function renderRow(r,f){
   case 'rank':if(r.rank!=null){td.textContent=String(r.rank);if(registry?.populationMissingOriginCareer?.routes?.[r.id]?.rankDefault){td.append(el('div','기본 계급 가정','small'));}filled=true}break;
   case 'medals':if(r.medals){const entries=Object.entries(r.medals);if(entries.length){for(const [id,level] of entries){const d=el('div');d.append(link(name(id)+' '+(Number.isInteger(level)?String(level+1)+'단계':'단계 미확인'),search('bonus',id)));td.append(d);}td.title='시술 조건 충족을 위해 가정한 훈장. 이 열의 보너스는 비교 능력치에 포함되지 않습니다.';}else td.textContent='—';filled=true}break;
   case 'status':td.textContent=r.replayProjection?(r.replayRepairCount?'복구 경로':'원본 순서 재생')+' · 재생 능력치 · 종결 미인증':r.complete?(r.globalOptimal?'원장상 전역 최고치 인증':r.modelComplete?'원장상 최종 후보 (조건부)':'원장상 완결 후보'):r.birthOnly?'출생 기준값':r.legacy?'기존 조건부 수치':r.missing?'미연결':r.production?'조건부 생산 기록 · 성장캡 미확정':r.successorEvidence?'후속 육성 · 종결 미인증':r.overcapEvidence?'성장캡 초과 육성 · 종결 미인증':r.researchTraitPair?.goals.length?'최종 연구 도달 · 후속 탐색':r.researchTraitPair?'최종 연구 계통·결합 후보':r.fixedModelOptimum?'고정 연구 상계 도달':r.conditionalScopeComplete?'조건부 종결':'조건부 탐색';td.append(chronologyBadge(r));if(registry?.populationMissingOriginCareer?.routes?.[r.id]?.flatRoll)td.append(el('div','난수 결과 가정','small'));filled=true;break;
-  case 'source':if(r.originWitness){const b=el('button','기존 출생 원장 · 시간순 재생','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);td.title=r.id;filled=true;break;}if(r.birthOnly){td.textContent='출생 프로필 원본';filled=true;break;}if(r.production){const b=el('button','생산 근거','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);filled=true;break;}if(r.legacy||r.birthOnly){td.append(link(r.birthOnly?'출생 원본':'기존 출생 원장',r.detailUrl));filled=true;}else if(source){td.append(link(source.label+' · 해당 경로',routeUrl(r)));td.title=r.id;filled=true}break;
+  case 'source':if(r.originWitness){const b=el('button','기존 출생 원장 · 시간순 재생','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);appendPruningEntry(td,r);td.title=r.id;filled=true;break;}if(r.birthOnly){td.textContent='출생 프로필 원본';appendPruningEntry(td,r);filled=true;break;}if(r.production){const b=el('button','생산 근거','small');b.type='button';b.onclick=()=>showResearch(r);td.append(b);filled=true;break;}if(r.legacy||r.birthOnly){td.append(link(r.birthOnly?'출생 원본':'기존 출생 원장',r.detailUrl));filled=true;}else if(source){td.append(link(source.label+' · 해당 경로',routeUrl(r)));td.title=r.id;filled=true}break;
   }
   if(!filled){td.textContent='—';td.classList.add('missing')}
   tr.append(td);
