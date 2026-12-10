@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const id='STR_OGRE_RECRUITMENT',pid='direct:STR_SOLDIER_OGRE';
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+export async function checkOgreRecruitment(browser,{base,log=console.log}={}){
+ const url=p=>new URL(p,base).href;
+ const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],methods=[],requests=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{methods.push(r.method());requests.push(r.url());});
+ try{
+  const [raw,modern,catalog]=await Promise.all(['data/research-v2-index.json','data/soldiers-modern-index.json','data/soldier-source-catalog.json'].map(async p=>{const r=await fetch(url(p));assert(r.ok);return r.json()}));
+  const row=raw.entries.find(r=>r.id===id),profile=modern.profiles.find(p=>p.id===pid);
+  assert(row&&profile);assert.equal(raw.meta.sourceVersion,'v.o2');assert.equal(modern.meta.mod.version,'v.o2');
+  assert.deepEqual(profile.requires,[id]);assert.deepEqual(profile.acquisitionRequiredItems,{});assert.deepEqual(profile.requiresBaseFunc,[]);assert.equal(profile.cost,75000);assert.equal(profile.sourceType,'direct');
+  assert.deepEqual(row.fields.dependencies,['STR_CAPTAINS_RANK_03','STR_NUNITY','STR_OGRE_RECRUITMENT_PREQ']);assert.equal(row.fields.cost,20);assert.equal(row.fields.points,50);
+  const finish=async loc=>{
+   await loc.waitFor({timeout:90000,state:'attached'});
+   await page.waitForFunction(el=>['conditional-replayed','unresolved'].includes(el.dataset.logicalResearchStatus),await loc.elementHandle(),{timeout:90000});
+   const status=await loc.getAttribute('data-logical-research-status');assert.equal(status,'conditional-replayed',await loc.textContent());
+   const ledger=loc.locator('details[data-canonical-chronology]');assert.equal(await ledger.count(),1);
+   const actions=await ledger.locator('ol.dialog-list > li').allTextContents();assert(actions.length>0);assert(actions.some(t=>t.includes(id)),'Target must be in completed route ledger');
+   const completion=await loc.locator('.research-completion-primary').textContent();
+   return {status,external:await loc.getAttribute('data-external-specimen-status'),acquisition:await loc.getAttribute('data-research-acquisition-status'),actions,completion};
+  };
+  await page.goto(url('research-v2/?id='+id),{waitUntil:'commit',timeout:90000});
+  await page.waitForSelector('#detail:not([hidden])',{timeout:90000});assert((await page.locator('#detail-meta').innerText()).includes(id));
+  const panel=page.locator('#researchRecruitmentEntries'),host=panel.locator('[data-recruitment-content]');
+  assert.equal(await panel.evaluate(el=>el.open),false);assert.equal(requests.filter(x=>new URL(x).pathname.endsWith('/research-v2-recruitment.js')).length,0);
+  await panel.locator(':scope > summary').click();
+  await page.waitForFunction(()=>document.querySelector('[data-recruitment-content]')?.dataset.recruitmentStatus==='loaded',null,{timeout:90000});
+  const matches=modern.profiles.filter(p=>p.requires?.includes(id));assert.equal(matches.length,1);
+  assert.equal(await host.getAttribute('data-profile-count'),'1');
+  const box=host.locator('[data-recruitment-profile="'+pid+'"]');
+  assert.equal(await box.getAttribute('data-recruitment-scope'),'single-research-gate');assert.equal(await box.getAttribute('data-recruitment-cost'),'75000');assert.equal(await box.getAttribute('data-soldier-type'),'STR_SOLDIER_OGRE');
+  const link=box.locator('a[data-recruitment-link]'),href=await link.evaluate(a=>a.href),u=new URL(href);
+  assert.equal(u.searchParams.get('origin'),pid);assert.equal(u.searchParams.get('routeStatus'),'birth');assert.equal(u.searchParams.get('careerClass'),'ordinary');
+  const negative=await page.evaluate(async()=>{const url=performance.getEntriesByType('resource').map(x=>x.name).find(x=>new URL(x).pathname.endsWith('/research-v2-recruitment.js'));const {mountResearchRecruitmentEntries}=await import(url);const h=document.createElement('div');const ok=mountResearchRecruitmentEntries(h,{row:{id:'A'},meta:{schema:'xpiratez-v2-mod-research/v1',sourceVersion:'v.o2',sourceFiles:[{path:'metadata.yml',sha256:'wrong'}]},modern:{meta:{mod:{version:'v.o2'},source:{metadataSha256:'different'}}},catalog:{}});return {ok,status:h.dataset.recruitmentStatus,links:h.querySelectorAll('a').length};});
+  assert.deepEqual(negative,{ok:false,status:'rejected',links:0});
+  const research=await finish(page.locator('#detail-links [aria-label="공통 시간순 연구경로"] [data-logical-research-status]'));
+  assert.equal(requests.filter(x=>new URL(x).pathname.endsWith('/research-v2-recruitment.js')).length,1);
+  await link.click({noWaitAfter:true,timeout:30000});await page.waitForURL(u=>u.searchParams.get('origin')===pid,{waitUntil:'commit',timeout:90000});
+  await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:90000});assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');
+  const birthRow=page.locator('#originTable tbody tr[data-career-status="birth"]');
+  assert.equal(await birthRow.count(),1);assert.equal(await birthRow.getAttribute('data-origin-id'),pid);assert.equal(await birthRow.getAttribute('data-body-id'),'STR_SOLDIER_OGRE');
+  await birthRow.getByRole('button',{name:'출생 조건 시간순 경로',exact:true}).click({timeout:30000});
+  const output=page.locator('#routeResearchContent [data-birth-research-chronology="gates"] [data-logical-research-status]');
+  const birth=await finish(output);
+  const milestone=output.locator('[data-research-milestones] li[data-milestone-status="ready"]');assert.equal(await milestone.count(),1);
+  const milestoneText=await milestone.innerText();assert(milestoneText.includes('요구 연구 충족')||milestoneText.includes('조건부 충족'));
+  await page.locator('#routeResearchClose').click();
+  const acquisition=birthRow.locator('details').filter({has:page.locator('button').filter({hasText:'모집 조건 시간순 경로'})});
+  assert.equal(await acquisition.count(),1);
+  await acquisition.locator(':scope > summary').click();
+  const recruitButton=acquisition.getByRole('button',{name:'모집 조건 시간순 경로',exact:true});
+  assert((await recruitButton.locator('..').innerText()).includes('75,000'));
+  await recruitButton.click({timeout:30000});
+  const recruit=await finish(output);
+  assert.deepEqual(birth,recruit,'Both actual birth and acquisition entry points must render identical completion and action ledgers');
+  assert.deepEqual(research,birth,'Research and singleton birth-gate chronology must be identical');
+  await page.locator('#routeResearchClose').click();
+  assert.deepEqual(errors,[]);assert(methods.every(x=>x==='GET'));
+  const out={ok:true,profile:pid,research:id,cost:profile.cost,researchCost:row.fields.cost,dependencies:row.fields.dependencies,metadata:modern.meta.source.metadataSha256,entryPoints:3,actions:research.actions.length,actionHash:digest(research.actions),completionHash:digest(research.completion),status:research.status,external:research.external,acquisition:research.acquisition,milestone:milestoneText,negative,errors};
+  log('OGRE_RECRUITMENT '+JSON.stringify(out));return out;
+ }finally{await page.close()}
+}
