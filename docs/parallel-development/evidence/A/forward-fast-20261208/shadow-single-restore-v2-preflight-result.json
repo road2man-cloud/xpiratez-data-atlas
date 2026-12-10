@@ -1,0 +1,46 @@
+{
+  "schema": "XPZ_A_SHADOW_SINGLE_RESTORE_V2_PREFLIGHT",
+  "inputSha": "aa51664f8da2bca0a533baa56db0500378d73f2f2233da544e6bb62ac8e1ba3d",
+  "priorDiagnosticSha": "8521971a2739d86c88fef9ff2752a4da8d5a4e4a71f9ac84cd8b7cf179681c95",
+  "generatedSha": "66289ebf1d6089817df9d4a1bdcf0ee8a417009445faeffd4fc71efe318664ce",
+  "removedDiagnosticLine": 528,
+  "initializationLine": 623,
+  "remainingDeferredReferences": [
+    {
+      "line": 533,
+      "kind": "function"
+    },
+    {
+      "line": 535,
+      "kind": "arrow"
+    },
+    {
+      "line": 538,
+      "kind": "function"
+    },
+    {
+      "line": 539,
+      "kind": "function"
+    },
+    {
+      "line": 544,
+      "kind": "arrow"
+    },
+    {
+      "line": 545,
+      "kind": "arrow"
+    },
+    {
+      "line": 552,
+      "kind": "arrow"
+    },
+    {
+      "line": 554,
+      "kind": "function"
+    }
+  ],
+  "restoreCount": 3,
+  "compilePassed": true,
+  "plasmaExcluded": true,
+  "campaignExecuted": false
+}

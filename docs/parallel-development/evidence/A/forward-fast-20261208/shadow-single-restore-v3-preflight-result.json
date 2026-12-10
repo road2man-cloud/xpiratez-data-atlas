@@ -1,0 +1,21 @@
+{
+  "schema": "XPZ_A_SHADOW_SINGLE_RESTORE_V3_PREFLIGHT",
+  "generatedSha": "ca8afe4126dee9019cf82d2f5ca7f7d098a359eb8aad8489c5e9ab301aba5443",
+  "removedLines": [
+    587,
+    588
+  ],
+  "deferredReferences": [
+    531,
+    533,
+    535,
+    538,
+    539,
+    544,
+    545,
+    552,
+    554
+  ],
+  "compilePassed": true,
+  "campaignExecuted": false
+}

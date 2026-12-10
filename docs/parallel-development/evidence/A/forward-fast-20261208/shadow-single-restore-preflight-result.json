@@ -1,0 +1,60 @@
+{
+  "schema": "XPZ_A_SHADOW_SINGLE_RESTORE_PREFLIGHT_V1",
+  "inputSha": "aa51664f8da2bca0a533baa56db0500378d73f2f2233da544e6bb62ac8e1ba3d",
+  "generatedSha": "25fcf2acdc6bcdf6577e8e053c9a45261172361214705708fc9d8ebe12c8df56",
+  "initializationLine": 623,
+  "refs": [
+    {
+      "line": 528,
+      "source": "console.log('SUPPLY '+JSON.stringify({captain:['STR_CAPTAIN_RED','STR_CAPTAIN_JACKSORE','STR_CAPTAIN_YESRED_NOGREEN','STR_CAPTAIN_PURE_UP','STR_CAPTAIN_GOLD','STR_CAPTAIN_GREEN','STR_CAPTAIN_GRAY'].map(id=>[id,active(q.current(),id)]),corpse:pSpawn.itemSupply.STR_CYBERDISC_CORPSE,lootStock:Object.entries(q.current().items).filter(([k,v])=>k.includes('LOOTBOX_SCAVENGING')&&v>0),ang12:active(q.current(),'STR_ANG_012')}));"
+    },
+    {
+      "line": 533,
+      "source": "function plan(id){if(active(q.current(),id)||q.current().disabled.has(id))return;const mark=q.actionCount(),h=digest(q.current());const r=planner.produceLogicalResearchRoute(id,pSpawn,{newSession:()=>q,trustedForwardSession:true,requireAcquiredSpecimens:true,maxExternalUnits:0,preferMapLootEvidence:true,maxAttempts:240,maxVisits:1200,maxDepth:22,maxMethods:16,maxDependencyOrders:2,maxChoiceRetries:1,deadlineMs:Date.now()+7000,retainChoicePoints:true,preferOpen:protectedIds,preserveStockResearch:protectedIds,completionIssue:trial=>issue(trial,mark)});const ok=r.kind==='conditional-replayed'&&active(q.current(),id)&&!issue(q,mark);if(!ok){while(q.actionCount()>mark)q.undo();assert.equal(digest(q.current()),h);}probes.push({id,ok,kind:r.kind,reason:r.reason??null,added:q.actionCount()-mark});console.log('PROBE '+JSON.stringify(probes.at(-1)));}"
+    },
+    {
+      "line": 535,
+      "source": "const status=()=>ids.map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:q.current().items[id]||0,missing:(rules[id]?.dependencies??[]).filter(k=>!active(q.current(),k))}));"
+    },
+    {
+      "line": 538,
+      "source": "function apply(step,tag){const n=q.actionCount(),h=digest(q.current()),r=q.append(step);let ok=r.ok;if(ok&&q.current().pendingFree){const t=q.current().pendingFree;ok=false;for(const id of t.choices){const nn=q.actionCount(),f=q.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:t.choices.length>1});if(f.ok&&safe(q.current())){ok=true;break;}while(q.actionCount()>nn)q.undo();}}if(ok&&!safe(q.current()))ok=false;if(!ok){while(q.actionCount()>n)q.undo();assert.equal(digest(q.current()),h);}probes.push({tag,ok,reason:r.reason??null,added:q.actionCount()-n});console.log('DIRECT '+JSON.stringify(probes.at(-1)));return ok;}"
+    },
+    {
+      "line": 539,
+      "source": "function claim(id,src){if(active(q.current(),id)||q.current().items[id]>0)return;const p=src.missionPaths[0];if(!p.researchPositive.every(x=>active(q.current(),x))||p.researchNegative.some(x=>active(q.current(),x)))return;const m=Math.max(51,q.current().month);if(m>q.current().month&&!apply({type:'advanceMonth',month:m},'month:'+m))return;const e={item:id,terrain:src.terrain,block:src.block,deployment:p.deployment,mission:p.mission,script:p.script,month:m};apply({type:'externalInputs',items:{[id]:1},assumption:true,mapLootEvidence:e},'claim:'+id);}"
+    },
+    {
+      "line": 544,
+      "source": "const stock=id=>q.current().items[id]||0;"
+    },
+    {
+      "line": 545,
+      "source": "const audit=()=>auditIds.map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:stock(id),rule:pSpawn.researchRules[id]}));"
+    },
+    {
+      "line": 552,
+      "source": "const eligible=r=>(r.requires??[]).every(id=>active(q.current(),id))&&(r.requiresBaseFunc??[]).every(id=>q.current().baseFunctions.has(id))&&q.current().funds>=(r.cost??0);"
+    },
+    {
+      "line": 554,
+      "source": "function redeem(id,cost){if(active(q.current(),id))return;if(!active(q.current(),id+'_PREQ'))plan(id+'_PREQ');if(!active(q.current(),id+'_PREQ'))return;needCredit(cost);if(!stock(id)&&stock(creditId)>=cost)apply({type:'manufacture',item:id,recipe:id,count:1},'redeem:'+id);if(stock(id))apply({type:'research',id},'research:'+id);}"
+    }
+  ],
+  "restores": [
+    {
+      "line": 126,
+      "source": "const s=fast.restoreForwardSession(residence,a.route),rules=residence.researchRules,index=fast.makeForwardIndex(residence);"
+    },
+    {
+      "line": 623,
+      "source": "let q=engine.restoreForwardSession(pSpawn,{...a.route,steps:[...a.route.steps,...idxCheckpoint.route]});assert.equal(q.actionCount(),3299);assert.equal(q.current().researched.size,2330);assert.equal(digest(q.current()),idxCheckpoint.summary.finalWorldDigest);"
+    },
+    {
+      "line": 656,
+      "source": "const verify=engine.restoreForwardSession(pSpawn,{...a.route,steps:route});assert.equal(digest(verify.current()),digest(final));report.independentReplay=true;writeFileSync(new URL('forward-main-shadow-tile-single-result.json',\"file:///D:/workspace/xpz-a-forward-fast-20261208/test-forward-main-ang010-receipt.mjs\"),JSON.stringify(report,null,2)+'\\n',{flag:'wx'});console.log('RESULT '+JSON.stringify({summary,probes,after:status(),independentReplay:true}));"
+    }
+  ],
+  "generatedLines": 661,
+  "campaignExecuted": false
+}

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {registerHooks} from 'node:module';
+import {Script} from 'node:vm';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const target=new URL('test-forward-main-shadow-tile-single-restore.mjs',import.meta.url);
+const b=readFileSync(target),inputSha=sha(b);
+globalThis.__xpzPreflight=function(t){
+ const lines=t.split('\n'),init=lines.findIndex(x=>x.startsWith('let q=engine.restoreForwardSession')&&x.includes('idxCheckpoint.route'));
+ assert(init>0);
+ const refs=lines.slice(0,init).flatMap((line,i)=>/\bq\.(current|actionCount|append|exportRoute)\(/.test(line)?[{line:i+1,source:line}]:[]);
+ const restores=lines.flatMap((line,i)=>/\brestoreForwardSession\(/.test(line)?[{line:i+1,source:line}]:[]);
+ const result={schema:'XPZ_A_SHADOW_SINGLE_RESTORE_PREFLIGHT_V1',inputSha,generatedSha:sha(Buffer.from(t)),initializationLine:init+1,refs,restores,generatedLines:lines.length,campaignExecuted:false};
+ writeFileSync(new URL('shadow-single-restore-preflight-result.json',import.meta.url),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+ console.log(JSON.stringify(result));
+ process.exit(0);
+};
+registerHooks({load(url,ctx,next){const r=next(url,ctx);if(url!==target.href)return r;const s=typeof r.source==='string'?r.source:Buffer.from(r.source).toString('utf8');const needle=' return t;';assert.equal(s.split(needle).length,2);return {...r,source:s.replace(needle,' return globalThis.__xpzPreflight(t);')};}});
+await import(target.href);
+throw Error('preflight interception missing');
