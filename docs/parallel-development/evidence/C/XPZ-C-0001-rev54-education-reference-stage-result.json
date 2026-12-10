@@ -1,0 +1,26 @@
+{
+  "schema": "XPZ_C_REV54_EDUCATION_REFERENCE_STAGE_V1",
+  "old": "09dfb1ffbe938e6f7144b296f00637aa46cdec39",
+  "candidate": "730c255b772ea475f7198d810f8c8ad5cee875fa",
+  "tree": "1d46a7b761779391d2aaa7f365fea832ef5d923b",
+  "changes": {
+    "public/soldiers/modern/index.html": "3f52b522c01c9cbe35c1b9b5e4fd8b521a1fd894",
+    "public/soldiers/modern/comparison-main.js": "0cfb3aae4c480bb5af0007b64e57afadff3a154d",
+    "tools/check-soldier-modern-browser.mjs": "27cf19953bab89b0285c45684c1c3c8114d4ec23",
+    "public/soldiers/modern/education-reference.js": "18ae97e92709726b7ee9ce6af2a6c2a44de8465d",
+    "public/soldiers/modern/education-reference.css": "012f0a3078d73e57064439193051d2abb1c19695",
+    "tools/check-soldier-education-reference-contract.mjs": "906518d2ff395cc6f99f9779b09520d4f56fe94c",
+    "tools/check-soldier-education-source-contract.mjs": "f091cebf4b41fcf974156b8bfbe77d9c23d38acb"
+  },
+  "syntaxPassed": true,
+  "sourcePassed": false,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "c3dedd51c69c50965db938fbe3ef98821f995ef3",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "09dfb1ffbe938e6f7144b296f00637aa46cdec39"
+  }
+}
