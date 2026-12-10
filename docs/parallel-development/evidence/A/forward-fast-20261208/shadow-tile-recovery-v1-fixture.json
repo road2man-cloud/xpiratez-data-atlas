@@ -1,0 +1,150 @@
+{
+  "schema": "XPZ_A_SHADOW_SPECIAL_TILE_VALIDATOR_V1",
+  "proofSha": "5073c57eeeab890abf747147049da83f548ca09611c209ba93bd7d3c55d8a06e",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "originalSha": "385b66518f209c73aad2bf2561bd487a3e4ca86e93991a22512c2be8bd8eeeb6",
+  "patchedSha": "60fd23977263d8c5145dbe154e5cb3e136d8154c11fda5c4e4baa7627dcb4d4f",
+  "checks": {
+    "lateGate": true,
+    "earlyGate": true,
+    "noResearch": true,
+    "earlyClosed": true,
+    "negotiatorBlocks": true,
+    "brokenNegotiatorBlocks": true,
+    "wrongTile": true,
+    "wrongProof": true,
+    "wrongBlock": true,
+    "wrongMonth": true,
+    "wrongQuantity": true,
+    "wrongPlacement": true,
+    "fundsRejected": true,
+    "functionRejected": true,
+    "boundedAcrossScriptsMonths": true,
+    "modifiedSourceRejected": true,
+    "noOtherItemInjection": true
+  },
+  "source": {
+    "placement": "specialTileRecovery",
+    "count": 1,
+    "oncePerCampaign": true,
+    "terrain": "WHITEBASE_INFLIL1",
+    "block": "WHITEBASE_13",
+    "mapScript": "WHITEBASE_INFLIL1",
+    "deployment": "STR_LOC_SMUGGLER_BASE",
+    "specialType": 102,
+    "tileKey": 188,
+    "proofSha": "5073c57eeeab890abf747147049da83f548ca09611c209ba93bd7d3c55d8a06e",
+    "missionPaths": [
+      {
+        "deployment": "STR_LOC_SMUGGLER_BASE",
+        "mission": "STR_LOC_SMUGGLER_BASE",
+        "firstMonth": 0,
+        "lastMonth": -1,
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "raceWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "itemPositive": [],
+        "script": "SmugglerHideout",
+        "executionOdds": 40,
+        "researchPositive": [
+          "STR_TEC_006"
+        ],
+        "researchNegative": [
+          "STR_TEC_007"
+        ],
+        "itemNegative": [
+          "STR_SMUGGLER_NEGOTIATOR",
+          "STR_SMUGGLER_NEGOTIATOR_BROKEN"
+        ]
+      },
+      {
+        "deployment": "STR_LOC_SMUGGLER_BASE",
+        "mission": "STR_LOC_SMUGGLER_BASE",
+        "firstMonth": 0,
+        "lastMonth": -1,
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "raceWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "itemPositive": [],
+        "script": "SmugglerHideoutLate",
+        "executionOdds": 15,
+        "researchPositive": [
+          "STR_TEC_007"
+        ],
+        "researchNegative": [],
+        "itemNegative": []
+      }
+    ]
+  },
+  "early": {
+    "item": "STR_SHADOW_COMMUNICATOR",
+    "placement": "specialTileRecovery",
+    "oncePerCampaign": true,
+    "terrain": "WHITEBASE_INFLIL1",
+    "block": "WHITEBASE_13",
+    "mapScript": "WHITEBASE_INFLIL1",
+    "deployment": "STR_LOC_SMUGGLER_BASE",
+    "mission": "STR_LOC_SMUGGLER_BASE",
+    "script": "SmugglerHideout",
+    "specialType": 102,
+    "tileKey": 188,
+    "proofSha": "5073c57eeeab890abf747147049da83f548ca09611c209ba93bd7d3c55d8a06e",
+    "month": 57
+  },
+  "late": {
+    "item": "STR_SHADOW_COMMUNICATOR",
+    "placement": "specialTileRecovery",
+    "oncePerCampaign": true,
+    "terrain": "WHITEBASE_INFLIL1",
+    "block": "WHITEBASE_13",
+    "mapScript": "WHITEBASE_INFLIL1",
+    "deployment": "STR_LOC_SMUGGLER_BASE",
+    "mission": "STR_LOC_SMUGGLER_BASE",
+    "script": "SmugglerHideoutLate",
+    "specialType": 102,
+    "tileKey": 188,
+    "proofSha": "5073c57eeeab890abf747147049da83f548ca09611c209ba93bd7d3c55d8a06e",
+    "month": 57
+  },
+  "proof": {
+    "tileKey": 188,
+    "hits": [
+      {
+        "name": "WHITEBASE_13.MAP",
+        "sha256": "2bbbcc3e7a97d21a03c97e59496e522dc672b1e9a128051e998b99a3c089779f",
+        "mapDimensions": [
+          10,
+          10,
+          2
+        ],
+        "tile": 33,
+        "part": 3,
+        "x": 3,
+        "y": 3,
+        "z": 1
+      }
+    ],
+    "engine": "f0134ef8065799c7723953d64b565f7832bfd782"
+  },
+  "fixtureOnly": true,
+  "campaignReplay": false,
+  "actualGameCertified": false
+}
