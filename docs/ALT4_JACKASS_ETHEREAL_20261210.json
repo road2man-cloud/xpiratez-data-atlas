@@ -1,0 +1,539 @@
+{
+  "schema": "ALT4_ETHEREAL_MONTH_REPAIR_V1",
+  "captureChecks": [
+    {
+      "index": 1816,
+      "item": "STR_ETHEREAL_NOVICE",
+      "oldMonth": 24,
+      "month": 26,
+      "rank": 3,
+      "lowQty": 4,
+      "highQty": 7,
+      "scriptOdds": 40,
+      "missionWeight": 20,
+      "raceWeight": 20,
+      "oldRejected": true,
+      "source": {
+        "item": "STR_ETHEREAL_NOVICE",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_VESSEL_SOTL",
+        "deploymentRow": 3,
+        "mission": "STR_ALIEN_HARVEST",
+        "script": "guildAngryAdvance",
+        "race": "STR_ETHEREAL",
+        "wave": 7,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_ETHEREAL_NOVICE",
+        "captureRank": 3,
+        "month": 26
+      }
+    },
+    {
+      "index": 1819,
+      "item": "STR_ETHEREAL_SOLDIER",
+      "oldMonth": 24,
+      "month": 26,
+      "rank": 5,
+      "lowQty": 4,
+      "highQty": 7,
+      "scriptOdds": 40,
+      "missionWeight": 20,
+      "raceWeight": 20,
+      "oldRejected": true,
+      "source": {
+        "item": "STR_ETHEREAL_SOLDIER",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_VESSEL_SOTL",
+        "deploymentRow": 1,
+        "mission": "STR_ALIEN_HARVEST",
+        "script": "guildAngryAdvance",
+        "race": "STR_ETHEREAL",
+        "wave": 7,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_ETHEREAL_SOLDIER",
+        "captureRank": 5,
+        "month": 26
+      }
+    },
+    {
+      "index": 1821,
+      "item": "STR_ETHEREAL_LEADER",
+      "oldMonth": 24,
+      "month": 26,
+      "rank": 1,
+      "lowQty": 1,
+      "highQty": 3,
+      "scriptOdds": 40,
+      "missionWeight": 20,
+      "raceWeight": 20,
+      "oldRejected": true,
+      "source": {
+        "item": "STR_ETHEREAL_LEADER",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_VESSEL_SOTL",
+        "deploymentRow": 5,
+        "mission": "STR_ALIEN_HARVEST",
+        "script": "guildAngryAdvance",
+        "race": "STR_ETHEREAL",
+        "wave": 7,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_ETHEREAL_LEADER",
+        "captureRank": 1,
+        "month": 26
+      }
+    },
+    {
+      "index": 1824,
+      "item": "STR_ETHEREAL_COMMANDER",
+      "oldMonth": 24,
+      "month": 26,
+      "rank": 0,
+      "lowQty": 1,
+      "highQty": 1,
+      "scriptOdds": 40,
+      "missionWeight": 20,
+      "raceWeight": 20,
+      "oldRejected": true,
+      "source": {
+        "item": "STR_ETHEREAL_COMMANDER",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_VESSEL_SOTL",
+        "deploymentRow": 6,
+        "mission": "STR_ALIEN_HARVEST",
+        "script": "guildAngryAdvance",
+        "race": "STR_ETHEREAL",
+        "wave": 7,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_ETHEREAL_COMMANDER",
+        "captureRank": 0,
+        "month": 26
+      }
+    }
+  ],
+  "rankChecks": [
+    {
+      "index": 161,
+      "rank": "STR_CAPTAINS_RANK_01",
+      "before": 1,
+      "month": 1,
+      "missing": [],
+      "advanced": false,
+      "minScore": 2000,
+      "scoreCertified": false
+    },
+    {
+      "index": 168,
+      "rank": "STR_CAPTAINS_RANK_02",
+      "before": 2,
+      "month": 2,
+      "missing": [],
+      "advanced": false,
+      "minScore": 3000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1641,
+      "rank": "STR_CAPTAINS_RANK_03",
+      "before": 20,
+      "month": 21,
+      "missing": [
+        [
+          "STR_ANY_BASIC_TROPHY_UNLOCKED",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 4000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1744,
+      "rank": "STR_CAPTAINS_RANK_04",
+      "before": 22,
+      "month": 22,
+      "missing": [],
+      "advanced": false,
+      "minScore": 5000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1745,
+      "rank": "STR_CAPTAINS_RANK_05",
+      "before": 22,
+      "month": 23,
+      "missing": [
+        [
+          "STR_CAPTAINS_RANK_04",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 6000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1748,
+      "rank": "STR_CAPTAINS_RANK_06",
+      "before": 23,
+      "month": 24,
+      "missing": [
+        [
+          "STR_CAPTAINS_RANK_05",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 8000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1749,
+      "rank": "STR_CAPTAINS_RANK_07",
+      "before": 24,
+      "month": 25,
+      "missing": [
+        [
+          "STR_CAPTAINS_RANK_06",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 10000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1765,
+      "rank": "STR_CAPTAINS_RANK_08",
+      "before": 25,
+      "month": 26,
+      "missing": [
+        [
+          "STR_CAPTAINS_RANK_07",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 12000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1868,
+      "rank": "STR_CAPTAINS_RANK_09",
+      "before": 26,
+      "month": 27,
+      "missing": [
+        [
+          "STR_CYDONIA_OR_BUST",
+          true
+        ],
+        [
+          "STR_PIRATE_AIRFORCE",
+          true
+        ],
+        [
+          "STR_CAPTAINS_RANK_08",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 15000,
+      "scoreCertified": false
+    },
+    {
+      "index": 1869,
+      "rank": "STR_CAPTAINS_RANK_10",
+      "before": 27,
+      "month": 28,
+      "missing": [
+        [
+          "STR_CAPTAINS_RANK_09",
+          true
+        ]
+      ],
+      "advanced": true,
+      "minScore": 20000,
+      "scoreCertified": false
+    }
+  ],
+  "prison": {
+    "month": 11,
+    "preMonth": 10,
+    "gateGDX004": true,
+    "gatePrisonDone": false,
+    "priorWeights": [
+      {
+        "month": 0,
+        "weight": 100
+      }
+    ],
+    "projectedWeights": [
+      {
+        "month": 0,
+        "weight": 100
+      },
+      {
+        "month": 11,
+        "weight": 100
+      }
+    ],
+    "negativeOldMonth": "지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치",
+    "rawEvidence": {
+      "script": {
+        "from": 32964,
+        "to": 32977
+      },
+      "deployment": {
+        "from": 60386,
+        "to": 60408
+      },
+      "terrain": {
+        "from": 18551,
+        "to": 18562
+      },
+      "block": {
+        "from": 18640,
+        "to": 18648
+      },
+      "selector": {
+        "from": 3010,
+        "to": 3015
+      }
+    },
+    "accepted": true
+  },
+  "accepted": 1878,
+  "research": 1299,
+  "month": 28,
+  "digest": "a0bad2c349ad734e84af7c1695846a115cfe0484721d42b5d3aec362dd0d4688",
+  "checks": [
+    {
+      "index": 244,
+      "from": 9,
+      "to": 10,
+      "conditions": [
+        {
+          "id": "STR_GDX_002",
+          "required": false,
+          "active": false
+        },
+        {
+          "id": "STR_GDX_001",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_MEDIC",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SECTOID_SOLDIER",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_ACADEMY_NURSE",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SCHOOLING_1",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_GOVT_CORPSE",
+          "required": true,
+          "active": true
+        }
+      ]
+    },
+    {
+      "index": 1739,
+      "from": 21,
+      "to": 22,
+      "conditions": [
+        {
+          "id": "STR_CAPTAINS_LOG_02",
+          "required": false,
+          "active": false
+        },
+        {
+          "id": "STR_CAPTAINS_LOG_01",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PERSUASION",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_SAT_NETWORK",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PIRATEZ_HIERARCHY",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_CHRONICLES_001",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_NO_CIVILIAN_TRAFFIC",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_CONTACT_SMUGGLERS",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_BIKINI_PRODUCTION",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_MEIDO_OUTFIT",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_ONSEN",
+          "required": true,
+          "active": true
+        },
+        {
+          "id": "STR_PLOTTING",
+          "required": true,
+          "active": true
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "beforeOriginalIndex": 244,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 10
+      }
+    },
+    {
+      "beforeOriginalIndex": 267,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 11
+      }
+    },
+    {
+      "removeOriginalIndex": 277,
+      "reason": "already advanced"
+    },
+    {
+      "removeOriginalIndex": 279,
+      "reason": "already advanced"
+    },
+    {
+      "beforeOriginalIndex": 1641,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 21
+      }
+    },
+    {
+      "beforeOriginalIndex": 1739,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 22
+      }
+    },
+    {
+      "beforeOriginalIndex": 1745,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 23
+      }
+    },
+    {
+      "beforeOriginalIndex": 1748,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 24
+      }
+    },
+    {
+      "beforeOriginalIndex": 1749,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 25
+      }
+    },
+    {
+      "beforeOriginalIndex": 1765,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 26
+      }
+    },
+    {
+      "removeOriginalIndex": 1785,
+      "reason": "already advanced"
+    },
+    {
+      "beforeOriginalIndex": 1868,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 27
+      }
+    },
+    {
+      "beforeOriginalIndex": 1869,
+      "insert": {
+        "type": "advanceMonth",
+        "month": 28
+      }
+    }
+  ],
+  "failure": {
+    "index": 1872,
+    "step": {
+      "type": "externalInputs",
+      "items": {
+        "STR_ETHEREAL_NOVICE": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_ETHEREAL_NOVICE",
+      "mapLootEvidence": {
+        "item": "STR_ETHEREAL_NOVICE",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_BATTLESHIP",
+        "deploymentRow": 3,
+        "mission": "STR_MISSION_SUPERVISION_3",
+        "script": "ExtraSupervisions1",
+        "race": "STR_ETHEREAL",
+        "wave": 3,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_ETHEREAL_NOVICE",
+        "captureRank": 3,
+        "month": 24
+      }
+    },
+    "reason": "지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치"
+  },
+  "sameFinalWorld": false,
+  "actualGameCertified": false,
+  "admittedForPruning": false,
+  "actualCandidatesRemoved": 0,
+  "limitations": [
+    "Local research gate repairs only; event slot competition and nonresearch gates not verified",
+    "No native play or actual time cost proof"
+  ]
+}
