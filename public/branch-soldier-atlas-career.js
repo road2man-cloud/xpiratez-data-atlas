@@ -658,6 +658,15 @@ async function load(){
  branchCaptains=new Map([...branches].map(([id,b])=>[id,b.captain]));
  const legacy=legacyRows();rows=legacy;populate();initial=false;render(false);await yieldToBrowser();
  const directTraining=params.get('trainingDetail');if(directTraining)showTrainingResearch(directTraining);
+ else if(params.get('routeReplay')==='1'){
+  // Explicit one-shot opt-in: only open an exact validated historical witness,
+  // never a fuzzy match, another origin, a production hint or a birth row.
+  const requested=params.get('q'),origin=params.get('origin'),body=params.get('body'),scope=params.get('careerClass');
+  const exact=legacy.filter(r=>r.originWitness&&r.key===requested&&r.origin===origin&&r.body===body&&scope===(r.body===CHORT_BODY?'chort':'ordinary'));
+  const consumed=new URL(location.href);consumed.searchParams.delete('routeReplay');history.replaceState(null,'',consumed.pathname+consumed.search+consumed.hash);
+  if(exact.length===1&&params.get('routeStatus')==='all'&&$('q').value===requested&&!$('researchDialog').open)void showResearch(exact[0]);
+  else $('status').append(document.createTextNode(' · 직접 재생 요청과 등록 원본 불일치: 자동 열기 생략'));
+ }
  const production=await loadHeroCareerRows(modern);errors.push(...production.errors);rows=unifyCareerRows([],production.rows,legacy);populate();render(false);await yieldToBrowser();
  let final={rows:[],errors:[]};
  try{final=await loadCareerRows(modern,registry);completion=final.completion;errors.push(...final.errors);}catch(e){errors.push('완결 원장 미연결: '+e.message);}

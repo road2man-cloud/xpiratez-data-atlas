@@ -97,7 +97,8 @@ export function mountOriginScoreReference(panel,{modern,catalog,registry,archive
     }
     if(x){
      const a=el('a','이 등록 경로의 현재 시간순 재생 확인');a.dataset.originScoreRoute=r.key;a.href='./?'+new URLSearchParams({q:r.key,origin:r.origin,body:r.body,careerClass:'ordinary',routeStatus:'all'})+'#originMaxima';
-     detail.append(el('p','시술 순서: '+(r.order.map(name).join(' → ')||'없음'),'fine'),a,el('p','사전 완료 연구 0개로 기록된 과거 경로 · 전역 최적성: 미증명','fine'));
+     const openReplay=el('a','현재 시간순 상세 바로 열기');openReplay.dataset.originScoreDirectReplay=r.key;openReplay.href='./?'+new URLSearchParams({q:r.key,origin:r.origin,body:r.body,careerClass:'ordinary',routeStatus:'all',routeReplay:'1'})+'#originMaxima';
+     detail.append(el('p','시술 순서: '+(r.order.map(name).join(' → ')||'없음'),'fine'),a,document.createTextNode(' · '),openReplay,el('p','사전 완료 연구 0개로 기록된 과거 경로 · 전역 최적성: 미증명','fine'));
      const context=c.campaignContext,free=c.steps.filter(s=>s.type==='freeResearch'&&s.assumeOutcome===true).length;
      const audit=el('details');audit.dataset.archiveCampaign='true';audit.dataset.allowedDifficulties=context.allowedDifficulties.join(',');audit.dataset.sourceHash=c.resultHash;audit.dataset.freeAssumptions=String(free);audit.dataset.contextKind=context.kind;
      audit.append(el('summary','등록 캠페인 조건 · 난이도 '+context.allowedDifficulties.join(', ')+' · 무료 지급 가정 '+fmt(free)+'건'),el('p','과거 원본과 독립 대조된 난이도 공동 조건입니다. 무료 지급 추첨 결과를 가정한 '+fmt(free)+'건은 확정 획득이 아닙니다. 실제 이벤트 발생, 날짜, 자금, 물품 및 전체 재생은 별도입니다.','fine'));

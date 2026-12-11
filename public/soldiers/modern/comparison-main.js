@@ -1,6 +1,6 @@
 import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-10';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-pruning-link1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-direct-replay1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-10';
@@ -59,7 +59,7 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
    const profile=profiles.get(record.profileId),growthByOrder=new Map();
-   if(!(record.candidates||[]).length){
+   if(!(record.candidates||[]).length&&(record.unresolved!=null||record.bottleneckHash!=null||record.researchBottlenecks?.length)){
     const gates=record.researchBottlenecks;
     if(!Array.isArray(gates)||!gates.length||gates.some(g=>typeof g?.id!=='string'||!g.id||typeof g.kind!=='string'||!g.kind||typeof g.reason!=='string'||!g.reason))throw Error('미확보 출생처 병목 근거 누락: '+record.profileId);
     if(record.bottleneckHash!==await hashJSON({profileId:record.profileId,unresolved:record.unresolved,gates}))throw Error('미확보 출생처 병목 지문 불일치: '+record.profileId);
@@ -199,7 +199,7 @@ async function init(){
  const loadChortReference=async()=>{
   if(!chortReference.open||chortReference.dataset.chortArchiveStatus!=='idle')return;
   chortReference.dataset.chortArchiveStatus='loading';
-  try{const m=await import('./chort-archive-reference.js?v=xpz-c-whole-candidate-54-10-chort-alternatives1');m.mountChortArchiveReference(chortReference,{modern,catalog,registry,archive,initialOrigin:params.get('origin'),initialCandidate:params.get('q'),openPruningEvidence});}
+  try{const m=await import('./chort-archive-reference.js?v=xpz-c-whole-candidate-54-10-direct-replay1');m.mountChortArchiveReference(chortReference,{modern,catalog,registry,archive,initialOrigin:params.get('origin'),initialCandidate:params.get('q'),openPruningEvidence});}
   catch(error){chortReference.dataset.chortArchiveStatus='rejected';chortReference.querySelector('[data-chort-archive-content]').textContent='코르트 등록 원장 표시 중단: '+error.message;}
  };
  chortReference.addEventListener('toggle',loadChortReference);
@@ -209,7 +209,7 @@ async function init(){
  const loadScoreReference=async()=>{
   if(!scoreReference.open||scoreReference.dataset.originScoreStatus!=='idle')return;
   scoreReference.dataset.originScoreStatus='loading';
-  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-unresolved1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-direct-replay1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
   catch(error){scoreReference.dataset.originScoreStatus='rejected';scoreReference.querySelector('[data-origin-score-content]').textContent='출생 점수 표시 중단: '+error.message;}
  };
  scoreReference.addEventListener('toggle',loadScoreReference);
