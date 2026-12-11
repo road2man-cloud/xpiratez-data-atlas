@@ -1,0 +1,41 @@
+{
+  "schema": "XPZ_C_REV54_PAGES_STAGE_RESULT_V1",
+  "source": "b4f9434fa7a101e5245054b1f15081669a86aaf6",
+  "main": "9a1684796f367ad09096aa45c519fcbadeb8bda5",
+  "live": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "workflowCommit": "c8559b8fe08b421db21ffbe430fb682ae58b53ed",
+  "run": 48782584507,
+  "conclusion": "success",
+  "candidate": {
+    "ref": "worker/c-0001-rev54-pages-candidate",
+    "commit": "0042847282654ebe82bc02679f8889a3f9fb0900",
+    "tree": "f9433b18fc40b09a6f3457528772e05b6953f527",
+    "parent": "28cfd2f026123f4915c057dd7b8726eb11aa221b"
+  },
+  "transport": {
+    "kind": "gzip",
+    "blob": "5cbe1e63433fb88658eeb29a4f773f3184de29f3",
+    "bytes": 103413733
+  },
+  "artifact": {
+    "id": 16522132681,
+    "bytes": 763,
+    "digest": "sha256:a7dd722256e7dacfbd5d3027a8a2eba8e04ca431f72a58ee19cbebf6dd7fed48",
+    "digestSource": "GitHub artifact metadata; no independent artifact download"
+  },
+  "checks": {
+    "candidateCI": [
+      48768263956,
+      48768264034,
+      48768264000
+    ],
+    "priorB35Replay": 48747617275,
+    "priorB35Input": "077510b0d90935656172ef85603b1b073608c59d",
+    "approval": false,
+    "production": false
+  },
+  "next": {
+    "owner": "A",
+    "action": "Review #179 exact head, complete effective-input identity admission and B/D coordination, then approved main merge and normal Pages workflow. Use saved candidate tree as release preparation evidence; do not push it straight to gh-pages. No repeated unchanged checks, no new archive production or duplicate C stage. If source or live parent changes, prepare only the changed release input."
+  }
+}
