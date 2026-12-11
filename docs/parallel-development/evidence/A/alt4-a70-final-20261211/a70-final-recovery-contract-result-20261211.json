@@ -1,0 +1,79 @@
+{
+  "scope": "synthetic conservative final-stage admission only",
+  "passed": 16,
+  "tests": [
+    {
+      "name": "normal",
+      "passed": true
+    },
+    {
+      "name": "dead",
+      "passed": true
+    },
+    {
+      "name": "wrong faction",
+      "passed": true
+    },
+    {
+      "name": "not summoned",
+      "passed": true
+    },
+    {
+      "name": "not recoverable",
+      "passed": true
+    },
+    {
+      "name": "stage one",
+      "passed": true
+    },
+    {
+      "name": "not final",
+      "passed": true
+    },
+    {
+      "name": "failure",
+      "passed": true
+    },
+    {
+      "name": "no survivors",
+      "passed": true
+    },
+    {
+      "name": "no fake civilian",
+      "passed": true
+    },
+    {
+      "name": "unverified item",
+      "passed": true
+    },
+    {
+      "name": "wrong item",
+      "passed": true
+    },
+    {
+      "name": "alien containment unresolved",
+      "passed": true
+    },
+    {
+      "name": "transformation unresolved",
+      "passed": true
+    },
+    {
+      "name": "missing mission",
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "passed": true
+    }
+  ],
+  "campaignExecuted": false,
+  "actualGameCertified": false,
+  "stageTransferVerified": false,
+  "itemRuleVerifiedInGame": false,
+  "baseline": {
+    "research": 2330,
+    "actions": 3299,
+    "goals": 4
+  }
+}
