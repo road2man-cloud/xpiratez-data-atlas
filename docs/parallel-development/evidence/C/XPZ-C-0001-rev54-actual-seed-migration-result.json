@@ -1,0 +1,84 @@
+{
+  "schema": "XPZ_C_REV54_ACTUAL_SEED_MIGRATION_V1",
+  "sourceCommit": "5c84eb2ee82dde0dc131b19c85c6be03855c9024",
+  "sourceSeedBlob": "7a78b9a5eb67786dc722896cba568bc446658f95",
+  "sourceSeedSha256": "a132255064a1b501993a617560a89605cbfe6e08ae5e9c03f2a92fdc7cb4bf7e",
+  "candidateSeedBlob": "4d5c1e567fa7b348cb80b6f3f465fec036b874e5",
+  "candidateSeedSha256": "00edc1bf899d85c8ea9a99e3e14def06038bebb42651a637f23414fc8f7e316b",
+  "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "sourceModernBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+  "sourceCatalogBlob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+  "rows": 463,
+  "prefixTargets": 1988,
+  "rowsSha256": "fda79201175692f7f07562db1458db4a651a8b53dde91e4c8d64e00b659dec8c",
+  "prefixIndexSha256": "8859deb4603e5f19d1da5c6ce67dfe9aa49963366dbaad04a38188f9b245fe4e",
+  "nativeSearchSha256": "f2c5f4bec8267143e3b01eaad5b1d349e810b0e2d061962c045488cf1fb5c42a",
+  "research": {
+    "identity": "8ac50894df28869b846805bb3876682d29f8ff899a1ad8a5112cfd05b84dda0c",
+    "before": {
+      "records": 404,
+      "tries": 452
+    },
+    "after": {
+      "records": 0,
+      "tries": 0
+    },
+    "migrated": true,
+    "limits": {
+      "maxTargets": 96,
+      "maxMs": 180000,
+      "maxActions": 512,
+      "maxPackChars": 4000000,
+      "nativeEnabled": true
+    }
+  },
+  "supply": {
+    "identity": "66ed957cbf45626469169ecfcb797e31b0b4209ab00518ed01fc42499ebbb931",
+    "before": {
+      "records": 227,
+      "tries": 279
+    },
+    "after": {
+      "records": 0,
+      "tries": 0
+    },
+    "migrated": true,
+    "limits": {
+      "maxTargets": 4,
+      "maxMs": 25000,
+      "maxActions": 512,
+      "maxPackChars": 4000000
+    }
+  },
+  "retired": {
+    "research": [
+      {
+        "identity": null,
+        "records": 404,
+        "tries": 452,
+        "sha256": "4a097aa07864eaae89c682528a69c09788cbfb9a04143df1ebcf6f068bd7266c"
+      }
+    ],
+    "supply": [
+      {
+        "identity": null,
+        "records": 227,
+        "tries": 279,
+        "sha256": "514302b7770ee4a56142e38d83dad6887158b5b446d5594120989a90a514f409"
+      }
+    ]
+  },
+  "serializedCharsBefore": 4014729,
+  "serializedCharsAfter": 3921148,
+  "packCharBudget": 4000000,
+  "rowsPreserved": true,
+  "prefixIndexPreserved": true,
+  "nativeHistoryPreserved": true,
+  "idempotent": true,
+  "newResearchProduced": 0,
+  "fullReplayPerformed": false,
+  "actualGameCertified": false,
+  "officialDeployment": false,
+  "ok": true,
+  "next": "A review only: adopt scoped producer and migrated seed pack on identical inputs or remigrate changed inputs. Do not label old successful routes as newly certified. Resolve final integration and use official Pages workflow after approval."
+}
