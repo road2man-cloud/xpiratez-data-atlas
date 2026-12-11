@@ -1,0 +1,560 @@
+{
+  "schema": "XPZ_A_A70_NATIVE_SOURCE_V1",
+  "raw": {
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b",
+    "Piratez_Globals.rul": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+  },
+  "fixtureSha": "7061397cae179652252c6c8b3357cd8d73e842a7ed13e0e0b2eb2042397c4e9e",
+  "fixturePassed": 16,
+  "ref": "f0134ef8065799c7723953d64b565f7832bfd782",
+  "native": {
+    "Battlescape/BattlescapeGame.cpp": {
+      "blob": "b7e1111f3a097be5702c610eba9ca17c9cceb617",
+      "sha256": "39f9c5754822ecaafa99c42514ac1a5fe6cba6f1775a25a2cb1ee3c32a3e1599",
+      "checks": [
+        {
+          "text": "case 0:",
+          "line": 2260
+        },
+        {
+          "text": "faction = FACTION_PLAYER;",
+          "line": 2261
+        },
+        {
+          "text": "_save->createTempUnit(type, faction);",
+          "line": 2281
+        },
+        {
+          "text": "if (positionValid)",
+          "line": 2286
+        },
+        {
+          "text": "if (bu->getStatus() != STATUS_DEAD && bu->getUnitRules())",
+          "line": 2446
+        },
+        {
+          "text": "if (bu->getUnitRules()->isRecoverableAsCivilian())",
+          "line": 2448
+        },
+        {
+          "text": "resummonAsCivilians.push_back(bu->getUnitRules());",
+          "line": 2450
+        },
+        {
+          "text": "FACTION_NEUTRAL,",
+          "line": 2476
+        },
+        {
+          "text": "newUnit->markAsResummonedFakeCivilian();",
+          "line": 2487
+        }
+      ]
+    },
+    "Savegame/SavedBattleGame.cpp": {
+      "blob": "240b22a42a148229bd42da9ecf29fe452485604d",
+      "sha256": "4ea36fa2bd066d9ec8c44c1dd174291b62c2e3113fcab14e42453f0285390e69",
+      "checks": [
+        {
+          "text": "if (faction == FACTION_PLAYER)",
+          "line": 282
+        },
+        {
+          "text": "if (nextUnitId <= 0)",
+          "line": 2100
+        },
+        {
+          "text": "newUnit->setSummonedPlayerUnit(true);",
+          "line": 2102
+        }
+      ]
+    },
+    "Battlescape/BattlescapeState.cpp": {
+      "blob": "7cd4941300207d5e9801c3f81dc91f4de4917af0",
+      "sha256": "45db2f728e2d028f8650d078e158fff7350311f6e756dfe48f37acd4522ef638",
+      "checks": [
+        {
+          "text": "_battleGame->tallySummonedVIPs();",
+          "line": 3553
+        },
+        {
+          "text": "_battleGame->removeSummonedPlayerUnits();",
+          "line": 3555
+        },
+        {
+          "text": "if (!nextStage.empty() && inExitArea && !isPreview)",
+          "line": 3581
+        },
+        {
+          "text": "bgen.nextStage();",
+          "line": 3587
+        }
+      ]
+    },
+    "Mod/Unit.cpp": {
+      "blob": "836d85e3c115d3f4e063d96d5ed2988b2deea859",
+      "sha256": "2a073936f8a3af3cffc2a25197790f32fe37272589d6687569f146126745e0f0",
+      "checks": [
+        {
+          "text": "mod->loadNameNull(_type, _civilianRecoveryTypeName, reader[\"civilianRecoveryType\"]);",
+          "line": 70
+        },
+        {
+          "text": "mod->getSoldier(_civilianRecoveryTypeName, false)",
+          "line": 180
+        },
+        {
+          "text": "mod->linkRule(_civilianRecoveryItemType, _civilianRecoveryTypeName);",
+          "line": 187
+        }
+      ]
+    },
+    "Mod/RuleItem.cpp": {
+      "blob": "41a6ee4ec2b860ad0c4fe35f0d3d4f9caf277fe0",
+      "sha256": "53ed7a57d951f08731a35a25e3450eed403b4e595aef51a2d6a0c06be0d0ed93",
+      "checks": [
+        {
+          "text": "_liveAlien(false)",
+          "line": 176
+        },
+        {
+          "text": "return _liveAlien;",
+          "line": 2156
+        },
+        {
+          "text": "reader.tryRead(\"recoveryTransformations\", _recoveryTransformationsName);",
+          "line": 332
+        }
+      ]
+    },
+    "Battlescape/DebriefingState.cpp": {
+      "blob": "0631f32eeb3383866a324de9c7628d34918fe8ff",
+      "sha256": "6a3e7f9033762137cea9244bfccbe5b6599c0ba90e35d73e910a602badc1f63d",
+      "checks": [
+        {
+          "text": "else if (oldFaction == FACTION_NEUTRAL)",
+          "line": 1543
+        },
+        {
+          "text": "if ((aborted && !success) || playersSurvived == 0)",
+          "line": 1678
+        },
+        {
+          "text": "if (!ignoreLivingCivilians || bunit->isResummonedFakeCivilian())",
+          "line": 1691
+        },
+        {
+          "text": "recoverCivilian(bunit, base, craft);",
+          "line": 1693
+        },
+        {
+          "text": "rule->getCivilianRecoveryItemType()",
+          "line": 2623
+        },
+        {
+          "text": "if (!ruleItem->isAlien())",
+          "line": 2626
+        },
+        {
+          "text": "addItemsToBaseStores(ruleItem, base, 1, true);",
+          "line": 2628
+        },
+        {
+          "text": "const auto& recoveryTransformations = ruleItem->getRecoveryTransformations();",
+          "line": 2308
+        },
+        {
+          "text": "if (!recoveryTransformations.empty())",
+          "line": 2309
+        },
+        {
+          "text": "base->getStorageItems()->addItem(ruleItem, quantity);",
+          "line": 2304
+        }
+      ]
+    }
+  },
+  "source": {
+    "id": "STR_DOCTOR_X_A70",
+    "script": {
+      "line": 33196,
+      "lines": [
+        "  - type: GudrunSorceressRetrieval",
+        "    firstMonth: 0",
+        "    missionWeights:",
+        "      0:",
+        "        STR_LOC_STYX_BLACK_TOWER_OUTSIDE: 100",
+        "    targetBaseOdds: 100",
+        "    useTable: false",
+        "    researchTriggers:",
+        "      STR_CORPSE_DOCTOR_X_SORCERESS: true",
+        "      STR_GDX_151: false",
+        "      STR_LOC_STYX_BLACK_TOWER_DONE: false",
+        "    itemTriggers:",
+        "       STR_DOCTOR_X_A70: false",
+        "       STR_GDX_117: true",
+        "    executionOdds: 70",
+        "    startDelay: 3000",
+        "    randomDelay: 40000",
+        ""
+      ]
+    },
+    "mission": {
+      "line": 34760,
+      "lines": [
+        "  - type: STR_LOC_STYX_BLACK_TOWER_OUTSIDE",
+        "    objective: 3",
+        "    spawnZone: 3",
+        "    despawnEvenIfTargeted: true",
+        "    siteType: STR_LOC_STYX_BLACK_TOWER_OUTSIDE",
+        "    raceWeights:",
+        "      0:",
+        "          STR_STYGIAN_RACE: 100",
+        "    waves:",
+        "      - ufo: dummy",
+        "        count: 1",
+        "        trajectory: CA_SPAWN",
+        "        timer: 1000",
+        "        objective: true",
+        "        objectiveOnXcomBase: true"
+      ]
+    },
+    "first": {
+      "line": 71314,
+      "lines": [
+        "  - type: STR_LOC_STYX_BLACK_TOWER_OUTSIDE",
+        "    startingCondition: STR_STARCON_SHADOWLANDS_SORCERESS",
+        "    enviroEffects: STR_ENVIRO_SHADOWLANDS_1",
+        "    noWeaponPile: true",
+        "    alert: STR_LOC_STYX_BLACK_TOWER_OUTSIDE_ALERT",
+        "    alertBackground: GDX_LADY2_BACKGROUND.SCR",
+        "    alertDescription: STR_LOC_STYX_BLACK_TOWER_OUTSIDE_BRIEFING",
+        "    briefing:",
+        "      palette: 4",
+        "      music: SUIKO_12_ESCAPE",
+        "      background: GDX_LADY2_BACKGROUND.SCR",
+        "      showTarget: false",
+        "      showCraft: false",
+        "      desc: STR_LOC_STYX_BLACK_TOWER_OUTSIDE_BRIEFING",
+        "    markerName: STR_MARKER_LOC_STYX_BLACK_TOWER_OUTSIDE",
+        "    duration: [5, 8]",
+        "    keepCraftAfterFailedMission: true",
+        "    script: STYX_BLACK_TOWER_OUTSIDE",
+        "    nextStage: STR_LOC_STYX_BLACK_TOWER",
+        "    turnLimit: 20",
+        "    chronoTrigger: 1 #(0-lose, 1-abort, 2-win, 3-win and everyone surrenders)",
+        "    width: 60",
+        "    length: 80",
+        "    height: 9",
+        "    shade: 13",
+        "    music:",
+        "      - GMTACTIC4",
+        "    terrains:",
+        "      - JUNGLESTYX",
+        "    data:",
+        "      - alienRank: 6",
+        "        lowQty: 12",
+        "        highQty: 18",
+        "        dQty: 12",
+        "        percentageOutsideUfo: 50",
+        "        itemSets: *itemSetsEmpty",
+        "      - alienRank: 3",
+        "        lowQty: 4",
+        "        highQty: 7",
+        "        dQty: 3",
+        "        percentageOutsideUfo: 50",
+        "        itemSets: *itemSetsEmpty",
+        "      - alienRank: 5",
+        "        lowQty: 4",
+        "        highQty: 5",
+        "        dQty: 2",
+        "        percentageOutsideUfo: 50",
+        "        itemSets:",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_PRISM_STAFF",
+        "            - STR_GLAMOUR"
+      ]
+    },
+    "last": {
+      "line": 71385,
+      "lines": [
+        "  - type: STR_LOC_STYX_BLACK_TOWER",
+        "    startingCondition: STR_STARCON_SHADOWLANDS_1",
+        "    enviroEffects: STR_ENVIRO_SHADOWLANDS_1",
+        "    noWeaponPile: true",
+        "    briefing:",
+        "      palette: 7",
+        "      music: GMTACTIC",
+        "      background: BABEL_BACKGROUND.SCR",
+        "      showTarget: false",
+        "      showCraft: false",
+        "      desc: STR_LOC_STYX_BLACK_TOWER_BRIEFING",
+        "    keepCraftAfterFailedMission: true",
+        "    # VIP section",
+        "    escapeType: 0 #survival",
+        "    vipSurvivalPercentage: 100",
+        "    unlockedResearch: STR_LOC_STYX_BLACK_TOWER_DONE",
+        "    width: 20",
+        "    length: 20",
+        "    height: 16",
+        "    shade: 13",
+        "    music:",
+        "      - GMTACTIC11",
+        "    terrains:",
+        "      - STYXTOWER",
+        "    data:",
+        "      - alienRank: 3",
+        "        lowQty: 4",
+        "        highQty: 7",
+        "        dQty: 3",
+        "        percentageOutsideUfo: 50",
+        "        itemSets: *itemSetsEmpty",
+        "      - alienRank: 5",
+        "        lowQty: 13",
+        "        highQty: 20",
+        "        dQty: 10",
+        "        percentageOutsideUfo: 50",
+        "        itemSets:",
+        "          -",
+        "            - STR_PRISM_STAFF",
+        "            - STR_THUNDER_SICKLE",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_THUNDER_SICKLE",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR",
+        "          -",
+        "            - STR_BOW_H",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_BOW_H_QUIVER",
+        "            - STR_GLAMOUR"
+      ]
+    },
+    "terrain": {
+      "line": 18455,
+      "lines": [
+        "  - name: STYXTOWER",
+        "    script: STYXTOWER",
+        "    mapDataSets:",
+        "      - BLANKS",
+        "      - MUSTYX",
+        "      - XCOMEXIT",
+        "      - XCOMENTRY",
+        "      - FLOORSETSTYX",
+        "      - tables",
+        "      - beds",
+        "      - MAGETOWER0",
+        "      - MAGETOWER1",
+        "    mapBlocks:",
+        "      - name: STYX_DARKTOWER",
+        "        width: 20",
+        "        length: 20",
+        "        items:",
+        "          STR_SPAWN_DOCTOR_X_A70:",
+        "            - [11, 14, 14]",
+        "          STR_STYGIAN_GUARD:",
+        "            - [9, 8, 13]",
+        "          STR_WIZ_SPELL_DAZZLER:",
+        "            - [9, 8, 13]",
+        "          STR_REJUVENATION_POTION:",
+        "            - [9, 8, 13]",
+        "          STR_WIZ_SPELL_MENTAL_RAY:",
+        "            - [6, 5, 13]"
+      ]
+    },
+    "map": {
+      "line": 2567,
+      "lines": [
+        "  - type: STYXTOWER",
+        "    commands:",
+        "    - type: addBlock",
+        "      size: 2"
+      ]
+    },
+    "spawn": {
+      "line": 74538,
+      "lines": [
+        "  - type: STR_SPAWN_DOCTOR_X_A70",
+        "    spawnUnit: STR_DOCTOR_X_A70",
+        "    spawnUnitFaction: 0",
+        "    battleType: 4",
+        "    floorSprite: 800",
+        "    isExplodingInHands: false",
+        "    invWidth: 0",
+        "    invHeight: 0",
+        "    armor: 250",
+        "    scripts: *ScriptPrimeAuto0",
+        "    recover: false",
+        "    hiddenOnMinimap: true"
+      ]
+    },
+    "unit": {
+      "line": 129811,
+      "lines": [
+        "  - type: STR_DOCTOR_X_A70",
+        "    race: STR_RACE_HUMAN",
+        "    stats: *StatsGudrun",
+        "    armor: STR_ARMOR_DOCTOR_X_SORCERESS",
+        "    standHeight: 22",
+        "    kneelHeight: 14",
+        "    value: 100",
+        "    deathSound: 42",
+        "    panicSound: [703, 704]",
+        "    berserkSound: 705",
+        "    canSurrender: true",
+        "    vip: true",
+        "    civilianRecoveryType: STR_DOCTOR_X_A70",
+        "    energyRecovery: 50"
+      ]
+    },
+    "item": {
+      "line": 5018,
+      "lines": [
+        "  - type: STR_DOCTOR_X_A70",
+        "    categories: [STR_BAT_CAT_AUX]",
+        "    costSell: -100000",
+        "    weight: 4",
+        "    bigSprite: 3565",
+        "    handSprite: 2912",
+        "    bulletSprite: 25",
+        "    fireSound: 276",
+        "    reloadSound: 539",
+        "    clipSize: 99",
+        "    ammo:",
+        "      0:",
+        "        compatibleAmmo: [ STR_WIZ_SPELL_HOLOGAL ]",
+        "      1:",
+        "        compatibleAmmo: [ STR_WIZ_SPELL_DAZZLER ]",
+        "      2:",
+        "        compatibleAmmo: [ STR_WIZ_SPELL_MENTAL_RAY ]",
+        "    accuracyAuto: 100",
+        "    accuracySnap: 100",
+        "    accuracyAimed: 100",
+        "    accuracyCloseQuarters: 100",
+        "    noLOSAccuracyPenalty: 100",
+        "    accuracyMultiplier:",
+        "      firing: 0.0",
+        "      flatHundred: 1.0",
+        "    costAuto:",
+        "      time: 50",
+        "      energy: 15",
+        "      mana: 3",
+        "    costSnap:",
+        "      time: 25",
+        "      energy: 10",
+        "      mana: 1",
+        "    costAimed:",
+        "      time: 75",
+        "      energy: 20",
+        "      mana: 5",
+        "    confAuto:",
+        "      name: STR_WIZ_SPELL_HOLOGAL_SHORT",
+        "      shortName: STR_WIZ_SPELL_HOLOGAL_SHORTER",
+        "      shots: 1",
+        "      arcing: true",
+        "      ammoSlot: 0",
+        "    confSnap:",
+        "      name: STR_WIZ_SPELL_DAZZLER_SHORT",
+        "      shortName: STR_WIZ_SPELL_DAZZLER_SHORTER",
+        "      ammoSlot: 1",
+        "    confAimed:",
+        "      name: STR_WIZ_SPELL_MENTAL_RAY_SHORT",
+        "      shortName: STR_WIZ_SPELL_MENTAL_RAY_SHORTER",
+        "      ammoSlot: 2",
+        "    snapRange: 200",
+        "    aimRange: 200",
+        "    dropoff: 4",
+        "    bulletSpeed: 16",
+        "    battleType: 1",
+        "#Melee segment",
+        "    meleeHitSound: 77",
+        "    meleeAnimation: 0",
+        "    meleeType: 16",
+        "    meleePower: 10",
+        "    meleeBonus:",
+        "      bravery: 0.3",
+        "      melee: 0.3",
+        "    meleeAlter:",
+        "      RandomType: 7",
+        "      ArmorEffectiveness: 0.5",
+        "      ToTime: 0.5",
+        "      ToTile: 0.2",
+        "    accuracyMelee: 100",
+        "    meleeMultiplier:",
+        "      melee: 0.65",
+        "      bravery: 0.35",
+        "    costMelee:",
+        "      time: 10",
+        "      energy: 4",
+        "      mana: 1",
+        "    confMelee:",
+        "      name: STR_LUCKY_STRIKE",
+        "    flatMelee:",
+        "      time: true",
+        "#segment end",
+        "    fixedWeapon: true",
+        "    fixedWeaponShow: true",
+        "    invWidth: 1",
+        "    invHeight: 3",
+        "    customItemPreviewIndex: 17",
+        "    listOrder: 1966"
+      ]
+    },
+    "condition": {
+      "line": 6595,
+      "lines": [
+        "  - type: STR_STARCON_SHADOWLANDS_SORCERESS",
+        "    requiredItems:",
+        "      STR_GDX_117: 1",
+        "    destroyRequiredItems: false",
+        "    forbiddenSoldierTypes: *ForbiddenSoldiersShadowlands",
+        "    defaultArmor: *DefaultArmorShadowlands",
+        "    allowedArmors: *AllowedArmorShadowlands",
+        "    allowedItemCategories:",
+        "      - STR_BAT_CAT_DREAMWORLD",
+        "    allowedVehicles: *AllowedVehiclesShadowlands",
+        "    allowedCraft: *AllowedCraftShadowlands"
+      ]
+    },
+    "mapSha": "0bb394925c467a7bde783a470d99e6b4a5dfcd4f46247d2eb20d337e30092122"
+  },
+  "scope": "Original rules plus pinned upstream source; conditional two-stage rescue provenance only",
+  "actualGameCertified": false,
+  "campaignExecuted": false,
+  "remaining": [
+    "Actual eligible craft and squad",
+    "Mission generation, successful stage transition, spawn placement and survival",
+    "Installed binary equivalence"
+  ]
+}
