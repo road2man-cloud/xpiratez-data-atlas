@@ -1,0 +1,90 @@
+name: C rev54 stage exact Pages candidate (no production)
+on:
+  push:
+    branches: [worker/c-0001-rev54-pages-stage]
+    paths:
+      - '.github/workflows/stage-c-rev54-pages-candidate.yml'
+permissions:
+  contents: write
+concurrency:
+  group: c-rev54-pages-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b4f9434fa7a101e5245054b1f15081669a86aaf6
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare exact pinned deployment assets
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b4f9434fa7a101e5245054b1f15081669a86aaf6"
+          git fetch origin gh-pages
+          test "$(git rev-parse origin/gh-pages)" = "28cfd2f026123f4915c057dd7b8726eb11aa221b"
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Build and save isolated Pages tree
+        run: |
+          set -euo pipefail
+          PARENT="28cfd2f026123f4915c057dd7b8726eb11aa221b"
+          SOURCE="b4f9434fa7a101e5245054b1f15081669a86aaf6"
+          TARGET="refs/heads/worker/c-0001-rev54-pages-candidate"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          INDEX=$(mktemp)
+          rm -f "$INDEX"
+          trap 'rm -f "$INDEX"' EXIT
+          export GIT_INDEX_FILE="$INDEX"
+          git read-tree HEAD:public
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+          test "$(git hash-object public/data/soldier-source-catalog.json)" = "$(git rev-parse HEAD:public/data/soldier-source-catalog.json)"
+          CATALOG_GZIP_BLOB=$(git hash-object -w public/data/soldier-source-catalog.json.gz)
+          git update-index --add --cacheinfo 100644 "$CATALOG_GZIP_BLOB" data/soldier-source-catalog.json.gz
+          node tools/normalized-career-pages-transport.mjs stage "$RUNNER_TEMP/career-pages-receipt.json" "$PARENT"
+          for name in items-index.json research-index.json entities.json schema.json manifest.json; do
+            BLOB=$(git rev-parse "HEAD:public/items/data/$name")
+            git update-index --add --cacheinfo 100644 "$BLOB" "data/$name"
+          done
+          git read-tree --prefix=data/chunks/ HEAD:public/items/data/chunks
+          git read-tree --prefix=data/research-chunks/ HEAD:public/items/data/research-chunks
+          git read-tree --prefix=data/resource-chunks/items/ HEAD:public/items/data/resource-chunks/items
+          TREE=$(git write-tree)
+          test "$(git rev-parse "$TREE:data/soldier-source-catalog.json.gz")" = "$CATALOG_GZIP_BLOB"
+          test "$(git rev-parse "$TREE:data/soldier-source-catalog.json")" = "$(git rev-parse HEAD:public/data/soldier-source-catalog.json)"
+          for name in items-index.json research-index.json entities.json schema.json manifest.json; do
+            test "$(git rev-parse "$TREE:data/$name")" = "$(git rev-parse "HEAD:public/items/data/$name")"
+          done
+          for name in chunks research-chunks resource-chunks/items; do
+            test "$(git rev-parse "$TREE:data/$name")" = "$(git rev-parse "HEAD:public/items/data/$name")"
+          done
+          test "$(git rev-parse "$TREE:data/resource-chunks/armors")" = "$(git rev-parse HEAD:public/data/resource-chunks/armors)"
+          git fetch origin gh-pages
+          test "$(git rev-parse origin/gh-pages)" = "$PARENT"
+          EXISTING=$(git ls-remote --heads origin "$TARGET")
+          if [ -n "$EXISTING" ]; then
+            COMMIT=$(printf '%s\n' "$EXISTING" | cut -f1)
+            git fetch origin "$TARGET"
+            test "$(git rev-parse "$COMMIT^{tree}")" = "$TREE"
+            test "$(git rev-parse "$COMMIT^")" = "$PARENT"
+          else
+            COMMIT=$(printf 'Review-only Pages candidate from %s\nNot an approved production release.\n' "$SOURCE" | git commit-tree "$TREE" -p "$PARENT")
+            git push origin "$COMMIT:$TARGET"
+          fi
+          test "$(git ls-remote --heads origin "$TARGET" | cut -f1)" = "$COMMIT"
+          printf 'source=%s\nbase_live=%s\ntree=%s\ncommit=%s\nref=%s\nproduction=false\n' "$SOURCE" "$PARENT" "$TREE" "$COMMIT" "$TARGET" > "$RUNNER_TEMP/c-pages-stage.txt"
+          cat "$RUNNER_TEMP/c-pages-stage.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-rev54-pages-stage-receipt
+          path: |
+            ${{ runner.temp }}/career-pages-receipt.json
+            ${{ runner.temp }}/c-pages-stage.txt
+          if-no-files-found: warn
