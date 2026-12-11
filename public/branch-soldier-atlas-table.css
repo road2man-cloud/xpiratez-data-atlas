@@ -51,7 +51,7 @@
 /* The legacy second column was status; the unified second column is the origin. */
 .route-table-active #originTable .sticky-origin{display:table-cell;min-width:110px;width:110px;max-width:110px}
 .route-table-active #originTable td.sticky-body{position:static;min-width:85px;width:85px;max-width:85px}
-.route-table-active #originTable th.sticky-body{left:auto;z-index:4}
+.route-table-active #originTable th.sticky-body{left:auto;z-index:4;min-width:85px;width:85px;max-width:85px}
 .route-filters select{max-width:140px}}
 /* The original Soldier DB remains the sole body / origin / route table. */
 .body-career-active #originTable{width:max-content;min-width:100%;table-layout:auto;font-size:.82rem;font-variant-numeric:tabular-nums}

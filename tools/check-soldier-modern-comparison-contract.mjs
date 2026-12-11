@@ -7,14 +7,29 @@ const parse=s=>Number(s.replaceAll(',',''));
 const origins='#originTable tbody tr[data-career-status="birth"]';
 const ready=async(page)=>{await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:90000});assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');};
 async function verifyMobile(page){
-  const mobile=[];
-  for(const width of [620,390]){
-   await page.setViewportSize({width,height:844});
-   const shell=page.locator('#originTableScroll');await page.locator('#scrollStatsRight').scrollIntoViewIfNeeded();await shell.evaluate(e=>e.scrollTo({left:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft<=2);
-   const measure=()=>page.evaluate(()=>{const t=document.querySelector('#originTable'),s=document.querySelector('#originTableScroll'),o=t.querySelector('td.sticky-origin'),h=t.querySelector('th.sticky-origin');return {viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,table:t.getBoundingClientRect().width,panel:s.clientWidth,sticky:getComputedStyle(o).position,display:getComputedStyle(o).display,headerDisplay:getComputedStyle(h).display,nameWidth:o.getBoundingClientRect().width,left:o.getBoundingClientRect().left,scroll:s.scrollLeft};});
-   const before=await measure();assert(before.pageWidth<=width+1&&before.table>before.panel&&before.sticky==='sticky'&&before.display==='table-cell'&&before.headerDisplay==='table-cell'&&before.nameWidth>=100&&before.nameWidth<=135,JSON.stringify(before));await page.locator('#scrollStatsRight').click();await page.waitForFunction(start=>document.querySelector('#originTableScroll').scrollLeft>=start+200,before.scroll,{timeout:8000});const after=await measure();assert(after.scroll-before.scroll>=200&&Math.abs(after.left-before.left)<=2&&after.display==='table-cell'&&after.headerDisplay==='table-cell',JSON.stringify({before,after}));mobile.push({width,before,after});
-  }
-  return mobile;
+ const mobile=[],shell=page.locator('#originTableScroll');
+ const stable=()=>page.locator('#originTable tbody tr[data-career-status="birth"]').evaluateAll(rs=>rs.map(r=>({key:r.dataset.routeKey,stats:[...r.querySelectorAll('td.num')].map(x=>x.textContent)})));
+ const original=await stable();assert(original.length>0);
+ for(const width of [320,390,620,640,641,1000]){
+  await page.setViewportSize({width,height:844});
+  await page.locator('#scrollStatsRight').scrollIntoViewIfNeeded();await shell.evaluate(e=>e.scrollTo({left:0,top:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft<=2);
+  const measure=()=>page.evaluate(()=>{
+   const t=document.querySelector('#originTable'),s=document.querySelector('#originTableScroll'),row=t.querySelector('tbody tr[data-career-status="birth"]');
+   const cell=(e)=>({width:e.getBoundingClientRect().width,left:e.getBoundingClientRect().left,position:getComputedStyle(e).position,display:getComputedStyle(e).display});
+   return {viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,table:t.getBoundingClientRect().width,tableDisplay:getComputedStyle(t).display,panel:s.clientWidth,scroll:s.scrollLeft,select:cell(row.querySelector('.sticky-select')),origin:cell(row.querySelector('.sticky-origin')),originHead:cell(t.querySelector('th.sticky-origin')),body:cell(row.querySelector('.sticky-body')),bodyHead:cell(t.querySelector('th.sticky-body')),bodyWidths:[...t.querySelectorAll('tbody td.sticky-body')].map(e=>e.getBoundingClientRect().width),status:cell(row.querySelector('td:nth-child(4)')),statCount:row.querySelectorAll('td.num').length};
+  });
+  const before=await measure(),small=width<=640,expectedOrigin=small?110:150,expectedBody=small?85:102;
+  assert.equal(before.viewport,width);assert(before.pageWidth<=width+1&&before.table>before.panel&&before.tableDisplay==='table',JSON.stringify(before));
+  assert.equal(before.origin.position,'sticky');assert.equal(before.originHead.position,'sticky');assert.equal(before.origin.display,'table-cell');assert.equal(before.originHead.display,'table-cell');
+  assert(Math.abs(before.origin.width-expectedOrigin)<=1,JSON.stringify(before));assert(Math.abs(before.body.width-expectedBody)<=1&&Math.abs(before.bodyHead.width-expectedBody)<=1&&before.bodyWidths.every(n=>Math.abs(n-expectedBody)<=1),JSON.stringify(before));assert.equal(before.body.position,small?'static':'sticky');assert.equal(before.select.position,'sticky');assert.equal(before.status.display,'table-cell');assert(before.statCount>=13);
+  await page.locator('#scrollStatsRight').click();await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft>=200,null,{timeout:8000});const after=await measure();
+  assert(Math.abs(after.origin.left-before.origin.left)<=2&&Math.abs(after.originHead.left-before.originHead.left)<=2&&Math.abs(after.select.left-before.select.left)<=2,JSON.stringify({before,after}));
+  if(small)assert(after.body.left<before.body.left-100);else assert(Math.abs(after.body.left-before.body.left)<=2);
+  await page.locator('#scrollStatsLeft').click();await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft<=2,null,{timeout:8000});const returned=await measure();
+  assert(Math.abs(returned.origin.left-before.origin.left)<=2&&Math.abs(returned.body.left-before.body.left)<=2);assert.deepEqual(await stable(),original);
+  mobile.push({width,before,after,returned});
+ }
+ return mobile;
 }
 export async function checkSoldierComparison(browser,{base,part='all',log=console.log}={}){
  assert(['all','birth','mobile','training','route'].includes(part));const result={checks:[],part,uiErrors:[],cases:{}};
@@ -43,7 +58,7 @@ export async function checkSoldierComparison(browser,{base,part='all',log=consol
   const mobile=await verifyMobile(page);
   assert.equal(await page.locator('input[type=file],#catalogGrouping,#legacyMaximaArchive,#transformationPlanner,#maximaTable').count(),0);
   result.cases.birth={origins:72,verifiedCells:1872,mobile,bodyFilter:same.length,maxTotal:Math.max(...max.map(r=>parse(r.values[12])))};
-  check('620px/390px actual sticky header and origin, horizontal scroll confined to table, read-only UI',mobile);
+  check('Six viewport widths: exact header/body sizing, sticky origin, bidirectional scroll, immutable stats',mobile);
  }finally{await page.close()}
  }
  if(part==='mobile'){
@@ -52,7 +67,7 @@ export async function checkSoldierComparison(browser,{base,part='all',log=consol
   await page.goto(new URL('soldiers/modern/?routeStatus=birth&metric=birthMin',base).href,{waitUntil:'commit',timeout:90000});await ready(page);
   assert.equal(await page.locator(origins).count(),72);
   const mobile=await verifyMobile(page);result.cases.mobile=mobile;
-  check('620px and 390px scroll button delta and sticky origin/header',mobile);
+  check('Six viewport widths: exact header/body sizing, sticky origin, bidirectional scroll, immutable stats',mobile);
  }finally{await page.close()}
  }
  if(part==='all'||part==='training'){

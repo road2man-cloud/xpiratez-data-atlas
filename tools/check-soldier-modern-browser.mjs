@@ -174,31 +174,9 @@ try{
      'Unresolved origins must identify the first missing research/event evidence, not a fabricated stat');
  }
  console.log('PASS independent clone/farmer origins and unresolved paths never receive fabricated maxima');
- await page.goto(url('trainings/?training=STR_BASIC_FIREARMS_TRAINING'));
- await page.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='validated',null,{timeout:60000});
- assert(new URL(page.url()).pathname.endsWith('/soldiers/modern/'));
- assert.equal(await page.locator('#trainingTable,input[type=file]').count(),0);
- await page.locator('#researchDialog[open]').waitFor({timeout:15000});
- await page.waitForFunction(()=>['conditional-replayed','unresolved'].includes(document.querySelector('#researchDetail [data-training-chronology-output]')?.dataset.logicalResearchStatus),null,{timeout:60000});
- assert.equal(await page.locator('#researchDetail [data-training-chronology-output] ol.dialog-list').count(),1,'Training detail must render jointly replayed requirements');
- assert((await page.locator('#researchDetail').innerText()).includes('기본 총기 훈련'));
- await page.locator('#closeResearchDialog').click();
- await page.setViewportSize({width:390,height:844});
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
- assert.equal(overflow,false,'No mobile page horizontal overflow');
- const mobile=await page.evaluate(()=>({
-   table:document.querySelector('#originTable').getBoundingClientRect().width,
-   panel:document.querySelector('#originTableScroll').clientWidth,
-   name:document.querySelector('#originTable tbody td:first-child').getBoundingClientRect().width,
-   stickyName:getComputedStyle(document.querySelector('#originTable tbody td:first-child')).position,
-   stickySum:getComputedStyle(document.querySelector('#originTable tbody td:nth-child(3)')).position,
-   hiddenStatus:getComputedStyle(document.querySelector('#originTable tbody td:nth-child(2)')).display
- }));
- assert(mobile.table>mobile.panel&&mobile.name<=135&&mobile.stickyName==='sticky'&&mobile.stickySum==='sticky'&&mobile.hiddenStatus==='none',JSON.stringify(mobile));
- await page.locator('#scrollStatsRight').click();
- await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft>50);
- assert.equal(await page.locator('#originTable').evaluate(e=>getComputedStyle(e).display),'table');
- console.log('PASS 390px mobile: genuine swipeable 12-stat table, compact pinned name and total, working next-columns control');
+ // Basic firearms redirect and joint chronology are mandatory in checkAcquisitionGraph. Current real comparison mobile layout is mandatory below.
+ const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
+ const mobile=await checkSoldierComparison(browser,{base,part:'mobile'});assert.equal(mobile.cases.mobile.length,6);
  await page.goto(url('captains/'));
  await page.waitForSelector('#bsCount[data-career-status="loaded"]',{timeout:60000});
  await page.waitForSelector('#bsTable tr[data-branch-id]',{timeout:60000});
