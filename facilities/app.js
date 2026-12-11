@@ -95,7 +95,7 @@ function render(){
   document.querySelectorAll("th[data-sort]").forEach(el=>el.addEventListener("click",()=>{const k=el.dataset.sort;if(sort.key===k)sort.dir*=-1;else sort={key:k,dir:k==="name"?1:-1};render()}));
   document.querySelectorAll("#facilityTable tbody tr").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.id)));
 }
-function researchHtml(d){
+function nominalResearchHtml(d){
   const p=d.researchPlan||{},nodes=(p.nodeIds||[]).map(id=>SUPPORT?.researchCatalog?.[id]).filter(Boolean);
   const roots=(p.roots||[]).map(id=>SUPPORT?.researchCatalog?.[id]||{id,koName:id});
   if(!nodes.length)return '<div class="section-card"><strong>연구 선행</strong><span class="muted">추적 가능한 research 선행 없음</span></div>';
@@ -143,6 +143,22 @@ async function detailFor(row){
   }
   return DETAIL_BUCKETS.get(row.bucket)[row.id]||null;
 }
+// Direct construction gates are the canonical input; the reverse dependency
+// table below is evidence only, not a claimed execution order.
+function researchHtml(d){
+  return '<div class="section-card" data-facility-research-chronology><p>공통 시간순 연구경로를 불러오는 중…</p></div>'+
+    '<details><summary>원본 명목 선행 연구망 (실행 순서 아님)</summary>'+nominalResearchHtml(d)+'</details>';
+}
+function mountFacilityResearch(d){
+  const host=$('#detailBody [data-facility-research-chronology]');
+  if(!host?.isConnected)return;
+  const ids=Array.isArray(d.requires)?d.requires.map(x=>typeof x==='string'?x:x?.id):null;
+  import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(({mountTechResearchChronology})=>{
+    if(!host.isConnected)return;
+    host.replaceChildren();
+    mountTechResearchChronology(host,{sourceVersion:'v.o1.1.1',kind:'facility',facilityId:d.id,ids,meta:DATA.meta,initiallyOpen:true});
+  }).catch(e=>{if(host.isConnected)host.textContent='미해결 연구경로: '+e.message;});
+}
 async function openDetail(id){
   const row=(DATA.index||[]).find(x=>x.id===id);if(!row)return;
   const [d]=await Promise.all([detailFor(row),loadSupport()]);if(!d)return;
@@ -157,6 +173,7 @@ async function openDetail(id){
   '<h3 class="section-title">시설 ID 역참조</h3><div class="section-card">'+refsHtml(d)+'</div>'+
   '<details><summary>원본 effective facility 룰 보기</summary><p class="muted">맵 배치 전용 필드 '+esc((d.omittedLayoutFields||[]).join(", ")||"없음")+' 및 스프라이트/사운드 리소스는 공개 데이터에서 분리했습니다.</p><pre class="raw">'+esc(JSON.stringify(d.raw,null,2))+'</pre></details>';
   if(!$("#detailDialog").open)$("#detailDialog").showModal();
+  mountFacilityResearch(d);
   // Stable, reloadable link from a research/item facility-function path.
   const deepLink='#facility='+encodeURIComponent(id);
   if(location.hash!==deepLink)history.replaceState(null,'',deepLink);

@@ -1,4 +1,4 @@
-import {statKeys,filterRows,sum,routeObjective,routeThreshold,filterCareerRequirements} from './branch-soldier-atlas-career-core.js?v=46-completion';
+import {statKeys,filterRows,sum,routeObjective,routeThreshold,filterCareerRequirements} from './branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
 // One row is one recorded route, never a synthetic maximum assembled from other rows.
 // Select a single witness for each body under the selected objective. Keep independent
 // ceilings separate: they may come from a different conditional model or route.
@@ -102,9 +102,15 @@ export function filterTable(rows,f,context){
  const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('ko-KR');
  const tokens=norm(f.q).trim().split(/\s+/).filter(Boolean);
  const pair=new Set([f.a,f.b].filter(Boolean));
- const chosen=filterCareerRequirements(filterStatMinimums(filterRows(rows,{...f,branch:pair.size?'':f.branch,body:'',branchCaptains:context.branchCaptains}),f.minima,f.metric||'cap',profiles),f,context);
+ const chosen=filterCareerRequirements(filterStatMinimums(filterRows(rows,{...f,branch:pair.size?'':f.branch,body:'',captain:'',branchCaptains:context.branchCaptains}),f.minima,f.metric||'cap',profiles),f,context);
  return chosen.filter(r=>{
   if(pair.size&&!pair.has(r.branch))return false;
+  // Branch ID remains the original ledger scope. Captain selection is a
+  // completion predicate on the actual route, not the historical branch list.
+  if(f.captain){
+   const captainIds=Array.isArray(r.replayCaptainIds)?r.replayCaptainIds:context.branchCaptains?.get(r.branch)||[];
+   if(!captainIds.includes(f.captain)&&!(context.pendingResearch?.(r)===true))return false;
+  }
   if(f.body&&(r.body!==f.body))return false;
   if(f.missingOnly&&!r.missing)return false;
   if(f.fixedOptimumOnly&&!r.fixedModelOptimum)return false;
@@ -118,7 +124,10 @@ export function filterTable(rows,f,context){
   if(f.selectedOnly&&!selected.has(r.key))return false;
   if(!tokens.length)return true;
   const b=branches.get(r.branch),p=profiles.get(r.origin);
-  const hay=norm([r.key,r.id,r.powerChoice,name(r.powerChoice),r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...(b?.captain||[]).flatMap(i=>[i,name(i)]),...Object.values(b?.choices||{}).flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
+  const captainIds=Array.isArray(r.replayCaptainIds)?r.replayCaptainIds:b?.captain||[];
+  const choiceIds=r.replayChoices?Object.values(r.replayChoices).flat():Object.values(b?.choices||{});
+  const powerChoice=r.replayProjection&&!r.active?.includes(r.powerChoice)?null:r.powerChoice;
+  const hay=norm([r.key,r.id,powerChoice,name(powerChoice),r.origin,origin(r.origin),p?.soldierKoName,p?.soldierEnName,r.body,name(r.body),r.branch,b?.rank,...captainIds.flatMap(i=>[i,name(i)]),...choiceIds.flatMap(i=>[i,name(i)]),...r.order.flatMap(i=>[i,name(i)]),...(r.traits||[]).flatMap(i=>[i,name(i)]),...(r.requiredResearch||[]).flatMap(i=>[i,name(i)]),...(p?.requires||[]).flatMap(i=>[i,name(i)]),...Object.keys(p?.acquisitionRequiredItems||{}).flatMap(i=>[i,name(i)])].join(' '));
   return tokens.every(t=>hay.includes(t));
  });
 }
@@ -128,9 +137,9 @@ export function columnValue(r,col,metric,{profiles,branches,names}){
  switch(col){
  case 'origin':return p?.sourceKoName||p?.sourceEnName||r.origin;
  case 'body':return r.body?name(r.body):null;
- case 'captain':return b?b.captain.map(name).join(' → '):null;
+ case 'captain':return Array.isArray(r.replayCaptainIds)?r.replayCaptainIds.map(name).join(' → ')||null:b?b.captain.map(name).join(' → '):null;
  case 'branch':return b?.rank??null;
- case 'path':case 'cause':case 'queen':case 'codex':return b?.choices[col]?name(b.choices[col]):null;
+ case 'path':case 'cause':case 'queen':case 'codex':return r.replayChoices?(r.replayChoices[col]||[]).map(name).join(' · ')||null:b?.choices[col]?name(b.choices[col]):null;
  case 'depth':return r.missing?null:r.order.length;
  case 'traitCount':return r.traits?.length??null;
  case 'difficulty':return r.difficulties.length?r.difficulties.join(', '):null;

@@ -1,7 +1,8 @@
-import {applySpecimenPurchase} from './specimen-supply.js?v=20261130-supply-2';
+import {applyFacilityCapability} from './facility-capability.js';
+import {applySpecimenPurchase,checkMapSpecimenAssumption,mapSpecimenClaimKey} from './specimen-supply.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 // Acquisition-aware orchestration of the EXISTING campaign verifier.
 // Research/auto queues/free awards/transforms are never simulated separately.
-import {verifyCampaignSequence} from './campaign-proof.js?v=20261130-event-timeline-5';
+import {verifyCampaignSequence} from './campaign-proof.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {initialState,bonusStats,STAT_KEYS} from './eligibility.js';
 import {eventScriptVerdict} from './event-chronology.js';
 import {auditOriginCampaignContext} from './origin-campaign-context.js?v=20261105-campaign-context-1';
@@ -86,7 +87,14 @@ export function applyOriginWitnessStep(input,step,data){
       return {ok:true,world,assumed:true,notes:['게임 시작 난이도 '+step.difficulty+'로 고정한 조건부 시나리오']};
     }
     if(step.type==='externalInputs'){
+      const hasMapClaim=Object.hasOwn(step,'mapLootEvidence');
+      if(hasMapClaim&&Object.hasOwn(step,'facilityEvidence'))throw Error('map/facility evidence mixed');
+      if(Object.hasOwn(step,'facilityEvidence'))return applyFacilityCapability(input,step,data);
       if(step.assumption!==true||!step.reason)throw Error('미확보 자원 가정을 명시해야 함');
+      const mapCheck=Object.hasOwn(step,'mapLootEvidence')?checkMapSpecimenAssumption(world,step,data):null;
+      if(mapCheck&&!mapCheck.ok)throw Error(mapCheck.reason);
+      const claimKey=hasMapClaim?mapSpecimenClaimKey(step.mapLootEvidence):null;
+      if(claimKey!==null&&world.mapClaimKeys?.includes(claimKey))throw Error('duplicate map claim: '+claimKey);
       for(const [id,n] of Object.entries(step.items||{})){
         if((!data.itemSupply?.[id]&&!data.sourceItemIds?.has(id))||!Number.isSafeInteger(n)||n<1||n>1000000)
           throw Error('원본에 없는 물품/잘못된 수량: '+id);
@@ -95,22 +103,15 @@ export function applyOriginWitnessStep(input,step,data){
       const known=knownBaseFunctions(data);
       for(const id of step.functions||[]){if(!known.has(id))throw Error('알 수 없는 기지 기능: '+id);world.baseFunctions.add(id);}
       if(step.funds!=null){if(!Number.isSafeInteger(step.funds)||step.funds<0||step.funds>1000000000)throw Error('자금 가정 범위 오류');world.funds+=step.funds;}
-      return {ok:true,world,assumed:true,notes:['외부 획득 미검증: '+step.reason]};
+      if(claimKey!==null)world.mapClaimKeys=[...(world.mapClaimKeys||[]),claimKey];
+      return {ok:true,world,assumed:true,notes:['외부 획득 미검증: '+step.reason,...(mapCheck?.notes||[])]};
     }
     if(step.type==='recruit')return {ok:true,...recruit(world,step,data)};
     const result=verifyCampaignSequence(world,[step],data,{includeChronology:true});
     if(result.trace?.length!==1||result.trace[0].kind!=='applied')
       throw Error(result.trace?.at(-1)?.reason?.join('; ')||result.message||'기존 재생기에서 승인되지 않음');
-    // OXCE consumes a destroyItem sample when its laboratory project starts.
-    // The legacy completion verifier validates the sample but does not deduct
-    // it; this wrapper accounts for the one consumption, not for free grants.
-    if(step.type==='research'||step.type==='repeatResearch'){
-      const r=data.researchRules[step.id];
-      if(r.needItem&&r.destroyItem){const id=r.neededItem||step.id;
-        if(own(result.world.items,id)<1)throw Error('연구 표본 소모 부족: '+id);
-        result.world.items[id]--;
-      }
-    }
+    // Sample settlement belongs to the common campaign completion action.
+    // Do not deduct here: the queue has already seen the settled inventory.
     return {ok:true,world:result.world,chronology:result.chronology?.[0]||[],notes:result.trace[0].notes||[],
       assumed:result.kind==='conditional'||step.type==='advanceMonth'};
   }catch(error){return {ok:false,world:input,reason:error.message};}

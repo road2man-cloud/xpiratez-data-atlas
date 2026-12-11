@@ -1,7 +1,7 @@
 // Source-backed fixed specimen event candidates. No event-only or random award is invented.
 // Reuse existing eventResearch replay, including campaign/geography and free-award checks.
 const routeCache=new WeakMap();
-export function fixedSpecimenEventRoutes(data,item){
+export function fixedSpecimenEventRoutes(data,item,{allowRandomOneOf=false}={}){
  const arr=x=>Array.isArray(x)?x:[];
  if(!data?.itemSupply?.[item]?.exists)return [];
  let ix=routeCache.get(data);
@@ -23,8 +23,9 @@ export function fixedSpecimenEventRoutes(data,item){
  const result=[],seen=new Set();
  for(const grant of arr(data.itemSupply[item].eventGrants)){
   const fixed=arr(grant.grants).filter(x=>['every','everyMulti'].includes(x.mode));
-  if(!fixed.length||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<=0))continue;
-  const quantity=fixed.reduce((n,x)=>n+x.count,0);
+  const random=allowRandomOneOf&&arr(grant.grants).some(x=>x.mode==='randomOneOf'&&Number.isSafeInteger(x.choices)&&x.choices>0&&x.choices<=1000000);
+  if((!fixed.length&&!random)||fixed.some(x=>!Number.isSafeInteger(x.count)||x.count<=0))continue;
+  const quantity=fixed.reduce((n,x)=>n+x.count,0)+(random?1:0);
   if(!Number.isSafeInteger(quantity)||quantity>1000000)continue;
   const scripts=new Set(arr(grant.scriptIds));
   for(const route of ix.get(grant.event)||[]){
@@ -38,7 +39,7 @@ export function fixedSpecimenEventRoutes(data,item){
 }
 
 export function earliestSpecimenEventMonth(script,current){
- if(!Number.isSafeInteger(current)||current<0||Number(script.executionOdds)===0)return null;
+ if(!Number.isSafeInteger(current)||current<0||script.executionOdds!=null&&Number(script.executionOdds)===0)return null;
  const first=script.firstMonth==null?0:Number(script.firstMonth),last=script.lastMonth==null?-1:Number(script.lastMonth);
  if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))return null;
  let month=Math.max(current,first,0);
@@ -53,4 +54,21 @@ export function earliestSpecimenEventMonth(script,current){
   }
  }
  return last>=0&&month>last?null:month;
+}
+
+// Gate order is a planner choice, not a new acquisition rule. Include
+// intermediate item acquisition boundaries in addition to before/after.
+export function specimenGatePlans(orders,needsItems,{maxExtra=8}={}){
+ const plans=orders.map(deps=>({deps,at:deps.length}));
+ if(!needsItems)return plans;
+ const extra=[],seen=new Set(plans.map(p=>JSON.stringify([p.deps,p.at])));
+ for(const deps of orders.slice(0,3)){
+  for(const at of [0,Math.max(0,deps.length-1),Math.floor(deps.length/2),1]){
+   if(at>=deps.length)continue;
+   const key=JSON.stringify([deps,at]);if(seen.has(key))continue;seen.add(key);
+   extra.push({deps,at});if(extra.length>=maxExtra)break;
+  }
+  if(extra.length>=maxExtra)break;
+ }
+ plans.splice(1,0,...extra);return plans;
 }

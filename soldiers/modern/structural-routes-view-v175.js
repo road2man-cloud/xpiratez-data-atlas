@@ -1,5 +1,6 @@
 // Structural candidate data inside the existing canonical body/training catalog.
-import {mountLogicalResearchRoute} from './logical-research-route.js?v=20261130-gate-repair-6';
+import {mountLogicalResearchRoute} from './logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {acquisitionResearchRequest,trainingResearchRequest} from './acquisition-tech-view.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=x=>Array.isArray(x)?x:[];
 const url=new URL('../../data/soldier-structural-routes-v175.json',import.meta.url);
@@ -77,7 +78,7 @@ export function mountStructuralRoutes(host,data,profiles,{names={},catalog=null}
  const byId=new Map(data.transformations.map(t=>[t.id,t])),bodyNames=new Map(data.soldiers.map(b=>[b.id,b.koName||b.id]));
  const labels=id=>byId.get(id)?.koName||names[id]||id;
  const button=id=>'<button type="button" data-canonical-training="'+esc(id)+'">'+esc(labels(id))+'</button>';
- host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 시간순 연구경로</summary><p class="scope-note">직접 요구 연구를 동일 캠페인 연구 상태에서 순방향 재생합니다. 연구실 선행·이벤트·재고·계급·능력치·생존 상태의 실제 충족은 미판정입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
+ host.innerHTML='<details><summary>출생처별 훈련·변신 순서 및 시간순 연구경로</summary><p class="scope-note">출생 및 각 훈련 직전의 연구·명시 재료 조건을 동일 캠페인에서 순방향 재생합니다. 모집·훈련 실행과 재료 소비는 미적용이므로 단계 사이 재료 재사용이 가능하며, 전체 육성 가능성의 증명은 아닙니다. 다른 이벤트 트리거·계급·능력치·생존 상태는 별도입니다. 복제·아이템 전환은 같은 대원의 후속 경로와 구분합니다.</p><label>출생처 <select data-v175-profile>'+profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sourceKoName||p.sourceEnName||p.id)+'</option>').join('')+'</select></label><div data-v175-output>펼치면 생산 경로를 불러옵니다.</div></details>';
  const d=host.querySelector('details'),select=host.querySelector('[data-v175-profile]'),out=host.querySelector('[data-v175-output]');
  let loaded=null,loading=false,conditions=null,conditionError='';
  const labelList=ids=>arr(ids).map(id=>esc(labels(id))+' ('+esc(id)+')').join(' · ')||'없음';
@@ -91,8 +92,32 @@ export function mountStructuralRoutes(host,data,profiles,{names={},catalog=null}
   const path=d.dataset.v178Path.split('|'),target=d.querySelector('[data-v178-segments]');
   if(!target)return;d.dataset.rendered='true';
   const profile=profiles.find(p=>p.id===select.value);
-  const groups=[{label:'출생 전 요구 연구',ids:profile?.requires||[]},...path.map((id,i)=>({label:'훈련 '+(i+1)+' 이전 · '+labels(id),ids:byId.get(id)?.requires||[]}))];
-  mountLogicalResearchRoute(target,data,groups,labels,catalog);
+  if(!profile){target.textContent='미해결: 출생 프로필 누락';return;}
+  const output=document.createElement('div');
+  const render=script=>{
+   output.replaceChildren();
+   try{
+    const request=acquisitionResearchRequest(profile,{script});
+    if(request.chooseEvent){output.textContent='미해결: 출생 이벤트 대안을 선택해야 합니다.';return;}
+    const groups=[{label:'출생 전 요구 조건',ids:request.ids,blocked:request.blocked,eventWindow:request.eventWindow,items:request.items},...path.map((id,i)=>({...trainingResearchRequest(byId.get(id)),label:'훈련 '+(i+1)+' 이전 · '+labels(id)}))];
+    // These are readiness checkpoints only. Do not claim item consumption
+    // or an executed soldier transformation from a structural candidate.
+    const note=document.createElement('p');note.textContent='단계별 보유 조건만 재생합니다. 실제 출생·시술·소비 미적용 (동일 재료 재사용 가능).';output.append(note);
+    const body=document.createElement('div');output.append(body);
+    mountLogicalResearchRoute(body,data,groups,labels,catalog);
+   }catch(e){output.textContent='미해결: '+e.message;}
+  };
+  if(profile.sourceType==='event'){
+   const scripts=arr(profile.acquisitionEventScripts).filter(s=>s&&typeof s.script==='string'&&s.script);
+   if(!scripts.length){target.append(output);render(null);return;}
+   const label=document.createElement('label');label.textContent='출생 이벤트 대안 (OR) ';
+   const choice=document.createElement('select');
+   if(scripts.length>1){const o=document.createElement('option');o.value='';o.textContent='대안 선택';choice.append(o);}
+   scripts.forEach((script,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=labels(script.script);choice.append(o);});
+   label.append(choice);target.append(label,output);choice.value=scripts.length===1?'0':'';
+   const change=()=>{if(choice.value===''){output.textContent='출생 이벤트 대안을 선택하세요.';return;}render(scripts[Number(choice.value)]||null);};
+   choice.addEventListener('change',change);change();
+  }else{target.append(output);render(null);}
  }
  function conditionHtml(record){
   if(!record)return '';

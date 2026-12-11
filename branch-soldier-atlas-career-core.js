@@ -157,7 +157,7 @@ export function completionSummaryText(completion){
  const f=n=>Number.isSafeInteger(n)?n.toLocaleString('ko-KR'):'미확정';
  const final=completion.finalCareerAdmission;
  if(!['ATLAS_CAREER_SUCCESSOR_CLOSURE_V2','ATLAS_CAREER_BODY_SCOPE_CLOSURE_V3'].includes(final?.schema))return '최종 육성 종결 판정 자료 미연결 · 이전 연구 도달 수치는 완결 조합 아님';
- return (final.schema==='ATLAS_CAREER_BODY_SCOPE_CLOSURE_V3'?'병종 유지·성장캡 복원 조건부 최종 완결 조합 ':'최종 완결 조합 ')+f(s.completeCombinations)+'개 (일반 '+f(s.completeCombinations-(s.finalCareer?.byFinalBody?.STR_SOLDIER_CHORT||0))+' / 코르트 '+f(s.finalCareer?.byFinalBody?.STR_SOLDIER_CHORT||0)+') · 최종 연구 도달 탐색 조합 '+f(s.researchLineCombinations)+'개 (최종 행 제외) · 종결 증명된 출생처 '+f(s.completeOrigins)+'/'+f(s.origins)+' · 미완결 고유 탐색 근거 '+f(s.unresolvedEvidence)+'개 · 실제 게임 인증 '+f(s.actualGameCombinations??0)+'개 · '+CAREER_STAT_POLICY.label+' 기준 · 전체 탐색 공간 미확정';
+ return (final.schema==='ATLAS_CAREER_BODY_SCOPE_CLOSURE_V3'?'병종 유지·성장캡 복원 조건부 최종 완결 조합 ':'최종 완결 조합 ')+f(s.completeCombinations)+'개 (일반 '+f(s.completeCombinations-(s.finalCareer?.byFinalBody?.STR_SOLDIER_CHORT||0))+' / 코르트 '+f(s.finalCareer?.byFinalBody?.STR_SOLDIER_CHORT||0)+') · 최종 연구 도달 탐색 조합 '+f(s.researchLineCombinations)+'개 (최종 행 제외) · 종결 증명된 출생처 '+f(s.completeOrigins)+'/'+f(s.origins)+' · 미완결 고유 탐색 근거 '+f(s.unresolvedEvidence)+'개 · 원본 최종 연구 목표 '+f(Array.isArray(completion.terminalRule?.targets)?completion.terminalRule.targets.length:null)+'개 · 조건부 조달 계획 '+f(completion.terminalSupply?.terminalPlans)+'개 · 실제 게임 인증 '+f(s.actualGameCombinations??0)+'개 · '+CAREER_STAT_POLICY.label+' 기준 · 전체 탐색 공간 미확정';
 }
 export function exactCareerUrl(r){
  if(r.overcapEvidence)return routeUrl(r);

@@ -1,4 +1,4 @@
-import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261130-free-order-1';
+import {hydrateLegacyResearchOrder,truncateUnknownLegacyFreeOrder} from '../../research/legacy-free-order.js?v=20261201-legacy-prefix-state-1';
 // Horizontal, source-first X-Piratez acquisition tech viewer.
 // Edges point from prerequisite (left) to goal (right). The source model
 // keeps AND/OR distinctions; this module only controls presentation.
@@ -15,15 +15,168 @@ const amount=x=>Number(x).toLocaleString('ko-KR');
 const makeNode=(kind,id,note='')=>({kind,id,note,children:[]});
 const splitId=s=>String(s||'').split(':').slice(1).join(':');
 const maxBranch=9;
+
+// For a known origin ledger, replay only through its actual recruitment.
+// Otherwise request all direct research gates in ONE state; do not union
+// alternative event scripts or claim that research alone acquires a soldier.
+export function acquisitionResearchRequest(profile,{script=null,steps=null}={}){
+  const recruitment=script||!Array.isArray(steps)?-1:steps.findIndex(a=>a?.type==='recruit'&&a.profile===profile.id);
+  if(recruitment>=0)return {mode:'ledger',actions:steps.slice(0,recruitment+1)};
+  const ids=[...new Set([...list(profile.requires),...list(script?.researchPositive)])];
+  // For an event, possession in the modeled base is sufficient but not
+  // necessary for the engine's all-base/craft item trigger. Do not claim
+  // event occurrence or interpret trigger possession as consumed material.
+  const items=profile.sourceType==='event'?Object.fromEntries(list(script?.itemPositive).map(id=>[id,1])):(profile.acquisitionRequiredItems||{});
+  return {mode:'gates',ids,blocked:[...new Set(list(script?.researchNegative))],
+    items,
+    eventWindow:script?{firstMonth:script.firstMonth??null,lastMonth:script.lastMonth??null,executionOdds:script.executionOdds??null,mode:script.mode??null,monthWeights:script.monthWeights,
+      ...(['oneTimeSequential','oneTimeRandom'].includes(script.mode)?{eventId:script.eventId||profile.sourceId,oneTimeEarlier:list(script.oneTimeEarlier)}:{})}:null,
+    script:script?.script||null,chooseEvent:profile.sourceType==='event'&&!script};
+}
+export function acquisitionBlockedResearch(history,blocked){
+  const completed=new Set(),disabled=new Set();
+  for(const {trace={}} of history||[]){
+    for(const id of list(trace.added))completed.add(id);
+    for(const id of list(trace.removed))completed.delete(id);
+    for(const id of list(trace.closed))disabled.add(id);
+    for(const id of list(trace.reopened))disabled.delete(id);
+  }
+  return blocked.filter(id=>completed.has(id)&&!disabled.has(id));
+}
+function mountBirthResearch(host,{profile,script=null,steps=null,data,catalog,name,cache}){
+  const request=acquisitionResearchRequest(profile,{script,steps});
+  // Cache the exact request, including the chosen ledger and all script gates.
+  const key=JSON.stringify([profile.id,request]);
+  const section=document.createElement('section');section.dataset.birthResearchChronology=request.mode;
+  const h=document.createElement('h3');h.textContent='게임 시작 → '+(name(profile.sourceId)||profile.sourceId)+' · 시간순 연구경로';section.append(h);
+  const note=document.createElement('p');note.className='tech-adapter-notice';
+  note.textContent=request.mode==='ledger'?'선택된 병종 원장을 모집 시점까지 같은 캠페인에서 재생합니다. 표본·이벤트·시설 가정은 원장에 보존됩니다.':
+    request.chooseEvent?'공통 직접 연구 요구만 같은 상태에서 재생합니다. 아래 원본 조건에서 개별 이벤트 스크립트를 선택하면 그 분기의 추가 연구를 함께 계산합니다.':
+    '선택한 출생 방법의 연구·명시 실물 및 월 조건을 같은 상태에서 재생합니다. 이벤트 실물은 모형 기지 보유 조건으로 확인하며, 실제 모집·다른 트리거·시설·확률·소비는 별도입니다.';
+  section.append(note);
+  const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
+  if(request.chooseEvent){output.dataset.logicalResearchStatus='unresolved';output.textContent='출생 이벤트 스크립트를 선택하거나 색인된 원장을 연결해야 합니다. 공통 연구만으로 이 출생 경로를 충족했다고 판정하지 않습니다.';return;}
+  if(request.mode==='gates'&&!request.ids.length&&!request.eventWindow&&!request.blocked.length&&!Object.keys(request.items||{}).length){
+    output.dataset.logicalResearchStatus='no-direct-gates';
+    output.textContent='이 선택에 기록된 직접 연구 요구 없음 · 실제 획득 또는 이벤트 발생을 입증하지 않습니다.';
+    if(request.blocked.length){const p=document.createElement('p');p.textContent='이 이벤트의 금지 연구: '+request.blocked.map(name).join(' · ');output.append(p);}
+    return;
+  }
+  output.dataset.logicalResearchStatus='loading';output.textContent='공통 순방향 연구경로 생성 중…';
+  const run=()=>{
+    if(!output.isConnected)return;
+    if(!cache.has(key)){
+      const promise=import('./logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(engine=>{
+        if(request.mode==='ledger'){
+          const input=engine.prepareForwardData(data,catalog);
+          const result=engine.repairLogicalResearchRoute(request.actions,input,{contextual:true});
+          return {engine,result,rules:input.researchRules};
+        }
+        const {result,rules}=engine.getLogicalResearchGroups(data,[{label:(name(profile.sourceId)||profile.sourceId)+' · 동시 연구 요구',ids:request.ids,blocked:request.blocked,eventWindow:request.eventWindow,items:request.items}],catalog);
+        const conflicts=acquisitionBlockedResearch(result.history,request.blocked);
+        const checked=conflicts.length&&result.kind==='conditional-replayed'?{...result,kind:'unresolved',reason:'현재 재생 경로가 선택한 출생 이벤트의 금지 연구를 활성화함: '+conflicts.map(name).join(' · ')+' · 다른 분기는 미탐색',remaining:request.ids}:result;
+        return {engine,result:checked,rules};
+      }).catch(error=>{cache.delete(key);throw error;});
+      cache.set(key,promise);
+    }
+    cache.get(key).then(({engine,result,rules})=>{
+      if(!output.isConnected)return;
+      engine.renderLogicalResearchRoute(output,result,name,rules);
+    }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+  };
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(run,0));else run();
+}
+// Direct entry point for the existing comparison table and birth viewer.
+export function mountProfileResearchChronology(host,{profile,steps=null,script=null,data,catalog,name=x=>x,cache=new Map()}){
+ if(!profile||!data?.researchRules||!catalog)throw Error('병종 출생 원본 또는 2.1 연구 색인 누락');
+ const request=acquisitionResearchRequest(profile,{script,steps});
+ if(request.mode==='ledger'||script||profile.sourceType!=='event'){
+  mountBirthResearch(host,{profile,script,steps,data,catalog,name,cache});return;
+ }
+ const scripts=list(profile.acquisitionEventScripts).filter(s=>s&&typeof s.script==='string'&&s.script);
+ if(!scripts.length){mountBirthResearch(host,{profile,data,catalog,name,cache});return;}
+ const label=document.createElement('label');label.textContent='출생 이벤트 대안 (OR · 한 번에 한 경로) ';
+ const select=document.createElement('select');select.setAttribute('aria-label','출생 이벤트 대안');
+ if(scripts.length>1){const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='이벤트 대안을 선택하세요';select.append(placeholder);}
+ scripts.forEach((s,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=(i+1)+'. '+(name(s.script)||s.script)+' ['+s.script+']';select.append(option);});
+ const body=document.createElement('div');label.append(select);host.append(label,body);
+ const render=()=>{body.replaceChildren();if(select.value===''){body.dataset.logicalResearchStatus='awaiting-event-choice';body.textContent='서로 다른 이벤트 조건을 합치지 않습니다. 대안을 선택하면 공통 시간순 경로를 표시합니다.';return;}
+  delete body.dataset.logicalResearchStatus;
+  const chosen=scripts[Number(select.value)];
+  if(!chosen){body.dataset.logicalResearchStatus='unresolved';body.textContent='미해결: 선택 이벤트 색인 없음';return;}
+  mountBirthResearch(body,{profile,script:chosen,data,catalog,name,cache});
+ };
+ select.addEventListener('change',render);select.value=scripts.length===1?'0':'';render();
+}
+// A direct training rule is a readiness checkpoint, not an executed career.
+export function trainingResearchRequest(rule){
+ if(!rule||typeof rule.id!=='string'||!rule.id)throw Error('훈련 원본 ID 누락');
+ if(!Array.isArray(rule.requires)||rule.requires.some(id=>typeof id!=='string'||!id.trim()||id!==id.trim()))throw Error('훈련 직접 연구 요구 미확인');
+ if(!Object.hasOwn(rule,'requiredItems'))throw Error('훈련 필요 재료 원본 누락');
+ const items=rule.requiredItems===null?{}:rule.requiredItems;
+ if(!items||typeof items!=='object'||Array.isArray(items)||Object.entries(items).some(([id,n])=>!id.trim()||id!==id.trim()||!Number.isSafeInteger(n)||n<1||n>1000000))
+  throw Error('훈련 필요 재료 형식 또는 수량 미지원');
+ return {label:(rule.koName||rule.id)+' · 훈련 직전 요구 조건',ids:[...new Set(rule.requires)],items:Object.fromEntries(Object.entries(items))};
+}
+export function mountTrainingResearchChronology(host,{rule,data,catalog,name=x=>x}){
+ const section=document.createElement('section'),h=document.createElement('h3'),note=document.createElement('p'),output=document.createElement('div');
+ output.dataset.trainingChronologyOutput='true';
+ h.textContent='게임 시작 → 훈련 직전 연구·재료 동시 확보';
+ note.textContent='동일 캠페인 원장에서 직접 연구 활성 상태와 명시 재료 보유를 확인합니다. 실제 시술·소비, 선행 변신, 병종, 능력치, 계급, 기지 기능, 비용과 날짜는 별도입니다.';
+ section.append(h,note,output);host.append(section);
+ try{
+  const group=trainingResearchRequest(rule);
+  if(!group.ids.length&&!Object.keys(group.items).length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='명시 직접 연구·재료 요구 없음 · 훈련 실행 가능 여부는 별도입니다.';return;}
+  output.dataset.logicalResearchStatus='loading';output.textContent='공통 시간순 연구경로 생성 중…';
+  import('./logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(engine=>{
+   if(!output.isConnected)return;
+   const {result,rules}=engine.getLogicalResearchGroups(data,[group],catalog);
+   engine.renderLogicalResearchRoute(output,result,name,rules);
+  }).catch(error=>{if(output.isConnected){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+ }catch(error){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}
+}
 // Existing research path: use the already deployed logical/forward replay engine.
 async function chronologicalResult(id,data,catalog,adapter){
-  const engine=await import('./logical-research-route.js?v=20261130-shared-chronology-12');
+  const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1');
   const input=adapter?.chronologyData?await hydrateLegacyResearchOrder(adapter.chronologyData):data;
   if(!input?.researchRules)throw Error('이 화면의 시간순 연구 원본이 연결되지 않았습니다');
   let {result,rules}=engine.getLogicalResearchRoute(input,id,adapter?.chronologyData?null:catalog);
   if(adapter?.chronologyData)result=truncateUnknownLegacyFreeOrder(result,input,[id]);
   return {engine,result,rules};
 }
+// A selected method's AND gates must coexist in ONE replayed campaign.
+function mountMethodResearch(host,request,adapter,name){
+ const section=document.createElement('section');section.dataset.methodResearchChronology=request.scope||'unresolved';
+ const h=document.createElement('h3');h.textContent='선택 방법의 공통 시간순 연구경로';section.append(h);
+ const p=document.createElement('p');p.className='tech-adapter-notice';
+ p.textContent=request.eventWindow?'선택한 스크립트의 연구 및 월 조건을 하나의 캠페인에서 재생합니다. 일회성 이벤트는 이전 발생 원장을 확인합니다. 실제 연구 소요일, 확률, 다른 트리거, 이벤트 발생 및 보상 수령은 별도입니다.':'현재 선택한 방법의 연구 요구 전체를 하나의 캠페인에서 재생합니다. 연구 표본은 색인된 구매·고정 제조·보상 경로를 우선 탐색하며, 실제 구매·제조·건설 및 자금·기지 조건은 별도 가정입니다.';section.append(p);
+ const output=document.createElement('div');output.dataset.logicalResearchRoute='';section.append(output);host.append(section);
+ if(request.error){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+request.error;return;}
+ if(!request.ids.length&&!request.blocked?.length&&!request.eventWindow&&!Object.keys(request.items||{}).length){output.dataset.logicalResearchStatus='no-direct-gates';output.textContent='직접 요구 연구 없음 · 실제 획득 가능 여부는 별도입니다.';return;}
+ const alternatives=request.eventAlternatives||[],select=alternatives.length>1?document.createElement('select'):null;
+ let generation=0;
+ if(select){
+  const label=document.createElement('label');label.textContent='이벤트 선택 방식 ';
+  for(const [i,choice] of alternatives.entries()){const option=document.createElement('option');option.value=String(i);option.textContent=choice.label;select.append(option);}
+  label.append(select);section.insertBefore(label,output);
+ }
+ const run=()=>{
+  const n=++generation,choice=alternatives[Number(select?.value||0)],window=choice?.eventWindow||request.eventWindow;
+  output.dataset.logicalResearchStatus='loading';output.textContent='공통 연구경로 생성 중…';
+  Promise.resolve().then(async()=>{
+   const engine=await import('./logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1');
+   const input=await hydrateLegacyResearchOrder(adapter.chronologyData);
+   if(!output.isConnected||generation!==n)return;
+   const {result,rules}=engine.getLogicalResearchGroups(input,[{label:request.label+(choice?' · '+choice.label:''),ids:request.ids,blocked:request.blocked,eventWindow:window,items:request.items}],null);
+   if(!output.isConnected||generation!==n)return;
+   const checked=truncateUnknownLegacyFreeOrder(result,input,request.ids);
+   engine.renderLogicalResearchRoute(output,{...checked,scope:request.scope,sourceVersion:input.meta.mod.version},name,rules);
+  }).catch(error=>{if(output.isConnected&&generation===n){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
+ };
+ if(select)select.addEventListener('change',run);
+ run();
+}
+
 function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigate=()=>{}}){
   let disposed=false,generation=0;
   const section=document.createElement('section');section.className='tech-viewer';
@@ -36,7 +189,7 @@ function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigat
   const refresh=()=>{const n=++generation;output.textContent='기존 원본의 순방향 연구경로 생성 중…';
     Promise.resolve().then(()=>chronologicalResult(id,data,catalog,adapter)).then(({engine,result,rules})=>{
       if(disposed||generation!==n||!section.isConnected)return;
-      engine.renderLogicalResearchRoute(output,result,name,rules);
+      engine.renderLogicalResearchRoute(output,{...result,sourceVersion:adapter?.chronologyData?.meta?.mod?.version||'v.o2'},name,rules);
     }).catch(error=>{if(!disposed&&generation===n){output.dataset.logicalResearchStatus='unresolved';output.textContent='미해결 경로: '+error.message;}});
   };
   onNavigate([{kind:'research',id}]);refresh();
@@ -45,7 +198,7 @@ function mountChronologicalResearch(host,{id,data,catalog,adapter,name,onNavigat
 
 
 export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=null,
-  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,catalog=null,onNavigate=()=>{}}={}){
+  offset=0,name=x=>x,rootLabel=null,technical=true,adapter=null,catalog=null,originSteps=null,onNavigate=()=>{}}={}){
   if(!host||(!adapter&&!data?.researchRules))throw Error('테크뷰어 출생·연구 데이터가 없습니다');
   const tree=adapter?null:profile?buildAcquisitionTree(profile,data):buildAcquisitionSubtree(kind,id,data,offset);
   const root=adapter?.root||(profile?tree.root:tree.root.children.find(n=>n.kind!=='start'));
@@ -58,7 +211,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
   };
   const bodyName=profile?(rootLabel||
     getName(profile.sourceId,getName(profile.soldierType,'선택한 출생 방법'))):null;
-  const limitCache=new Map();
+  const limitCache=new Map(),birthChronologyCache=new Map();
   function reRoot(node){
     if(!node)return node;
     if(node.kind==='limit'&&node.traceKind){
@@ -264,7 +417,7 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
   host.innerHTML='<section class="tech-viewer" data-tech-viewer="'+safe(traceId)+'">'+
     '<div class="tech-toolbar">'+
       '<div class="tech-toolbar-title"><strong>획득 테크뷰어</strong>'+
-        '<small>◀ 선행 조건 · 오른쪽으로 갈수록 목표에 가까워집니다</small></div>'+
+        '<small>원본 획득 조건 (시간순 아님) · 선택한 목표의 시간순 연구는 위 결과에서 확인</small></div>'+
       '<div class="tech-tools">'+
         '<button type="button" data-tech-action="left" aria-label="선행 방향 이동">←</button>'+
         '<button type="button" data-tech-action="right" aria-label="목표 방향 이동">→</button>'+
@@ -375,6 +528,16 @@ export function mountAcquisitionTechViewer(host,{data,profile=null,kind=null,id=
     if(focused.kind==='research'){
       const routeHost=document.createElement('div');selectedEl.replaceChildren(routeHost);
       mountChronologicalResearch(routeHost,{id:focused.id,data,catalog,adapter,name:chronologyName});
+    }else if(adapter){
+      const group=adapter.researchGroup?.(focused);
+      if(group)mountMethodResearch(selectedEl,group,adapter,chronologyName);
+    }else{
+      const sourceNode=path.slice(0,focusedStage+1).reverse().find(n=>n.id?.startsWith('BIRTH_SOURCE:'));
+      const source=sourceNode?list(data.profiles).find(p=>p.id===sourceNode.id.slice('BIRTH_SOURCE:'.length)):profile;
+      const script=source&&path[focusedStage-1]?.id==='BIRTH_EVENT:'+source.sourceId?focused.sourceScript:null;
+      if(source&&!source.traceTarget&&(focused===root&&profile||focused===sourceNode||script)){
+        mountProfileResearchChronology(selectedEl,{profile:source,script,steps:focused===root&&source===profile?originSteps:null,data,catalog,name:chronologyName,cache:birthChronologyCache});
+      }
     }
     const proof=shell.querySelector('[data-tech-original]');
     if(adapter?.renderEvidence&&proof?.open)

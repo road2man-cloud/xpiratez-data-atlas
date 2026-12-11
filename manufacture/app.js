@@ -1,4 +1,4 @@
-import {loadRuntime,debounce} from "../db-runtime.js";
+import {loadRuntime,debounce} from "../db-runtime.js?v=xpz-c-whole-candidate-54-10";
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const numberFormat=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:2});
@@ -187,9 +187,9 @@ async function openDetail(id){
       <section class="section"><h3>출처</h3><p class="muted">${(d.sourceFiles||[]).map(esc).join(" → ")||"—"}</p></section>
       ${rawMarkup(d)}</details>`;
     const chronologyHost=$("#detail [data-manufacture-chronology]");
-    if(chronologyHost)import("../tech-research-chronology.js?v=20261130-shared-chronology-12").then(({mountTechResearchChronology})=>{
+    if(chronologyHost)import("../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10-b35-effective1").then(({mountTechResearchChronology})=>{
       if(generation!==detailGeneration||!chronologyHost.isConnected)return;
-      mountTechResearchChronology(chronologyHost,{sourceVersion:"v.o1.1.1",recipeId:d.id,ids:(d.directResearch||[]).map(x=>x.id)});
+      mountTechResearchChronology(chronologyHost,{sourceVersion:"v.o1.1.1",recipeId:d.id,ids:(d.directResearch||[]).map(x=>x.id),initiallyOpen:true});
     }).catch(e=>{if(generation===detailGeneration&&chronologyHost.isConnected)chronologyHost.textContent="미해결 연구경로: "+e.message;});
     $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;
   }catch(err){if(generation!==detailGeneration)return;$("#detail").innerHTML=`<p class="negative">${esc(err.message)}</p>`;$("#drawer").classList.add("open");$("#backdrop").hidden=false}

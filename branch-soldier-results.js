@@ -3,10 +3,10 @@
 import {buildBranchRouteIndex,parseTargets,matchesTargets,modelProfiles,profileWitnessIds} from "./branch-soldier-query.js?v=20261124-exact-resources-1";
 import {independentMaxima,registryCandidate,evidenceLabel} from "./branch-soldier-maxima.js";
 import {loadBranchSoldierResults,routeActionCount,registeredRouteDepths,buildBodyGrowthIndex} from "./branch-soldier-catalog.js?v=20261128-economy-codec-108";
-import {loadRuntime} from "./db-runtime.js";
-import {loadCareerRows,statKeys,sum,exactCareerUrl,routeObjective,routeThreshold,completionSummaryText} from "./branch-soldier-atlas-career-core.js?v=105-no-medal-bonus";
-import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from "./branch-soldier-atlas-route-filter.js?v=49-economy";
-import {bodyCareerSummary,indexCareerBranches,branchCareerRows,writeStatMinimums} from "./branch-soldier-atlas-table-core.js?v=49-economy";
+import {loadRuntime} from "./db-runtime.js?v=xpz-c-whole-candidate-54-10";
+import {loadCareerRows,statKeys,sum,exactCareerUrl,routeObjective,routeThreshold,completionSummaryText} from "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10";
+import {mountMultiFilter,mountStatMinimums,mountResearchFilters,writeResearchFilters} from "./branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-10";
+import {bodyCareerSummary,indexCareerBranches,branchCareerRows,writeStatMinimums} from "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-10";
 import {branchOriginBaselineMarkup} from "./branch-soldier-origin-baseline.js?v=20261124-population-1";
 import {populationCoverageText,populationBranchMarkup,populationBoundMarkup} from "./branch-soldier-population.js?v=20261126-coverage-40-unified";
 import {allOriginCoverageText} from "./branch-soldier-origin-cap.js?v=20261124-all-origin-4324-fix1";
@@ -44,7 +44,7 @@ if(ROOT){
  const bodyLinks=b=>db.combos.map(c=>{
   const {unified:u,continuation:v,career:k}=bodyEvidence(b,c);
   if(!u&&!v&&!k)return "";
-  return '<p><a href="'+esc(link("soldier",b,c.id))+'">'+esc(c.title)+'</a> · '+(u?'조건부 재생 경로 '+fmt(u.conditionalPaths)+'개':"행동 재생 미연결")+(v?' · 구조적 파레토 '+fmt(v.count)+'개':"")+(k?' · 계급·훈장 조건부 '+fmt(k.conditionalPaths)+'개 (후속 미재생)':"")+'</p>';
+  return '<p><a href="'+esc(new URL("./soldiers/modern/?"+new URLSearchParams({group:"routes",routeStatus:"all",careerClass:c.body==="STR_SOLDIER_CHORT"?"chort":"ordinary",branch:b.id,body:c.body})+"#originMaxima",import.meta.url).href)+'">'+esc(c.title)+'</a> · '+(u?'조건부 재생 경로 '+fmt(u.conditionalPaths)+'개':"행동 재생 미연결")+(v?' · 구조적 파레토 '+fmt(v.count)+'개':"")+(k?' · 계급·훈장 조건부 '+fmt(k.conditionalPaths)+'개 (후속 미재생)':"")+'</p>';
  }).filter(Boolean).join("")||"<p>연결된 병종 상계 없음 (미계산)</p>";
  function rootConflictDetail(b){
   const r=b.rootConflict,ev=db.rootConflictEvidence;
@@ -81,7 +81,7 @@ if(ROOT){
   d.dataset.started="true";output.textContent="공통 순방향 연구경로 재생 중…";
   try{
    if(!branchChronologyInputs)branchChronologyInputs=Promise.all([
-    import("./soldiers/modern/logical-research-route.js?v=20261130-shared-chronology-12"),
+    import("./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1"),
     loadRuntime(new URL("./data/soldier-source-catalog.json",import.meta.url).href),
     modern||loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href)
    ]).catch(e=>{branchChronologyInputs=null;throw e;});
@@ -95,7 +95,11 @@ if(ROOT){
  },true);
  function researchExtensionDetail(id,b){
   const r=db.researchHistoryDetails?.[id];if(!r)return "";
-  return '<details class="bs-note"'+chronologyAttributes(b,id)+'><summary>'+esc(label(r.goal))+' · 원장 기록 '+(r.allRequestedActive?"요청 연구 공존":"일부 연구 미해결")+' · 추가 행동 '+fmt(r.newSteps)+'개</summary><p>필요 연구: '+list(r.requested)+'<br>원장 기록 활성: '+list(r.completed)+'<br>원장 기록 미활성: '+list(r.missing)+'</p>'+(r.targetSequence?.length?'<p>목표 육성 순서: '+esc(r.targetSequence.map(label).join(" → "))+'</p>':"")+'<p>출발 연구 이력 ID: <code>'+esc(r.baseHistoryId)+'</code> · 원본 후속 행동 '+fmt(r.newSteps)+'개 (원장 보존)</p>'+chronologyHost()+'</details>';
+  // A global witness need not carry a selected parent branch. Keep its stored
+  // extension visible without constructing a chronology from a guessed branch.
+  const bound=!!b&&(b.researchExtensions||[]).includes(id);
+  const attributes=bound?chronologyAttributes(b,id):' data-extension-unbound="'+esc(id)+'"';
+  return '<details class="bs-note"'+attributes+'><summary>'+esc(label(r.goal))+' · 원장 기록 '+(r.allRequestedActive?"요청 연구 공존":"일부 연구 미해결")+' · 추가 행동 '+fmt(r.newSteps)+'개</summary><p>필요 연구: '+list(r.requested)+'<br>원장 기록 활성: '+list(r.completed)+'<br>원장 기록 미활성: '+list(r.missing)+'</p>'+(r.targetSequence?.length?'<p>목표 육성 순서: '+esc(r.targetSequence.map(label).join(" → "))+'</p>':"")+'<p>출발 연구 이력 ID: <code>'+esc(r.baseHistoryId)+'</code> · 원본 후속 행동 '+fmt(r.newSteps)+'개 (원장 보존)</p>'+(bound?chronologyHost():'<p class="bs-sub">분기 미연결 · 저장된 후속 연구 기록입니다. 이 원장을 참조하는 분기를 선택하여 후속 요구 연구 연결을 확인하기 전에는 시간순 재생을 제공하지 않습니다.</p>')+'</details>';
  }
  function branchExtensionDetails(b){
   const ids=(b.researchExtensions||[]).filter(id=>db.researchHistoryDetails?.[id]);
@@ -103,14 +107,14 @@ if(ROOT){
   return '<details class="bs-note"><summary>추가 연구 이력 '+fmt(ids.length)+'개 · 시간순 재생</summary>'+ids.map(id=>researchExtensionDetail(id,b)).join("")+'</details>';
  }
  function branchChronologyMarkup(b){
-  return '<details class="bs-note"'+chronologyAttributes(b)+'><summary>게임 시작부터 시간순 연구경로</summary>'+chronologyHost()+'</details>';
+  return '<details class="bs-note" open'+chronologyAttributes(b)+'><summary>게임 시작부터 시간순 연구경로 (공통 엔진)</summary>'+chronologyHost()+'</details>';
  }
  function branchDescription(b){
   if(!b)return "";
   const ep=db.eventProfiles[b.eventProfile];
   const saint=b.saintBlockedByPussy?"PUSSY 완료 뒤 성자 이벤트 음성 조건과 충돌. 성자 선취득 경유는 별도 확인 필요.":"성자는 발상 4종·선장 일지 01 등 추가 조건 필요. 자동 지급 아님.";
   const detail=ep?'<details class="bs-note"><summary>조건부 선장 이벤트 보상 '+fmt(ep.count)+'개 · 연구 보상 '+fmt(ep.research)+'개 · 아이템 보상 '+fmt(ep.items)+'개</summary><div class="bs-event-list">'+ep.ids.map(id=>{const x=db.eventCatalogue[id];if(!x)return "";const r=x.reward||{};return '<details><summary>'+esc(x.name)+' <small>'+esc(x.id)+'</small> · '+(x.compatible?"조건부 후보":"현재 뿌리 조건 충돌")+'</summary><p>연구 보상: '+(r.research||[]).map(v=>esc(v.name||v.id)).join(" · ")+'</p><p>확정 지급품(이벤트 발생 가정): '+(r.guaranteedItems||[]).map(v=>esc(v.name||v.id)+" ×"+fmt(v.qty)).join(" · ")+'</p><p>현금 '+fmt(r.funds)+' · 점수 '+fmt(r.points)+'</p>'+x.scripts.map(s=>'<p><code>'+esc(s.scriptId)+'</code> · '+esc(s.status)+'<br>필요: '+list(s.requiredResearch)+'<br>미완료 필요: '+list(s.forbiddenResearch)+'</p>').join("")+'</details>';}).join("")+'</div></details>':"<p>이 분기의 이벤트 보상 상세는 아직 연결되지 않았습니다.</p>";
-  return '<h3>'+esc(branchName(b))+'</h3><p><a href="'+esc(new URL("./soldiers/modern/?group=routes&a="+encodeURIComponent(b.id)+"#branchCompare",import.meta.url).href)+'">이 분기와 다른 분기의 실제 육성 경로 비교 →</a></p><p><b>'+esc(status(b))+'</b> · 조건부 연구 이력 '+fmt(b.historyCount)+'개. '+(b.sourceRootConflict?"현재 원천 모델의 충돌이며 모든 우회 경로를 배제한 불가능 증명이 아닙니다.":"연구 이력은 실제 게임 진행·훈련 인증이 아닙니다.")+'</p><p>'+esc(saint)+'</p><p>원천 충돌 연구: '+list(b.blockedRoots)+' · 조건부 차단 훈련 연구: '+list(b.blockedResearch)+'</p>'+(b.chronology?'<p>연구 순서 조건부 재생: '+(b.chronology.root?"뿌리 연구 통과":"미완결")+' · 주요 병목 '+esc(label(b.chronology.blocker))+'</p>':'<p>1,520개 이전 연구 순서 모델의 직접 대응 없음.</p>')+rootConflictDetail(b)+branchChronologyMarkup(b)+branchExtensionDetails(b)+branchOriginBaselineMarkup(db,b)+populationBranchMarkup(db,b)+detail;
+  return '<h3>'+esc(branchName(b))+'</h3><p><a href="'+esc(new URL("./soldiers/modern/?group=routes&a="+encodeURIComponent(b.id)+"#branchCompare",import.meta.url).href)+'">이 분기와 다른 분기의 실제 육성 경로 비교 →</a></p><p><b>'+esc(status(b))+'</b> · 조건부 연구 이력 '+fmt(b.historyCount)+'개. '+(b.sourceRootConflict?"현재 원천 모델의 충돌이며 모든 우회 경로를 배제한 불가능 증명이 아닙니다.":"연구 이력은 실제 게임 진행·훈련 인증이 아닙니다.")+'</p><p>'+esc(saint)+'</p><p>원천 충돌 연구: '+list(b.blockedRoots)+' · 조건부 차단 훈련 연구: '+list(b.blockedResearch)+'</p>'+branchChronologyMarkup(b)+rootConflictDetail(b)+branchExtensionDetails(b)+branchOriginBaselineMarkup(db,b)+populationBranchMarkup(db,b)+detail;
  }
  function valueCell(pid,i,chosen=null){
   const p=db.profiles[pid],id=chosen||p?.best[i],w=db.witnesses[id],v=w?.vector[i];
@@ -566,7 +570,7 @@ if(ROOT){
    const continuation=w.careerContinuation?'<p class="bs-note">기존 '+fmt(w.careerContinuation.seedDepth)+'단계 고급 육성 경로를 확장 · 추가 시술 '+esc(label(w.careerContinuation.appendedTransformation))+' · 전체 후속 순서 재생</p>':"";
    const suffixFailure=w.careerSuffixFailure?.status==="UNRESOLVED"?'<div class="bs-warning" data-career-suffix-unresolved="true"><b>후속 행동 재생 미해결 — 상계 후보로만 표시</b><p>'+[...new Set((w.careerSuffixFailure.failures||[]).map(f=>f.reason==="TARGET_ABOVE_PHYSICAL_TRAINING_HARD_CAP"?"목표 능력치가 현 재생기의 신체 훈련 상한을 초과함":f.reason))].map(esc).join(" / ")+'</p><p>이 경로의 달성 여부는 미확정이며, 해당 연구 분기의 다른 시술까지 불가능하다는 뜻은 아닙니다.</p></div>':"";
    const career=w.source==="CAREER12"?continuation+suffixFailure+'<p class="bs-warning">앞 '+fmt(w.replayedPrefixLength)+'회 시술과 추가 연구는 조건부 재생됨. '+(suffixDetail?"후속 시술은 명시적 계급·훈장 전제 하에 재생됨. 실제 승급·훈장 취득은 미증명.":"이후 계급·훈장 및 시술 미재생.")+' 훈장 자체 보너스는 상계에서 제외됩니다.</p>'+suffixDetail+'<ul>'+ (w.careerConditions||[]).map(c=>'<li>'+esc(label(c.transformation))+' · 계급 '+fmt(c.rank?.required)+(c.rank?.rankSource==="OXCE_8_7_1_DEFAULT_RANKS"?' · 기본 계급 '+esc(label(c.rank.rankId)):'')+' · 훈장 '+((c.medals||[]).map(m=>esc(label(m.id||m.medal||m.commendation||m.type))+' 레벨 '+fmt(m.decorationIndex??m.level??m.requiredLevel??m.required)+' (보유 필요)').join(" / ")||"요구 없음")+'</li>').join("")+'</ul>':"";
-   E("bsWitness").innerHTML='<h3>선택 수치의 동일 경로</h3>'+(w.runtimeExact?'<p class="bs-warning">전체 완료 상태 검색으로 복원한 브라우저 임시 경로입니다. 호환 분기는 기존 정적 연구 위험 마스크를 통과한 범위입니다. 실제 연구 순서·계급·훈장 획득 및 성장의 공동 달성은 인증되지 않았습니다.</p>':"")+career+(w.source==="CAREER12"?'<div id="bsCareerMedalPlan"><p>훈장 규칙 연결 중…</p></div>':"")+'<p><strong>'+esc(modelLabels[w.source]||w.source)+'</strong> · '+esc(db.policies[w.source])+'</p><p>최종 병종 '+esc(label(w.body))+(w.originProfile?' · 출생 프로필 <code>'+esc(w.originProfile)+'</code>':"")+' · '+esc(route)+' · 성장 '+esc(w.placement)+'</p><p>요구 연구: '+list(w.research)+'</p>'+resourceDetails(id)+history+(w.history?researchExtensionDetail(w.history):"")+(gate?'<p>이력 종료 시 활성 연구: '+list(gate.active)+' · 미활성: '+list(gate.missing)+'</p>':"")+(w.requiredItems?.length?'<p>필요 아이템: '+list(w.requiredItems)+'</p>':"")+'<div class="bs-scroll"><table class="bs-table"><thead><tr><th>능력치</th>'+db.stats.map(k=>'<th>'+esc(ko[k]||k)+'</th>').join("")+'</tr></thead><tbody>'+[["생성 상단",cap("maxStats")],["전투 성장캡",w.rawCombatCaps||cap("statCaps")],["별도 훈련캡",w.trainingCaps||cap("trainingStatCaps")],["원시값",w.raw],["영구 보너스",w.bonus],["실효값",w.vector]].map(([t,v])=>'<tr><th>'+t+'</th>'+db.stats.map((_,i)=>'<td>'+fmt(v?.[i])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(conditionRows?'<div class="bs-scroll"><table class="bs-table"><thead><tr><th>단계</th><th>훈련</th><th>직전 성장</th><th>요구 조건 및 증가 제한</th><th>시술 직후 원시 12능력치 (위 표 순서)</th></tr></thead><tbody>'+conditionRows+'</tbody></table></div>':"")+(w.bonusIds?.length?'<p>유지되는 별도 보너스: '+list(w.bonusIds)+'</p>':"")+'<p><small>원장 참조: '+esc(w.reference)+(w.graphRun?' · '+esc(w.graphRun)+' / '+fmt(w.graphNode):"")+' · 연구·시술·성장 실제 공동 달성 미인증.</small></p>'+supportDetails;
+   E("bsWitness").innerHTML='<h3>선택 수치의 동일 경로</h3>'+(w.runtimeExact?'<p class="bs-warning">전체 완료 상태 검색으로 복원한 브라우저 임시 경로입니다. 호환 분기는 기존 정적 연구 위험 마스크를 통과한 범위입니다. 실제 연구 순서·계급·훈장 획득 및 성장의 공동 달성은 인증되지 않았습니다.</p>':"")+career+(w.source==="CAREER12"?'<div id="bsCareerMedalPlan"><p>훈장 규칙 연결 중…</p></div>':"")+'<p><strong>'+esc(modelLabels[w.source]||w.source)+'</strong> · '+esc(db.policies[w.source])+'</p><p>최종 병종 '+esc(label(w.body))+(w.originProfile?' · 출생 프로필 <code>'+esc(w.originProfile)+'</code>':"")+' · '+esc(route)+' · 성장 '+esc(w.placement)+'</p><p>요구 연구: '+list(w.research)+'</p>'+resourceDetails(id)+history+(w.history?researchExtensionDetail(w.history,selected&&inside.includes(selected.id)?selected:null):"")+(gate?'<p>이력 종료 시 활성 연구: '+list(gate.active)+' · 미활성: '+list(gate.missing)+'</p>':"")+(w.requiredItems?.length?'<p>필요 아이템: '+list(w.requiredItems)+'</p>':"")+'<div class="bs-scroll"><table class="bs-table"><thead><tr><th>능력치</th>'+db.stats.map(k=>'<th>'+esc(ko[k]||k)+'</th>').join("")+'</tr></thead><tbody>'+[["생성 상단",cap("maxStats")],["전투 성장캡",w.rawCombatCaps||cap("statCaps")],["별도 훈련캡",w.trainingCaps||cap("trainingStatCaps")],["원시값",w.raw],["영구 보너스",w.bonus],["실효값",w.vector]].map(([t,v])=>'<tr><th>'+t+'</th>'+db.stats.map((_,i)=>'<td>'+fmt(v?.[i])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(conditionRows?'<div class="bs-scroll"><table class="bs-table"><thead><tr><th>단계</th><th>훈련</th><th>직전 성장</th><th>요구 조건 및 증가 제한</th><th>시술 직후 원시 12능력치 (위 표 순서)</th></tr></thead><tbody>'+conditionRows+'</tbody></table></div>':"")+(w.bonusIds?.length?'<p>유지되는 별도 보너스: '+list(w.bonusIds)+'</p>':"")+'<p><small>원장 참조: '+esc(w.reference)+(w.graphRun?' · '+esc(w.graphRun)+' / '+fmt(w.graphNode):"")+' · 연구·시술·성장 실제 공동 달성 미인증.</small></p>'+supportDetails;
    const panel=E("bsCareerMedalPlan");
    if(panel)(modern?Promise.resolve(modern):loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href)).then(source=>{if(panel.isConnected){panel.innerHTML=careerMedalMarkup(w,source);mountCareerProgress(panel,w,source);}}).catch(error=>{if(panel.isConnected)panel.textContent="훈장 규칙 연결 실패: "+error.message;});
   }
@@ -615,11 +619,13 @@ if(ROOT){
   const routeList=(b,body=null)=>{
    const u=new URL("./soldiers/modern/",import.meta.url);
    u.searchParams.set("group","routes");u.searchParams.set("branch",b.id);
-   if(body)u.searchParams.set("body",body);
+   u.searchParams.set("routeStatus","complete");u.searchParams.set("maxView","all");
+   const chosenBody=body||E("bsBranchBody")?.value;if(chosenBody)u.searchParams.set("body",chosenBody);
+   u.searchParams.set("careerClass",chosenBody==="STR_SOLDIER_CHORT"?"chort":chosenBody?"ordinary":"all");
    for(const [id,k] of [["bsOrigin","origin"],["bsTraining","training"],["bsTrait","trait"],["bsDifficulty","difficulty"],["bsMinDepth","minDepth"],["bsMinTraits","minTraits"]]){
     const value=multi[id]?multi[id].value():E(id)?.value;if(value)u.searchParams.set(k,value);
    }
-   if(E("bsCareerMetric")?.value==="cap")u.searchParams.set("metric","cap");
+   u.searchParams.set("metric",E("bsCareerMetric")?.value==="cap"?"cap":"current");
    for(const [key,id] of [["excludeTraining","bsTraining"],["excludeTrait","bsTrait"]]){const value=multi[id].excluded();if(value)u.searchParams.set(key,value);}
    if(multi.bsTraining.sequence())u.searchParams.set('trainingSequence',multi.bsTraining.sequence());
    writeStatMinimums(u.searchParams,minima.value());writeResearchFilters(u.searchParams,researchFilters.value());
@@ -658,14 +664,14 @@ if(ROOT){
    return legacyCache.get(b.id);
   }
   const legacyLink=(b,m,v)=>{
-   const u=new URL(link("soldier",b,m.combo,"CAP_TARGET",m.route));
-   if(m.source==="ORIGINEXT12"){u.searchParams.delete("route");u.searchParams.set("originExt",m.route);u.hash="originDetails";}
-   else if(["POPEXT12","POPRESEARCH12","POPRESEARCHCHAIN12","POPGROW12","POPCHCAREER12","POPRCAREER12","POPNEWPAIR12","POPNEWCAREER12"].includes(m.source)){u.searchParams.delete("route");u.searchParams.set("profile",m.originProfile);u.searchParams.set("populationRoute",m.route);u.hash="originDetails";}
-   return '<a href="'+esc(u.href)+'" title="'+esc(evidenceLabel(m.source))+'">'+fmt(v)+'</a>';
+   const combo=db.combos.find(c=>c.id===m.combo),body=combo?.body;
+   const u=new URL("./soldiers/modern/",import.meta.url);u.searchParams.set("group","routes");u.searchParams.set("routeStatus","all");u.searchParams.set("careerClass",body==="STR_SOLDIER_CHORT"?"chort":body?"ordinary":"all");u.searchParams.set("branch",b.id);if(body)u.searchParams.set("body",body);if(m.originProfile)u.searchParams.set("origin",m.originProfile);u.hash="originMaxima";
+   return '<a href="'+esc(u.href)+'" title="'+esc(evidenceLabel(m.source)+" · 해당 범위 탐색; 정확한 원장 재생 미확인")+'">'+fmt(v)+'</a>';
   };
   const exact=(r,value,metric)=>{
    const u=new URL(exactCareerUrl(r),new URL("./",import.meta.url));
-   if(metric==="cap")u.searchParams.set("metric","cap");
+   u.searchParams.set("metric",metric==="cap"?"cap":"current");
+   u.searchParams.set("careerClass",r.body==="STR_SOLDIER_CHORT"?"chort":"ordinary");if(r.key)u.searchParams.set("q",r.key);
    return '<a class="bs-career-value" href="'+esc(u.href)+'" title="'+esc(r.id)+'">'+esc(value)+'</a>';
   };
   const sortButton=(k,t)=>'<button type="button" class="bs-value" data-branch-stat="'+esc(k)+'">'+esc(t)+(sortByScore&&objective===k?" ↓":"")+'</button>';
@@ -673,9 +679,11 @@ if(ROOT){
    const filtered=filter(),perPage=E("bsBranchBody").value?40:10,pages=Math.max(1,Math.ceil(filtered.length/perPage));
    page=Math.max(0,Math.min(page,pages-1));
    const f=routeFilters(),metric=E("bsCareerMetric").value,only=E("bsCareerOnly").checked||hasRouteFilter(f),allowLegacy=false;
-   E("bsCount").textContent=fmt(filtered.length)+"개 분기 · 완결 재생 근거 "+fmt(filtered.reduce((s,x)=>s+x.records.length,0))+"개 · "+(page+1)+"/"+pages;
+   const registered=filtered.reduce((s,x)=>s+x.records.length,0);
+   E("bsCount").textContent=fmt(filtered.length)+"개 분기 · 등록 완결 조합 "+fmt(registered)+"개 (현재 재생 별도) · "+(page+1)+"/"+pages;
+   E("bsCount").dataset.registeredComplete=String(registered);E("bsCount").dataset.branchCount=String(filtered.length);
    E("bsPrev").disabled=page===0;E("bsNext").disabled=page+1>=pages;
-   E("bsCareerScope").textContent=!careerState?"완결 조합 연결 중…":completionSummaryText(careerState.completion)+(careerState.rows.length?"":" · — 완결 조합 없음")+(careerState.errors.length?" · "+careerState.errors.join(" / "):"");
+   E("bsCareerScope").textContent=!careerState?"완결 조합 연결 중…":completionSummaryText(careerState.completion)+(careerState.rows.length?" · 등록 수치는 현재 재생·실제 달성 인증이 아님":" · — 등록 완결 조합 없음 (육성 불가능 판정 아님)")+(careerState.errors.length?" · "+careerState.errors.join(" / "):"");
    E("bsCount").textContent+=researchFilters.notice();
    E("bsCount").dataset.careerStatus=careerState?(careerState.errors.length?"partial":"loaded"):"loading";
    E("bsTable").innerHTML='<table class="bs-table bs-branch-career"><thead><tr><th>'+sortButton("branch","분기")+'</th><th>선장 이력</th><th>진로</th><th>대의</th><th>코덱스 / 여왕</th><th>연구 상태 / 성자</th><th>차단 연구</th><th>조건부 이벤트</th><th>최종 병종</th><th>'+sortButton("total","합계")+'</th>'+db.stats.map(k=>'<th>'+sortButton(k,ko[k]||k)+'</th>').join("")+'<th>등록 경로</th><th>출생처</th><th>'+sortButton("depth","시술 횟수·순서")+'</th><th>'+sortButton("traitCount","특성 수·목록")+'</th></tr></thead><tbody>'+filtered.slice(page*perPage,page*perPage+perPage).flatMap(({b,records})=>{
@@ -707,6 +715,6 @@ if(ROOT){
   loadCareerRows(modern,db,{includeWitnesses:true}).then(result=>{careerState=result;indexed=indexCareerBranches(result.rows);draw()}).catch(e=>{careerState={rows:[],errors:[e.message]};draw()});
  }
  async function load(){return loadBranchSoldierResults();}
- const init=async()=>{db=await load();if(db.schemaVersion!==1)throw Error("데이터 형식 불일치");if(ROOT.dataset.branchSoldierResults==="soldier")mountSoldier();else{modern=await loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href);mountBranch();}};
- init().catch(e=>{ROOT.textContent="통합 연구 결과를 불러오지 못했습니다: "+e.message;});
+ const init=async()=>{db=await load();if(db.schemaVersion!==1)throw Error("데이터 형식 불일치");if(ROOT.dataset.branchSoldierResults==="soldier"){if(ROOT.dataset.sourceMetadataSha256&&db.sourceMetadataSha256!==ROOT.dataset.sourceMetadataSha256)throw Error("등록 자원 원장 출처 불일치");mountSoldier();ROOT.dataset.resourceReaderStatus="loaded";}else{modern=await loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href);mountBranch();}};
+ init().catch(e=>{if(ROOT.dataset.branchSoldierResults==="soldier")ROOT.dataset.resourceReaderStatus="rejected";ROOT.textContent="통합 연구 결과를 불러오지 못했습니다: "+e.message;});
 }

@@ -7,6 +7,22 @@ const list = x => Array.isArray(x) ? x.filter(y => typeof y === 'string') :
   typeof x === 'string' ? [x] : [];
 const sortedIds = array => [...new Set(array)].sort((a, b) => a.localeCompare(b, 'en'));
 
+// The selected production tree determines stage order, not the unordered
+// nominal dependency closure. Keep repeated recipe occurrences separate.
+export function productionResearchStages(tree) {
+  const stages=[];
+  function visit(node) {
+    if (!node || node.kind !== 'recipe') return;
+    for (const item of node.inputs || [])
+      for (const child of item.children || []) visit(child);
+    const ids=[...new Set(list(node.prerequisites))];
+    stages.push({recipeId:node.id,label:node.name || node.id,
+      batches:node.count,ids,...(node.production?{production:node.production}:{})});
+  }
+  visit(tree);
+  return stages;
+}
+
 export function createManufacturingPlanner({ manufacture, research, items }) {
   if (manufacture?.meta?.schema !== 'xpiratez-v2-mod-manufacture/v1' ||
       research?.meta?.schema !== 'xpiratez-v2-mod-research/v1' ||
@@ -171,7 +187,22 @@ export function createManufacturingPlanner({ manufacture, research, items }) {
         kind: 'recipe', id: row.id, name: name(row.id), count, depth,
         viaItem, yieldCount, cost: null, time: null,
         inputs: [], prerequisites: list(f.requires),
-        sourceFiles: row.sourceFiles || []
+        production: (()=> {
+         const base={recipeId:row.id,batches:count};
+         const validMap=x=>record(x)&&Object.entries(x).every(([id,n])=>!!id&&positiveInt(n)&&n<=1000000);
+         const validIds=x=>x===undefined||typeof x==='string'&&!!x||Array.isArray(x)&&x.every(id=>typeof id==='string'&&!!id);
+         const required=f.requiredItems===undefined?{}:f.requiredItems;
+         if(f.multipleRandomProducts||f.randomProducedItems||!validMap(f.producedItems)||!Object.keys(f.producedItems).length)
+           return {...base,issue:'명시적 고정 아이템 산출 미확인'};
+         if(!validMap(required)||!validIds(f.requires)||!validIds(f.requiresBaseFunc)||!Number.isSafeInteger(f.cost)||f.cost<0)
+           return {...base,issue:'제조 재료·연구·비용·기지 기능 형식 미지원'};
+         if([...Object.keys(required),...Object.keys(f.producedItems)].some(id=>!itemMap.has(id)))
+           return {...base,issue:'일반 아이템 이외 또는 미색인 재료/산출물'};
+         if(Object.values(required).some(n=>!Number.isSafeInteger(n*count)||n*count>1000000))
+           return {...base,issue:'제조 재료 총수량 탐색 범위 초과'};
+         return {...base,requiredItems:required,outputs:f.producedItems,cost:f.cost,functions:list(f.requiresBaseFunc)};
+       })(),
+       sourceFiles: row.sourceFiles || []
       };
       recipesUsed.add(row.id);
       totals.batches += count;
@@ -318,6 +349,7 @@ export function createManufacturingPlanner({ manufacture, research, items }) {
     }
     const tree = expand(root, batches, 0, [root.id]);
     const research = researchClosure(recipesUsed);
+    research.productionStages = productionResearchStages(tree);
     if (settings.saveDiscoveredResearchIds !== undefined) {
       if (!Array.isArray(settings.saveDiscoveredResearchIds) ||
           settings.saveDiscoveredResearchIds.length > 120000 ||

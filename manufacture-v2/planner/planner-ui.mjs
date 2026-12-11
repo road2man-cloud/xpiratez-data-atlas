@@ -1,4 +1,4 @@
-import { createManufacturingPlanner } from './planner-core.mjs';
+import { createManufacturingPlanner } from './planner-core.mjs?v=20261201-production-replay-1';
 import { initV2SaveImportUI } from './save-import-ui.mjs';
 import { facilityReadiness, productionOrders } from './save-operations-core.mjs';
 import { initQueueUI } from './queue-ui.mjs';
@@ -181,13 +181,24 @@ function renderExternal(plan) {
 function renderResearch(plan){
   const parent=$('research');parent.replaceChildren();
   const r=plan.research;
-  make(parent,'p','연결된 연구 ID '+nf(r.ids.length)+'개 · 미확인 ID '+nf(r.unresolved.length)+'개','note');
+  const routeHost=make(parent,'div');
+  routeHost.textContent='공통 시간순 연구경로 연결 중…';
+  import('../../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(({mountTechResearchChronology})=>{
+    if(!routeHost.isConnected)return;
+    routeHost.replaceChildren();
+    if(!Array.isArray(r.productionStages)||!r.productionStages.length||r.productionStages.some(g=>!g?.production)){routeHost.textContent='미해결: 제조 단계 원본 정보가 누락되었습니다. 페이지를 새로고침하세요.';return;}
+    mountTechResearchChronology(routeHost,{sourceVersion:'v.o2',kind:'manufacture',
+      productionReplay:true,
+      groups:r.productionStages.map((g,i)=>({label:(i+1)+'단계 · '+g.label+' ×'+g.batches+' ['+g.recipeId+']',recipeId:g.recipeId,batches:g.batches,ids:g.ids,production:g.production})),
+      meta:state.manufactureIndex.meta,initiallyOpen:true});
+  }).catch(error=>{if(routeHost.isConnected)routeHost.textContent='미해결 연구경로: '+error.message;});
+  make(parent,'p','정적 연결 참고 (획득 순서나 필수 집합 아님) · 연결된 연구 ID '+nf(r.ids.length)+'개 · 미확인 ID '+nf(r.unresolved.length)+'개','note');
   if(r.saveEvidence)make(parent,'p','가져온 세이브의 discovered에서 확인 '+
     nf(r.saveEvidence.confirmed)+'개 · discovered에 없는 연구 '+
     nf(r.saveEvidence.absent)+'개. 목록에 없다고 연구 잠금 또는 미완료를 확정할 수는 없습니다.','note');
   if (r.ids.length){
     const details=make(parent,'details');
-    const summary=make(details,'summary','연구 목록 펼치기 ('+nf(r.ids.length)+'개)');
+    const summary=make(details,'summary','정적 연결 ID 참고 목록 ('+nf(r.ids.length)+'개)');
     const body=make(details,'div');
     for(const row of r.ids.slice(0, 150)){
       const link=anchor(body,'../../research-v2/?id='+slug(row.id),row.name);
