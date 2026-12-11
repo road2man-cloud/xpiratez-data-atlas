@@ -1,8 +1,8 @@
 import {createLabFrontier} from './incremental-lab-frontier.mjs?v=xpz-c-whole-candidate-54-10';
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261204-random-one';
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=xpz-c-whole-candidate-54-10';
-import {mapSpecimenClaimKey} from '../../soldiers/modern/specimen-supply.js?v=xpz-c-whole-candidate-54-10';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {mapSpecimenClaimKey,prepareResidenceProjection} from '../../soldiers/modern/specimen-supply.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261204-random-receipt';
@@ -10,7 +10,7 @@ import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
 const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
-import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=xpz-c-whole-candidate-54-10';
+import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 const contextTypes=new Set(['recruit','transform','equip',...CAREER_CONTEXT_TYPES]);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const diff=(a,b)=>[...a].filter(id=>!b.has(id)).sort();
@@ -20,7 +20,7 @@ export function prepareForwardData(data,catalog){
     !data.meta.source?.rules||JSON.stringify(data.meta.source.rules)!==JSON.stringify(catalog.sourceHashes)||
     !data.researchRules||!Array.isArray(catalog.itemIds)||!Array.isArray(data.profiles)||!Array.isArray(data.transformations))
     throw Error('2.1 원본 버전 또는 출처 해시 불일치');
-  return {...data,sourceItemIds:new Set(catalog.itemIds)};
+  return prepareResidenceProjection({...data,sourceItemIds:new Set(catalog.itemIds)});
 }
 export function makeForwardIndex(data){
   const rules=data.researchRules,unlockers=new Map();

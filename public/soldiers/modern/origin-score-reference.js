@@ -1,8 +1,8 @@
 // Archive projections only. The live chronological replay table is independent.
-import {DISPLAY_STATS,displayTotal,projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-10';
-import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-10';
-import {preferredOriginCandidate,routeTieEvidence} from './origin-route-tiebreak.js';
-import {auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-10';
+import {DISPLAY_STATS,displayTotal,projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {preferredOriginCandidate,routeTieEvidence} from './origin-route-tiebreak.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const valid=v=>Array.isArray(v)&&v.length===12&&v.every(Number.isSafeInteger);

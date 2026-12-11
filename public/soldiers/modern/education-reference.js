@@ -1,6 +1,6 @@
 // Source-bound education reference. This is not an executable training plan.
-import {educationBranchReport,auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-10';
-import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-10';
+import {educationBranchReport,auditCandidateFutureChoices} from './education-endgame.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'—';
 const signed=n=>(n>0?'+':'')+fmt(n);

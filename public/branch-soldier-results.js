@@ -81,7 +81,7 @@ if(ROOT){
   d.dataset.started="true";output.textContent="공통 순방향 연구경로 재생 중…";
   try{
    if(!branchChronologyInputs)branchChronologyInputs=Promise.all([
-    import("./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10"),
+    import("./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1"),
     loadRuntime(new URL("./data/soldier-source-catalog.json",import.meta.url).href),
     modern||loadRuntime(new URL("./data/soldiers-modern-index.json",import.meta.url).href)
    ]).catch(e=>{branchChronologyInputs=null;throw e;});

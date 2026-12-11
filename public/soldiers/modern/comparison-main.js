@@ -1,13 +1,13 @@
 import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-10';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-captain-graph1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-10';
 import {mountTerminalCareerDetails} from './terminal-career-details.js?v=xpz-c-whole-candidate-54-10';
-import {projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-10';
+import {projectCandidateStats} from './score-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {auditOriginCampaignContext} from './origin-campaign-context.js';
-import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-10';
+import {projectCandidateGrowthLimit} from './score-growth-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
 const $=id=>document.getElementById(id);
 const vector=s=>statKeys.every(k=>Number.isFinite(s?.[k]))?statKeys.map(k=>s[k]):null;
@@ -157,7 +157,7 @@ async function init(){
   if(proofPromise)return proofPromise;
   if(!proofPanel.open||proofPanel.dataset.pruningStatus!=='idle')return Promise.resolve();
   proofPanel.dataset.pruningStatus='loading';
-  proofPromise=(async()=>{try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}})();
+  proofPromise=(async()=>{try{const m=await import('./route-pruning-evidence.js?v=xpz-c-whole-candidate-54-10-b35-effective1');await m.loadPruningEvidence(proofPanel,{modern,catalog,report:archive.pruningSource,rows:archive.rows});}catch(error){proofPanel.dataset.pruningStatus='rejected';$('routePruningEvidenceContent').textContent='훈련 생략 근거 표시 중단: '+error.message;}})();
   return proofPromise;
  };
  async function openPruningEvidence({origin,target,candidate=''}){
@@ -199,7 +199,7 @@ async function init(){
  const loadChortReference=async()=>{
   if(!chortReference.open||chortReference.dataset.chortArchiveStatus!=='idle')return;
   chortReference.dataset.chortArchiveStatus='loading';
-  try{const m=await import('./chort-archive-reference.js?v=xpz-c-whole-candidate-54-10-direct-replay1');m.mountChortArchiveReference(chortReference,{modern,catalog,registry,archive,initialOrigin:params.get('origin'),initialCandidate:params.get('q'),openPruningEvidence});}
+  try{const m=await import('./chort-archive-reference.js?v=xpz-c-whole-candidate-54-10-b35-effective1');m.mountChortArchiveReference(chortReference,{modern,catalog,registry,archive,initialOrigin:params.get('origin'),initialCandidate:params.get('q'),openPruningEvidence});}
   catch(error){chortReference.dataset.chortArchiveStatus='rejected';chortReference.querySelector('[data-chort-archive-content]').textContent='코르트 등록 원장 표시 중단: '+error.message;}
  };
  chortReference.addEventListener('toggle',loadChortReference);
@@ -209,7 +209,7 @@ async function init(){
  const loadScoreReference=async()=>{
   if(!scoreReference.open||scoreReference.dataset.originScoreStatus!=='idle')return;
   scoreReference.dataset.originScoreStatus='loading';
-  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-direct-replay1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-b35-effective1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
   catch(error){scoreReference.dataset.originScoreStatus='rejected';scoreReference.querySelector('[data-origin-score-content]').textContent='출생 점수 표시 중단: '+error.message;}
  };
  scoreReference.addEventListener('toggle',loadScoreReference);
@@ -219,7 +219,7 @@ async function init(){
  const loadEducation=async()=>{
   if(!educationReference.open||educationReference.dataset.educationReferenceStatus!=='idle')return;
   educationReference.dataset.educationReferenceStatus='loading';
-  try{const m=await import('./education-reference.js?v=xpz-c-whole-candidate-54-10-education1');m.mountEducationReference(educationReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  try{const m=await import('./education-reference.js?v=xpz-c-whole-candidate-54-10-b35-effective1');m.mountEducationReference(educationReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
   catch(error){educationReference.dataset.educationReferenceStatus='rejected';educationReference.querySelector('[data-education-reference-content]').textContent='교육 근거 표시 중단: '+error.message;}
  };
  educationReference.addEventListener('toggle',loadEducation);
@@ -243,7 +243,7 @@ async function init(){
   if(!resourcePanel.open||resourceReader.dataset.resourceReaderStatus!=='idle')return;
   resourceReader.dataset.resourceReaderStatus='loading';
   resourceReader.textContent='등록 자원 원장 연결 중…';
-  try{await import('../../branch-soldier-results.js?v=xpz-c-whole-candidate-54-10-resource2');}
+  try{await import('../../branch-soldier-results.js?v=xpz-c-whole-candidate-54-10-b35-effective1');}
   catch(error){resourceReader.dataset.resourceReaderStatus='rejected';resourceReader.textContent='등록 자원 원장 연결 실패: '+error.message;}
  };
  resourcePanel.addEventListener('toggle',loadResourceReference);

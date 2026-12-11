@@ -1,4 +1,4 @@
-import {replayOriginWitness} from './origin-witness.js?v=xpz-c-whole-candidate-54-10';
+import {replayOriginWitness} from './origin-witness.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {researchBranchEvidence} from './origin-branch-evidence.js?v=xpz-c-whole-candidate-54-10';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const digest=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].map(n=>n.toString(16).padStart(2,'0')).join('');

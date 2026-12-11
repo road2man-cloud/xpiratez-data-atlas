@@ -153,7 +153,7 @@ function mountFacilityResearch(d){
   const host=$('#detailBody [data-facility-research-chronology]');
   if(!host?.isConnected)return;
   const ids=Array.isArray(d.requires)?d.requires.map(x=>typeof x==='string'?x:x?.id):null;
-  import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10').then(({mountTechResearchChronology})=>{
+  import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(({mountTechResearchChronology})=>{
     if(!host.isConnected)return;
     host.replaceChildren();
     mountTechResearchChronology(host,{sourceVersion:'v.o1.1.1',kind:'facility',facilityId:d.id,ids,meta:DATA.meta,initiallyOpen:true});

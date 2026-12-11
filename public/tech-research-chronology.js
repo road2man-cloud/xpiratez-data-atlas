@@ -76,7 +76,7 @@ export function mountTechResearchChronology(host,{sourceVersion,recipeId=null,fa
  let started=false;
  const run=async()=>{if(!panel.open||started)return;started=true;output.dataset.logicalResearchStatus='loading';output.textContent='원본 연구경로 재생 중…';
  try{
-  const engine=await import('./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10');let source;
+  const engine=await import('./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1');let source;
   if(sourceVersion==='v.o1.1.1'){
    source=await legacy();
    if(facilityGate){

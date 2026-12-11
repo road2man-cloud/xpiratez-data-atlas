@@ -119,6 +119,27 @@ export function residenceProjectionVerified(data){
  residenceEqual(data.missionResearchSources?.STR_LOC_GDX_HOUSE_DONE,residenceExpected.mission)&&
  residenceEqual(data.itemSupply.STR_BOOK_OF_SORCERY.mapLoot,residenceExpected.map);
 }
+// Connect only the reviewed B35 effective projection after source/catalog admission.
+// Keep original missionResearchSources and itemSupply untouched (origin report
+// hashes bind the raw index). Never repair a partial or conflicting overlay.
+export function prepareResidenceProjection(data){
+ const source=data?.meta?.source;
+ if(data?.meta?.mod?.version!=='v.o2'||source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return data;
+ const pins={'Piratez_Factions.rul':'c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95','Piratez_Planet.rul':'8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a','Piratez_Mapscripts.rul':'3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b'};
+ if(!Array.isArray(source.rules)||!Object.entries(pins).every(([file,sha256])=>source.rules.filter(x=>x.file===file).length===1&&source.rules.some(x=>x.file===file&&x.sha256===sha256)))return data;
+ if(residenceProjectionVerified(data))return data;
+ const house='STR_LOC_GDX_HOUSE_DONE',book='STR_BOOK_OF_SORCERY',sword='STR_FOWLER_SWORD';
+ const raw=[{deployment:'STR_LOC_GDX_HOUSE',reward:'mission-success',startingCondition:null,scripts:[]}];
+ if(Object.hasOwn(data,'b35Residence')||!data.itemSupply||!data.researchRules?.STR_GDX_104||!data.researchRules?.[house]||
+    !(data.sourceItemIds instanceof Set)||!data.sourceItemIds.has(book)||!data.sourceItemIds.has(sword)||
+    !residenceEqual(data.missionResearchSources?.[house],raw))return data;
+ const existing=data.itemSupply[book];
+ if(existing!=null&&(existing.exists!==true||existing.mapLoot!=null))return data;
+ const effective={...data,b35Residence:structuredClone(residenceExpected.bounty),
+    missionResearchSources:{...data.missionResearchSources,[house]:structuredClone(residenceExpected.mission)},
+    itemSupply:{...data.itemSupply,[book]:{...existing,exists:true,mapLoot:structuredClone(residenceExpected.map)}}};
+ return residenceProjectionVerified(effective)?effective:data;
+}
 export function mapSpecimenClaimKey(e){
  // Bounded deployment paths are alternative triggers for the same receipt.
  // Do not turn a different script or month into another campaign entitlement.

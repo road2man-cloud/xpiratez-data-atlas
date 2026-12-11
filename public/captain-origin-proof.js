@@ -1,7 +1,7 @@
 import {loadRuntime,yieldToBrowser} from './db-runtime.js?v=xpz-c-whole-candidate-54-10';
 import {inflateArchivedGzip} from './soldiers/modern/origin-gzip-compat.js';
-import {bindOriginSources,shaJSON} from './research-v2/forward/registered-routes.js?v=xpz-c-whole-candidate-54-10';
-import {auditArchivedBranchEvidence} from './soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-10';
+import {bindOriginSources,shaJSON} from './research-v2/forward/registered-routes.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {auditArchivedBranchEvidence} from './soldiers/modern/archived-branch-proof.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const fail=s=>{throw Error(s)};

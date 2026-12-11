@@ -47,7 +47,7 @@ function mount(root,db){
   if(!origin.value||busy||selectedAudit())return;
   const pid=origin.value,token={pid};busy=token;updateProofControls();detail(chosen);
   try{
-   proofModule??=await import("./captain-origin-proof.js?v=xpz-c-whole-candidate-54-10");
+   proofModule??=await import("./captain-origin-proof.js?v=xpz-c-whole-candidate-54-10-b35-effective1");
    sourcePromise??=proofModule.loadCaptainArchiveSource(db).catch(e=>{sourcePromise=null;throw e});
    source=await sourcePromise;
    const audit=await proofModule.auditCaptainOrigin(source,pid);audits.set(pid,audit);

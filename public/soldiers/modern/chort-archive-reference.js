@@ -1,5 +1,5 @@
 // Source-validated historical Chort alternatives; not live replay or training eligibility.
-import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-10';
+import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {statKeys} from '../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-10';
 const body='STR_SOLDIER_CHORT',el=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n;},fmt=n=>Number.isSafeInteger(n)?n.toLocaleString('ko-KR'):'—',valid=v=>Array.isArray(v)&&v.length===12&&v.every(Number.isSafeInteger),sum=v=>valid(v)?v.reduce((a,b)=>a+b,0):null;
 const url=(params,hash)=>'./?'+new URLSearchParams(params)+hash;
