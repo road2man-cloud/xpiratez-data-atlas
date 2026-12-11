@@ -1,0 +1,2029 @@
+{
+  "schema": "XPZ_VO2_ROOT_FORWARD_V2",
+  "sourceVersion": "v.o2",
+  "sourceHashes": [
+    {
+      "file": "HitFX-basic.rul",
+      "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+    },
+    {
+      "file": "Piratez_Armors.rul",
+      "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+    },
+    {
+      "file": "Piratez_BaseNames.rul",
+      "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+    },
+    {
+      "file": "Piratez_Bonuses.rul",
+      "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+    },
+    {
+      "file": "Piratez_Events.rul",
+      "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+    },
+    {
+      "file": "Piratez_Factions.rul",
+      "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+    },
+    {
+      "file": "Piratez_Globals.rul",
+      "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+    },
+    {
+      "file": "Piratez_Mapscripts.rul",
+      "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+    },
+    {
+      "file": "Piratez_Planet.rul",
+      "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+    },
+    {
+      "file": "Piratez_Resources.rul",
+      "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+    },
+    {
+      "file": "Piratez_Transformations.rul",
+      "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+    },
+    {
+      "file": "Piratez_Wardrobe.rul",
+      "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+    },
+    {
+      "file": "Piratez.rul",
+      "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+    },
+    {
+      "file": "Recolr.rul",
+      "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+    },
+    {
+      "file": "Shotguns_Rebalance.rul",
+      "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+    },
+    {
+      "file": "Yankes_Scripts.rul",
+      "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+    }
+  ],
+  "engineRevision": "manual-classless-captain-candidate-v1",
+  "actualGameCertified": false,
+  "exhaustive": false,
+  "policy": {
+    "externalAcquisition": "No external item grant",
+    "validation": "Candidate actions only; require current canonical forward replay. No fabricated traces."
+  },
+  "roots": [
+    {
+      "root": {
+        "id": "STR_CAPTAIN_PERSONALITY_TEST",
+        "kind": "event",
+        "conditional": true
+      },
+      "prelude": [],
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "depth": 1,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST",
+            "research": "STR_CAPTAIN_PERSONALITY_TEST",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PUSSY"
+          }
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "depth": 3,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "research": "STR_CAPTAIN_PUSSY_UP",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_UNCLASSED_UP"
+          }
+        },
+        {
+          "id": 4,
+          "parent": 3,
+          "depth": 5,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST3",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST3",
+            "research": "STR_CAPTAIN_UNCLASSED",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 5,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBLAZY_UP"
+          }
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKLAZY_UP"
+          }
+        },
+        {
+          "id": 7,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREASS"
+          }
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_CHROMATIC_PSYCHOLOGY"
+          }
+        },
+        {
+          "id": 9,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYSORE_UP"
+          }
+        },
+        {
+          "id": 10,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_SOREDUMB_UP"
+          }
+        },
+        {
+          "id": 11,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKDUMB_UP"
+          }
+        },
+        {
+          "id": 12,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PURE_UP"
+          }
+        },
+        {
+          "id": 13,
+          "parent": 12,
+          "depth": 7,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST4",
+            "research": "STR_CAPTAIN_PURE",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 14,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RED_UP"
+          }
+        },
+        {
+          "id": 15,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GREEN_UP"
+          }
+        },
+        {
+          "id": 16,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GOLD_UP"
+          }
+        },
+        {
+          "id": 17,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_GRAY_UP"
+          }
+        },
+        {
+          "id": 18,
+          "parent": 13,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_ULTIMATE"
+          }
+        },
+        {
+          "id": 19,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKASS"
+          }
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBASS"
+          }
+        },
+        {
+          "id": 21,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYASS"
+          }
+        },
+        {
+          "id": 22,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_THIEF"
+          }
+        },
+        {
+          "id": 23,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PRIEST"
+          }
+        },
+        {
+          "id": 24,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_MAGE"
+          }
+        },
+        {
+          "id": 25,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RULER"
+          }
+        },
+        {
+          "id": 26,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKSORE_UP"
+          }
+        }
+      ],
+      "rootStatus": "candidate",
+      "rejected": []
+    },
+    {
+      "root": {
+        "id": "STR_RECRUIT_PEASANTS",
+        "kind": "lab",
+        "conditional": false,
+        "missing": {
+          "items": {},
+          "functions": []
+        }
+      },
+      "prelude": [
+        {
+          "type": "campaignContext",
+          "difficulty": 2,
+          "assumption": true
+        }
+      ],
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "depth": 1,
+          "step": {
+            "type": "research",
+            "id": "STR_RECRUIT_PEASANTS"
+          }
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "depth": 2,
+          "step": {
+            "type": "research",
+            "id": "STR_UBER_WHEAT"
+          }
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "depth": 3,
+          "step": {
+            "type": "research",
+            "id": "STR_JACKSTOWN_SCOUTING"
+          }
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "depth": 4,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_JACKSTOWN_SCOUTING",
+            "research": "CIV_ARMOR_LOKNAR_1",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 4,
+          "parent": 3,
+          "depth": 5,
+          "step": {
+            "type": "research",
+            "id": "STR_BOW_H"
+          }
+        },
+        {
+          "id": 5,
+          "parent": 4,
+          "depth": 6,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_TIGER_TRANSPORT"
+          }
+        },
+        {
+          "id": 6,
+          "parent": 5,
+          "depth": 7,
+          "step": {
+            "type": "research",
+            "id": "STR_CADILLAC"
+          }
+        },
+        {
+          "id": 7,
+          "parent": 6,
+          "depth": 8,
+          "step": {
+            "type": "research",
+            "id": "STR_BIG_BIRD"
+          }
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "depth": 9,
+          "step": {
+            "type": "research",
+            "id": "STR_DOGE_PROCUREMENT"
+          }
+        },
+        {
+          "id": 9,
+          "parent": 8,
+          "depth": 10,
+          "step": {
+            "type": "research",
+            "id": "STR_GUN_SHOPPING"
+          }
+        },
+        {
+          "id": 10,
+          "parent": 9,
+          "depth": 11,
+          "step": {
+            "type": "research",
+            "id": "STR_WAT_DO"
+          }
+        },
+        {
+          "id": 11,
+          "parent": 10,
+          "depth": 12,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST",
+            "research": "STR_CAPTAIN_PERSONALITY_TEST",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 12,
+          "parent": 11,
+          "depth": 13,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PUSSY"
+          }
+        },
+        {
+          "id": 13,
+          "parent": 12,
+          "depth": 14,
+          "step": {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+            "research": "STR_CAPTAIN_PUSSY_UP",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 14,
+          "parent": 13,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_PRIEST"
+          }
+        },
+        {
+          "id": 15,
+          "parent": 14,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_PIRATE_STYLE"
+          }
+        },
+        {
+          "id": 16,
+          "parent": 15,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_KULTUR"
+          }
+        },
+        {
+          "id": 17,
+          "parent": 16,
+          "depth": 18,
+          "step": {
+            "type": "research",
+            "id": "STR_CUNNING"
+          }
+        },
+        {
+          "id": 18,
+          "parent": 17,
+          "depth": 19,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CUNNING",
+            "research": "STR_GROG_BARREL",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 19,
+          "parent": 18,
+          "depth": 20,
+          "step": {
+            "type": "research",
+            "id": "STR_SURVIVAL"
+          }
+        },
+        {
+          "id": 20,
+          "parent": 19,
+          "depth": 21,
+          "step": {
+            "type": "research",
+            "id": "STR_BREAD_AND_FISHES_TRAINING"
+          }
+        },
+        {
+          "id": 21,
+          "parent": 20,
+          "depth": 22,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_BREAD_AND_FISHES_TRAINING",
+            "research": "STR_TRAININGS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 22,
+          "parent": 10,
+          "depth": 12,
+          "step": {
+            "type": "research",
+            "id": "STR_HARDWARE_SHOPPING"
+          }
+        },
+        {
+          "id": 23,
+          "parent": 22,
+          "depth": 13,
+          "step": {
+            "type": "research",
+            "id": "STR_LOOT_DISTRIBUTION"
+          }
+        },
+        {
+          "id": 24,
+          "parent": 23,
+          "depth": 14,
+          "step": {
+            "type": "research",
+            "id": "STR_NEPOTISM"
+          }
+        },
+        {
+          "id": 25,
+          "parent": 24,
+          "depth": 15,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_NEPOTISM",
+            "research": "STR_TRAININGS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 26,
+          "parent": 25,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_RECRUITMENT"
+          }
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "depth": 17,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_RECRUITMENT",
+            "research": "STR_DIVERGING_PATHS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 28,
+          "parent": 27,
+          "depth": 18,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_REVOLUTION_PREQ"
+          }
+        },
+        {
+          "id": 29,
+          "parent": 28,
+          "depth": 19,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_TRAINING"
+          }
+        },
+        {
+          "id": 30,
+          "parent": 28,
+          "depth": 19,
+          "step": {
+            "type": "eventItem",
+            "event": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "script": "STR_PROPAGANDA_1",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 31,
+          "parent": 30,
+          "depth": 20,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "sourceIndex": 19,
+            "script": "STR_PROPAGANDA_1",
+            "receiptKey": "event:STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "assumeDelivery": true
+          }
+        },
+        {
+          "id": 32,
+          "parent": 31,
+          "depth": 21,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_GIRL"
+          }
+        },
+        {
+          "id": 33,
+          "parent": 21,
+          "depth": 23,
+          "step": {
+            "type": "research",
+            "id": "STR_WEIRDNESS"
+          }
+        },
+        {
+          "id": 34,
+          "parent": 33,
+          "depth": 24,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_WEIRDNESS",
+            "research": "STR_LABORATORY",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 35,
+          "parent": 34,
+          "depth": 25,
+          "step": {
+            "type": "research",
+            "id": "STR_VIOLENCE"
+          }
+        },
+        {
+          "id": 36,
+          "parent": 35,
+          "depth": 26,
+          "step": {
+            "type": "research",
+            "id": "STR_EXPEDITIONS"
+          }
+        },
+        {
+          "id": 37,
+          "parent": 36,
+          "depth": 27,
+          "step": {
+            "type": "research",
+            "id": "STR_MISSION_SEA_ADVENTURE"
+          }
+        },
+        {
+          "id": 38,
+          "parent": 37,
+          "depth": 28,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_MISSION_SEA_ADVENTURE",
+            "research": "STR_UNDERWATER_MODE",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 39,
+          "parent": 38,
+          "depth": 29,
+          "step": {
+            "type": "research",
+            "id": "STR_BALLISTICS"
+          }
+        },
+        {
+          "id": 40,
+          "parent": 39,
+          "depth": 30,
+          "step": {
+            "type": "research",
+            "id": "STR_MUTANT_ABILITIES"
+          }
+        },
+        {
+          "id": 41,
+          "parent": 40,
+          "depth": 31,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 42,
+          "parent": 41,
+          "depth": 32,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 43,
+          "parent": 42,
+          "depth": 33,
+          "step": {
+            "type": "research",
+            "id": "STR_HARDWARE_SHOPPING"
+          }
+        },
+        {
+          "id": 44,
+          "parent": 43,
+          "depth": 34,
+          "step": {
+            "type": "research",
+            "id": "STR_LOOT_DISTRIBUTION"
+          }
+        },
+        {
+          "id": 45,
+          "parent": 44,
+          "depth": 35,
+          "step": {
+            "type": "research",
+            "id": "STR_NEPOTISM"
+          }
+        },
+        {
+          "id": 46,
+          "parent": 45,
+          "depth": 36,
+          "step": {
+            "type": "research",
+            "id": "STR_RECRUITMENT"
+          }
+        },
+        {
+          "id": 47,
+          "parent": 46,
+          "depth": 37,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_RECRUITMENT",
+            "research": "STR_DIVERGING_PATHS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 48,
+          "parent": 47,
+          "depth": 38,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_REVOLUTION_PREQ"
+          }
+        },
+        {
+          "id": 49,
+          "parent": 48,
+          "depth": 39,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_TRAINING"
+          }
+        },
+        {
+          "id": 50,
+          "parent": 49,
+          "depth": 40,
+          "step": {
+            "type": "eventItem",
+            "event": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "script": "STR_PROPAGANDA_1",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 51,
+          "parent": 50,
+          "depth": 41,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "event",
+            "source": "STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "sourceIndex": 40,
+            "script": "STR_PROPAGANDA_1",
+            "receiptKey": "event:STR_REVOLUTIONARY_SPEECH_HEROIC",
+            "assumeDelivery": true
+          }
+        },
+        {
+          "id": 52,
+          "parent": 51,
+          "depth": 42,
+          "step": {
+            "type": "research",
+            "id": "STR_REVOLUTIONARY_GIRL"
+          }
+        },
+        {
+          "id": 53,
+          "parent": 49,
+          "depth": 40,
+          "step": {
+            "type": "research",
+            "id": "STR_MELEE_SUMMARY"
+          }
+        },
+        {
+          "id": 54,
+          "parent": 53,
+          "depth": 41,
+          "step": {
+            "type": "research",
+            "id": "STR_GYMNASTICS"
+          }
+        },
+        {
+          "id": 55,
+          "parent": 54,
+          "depth": 42,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_GYMNASTICS",
+            "research": "STR_GYM_OUTFIT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 56,
+          "parent": 55,
+          "depth": 43,
+          "step": {
+            "type": "research",
+            "id": "STR_BOWS_SUMMARY"
+          }
+        },
+        {
+          "id": 57,
+          "parent": 56,
+          "depth": 44,
+          "step": {
+            "type": "research",
+            "id": "STR_PRIMITIVE_WEAPONS"
+          }
+        },
+        {
+          "id": 58,
+          "parent": 57,
+          "depth": 45,
+          "step": {
+            "type": "research",
+            "id": "STR_CAMOUFLAGE"
+          }
+        },
+        {
+          "id": 59,
+          "parent": 58,
+          "depth": 46,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CAMOUFLAGE",
+            "research": "STR_CAMO_PAINT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 60,
+          "parent": 59,
+          "depth": 47,
+          "step": {
+            "type": "research",
+            "id": "STR_ANIMAL_TAMING"
+          }
+        },
+        {
+          "id": 61,
+          "parent": 60,
+          "depth": 48,
+          "step": {
+            "type": "research",
+            "id": "STR_PROTECTIVE_GEAR"
+          }
+        },
+        {
+          "id": 62,
+          "parent": 61,
+          "depth": 49,
+          "step": {
+            "type": "research",
+            "id": "STR_SKINNING"
+          }
+        },
+        {
+          "id": 63,
+          "parent": 62,
+          "depth": 50,
+          "step": {
+            "type": "research",
+            "id": "STR_FIRST_AID_KIT_SMALL"
+          }
+        },
+        {
+          "id": 64,
+          "parent": 63,
+          "depth": 51,
+          "step": {
+            "type": "research",
+            "id": "STR_SMITHING"
+          }
+        },
+        {
+          "id": 65,
+          "parent": 52,
+          "depth": 43,
+          "step": {
+            "type": "research",
+            "id": "STR_MELEE_SUMMARY"
+          }
+        },
+        {
+          "id": 66,
+          "parent": 65,
+          "depth": 44,
+          "step": {
+            "type": "research",
+            "id": "STR_GYMNASTICS"
+          }
+        },
+        {
+          "id": 67,
+          "parent": 66,
+          "depth": 45,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_GYMNASTICS",
+            "research": "STR_GYM_OUTFIT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 68,
+          "parent": 67,
+          "depth": 46,
+          "step": {
+            "type": "research",
+            "id": "STR_BOWS_SUMMARY"
+          }
+        },
+        {
+          "id": 69,
+          "parent": 68,
+          "depth": 47,
+          "step": {
+            "type": "research",
+            "id": "STR_PRIMITIVE_WEAPONS"
+          }
+        },
+        {
+          "id": 70,
+          "parent": 69,
+          "depth": 48,
+          "step": {
+            "type": "research",
+            "id": "STR_CAMOUFLAGE"
+          }
+        },
+        {
+          "id": 71,
+          "parent": 70,
+          "depth": 49,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CAMOUFLAGE",
+            "research": "STR_CAMO_PAINT",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 72,
+          "parent": 71,
+          "depth": 50,
+          "step": {
+            "type": "research",
+            "id": "STR_ANIMAL_TAMING"
+          }
+        },
+        {
+          "id": 73,
+          "parent": 72,
+          "depth": 51,
+          "step": {
+            "type": "research",
+            "id": "STR_PROTECTIVE_GEAR"
+          }
+        },
+        {
+          "id": 74,
+          "parent": 73,
+          "depth": 52,
+          "step": {
+            "type": "research",
+            "id": "STR_SKINNING"
+          }
+        },
+        {
+          "id": 75,
+          "parent": 74,
+          "depth": 53,
+          "step": {
+            "type": "research",
+            "id": "STR_FIRST_AID_KIT_SMALL"
+          }
+        },
+        {
+          "id": 76,
+          "parent": 75,
+          "depth": 54,
+          "step": {
+            "type": "research",
+            "id": "STR_SMITHING"
+          }
+        },
+        {
+          "id": 77,
+          "parent": 76,
+          "depth": 55,
+          "step": {
+            "type": "research",
+            "id": "STR_ARMORED_CORSET"
+          }
+        },
+        {
+          "id": 78,
+          "parent": 77,
+          "depth": 56,
+          "step": {
+            "type": "research",
+            "id": "STR_THE_PHARMACIST"
+          }
+        },
+        {
+          "id": 79,
+          "parent": 78,
+          "depth": 57,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_GENERAL_SUPPLIES"
+          }
+        },
+        {
+          "id": 80,
+          "parent": 79,
+          "depth": 58,
+          "step": {
+            "type": "research",
+            "id": "STR_PRIMITIVE_WEAPONS_2"
+          }
+        },
+        {
+          "id": 81,
+          "parent": 80,
+          "depth": 59,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_ARMOR"
+          }
+        },
+        {
+          "id": 82,
+          "parent": 81,
+          "depth": 60,
+          "step": {
+            "type": "research",
+            "id": "STR_SCHOOLING_1"
+          }
+        },
+        {
+          "id": 83,
+          "parent": 82,
+          "depth": 61,
+          "step": {
+            "type": "externalInputs",
+            "functions": [
+              "SHOP"
+            ],
+            "items": {},
+            "assumption": true,
+            "reason": "Initial base Extractor STR_WELL startingCount=1, provideBaseFunc WELL/SHOP; public/data/facility-chunks/7.json startingBase.facilities.7.type. Represents retention of the initial operational facility, not a new facility or purchased resource."
+          }
+        },
+        {
+          "id": 84,
+          "parent": 83,
+          "depth": 62,
+          "step": {
+            "type": "research",
+            "id": "STR_INSPECT_MACHINERY"
+          }
+        },
+        {
+          "id": 85,
+          "parent": 84,
+          "depth": 63,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_INSPECT_MACHINERY",
+            "research": "STR_WELL",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 86,
+          "parent": 85,
+          "depth": 64,
+          "step": {
+            "type": "research",
+            "id": "STR_EXPLORE_TUNNELS"
+          }
+        },
+        {
+          "id": 87,
+          "parent": 86,
+          "depth": 65,
+          "step": {
+            "type": "research",
+            "id": "STR_SMALL_RADAR_SYSTEM"
+          }
+        },
+        {
+          "id": 88,
+          "parent": 87,
+          "depth": 66,
+          "step": {
+            "type": "research",
+            "id": "STR_FARMING"
+          }
+        },
+        {
+          "id": 89,
+          "parent": 88,
+          "depth": 67,
+          "step": {
+            "type": "research",
+            "id": "STR_CONTACT_BUILDERS"
+          }
+        },
+        {
+          "id": 90,
+          "parent": 89,
+          "depth": 68,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_INCENDIARIES"
+          }
+        },
+        {
+          "id": 91,
+          "parent": 90,
+          "depth": 69,
+          "step": {
+            "type": "research",
+            "id": "STR_ESTABLISHING_HIDEOUTS"
+          }
+        },
+        {
+          "id": 92,
+          "parent": 91,
+          "depth": 70,
+          "step": {
+            "type": "research",
+            "id": "STR_BIKES"
+          }
+        },
+        {
+          "id": 93,
+          "parent": 92,
+          "depth": 71,
+          "step": {
+            "type": "research",
+            "id": "STR_SCI_REP"
+          }
+        },
+        {
+          "id": 94,
+          "parent": 93,
+          "depth": 72,
+          "step": {
+            "type": "research",
+            "id": "STR_MESS_HALL"
+          }
+        },
+        {
+          "id": 95,
+          "parent": 94,
+          "depth": 73,
+          "step": {
+            "type": "research",
+            "id": "STR_MONSTER_HUNT"
+          }
+        },
+        {
+          "id": 96,
+          "parent": 95,
+          "depth": 74,
+          "step": {
+            "type": "research",
+            "id": "STR_POLAR_OUTFIT"
+          }
+        },
+        {
+          "id": 97,
+          "parent": 96,
+          "depth": 75,
+          "step": {
+            "type": "research",
+            "id": "STR_UNDERGROUND_HUNTING"
+          }
+        },
+        {
+          "id": 98,
+          "parent": 97,
+          "depth": 76,
+          "step": {
+            "type": "research",
+            "id": "STR_BOW_QUIVER_STUN"
+          }
+        },
+        {
+          "id": 99,
+          "parent": 98,
+          "depth": 77,
+          "step": {
+            "type": "research",
+            "id": "STR_RAIDER_CORPSE"
+          }
+        },
+        {
+          "id": 100,
+          "parent": 99,
+          "depth": 78,
+          "step": {
+            "type": "research",
+            "id": "STR_COMMUNICATIONS"
+          }
+        },
+        {
+          "id": 101,
+          "parent": 100,
+          "depth": 79,
+          "step": {
+            "type": "research",
+            "id": "STR_EXCAVATION"
+          }
+        },
+        {
+          "id": 102,
+          "parent": 101,
+          "depth": 80,
+          "step": {
+            "type": "research",
+            "id": "STR_FLINTLOCKS_PRODUCTION"
+          }
+        },
+        {
+          "id": 103,
+          "parent": 102,
+          "depth": 81,
+          "step": {
+            "type": "research",
+            "id": "STR_TIGER_TOURS"
+          }
+        },
+        {
+          "id": 104,
+          "parent": 103,
+          "depth": 82,
+          "step": {
+            "type": "research",
+            "id": "STR_CRAFT_WEAPONS_SUMMARY"
+          }
+        },
+        {
+          "id": 105,
+          "parent": 104,
+          "depth": 83,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CRAFT_WEAPONS_SUMMARY",
+            "research": "STR_CRAFT_PIR_CANNON_UC",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 106,
+          "parent": 105,
+          "depth": 84,
+          "step": {
+            "type": "research",
+            "id": "STR_CRAFT_AUXILARY_SYSTEMS"
+          }
+        },
+        {
+          "id": 107,
+          "parent": 106,
+          "depth": 85,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_CRAFT_AUXILARY_SYSTEMS",
+            "research": "STR_CRAFT_BATTERY_PACK",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 108,
+          "parent": 107,
+          "depth": 86,
+          "step": {
+            "type": "research",
+            "id": "STR_HUMVEE"
+          }
+        },
+        {
+          "id": 109,
+          "parent": 108,
+          "depth": 87,
+          "step": {
+            "type": "research",
+            "id": "STR_WE_NEED_CRAFT_WEAPONS"
+          }
+        },
+        {
+          "id": 110,
+          "parent": 109,
+          "depth": 88,
+          "step": {
+            "type": "research",
+            "id": "STR_HUEY"
+          }
+        },
+        {
+          "id": 111,
+          "parent": 110,
+          "depth": 89,
+          "step": {
+            "type": "research",
+            "id": "STR_ENGINE_OVERCHARGER"
+          }
+        },
+        {
+          "id": 112,
+          "parent": 111,
+          "depth": 90,
+          "step": {
+            "type": "research",
+            "id": "STR_CHEM_FUEL_TANK"
+          }
+        },
+        {
+          "id": 113,
+          "parent": 112,
+          "depth": 91,
+          "step": {
+            "type": "research",
+            "id": "STR_HULL_REINFORCEMENT_BASIC"
+          }
+        },
+        {
+          "id": 114,
+          "parent": 113,
+          "depth": 92,
+          "step": {
+            "type": "research",
+            "id": "STR_GENERAL_STORES_LARGE"
+          }
+        },
+        {
+          "id": 115,
+          "parent": 114,
+          "depth": 93,
+          "step": {
+            "type": "research",
+            "id": "STR_LIVING_QUARTERS_SMALL"
+          }
+        },
+        {
+          "id": 116,
+          "parent": 115,
+          "depth": 94,
+          "step": {
+            "type": "research",
+            "id": "STR_HELLERIUM_CHARM"
+          }
+        },
+        {
+          "id": 117,
+          "parent": 116,
+          "depth": 95,
+          "step": {
+            "type": "research",
+            "id": "STR_TRAP_ROOM"
+          }
+        },
+        {
+          "id": 118,
+          "parent": 117,
+          "depth": 96,
+          "step": {
+            "type": "research",
+            "id": "STR_BEAST_DEN"
+          }
+        },
+        {
+          "id": 119,
+          "parent": 118,
+          "depth": 97,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "research",
+            "source": "STR_GUN_SHOPPING",
+            "sourceIndex": 10,
+            "receiptKey": "research:STR_GUN_SHOPPING",
+            "assumeDelivery": true
+          }
+        },
+        {
+          "id": 120,
+          "parent": 119,
+          "depth": 98,
+          "step": {
+            "type": "research",
+            "id": "STR_GUNS_N_AMMO"
+          }
+        },
+        {
+          "id": 121,
+          "parent": 120,
+          "depth": 99,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_GUNS_N_AMMO",
+            "research": "STR_HUNTING_RIFLE",
+            "assumeOutcome": true
+          }
+        },
+        {
+          "id": 122,
+          "parent": 121,
+          "depth": 100,
+          "step": {
+            "type": "research",
+            "id": "STR_PISTOLS_SUMMARY"
+          }
+        },
+        {
+          "id": 123,
+          "parent": 122,
+          "depth": 101,
+          "step": {
+            "type": "research",
+            "id": "STR_SMGS_SUMMARY"
+          }
+        },
+        {
+          "id": 124,
+          "parent": 123,
+          "depth": 102,
+          "step": {
+            "type": "research",
+            "id": "STR_RIFLES_SUMMARY"
+          }
+        },
+        {
+          "id": 125,
+          "parent": 124,
+          "depth": 103,
+          "step": {
+            "type": "research",
+            "id": "STR_TACTICS"
+          }
+        },
+        {
+          "id": 126,
+          "parent": 125,
+          "depth": 104,
+          "step": {
+            "type": "research",
+            "id": "STR_PEASANT_MILITIA"
+          }
+        },
+        {
+          "id": 127,
+          "parent": 126,
+          "depth": 105,
+          "step": {
+            "type": "research",
+            "id": "STR_BASIC_FIREARMS_TRAINING"
+          }
+        },
+        {
+          "id": 128,
+          "parent": 127,
+          "depth": 106,
+          "step": {
+            "type": "research",
+            "id": "STR_ENGINE_NITRO"
+          }
+        },
+        {
+          "id": 129,
+          "parent": 41,
+          "depth": 32,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 130,
+          "parent": 128,
+          "depth": 107,
+          "step": {
+            "type": "research",
+            "id": "STR_LITTLE_BIRD_ASSEMBLY"
+          }
+        },
+        {
+          "id": 131,
+          "parent": 130,
+          "depth": 108,
+          "step": {
+            "type": "collectItemReward",
+            "sourceType": "research",
+            "source": "STR_LITTLE_BIRD_ASSEMBLY",
+            "sourceIndex": 107,
+            "receiptKey": "research:STR_LITTLE_BIRD_ASSEMBLY",
+            "assumeDelivery": true
+          }
+        },
+        {
+          "id": 132,
+          "parent": 131,
+          "depth": 109,
+          "step": {
+            "type": "research",
+            "id": "STR_CLOCKWORK_GUN_PRODUCTION"
+          }
+        },
+        {
+          "id": 133,
+          "parent": 132,
+          "depth": 110,
+          "step": {
+            "type": "research",
+            "id": "STR_OLD_PISTOL_2"
+          }
+        },
+        {
+          "id": 134,
+          "parent": 133,
+          "depth": 111,
+          "step": {
+            "type": "research",
+            "id": "STR_OLD_PISTOL_CLIP_MAGNUM"
+          }
+        },
+        {
+          "id": 135,
+          "parent": 134,
+          "depth": 112,
+          "step": {
+            "type": "research",
+            "id": "STR_FLINTLOCK_RIFLE"
+          }
+        },
+        {
+          "id": 136,
+          "parent": 135,
+          "depth": 113,
+          "step": {
+            "type": "research",
+            "id": "STR_ANUS"
+          }
+        },
+        {
+          "id": 137,
+          "parent": 13,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_THIEF"
+          }
+        },
+        {
+          "id": 138,
+          "parent": 47,
+          "depth": 38,
+          "step": {
+            "type": "research",
+            "id": "STR_GALS_ARE_SUPERIOR_PREQ"
+          }
+        },
+        {
+          "id": 139,
+          "parent": 47,
+          "depth": 38,
+          "step": {
+            "type": "research",
+            "id": "STR_WE_NEED_MALE_TOUCH_PREQ"
+          }
+        },
+        {
+          "id": 140,
+          "parent": 139,
+          "depth": 39,
+          "step": {
+            "type": "freeResearch",
+            "source": "STR_WE_NEED_MALE_TOUCH_PREQ",
+            "research": "STR_SLAVE_SOLDIERS",
+            "assumeOutcome": false
+          }
+        },
+        {
+          "id": 141,
+          "parent": 13,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_MAGE"
+          }
+        },
+        {
+          "id": 142,
+          "parent": 13,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_RULER"
+          }
+        },
+        {
+          "id": 143,
+          "parent": 13,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_UNCLASSED_UP"
+          }
+        },
+        {
+          "id": 144,
+          "parent": 137,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 145,
+          "parent": 144,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 146,
+          "parent": 11,
+          "depth": 13,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_JACKASS"
+          }
+        },
+        {
+          "id": 147,
+          "parent": 11,
+          "depth": 13,
+          "step": {
+            "type": "research",
+            "id": "STR_CAPTAIN_LAZYASS"
+          }
+        },
+        {
+          "id": 148,
+          "parent": 144,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 149,
+          "parent": 141,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 150,
+          "parent": 149,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 151,
+          "parent": 149,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 152,
+          "parent": 142,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 153,
+          "parent": 152,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 154,
+          "parent": 152,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 155,
+          "parent": 143,
+          "depth": 16,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 156,
+          "parent": 155,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 157,
+          "parent": 155,
+          "depth": 17,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 158,
+          "parent": 146,
+          "depth": 14,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 159,
+          "parent": 158,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 160,
+          "parent": 158,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        },
+        {
+          "id": 161,
+          "parent": 147,
+          "depth": 14,
+          "step": {
+            "type": "research",
+            "id": "STR_QUESTION_OF_DRILL"
+          }
+        },
+        {
+          "id": 162,
+          "parent": 161,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER"
+          }
+        },
+        {
+          "id": 163,
+          "parent": 161,
+          "depth": 15,
+          "step": {
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER"
+          }
+        }
+      ],
+      "rootStatus": "candidate",
+      "rejected": []
+    }
+  ],
+  "candidateTargets": [
+    "STR_CAPTAIN_DUMBLAZY_UP",
+    "STR_CAPTAIN_JACKLAZY_UP",
+    "STR_CHROMATIC_PSYCHOLOGY",
+    "STR_CAPTAIN_LAZYSORE_UP",
+    "STR_CAPTAIN_SOREDUMB_UP",
+    "STR_CAPTAIN_JACKDUMB_UP",
+    "STR_CAPTAIN_PURE_UP",
+    "STR_CAPTAIN_PURE",
+    "STR_CAPTAIN_RED_UP",
+    "STR_CAPTAIN_GREEN_UP",
+    "STR_CAPTAIN_GOLD_UP",
+    "STR_CAPTAIN_GRAY_UP",
+    "STR_CAPTAIN_ULTIMATE",
+    "STR_CAPTAIN_JACKASS",
+    "STR_CAPTAIN_DUMBASS",
+    "STR_CAPTAIN_LAZYASS",
+    "STR_CAPTAIN_THIEF",
+    "STR_CAPTAIN_PRIEST",
+    "STR_CAPTAIN_MAGE",
+    "STR_CAPTAIN_RULER",
+    "STR_CAPTAIN_JACKSORE_UP",
+    "STR_BREAD_AND_FISHES_TRAINING",
+    "STR_TRAININGS",
+    "STR_RECRUITMENT",
+    "STR_DIVERGING_PATHS",
+    "STR_PEASANT_REVOLUTION_PREQ",
+    "STR_REVOLUTIONARY_TRAINING",
+    "STR_REVOLUTIONARY_GIRL",
+    "STR_WEIRDNESS",
+    "STR_LABORATORY",
+    "STR_VIOLENCE",
+    "STR_EXPEDITIONS",
+    "STR_MISSION_SEA_ADVENTURE",
+    "STR_UNDERWATER_MODE",
+    "STR_BALLISTICS",
+    "STR_MUTANT_ABILITIES",
+    "STR_QUESTION_OF_DRILL",
+    "STR_EMBRACE_THE_POWER",
+    "STR_HARDWARE_SHOPPING",
+    "STR_LOOT_DISTRIBUTION",
+    "STR_NEPOTISM",
+    "STR_MELEE_SUMMARY",
+    "STR_GYMNASTICS",
+    "STR_GYM_OUTFIT",
+    "STR_BOWS_SUMMARY",
+    "STR_PRIMITIVE_WEAPONS",
+    "STR_CAMOUFLAGE",
+    "STR_CAMO_PAINT",
+    "STR_ANIMAL_TAMING",
+    "STR_PROTECTIVE_GEAR",
+    "STR_SKINNING",
+    "STR_FIRST_AID_KIT_SMALL",
+    "STR_SMITHING",
+    "STR_ARMORED_CORSET",
+    "STR_THE_PHARMACIST",
+    "STR_CONTACT_GENERAL_SUPPLIES",
+    "STR_PRIMITIVE_WEAPONS_2",
+    "STR_BASIC_ARMOR",
+    "STR_SCHOOLING_1",
+    "STR_INSPECT_MACHINERY",
+    "STR_WELL",
+    "STR_EXPLORE_TUNNELS",
+    "STR_SMALL_RADAR_SYSTEM",
+    "STR_FARMING",
+    "STR_CONTACT_BUILDERS",
+    "STR_BASIC_INCENDIARIES",
+    "STR_ESTABLISHING_HIDEOUTS",
+    "STR_BIKES",
+    "STR_SCI_REP",
+    "STR_MESS_HALL",
+    "STR_MONSTER_HUNT",
+    "STR_POLAR_OUTFIT",
+    "STR_UNDERGROUND_HUNTING",
+    "STR_BOW_QUIVER_STUN",
+    "STR_RAIDER_CORPSE",
+    "STR_COMMUNICATIONS",
+    "STR_EXCAVATION",
+    "STR_FLINTLOCKS_PRODUCTION",
+    "STR_TIGER_TOURS",
+    "STR_CRAFT_WEAPONS_SUMMARY",
+    "STR_CRAFT_PIR_CANNON_UC",
+    "STR_CRAFT_AUXILARY_SYSTEMS",
+    "STR_CRAFT_BATTERY_PACK",
+    "STR_HUMVEE",
+    "STR_WE_NEED_CRAFT_WEAPONS",
+    "STR_HUEY",
+    "STR_ENGINE_OVERCHARGER",
+    "STR_CHEM_FUEL_TANK",
+    "STR_HULL_REINFORCEMENT_BASIC",
+    "STR_GENERAL_STORES_LARGE",
+    "STR_LIVING_QUARTERS_SMALL",
+    "STR_HELLERIUM_CHARM",
+    "STR_TRAP_ROOM",
+    "STR_BEAST_DEN",
+    "STR_GUNS_N_AMMO",
+    "STR_HUNTING_RIFLE",
+    "STR_PISTOLS_SUMMARY",
+    "STR_SMGS_SUMMARY",
+    "STR_RIFLES_SUMMARY",
+    "STR_TACTICS",
+    "STR_PEASANT_MILITIA",
+    "STR_BASIC_FIREARMS_TRAINING",
+    "STR_ENGINE_NITRO",
+    "STR_REJECT_THE_POWER",
+    "STR_LITTLE_BIRD_ASSEMBLY",
+    "STR_CLOCKWORK_GUN_PRODUCTION",
+    "STR_OLD_PISTOL_2",
+    "STR_OLD_PISTOL_CLIP_MAGNUM",
+    "STR_FLINTLOCK_RIFLE",
+    "STR_ANUS",
+    "STR_GALS_ARE_SUPERIOR_PREQ",
+    "STR_WE_NEED_MALE_TOUCH_PREQ",
+    "STR_SLAVE_SOLDIERS",
+    "STR_CAPTAIN_UNCLASSED_UP"
+  ],
+  "sourceResearchCount": 4654,
+  "presentationNote": "Manual alternative captain research routes reusing existing canonical event prefixes. Classless alternatives are mutually exclusive and reuse STR_CAPTAIN_JACKSORE_UP's five-action prefix; chromatic psychology uses GOVT_ARMOR_P2's two-action prefix. Events remain conditional. Input for existing canonical ingestion, not a replay certificate. Extended the existing STR_CAPTAIN_PURE_UP branch with the TEST4 event (firstMonth 0, positive PURE_UP and negative PURE triggers, one-time weight 100, researchList PURE), followed by five independent mutually exclusive choices. The GOLD_UP rule also disables its own ID; no active-state or automatic completion claims are made before canonical replay. Event source: public/data/event-chunks/7.json.gz; effective research rules: public/items/data/research-chunks/*.json. No new root or separate database. Added missing choices of tests 1, 2 and 3, as separate sibling branches under their exact prerequisite research. Each costs 1 research point; the effective rules in research-chunks/0,1,2,7,e.json establish the prerequisite and mutually exclusive disables. Existing choices remain unchanged. Farmer-recruitment-rooted health training candidate: batch-004 node 70's 16 actions plus event-independent-001 node 33's four priest actions inserted after WAT_DO, with difficulty-2 assumption; then BREAD_AND_FISHES_TRAINING and its single TRAININGS free payout. Rules: research-chunks/7.json and /2.json. Combined path not replay-certified or campaign-complete. Farmer-root expansion (2026-12-02): from existing WAT_DO node 10, follow Hardware Shopping, Loot Distribution, Nepotism and its TRAININGS payout, Recruitment and its DIVERGING_PATHS payout, then PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION). Two independent continuations use the existing V10 sequences for REVOLUTIONARY_TRAINING and the conditional PROPAGANDA_1 event receipt followed by REVOLUTIONARY_GIRL. The latter receipt sourceIndex includes the campaignContext prelude. No external item grants; no replay or trait application certification; existing health branch unchanged. Research rule sources: public/items/data/research-chunks/1.json, 2.json, 8.json, b.json, c.json, d.json; V10 seed source blob 5a7e513c21a7d710935e1eb5a2a38c6552252227. Farmer-priest health route continuation: Weirdness and Laboratory payout, Violence (Kultur already complete), Expeditions (lookup EXPEDITION_RESEARCH), Sea Adventure and Underwater Mode payout, Ballistics, Mutant Abilities, Question of Drill and Embrace the Power. Menacing Hull and Codex choice not claimed: SHOP and physical hull acquisition unresolved. Candidate only; not replay-certified or campaign-complete. Farmer-priest combined health and revolution continuation: extend node 42 with Hardware Shopping, Loot Distribution, Nepotism, Recruitment and DIVERGING_PATHS, PEASANT_REVOLUTION_PREQ (lookup PEASANT_REVOLUTION), and Revolutionary Training. TRAININGS is already received from Bread and Fishes at node 21, so neither Nepotism nor Revolutionary Training repeats that payout. Two sibling continuations preserve the ceremony prefix: conditional PROPAGANDA_1 receipt and Revolutionary Girl; or Melee Summary, Gymnastics and GYM_OUTFIT, Bows Summary, Primitive Weapons, Camouflage and CAMO_PAINT, Animal Taming, Protective Gear, Skinning, First Aid Kit Small and Smithing. The event receipt sourceIndex includes the existing campaignContext prelude. Effective rule sources: public/items/data/research-chunks/0.json, 1.json, 2.json, 3.json, 5.json, 6.json, 7.json, 8.json, a.json, b.json, c.json, d.json, e.json, f.json. No external item/function grants, no new database or generator. Candidate only; event outcome, current-engine replay, actual trait application, campaign completion and site admission not certified. Farmer-priest full revolutionary girl receipt branch now continues through the existing twelve-step technology sequence, then Armored Corset, Pharmacist, General Supplies, Tools & Blades, Warrior Armor and Schooling 1. These six paid rules have no additional item or base-function requirements in the effective research chunks; their dependencies are present on the selected prefix. No claim of automatic zero-cost unlock completion or campaign completion. SHOP-gated Inspect Machinery remains outside this continuation. Candidate only; existing sibling routes retained. Farmer-priest full receipt route: after Schooling 1, conditionally account for the retained starting Extractor (STR_WELL, startingCount 1, startingBase.facilities.7.type, provides WELL/SHOP; public/data/facility-chunks/7.json). Existing replay's externalInputs action records this known starting-facility condition as an assumption; no item grants, no arbitrary facility build, no modification of earlier receipts or preludes. Inspect Machinery and its WELL payout then nine dependent paid studies (Tunnels, Radar, Farming, Builders, Basic Incendiaries, Hideouts, Bikes, SCI_REP, Mess Hall). Effective rules: public/items/data/research-chunks/1,2,3,6,7,9,a,c,f.json. Menacing Hull physical acquisition remains unresolved; no Codex or campaign completion claim. Candidate only, pending canonical replay. Farmer-priest receipt branch continuation from Mess Hall: STR_MONSTER_HUNT, STR_POLAR_OUTFIT, STR_UNDERGROUND_HUNTING, STR_BOW_QUIVER_STUN, STR_RAIDER_CORPSE, STR_COMMUNICATIONS, STR_EXCAVATION, STR_FLINTLOCKS_PRODUCTION, STR_TIGER_TOURS. Effective paid research dependencies checked against the selected ancestor path and its explicit disables; no additional item or base-function requirements declared. Candidate only; no replay or campaign completion certification. Added Craft Weapons (STR_CRAFT_WEAPONS_SUMMARY) after the latest farmer-priest continuation; progression-research prerequisites Gun Shopping and Hardware Shopping present, no item or base function requirement. Detailed effective-rule effects and replay remain unverified; candidate only. Farmer-priest route extension from the current longest branch: STR_CRAFT_PIR_CANNON_UC, STR_CRAFT_AUXILARY_SYSTEMS, STR_CRAFT_BATTERY_PACK, STR_HUMVEE, STR_WE_NEED_CRAFT_WEAPONS, STR_HUEY, STR_ENGINE_OVERCHARGER, STR_CHEM_FUEL_TANK, STR_HULL_REINFORCEMENT_BASIC, STR_GENERAL_STORES_LARGE, STR_LIVING_QUARTERS_SMALL, STR_HELLERIUM_CHARM, STR_TRAP_ROOM, STR_BEAST_DEN. Paid research dependencies and explicit disables checked against the ancestor path using effective research chunks; single-result getOneFree payouts represented by explicit freeResearch steps. No new external inputs or item grants. Candidate only; replay and campaign completion not certified. Farmer-priest revolutionary receipt continuation: use the actual Gun Shopping spawnedItem (STR_GUNS_N_AMMO) via a research collectItemReward for ancestor depth/sourceIndex 10 (campaignContext is index 0; delivery assumed), then Guns & Ammo (consumes the book) with conditional free outcome STR_HUNTING_RIFLE. Gun almanac unlocks Pistols Summary, General Supplies unlocks SMGs Summary, and the rifle free award unlocks Rifles Summary. All three summaries unlock zero-cost STR_FIREARMS_SUMMARY; it is an expected automatic completion, never a fabricated manual research step. Tactics then Peasant Militia use Farming, Smithing and the prior origin. TRAININGS already received at depth 22; no duplicate free payout. Rule sources: public/items/data/research-chunks/0,2,4,9,b,d,e,f.json; receipt semantics: public/research-v2/forward/item-reward-replay.mjs and public/soldiers/modern/event-chronology.js. No external item grants. Candidate only: item receipt index, automatic queue behavior, and entire branch require canonical replay; no actual campaign or trait-application certification. Chaplain Training remains gated by Book of Sermons and Glamour (CULT). Farmer-priest continuation: Basic Firearms Training (STR_BASIC_FIREARMS_TRAINING), effective research-chunks/1.json: cost 12, points 20, dependencies PISTOLS_SUMMARY, SMGS_SUMMARY, RIFLES_SUMMARY, SURVIVAL all on ancestor path. Single TRAININGS free payout already received; no duplicate receipt. Candidate only, pending replay. Farmer-priest continuation: Nitro Booster (STR_ENGINE_NITRO), effective research-chunks/2.json: cost 5, points 20, dependencies CRAFT_AUXILARY_SYSTEMS and CADILLAC present in ancestor path; no item, base-function, free payout or disable fields in rule. Candidate only, pending replay. Farmer-priest alternative drill decision: STR_REJECT_THE_POWER (research-chunks/9.json, cost 1, points 200, dependency STR_QUESTION_OF_DRILL) branches independently from the question node, not from STR_EMBRACE_THE_POWER. Disables STR_EMBRACE_THE_POWER and STR_TINY_DRILL_INVESTIGATION; unlocks STR_CINDERELLA_PROJECT_PREQ, whose completion is not asserted. Existing long branch retained. Candidate only, pending canonical replay. Farmer-priest continuation: Little Bird Assembly (STR_LITTLE_BIRD_ASSEMBLY), research-chunks/3.json, cost 40, points 40, dependencies WEIRDNESS, EXPLORE_TUNNELS, CRAFT_WEAPONS_SUMMARY, BIG_BIRD present. Lookup STR_LITTLE_BIRD and unlock STR_OLD_AIRCRAFT_REPAIRED are rule effects; explicit conditional receipt of spawnedItem STR_HELICOPTER_WRECKAGE. Candidate only, pending replay; not a MENACING_HULL grant. Farmer-priest longest branch continuation: STR_CLOCKWORK_GUN_PRODUCTION (Clockwork Gun Production), effective public/items/data/research-chunks/6.json, cost 20, points 50; all three dependencies STR_FLINTLOCKS_PRODUCTION, STR_PISTOLS_SUMMARY and STR_BALLISTICS occur on the selected ancestor path. Rule declares no item requirement, base function, free payout or disables. Candidate only, pending canonical replay. Cinderella PREQ remains gated by Gnome Tomes 3, 5, 6, 9, 13 in addition to Reject the Power (research-chunks/9.json); unlock is not completion. Farmer-priest continuation: STR_OLD_PISTOL_2, STR_OLD_PISTOL_CLIP_MAGNUM, STR_FLINTLOCK_RIFLE, STR_ANUS. Effective research-chunks/5,9,6,c,7.json: paid dependencies on ancestor path, no item or base-function gates or free awards. FLINTLOCK_RIFLE unlocks but does not complete SNIPER_SUMMARY. ANUS opens later Beastmen/Amazon prerequisites, not completion. No external grants; candidate only, pending canonical replay and site ingestion. Farmer origin alternative captain branch: STR_CAPTAIN_THIEF, cost 1, points 25, dependency STR_CAPTAIN_PUSSY_UP, effective public/items/data/research-chunks/7.json. Separate sibling of priest, not appended to priest route; disables PRIEST, MAGE, RULER, UNCLASSED_UP. Captain color and trait unlocks are not asserted complete. Candidate only, pending replay. Farmer-priest origin decision alternatives at node 47: sibling STR_GALS_ARE_SUPERIOR_PREQ (cost 24, points 0) and STR_WE_NEED_MALE_TOUCH_PREQ (cost 3, points 25), with its single getOneFree STR_SLAVE_SOLDIERS. Effective rules: public/items/data/research-chunks/6.json and f.json. Both disable competing origin preqs including PEASANT_REVOLUTION_PREQ; lookup effects are not manual completions. Candidate only, pending replay. Farmer-root captain alternatives: independent siblings at the STR_CAPTAIN_PUSSY_UP event node, STR_CAPTAIN_MAGE, STR_CAPTAIN_RULER and STR_CAPTAIN_UNCLASSED_UP (each cost 1, points 25, mutually exclusive; effective research-chunks/e.json and b.json). Existing priest and thief choices retained. Thief branch continues with STR_QUESTION_OF_DRILL (cost 1, points 5, dependency WAT_DO; 6.json) and STR_EMBRACE_THE_POWER (f.json; excludes the rejection path). Candidate only; no claim of automatically completed unlocks, actual game replay, or campaign completion. Farmer-root personality alternatives: independent JACKASS and LAZYASS choices under node 11 (STR_CAPTAIN_PERSONALITY_TEST); effective research-chunks/1.json, 2.json and 3.json consulted in prior session, each cost 1, points 50, mutually exclusive with PUSSY and other personalities. No event outcome or downstream color completion asserted; candidate only, pending canonical replay. Farmer-root drill decision alternatives under Thief, Mage, Ruler, unclassed-up, Jackass and Lazyass: STR_QUESTION_OF_DRILL (cost 1, points 5, dependency WAT_DO; effective research-chunks/6.json) and separate mutually exclusive STR_EMBRACE_THE_POWER and STR_REJECT_THE_POWER siblings (effective f.json and 9.json). The known ancestor prefix includes WAT_DO; no assumption of color, item, event or Cinderella completion. Candidate routes only; canonical replay pending."
+}

@@ -1,0 +1,22 @@
+#originScoreReference{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#originScoreReference label{display:grid;gap:5px;margin:10px 0;font-size:.82rem;max-width:100%}
+#originScoreReference select{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+#originScoreReference .origin-score-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+#originScoreReference .origin-score-summary article{background:#14263c;border:1px solid #405573;border-radius:8px;padding:10px;min-width:0}
+#originScoreReference .origin-score-summary small{display:block;color:#abc1dd;font-size:.75rem}
+#originScoreReference .origin-score-summary strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+#originScoreReference .origin-score-actions{display:flex;flex-wrap:wrap;gap:6px}
+#originScoreReference .origin-score-scroll{max-width:100%;overflow:auto;border:1px solid #405573;border-radius:5px}
+#originScoreTable{width:max-content;min-width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;font-size:.81rem}
+#originScoreTable th,#originScoreTable td{display:table-cell;position:static;padding:6px 9px;background:#142238;border-right:1px solid #405573;border-bottom:1px solid #405573;min-width:65px;white-space:nowrap;text-align:right}
+#originScoreTable thead th{background:#223550}
+#originScoreTable tr>th:first-child{position:sticky;left:0;z-index:2;min-width:95px;max-width:125px;text-align:left;background:#223550}
+#chortArchiveReference,#chortArchiveReference [data-chort-archive-content],#chortArchiveReference [data-chort-archive-detail]{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#chortArchiveReference label{display:grid;gap:5px;margin:10px 0;min-width:0;max-width:100%}
+#chortArchiveReference select{box-sizing:border-box;min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+#chortArchiveReference .origin-score-scroll{max-width:100%;overflow:auto;border:1px solid #405573;border-radius:5px}
+#chortArchiveReference .origin-score-scroll table{min-width:100%;width:max-content;table-layout:auto}
+#chortArchiveReference .origin-score-scroll th,#chortArchiveReference .origin-score-scroll td{display:table-cell;position:static;padding:6px 9px;white-space:nowrap;text-align:right}
+#chortArchiveReference .origin-score-scroll th:first-child{text-align:left}
+#chortArchiveReference .origin-score-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#chortArchiveReference .origin-score-actions>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}

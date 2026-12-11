@@ -18,7 +18,8 @@ function initFilters(){
   $("#search").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.page=1;if(searchTimer!==null)clearTimeout(searchTimer);if(!state.q)render();else searchTimer=setTimeout(()=>{searchTimer=null;render()},100)});
   for(const id of ["kind","ground","hunter","eventLinked"])$("#"+id).addEventListener("change",e=>{state[id]=e.target.value;state.page=1;render()});
   $("#difficulty").addEventListener("change",e=>{state.difficulty=Number(e.target.value);if(location.hash)route()});
-  $("#drawer").addEventListener("change",e=>{if(e.target?.id==="detailDifficulty"){state.difficulty=Number(e.target.value);$("#difficulty").value=e.target.value;route()}});
+  $("#drawer").addEventListener("change",e=>{if(e.target?.id==="detailDifficulty"){state.difficulty=Number(e.target.value);$("#difficulty").value=e.target.value;route()}else if(e.target?.id==="unitPeer"){const p=new URLSearchParams(location.hash.slice(1)),id=p.get("unit");if(id)location.hash=unitHref(id,e.target.value)}});
+  $("#drawer").addEventListener("input",e=>{if(e.target?.id==="unitCatalogSearch")$("#unitCatalogResults").innerHTML=unitCatalogResultsMarkup(e.target.value)});
   $("#pageSize").addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render()});
   $("#prev").onclick=()=>{if(state.page>1){state.page--;render()}};
   $("#next").onclick=()=>{state.page++;render()};
@@ -27,7 +28,7 @@ function initFilters(){
 }
 function renderSummary(){
   const c=db.counts||{};
-  $("#summary").innerHTML=[stat("적 작전",c.missions),stat("총 wave",c.waves),stat("UFO",c.ufos),stat("종족",c.races),stat("적 유닛",c.units),stat("전술 배치",c.deployments),stat("지상 waypoint 작전",c.groundMissions),stat("Hunter-killer",c.hunterMissions),stat("이벤트 직접연결",c.eventLinkedMissions)].join("");
+  $("#summary").innerHTML=[stat("적 작전",c.missions),stat("총 wave",c.waves),stat("UFO",c.ufos),stat("종족",c.races),stat("적 유닛",c.units),stat("전술 배치",c.deployments),stat("지상 waypoint 작전",c.groundMissions),stat("Hunter-killer",c.hunterMissions),stat("이벤트 직접연결",c.eventLinkedMissions)].join("")+'<a class="stat" href="#units"><span>적 유닛 직접 검색</span><b>동급 비교</b><span>세력 · 계급 · 전투 능력치</span></a>';
 }
 function filtered(){
   // Keep the familiar mission list when search is empty. Queries search BOTH
@@ -119,6 +120,163 @@ function armorMarkup(a,values=null){
   const v=values||a;
   return '<div class="armor-line"><b>'+esc(a.koName||a.id)+'</b> · 전/좌/우/후/하 '+fmt(v.front)+'/'+fmt(v.left)+'/'+fmt(v.right)+'/'+fmt(v.rear)+'/'+fmt(v.under)+' · AP '+fmt(a.ap)+' · HE '+fmt(a.he)+' · Laser '+fmt(a.laser)+' · Plasma '+fmt(a.plasma)+' · Melee '+fmt(a.meleeResist)+'</div>';
 }
+function unitHref(id,compare=""){
+  return "#unit="+encodeURIComponent(id)+(compare?"&compare="+encodeURIComponent(compare):"");
+}
+
+function unitRankLabel(rank){
+  return ({STR_LIVE_COMMANDER:"사령관",STR_LIVE_LEADER:"지도자",STR_LIVE_ENGINEER:"공학자",STR_LIVE_MEDIC:"의무관",STR_LIVE_NAVIGATOR:"항법사",STR_LIVE_SOLDIER:"일반 병사"})[rank]||rank||"계급 미확인";
+}
+
+function unitRaceName(u){
+  return support?.races?.[u?.race]?.koName||u?.race||"소속 미확인";
+}
+
+function unitProfile(u){
+  const p=u.difficultyProfiles?.find(x=>x.difficulty===state.difficulty);
+  return {stats:p?.stats||u.stats||{},armor:p?.armor||u.armor||{},applied:!!p};
+}
+
+function unitPeers(u){
+  if(!u.rank)return [];
+  return Object.values(support?.units||{}).filter(x=>x.id!==u.id&&x.rank===u.rank)
+    .sort((a,b)=>Number(a.race===u.race)-Number(b.race===u.race)||unitRaceName(a).localeCompare(unitRaceName(b),"ko")||String(a.koName||a.id).localeCompare(String(b.koName||b.id),"ko")||a.id.localeCompare(b.id));
+}
+
+function unitSourceNote(){
+  return '<p class="warning-note">적군 가공 데이터 원본 버전: '+esc(db.meta?.sourceVersion||"미표기")+' · v.o2 원본과 일치 여부는 별도 확인이 필요합니다. 같은 내부 계급은 동일 전투력이나 실제 조직 내 서열을 보장하지 않습니다.</p>';
+}
+
+function unitComparisonMarkup(u,compare){
+  const peers=unitPeers(u),v=peers.find(x=>x.id===compare);
+  const a=unitProfile(u),b=v?unitProfile(v):null;
+  const stats=[["행동력","tu"],["지구력","stamina"],["체력","health"],["용기","bravery"],["반응","reactions"],["사격","firing"],["투척","throwing"],["근력","strength"],["사이오닉 강도","psiStrength"],["사이오닉 기술","psiSkill"],["근접전","melee"],["마나","mana"]].map(([label,k])=>[label,a.stats[k],b?.stats[k]]);
+  const armors=[["정면","front"],["좌측","left"],["우측","right"],["후면","rear"],["하단","under"]].map(([label,k])=>["방어력 · "+label,a.armor[k],b?.armor[k]]);
+  const other=[["AI 지능",u.intelligence,v?.intelligence],["AI 공격성",u.aggression,v?.aggression],["유닛 value",u.value,v?.value]];
+  return '<section class="section"><h3>동급 적군 비교</h3><p class="muted">내부 계급: '+esc(unitRankLabel(u.rank))+' · '+esc(u.rank||"미확인")+' · 같은 계급 후보 '+fmt(peers.length)+'종. 세력별 특수 장비와 공격 방식은 별도입니다.</p>'+
+    (peers.length?'<label for="unitPeer">비교 대상 (동일 내부 계급)</label> <select id="unitPeer" style="max-width:100%"><option value="">비교 대상 선택</option>'+peers.map(x=>'<option value="'+esc(x.id)+'"'+(v?.id===x.id?' selected':'')+'>'+esc(unitRaceName(x)+' · '+(x.koName||x.id)+' ('+x.id+')')+'</option>').join("")+'</select>':'<p class="muted">같은 계급 후보가 없습니다.</p>')+
+    (compare&&!v?'<p class="warning-note">요청한 비교 대상은 현재 유닛과 같은 내부 계급이 아니거나 데이터에 없습니다.</p>':'')+
+    (!a.applied||(b&&!b.applied)?'<p class="warning-note">일부 난이도 보정 프로필이 없어 해당 유닛의 기본 수치를 표시합니다.</p>':'')+
+    '<table class="trajectory"><thead><tr><th>항목</th><th>'+esc(u.koName||u.id)+'</th>'+(v?'<th>'+esc(v.koName||v.id)+'</th>':'')+'</tr></thead><tbody>'+
+    [...stats,...armors,...other].map(([label,x,y])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+fmt(x)+'</td>'+(v?'<td>'+fmt(y)+'</td>':'')+'</tr>').join("")+
+    '</tbody></table>'+(v?'<p><a class="force-link" href="'+unitHref(v.id,u.id)+'">비교 대상의 상세 보기 / 기준 바꾸기</a></p>':'')+
+    '<p class="sub">value는 룰셋 유닛 필드이며 전투력 점수로 환산하지 않습니다.</p></section>';
+}
+
+function unitCatalogResultsMarkup(q){
+  const query=String(q||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches=Object.values(support?.units||{}).filter(u=>{
+    const hay=[u.id,u.koName,u.enName,u.race,unitRaceName(u),u.rank,unitRankLabel(u.rank)].join(" ").toLowerCase();
+    return query.every(t=>hay.includes(t));
+  }).sort((a,b)=>String(a.koName||a.id).localeCompare(String(b.koName||b.id),"ko")||a.id.localeCompare(b.id));
+  return '<p class="sub" aria-live="polite">검색 결과 '+fmt(matches.length)+'종'+(matches.length>60?' · 처음 60종 표시, 검색어로 좁히세요.':'')+'</p>'+
+    (matches.length?matches.slice(0,60).map(u=>'<div class="armor-line"><a class="force-link" href="'+unitHref(u.id)+'">'+esc(u.koName||u.id)+'</a> · '+esc(unitRaceName(u))+' · '+esc(unitRankLabel(u.rank))+'<div class="sub">'+esc(u.enName||"")+' · '+esc(u.id)+'</div></div>').join(""):'<p class="muted">일치하는 적 유닛이 없습니다.</p>');
+}
+
+async function openUnitCatalog(){
+  try{
+    if(!support)support=await jsonGz(dataBase+"/enemy-force-support.json.gz");
+    if(location.hash!=="#units")return;
+    $("#detail").innerHTML='<h2>적 유닛 직접 검색</h2>'+unitSourceNote()+
+      '<label for="unitCatalogSearch">유닛 이름·세력·내부 ID·계급</label><input id="unitCatalogSearch" type="search" placeholder="예: 무역연합 대의원, 교회 목사, STR_LIVE_LEADER" style="width:100%">'+
+      '<div id="unitCatalogResults">'+unitCatalogResultsMarkup("")+'</div>';
+    $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;
+  }catch(err){if(location.hash!=="#units")return;$("#detail").innerHTML='<p class="negative">'+esc(err.message)+'</p>';$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;}
+}
+
+let unitResearchPromise=null;
+function unitResearchIndex(data){
+  if(data?.meta?.schema!=="xpiratez-v2-mod-research/v1"||data.meta.sourceVersion!=="v.o2"||!Array.isArray(data.entries))throw Error("v.o2 연구 원장 형식/버전 불일치");
+  const rows=new Map(),reverse=new Map();
+  for(const row of data.entries){
+    if(!row?.id||!row.fields||row.fields.delete===true)continue;
+    rows.set(row.id,row);
+  }
+  for(const row of rows.values()){
+    for(const field of ["dependencies","requires"]){
+      const ids=Array.isArray(row.fields[field])?row.fields[field]:[];
+      for(const id of new Set(ids)){
+        if(typeof id!=="string")continue;
+        if(!reverse.has(id))reverse.set(id,[]);
+        reverse.get(id).push({id:row.id,field});
+      }
+    }
+  }
+  return {rows,reverse};
+}
+
+function unitResearchLink(index,id,kind="research"){
+  const row=kind==="research"?index.rows.get(id):null;
+  const url="../"+(kind==="manufacture"?"manufacture-v2":"research-v2")+"/?id="+encodeURIComponent(id);
+  return '<a class="chip" href="'+url+'"><b>'+esc(row?.koName||row?.enName||id)+'</b><span class="sub">'+esc(id)+'</span></a>';
+}
+
+function unitResearchIds(x){
+  return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"))]:[];
+}
+
+function unitResearchList(index,ids,kind="research"){
+  return ids.length?ids.map(id=>unitResearchLink(index,id,kind)).join(""):'<p class="muted">기록 없음</p>';
+}
+
+function unitResearchMarkup(index,id){
+  const row=index.rows.get(id);
+  const head='<h3>생포 / 유닛 ID 연구 · X-Piratez 2.1</h3><p class="sub">연구는 v.o2 통합 원장을 사용합니다. 위 전투 능력치의 데이터 버전과 별개입니다. 동일 ID 연결은 생포 가능 여부 자체를 보증하지 않습니다.</p>';
+  if(!row)return head+'<p class="warning-note">동일 ID의 활성 연구 선언을 찾지 못했습니다. 생포 불가나 연구 보상 없음으로 단정하지 않습니다.</p>';
+  const f=row.fields;
+  const bool=k=>f[k]===true?"예":f[k]===false?"아니오":"미선언";
+  const val=k=>Object.hasOwn(f,k)?fmt(f[k]):"미선언";
+  const unlocks=unitResearchIds(f.unlocks),free=unitResearchIds(f.getOneFree),disabled=unitResearchIds(f.disables);
+  const protectedGroups=f.getOneFreeProtected&&typeof f.getOneFreeProtected==="object"&&!Array.isArray(f.getOneFreeProtected)?Object.entries(f.getOneFreeProtected).filter(([k,v])=>Array.isArray(v)):[];
+  const reverse=index.reverse.get(id)||[];
+  const manufactures=unitResearchIds(row.links?.manufactureUnlocked);
+  const deps=unitResearchIds(f.dependencies),req=unitResearchIds(f.requires);
+  const section=(title,ids,kind="research")=>'<h4>'+esc(title)+' ('+fmt(ids.length)+')</h4>'+unitResearchList(index,ids,kind);
+  return head+'<p>'+unitResearchLink(index,id)+'</p><table class="trajectory"><tbody>'+
+    [["연구 비용",val("cost")],["연구 점수",val("points")],["아이템 요구 (needItem)",bool("needItem")],["아이템 소모 (destroyItem)",bool("destroyItem")]].map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</tbody></table>'+
+    '<p class="sub">needItem/destroyItem은 연구 원본 필드이며 실제 포로 생성·수용 조건은 별도입니다. 미선언은 엔진 기본값을 임의 적용하지 않은 표시입니다.</p>'+
+    (deps.length?section("선행 dependencies",deps):"")+(req.length?section("추가 requires",req):"")+
+    (f.requiresBaseFunc!=null?'<p class="sub">시설 기능 요구: '+esc(JSON.stringify(f.requiresBaseFunc))+'</p>':"")+
+    section("직접 해금 unlocks",unlocks)+
+    '<p class="muted">직접 해금은 즉시 연구 완료나 모든 선행 충족을 의미하지 않습니다.</p>'+
+    '<details'+(free.length<=8&&free.length?' open':'')+'><summary>무료 연구 후보 getOneFree '+fmt(free.length)+'개</summary><p class="muted">후보 중 일부를 얻는 규칙입니다. 전부 지급되지 않으며 이미 완료한 연구 및 엔진 선택 상태에 따라 달라집니다.</p>'+unitResearchList(index,free)+'</details>'+
+    '<details><summary>조건부 무료 연구 getOneFreeProtected '+fmt(protectedGroups.length)+'그룹</summary>'+
+    (protectedGroups.length?protectedGroups.map(([gate,ids])=>'<div class="armor-line"><b>조건 연구</b> '+unitResearchLink(index,gate)+unitResearchList(index,unitResearchIds(ids))+'</div>').join(""):'<p class="muted">기록 없음</p>')+'</details>'+
+    (reverse.length?'<details><summary>이 연구를 참조하는 후속 연구 '+fmt(reverse.length)+'개</summary><p class="muted">dependencies/requires 역참조이며 필요충분조건 또는 직접 해금과 다릅니다.</p>'+reverse.map(x=>'<div>'+unitResearchLink(index,x.id)+' <span class="sub">'+esc(x.field)+'</span></div>').join("")+'</details>':"")+
+    (manufactures.length?section("연결 제조 / 약탈 / 해체 후보",manufactures,"manufacture"):"")+
+    (disabled.length?section("차단 연구 disables",disabled):"")+
+    '<p class="sub">원본 참조 파일: '+esc((row.sourceFiles||[]).join(" → ")||"미표기")+' · 가공 데이터: research-v2-index.json</p>';
+}
+
+async function mountUnitResearch(host,id){
+  if(!host)return;
+  try{
+    if(!unitResearchPromise)unitResearchPromise=fetch(dataBase+"/research-v2-index.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(unitResearchIndex).catch(e=>{unitResearchPromise=null;throw e});
+    const index=await unitResearchPromise;
+    if(host.isConnected)host.innerHTML=unitResearchMarkup(index,id);
+  }catch(e){
+    if(host.isConnected)host.innerHTML='<h3>생포 / 유닛 ID 연구</h3><p class="warning-note">v.o2 연구 원장 연결 실패: '+esc(e.message||e)+' · 전투 정보는 계속 사용할 수 있습니다. 상세 화면을 다시 열면 재시도합니다.</p>';
+  }
+}
+
+async function openUnitDetail(id,compare=""){
+  const requested=location.hash;
+  try{
+    if(!support)support=await jsonGz(dataBase+"/enemy-force-support.json.gz");
+    if(location.hash!==requested)return;
+    const u=support?.units?.[id];
+    if(!u)throw new Error("유닛을 찾을 수 없습니다: "+id);
+    const missions=(db.index||[]).filter(m=>String(m.searchText||"").toLowerCase().split(/\s+/).includes(id.toLowerCase()));
+    $("#detail").innerHTML='<p><a class="force-link" href="#units">← 적 유닛 검색</a></p><h2>'+esc(u.koName||u.id)+'</h2><div class="id">'+esc(u.enName||"")+' · '+esc(u.id)+'</div><p>'+esc(unitRaceName(u))+' · '+esc(unitRankLabel(u.rank))+'</p>'+
+      unitSourceNote()+detailDifficultyControlMarkup()+unitComparisonMarkup(u,compare)+
+      '<section id="unitResearch" class="section" aria-live="polite"><h3>생포 / 유닛 ID 연구</h3><p class="muted">v.o2 연구 원장 연결 중…</p></section>'+
+      '<section class="section"><h3>방어구 / 내장무장</h3>'+armorMarkup(u.armor,unitProfile(u).armor)+(u.builtInWeapons?.length?u.builtInWeapons.map(itemLink).join(""):'<p class="muted">내장무장 없음 (임무별 itemSets와는 별개)</p>')+'</section>'+
+      '<section class="section"><h3>관련 작전 후보 '+fmt(missions.length)+'개</h3><p class="muted">작전 인덱스의 유닛 참조를 검색한 결과이며 실제 출현을 보장하지 않습니다.</p>'+missions.map(m=>namedChip(m,"#force="+encodeURIComponent(m.id))).join("")+'</section>';
+    $("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;
+    void mountUnitResearch($("#unitResearch"),u.id);
+  }catch(err){if(location.hash!==requested)return;$("#detail").innerHTML='<p class="negative">'+esc(err.message)+'</p>';$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");$("#backdrop").hidden=false;}
+}
+
 function unitCard(c){
   const u=support?.units?.[c.id]||{id:c.id,koName:c.koName,enName:c.enName,missing:true};
   const applied=u.difficultyProfiles?.[state.difficulty];
@@ -127,7 +285,7 @@ function unitCard(c){
     statsMarkup(applied?.stats||u.stats)+armorMarkup(u.armor,applied?.armor)+
     (applied?'<details class="raw-unit-stats"><summary>난이도 보정 전 유닛 기본 stats</summary>'+statsMarkup(u.stats)+'</details>':'')+
     (u.builtInWeapons?.length?'<div><b class="sub">내장무장</b>'+u.builtInWeapons.map(itemLink).join("")+'</div>':'')+
-    '<div class="sub">AI intelligence '+fmt(u.intelligence)+' · aggression '+fmt(u.aggression)+' · capturable '+esc(String(u.capturable??"—"))+'</div>')+'</div>';
+    '<div class="sub">AI intelligence '+fmt(u.intelligence)+' · aggression '+fmt(u.aggression)+' · capturable '+esc(String(u.capturable??"—"))+'</div><p><a class="force-link" href="'+unitHref(u.id)+'">유닛 상세 · '+esc(unitRankLabel(u.rank))+' · 동급 비교</a></p>')+'</div>';
 }
 function loadoutMarkup(row){
   if(!row.itemSets?.length)return'<div class="empty">itemSets 없음</div>';
@@ -279,6 +437,6 @@ async function openDetail(id){
   }catch(err){$("#detail").innerHTML='<p class="negative">'+esc(err.stack||err.message)+'</p>';$("#drawer").classList.add("open");$("#backdrop").hidden=false}
 }
 function closeDrawer(){history.replaceState(null,"",location.pathname+location.search);$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");$("#backdrop").hidden=true}
-function route(){const f=location.hash.match(/^#force=(.+)$/),d=location.hash.match(/^#deployment=(.+)$/),v=location.hash.match(/^#vessel=(.+)$/);if(f)openDetail(decodeURIComponent(f[1]));else if(d)openDeploymentDetail(decodeURIComponent(d[1]));else if(v)openVesselDetail(decodeURIComponent(v[1]));else closeDrawer()}
+function route(){if(location.hash==="#units"){openUnitCatalog();return}if(location.hash.startsWith("#unit=")){const p=new URLSearchParams(location.hash.slice(1));openUnitDetail(p.get("unit")||"",p.get("compare")||"");return}const f=location.hash.match(/^#force=(.+)$/),d=location.hash.match(/^#deployment=(.+)$/),v=location.hash.match(/^#vessel=(.+)$/);if(f)openDetail(decodeURIComponent(f[1]));else if(d)openDeploymentDetail(decodeURIComponent(d[1]));else if(v)openVesselDetail(decodeURIComponent(v[1]));else closeDrawer()}
 async function init(){db=await jsonGz(dataBase+"/enemy-forces-index.json.gz");missionRows=db.index.map(x=>({...x,kind:"mission"}));vesselRows=(db.vessels||[]).map(x=>({...x,kind:"vessel"}));renderSummary();initFilters();render();route()}
 init().catch(e=>{document.body.innerHTML='<main class="wrap"><h1>적부대 DB 로드 실패</h1><pre>'+esc(e.stack||e.message)+'</pre></main>'});

@@ -6,10 +6,15 @@
   <meta name="color-scheme" content="dark">
   <title>XPiratez 연구 DB · v.o1.1.1 보관 자료</title>
 <script>
-  // Bare entry is current; historical deep links retain their source version.
+  // Explicit archive links retain their version; unversioned research links use 2.1.
   (() => {
     const url = new URL(location.href);
-    if (url.searchParams.get('version') === 'legacy' || url.hash.startsWith('#research=') || url.searchParams.has('story')) return;
+    if (['legacy','v.o1.1.1'].includes(url.searchParams.get('version')) || url.searchParams.has('story')) return;
+    if (url.hash.startsWith('#research=')) {
+      const id = new URLSearchParams(url.hash.slice(1)).get('research');
+      if (id && !url.searchParams.has('id')) url.searchParams.set('id', id);
+      url.hash = '';
+    }
     const target = new URL('../research-v2/', url);
     target.search = url.search;
     target.hash = url.hash;
@@ -103,7 +108,7 @@
   <div id="researchTechHost" aria-live="polite"></div>
 </dialog>
 
-<script type="module" src="../items/app.js?v=20261130-shared-chronology-12"></script>
+<script type="module" src="../items/app.js?v=xpz-c-whole-candidate-54-10-b35-effective1"></script>
 <script defer src="../play-guide.js?v=20261010"></script>
 <script defer src="../atlas-reader-guide.js?v=20261105-horizontal-flow-1"></script>
 </body>

@@ -7,10 +7,10 @@
     reverse: $('reverse'), status: $('status'), list: $('items'), more: $('more'),
     compareTrigger: $('compare-trigger'), compare: $('compare'), compareData: $('compare-data'),
     compareClose: $('compare-close'), detail: $('detail'),
-    detailName: $('detail-name'), detailMeta: $('detail-meta'), detailFields: $('detail-fields'),
+    detailName: $('detail-name'), detailMeta: $('detail-meta'), detailFields: $('detail-fields'), detailResearch: $('detail-research'),
     detailClose: $('detail-close')
   };
-  const s = { items: [], selected: new Set(), visible: 100, descending: false, filtered: [] };
+  const s = { items: [], selected: new Set(), visible: 100, descending: false, filtered: [], meta: null };
   const raw = value => value === null || value === undefined ? '—'
     : typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
   const money = value => typeof value === 'number' && Number.isFinite(value)
@@ -102,6 +102,14 @@
     controls.detailName.textContent = display(item);
     controls.detailMeta.textContent = `ID: ${item.id} · 영문: ${item.enName || '미등록'} · 규칙 출처: ${item.sourceFiles.join(' → ')}`;
     controls.detailFields.replaceChildren();
+    controls.detailResearch.replaceChildren();
+    const routeHost=addText(controls.detailResearch,'div','공통 시간순 연구경로 준비 중…');
+    import('../tech-research-chronology.js?v=xpz-c-whole-candidate-54-10-b35-effective1').then(({mountItemResearchChronology})=>{
+      if(!routeHost.isConnected)return;
+      mountItemResearchChronology(routeHost,{item,meta:s.meta});
+    }).catch(error=>{
+      if(routeHost.isConnected){routeHost.dataset.logicalResearchStatus='unresolved';routeHost.textContent='미해결 연구경로: '+error.message;}
+    });
     const fields = Object.entries(item.fields);
     if (!fields.length) {
       const tr = document.createElement('tr');
@@ -155,13 +163,14 @@
   controls.more.addEventListener('click', () => { s.visible += 100; renderRows(); });
   controls.compareTrigger.addEventListener('click', renderCompare);
   controls.compareClose.addEventListener('click', () => { controls.compare.hidden = true; });
-  controls.detailClose.addEventListener('click', () => { controls.detail.hidden = true; });
+  controls.detailClose.addEventListener('click', () => { controls.detail.hidden = true; controls.detailResearch.replaceChildren(); });
 
   fetch('../data/items-v2-index.json', { cache: 'no-cache' })
     .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
     .then(data => {
       if (data.meta?.schema !== 'xpiratez-v2-mod-items/v1' || data.meta?.sourceVersion !== 'v.o2'
         || !Array.isArray(data.items)) throw new Error('X-Piratez 2.1 데이터 형식이 아닙니다');
+      s.meta = data.meta;
       s.items = data.items;
       const kinds = [...new Set(s.items.map(item => field(item, 'battleType'))
         .filter(value => typeof value === 'number'))].sort((a, b) => a - b);

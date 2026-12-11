@@ -28,6 +28,147 @@ export function createLegacyResearchAndItemTechAdapter(items,research,goalId){
       ' 연구 ↔ 실물 아이템 ↔ 제조 ↔ 시설 통합 선행 경로입니다. 2.1 병종 DB와 원본 규칙을 혼합하지 않습니다. 실제 상점 재고·이벤트·임무 발생과 현재 세이브 조건은 별도 검증합니다.'};
 }
 
+// The chosen acquisition method is a single research milestone, not a
+// union of independently reachable research topics or alternative producers.
+// Adapt the indexed legacy script to the existing milestone engine. The
+// event selector is an alternative, not a guarantee of occurrence or reward.
+export function legacyEventResearchGroup(node,index,research){
+ const scope='item-event-research-gates',fail=error=>({scope,error});
+ const script=index.events?.[node.event]?.scripts?.[node.scriptIndex];
+ if(!script||!Number.isSafeInteger(node.scriptIndex)||node.scriptIndex<0)return fail('이벤트 발생 스크립트 원본 미색인');
+ const triggers=script.triggerMaps?.researchTriggers??[];
+ if(!Array.isArray(triggers)||triggers.some(t=>!t||typeof t.id!=='string'||!t.id||typeof t.value!=='boolean'))
+  return fail('이벤트 연구 트리거 형식 미확인');
+ const ids=[...new Set(triggers.filter(t=>t.value).map(t=>t.id))];
+ const blocked=[...new Set(triggers.filter(t=>!t.value).map(t=>t.id))];
+ const missing=[...new Set([...ids,...blocked])].filter(id=>!Object.hasOwn(research.topics||{},id)||id==='STR_UNAVAILABLE');
+ if(missing.length)return fail('미색인 또는 사용 불가 연구: '+missing.join(', '));
+ if(ids.some(id=>blocked.includes(id)))return fail('동일 연구가 필수·금지 조건에 함께 지정됨');
+ const c=script.conditions||{};
+ const firstMonth=c.firstMonth??null,lastMonth=c.lastMonth??null,executionOdds=c.executionOdds??null;
+ if((firstMonth!==null&&(!Number.isSafeInteger(firstMonth)||firstMonth<0))||
+    (lastMonth!==null&&(!Number.isSafeInteger(lastMonth)||lastMonth< -1))||
+    (executionOdds!==null&&(!Number.isFinite(executionOdds)||executionOdds<0||executionOdds>100)))
+  return fail('이벤트 월 또는 실행 확률 원본 형식 미확인');
+ const buckets=script.eventWeights??[],random=script.oneTimeRandomEvents?.entries??[],sequence=script.oneTimeSequentialEvents??[];
+ if(!Array.isArray(buckets)||!Array.isArray(random)||!Array.isArray(sequence))return fail('이벤트 선택표 형식 미확인');
+ const seen=new Set(),monthWeights=[];
+ for(const row of buckets){
+  if(!row||!/^\d+$/.test(String(row.bucket))||!Number.isSafeInteger(Number(row.bucket))||seen.has(Number(row.bucket))||!Array.isArray(row.entries)||
+     row.entries.some(e=>!e||typeof e.eventId!=='string'||!Number.isFinite(e.weight)||e.weight<0))return fail('월별 이벤트 가중치 형식 미확인');
+  const month=Number(row.bucket);seen.add(month);
+  const target=row.entries.filter(e=>e.eventId===node.event);
+  if(target.length>1)return fail('동일 월의 이벤트 가중치 중복');
+  // Retain ALL buckets, even those that omit the target. Otherwise a
+  // previous positive weight leaks into months where the event is absent.
+  monthWeights.push({month,weight:target[0]?.weight??0});
+ }
+ const weighted=monthWeights.some(w=>w.weight>0);
+ const randomTarget=random.filter(e=>e?.eventId===node.event);
+ if(randomTarget.some(e=>!Number.isFinite(e.weight)||e.weight<0))return fail('일회성 이벤트 가중치 형식 미확인');
+ const onceRandom=randomTarget.some(e=>e.weight>0);
+ const sequenceIds=sequence.map(e=>typeof e==='string'?e:e?.eventId);
+ if(sequenceIds.some(id=>typeof id!=='string'||!id)||new Set(sequenceIds).size!==sequenceIds.length)return fail('순차 이벤트 원본 순서 형식 미확인');
+ const sequenceIndex=sequenceIds.indexOf(node.event),onceSequential=sequenceIndex>=0;
+ const modes=[...(weighted?['weighted']:[]),...(onceRandom?['oneTimeRandom']:[]),...(onceSequential?['oneTimeSequential']:[])];
+ if(!modes.length)return fail('선택표에 양수 가중치 또는 순차 이벤트 근거 없음');
+ // Preserve each selection route independently. A one-time route cannot
+ // silently bypass a weighted route's zero months.
+ const labels={weighted:'월별 가중치',oneTimeRandom:'일회성 무작위',oneTimeSequential:'일회성 순차'};
+ const alternatives=modes.map(mode=>({label:labels[mode],eventWindow:{
+  firstMonth,lastMonth,executionOdds,mode,monthWeights:mode==='weighted'?monthWeights.slice().sort((a,b)=>a.month-b.month):[],
+  ...(mode==='weighted'?{}:{eventId:node.event,oneTimeEarlier:mode==='oneTimeSequential'?sequenceIds.slice(0,sequenceIndex):[]})
+ }}));
+ return {scope,label:'선택 이벤트의 필수·금지 연구 및 발생 가능 월',ids,blocked,
+  eventWindow:alternatives[0].eventWindow,eventAlternatives:alternatives,eventSelectionModes:modes};
+}
+
+// Both legacy manufacture detail and item acquisition use the same source bill.
+export function legacyManufactureStock(recipe,items){
+ if(!recipe||!Array.isArray(recipe.requiredItems))throw Error('제조 재료 원본 미색인');
+ const totals=new Map();
+ for(const row of recipe.requiredItems){
+  if(!row||typeof row.id!=='string'||!row.id||!Object.hasOwn(items||{},row.id)||!Number.isSafeInteger(row.qty)||row.qty<1)
+   throw Error('제조 재료 ID 또는 수량 미확인: '+(row?.id||'?'));
+  const n=(totals.get(row.id)||0)+row.qty;
+  if(!Number.isSafeInteger(n)||n>1000000)throw Error('제조 재료 수량 범위 초과: '+row.id);
+  totals.set(row.id,n);
+ }
+ return Object.fromEntries(totals);
+}
+export function legacyAcquisitionResearchGroup(node,index,research){
+ const n=node||{};
+ if(n.sourceKind==='event-script')return legacyEventResearchGroup(n,index,research);
+ let fields,label,scope,stock;
+ if(n.sourceKind==='buy'){
+  const item=index.items?.[n.owner];
+  if(!item)return {error:'구매 아이템 원본 미색인'};
+  if(!(Number(item.costBuy)>0))return {error:'원본 양수 구매가 미확인 · 구매 경로 미해결'};
+  fields=[item.requires,item.requiresBuy];label='구매 일반·전용 동시 활성 연구 요구';scope='item-purchase-research-gates';
+ }else if(n.sourceKind==='make'){
+  const recipe=index.recipes?.[n.recipe];
+  if(!recipe)return {error:'제조식 원본 미색인'};
+  try{stock=legacyManufactureStock(recipe,index.items);}catch(e){return {error:e.message};}
+  fields=[recipe.directRequires];label='선택 제조식 연구·재료 동시 확보';scope='manufacture-stock-gates';
+ }else if(n.sourceKind==='facility-build'){
+  const facility=index.facilities?.facilities?.[n.facility];
+  if(!facility||!facility.available||facility.stateOnly)return {error:'일반 시설 건설 원본 경로 미확인'};
+  fields=[facility.requires];label='선택 시설 건설 동시 활성 연구 요구';scope='facility-research-gates';
+ }else return null;
+ if(fields.some(ids=>!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!id)))
+  return {error:'직접 요구 연구 필드 형식 미확인'};
+ const ids=[...new Set(fields.flat())];
+ const missing=ids.filter(id=>!Object.hasOwn(research.topics||{},id)||id==='STR_UNAVAILABLE');
+ if(missing.length)return {error:'미색인 또는 사용 불가 연구: '+missing.join(', ')};
+ return {label,ids,scope,...(stock?{items:stock}:{})};
+}
+
+// Project the existing, provenance-checked item index into the common
+// specimen replay format. Cache per index: thousands of item detail views
+// share the same supply data, and event hydration creates a separate copy.
+const legacySupplyCache=new WeakMap();
+export function legacyItemSupply(index){
+ if(legacySupplyCache.has(index))return legacySupplyCache.get(index);
+ const items=index.items||{},recipes=index.recipes||{},out={};
+ const ids=x=>Array.isArray(x)&&x.every(id=>typeof id==='string'&&id.length>0);
+ const qty=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
+ for(const [id,item] of Object.entries(items)){
+  const supply={exists:true,legacyPartialEventSupply:true,manufacture:[],randomManufacture:[]};
+  // Do not silently drop explicit purchase restrictions. The existing
+  // purchase replay does not track country pacts or monthly purchase logs.
+  if(Number.isSafeInteger(item.costBuy)&&item.costBuy>0&&item.costBuy<=1000000000&&
+     ids(item.requires)&&ids(item.requiresBuy)&&ids(item.requiresBuyBaseFunc)&&
+     Object.hasOwn(item,'requiresBuyCountry')&&Object.hasOwn(item,'monthlyBuyLimit')){
+   Object.assign(supply,{buyCost:item.costBuy,generalRequires:item.requires.slice(),buyRequires:item.requiresBuy.slice(),
+    buyRequiresBaseFunc:item.requiresBuyBaseFunc.slice(),buyRequiresCountry:item.requiresBuyCountry,
+    buyRequirements:item.monthlyBuyLimit==null?null:{monthlyBuyLimit:item.monthlyBuyLimit}});
+  }
+  // Only fixed output edges are executable. Random candidates are not
+  // promoted into deterministic recipes. Shared replay groups the fixed edges.
+  const edges=list(item.producers),seen=new Set();
+  for(const edge of edges){
+   if(edge.kind!=='fixed'||!qty(edge.qty)||typeof edge.id!=='string'||seen.has(edge.id))continue;
+   const related=edges.filter(e=>e.id===edge.id);
+   if(related.filter(e=>e.kind==='fixed').length!==1)continue;
+   const r=recipes[edge.id];
+   if(!r||!Number.isSafeInteger(r.cost)||r.cost<0||r.cost>1000000000||
+      !ids(r.directRequires)||!ids(r.requiresBaseFunc)||!Array.isArray(r.requiredItems))continue;
+   const materials={};let ok=true;
+   for(const x of r.requiredItems){
+    if(!x||typeof x.id!=='string'||!Object.hasOwn(items,x.id)||!qty(x.qty)){ok=false;break;}
+    const n=(materials[x.id]||0)+x.qty;
+    if(!qty(n)){ok=false;break;}materials[x.id]=n;
+   }
+   if(!ok)continue;
+   seen.add(edge.id);
+   supply.manufacture.push({id:edge.id,quantity:edge.qty,cost:r.cost,
+    requires:r.directRequires.slice(),requiresBaseFunc:r.requiresBaseFunc.slice(),requiredItems:materials});
+  }
+  out[id]=supply;
+ }
+ legacySupplyCache.set(index,out);return out;
+}
+
 export function createLegacyItemTechAdapter(index,research,goalId){
   if(index?.meta?.schemaVersion!==1||!index?.items?.[goalId])
     throw Error('아이템 획득 인덱스의 버전 또는 ID가 잘못되었습니다: '+goalId);
@@ -353,8 +494,8 @@ export function createLegacyItemTechAdapter(index,research,goalId){
     {href:'../research/#research='+encodeURIComponent(n.id),label:'연구 DB에서 전체 선행조건 확인'}:
     n?.kind==='item'&&n.id!==goalId&&items[n.id]?
       {href:'../items/#item='+encodeURIComponent(n.id),label:'이 재료의 아이템 DB 상세 열기'}:null);
-  const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256,chunkSha256:research.meta.chunkSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:{}};
-  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,
+  const chronologyData={meta:{mod:{version:research.meta.sourceVersion},source:{metadataSha256:research.meta.sourceMetadataSha256,chunkSha256:research.meta.chunkSha256,eventDetailSha256:index.meta.eventDetailSha256}},researchRules:research.topics,sourceItemIds:new Set(Object.keys(items)),profiles:[],transformations:[],itemSupply:legacyItemSupply(index)};
+  return {root:make('item',goalId),expand,describe,renderEvidence,linkForNode,chronologyData,chronologyName:name,researchGroup:node=>legacyAcquisitionResearchGroup(node,index,research),
     notice:'X-Piratez '+index.meta.sourceVersion+' / OXCE '+
     index.meta.requiredEngine+' · 실물 획득 근거: 상점 구매 후보(일반 requires + 구매 전용 requiresBuy · 상점 재고/현재 세이브 구매 실행 미검증), 제조 산출, 이벤트 지급. '+
     '확률은 해당 랜덤표 내부 비중이며 이벤트 출현률이 아닙니다. 2.1 병종 DB와 조건을 합치지 않습니다.'};
