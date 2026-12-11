@@ -350,14 +350,14 @@ function disposeAcquisitionGraph(){
  activeAcquisitionGraph?.dispose();activeAcquisitionGraph=null;
  const dialog=$('researchDialog');if(dialog.dataset.acquisitionGraphOpen==='true'){delete dialog.dataset.acquisitionGraphOpen;$('researchContent').replaceChildren();}
 }
-function showAcquisitionGraph(r){
+function showAcquisitionGraph(r,wholeBody=false){
  disposeAcquisitionGraph();++dialogToken;
  const dialog=$('researchDialog'),content=$('researchContent'),profile=profiles.get(r.origin);
- $('researchTitle').textContent=originName(r.origin)+' · 획득 테크뷰어';
+ $('researchTitle').textContent=(wholeBody?name(profile?.soldierType):originName(r.origin))+' · '+(wholeBody?'전체 출생처 획득 테크뷰어':'획득 테크뷰어');
  content.replaceChildren();dialog.dataset.acquisitionGraphOpen='true';if(!dialog.open)dialog.showModal();
  if(!profile){content.append(el('p','미해결: 출생 프로필 미연결'));return;}
  const host=el('section');content.append(host);
- try{activeAcquisitionGraph=mountAcquisitionTechViewer(host,{data:modern,catalog,profile,name,rootLabel:originName(r.origin)});}
+ try{activeAcquisitionGraph=mountAcquisitionTechViewer(host,{data:modern,catalog,name,...(wholeBody?{kind:'soldier-body',id:profile.soldierType}:{profile,rootLabel:originName(r.origin)})});}
  catch(e){host.replaceChildren(el('p','획득 그래프 미해결: '+e.message));}
 }
 function showTrainingResearch(id){
@@ -499,6 +499,7 @@ function renderRow(r,f){
    const btn=el('button','모집 조건 시간순 경로');btn.type='button';btn.onclick=()=>showBirthResearch(r);div.append(btn);
    const source=el('button','원본 획득 조건 상세');source.type='button';source.dataset.acquisitionSourceButton='';source.onclick=()=>void showAcquisitionSource(r);div.append(source);
    const graph=el('button','획득 테크뷰어');graph.type='button';graph.dataset.acquisitionGraphButton='';graph.onclick=()=>showAcquisitionGraph(r);div.append(graph);
+   const allSources=el('button','출생 병종의 전체 획득 경로');allSources.type='button';allSources.dataset.acquisitionBodyButton=p.soldierType;allSources.onclick=()=>showAcquisitionGraph(r,true);div.append(allSources);
    d.append(div);td.append(d);filled=true
   }break;
   case 'difficulty':if(r.difficulties.length){td.textContent=r.difficulties.join(', ');filled=true}break;

@@ -1,6 +1,6 @@
 import {loadRuntime,yieldToBrowser} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-10';
 import {loadBranchSoldierResults} from '../../branch-soldier-catalog.js?v=20261128-economy-codec-108';
-import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-direct-replay1';
+import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-10-captain-graph1';
 import {inflateArchivedGzip} from './origin-gzip-compat.js?v=20261105-legacy-gzip-1';
 import {readCareerArchive,decodeCareerBytes} from './normalized-career-archive.js';
 import {openCareerTransport} from './normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-10';

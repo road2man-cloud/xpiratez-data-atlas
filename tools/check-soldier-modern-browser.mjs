@@ -185,7 +185,7 @@ try{
  await page.waitForSelector('#bsTable tr[data-branch-id]',{timeout:60000});
  assert.equal(await page.locator('#bsBranchBody option').count(),30);
  assert.equal(await page.locator('#bsTable tr[data-selected-route]').count(),0);
- assert.match(await page.locator('#bsCount').innerText(),/완결 조합 0개/);
+ assert.equal(await page.locator('#bsCount').getAttribute('data-registered-complete'),'0');
  const branchCoherent=await page.locator('#bsTable tr[data-selected-route]').evaluateAll(rows=>rows.every(r=>Number(r.querySelector('[data-route-total]').dataset.routeTotal)===Array.from(r.querySelectorAll('[data-route-value]')).reduce((n,c)=>n+Number(c.dataset.routeValue),0)));
  assert(branchCoherent,'Branch representative totals must match their single career route');
  const branchRows=await page.locator('#bsTable tr[data-branch-id]').count();
@@ -193,6 +193,9 @@ try{
  await page.locator('#bsBranchBody').selectOption('STR_SOLDIER_DAMSEL');
  assert.equal(await page.locator('#bsTable tr[data-branch-id]').count(),40);
  assert.equal(await page.locator('#bsTable tr[data-branch-id]:not([data-body-id="STR_SOLDIER_DAMSEL"])').count(),0);
+ const captainLinks=await page.locator('#bsTable a').evaluateAll(xs=>xs.map(a=>a.href).filter(h=>h.includes('/soldiers/modern/')));
+ assert(captainLinks.length>=40);for(const href of captainLinks){const u=new URL(href);assert.equal(u.hash,'#originMaxima');assert.equal(u.searchParams.get('routeStatus'),'complete');assert.equal(u.searchParams.get('body'),'STR_SOLDIER_DAMSEL');assert.equal(u.searchParams.get('metric'),'current');}
+
  console.log('PASS branch table: 29 final bodies per branch, same stat columns, body filter');
  assert.equal(await page.locator('input[type=file],#choiceSaveFile').count(),0);
  assert(!requests.some(r=>r.method!=='GET'));

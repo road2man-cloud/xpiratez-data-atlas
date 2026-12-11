@@ -44,7 +44,7 @@ if(ROOT){
  const bodyLinks=b=>db.combos.map(c=>{
   const {unified:u,continuation:v,career:k}=bodyEvidence(b,c);
   if(!u&&!v&&!k)return "";
-  return '<p><a href="'+esc(link("soldier",b,c.id))+'">'+esc(c.title)+'</a> · '+(u?'조건부 재생 경로 '+fmt(u.conditionalPaths)+'개':"행동 재생 미연결")+(v?' · 구조적 파레토 '+fmt(v.count)+'개':"")+(k?' · 계급·훈장 조건부 '+fmt(k.conditionalPaths)+'개 (후속 미재생)':"")+'</p>';
+  return '<p><a href="'+esc(new URL("./soldiers/modern/?"+new URLSearchParams({group:"routes",routeStatus:"all",careerClass:c.body==="STR_SOLDIER_CHORT"?"chort":"ordinary",branch:b.id,body:c.body})+"#originMaxima",import.meta.url).href)+'">'+esc(c.title)+'</a> · '+(u?'조건부 재생 경로 '+fmt(u.conditionalPaths)+'개':"행동 재생 미연결")+(v?' · 구조적 파레토 '+fmt(v.count)+'개':"")+(k?' · 계급·훈장 조건부 '+fmt(k.conditionalPaths)+'개 (후속 미재생)':"")+'</p>';
  }).filter(Boolean).join("")||"<p>연결된 병종 상계 없음 (미계산)</p>";
  function rootConflictDetail(b){
   const r=b.rootConflict,ev=db.rootConflictEvidence;
@@ -619,11 +619,13 @@ if(ROOT){
   const routeList=(b,body=null)=>{
    const u=new URL("./soldiers/modern/",import.meta.url);
    u.searchParams.set("group","routes");u.searchParams.set("branch",b.id);
-   if(body)u.searchParams.set("body",body);
+   u.searchParams.set("routeStatus","complete");u.searchParams.set("maxView","all");
+   const chosenBody=body||E("bsBranchBody")?.value;if(chosenBody)u.searchParams.set("body",chosenBody);
+   u.searchParams.set("careerClass",chosenBody==="STR_SOLDIER_CHORT"?"chort":chosenBody?"ordinary":"all");
    for(const [id,k] of [["bsOrigin","origin"],["bsTraining","training"],["bsTrait","trait"],["bsDifficulty","difficulty"],["bsMinDepth","minDepth"],["bsMinTraits","minTraits"]]){
     const value=multi[id]?multi[id].value():E(id)?.value;if(value)u.searchParams.set(k,value);
    }
-   if(E("bsCareerMetric")?.value==="cap")u.searchParams.set("metric","cap");
+   u.searchParams.set("metric",E("bsCareerMetric")?.value==="cap"?"cap":"current");
    for(const [key,id] of [["excludeTraining","bsTraining"],["excludeTrait","bsTrait"]]){const value=multi[id].excluded();if(value)u.searchParams.set(key,value);}
    if(multi.bsTraining.sequence())u.searchParams.set('trainingSequence',multi.bsTraining.sequence());
    writeStatMinimums(u.searchParams,minima.value());writeResearchFilters(u.searchParams,researchFilters.value());
@@ -662,14 +664,14 @@ if(ROOT){
    return legacyCache.get(b.id);
   }
   const legacyLink=(b,m,v)=>{
-   const u=new URL(link("soldier",b,m.combo,"CAP_TARGET",m.route));
-   if(m.source==="ORIGINEXT12"){u.searchParams.delete("route");u.searchParams.set("originExt",m.route);u.hash="originDetails";}
-   else if(["POPEXT12","POPRESEARCH12","POPRESEARCHCHAIN12","POPGROW12","POPCHCAREER12","POPRCAREER12","POPNEWPAIR12","POPNEWCAREER12"].includes(m.source)){u.searchParams.delete("route");u.searchParams.set("profile",m.originProfile);u.searchParams.set("populationRoute",m.route);u.hash="originDetails";}
-   return '<a href="'+esc(u.href)+'" title="'+esc(evidenceLabel(m.source))+'">'+fmt(v)+'</a>';
+   const combo=db.combos.find(c=>c.id===m.combo),body=combo?.body;
+   const u=new URL("./soldiers/modern/",import.meta.url);u.searchParams.set("group","routes");u.searchParams.set("routeStatus","all");u.searchParams.set("careerClass",body==="STR_SOLDIER_CHORT"?"chort":body?"ordinary":"all");u.searchParams.set("branch",b.id);if(body)u.searchParams.set("body",body);if(m.originProfile)u.searchParams.set("origin",m.originProfile);u.hash="originMaxima";
+   return '<a href="'+esc(u.href)+'" title="'+esc(evidenceLabel(m.source)+" · 해당 범위 탐색; 정확한 원장 재생 미확인")+'">'+fmt(v)+'</a>';
   };
   const exact=(r,value,metric)=>{
    const u=new URL(exactCareerUrl(r),new URL("./",import.meta.url));
-   if(metric==="cap")u.searchParams.set("metric","cap");
+   u.searchParams.set("metric",metric==="cap"?"cap":"current");
+   u.searchParams.set("careerClass",r.body==="STR_SOLDIER_CHORT"?"chort":"ordinary");if(r.key)u.searchParams.set("q",r.key);
    return '<a class="bs-career-value" href="'+esc(u.href)+'" title="'+esc(r.id)+'">'+esc(value)+'</a>';
   };
   const sortButton=(k,t)=>'<button type="button" class="bs-value" data-branch-stat="'+esc(k)+'">'+esc(t)+(sortByScore&&objective===k?" ↓":"")+'</button>';
@@ -677,9 +679,11 @@ if(ROOT){
    const filtered=filter(),perPage=E("bsBranchBody").value?40:10,pages=Math.max(1,Math.ceil(filtered.length/perPage));
    page=Math.max(0,Math.min(page,pages-1));
    const f=routeFilters(),metric=E("bsCareerMetric").value,only=E("bsCareerOnly").checked||hasRouteFilter(f),allowLegacy=false;
-   E("bsCount").textContent=fmt(filtered.length)+"개 분기 · 완결 재생 근거 "+fmt(filtered.reduce((s,x)=>s+x.records.length,0))+"개 · "+(page+1)+"/"+pages;
+   const registered=filtered.reduce((s,x)=>s+x.records.length,0);
+   E("bsCount").textContent=fmt(filtered.length)+"개 분기 · 등록 완결 조합 "+fmt(registered)+"개 (현재 재생 별도) · "+(page+1)+"/"+pages;
+   E("bsCount").dataset.registeredComplete=String(registered);E("bsCount").dataset.branchCount=String(filtered.length);
    E("bsPrev").disabled=page===0;E("bsNext").disabled=page+1>=pages;
-   E("bsCareerScope").textContent=!careerState?"완결 조합 연결 중…":completionSummaryText(careerState.completion)+(careerState.rows.length?"":" · — 완결 조합 없음")+(careerState.errors.length?" · "+careerState.errors.join(" / "):"");
+   E("bsCareerScope").textContent=!careerState?"완결 조합 연결 중…":completionSummaryText(careerState.completion)+(careerState.rows.length?" · 등록 수치는 현재 재생·실제 달성 인증이 아님":" · — 등록 완결 조합 없음 (육성 불가능 판정 아님)")+(careerState.errors.length?" · "+careerState.errors.join(" / "):"");
    E("bsCount").textContent+=researchFilters.notice();
    E("bsCount").dataset.careerStatus=careerState?(careerState.errors.length?"partial":"loaded"):"loading";
    E("bsTable").innerHTML='<table class="bs-table bs-branch-career"><thead><tr><th>'+sortButton("branch","분기")+'</th><th>선장 이력</th><th>진로</th><th>대의</th><th>코덱스 / 여왕</th><th>연구 상태 / 성자</th><th>차단 연구</th><th>조건부 이벤트</th><th>최종 병종</th><th>'+sortButton("total","합계")+'</th>'+db.stats.map(k=>'<th>'+sortButton(k,ko[k]||k)+'</th>').join("")+'<th>등록 경로</th><th>출생처</th><th>'+sortButton("depth","시술 횟수·순서")+'</th><th>'+sortButton("traitCount","특성 수·목록")+'</th></tr></thead><tbody>'+filtered.slice(page*perPage,page*perPage+perPage).flatMap(({b,records})=>{
