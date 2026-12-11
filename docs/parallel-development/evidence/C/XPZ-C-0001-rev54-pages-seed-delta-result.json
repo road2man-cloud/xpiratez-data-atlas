@@ -1,0 +1,63 @@
+{
+  "schema": "XPZ_C_REV54_PAGES_SEED_DELTA_V1",
+  "revision": 54,
+  "source": "06f24d45aa79689d7e5b089f0186568f5fdde805",
+  "main": "9a1684796f367ad09096aa45c519fcbadeb8bda5",
+  "live": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "priorCandidate": {
+    "commit": "0042847282654ebe82bc02679f8889a3f9fb0900",
+    "tree": "f9433b18fc40b09a6f3457528772e05b6953f527"
+  },
+  "candidate": {
+    "branch": "worker/c-0001-rev54-pages-seed-migrated-candidate",
+    "commit": "6935479dfd5cc202ec9925bf6d6acb65a559ef26",
+    "tree": "c5a1696cdcdc6f5eb4436ad40aa212e8060228a8",
+    "parent": "28cfd2f026123f4915c057dd7b8726eb11aa221b"
+  },
+  "delta": {
+    "path": "soldiers/modern/precomputed-research-seeds-v10.js",
+    "oldBlob": "7a78b9a5eb67786dc722896cba568bc446658f95",
+    "newBlob": "4d5c1e567fa7b348cb80b6f3f465fec036b874e5",
+    "bytes": 4086714,
+    "otherAssetsReused": true
+  },
+  "transport": {
+    "blob": "5cbe1e63433fb88658eeb29a4f773f3184de29f3",
+    "bytes": 103413733,
+    "regenerated": false
+  },
+  "seedMigration": {
+    "run": 48832538431,
+    "conclusion": "success",
+    "retiredResearch": 404,
+    "retiredSupply": 227,
+    "rowsPreserved": 463,
+    "prefixTargetsPreserved": 1988
+  },
+  "priorStage": {
+    "run": 48782584507,
+    "repeated": false
+  },
+  "currentPR180": {
+    "state": "open",
+    "reviewDecision": "",
+    "ci": 48833002528,
+    "ciStatusAtStart": "in_progress"
+  },
+  "currentB": {
+    "head": "e8355f015bed8e4b4e9c2bb3b044117f0da5b3cf",
+    "run": 48830749402,
+    "conclusion": "failure",
+    "causeNotInspected": true
+  },
+  "completed": "Created and pushed review-only Pages delta via Git object API; verified actual seed and existing archive blobs in candidate tree. No new full build or repeated CI.",
+  "approval": false,
+  "officialDeployment": false,
+  "browserCertification": false,
+  "cacheTokenChanges": false,
+  "actualGameCertified": false,
+  "next": {
+    "owner": "A",
+    "action": "Review current PR180 CI and integrate approved source; recompute campaign acquisitionVersion for changed workflow and seed bytes; resolve B/D admissions; verify final candidate source and live parent, then publish through official Pages workflow. Do not rerun identical seed migration or Pages delta. If final approved public tree changes, stage only those changes. Existing C Pages delta is preparation evidence, not a live release."
+  }
+}
