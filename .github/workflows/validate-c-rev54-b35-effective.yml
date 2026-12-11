@@ -1,0 +1,42 @@
+name: C rev54 effective B35 replay (no publication)
+on:
+  push:
+    branches: [worker/c-0001-rev54-b35-live-gate]
+    paths:
+      - 'tools/test-XPZ-C-0001-rev54-b35-effective-replay.mjs'
+      - '.github/workflows/validate-c-rev54-b35-effective.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: c-rev54-b35-effective
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Obtain exact previously verified hardened witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16080087626/zip" > "$RUNNER_TEMP/hardened.zip"
+          echo "3bd09e8856ef3e4e158a2ac19d878d60e47db69f2fd52b937641c92ea346e0b3  $RUNNER_TEMP/hardened.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/hardened.zip" hardened.json > "$RUNNER_TEMP/hardened.json"
+      - name: Replay on effective candidate without injecting B35
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          npm install --no-save --package-lock=false js-yaml@4.1.0
+          node tools/test-XPZ-C-0001-rev54-b35-effective-replay.mjs "$RUNNER_TEMP/hardened.json" "$RUNNER_TEMP/b35-effective.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-rev54-b35-effective
+          path: ${{ runner.temp }}/b35-effective.json
+          if-no-files-found: warn
