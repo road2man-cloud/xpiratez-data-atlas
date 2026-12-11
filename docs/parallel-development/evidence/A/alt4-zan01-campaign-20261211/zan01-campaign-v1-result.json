@@ -1,0 +1,35 @@
+{
+  "schema": "XPZ_ZAN01_CAMPAIGN_V1_INTEGRATION_FIXTURE",
+  "pin": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "checks": {
+    "noCraft": true,
+    "noFunds": true,
+    "noMaterial": true,
+    "noWorkshop": true,
+    "extraFunds": true,
+    "exactMaterialDebit": true,
+    "duplicateCraft": true,
+    "wrongStage": true,
+    "noVictory": true,
+    "noGate": true,
+    "atomicRealEngineReward": true,
+    "duplicateBounty": true,
+    "corePatch": true
+  },
+  "rawRecipe": {
+    "materials": {
+      "STR_ALIEN_ALLOYS": 200,
+      "STR_ELERIUM_115": 500,
+      "STR_UFO_NAVIGATION": 4,
+      "STR_ALIEN_FOOD": 8,
+      "STR_FUSION_TORCH_CLIP": 3,
+      "STR_CLOAKING_DEVICE": 1,
+      "STR_SPACE_SUIT": 8
+    },
+    "cost": 1000000
+  },
+  "fixtureOnly": true,
+  "campaignExecuted": false,
+  "actualGameCertified": false,
+  "sourceSha": "43de42db04ca5a26b0fe1ab7ed4fa26e7dad2ff823ef1e11777c91e5bf336ec2"
+}

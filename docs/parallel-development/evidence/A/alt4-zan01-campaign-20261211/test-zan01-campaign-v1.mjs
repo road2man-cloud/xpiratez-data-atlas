@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {registerHooks} from 'node:module';
+import {createHash} from 'node:crypto';
+import {addZanSource,applyZanStep,buildStep,bountyStep,craftKey,claimKey,materials,cost,gate,done,item,patchZanCore} from './zan01-campaign-v1.mjs';
+const root='file:///xpz-zan-mini/',pin='ba7b60805fe0bb059717d239ad7507fd4175cd45',repo='D:/workspace/xpz-c-repro-67f89425.git';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+registerHooks({resolve(s,c,next){if(s.startsWith(root))return {url:s,shortCircuit:true};if(c.parentURL?.startsWith(root)&&s.startsWith('.'))return {url:new URL(s,c.parentURL).href,shortCircuit:true};return next(s,c)},load(url,c,next){if(!url.startsWith(root))return next(url,c);const p=new URL(url).pathname.slice('/xpz-zan-mini/'.length);return {format:'module',source:execFileSync('git',['-C',repo,'show',pin+':'+p],{maxBuffer:8*1024*1024}),shortCircuit:true}}});
+const {foundationWorld,applyOriginWitnessStep}=await import(root+'public/soldiers/modern/origin-witness.js');
+const data=addZanSource({sourceItemIds:new Set([item,...Object.keys(materials)]),missionResearchSources:{},researchRules:{[gate]:{cost:0},STR_MARS_CAPSULE:{cost:40},[done]:{cost:0,needItem:true,unlocks:['STR_MARS_MISSION_DONE']},STR_MARS_MISSION_DONE:{cost:0,needItem:true},[item]:{cost:10,needItem:true,destroyItem:true}},itemSupply:{},profiles:[],transformations:[]});
+const w=foundationWorld();Object.assign(w,{month:59,researched:new Set([gate,'STR_MARS_CAPSULE']),baseFunctions:new Set(['WORKS']),items:{...materials},funds:cost+123,otherItems:{},mapClaimKeys:[],autoZeroScenario:false});
+const test=(s,x)=>applyZanStep(x,s,data,applyOriginWitnessStep);
+const a=buildStep(59),b=bountyStep(59),checks={};
+function reject(name,s,x){const before=structuredClone(x);assert.equal(test(s,x).ok,false,name);assert.deepEqual(x,before);checks[name]=true;}
+reject('noCraft',b,w);reject('noFunds',a,{...w,funds:cost-1});reject('noMaterial',a,{...w,items:{...w.items,STR_ELERIUM_115:499}});reject('noWorkshop',a,{...w,baseFunctions:new Set()});reject('extraFunds', {...a,funds:1},w);
+const built=test(a,w);assert(built.ok,built.reason);assert.equal(built.world.funds,123);assert(Object.keys(materials).every(k=>built.world.items[k]===0));assert(built.world.mapClaimKeys.includes(craftKey));checks.exactMaterialDebit=true;
+reject('duplicateCraft',a,built.world);reject('wrongStage',{...b,stages:[b.stages[1]]},built.world);reject('noVictory',{...b,assumeFullVictory:false},built.world);reject('noGate',b,{...built.world,researched:new Set(['STR_MARS_CAPSULE'])});
+const reward=test(b,built.world);assert(reward.ok,reward.reason);assert(reward.world.researched.has(done));assert.equal(reward.world.items[item],1);assert(reward.world.completedMissions.has(b.stages[1]));assert(reward.world.mapClaimKeys.includes(claimKey));assert.equal(reward.world.funds,123);checks.atomicRealEngineReward=true;
+reject('duplicateBounty',b,reward.world);
+const patched=patchZanCore(readFileSync(new URL('forward-core-v5.js',import.meta.url)));assert(patched.includes('__xpzZanApply'));checks.corePatch=true;
+const result={schema:'XPZ_ZAN01_CAMPAIGN_V1_INTEGRATION_FIXTURE',pin,checks,rawRecipe:{materials,cost},fixtureOnly:true,campaignExecuted:false,actualGameCertified:false,sourceSha:sha(readFileSync(new URL('zan01-campaign-v1.mjs',import.meta.url)))};
+writeFileSync(new URL('zan01-campaign-v1-result.json',import.meta.url),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result));

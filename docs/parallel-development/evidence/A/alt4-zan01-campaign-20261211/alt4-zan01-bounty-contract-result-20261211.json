@@ -1,0 +1,36 @@
+{
+  "schema": "XPZ_ALT4_ZAN01_BOUNTY_CONTRACT_FIXTURE_V1",
+  "contract": {
+    "script": "LabyrinthusNoctisMissionA",
+    "stages": [
+      "STR_LABYRINTHUS_NOCTIS_LANDING",
+      "STR_LABYRINTHUS_NOCTIS"
+    ],
+    "item": "STR_ZAN_01",
+    "count": 1,
+    "claimKey": "mission-bounty:STR_LABYRINTHUS_NOCTIS:STR_ZAN_01"
+  },
+  "checks": {
+    "valid": true,
+    "wrongScript": true,
+    "missingStage": true,
+    "wrongItem": true,
+    "wrongCount": true,
+    "noVictory": true,
+    "missingGate": true,
+    "closed": true,
+    "noMars": true,
+    "duplicate": true,
+    "extraFunds": true
+  },
+  "rawLines": {
+    "script": 33083,
+    "landing": 115632,
+    "final": 115703,
+    "research": 169575
+  },
+  "fixtureOnly": true,
+  "marsAccessIsAbstractInput": true,
+  "campaignExecuted": false,
+  "actualGameCertified": false
+}
