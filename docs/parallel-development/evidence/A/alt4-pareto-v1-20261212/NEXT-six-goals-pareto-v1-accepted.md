@@ -1,0 +1,2 @@
+# Pareto V1 accepted
+3416 actions / 2440 research / 6 goals / month 59 / funds 815900. +37 research, +31 actions, zero loss, independentReplay true. SHA256 14bdf85986769643f9f7bef9b7e5ff108c32c02cd28d66c45195bc0e622cc899. 645 trials, round-limit, 11 ordinary and 3 repeat candidates remain. Next restore this result with same source projections, preserve all active research, continue fairRecovery with larger budget. No actual game certification or final admission. Do not rerun V1.
