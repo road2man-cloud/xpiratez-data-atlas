@@ -164,16 +164,19 @@ try{
  // Doll shorter same-vector and Nekomimi 12-stat/Mana thresholds are checked in the mandatory all-origin score reader contract above.
  const pending=expectedReport.records.find(r=>!r.candidates.length);
  if(pending){
-   await page.locator('#search').fill(pending.profileId);
-   assert.equal((await page.locator('#originTable .score').innerText()).trim(),'—');
-   await page.locator('#originTable [data-open-origin]').click();
-   await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('완결 연구 경로 미확보'));
-   assert((await page.locator('#originDetails').innerText()).includes('영구 불가능 판정이 아닙니다'));
-   assert((await page.locator('#originDetails').innerText()).includes('상위 연구·이벤트 근거'));
-   assert(await page.locator('#originDetails li [data-research-node]').count()>0,
-     'Unresolved origins must identify the first missing research/event evidence, not a fabricated stat');
- }
- console.log('PASS independent clone/farmer origins and unresolved paths never receive fabricated maxima');
+  const panel=page.locator('#originScoreReference');
+  if(!await panel.evaluate(e=>e.open))await panel.locator(':scope > summary').click();
+  await page.waitForFunction(()=>document.querySelector('#originScoreReference')?.dataset.originScoreStatus==='loaded',null,{timeout:90000});
+  await panel.locator('#originScoreOrigin').selectOption(pending.profileId);
+  const detail=panel.locator('[data-origin-score-detail]'),missing=detail.locator('[data-origin-unresolved]');
+  assert.equal(await detail.getAttribute('data-provisional-total'),'');assert.equal(await detail.getAttribute('data-growth-total'),'');
+  assert.equal(await detail.locator('[data-origin-score-route]').count(),0);
+  assert.equal(await missing.getAttribute('data-bottleneck-status'),'record-hash-verified');
+  assert.equal(await missing.getAttribute('data-bottleneck-hash'),pending.bottleneckHash);
+  assert((await missing.innerText()).includes('영구 불가능 판정이 아닙니다'));
+  assert((await missing.innerText()).includes('상위 연구·이벤트 근거'));
+  assert.deepEqual(await missing.locator('li [data-unresolved-source]').evaluateAll(xs=>xs.map(x=>x.dataset.unresolvedSource)),pending.researchBottlenecks.flatMap(g=>[g.id,...(g.neededItem?[g.neededItem]:[])]));
+ }else console.log('SKIP empty-origin conditional UI: no empty candidate records in this archive');
  // Basic firearms redirect and joint chronology are mandatory in checkAcquisitionGraph. Current real comparison mobile layout is mandatory below.
  const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
  const mobile=await checkSoldierComparison(browser,{base,part:'mobile'});assert.equal(mobile.cases.mobile.length,6);

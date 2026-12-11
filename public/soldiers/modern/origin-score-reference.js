@@ -68,7 +68,7 @@ export function mountOriginScoreReference(panel,{modern,catalog,registry,archive
      if(x.cap){growth=projectCandidateGrowthLimit(record,c,modern);if(growth.kind!=='conditional-upper-envelope'||growth.finalSoldierType!==r.body||!equal(growth.stats,x.cap.stats)||growth.total!==x.cap.total)throw Error('조건부 성장캡 불일치 '+r.key)}
     }
     detail.dataset.routeKey=keyOf(r);detail.dataset.bodyId=r?.body||p.soldierType;detail.dataset.sourceHash=r?.hash||'';detail.dataset.provisionalTotal=immediate?String(immediate.total):'';detail.dataset.growthTotal=growth?String(growth.total):'';
-    const heading=el('p',x?name(p.soldierType)+' → '+name(r.body)+' · 등록 시술 '+r.order.length+'회':'완결 연구 경로 미확보 — 영구 불가능 판정 아님');
+    const heading=el('p',x?name(p.soldierType)+' → '+name(r.body)+' · 등록 시술 '+r.order.length+'회':excluded.length?'일반 등록 연구 경로 미확보 — 코르트 별도 원장 있음':'완결 연구 경로 미확보 — 영구 불가능 판정이 아닙니다');
     const shell=el('div',undefined,'origin-score-scroll');shell.tabIndex=0;shell.setAttribute('role','region');shell.setAttribute('aria-label','출생·잠정·성장캡 능력치 상세');
     const table=el('table');table.id='originScoreTable';const thead=el('thead'),tr=el('tr');
     for(const title of ['능력치','출생 최소','출생 최대','잠정 원시','잠정 영구','잠정 실효','상한 원시','상한 영구','조건부 상한','최종 병종 원시캡'])tr.append(el('th',title));thead.append(tr);
@@ -78,6 +78,23 @@ export function mountOriginScoreReference(panel,{modern,catalog,registry,archive
      const values=[min[k],max[k],immediate?.raw[k],immediate?.bonus[k],immediate?.stats[k],growth?.raw[k],growth?.bonus[k],growth?.stats[k],body?.statCaps?.[k]];
      values.forEach((n,i)=>{const td=el('td',fmt(n));td.dataset.scoreField=fields[i];td.dataset.value=Number.isSafeInteger(n)?String(n):'';row.append(td)});tbody.append(row)}
     table.append(thead,tbody);shell.append(table);detail.replaceChildren(heading,shell);
+    if(!x&&!rows.length){
+     const missing=el('section');missing.dataset.originUnresolved=p.id;
+     const source=archive.unresolvedByOrigin?.get(p.id);
+     missing.dataset.bottleneckStatus=source?'record-hash-verified':excluded.length?'chort-only':'not-recorded';
+     missing.append(el('p','현재 확인된 출생 수치만 표시합니다. 등록 잠정·성장캡·실제 달성 값은 미확보 상태로 남습니다.','fine'));
+     if(source){
+      missing.dataset.bottleneckHash=source.bottleneckHash;
+      missing.append(el('h3','추가 확인이 필요한 상위 연구·이벤트 근거'));
+      const node=id=>{const a=el('a',name(id)+' ('+id+')');a.dataset.unresolvedSource=id;
+       a.href=modern.researchRules?.[id]?'../../research-v2/?'+new URLSearchParams({id}):'../../search/?'+new URLSearchParams({q:id});return a;};
+      if(typeof source.unresolved?.id==='string'&&source.unresolved.id){const first=el('p','최초 기록된 미해결 조건: ');first.append(node(source.unresolved.id));if(source.unresolved.reason)first.append(document.createTextNode(' · '+source.unresolved.reason));missing.append(first);}
+      const list=el('ul');
+      for(const g of source.gates){const li=el('li');li.dataset.unresolvedKind=g.kind;li.append(node(g.id),document.createTextNode(' · '+g.kind+' · '+g.reason));if(g.neededItem)li.append(document.createTextNode(' · 표본 '),node(g.neededItem));list.append(li);}
+      missing.append(list,el('p','기록된 병목의 지문이 일치합니다. 실제 공급·이벤트 발생 또는 현재 재생에서 최초로 실패하는 조건임을 인증하지 않습니다. 미확보는 영구 불가능 판정이 아닙니다.','fine'));
+     }else if(!excluded.length){missing.append(el('p','상위 연구·이벤트 병목 원장 미연결 — 확인되지 않은 원인을 추정하지 않습니다.','fine'));}
+     detail.append(missing);
+    }
     if(x){
      const a=el('a','이 등록 경로의 현재 시간순 재생 확인');a.dataset.originScoreRoute=r.key;a.href='./?'+new URLSearchParams({q:r.key,origin:r.origin,body:r.body,careerClass:'ordinary',routeStatus:'all'})+'#originMaxima';
      detail.append(el('p','시술 순서: '+(r.order.map(name).join(' → ')||'없음'),'fine'),a,el('p','사전 완료 연구 0개로 기록된 과거 경로 · 전역 최적성: 미증명','fine'));

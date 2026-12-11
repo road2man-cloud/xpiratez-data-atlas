@@ -20,6 +20,7 @@ function baseRow(profile){
 // Existing signed acquisition/career archive, not an extra table or a new search.
 export async function loadOriginRows(modern,catalog,{report:providedReport=null,evidenceOnly=false}={}){
  let sourceVerified=false,archiveIntegrityVerified=false,pruningSource=null,archiveCandidateCount=0,archiveStatVerified=0;
+ const unresolvedByOrigin=new Map();
  const errors=[],rows=evidenceOnly?[]:modern.profiles.map(p=>({...baseRow(p),id:'birth:'+p.id,key:'birth:'+p.id,birthOnly:true,current:vector(p.effectiveStats?.min),cap:vector(p.effectiveStats?.max)}));
  try{
   let report=providedReport;
@@ -58,6 +59,12 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   const seen=new Set(),bodyIds=new Set(modern.soldiers.map(s=>s.id));let rejected=0,sliceStarted=performance.now();
   for(const record of report.records){
    const profile=profiles.get(record.profileId),growthByOrder=new Map();
+   if(!(record.candidates||[]).length){
+    const gates=record.researchBottlenecks;
+    if(!Array.isArray(gates)||!gates.length||gates.some(g=>typeof g?.id!=='string'||!g.id||typeof g.kind!=='string'||!g.kind||typeof g.reason!=='string'||!g.reason))throw Error('미확보 출생처 병목 근거 누락: '+record.profileId);
+    if(record.bottleneckHash!==await hashJSON({profileId:record.profileId,unresolved:record.unresolved,gates}))throw Error('미확보 출생처 병목 지문 불일치: '+record.profileId);
+    unresolvedByOrigin.set(record.profileId,{unresolved:record.unresolved||null,gates,bottleneckHash:record.bottleneckHash});
+   }
    for(const candidate of record.candidates||[]){
     archiveCandidateCount++;
     // Do not monopolize the UI thread while reconstructing archive hints.
@@ -93,7 +100,7 @@ export async function loadOriginRows(modern,catalog,{report:providedReport=null,
   if(!errors.length&&archiveCandidateCount===archiveStatVerified)archiveIntegrityVerified=true;
   if(!errors.length)pruningSource={sourceHash:report.sourceHash,sourceVersion:report.sourceVersion,records:report.records.map(r=>({profileId:r.profileId,candidates:r.candidates||[]}))};
  }catch(e){errors.push('기존 출생·육성 원장 연결 실패: '+e.message);}
- return {rows,errors,sourceVerified,archiveIntegrityVerified,pruningSource,archiveCandidateCount,archiveStatVerified};
+ return {rows,errors,sourceVerified,archiveIntegrityVerified,pruningSource,archiveCandidateCount,archiveStatVerified,unresolvedByOrigin};
 }
 async function init(){
  try{
@@ -202,7 +209,7 @@ async function init(){
  const loadScoreReference=async()=>{
   if(!scoreReference.open||scoreReference.dataset.originScoreStatus!=='idle')return;
   scoreReference.dataset.originScoreStatus='loading';
-  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-poltergeist1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
+  try{const m=await import('./origin-score-reference.js?v=xpz-c-whole-candidate-54-10-unresolved1');m.mountOriginScoreReference(scoreReference,{modern,catalog,registry,archive,initialOrigin:$('origin').value||params.get('origin')});}
   catch(error){scoreReference.dataset.originScoreStatus='rejected';scoreReference.querySelector('[data-origin-score-content]').textContent='출생 점수 표시 중단: '+error.message;}
  };
  scoreReference.addEventListener('toggle',loadScoreReference);
