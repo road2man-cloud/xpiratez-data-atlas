@@ -1,0 +1,2 @@
+# Grant V1 accepted conditional witness
+3547 actions / 2565 research / 6 goals / 59 months / funds815900 / independentReplay true / zero lost. +72 research, +67 actions. 60 grant attempts; many grant candidates remain. Same-month repeated random events are conditional model outcomes, not certified calendar feasibility. Next extend grant search from this checkpoint, retaining all active research and exact receipts; prioritize event cadence constraints before final admission. Do not rerun V1. No main/worker edits.
