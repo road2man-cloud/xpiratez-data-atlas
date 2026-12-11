@@ -1,0 +1,657 @@
+{
+  "schema": "XPZ_C_REV54_WHOLE_CANDIDATE_CRAFTS_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "c": "3076b82befc80e02c826985befeaf3a3b724b4ab",
+  "planBlob": "68f7d451c38c271a09ea1382c28e6f725a6274ea",
+  "token": "xpz-c-whole-candidate-54-1",
+  "fixture": {
+    "id": "STR_BIG_BIRD",
+    "koName": "빅 버드",
+    "enName": "BIG BIRD",
+    "aliases": [],
+    "soldiers": 12,
+    "pilots": 2,
+    "vehicles": 99,
+    "maxLargeUnits": 3,
+    "speedMax": 325,
+    "fuelMax": 200,
+    "refuelRate": 40,
+    "damageMax": 40,
+    "weapons": 1,
+    "weaponTypes": [
+      {
+        "id": [
+          22,
+          26
+        ],
+        "koName": [
+          22,
+          26
+        ],
+        "enName": [
+          22,
+          26
+        ]
+      }
+    ],
+    "radarRange": 150,
+    "radarChance": 80,
+    "costBuy": 90000,
+    "costSell": 60000,
+    "costRent": 25000,
+    "transferTime": 48,
+    "acquisitionPaths": [
+      {
+        "kind": "buy",
+        "cost": 90000,
+        "researchPlanId": "5d79c1194f74c4cb4e3a2f96408290f269cd1e9c"
+      }
+    ],
+    "summary": {
+      "nominalMinResearch": 21,
+      "commonBranchGates": [],
+      "pathCount": 1
+    }
+  },
+  "sourceVersion": "v.o1.1.1",
+  "planId": "5d79c1194f74c4cb4e3a2f96408290f269cd1e9c",
+  "planResearch": [
+    {
+      "id": "STR_BIG_BIRD",
+      "koName": "빅 버드",
+      "cost": 12
+    },
+    {
+      "id": "STR_CADILLAC",
+      "koName": "8기통 차",
+      "cost": 3
+    },
+    {
+      "id": "STR_CONTACT_TIGER_TRANSPORT",
+      "koName": "접촉: 타이거 운수",
+      "cost": 3
+    },
+    {
+      "id": "STR_JACKSTOWN_SCOUTING",
+      "koName": "근처 마을 방문",
+      "cost": 3
+    }
+  ],
+  "expectedData": [
+    {
+      "p": "public/data/crafts-runtime.json.gz",
+      "blob": "1298984fe840e9185f421e17f2af3ef78a07b3df"
+    },
+    {
+      "p": "public/data/progression.json.gz",
+      "blob": "1e85df6027464626d09baf01182ca5d3c755b777"
+    },
+    {
+      "p": "public/data/soldier-research-labels.json.gz",
+      "blob": "64841c3d243c510aef334a54c55525c74cd9a134"
+    },
+    {
+      "p": "public/data/progression-plans/5.json",
+      "blob": "5a6e60185a4be091a6a3fc23f0600cdf508e4d31"
+    },
+    {
+      "p": "public/data/progression-research.json",
+      "blob": "13614f65f6fab294cafb38087b0e512ee5c3f923"
+    }
+  ],
+  "checks": [
+    "latest-main actual craft table, filter, detail and stored research plan verified",
+    "whole candidate actual UI imports exact versioned app and changed shared runtime; exact legacy data remains",
+    "UI identical, legacy data isolated, old cache reused, new runtime export actually instantiated",
+    "zero browser, server, console and HTTP errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "ui": {
+        "allCount": 96,
+        "largeCount": 34,
+        "summary": "전체 96종\nRuleset crafts 전체\n병력 수송 93종\nsoldiers > 0\n장비 슬롯 78종\n공격 무장·방어·지원 슬롯 포함\n분기 전용 61종\n모든 확인 경로가 같은 분기를 공유",
+        "cells": [
+          "빅 버드BIG BIRD · STR_BIG_BIRD요약 · 판단탈것/기체 운용 · 병력 12명, 무장 슬롯 1개",
+          "12",
+          "2",
+          "325",
+          "200",
+          "40",
+          "1",
+          "기동/연료 방어/회피 탐지/사격지원",
+          "150",
+          "90,000",
+          "25,000",
+          "21",
+          "—"
+        ],
+        "detail": "이 항목을 읽는 순서\n\n왼쪽부터 필요한 단계로 이동하세요. 원본 세부사항은 아래에서 펼쳐 볼 수 있습니다.\n\n1\n항목 이해\n\n핵심 정보와 범위를 먼저 확인\n\n빅 버드\n2\n획득 경로\n\n구매·제조·보상 중 가능한 방법\n\n획득·구매·제조 방식\n3\n결과·활용\n\n실제 성능·보상·경제 효과\n\n장비 슬롯·무장 용도 상세\n\n탈것 / 기체\n\n빅 버드\n\nBIG BIRD · STR_BIG_BIRD\n\n탑승 병력 / 조종사\n12 / 2\n속도 / 연료\n325 / 200\n내구 / 장비 슬롯\n40 / 1\n슬롯 성격\n기동/연료 방어/회피 탐지/사격지원\n레이더\n150 @ 80%\n구매 / 판매\n90,000 / 60,000\n임대·유지비\n25,000\n명목 누적 연구량*\n21\n공통 분기\n없음\n장비 슬롯·무장 용도 상세\n읽는 법: Ruleset의 weapons는 현재 장착 무기 수가 아니라 장비 슬롯 수입니다. 아래는 각 슬롯이 허용하는 weaponType 계열의 용도와 v.o1.1.1 기체장비 정의에서의 수치 범위입니다. 공격 수치가 없는 계열은 방어·기동·탐지 같은 지원용입니다.\n슬롯 1\n허용 타입 22, 26\n장비 계열\t용도\t역할\t호환 장비\t위력\t사거리\t명중\t탄약\t대표 장비\n기계 보조weaponType 22\t지원용\t기동/연료 방어/회피 탐지/사격지원\t3종\t—\t—\t—\t—\t초압축기 · 탈것용 용비늘 장갑 · 해적 라디오\n연료/장갑 보조weaponType 26\t지원용\t기동/연료 방어/회피\t3종\t—\t—\t—\t—\t고압 화학 연료 탱크 · 탈것용 추가 장갑 · 화학 연료 탱크\n획득·구매·제조 방식\n직접 구매\n비용 90,000\n구매 해금 연구\n명목 누적 연구량 21\n연구 노드 4\n표본 조건 0\n기지 기능 없음\n루트 시작 빅 버드\n전체 연구 노드 보기\n\n* 명목 연구량은 dependencies+requires 중복 제거 합계입니다. 이벤트/무료해금으로 실제 최소는 더 작을 수 있습니다.",
+        "actualPlanRows": [
+          [
+            "빅 버드",
+            "12",
+            "STR_CADILLAC",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "8기통 차",
+            "3",
+            "STR_CONTACT_TIGER_TRANSPORT",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "접촉: 타이거 운수",
+            "3",
+            "STR_JACKSTOWN_SCOUTING",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "근처 마을 방문",
+            "3",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ],
+        "header": "XPiratez v.o1.1.1 · OXCE 8.6"
+      },
+      "uiDigest": "bb0aa54cd54630f013a1a170d94f5659cde3212884db691c6622c85da56825f2",
+      "exported": {
+        "exports": [
+          "debounce",
+          "loadRuntime",
+          "restoreCommanderAndBogeymanCaptureRoutes",
+          "restoreDoctorDuelCaptureRoute",
+          "restoreDoctorDuelEquipmentRoutes",
+          "restoreEscapeTowerTrophyRoute",
+          "restoreNewspaperDeploymentRoute",
+          "restoreProjectedEventScriptRoutes",
+          "yieldToBrowser"
+        ],
+        "craftCount": 96,
+        "hasModernData": false,
+        "fixture": {
+          "id": "STR_BIG_BIRD",
+          "koName": "빅 버드",
+          "enName": "BIG BIRD",
+          "aliases": [],
+          "soldiers": 12,
+          "pilots": 2,
+          "vehicles": 99,
+          "maxLargeUnits": 3,
+          "speedMax": 325,
+          "fuelMax": 200,
+          "refuelRate": 40,
+          "damageMax": 40,
+          "weapons": 1,
+          "weaponTypes": [
+            {
+              "id": [
+                22,
+                26
+              ],
+              "koName": [
+                22,
+                26
+              ],
+              "enName": [
+                22,
+                26
+              ]
+            }
+          ],
+          "radarRange": 150,
+          "radarChance": 80,
+          "costBuy": 90000,
+          "costSell": 60000,
+          "costRent": 25000,
+          "transferTime": 48,
+          "acquisitionPaths": [
+            {
+              "kind": "buy",
+              "cost": 90000,
+              "researchPlanId": "5d79c1194f74c4cb4e3a2f96408290f269cd1e9c"
+            }
+          ],
+          "summary": {
+            "nominalMinResearch": 21,
+            "commonBranchGates": [],
+            "pathCount": 1
+          }
+        }
+      },
+      "initiators": [
+        {
+          "p": "public/crafts/app.js",
+          "url": "http://127.0.0.1:2347/crafts/app.js?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/crafts/",
+          "type": "parser"
+        },
+        {
+          "p": "public/db-runtime.js",
+          "url": "http://127.0.0.1:2347/db-runtime.js",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=large-db-perf-20261011",
+          "type": "script"
+        },
+        {
+          "p": "public/data/crafts-runtime.json.gz",
+          "url": "http://127.0.0.1:2347/data/crafts-runtime.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression.json.gz",
+          "url": "http://127.0.0.1:2347/data/progression.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js",
+          "type": "script"
+        },
+        {
+          "p": "public/data/soldier-research-labels.json.gz",
+          "url": "http://127.0.0.1:2347/data/soldier-research-labels.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression-plans/5.json",
+          "url": "http://127.0.0.1:2347/data/progression-plans/5.json",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=large-db-perf-20261011",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression-research.json",
+          "url": "http://127.0.0.1:2347/data/progression-research.json",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=large-db-perf-20261011",
+          "type": "script"
+        }
+      ],
+      "modules": [
+        {
+          "p": "public/crafts/app.js",
+          "query": "?v=large-db-perf-20261011",
+          "transferSize": 23275
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "",
+          "transferSize": 84196
+        }
+      ],
+      "cached": [],
+      "consoleErrors": [],
+      "requests": [
+        {
+          "phase": "old",
+          "p": "public/crafts/index.html",
+          "query": "",
+          "blob": "93eaca5e8e693f92de9d1d24fbb061ff8e615e90"
+        },
+        {
+          "phase": "old",
+          "p": "public/crafts/styles.css",
+          "query": "?v=craft-roles-20261007",
+          "blob": "f1cf8d504e19ff26ab8e9af842abb3a7913a0ba9"
+        },
+        {
+          "phase": "old",
+          "p": "public/play-guide.css",
+          "query": "?v=20261010",
+          "blob": "c342f2cf1a64165dc7bdb9e75692dae84ed1a7de"
+        },
+        {
+          "phase": "old",
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "blob": "daf6db47f766f4139f6a41e7494440c118c41e69"
+        },
+        {
+          "phase": "old",
+          "p": "public/crafts/app.js",
+          "query": "?v=large-db-perf-20261011",
+          "blob": "84b981fe37c123a24f0bdad631bb5085ae6c6454"
+        },
+        {
+          "phase": "old",
+          "p": "public/play-guide.js",
+          "query": "?v=20261010",
+          "blob": "8eca212c643033b5483b6559f971eebb196567b5"
+        },
+        {
+          "phase": "old",
+          "p": "public/atlas-reader-guide.js",
+          "query": "?v=20261105-horizontal-flow-1",
+          "blob": "b7c34f0a16e5bd8396b48f411ffb8f08cca67dc0"
+        },
+        {
+          "phase": "old",
+          "p": "public/db-runtime.js",
+          "query": "",
+          "blob": "261d3b4cc2c368590d428d691b14da043372bfcf"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/crafts-runtime.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "blob": "1298984fe840e9185f421e17f2af3ef78a07b3df"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/play-guide/crafts.teasers.json.gz",
+          "query": "",
+          "blob": "1e6f0f83a51259d04db7a21ab9e01095c9c90f79"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/progression.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "blob": "1e85df6027464626d09baf01182ca5d3c755b777"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-research-labels.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "blob": "64841c3d243c510aef334a54c55525c74cd9a134"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/progression-plans/5.json",
+          "query": "",
+          "blob": "5a6e60185a4be091a6a3fc23f0600cdf508e4d31"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/progression-research.json",
+          "query": "",
+          "blob": "13614f65f6fab294cafb38087b0e512ee5c3f923"
+        }
+      ]
+    },
+    {
+      "phase": "proposal",
+      "ui": {
+        "allCount": 96,
+        "largeCount": 34,
+        "summary": "전체 96종\nRuleset crafts 전체\n병력 수송 93종\nsoldiers > 0\n장비 슬롯 78종\n공격 무장·방어·지원 슬롯 포함\n분기 전용 61종\n모든 확인 경로가 같은 분기를 공유",
+        "cells": [
+          "빅 버드BIG BIRD · STR_BIG_BIRD요약 · 판단탈것/기체 운용 · 병력 12명, 무장 슬롯 1개",
+          "12",
+          "2",
+          "325",
+          "200",
+          "40",
+          "1",
+          "기동/연료 방어/회피 탐지/사격지원",
+          "150",
+          "90,000",
+          "25,000",
+          "21",
+          "—"
+        ],
+        "detail": "이 항목을 읽는 순서\n\n왼쪽부터 필요한 단계로 이동하세요. 원본 세부사항은 아래에서 펼쳐 볼 수 있습니다.\n\n1\n항목 이해\n\n핵심 정보와 범위를 먼저 확인\n\n빅 버드\n2\n획득 경로\n\n구매·제조·보상 중 가능한 방법\n\n획득·구매·제조 방식\n3\n결과·활용\n\n실제 성능·보상·경제 효과\n\n장비 슬롯·무장 용도 상세\n\n탈것 / 기체\n\n빅 버드\n\nBIG BIRD · STR_BIG_BIRD\n\n탑승 병력 / 조종사\n12 / 2\n속도 / 연료\n325 / 200\n내구 / 장비 슬롯\n40 / 1\n슬롯 성격\n기동/연료 방어/회피 탐지/사격지원\n레이더\n150 @ 80%\n구매 / 판매\n90,000 / 60,000\n임대·유지비\n25,000\n명목 누적 연구량*\n21\n공통 분기\n없음\n장비 슬롯·무장 용도 상세\n읽는 법: Ruleset의 weapons는 현재 장착 무기 수가 아니라 장비 슬롯 수입니다. 아래는 각 슬롯이 허용하는 weaponType 계열의 용도와 v.o1.1.1 기체장비 정의에서의 수치 범위입니다. 공격 수치가 없는 계열은 방어·기동·탐지 같은 지원용입니다.\n슬롯 1\n허용 타입 22, 26\n장비 계열\t용도\t역할\t호환 장비\t위력\t사거리\t명중\t탄약\t대표 장비\n기계 보조weaponType 22\t지원용\t기동/연료 방어/회피 탐지/사격지원\t3종\t—\t—\t—\t—\t초압축기 · 탈것용 용비늘 장갑 · 해적 라디오\n연료/장갑 보조weaponType 26\t지원용\t기동/연료 방어/회피\t3종\t—\t—\t—\t—\t고압 화학 연료 탱크 · 탈것용 추가 장갑 · 화학 연료 탱크\n획득·구매·제조 방식\n직접 구매\n비용 90,000\n구매 해금 연구\n명목 누적 연구량 21\n연구 노드 4\n표본 조건 0\n기지 기능 없음\n루트 시작 빅 버드\n전체 연구 노드 보기\n\n* 명목 연구량은 dependencies+requires 중복 제거 합계입니다. 이벤트/무료해금으로 실제 최소는 더 작을 수 있습니다.",
+        "actualPlanRows": [
+          [
+            "빅 버드",
+            "12",
+            "STR_CADILLAC",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "8기통 차",
+            "3",
+            "STR_CONTACT_TIGER_TRANSPORT",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "접촉: 타이거 운수",
+            "3",
+            "STR_JACKSTOWN_SCOUTING",
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "근처 마을 방문",
+            "3",
+            "—",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ],
+        "header": "XPiratez v.o1.1.1 · OXCE 8.6"
+      },
+      "uiDigest": "bb0aa54cd54630f013a1a170d94f5659cde3212884db691c6622c85da56825f2",
+      "exported": {
+        "exports": [
+          "debounce",
+          "loadRuntime",
+          "restoreCommanderAndBogeymanCaptureRoutes",
+          "restoreDoctorDuelCaptureRoute",
+          "restoreDoctorDuelEquipmentRoutes",
+          "restoreEscapeTowerTrophyRoute",
+          "restoreNewspaperDeploymentRoute",
+          "restoreProjectedEventScriptRoutes",
+          "restoreRedWanderingItemEventRoutes",
+          "yieldToBrowser"
+        ],
+        "craftCount": 96,
+        "hasModernData": false,
+        "fixture": {
+          "id": "STR_BIG_BIRD",
+          "koName": "빅 버드",
+          "enName": "BIG BIRD",
+          "aliases": [],
+          "soldiers": 12,
+          "pilots": 2,
+          "vehicles": 99,
+          "maxLargeUnits": 3,
+          "speedMax": 325,
+          "fuelMax": 200,
+          "refuelRate": 40,
+          "damageMax": 40,
+          "weapons": 1,
+          "weaponTypes": [
+            {
+              "id": [
+                22,
+                26
+              ],
+              "koName": [
+                22,
+                26
+              ],
+              "enName": [
+                22,
+                26
+              ]
+            }
+          ],
+          "radarRange": 150,
+          "radarChance": 80,
+          "costBuy": 90000,
+          "costSell": 60000,
+          "costRent": 25000,
+          "transferTime": 48,
+          "acquisitionPaths": [
+            {
+              "kind": "buy",
+              "cost": 90000,
+              "researchPlanId": "5d79c1194f74c4cb4e3a2f96408290f269cd1e9c"
+            }
+          ],
+          "summary": {
+            "nominalMinResearch": 21,
+            "commonBranchGates": [],
+            "pathCount": 1
+          }
+        }
+      },
+      "initiators": [
+        {
+          "p": "public/crafts/app.js",
+          "url": "http://127.0.0.1:2347/crafts/app.js?v=xpz-c-whole-candidate-54-1",
+          "initiator": "http://127.0.0.1:2347/crafts/",
+          "type": "parser"
+        },
+        {
+          "p": "public/db-runtime.js",
+          "url": "http://127.0.0.1:2347/db-runtime.js?v=xpz-c-whole-candidate-54-1",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        },
+        {
+          "p": "public/data/crafts-runtime.json.gz",
+          "url": "http://127.0.0.1:2347/data/crafts-runtime.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression.json.gz",
+          "url": "http://127.0.0.1:2347/data/progression.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        },
+        {
+          "p": "public/data/soldier-research-labels.json.gz",
+          "url": "http://127.0.0.1:2347/data/soldier-research-labels.json.gz?v=large-db-perf-20261011",
+          "initiator": "http://127.0.0.1:2347/db-runtime.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression-plans/5.json",
+          "url": "http://127.0.0.1:2347/data/progression-plans/5.json",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        },
+        {
+          "p": "public/data/progression-research.json",
+          "url": "http://127.0.0.1:2347/data/progression-research.json",
+          "initiator": "http://127.0.0.1:2347/crafts/app.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script"
+        }
+      ],
+      "modules": [
+        {
+          "p": "public/crafts/app.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 23304
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 87032
+        }
+      ],
+      "cached": [
+        {
+          "p": "public/crafts/styles.css",
+          "query": "?v=craft-roles-20261007",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.css",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.js",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.js",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/crafts-runtime.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/play-guide/crafts.teasers.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/progression.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-research-labels.json.gz",
+          "query": "?v=large-db-perf-20261011",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/progression-plans/5.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/progression-research.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [
+        {
+          "phase": "proposal",
+          "p": "public/crafts/index.html",
+          "query": "",
+          "blob": "58ad01d3e8dd6ac03ae8c72394ae4fe5e36bd369"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/crafts/app.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "daea326170cd99a676e5d5ad2365f945a8005bfd"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/db-runtime.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "ddb120b0c7def5a639116e9c085799013ae7a819"
+        }
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 17,
+  "verifiedAssets": 79,
+  "notFound": [],
+  "pageErrors": [],
+  "serverErrors": []
+}

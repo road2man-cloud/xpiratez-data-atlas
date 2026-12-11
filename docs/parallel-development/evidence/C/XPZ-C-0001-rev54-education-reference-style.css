@@ -1,0 +1,10 @@
+/* Local education reader controls; leave the current comparison table intact. */
+#educationReference{max-width:100%;min-width:0;overflow-wrap:anywhere}
+#educationReference [data-education-reference-content]>label,#educationReference [data-future-options] label{display:grid;gap:5px;margin:12px 0;max-width:100%;font-size:.82rem}
+#educationReference select{max-width:100%;min-width:0;width:100%;text-overflow:ellipsis}
+#educationReference .education-effect[hidden]{display:none!important}
+#educationReference .education-endgame{min-width:0}
+#educationReference .education-options{min-width:0}
+#educationReference [data-future-audit] ul{padding-left:20px}
+#educationReference [data-future-audit] li{font-size:.8rem}
+#educationReference [data-education-route]{overflow-wrap:anywhere}

@@ -1,0 +1,410 @@
+{
+  "schema": "XPZ_C_REV54_BRANCH_PROOF_STAGE_V1",
+  "old": "1f41747f81bcceb0e29c533af2d14219faedde56",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "c": "a4e782075f12bba75d70bc40b3252ed868db9c29",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "branch": "worker/c-0001-cache-rollout-54-4",
+  "oldToken": "xpz-c-whole-candidate-54-7",
+  "token": "xpz-c-whole-candidate-54-8",
+  "checks": [
+    "111 existing cache references rewritten; independent lazy branch proof validator and UI integration parse",
+    "exact staged tree, unchanged workflow and ledger, previous candidate parent, refs unchanged"
+  ],
+  "productionPublished": false,
+  "fullGatePassed": false,
+  "changes": [
+    {
+      "path": "public/soldiers/modern/archived-branch-proof.js",
+      "from": null,
+      "to": "eb036eb182246e55ec7ca423a5fce77cf6a51977",
+      "kind": "lazy historical branch evidence validation",
+      "bytes": 4752
+    },
+    {
+      "path": "public/soldiers/modern/route-pruning-evidence.js",
+      "from": "80400297d8a0d09c1d3f3a151e0facc63db5437a",
+      "to": "d653c4cb1a76639182f702ed2c4259080bfa7224",
+      "kind": "cache token only",
+      "bytes": 16867
+    },
+    {
+      "path": "public/branch-soldier-atlas-branch-compare-core.js",
+      "from": "f36909d082c7e25f5908a25665f9f29e6cfba4db",
+      "to": "0f5c5d95ea19cbabbad2d4a65089c6c459b45c05",
+      "kind": "cache token only",
+      "bytes": 3435
+    },
+    {
+      "path": "public/branch-soldier-atlas-branch-compare.js",
+      "from": "4a27b71b8220c6a5a649777c161e8582f57159cb",
+      "to": "3e91a39d9fba566c943676e7b5b66e1a338bb7d4",
+      "kind": "cache token only",
+      "bytes": 10637
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "from": "bbe8867952b3f495ee42ac0792de9526aaaca586",
+      "to": "eeb318cb6596181e122f41a1d77d3f7a1d3085e4",
+      "kind": "cache token and explicit branch audit access",
+      "bytes": 58375
+    },
+    {
+      "path": "public/branch-soldier-atlas-role-core.js",
+      "from": "0d4f305b7af5a60d2a182010d0a134bd19fda5b6",
+      "to": "9020c8630aac4af301ac686c211cf39e00e24ed4",
+      "kind": "cache token only",
+      "bytes": 3826
+    },
+    {
+      "path": "public/branch-soldier-atlas-role.js",
+      "from": "8ae294b73c183574cad500e90cce426d22f0dd2e",
+      "to": "473b97871ae83fa9dc2e779d70ea1c56d7b1df15",
+      "kind": "cache token only",
+      "bytes": 3769
+    },
+    {
+      "path": "public/branch-soldier-atlas-route-filter.js",
+      "from": "8743fab345d29f2806fd20595fb237a26cd175f6",
+      "to": "79aaec46733c389c22a9f51e2508e05ee3fafc07",
+      "kind": "cache token only",
+      "bytes": 9845
+    },
+    {
+      "path": "public/branch-soldier-atlas-table-core.js",
+      "from": "00783a2403ae71b5881a0822c93af2a8347b8f95",
+      "to": "afb968245582632174b9c74292be0c69391dacbc",
+      "kind": "cache token only",
+      "bytes": 10236
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "from": "dfd3e082205cfb79ce6509d831f1d8bf5e65ed4b",
+      "to": "4f3fb9d9a2f144110e6c1080502938e12ee5e7cc",
+      "kind": "cache token only",
+      "bytes": 99359
+    },
+    {
+      "path": "public/captains/index.html",
+      "from": "a86d4dcaf09b8a77248ee491915abccddf3699b5",
+      "to": "792c7ca3ddd5929d7be5a990a46b57c6df62ba9c",
+      "kind": "cache token only",
+      "bytes": 14702
+    },
+    {
+      "path": "public/crafts/app.js",
+      "from": "973f17d3b5aea229f8996c88f66106bee3cc3a3a",
+      "to": "85e7ca07a6da35061c462f9719dfd6dfa2882482",
+      "kind": "cache token only",
+      "bytes": 23004
+    },
+    {
+      "path": "public/crafts/index.html",
+      "from": "5c6c884d67dbe070e447b041f5a2510116b6fa84",
+      "to": "4e6b2913dae5965ba5bfa15909aa986cbfd26aa2",
+      "kind": "cache token only",
+      "bytes": 3368
+    },
+    {
+      "path": "public/facilities/app.js",
+      "from": "adff283bd9201bf673470d0025ce4d93a90d02dc",
+      "to": "c640c233af109132755a300f4081df1ddf5cdd72",
+      "kind": "cache token only",
+      "bytes": 19307
+    },
+    {
+      "path": "public/facilities/index.html",
+      "from": "d5385bf6a491f0b27bb8c921f9684556967d8dbd",
+      "to": "5673d4db04c83769e2f68b4353e04effd5414889",
+      "kind": "cache token only",
+      "bytes": 4538
+    },
+    {
+      "path": "public/items-v2/app.js",
+      "from": "ecbb773f31fba74ffaa41f3e54451ffa30af5e65",
+      "to": "fb0e4bd8974d310b2ed969c95d3268c72ac7142d",
+      "kind": "cache token only",
+      "bytes": 9618
+    },
+    {
+      "path": "public/items-v2/index.html",
+      "from": "b41b0a14dff07994eba4256dcc630eff5d29baf3",
+      "to": "1d019fe56a5263756ab1eadb3ee17b88ba5baa7b",
+      "kind": "cache token only",
+      "bytes": 4279
+    },
+    {
+      "path": "public/items/app.js",
+      "from": "f0e49082cc6250414949184162e604ba99572b8b",
+      "to": "240e131a09725456afdb63456134403a7b9fbafe",
+      "kind": "cache token only",
+      "bytes": 78483
+    },
+    {
+      "path": "public/items/index.html",
+      "from": "5e7d454f9d23e892091901802da26a0d15649ce7",
+      "to": "87df24a489029d933ab6793ff3f5db39b25f5eae",
+      "kind": "cache token only",
+      "bytes": 4697
+    },
+    {
+      "path": "public/manufacture-v2/index.html",
+      "from": "66b38bc1617e779c8ba9d4e8a777643c6f44ef12",
+      "to": "dad3e1e1654975808a63d3ea6a6e436f4808cb5a",
+      "kind": "cache token only",
+      "bytes": 3297
+    },
+    {
+      "path": "public/manufacture-v2/planner/index.html",
+      "from": "32357ec55869966dc2d231bb8ab637fcee0e8592",
+      "to": "5e75ae432402bea4cea6395ba2bfea31f3fc1b6d",
+      "kind": "cache token only",
+      "bytes": 16300
+    },
+    {
+      "path": "public/manufacture-v2/planner/planner-ui.mjs",
+      "from": "484c8d2ff5c17a85690525d16d6fa73c415c959d",
+      "to": "3c1e54884cfdc3c6f8060245780b1bcb5bd9698e",
+      "kind": "cache token only",
+      "bytes": 30001
+    },
+    {
+      "path": "public/manufacture/app.js",
+      "from": "7a37618ef9fd686be727f48fbd21086aba4331d6",
+      "to": "192996f119ad47b13ef34de9db2549f8fbd8d277",
+      "kind": "cache token only",
+      "bytes": 19220
+    },
+    {
+      "path": "public/manufacture/index.html",
+      "from": "853220664486f29ff48ebd6f1e709fbe1898cccf",
+      "to": "5aa845f089589c3ffd92c2a90e1fee772aa4edbf",
+      "kind": "cache token only",
+      "bytes": 4771
+    },
+    {
+      "path": "public/research-v2/forward/forward-app.js",
+      "from": "028511ee87124abfc75da53066164f8315472cf6",
+      "to": "2ce85a0228bfdef3b2d30d7a746f6f09ffe3683d",
+      "kind": "cache token only",
+      "bytes": 25610
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "from": "962eaf60ba8dbca18cbfd8b807683d148c93902e",
+      "to": "c1850a4c877250a6623fbeb6d67bc4d31fe88eb3",
+      "kind": "cache token only",
+      "bytes": 11519
+    },
+    {
+      "path": "public/research-v2/forward/index.html",
+      "from": "ecbfb9ee242372527782f9be4eb0d416811a99c1",
+      "to": "6b9fddf3d40c7d97e1cb8094e561d34e19a2668b",
+      "kind": "cache token only",
+      "bytes": 5555
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "from": "0ba050033ab981e2f3ac0ca601f95b7610617c94",
+      "to": "04447b180939bc006b687257bcf749270333abd1",
+      "kind": "cache token only",
+      "bytes": 7495
+    },
+    {
+      "path": "public/research-v2/forward/reward-chain-producer.mjs",
+      "from": "de18d8707ab12bee513b6e3029ebf14f8ab08e75",
+      "to": "777bb14afd730b7994b4dfde6520de18cd82ca46",
+      "kind": "cache token only",
+      "bytes": 8111
+    },
+    {
+      "path": "public/research-v2/forward/reward-route-producer.mjs",
+      "from": "9430569aeb0e3b23a467374a2a6057460471fb10",
+      "to": "3826c508922087ba06d1b387ccfd2916a20f6531",
+      "kind": "cache token only",
+      "bytes": 6711
+    },
+    {
+      "path": "public/research-v2/forward/root-route-browser.mjs",
+      "from": "57f6959b68cddad741edfd4c9995a174b77f0316",
+      "to": "f0d7a81d40b123ba78068e5077f48c4e0f614f96",
+      "kind": "cache token only",
+      "bytes": 27632
+    },
+    {
+      "path": "public/research-v2/forward/specimen-route-producer.mjs",
+      "from": "126a128817e30d882f5ef990767c920a1d6dcf12",
+      "to": "10f95d982272ddd290b66a025c460f184c3d9787",
+      "kind": "cache token only",
+      "bytes": 8850
+    },
+    {
+      "path": "public/research-v2/index.html",
+      "from": "577381b3d8ea69cb8a82286c555df23c2e928caf",
+      "to": "321d2aa858827b4e9cdce1a54a6a98293b93b53f",
+      "kind": "cache token only",
+      "bytes": 3319
+    },
+    {
+      "path": "public/research/index.html",
+      "from": "0ac85387279ae2d526dba06d129a15def6b3ea8b",
+      "to": "7be8b55b56736bc10211eb613730db82d2ba1bbd",
+      "kind": "cache token only",
+      "bytes": 7281
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "from": "a1e7c95fba15a194ce92d3164878aafc882047ae",
+      "to": "7da437dea479120d0e4660df9bbe4a4f8a421267",
+      "kind": "cache token only",
+      "bytes": 48436
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "from": "454d72bdea6d31b6162eb49c66986a047ae3dc0a",
+      "to": "29d97322c6aaa9f4129b09824afed266df3ed63a",
+      "kind": "cache token only",
+      "bytes": 141357
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "from": "b8b9b990721385c3259bc14e7f32deb85b8d7922",
+      "to": "2c9b20573aa6d2898d5f0d36fc76d0e4c84c187c",
+      "kind": "cache token only",
+      "bytes": 34294
+    },
+    {
+      "path": "public/soldiers/modern/canonical-rules-v170.js",
+      "from": "df954873a97c79d497e533ba590843efad503826",
+      "to": "fc654b3b914abc52c5f572cf5560be5e2b9061b8",
+      "kind": "cache token only",
+      "bytes": 9952
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "from": "3668978a454bc7c0d642741c0f66eeb50f1d7c42",
+      "to": "f28eec1427c447a21500c5cfeffd4e0349e9e8e6",
+      "kind": "cache token only",
+      "bytes": 9131
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "from": "a0025c4f6688d83b8ec08fa9fb57c5e903b144f8",
+      "to": "d6279d098c01fb443df5eed702c7f7e952a1a7f0",
+      "kind": "cache token only",
+      "bytes": 12245
+    },
+    {
+      "path": "public/soldiers/modern/education-endgame.js",
+      "from": "d2fba6f19387399ce93ff4e02fb60ef6b2adecb4",
+      "to": "494219afcf4e1faaa7a99367ed538a543e6d043c",
+      "kind": "cache token only",
+      "bytes": 8964
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "from": "1a511f500b7794130fff06e600b14f4a4eed0b02",
+      "to": "5fff2e09534bcb0a2a2d105a453ebff07f097623",
+      "kind": "cache token only",
+      "bytes": 17307
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "from": "8e2cb6b9064ef259112caa1f5ff77fae90f7dfbc",
+      "to": "5a3f73b03cda1e1ecdb471c6a21299ca3bc7282a",
+      "kind": "cache token only",
+      "bytes": 19079
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner.js",
+      "from": "deca7336dd8034f17cf9cba63649a675d8e9e84e",
+      "to": "ac2693d1562e9197c7911d86690c57537819bbc7",
+      "kind": "cache token only",
+      "bytes": 16704
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "from": "2330254f0aae4945487b2265880bef853b3188e7",
+      "to": "5301238fa343f1c5e7e5715a13b66fb0d8e87570",
+      "kind": "cache token only",
+      "bytes": 8701
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "from": "4b5f7db32c8dd7642bf2ebe4d49dd2bc8631c117",
+      "to": "7f90a52e7789e6653a2818cecf44cf95c3a71fad",
+      "kind": "cache token only",
+      "bytes": 281512
+    },
+    {
+      "path": "public/soldiers/modern/origin-route-tiebreak.js",
+      "from": "3a95f18c0e39672f353302c2260b678c56194d3d",
+      "to": "3e1bb5d0d5bd7dfa4fb4c0d4c929341f4e7b119b",
+      "kind": "cache token only",
+      "bytes": 4507
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "from": "8489fdb4bffc4ea5eb69ce836a058894be1b4f4c",
+      "to": "f847ce70706a568d316e391ad7c1a7af53f1721d",
+      "kind": "cache token only",
+      "bytes": 11107
+    },
+    {
+      "path": "public/soldiers/modern/route-finder.js",
+      "from": "dbbea0e2371bdbd82f3c339f927ce6edc1ffac02",
+      "to": "76e160a9ba179c7f00297dade2f24c9a9b73cc39",
+      "kind": "cache token only",
+      "bytes": 19918
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "from": "0dfa10f4d40fd91b166f144ec905d1ca0b2d3982",
+      "to": "fc754eb17299d8a84b81a480dbf98afbb85cce82",
+      "kind": "cache token only",
+      "bytes": 3950
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "from": "97af34466f31d7c2a16052bab4100574c48bd367",
+      "to": "019453e39082e96ae388138f3f34f5ad415cd46b",
+      "kind": "cache token only",
+      "bytes": 4625
+    },
+    {
+      "path": "public/soldiers/modern/structural-routes-view-v175.js",
+      "from": "1d231ec026c21f9dcce53afef2ff5eaccfa8524c",
+      "to": "53fc3b67bc123b8dc3b55ad853fc72e4c96dc5eb",
+      "kind": "cache token only",
+      "bytes": 14426
+    },
+    {
+      "path": "public/tech-research-chronology.js",
+      "from": "3665d675a58e20558a9a5afa6fe273e63bea21ea",
+      "to": "bb207fef0d9e5513a154f3bc54bfc386ca6f8ea5",
+      "kind": "cache token only",
+      "bytes": 16008
+    },
+    {
+      "path": "public/tech-v2.js",
+      "from": "d6d1a08e5b5b4e3402055bf95c2e0245b43d5213",
+      "to": "302c97c127802e243123f73c439b13ff53a9dad1",
+      "kind": "cache token only",
+      "bytes": 11568
+    }
+  ],
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "0fd135a5edd4d4b61f3a26e62f2183d94dac9009",
+    "refs/heads/worker/c-0001": "a4e782075f12bba75d70bc40b3252ed868db9c29",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "1f41747f81bcceb0e29c533af2d14219faedde56"
+  },
+  "commit": "3d79be6a3187350010b0b39ba74c83676bb91e73",
+  "tree": "3756f6711db6b607f7ebcc6ba2b9a4268ffc2900",
+  "moduleBlob": "eb036eb182246e55ec7ca423a5fce77cf6a51977",
+  "rewrites": 111,
+  "changed": 54,
+  "ok": true
+}

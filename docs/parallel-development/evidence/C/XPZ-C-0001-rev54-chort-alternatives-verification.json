@@ -1,0 +1,74 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_ALTERNATIVES_VERIFICATION_V1",
+  "candidate": "65dc7a4c625dc173da992e0d1d4f5b15bfad7396",
+  "testedCandidate": "2cda2dfa2111b3f3dadfae1a37f71513beace925",
+  "postTestChange": [
+    "tools/check-soldier-modern-browser.mjs"
+  ],
+  "tree": "222ad72a1365578f3eddbf13ca8c625df109b680",
+  "changed": {
+    "public/soldiers/modern/chort-archive-reference.js": "72503df90866ae1c0a66e2411cb0f5f99eeb65d8",
+    "public/soldiers/modern/chort-readiness.html": "fefcee74ac4fd34b6952e01167c1e0bee63011f5",
+    "public/soldiers/modern/chort-readiness.js": "e3130fcf8dba670723c3b20d29dff7d1842d5a55",
+    "public/soldiers/modern/comparison-main.js": "5ff0e45f23e210170a6d43fe892cf1e444103f05",
+    "public/soldiers/modern/index.html": "4d6d9662f7025ef190d635cc6ad6dc482fddf70b",
+    "public/soldiers/modern/origin-score-reference.css": "1f613cbaef410196dce1b61ee156a130e8fb43a5",
+    "tools/check-chort-alternatives-contract.mjs": "a7a6bcccfadcbd1771297921dc99f9c20f7dfdff",
+    "tools/check-soldier-modern-browser.mjs": "46448edc4ea0aa5b16ee10beabf00cde46bf2051"
+  },
+  "exactRequests": 444,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 109,
+  "verifiedAssets": 110,
+  "testFinishedAt": "2026-12-10T22:48:44.153Z",
+  "test": {
+    "ok": true,
+    "counts": {
+      "manufacture:STR_THEBAN_ASSAULT_CLONE": 26,
+      "manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT": 27,
+      "event:STR_MRSHAN_FIGHTER_EVENT": 8
+    },
+    "inspected": 61,
+    "stats": 1464,
+    "selectedAlternative": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT:ab04c8ec56fa02691930",
+    "ordinaryReturn": "event:STR_MRSHAN_FIGHTER_EVENT",
+    "pruning": {
+      "clone": 2,
+      "catgirl": 4,
+      "mrshan": 16,
+      "double": 4,
+      "ordinary": 0
+    },
+    "mobile": {
+      "viewport": 390,
+      "page": 390
+    },
+    "liveReplayCertified": false,
+    "errors": []
+  },
+  "initialFailure": {
+    "candidate": "612e2a06ae0e3b112c1f8a88a6876225f4cc0ecb",
+    "error": "The expression evaluated to a falsy value:\n\n  assert(mobile.page<=mobile.viewport+1)\n"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "ce5c9d3fa89851e9168cc544f0d728b2040d8685"
+  },
+  "priorEvidence": "fab341754044badfd96c9faa2cb6cb9778e96bf2",
+  "activeAtPublication": [
+    {
+      "head_sha": "c21226c662cb1cc8239afdbab08699582d105b74",
+      "id": 48665712123,
+      "name": "Large DB browser performance",
+      "status": "in_progress"
+    }
+  ],
+  "activePolicy": "preserve PR170 and independent jobs; no dispatch of known broken CI",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "priorCiBlockerEvidence": "fab341754044badfd96c9faa2cb6cb9778e96bf2",
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T22:50:33.894Z"
+}

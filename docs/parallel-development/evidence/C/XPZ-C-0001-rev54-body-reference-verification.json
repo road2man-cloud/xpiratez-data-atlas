@@ -1,0 +1,83 @@
+{
+  "schema": "XPZ_C_REV54_BODY_REFERENCE_EVIDENCE_V1",
+  "parent": "a10ba0ed45e119816e0b8928d185b5022d580c43",
+  "candidate": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc",
+  "tree": "8e49887f47da8417d80acd70bf458dd7f4a43f7f",
+  "changes": {
+    "public/soldiers/modern/index.html": "56117bff754498ab670483ee9a7fc1ba5eea4bc4",
+    "public/soldiers/modern/comparison-main.js": "67bed66780f8de2f7c3841d22e2c48f5f23fd139",
+    "tools/check-soldier-modern-browser.mjs": "ed1c7282b74866a6a8d46e338a701a9740f9582a",
+    "public/soldiers/modern/body-maxima-reference.js": "655da7d26c3a90b88ce3203eb5d8981514b2437a",
+    "public/soldiers/modern/body-maxima-reference.css": "643d109402f3eb58d961b5b9b40c7e7801afa410",
+    "tools/check-soldier-body-reference-contract.mjs": "478683ad9f22208ea724040990a57406283cf30e"
+  },
+  "testBlob": "478683ad9f22208ea724040990a57406283cf30e",
+  "moduleBlob": "655da7d26c3a90b88ce3203eb5d8981514b2437a",
+  "styleBlob": "643d109402f3eb58d961b5b9b40c7e7801afa410",
+  "browserResult": "81c70907cd1c0f675955c0b9c8374ba90bb6fc1a",
+  "stageResult": "7fc3d2ed19ad29e8e0fed825aa5e765059d51fa7",
+  "fixture": "76fce715e421b7e8d381ab16e676a01eb5934082",
+  "stageScript": "ae3d8e8cbd09947fc3adb1b7d587e2dd76b3c590",
+  "sourceRows": 16237,
+  "checks": [
+    {
+      "objective": "total",
+      "bodies": 29,
+      "calculated": 29,
+      "independent": 174,
+      "links": 580,
+      "first": "STR_SOLDIER_CHORT",
+      "firstRoute": "alternating:ALT4:0397c84b79b60e50cbb77a902739cbb71b40298b6556b02150cbce57b43ea8bd:2"
+    },
+    {
+      "objective": "firing",
+      "bodies": 29,
+      "calculated": 29,
+      "independent": 182,
+      "links": 588,
+      "first": "STR_SOLDIER_KILLBOT",
+      "firstRoute": "missingbirth:MISSCAR:1a7ae7c96eca41967576bced733458b230de4649484868ece402f1203a475f1c:1"
+    },
+    {
+      "objective": "mana",
+      "bodies": 29,
+      "calculated": 29,
+      "independent": 211,
+      "links": 617,
+      "first": "STR_SOLDIER_DOGE",
+      "firstRoute": "research:POPRCAREER12:0ba933aa9a6bb2ab60ef08af"
+    }
+  ],
+  "negative": {
+    "ok": false,
+    "status": "rejected",
+    "message": "과거 등록 수치 표시 중단: 공통 원장 지문 불일치",
+    "tables": 0
+  },
+  "mobile": {
+    "viewport": 390,
+    "page": 390,
+    "shell": 366,
+    "table": 2837,
+    "sticky": "sticky"
+  },
+  "sourceMetadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "requests": 105,
+  "verifiedAssets": 99,
+  "syntaxPassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "d1ec1a5eff9326447780bf3fe66bb5791ea4f13e",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "a10ba0ed45e119816e0b8928d185b5022d580c43"
+  },
+  "remaining": [
+    "Old grouping transition and hidden fixed-optimum filter; validate against current UI or explicit historical view",
+    "Legacy origin registry coverage and integrated depth constraints",
+    "Legacy pruning positive, archived branch tamper and education/acquisition condition gates",
+    "A adoption, entire publication gate and operating Pages verification"
+  ]
+}

@@ -1,5 +1,5 @@
 // Produce research branches using earned fixed rewards, without injecting specimens.
-import {validateRootPack,replayRootNode} from './root-route-browser.mjs';
+import {validateRootPack,replayRootNode} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-10';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const stock=(w,id)=>Number(w.items[id]||0);

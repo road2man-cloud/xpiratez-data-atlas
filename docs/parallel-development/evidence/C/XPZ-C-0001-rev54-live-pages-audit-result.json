@@ -1,0 +1,903 @@
+{
+  "schema": "XPZ_C_REV54_LIVE_PAGES_AUDIT_V1",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "c": "c3721e6d2178c8735a49e5483e415dd351789d53",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "root": "https://road2man-cloud.github.io/xpiratez-data-atlas/",
+  "configuration": {
+    "build_type": "legacy",
+    "html_url": "https://road2man-cloud.github.io/xpiratez-data-atlas/",
+    "https_enforced": true,
+    "source": {
+      "branch": "gh-pages",
+      "path": "/"
+    },
+    "status": "built"
+  },
+  "build": {
+    "commit": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "created_at": "2026-12-02T09:51:32Z",
+    "error": {
+      "message": null
+    },
+    "status": "built",
+    "updated_at": "2026-12-02T09:52:57Z"
+  },
+  "publication": {
+    "message": "Publish generated Soldier career candidates\n\nAtlas-Soldier-Source: \nAtlas-Normalized-Source: 34b115bef888b5849be33844a196748ba87128f8",
+    "parents": [
+      "c8735a6814f8b910f7d67d258bc644ea580ec4ae"
+    ],
+    "sha": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "tree": "256c741c1dddc8f2e3c997879b8a1d57e4b28691"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "c3721e6d2178c8735a49e5483e415dd351789d53"
+  },
+  "checks": [
+    "12 actual published HTML/JS/MJS/CSS responses match exact pinned gh-pages Git blobs and correct MIME",
+    "live documents and modules advertise max-age=600, deployed vs main bytes distinguished",
+    "two actual published core query variants return identical pinned bytes but distinct URL identities",
+    "live ETag conditional requests verified (304 or byte-identical 200)",
+    "unpublished candidate modules absent in pinned gh-pages tree and return actual 404, not incorrect MJS MIME",
+    "latest two failures reproduce same completion-test timeout after 13/13 smoke; publish skipped, static verification passed"
+  ],
+  "records": [
+    {
+      "label": "soldiers-modern-html",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/soldiers/modern/",
+      "path": "soldiers/modern/index.html",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "7984",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-1f30\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "175",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:53:23 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "3F18:547DA:596F4:7928C:6B17A70A"
+      },
+      "bytes": 7984,
+      "blob": "874f4d4aefac99576949611eba8fbcccd310d7cf",
+      "sha256": "feaf440b24c5dd616eb29492eeb015b7b5d612171a3a76be9b3cf3427273b95c",
+      "expectedDeployBlob": "874f4d4aefac99576949611eba8fbcccd310d7cf",
+      "mainBlob": "c285490d4c06003f7394446cb279a61870c50f1f",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "forward-html",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/",
+      "path": "research-v2/forward/index.html",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5195",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-144b\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "199",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:52:59 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "5AB6:36F028:58CB5:78701:6B17A6F2"
+      },
+      "bytes": 5195,
+      "blob": "c2a1d059dedb85a91bb54efdce1ffe66796ff936",
+      "sha256": "5e40ac20de3e1531a3573e71cc018168a637815c742d48fc669cadfcd1380384",
+      "expectedDeployBlob": "c2a1d059dedb85a91bb54efdce1ffe66796ff936",
+      "mainBlob": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "soldiers-redirect-html",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/soldiers/",
+      "path": "soldiers/index.html",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "1908",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-774\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "A7D6:5F55E:5B327:7AFBC:6B17A7BA"
+      },
+      "bytes": 1908,
+      "blob": "ce8131b0a9db5453a8479257e8e68004ad414a4f",
+      "sha256": "48bf9d2d8a1790b07076b5eff46ab7e73ef007614917ddb2c2470905a56ec075",
+      "expectedDeployBlob": "ce8131b0a9db5453a8479257e8e68004ad414a4f",
+      "mainBlob": "ce8131b0a9db5453a8479257e8e68004ad414a4f",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": true
+    },
+    {
+      "label": "trainings-html",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/trainings/",
+      "path": "trainings/index.html",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "753",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-2f1\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "4CD0:11C9:584C6:78192:6B17A7BB"
+      },
+      "bytes": 753,
+      "blob": "a3488cb8c5febba2be57bd82a23fb86c83ca6424",
+      "sha256": "ce10df5b2fdceb31be697f92cd2c7351fbffebfc82bfc638a3575b531045cbff",
+      "expectedDeployBlob": "a3488cb8c5febba2be57bd82a23fb86c83ca6424",
+      "mainBlob": "a3488cb8c5febba2be57bd82a23fb86c83ca6424",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": true
+    },
+    {
+      "label": "actual-forward-app",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-app.js?v=20261201-unified-repair-5",
+      "path": "research-v2/forward/forward-app.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "17395",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-43f3\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "176",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:53:23 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "E41E:2994CC:5D163:7CC27:6B17A70B"
+      },
+      "bytes": 17395,
+      "blob": "9d3f137eb962935771c9a3934f6f8ac399e4c7b2",
+      "sha256": "435d2a2f6ec32ef3d56bfdad4d78bbe2b3f161c5568c2acba8c8cff2dfc09ddf",
+      "expectedDeployBlob": "9d3f137eb962935771c9a3934f6f8ac399e4c7b2",
+      "mainBlob": "6d4352696769c3249680baf60da2f3f8449979db",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "actual-table-css",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/branch-soldier-atlas-table.css?v=39-shared",
+      "path": "branch-soldier-atlas-table.css",
+      "status": 200,
+      "headers": {
+        "content-type": "text/css; charset=utf-8",
+        "content-length": "6877",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-1add\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "62B4:358465:5E5D1:7E1C4:6B17A7BB"
+      },
+      "bytes": 6877,
+      "blob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+      "sha256": "a8654809b4fb74d9e33af1e71fee623b8790ba4f6b93396d5a4a63666787edb3",
+      "expectedDeployBlob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+      "mainBlob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": true
+    },
+    {
+      "label": "actual-comparison-main",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/soldiers/modern/comparison-main.js?v=20261201-unified-repair-5",
+      "path": "soldiers/modern/comparison-main.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "6614",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-19d6\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "BF40:3C248:5A321:79FBE:6B17A7BA"
+      },
+      "bytes": 6614,
+      "blob": "007c852789d9a7588a396301cf4f25284efa69ba",
+      "sha256": "5158fff3db7b35a3201804de96cecd2ff5e9680a16a6c967d6cb39b6fc991f5a",
+      "expectedDeployBlob": "007c852789d9a7588a396301cf4f25284efa69ba",
+      "mainBlob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "actual-root-route-mjs",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/root-route-browser.mjs?v=20261130-gate-repair-6",
+      "path": "research-v2/forward/root-route-browser.mjs",
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "content-length": "17095",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-42c7\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "3F18:547DA:5A319:7A0DB:6B17A7BB"
+      },
+      "bytes": 17095,
+      "blob": "515d5b69689ffde823f060e29103696ca3ba4d74",
+      "sha256": "8972e180002584698f901e1e73fa3e7fcd9829525a1909dd027b967f652409e4",
+      "expectedDeployBlob": "515d5b69689ffde823f060e29103696ca3ba4d74",
+      "mainBlob": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "actual-start-geography-mjs",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/soldiers/modern/start-geography.mjs",
+      "path": "soldiers/modern/start-geography.mjs",
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "content-length": "1184",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-4a0\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "4096:296546:5B913:7B62D:6B17A7BA"
+      },
+      "bytes": 1184,
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "sha256": "6c3cbb3c3e4cbb687eafd118843df96fbbf771eb5f3217fbecc1e1d5b4168dc5",
+      "expectedDeployBlob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "mainBlob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": true
+    },
+    {
+      "label": "actual-forward-core",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-core.js?v=20261130-item-event-1",
+      "path": "research-v2/forward/forward-core.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "8990",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-231e\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "BC34:179D2F:5B764:7B49A:6B17A7BB"
+      },
+      "bytes": 8990,
+      "blob": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+      "sha256": "bb866528bb103507501cb88cbbe3ae9beb8f2bb8818e1687fb6303a6e38e212b",
+      "expectedDeployBlob": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+      "mainBlob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "actual-registered-routes",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/registered-routes.js?v=20261130-event-timeline-5",
+      "path": "research-v2/forward/registered-routes.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "7494",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-1d46\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:54 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:19 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "7F28:179D2F:5B765:7B49B:6B17A7BA"
+      },
+      "bytes": 7494,
+      "blob": "54714da258fac994f315255c72139c3ade6b9e80",
+      "sha256": "f18cc6e7e3712daf481257744063f5578c70cfb46b0e9433dbb1b5217a19b2c3",
+      "expectedDeployBlob": "54714da258fac994f315255c72139c3ade6b9e80",
+      "mainBlob": "54714da258fac994f315255c72139c3ade6b9e80",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": true
+    },
+    {
+      "label": "actual-db-runtime",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/db-runtime.js",
+      "path": "db-runtime.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "1892",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea78-764\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:56 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "817E:3FC630:5B17F:7ADC7:6B17A7BA"
+      },
+      "bytes": 1892,
+      "blob": "8b110046eba30f698b67cd0e79d27103df337a7a",
+      "sha256": "bbe5ee73cd3af1ddd855ac42e62e0a8d3cbeec8cdf4e4cd5ed2e03830c91b23d",
+      "expectedDeployBlob": "8b110046eba30f698b67cd0e79d27103df337a7a",
+      "mainBlob": "261d3b4cc2c368590d428d691b14da043372bfcf",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "second-production-core-url",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-core.js?v=20261130-event-timeline-5",
+      "path": "research-v2/forward/forward-core.js",
+      "status": 200,
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "8990",
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-231e\"",
+        "last-modified": "Wed, 02 Dec 2026 09:52:55 GMT",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "BC34:179D2F:5B764:7B49A:6B17A7BB"
+      },
+      "bytes": 8990,
+      "blob": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+      "sha256": "bb866528bb103507501cb88cbbe3ae9beb8f2bb8818e1687fb6303a6e38e212b",
+      "expectedDeployBlob": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+      "mainBlob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "requestedHeaders": {},
+      "matchesDeploy": true,
+      "matchesMain": false
+    },
+    {
+      "label": "if-none-match-forward-html",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/",
+      "path": "research-v2/forward/index.html",
+      "status": 304,
+      "headers": {
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-144b\"",
+        "age": "200",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "expires": "Tue, 08 Dec 2026 06:52:59 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT"
+      },
+      "bytes": 0,
+      "blob": null,
+      "sha256": null,
+      "expectedDeployBlob": "c2a1d059dedb85a91bb54efdce1ffe66796ff936",
+      "mainBlob": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90",
+      "requestedHeaders": {
+        "if-none-match": "\"6b0fea76-144b\"",
+        "cache-control": "no-cache"
+      },
+      "matchesDeploy": null,
+      "matchesMain": null
+    },
+    {
+      "label": "if-none-match-actual-forward-core",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-core.js?v=20261130-item-event-1",
+      "path": "research-v2/forward/forward-core.js",
+      "status": 304,
+      "headers": {
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea77-231e\"",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT"
+      },
+      "bytes": 0,
+      "blob": null,
+      "sha256": null,
+      "expectedDeployBlob": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+      "mainBlob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "requestedHeaders": {
+        "if-none-match": "\"6b0fea77-231e\"",
+        "cache-control": "no-cache"
+      },
+      "matchesDeploy": null,
+      "matchesMain": null
+    },
+    {
+      "label": "if-none-match-actual-root-route-mjs",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/root-route-browser.mjs?v=20261130-gate-repair-6",
+      "path": "research-v2/forward/root-route-browser.mjs",
+      "status": 304,
+      "headers": {
+        "cache-control": "max-age=600",
+        "etag": "\"6b0fea76-42c7\"",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "expires": "Tue, 08 Dec 2026 06:56:19 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT"
+      },
+      "bytes": 0,
+      "blob": null,
+      "sha256": null,
+      "expectedDeployBlob": "515d5b69689ffde823f060e29103696ca3ba4d74",
+      "mainBlob": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f",
+      "requestedHeaders": {
+        "if-none-match": "\"6b0fea76-42c7\"",
+        "cache-control": "no-cache"
+      },
+      "matchesDeploy": null,
+      "matchesMain": null
+    },
+    {
+      "label": "absent-on-published-tree",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/incremental-lab-frontier.mjs",
+      "path": "research-v2/forward/incremental-lab-frontier.mjs",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "9379",
+        "etag": "\"6b0f14e9-24a3\"",
+        "age": "0",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "4982:0A9F:D57D:10E88:6B17A7BC"
+      },
+      "bytes": 9379,
+      "blob": null,
+      "sha256": null,
+      "expectedDeployBlob": null,
+      "mainBlob": null,
+      "requestedHeaders": {},
+      "matchesDeploy": null,
+      "matchesMain": null
+    },
+    {
+      "label": "absent-on-published-tree",
+      "url": "https://road2man-cloud.github.io/xpiratez-data-atlas/soldiers/modern/research-root-tree.mjs",
+      "path": "soldiers/modern/research-root-tree.mjs",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "9379",
+        "etag": "\"6b0f14e9-24a3\"",
+        "age": "200",
+        "date": "Tue, 08 Dec 2026 06:46:20 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "HIT",
+        "x-proxy-cache": "MISS",
+        "x-github-edge-region": "koreacentral",
+        "x-github-request-id": "2CEA:AB362:5E45B:7DD93:6B17A6F3"
+      },
+      "bytes": 9379,
+      "blob": null,
+      "sha256": null,
+      "expectedDeployBlob": null,
+      "mainBlob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+      "requestedHeaders": {},
+      "matchesDeploy": null,
+      "matchesMain": null
+    }
+  ],
+  "productionChanged": false,
+  "deployedCandidateTested": false,
+  "actualGameCertified": false,
+  "fullRouteRepeated": false,
+  "assetSummary": {
+    "count": 12,
+    "mainMatches": 5,
+    "mainDifferent": [
+      {
+        "path": "soldiers/modern/index.html",
+        "deployed": "874f4d4aefac99576949611eba8fbcccd310d7cf",
+        "main": "c285490d4c06003f7394446cb279a61870c50f1f"
+      },
+      {
+        "path": "research-v2/forward/index.html",
+        "deployed": "c2a1d059dedb85a91bb54efdce1ffe66796ff936",
+        "main": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90"
+      },
+      {
+        "path": "research-v2/forward/forward-app.js",
+        "deployed": "9d3f137eb962935771c9a3934f6f8ac399e4c7b2",
+        "main": "6d4352696769c3249680baf60da2f3f8449979db"
+      },
+      {
+        "path": "soldiers/modern/comparison-main.js",
+        "deployed": "007c852789d9a7588a396301cf4f25284efa69ba",
+        "main": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e"
+      },
+      {
+        "path": "research-v2/forward/root-route-browser.mjs",
+        "deployed": "515d5b69689ffde823f060e29103696ca3ba4d74",
+        "main": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f"
+      },
+      {
+        "path": "research-v2/forward/forward-core.js",
+        "deployed": "8615400702b53b48c6b250fb1d9ac0a02810142b",
+        "main": "3d32a3dbab22f0d3fa310447eacb8254f699baf4"
+      },
+      {
+        "path": "db-runtime.js",
+        "deployed": "8b110046eba30f698b67cd0e79d27103df337a7a",
+        "main": "261d3b4cc2c368590d428d691b14da043372bfcf"
+      }
+    ],
+    "cacheControl": [
+      "max-age=600"
+    ]
+  },
+  "coreAliases": [
+    "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-core.js?v=20261130-item-event-1",
+    "https://road2man-cloud.github.io/xpiratez-data-atlas/research-v2/forward/forward-core.js?v=20261130-event-timeline-5"
+  ],
+  "conditional": [
+    {
+      "label": "forward-html",
+      "status": 304,
+      "etag": "\"6b0fea76-144b\"",
+      "returnedETag": "\"6b0fea76-144b\"",
+      "cacheControl": "max-age=600"
+    },
+    {
+      "label": "actual-forward-core",
+      "status": 304,
+      "etag": "\"6b0fea77-231e\"",
+      "returnedETag": "\"6b0fea77-231e\"",
+      "cacheControl": "max-age=600"
+    },
+    {
+      "label": "actual-root-route-mjs",
+      "status": 304,
+      "etag": "\"6b0fea76-42c7\"",
+      "returnedETag": "\"6b0fea76-42c7\"",
+      "cacheControl": "max-age=600"
+    }
+  ],
+  "recentRuns": [
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-08T02:15:38Z",
+      "databaseId": 47969342802,
+      "headSha": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "status": "completed",
+      "updatedAt": "2026-12-08T02:35:31Z"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-07T08:17:57Z",
+      "databaseId": 47779068855,
+      "headSha": "774755aa10f160b7e6356819c9113c9a0d892d31",
+      "status": "completed",
+      "updatedAt": "2026-12-07T08:36:40Z"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-06T20:45:47Z",
+      "databaseId": 47699638142,
+      "headSha": "bde57fb59b63f308b06310fd1b9cc9f1b8b240ab",
+      "status": "completed",
+      "updatedAt": "2026-12-06T21:09:26Z"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-06T07:44:33Z",
+      "databaseId": 47624342512,
+      "headSha": "9b4fdf1779b640990111a1d6b051d3ef7ff4414d",
+      "status": "completed",
+      "updatedAt": "2026-12-06T08:07:05Z"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-06T00:15:50Z",
+      "databaseId": 47586812788,
+      "headSha": "4435c0f2254c09099a23fcab3bc92b7360c99127",
+      "status": "completed",
+      "updatedAt": "2026-12-06T00:32:39Z"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-05T15:51:16Z",
+      "databaseId": 47538593873,
+      "headSha": "eb61d6431f4128735107ced0f10ae0cbcca89845",
+      "status": "completed",
+      "updatedAt": "2026-12-05T16:09:50Z"
+    }
+  ],
+  "failedJobs": [
+    {
+      "runId": 47969342802,
+      "headSha": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 147151149348,
+          "name": "sync",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select latest main after entering the deployment queue",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install atlas verification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare deployment-only soldier source catalog gzip",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify atlas data and frontend",
+              "conclusion": "success"
+            },
+            {
+              "name": "Browser smoke for all 14 DBs and decision guides (mobile viewport)",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Publish public tree to gh-pages",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Node",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "selectedLog": [
+        "sync\tUNKNOWN STEP\t2026-12-08T02:34:21.8623413Z SITE SMOKE 13/13 passed | base=http://127.0.0.1:35709/",
+        "sync\tUNKNOWN STEP\t2026-12-08T02:35:27.7178600Z page.waitForSelector: Timeout 60000ms exceeded.",
+        "sync\tUNKNOWN STEP\t2026-12-08T02:35:27.7179396Z   - waiting for locator('#rowCount[data-route-status=\"loaded\"]') to be visible",
+        "sync\tUNKNOWN STEP\t2026-12-08T02:35:27.7180118Z     at /home/runner/work/xpiratez-data-atlas/xpiratez-data-atlas/tools/check-atlas-completion-browser.mjs:20:13 {",
+        "sync\tUNKNOWN STEP\t2026-12-08T02:35:27.7180877Z     `  - waiting for locator('#rowCount[data-route-status=\"loaded\"]') to be visible`",
+        "sync\tUNKNOWN STEP\t2026-12-08T02:35:27.8357240Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "runId": 47779068855,
+      "headSha": "774755aa10f160b7e6356819c9113c9a0d892d31",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 146493337225,
+          "name": "sync",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select latest main after entering the deployment queue",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install atlas verification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare deployment-only soldier source catalog gzip",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify atlas data and frontend",
+              "conclusion": "success"
+            },
+            {
+              "name": "Browser smoke for all 14 DBs and decision guides (mobile viewport)",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Publish public tree to gh-pages",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Node",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "selectedLog": [
+        "sync\tUNKNOWN STEP\t2026-12-07T08:35:31.4836666Z SITE SMOKE 13/13 passed | base=http://127.0.0.1:43411/",
+        "sync\tUNKNOWN STEP\t2026-12-07T08:36:38.1139807Z page.waitForSelector: Timeout 60000ms exceeded.",
+        "sync\tUNKNOWN STEP\t2026-12-07T08:36:38.1140887Z   - waiting for locator('#rowCount[data-route-status=\"loaded\"]') to be visible",
+        "sync\tUNKNOWN STEP\t2026-12-07T08:36:38.1141460Z     at /home/runner/work/xpiratez-data-atlas/xpiratez-data-atlas/tools/check-atlas-completion-browser.mjs:20:13 {",
+        "sync\tUNKNOWN STEP\t2026-12-07T08:36:38.1142181Z     `  - waiting for locator('#rowCount[data-route-status=\"loaded\"]') to be visible`",
+        "sync\tUNKNOWN STEP\t2026-12-07T08:36:38.2332446Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "mainMIMEFixtureDiagnosis": {
+    "status": "STATIC_CAUSAL_HYPOTHESIS_NOT_INDEPENDENT_BROWSER_REPRODUCTION",
+    "chain": [
+      {
+        "path": "tools/check-atlas-completion-browser.mjs",
+        "blob": "9074c59e71e7f509ffc8784ed43ea7cc277ae41b",
+        "relevant": [
+          {
+            "line": 10,
+            "text": "const server=http.createServer((req,res)=>{try{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f))throw Error('404');res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.gz':'application/octet-stream'})[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}catch{res.writeHead(404).end('not found');}});"
+          },
+          {
+            "line": 20,
+            "text": " await page.waitForSelector('#rowCount[data-route-status=\"loaded\"]',{timeout:60000});"
+          },
+          {
+            "line": 104,
+            "text": " await page.waitForSelector('#originTable tbody tr[data-origin-id]',{timeout:60000});"
+          },
+          {
+            "line": 107,
+            "text": " await page.waitForSelector('#rowCount[data-route-status=\"loaded\"]',{timeout:60000});"
+          },
+          {
+            "line": 111,
+            "text": " await page.waitForSelector('#bsCount[data-career-status=\"loaded\"]',{timeout:60000});"
+          }
+        ]
+      },
+      {
+        "path": "public/soldiers/modern/comparison-main.js",
+        "blob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e",
+        "relevant": [
+          {
+            "line": 3,
+            "text": "import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-10';"
+          }
+        ]
+      },
+      {
+        "path": "public/branch-soldier-atlas-career.js",
+        "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a",
+        "relevant": [
+          {
+            "line": 7,
+            "text": "import {prepareForwardData,replayLogicalResearchRoute,repairLogicalResearchRoute,renderLogicalResearchRoute} from './soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2';"
+          }
+        ]
+      },
+      {
+        "path": "public/soldiers/modern/logical-research-route.js",
+        "blob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134",
+        "relevant": [
+          {
+            "line": 40,
+            "text": "import {renderResearchRootTree} from './research-root-tree.mjs?v=20261201-free-tickets-1';"
+          }
+        ]
+      }
+    ],
+    "explanation": "main completion test HTTP fixture lacks .mjs MIME; real module graph statically imports research-root-tree.mjs. CI timeout alone does not prove this is sole cause; A owns gate integration. Actual Pages existing .mjs MIME is correct."
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "c3721e6d2178c8735a49e5483e415dd351789d53"
+  },
+  "refsUnchanged": true,
+  "latestBuildAfter": {
+    "commit": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "status": "built",
+    "updated_at": "2026-12-02T09:52:57Z"
+  }
+}

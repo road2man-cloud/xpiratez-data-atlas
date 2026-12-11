@@ -1,6 +1,8 @@
+import {createLabFrontier} from './incremental-lab-frontier.mjs?v=xpz-c-whole-candidate-54-10';
 import {applyItemOnlyEvent} from '../../soldiers/modern/item-only-event.js?v=20261204-random-one';
 // Forward explorer: use the same chronological replay as the soldier atlas.
-import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1';
+import {foundationWorld,applyOriginWitnessStep} from '../../soldiers/modern/origin-witness.js?v=xpz-c-whole-candidate-54-10';
+import {mapSpecimenClaimKey} from '../../soldiers/modern/specimen-supply.js?v=xpz-c-whole-candidate-54-10';
 import {eventScriptVerdict,researchAvailability,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from '../../soldiers/modern/event-chronology.js';
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js?v=20261130-item-event-1';
 import {availableItemRewards,applyItemReward} from './item-reward-replay.mjs?v=20261204-random-receipt';
@@ -8,7 +10,7 @@ import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start
 const arr=x=>Array.isArray(x)?x:[];
 const unique=xs=>[...new Set(xs)];
 const allowed=new Set(['campaignContext','externalInputs','research','repeatResearch','freeResearch','eventResearch','eventItem','missionResearch','advanceMonth','manufacture','collectItemReward','purchaseSpecimen']);
-import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=20261130-context-transform-1';
+import {CAREER_CONTEXT_TYPES,applyConditionalCareerStep,applyContextualTransformStep} from '../../soldiers/modern/career-context-step.js?v=xpz-c-whole-candidate-54-10';
 const contextTypes=new Set(['recruit','transform','equip',...CAREER_CONTEXT_TYPES]);
 const active=(w,id)=>w.researched.has(id)&&!w.disabled.has(id);
 const diff=(a,b)=>[...a].filter(id=>!b.has(id)).sort();
@@ -64,24 +66,43 @@ export function forwardGrantCandidates(index,w,{researchId=null,includeMissions=
   return result;
 }
 // Shared with target-route acquisition; no second lab eligibility model.
+function evaluateLabCandidate(index,w,id){
+  const {rules,unlockers}=index,r=rules[id];
+  const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
+  if(gate.reasons.length)return null;
+  const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
+  return {id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
+    missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
+    ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
+    step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}};
+}
+// Full scan remains available for differential diagnostics.
+export function forwardLabCandidatesFull(index,w){
+  if(w.pendingFree)return [];
+  return Object.keys(index.rules).filter(id=>id!=='STR_UNAVAILABLE'&&index.rules[id].cost>0).map(id=>evaluateLabCandidate(index,w,id)).filter(Boolean);
+}
+// The lab candidate schema is JSON-like with these known nested fields.
+function copyLabCandidate(c){
+  const deps=c.dependencies.slice(),e=c.eligibility,sources=c.sources.slice();
+  return {...c,sources,dependencies:deps,
+    missing:{items:{...c.missing.items},functions:c.missing.functions.slice()},
+    eligibility:{...e,dependencies:deps,unlockSources:sources,requires:e.requires.slice()},
+    ...(c.conditions?{conditions:c.conditions.slice()}:{}),step:{...c.step}};
+}
+const labFrontiers=new WeakMap();
 export function forwardLabCandidates(index,w){
   if(w.pendingFree)return [];
-  const {rules,unlockers}=index;
-  const result=[];
-  for(const [id,r] of Object.entries(rules)){
-    if(id==='STR_UNAVAILABLE'||!(r.cost>0))continue;
-    const gate=researchAvailability(w,id,rules,{mode:'lab',unlockSources:unlockers.get(id)||[]});
-    if(gate.reasons.length)continue;
-    const {repeated,sources,items,functions,protectedUnlocks}=gate,missing={items,functions};
-    result.push({id,kind:repeated?'repeat':'lab',sources,dependencies:arr(r.dependencies),
-      missing,eligibility:gate.eligibility,conditional:!!(Object.keys(items).length||functions.length||repeated),
-      ...(protectedUnlocks.length?{conditions:['재연구 시 미완료 보호 해금 재검색: '+protectedUnlocks.join(', ')]}:{}),
-      step:repeated?{type:'repeatResearch',id,assumeAvailability:true}:{type:'research',id}});
-  }
-  return result;
+  let frontier=labFrontiers.get(index);
+  if(!frontier){frontier=createLabFrontier(index,evaluateLabCandidate,copyLabCandidate);labFrontiers.set(index,frontier);}
+  return frontier.update(w);
 }
+export function invalidateForwardLabCandidates(index){labFrontiers.delete(index);}
+export function forwardLabCandidateStats(index){return labFrontiers.get(index)?.stats()??null;}
 export function newForwardSession(data,{contextual=false}={}){
-  const snapshots=[{world:foundationWorld(),step:null,trace:null}];
+  const snapshots=[{world:foundationWorld(),step:null,trace:null,mapClaimKey:null}];
+  // Only accepted steps own receipts. Rebuilding the session replays this set;
+  // undo releases exactly the popped receipt, not an earlier claim.
+  const mapClaims=new Set();
   const current=()=>snapshots.at(-1).world;
   function append(step){
     if(!step||!(allowed.has(step.type)||contextual&&contextTypes.has(step.type))||step.id==='STR_UNAVAILABLE'||step.research==='STR_UNAVAILABLE')
@@ -94,6 +115,12 @@ export function newForwardSession(data,{contextual=false}={}){
       const audit=auditOriginCampaignContext([...snapshots.slice(1).map(s=>s.step),step],data);
       if(audit.kind!=='compatible')return {ok:false,reason:'동일 캠페인 난이도/출처 조건 충돌 또는 미확인: '+JSON.stringify({conflicts:audit.conflicts,unknown:audit.unknown})};
     }
+    const hasMapClaim=step.type==='externalInputs'&&Object.hasOwn(step,'mapLootEvidence');
+    if(hasMapClaim&&Object.hasOwn(step,'facilityEvidence'))
+      return {ok:false,reason:'지도 표본과 시설 증거를 같은 단계에 혼합할 수 없음'};
+    const mapClaimKey=hasMapClaim?mapSpecimenClaimKey(step.mapLootEvidence):null;
+    if(mapClaimKey!==null&&mapClaims.has(mapClaimKey))
+      return {ok:false,reason:'이미 회수한 지도 표본 증거: '+mapClaimKey};
     const contextualTransform=step.type==='transform'&&(step.flatRoll!=null||step.lifecycle!=null);
     const before=current(),result=step.type==='eventItem'?applyItemOnlyEvent(before,step,data):contextualTransform?applyContextualTransformStep(before,step,data):CAREER_CONTEXT_TYPES.has(step.type)
       ?applyConditionalCareerStep(before,step,data,{allowDefaultRanks:true})
@@ -102,10 +129,15 @@ export function newForwardSession(data,{contextual=false}={}){
     const after=result.world,trace={added:diff(after.researched,before.researched),
       removed:diff(before.researched,after.researched),closed:diff(after.disabled,before.disabled),
       reopened:diff(before.disabled,after.disabled),conditional:result.assumed===true,notes:result.notes||[]};
-    snapshots.push({world:after,step:structuredClone(step),trace,chronology:result.chronology||[]});
+    snapshots.push({world:after,step:structuredClone(step),trace,chronology:result.chronology||[],mapClaimKey});
+    if(mapClaimKey!==null)mapClaims.add(mapClaimKey);
     return {ok:true,trace};
   }
-  function undo(){if(snapshots.length>1)snapshots.pop();}
+  function undo(){
+    if(snapshots.length<=1)return;
+    const {mapClaimKey}=snapshots.pop();
+    if(mapClaimKey!==null)mapClaims.delete(mapClaimKey);
+  }
   function itemRewards(randomItem=null){return availableItemRewards(data,snapshots.slice(1),current(),randomItem);}
   function exportRoute(){return {schema:FORWARD_SCHEMA,sourceVersion:'v.o2',
     sourceHashes:data.meta.source.rules,steps:snapshots.slice(1).map(s=>structuredClone(s.step)),

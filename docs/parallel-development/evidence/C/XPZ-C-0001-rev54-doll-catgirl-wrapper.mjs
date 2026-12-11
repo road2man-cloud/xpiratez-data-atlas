@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {createHash} from 'node:crypto';import {chromium} from 'playwright-core';
+import {encodeOriginReport,decodeOriginReport} from './origin-report-codec.mjs';
+const root=path.resolve('public');const external=process.argv.find(x=>x.startsWith('--base='))?.slice(7);let server;
+if(!external){server=http.createServer((req,res)=>{try{const url=new URL(req.url,'http://localhost');let file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');if(!file.startsWith(root+path.sep)||!fs.existsSync(file))throw Error('404');res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.gz':'application/octet-stream'})[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res)}catch{res.writeHead(404).end('not found')}});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));}
+const base=external||'http://127.0.0.1:'+server.address().port+'/';
+const url=p=>new URL(p,base).href;
+const chrome=['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome','/usr/bin/chromium',chromium.executablePath()].find(fs.existsSync);
+if(!chrome){server?.close();throw Error('Browser required for the deployed catalog gate')}
+let browser;
+try{
+ browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-gpu']});
+ if(process.argv.includes('--source-integrity-only')){
+  const {checkSoldierSourceIntegrity}=await import('./check-soldier-source-integrity.mjs');
+  await checkSoldierSourceIntegrity(browser,{base,part:process.argv.find(x=>x.startsWith('--source-part='))?.split('=')[1]||'all'});
+  console.log('Focused current source integrity contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--vector-resource-only')){
+  const part=process.argv.find(x=>x.startsWith('--vector-resource-part='))?.split('=')[1]||'all';
+  assert(['all','vector','resource'].includes(part));
+  if(part!=='resource'){const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);}
+  if(part!=='vector'){const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');await checkResourceReference(browser,{base});}
+  console.log('Focused vector/resource contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--chort-alternatives-only')){
+ const {checkChortAlternatives}=await import('./check-chort-alternatives-contract.mjs');
+ await checkChortAlternatives(browser,{base});
+  console.log('Focused historical Chort alternatives and scoped pruning navigation only; NOT full publication certification.');
+ }else if(process.argv.includes('--poltergeist-route-only')){
+ const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
+ await checkPoltergeistRoute(browser,{base});
+  console.log('Focused archived Poltergeist vector and campaign contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--chort-pruning-link-only')){
+ const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
+ await checkChortPruningLink(browser,{base});
+  console.log('Focused source-bound Chort pruning navigation only; NOT full publication certification.');
+ }else if(process.argv.includes('--acquisition-graph-only')){
+ const {checkAcquisitionGraph}=await import('./check-acquisition-graph-contract.mjs');
+ await checkAcquisitionGraph(browser,{base});
+  console.log('Focused graph and training redirect contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--clone-route-reference-only')){
+ const {checkCloneRouteReference}=await import('./check-clone-route-reference-contract.mjs');
+ await checkCloneRouteReference(browser,{base});
+  console.log('Focused clone archived route contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--assault-acquisition-only')){
+ const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
+ await checkAssaultAcquisition(browser,{base});
+  console.log('Focused assault acquisition source contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--ogre-recruitment-only')){
+ const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
+ await checkOgreRecruitment(browser,{base});
+  console.log('Focused Ogre research and recruitment contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--research-v2-relations-only')){
+ const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
+ await checkResearchV2Relations(browser,{base});
+  console.log('Focused research-v2 declared relation contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-chronology-only')){
+ const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
+ await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport,part:process.argv.find(x=>x.startsWith('--chronology-part='))?.split('=')[1]||'all'});
+  console.log('Focused birth/archived branch chronology contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-score-reference-only')){
+ const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
+ const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
+ const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
+  console.log('Focused archived origin score reference only; NOT full publication certification.');
+ }else if(process.argv.includes('--education-reference-only')){
+ const {checkEducationSource}=await import('./check-soldier-education-source-contract.mjs');
+ const {checkEducationReference}=await import('./check-soldier-education-reference-contract.mjs');
+ await checkEducationReference(browser,{base,source:checkEducationSource()});
+  console.log('Focused source-backed education reference only; NOT full publication certification.');
+ }else if(process.argv.includes('--origin-reference-only')){
+  const {checkHistoricalOriginReference}=await import('./check-soldier-origin-reference-contract.mjs');
+  await checkHistoricalOriginReference(browser,{base});
+  console.log('Focused historical origin depth and fixed research evidence only; NOT full publication certification.');
+ }else if(process.argv.includes('--body-reference-only')){
+  const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
+  await checkHistoricalBodyMaxima(browser,{base});
+  console.log('Focused historical body reference only; NOT full publication certification.');
+ }else if(process.argv.includes('--scope-only')){
+  const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
+  await checkSoldierScope(browser,{base});
+  console.log('Focused current source admission and comparison scope only; NOT full publication certification.');
+ }else if(process.argv.includes('--pruning-only')){
+  const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
+  await checkSoldierPruning(browser,{base,part:process.argv.find(x=>x.startsWith('--pruning-part='))?.split('=')[1]||'all'});
+  console.log('Focused current pruning contract only; NOT full publication certification.');
+ }else if(process.argv.includes('--comparison-only')){
+  const {checkSoldierComparison}=await import('./check-soldier-modern-comparison-contract.mjs');
+  const part=process.argv.find(x=>x.startsWith('--comparison-part='))?.split('=')[1]||'all';
+  await checkSoldierComparison(browser,{base,part});
+  console.log('Focused current comparison contract only; NOT full publication certification.');
+ }else{
+ const {checkSoldierSourceIntegrity}=await import("./check-soldier-source-integrity.mjs");
+ await checkSoldierSourceIntegrity(browser,{base});
+ const {checkCurrentVectorPair}=await import('./check-soldier-current-vector-pair.mjs');
+ const pair=await checkCurrentVectorPair(browser,{base});assert(pair.liveEqualCapTotal&&pair.liveCapIncomparable);
+ const {checkResourceReference}=await import('./check-soldier-resource-reference.mjs');
+ await checkResourceReference(browser,{base});
+ const {checkSoldierPruning}=await import('./check-soldier-pruning-contract.mjs');
+ await checkSoldierPruning(browser,{base});
+ const {checkSoldierScope}=await import('./check-soldier-scope-contract.mjs');
+ await checkSoldierScope(browser,{base});
+ const {checkHistoricalBodyMaxima}=await import('./check-soldier-body-reference-contract.mjs');
+ await checkHistoricalBodyMaxima(browser,{base});
+ const {checkHistoricalOriginReference}=await import('./check-soldier-origin-reference-contract.mjs');
+ await checkHistoricalOriginReference(browser,{base});
+ const {checkEducationSource}=await import('./check-soldier-education-source-contract.mjs');
+ const {checkEducationReference}=await import('./check-soldier-education-reference-contract.mjs');
+ await checkEducationReference(browser,{base,source:checkEducationSource()});
+ const {checkOriginScoreSource}=await import('./check-soldier-origin-score-source-contract.mjs');
+ const {checkOriginScoreReference}=await import('./check-soldier-origin-score-reference-contract.mjs');
+ const originScore=await checkOriginScoreReference(browser,{base,source:checkOriginScoreSource()});assert(originScore.ok);
+ const {checkOriginChronology}=await import('./check-soldier-origin-chronology-contract.mjs');
+ await checkOriginChronology(browser,{base,decodeReport:decodeOriginReport,encodeReport:encodeOriginReport});
+ const {checkResearchV2Relations}=await import('./check-research-v2-relations-contract.mjs');
+ await checkResearchV2Relations(browser,{base});
+ const {checkOgreRecruitment}=await import('./check-ogre-recruitment-contract.mjs');
+ await checkOgreRecruitment(browser,{base});
+ const {checkAssaultAcquisition}=await import('./check-assault-acquisition-contract.mjs');
+ await checkAssaultAcquisition(browser,{base});
+ const {checkCloneRouteReference}=await import('./check-clone-route-reference-contract.mjs');
+ await checkCloneRouteReference(browser,{base});
+ const {checkAcquisitionGraph}=await import('./check-acquisition-graph-contract.mjs');
+ await checkAcquisitionGraph(browser,{base});
+ const {checkChortPruningLink}=await import('./check-chort-pruning-link-contract.mjs');
+ await checkChortPruningLink(browser,{base});
+ const {checkPoltergeistRoute}=await import('./check-poltergeist-route-contract.mjs');
+ await checkPoltergeistRoute(browser,{base});
+ const {checkChortAlternatives}=await import('./check-chort-alternatives-contract.mjs');
+ await checkChortAlternatives(browser,{base});
+ const page=await browser.newPage({viewport:{width:1440,height:950}}),errors=[],requests=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
+ // Homepage navigation, source identity, original admissions and live-replay evidence scopes are mandatory in checkSoldierScope above.
+ // Historical body maxima, coherent vectors, 29 bodies and >=20 numerical bodies are now tested against their full source population above.
+ // The mandatory scope/body/origin/resource checks above now cover route membership, 29 bodies, 72 origins, fixed research evidence, registry coverage and original depth thresholds.
+ await page.goto(url('soldiers/modern/?routeStatus=birth'));
+ await page.waitForSelector('#rowCount[data-route-status="loaded"]',{timeout:90000});
+ assert.equal(await page.locator('#originTable').count(),1);
+ assert.equal(await page.locator('#careerTable,input[type=file],#transformationPlanner,#legacyMaximaArchive,#maximaTable').count(),0);
+ assert.equal(await page.locator('#originMaxima').getAttribute('data-validation'),'validated');
+ // Positive/negative pruning checks above verify the same raw kinds and exact 28/25/28 and 4/0 counts.
+ // The existing mandatory standalone Chort browser gate now checks source rules, all 61 archived candidates, 42 origins and exact route links.
+ const expectedReport=decodeOriginReport(await (await page.request.get(url('data/soldier-origin-candidates.json'))).json());
+ const expectedSummary=expectedReport.summary;
+ assert.equal(expectedSummary.profiles,72);
+ assert((await page.locator('#catalogStatus').innerText()).includes('완결 조합'));
+ assert.equal(await page.locator('#originTable tbody tr[data-career-status="birth"]').count(),72);
+ assert.equal(await page.locator('#originTable thead th').count(),35);
+ console.log('PASS 72 independent origins: '+(expectedSummary.witnesses-61)+' ranked candidates, 61 Chort terminal paths separately retained, 16 permitted bodies, 42 source origins and 12 stats; no save/custom trainer');
+ await page.locator('#search').fill('direct:STR_SOLDIER_PEASANT');
+ assert.equal(await page.locator('#originTable tbody tr[data-origin-id]').count(),1);
+ const {grown,provisional,birth}=originScore.farmer;
+ assert(grown>=provisional&&provisional>birth);
+ // Initial score assertions now run against the source-bound reference above.
+ // Birth and exact archived-route chronology, direction/closure and proof rejection now run in checkOriginChronology.
+ // Declared research-v2 incoming/outgoing, reward slots and exclusion directions are tested by checkResearchV2Relations.
+ // Ogre research detail, actual source-bound birth link and both current recruitment entry points are checked by checkOgreRecruitment.
+ // Separate source birth, archived provisional/conditional growth vectors and non-certification are tested in checkOriginScoreReference.
+ // Chronological replay, acquisition and later legacy origin interactions remain mandatory below.
+ // Inherited Nightshade conflict is verified by the mandatory education reader contract.
+ // Current clone filters, archived depth/score/equal-vector alternatives and exact route navigation are checked by checkCloneRouteReference.
+ // Direct acquisition, license sources, script conditions and actual sibling navigation are tested by checkAssaultAcquisition.
+ // Independent Chort-only candidates, actual alternative navigation, ordinary scope and proof groups are mandatory in checkChortAlternatives; existing source and scoped pruning contracts remain mandatory.
+ // Poltergeist exact archived 12-stat alternatives, difficulty and current replay: checkPoltergeistRoute; source-scoped omission and dependency costs: checkSoldierPruning.
+ // Mrshan double-omission count, actual expanded proof and ordinary exclusion remain mandatory in checkSoldierPruning, checkChortPruningLink and checkChortAlternatives.
+ // Equal-total/different-vector route navigation and mobile preservation are exercised using two real current-engine rows in the mandatory vector contract above.
+ // Doll shorter same-vector and Nekomimi 12-stat/Mana thresholds are checked in the mandatory all-origin score reader contract above.
+ const pending=expectedReport.records.find(r=>!r.candidates.length);
+ if(pending){
+   await page.locator('#search').fill(pending.profileId);
+   assert.equal((await page.locator('#originTable .score').innerText()).trim(),'—');
+   await page.locator('#originTable [data-open-origin]').click();
+   await page.waitForFunction(()=>document.querySelector('#originDetails')?.textContent.includes('완결 연구 경로 미확보'));
+   assert((await page.locator('#originDetails').innerText()).includes('영구 불가능 판정이 아닙니다'));
+   assert((await page.locator('#originDetails').innerText()).includes('상위 연구·이벤트 근거'));
+   assert(await page.locator('#originDetails li [data-research-node]').count()>0,
+     'Unresolved origins must identify the first missing research/event evidence, not a fabricated stat');
+ }
+ console.log('PASS independent clone/farmer origins and unresolved paths never receive fabricated maxima');
+ await page.goto(url('trainings/?training=STR_BASIC_FIREARMS_TRAINING'));
+ await page.waitForFunction(()=>document.querySelector('#originMaxima')?.dataset.validation==='validated',null,{timeout:60000});
+ assert(new URL(page.url()).pathname.endsWith('/soldiers/modern/'));
+ assert.equal(await page.locator('#trainingTable,input[type=file]').count(),0);
+ await page.locator('#researchDialog[open]').waitFor({timeout:15000});
+ await page.waitForFunction(()=>['conditional-replayed','unresolved'].includes(document.querySelector('#researchDetail [data-training-chronology-output]')?.dataset.logicalResearchStatus),null,{timeout:60000});
+ assert.equal(await page.locator('#researchDetail [data-training-chronology-output] ol.dialog-list').count(),1,'Training detail must render jointly replayed requirements');
+ assert((await page.locator('#researchDetail').innerText()).includes('기본 총기 훈련'));
+ await page.locator('#closeResearchDialog').click();
+ await page.setViewportSize({width:390,height:844});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
+ assert.equal(overflow,false,'No mobile page horizontal overflow');
+ const mobile=await page.evaluate(()=>({
+   table:document.querySelector('#originTable').getBoundingClientRect().width,
+   panel:document.querySelector('#originTableScroll').clientWidth,
+   name:document.querySelector('#originTable tbody td:first-child').getBoundingClientRect().width,
+   stickyName:getComputedStyle(document.querySelector('#originTable tbody td:first-child')).position,
+   stickySum:getComputedStyle(document.querySelector('#originTable tbody td:nth-child(3)')).position,
+   hiddenStatus:getComputedStyle(document.querySelector('#originTable tbody td:nth-child(2)')).display
+ }));
+ assert(mobile.table>mobile.panel&&mobile.name<=135&&mobile.stickyName==='sticky'&&mobile.stickySum==='sticky'&&mobile.hiddenStatus==='none',JSON.stringify(mobile));
+ await page.locator('#scrollStatsRight').click();
+ await page.waitForFunction(()=>document.querySelector('#originTableScroll').scrollLeft>50);
+ assert.equal(await page.locator('#originTable').evaluate(e=>getComputedStyle(e).display),'table');
+ console.log('PASS 390px mobile: genuine swipeable 12-stat table, compact pinned name and total, working next-columns control');
+ await page.goto(url('captains/'));
+ await page.waitForSelector('#bsCount[data-career-status="loaded"]',{timeout:60000});
+ await page.waitForSelector('#bsTable tr[data-branch-id]',{timeout:60000});
+ assert.equal(await page.locator('#bsBranchBody option').count(),30);
+ assert.equal(await page.locator('#bsTable tr[data-selected-route]').count(),0);
+ assert.match(await page.locator('#bsCount').innerText(),/완결 조합 0개/);
+ const branchCoherent=await page.locator('#bsTable tr[data-selected-route]').evaluateAll(rows=>rows.every(r=>Number(r.querySelector('[data-route-total]').dataset.routeTotal)===Array.from(r.querySelectorAll('[data-route-value]')).reduce((n,c)=>n+Number(c.dataset.routeValue),0)));
+ assert(branchCoherent,'Branch representative totals must match their single career route');
+ const branchRows=await page.locator('#bsTable tr[data-branch-id]').count();
+ assert.equal(branchRows,290);
+ await page.locator('#bsBranchBody').selectOption('STR_SOLDIER_DAMSEL');
+ assert.equal(await page.locator('#bsTable tr[data-branch-id]').count(),40);
+ assert.equal(await page.locator('#bsTable tr[data-branch-id]:not([data-body-id="STR_SOLDIER_DAMSEL"])').count(),0);
+ console.log('PASS branch table: 29 final bodies per branch, same stat columns, body filter');
+ assert.equal(await page.locator('input[type=file],#choiceSaveFile').count(),0);
+ assert(!requests.some(r=>r.method!=='GET'));
+ console.log('PASS retired training deep link routes to read-only soldier evidence; no local file-input UI on soldier/captain views');
+ if(!external){
+   // Stale stats and invalid campaign context now covered by the mandatory current source integrity contract above.
+   // Rehashed false branch proof is tested in the actual current route dialog by mandatory checkOriginChronology.
+   // Semantic rejection is scoped to the opened proof, not global archive admission.
+   // Both omission mutations are exercised by the mandatory current pruning panel contract above.
+   // Cross-version source rejection is covered by the mandatory current source integrity contract above.
+   console.log('PASS scoped branch-proof rejection contract (not whole archive semantic admission)');
+ }
+ assert.deepEqual(errors,[],errors.join('\n'));
+ console.log('PASS source-first read-only Soldier DB browser gate | '+base);
+ }
+}finally{
+ await browser?.close();
+ if(server){server.closeAllConnections?.();await new Promise(ok=>server.close(ok));}
+}

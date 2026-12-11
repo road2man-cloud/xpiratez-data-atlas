@@ -1,0 +1,461 @@
+{
+  "schema": "XPZ_C_REV54_STAT_PROJECTION_AUDIT_V1",
+  "candidate": "9a79925949952e69f786417b49abe43842498062",
+  "checks": [],
+  "ok": true,
+  "archive": {
+    "total": 4386,
+    "valid": 4386,
+    "failures": {},
+    "examples": []
+  },
+  "pairs": [
+    {
+      "total": 1244,
+      "a": {
+        "id": "a17a358309629619f5dc",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 122,
+          "stamina": 138,
+          "health": 80,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 82,
+          "psiStrength": 54,
+          "psiSkill": 68,
+          "melee": 120,
+          "mana": 114
+        },
+        "actions": 244
+      },
+      "b": {
+        "id": "e33c7a2db0ca59d35b06",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 117,
+          "stamina": 138,
+          "health": 70,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 67,
+          "psiStrength": 59,
+          "psiSkill": 73,
+          "melee": 115,
+          "mana": 139
+        },
+        "actions": 164
+      }
+    },
+    {
+      "total": 1226,
+      "a": {
+        "id": "28ee4a8c4bb47527d1d7",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 121,
+          "stamina": 137,
+          "health": 79,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 81,
+          "psiStrength": 54,
+          "psiSkill": 65,
+          "melee": 120,
+          "mana": 114
+        },
+        "actions": 210
+      },
+      "b": {
+        "id": "1baec352101087480c65",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 116,
+          "stamina": 137,
+          "health": 69,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 66,
+          "psiStrength": 59,
+          "psiSkill": 70,
+          "melee": 115,
+          "mana": 139
+        },
+        "actions": 126
+      }
+    },
+    {
+      "total": 1247,
+      "a": {
+        "id": "1cf8f3eb1f78e72804d2",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 121,
+          "stamina": 138,
+          "health": 80,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 81,
+          "psiStrength": 55,
+          "psiSkill": 68,
+          "melee": 120,
+          "mana": 118
+        },
+        "actions": 242
+      },
+      "b": {
+        "id": "9919b4934182bed4dcef",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 116,
+          "stamina": 138,
+          "health": 70,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 66,
+          "psiStrength": 60,
+          "psiSkill": 73,
+          "melee": 115,
+          "mana": 143
+        },
+        "actions": 160
+      }
+    },
+    {
+      "total": 1227,
+      "a": {
+        "id": "d5f8953067d8328cabe8",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 116,
+          "stamina": 137,
+          "health": 69,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 66,
+          "psiStrength": 59,
+          "psiSkill": 70,
+          "melee": 115,
+          "mana": 140
+        },
+        "actions": 135
+      },
+      "b": {
+        "id": "da8c7aa8e828741d08f0",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 115,
+          "stamina": 137,
+          "health": 69,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 65,
+          "psiStrength": 60,
+          "psiSkill": 70,
+          "melee": 115,
+          "mana": 141
+        },
+        "actions": 18
+      }
+    },
+    {
+      "total": 1293,
+      "a": {
+        "id": "99253b71cca811275040",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 131,
+          "stamina": 142,
+          "health": 72,
+          "bravery": 140,
+          "reactions": 126,
+          "firing": 125,
+          "throwing": 100,
+          "strength": 77,
+          "psiStrength": 55,
+          "psiSkill": 68,
+          "melee": 125,
+          "mana": 132
+        },
+        "actions": 249
+      },
+      "b": {
+        "id": "da116ff435fab4a22845",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 126,
+          "stamina": 142,
+          "health": 62,
+          "bravery": 140,
+          "reactions": 126,
+          "firing": 125,
+          "throwing": 100,
+          "strength": 62,
+          "psiStrength": 60,
+          "psiSkill": 73,
+          "melee": 120,
+          "mana": 157
+        },
+        "actions": 165
+      }
+    },
+    {
+      "total": 1246,
+      "a": {
+        "id": "9b2cf8906cee752dfebe",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 121,
+          "stamina": 138,
+          "health": 80,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 81,
+          "psiStrength": 55,
+          "psiSkill": 68,
+          "melee": 120,
+          "mana": 117
+        },
+        "actions": 226
+      },
+      "b": {
+        "id": "1e087438763543d6891c",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 116,
+          "stamina": 138,
+          "health": 70,
+          "bravery": 130,
+          "reactions": 121,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 66,
+          "psiStrength": 60,
+          "psiSkill": 73,
+          "melee": 115,
+          "mana": 142
+        },
+        "actions": 129
+      }
+    },
+    {
+      "total": 1228,
+      "a": {
+        "id": "ae96f44b98c8bc24bbc9",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 120,
+          "stamina": 137,
+          "health": 79,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 80,
+          "psiStrength": 55,
+          "psiSkill": 65,
+          "melee": 120,
+          "mana": 117
+        },
+        "actions": 196
+      },
+      "b": {
+        "id": "f33d355320b247cd32ee",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 115,
+          "stamina": 137,
+          "health": 69,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 65,
+          "psiStrength": 60,
+          "psiSkill": 70,
+          "melee": 115,
+          "mana": 142
+        },
+        "actions": 106
+      }
+    },
+    {
+      "total": 1242,
+      "a": {
+        "id": "47b0a26c7f42deef8418",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 123,
+          "stamina": 141,
+          "health": 81,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 80,
+          "psiStrength": 55,
+          "psiSkill": 66,
+          "melee": 120,
+          "mana": 121
+        },
+        "actions": 157
+      },
+      "b": {
+        "id": "1df0ba6e7ca74b149511",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 118,
+          "stamina": 141,
+          "health": 71,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 65,
+          "psiStrength": 60,
+          "psiSkill": 71,
+          "melee": 115,
+          "mana": 146
+        },
+        "actions": 28
+      }
+    },
+    {
+      "total": 1235,
+      "a": {
+        "id": "f010ad98608499ffcbb6",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 115,
+          "stamina": 140,
+          "health": 69,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 65,
+          "psiStrength": 61,
+          "psiSkill": 70,
+          "melee": 116,
+          "mana": 144
+        },
+        "actions": 28
+      },
+      "b": {
+        "id": "35fb1332bf80bdecb54e",
+        "body": "STR_SOLDIER_SLAVE",
+        "vector": {
+          "tu": 118,
+          "stamina": 147,
+          "health": 64,
+          "bravery": 120,
+          "reactions": 120,
+          "firing": 120,
+          "throwing": 95,
+          "strength": 62,
+          "psiStrength": 61,
+          "psiSkill": 70,
+          "melee": 115,
+          "mana": 143
+        },
+        "actions": 41
+      }
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "blob": "8541541d7f74e81c1c3799b33ca08e67b30f748f"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "3db8ddf5ca508448048780c7b7bb28b022cd81e6"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "f556af4e6cc39ac8dd117e0c73a264809795b4ef"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "blob": "3ec1845d4b153a502bf9f0d970fbd2c5b89e0359"
+    },
+    {
+      "path": "public/soldiers/modern/stat-envelope.js",
+      "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    },
+    {
+      "path": "public/soldiers/modern/growth-envelope.js",
+      "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    },
+    {
+      "path": "public/soldiers/modern/origin-route-tiebreak.js",
+      "blob": "b78c53a4a34cdbc136f085deef43dfad57e6e051"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAIN_ARCHIVE_CONSUMER_V1",
+  "main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "a4efad7b1c650188f5fe43cf442dfe183617c01c",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "a4efad7b1c650188f5fe43cf442dfe183617c01c"
+  },
+  "checks": [
+    "exact registry and its producer-pinned archive bytes agree with recorded digests",
+    "one genuine full-route simplified branch record equals exact producer projection and action digest",
+    "actual registry loader and instrumented panel accept altered closure display and switch captain filter membership without action/archive digest change",
+    "actual source producer and registry attachment use the same summarized evidence contract"
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "fullRegistryValidation": false,
+  "domBrowserRun": false,
+  "registry": {
+    "gzipBytes": 43058414,
+    "baseCommit": "507bccdf6d79196d745b442f822576c68006a4e8",
+    "archiveSHA256": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2",
+    "currentArchiveSha": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2",
+    "usesCurrentArchive": true,
+    "archiveSourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "archiveEvidenceCount": 4386,
+    "models": 4324,
+    "sourceRecords": 72
+  },
+  "witness": {
+    "profile": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "candidate": "65291e577f5ec6f51904",
+    "actions": 15,
+    "modelKey": "OC12:251208d1d633d162ab2c2758",
+    "wid": "ORIGINCAP12:a6f7998cb7d81fe5db4090a1",
+    "choice": {
+      "id": "STR_CAPTAIN_PUSSY",
+      "at": 2,
+      "excludes": [
+        "STR_CAPTAIN_JACKASS",
+        "STR_CAPTAIN_DUMBASS",
+        "STR_CAPTAIN_LAZYASS",
+        "STR_CAPTAIN_SOREASS",
+        "STR_BULK_EXCAVATION",
+        "STR_DUNGEON_MASTER",
+        "STR_TACTICAL_CENTER",
+        "STR_HOTEL"
+      ]
+    },
+    "removed": "STR_CAPTAIN_JACKASS",
+    "removedLabel": "?무모한 선장?",
+    "wrongCaptain": "STR_CAPTAIN_DUMBASS",
+    "actionSHA256": "c919a6b3bd333a6014ccf726852077863963ffa94c556d5462d4472a385a254c",
+    "sourceBranchChoices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ],
+    "fixtureWitnessCount": 14,
+    "normal": {
+      "initial": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?위와는 다른 선장? · 2 단계 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "oldFilter": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?위와는 다른 선장? · 2 단계 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "otherFilter": {
+        "count": "0개 표시 벡터 / 0개 등록 벡터 · 0개 출생처. 기존 경로 삭제 없음.",
+        "trace": ""
+      },
+      "loaderAccepted": true
+    },
+    "removedClosure": {
+      "initial": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?위와는 다른 선장? · 2 단계 · 종료 시 폐쇄 ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "oldFilter": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?위와는 다른 선장? · 2 단계 · 종료 시 폐쇄 ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "otherFilter": {
+        "count": "0개 표시 벡터 / 0개 등록 벡터 · 0개 출생처. 기존 경로 삭제 없음.",
+        "trace": ""
+      },
+      "loaderAccepted": true
+    },
+    "switchedCaptain": {
+      "initial": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?멍청한 선장? · 2 단계 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "oldFilter": {
+        "count": "0개 표시 벡터 / 0개 등록 벡터 · 0개 출생처. 기존 경로 삭제 없음.",
+        "trace": ""
+      },
+      "otherFilter": {
+        "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음.",
+        "trace": "<p>근거 ID <code>65291e577f5ec6f51904</code> · 전체 행동 기록 · 행동 15개</p><p>?멍청한 선장? · 2 단계 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔</p><p>?사제 계급 선장? · 4 단계 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?</p><p>발상: 힘 · 4 단계 · 종료 시 폐쇄 비영리 연구실</p>"
+      },
+      "loaderAccepted": true
+    }
+  },
+  "scope": "actual gzip loader and source mount with single real-record subset, instrumented export and minimal DOM stubs; no browser DOM, no full registry mutation, no actual deployed corruption or game certification.",
+  "next": "Recheck A and main; refresh main cache plan from the two changed data blobs if no adopted integration. Validate seed input identity and retained proof access, without repeating registered or captain tests. A owns production fix.",
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "a4efad7b1c650188f5fe43cf442dfe183617c01c"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 14,
+  "inputPins": [
+    {
+      "path": "public/data/branch-soldier-results.json.gz",
+      "blob": "6db5c8c182ba4bc7533c1b67dab94476470672b2"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/all-origin-cap-frontier.js",
+      "blob": "e8804a32ee2c2635d51ae2f29b2b68a735e382ca"
+    },
+    {
+      "path": "public/branch-soldier-catalog.js",
+      "blob": "fe72dd6ba8db15346fdba64f21003bae4f7a005c"
+    },
+    {
+      "path": "public/branch-soldier-origin-cap.js",
+      "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b"
+    },
+    {
+      "path": "public/branch-soldier-origin-baseline.js",
+      "blob": "ac09e78ebabce842fbe8991083415e84614c513b"
+    },
+    {
+      "path": "public/soldiers/modern/origin-gzip-compat.js",
+      "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597"
+    },
+    {
+      "path": "public/branch-soldier-query.js",
+      "blob": "5ac8ce93c84e0febe03ddfec4094d32abee36d4e"
+    },
+    {
+      "path": "public/branch-soldier-maxima.js",
+      "blob": "17b4812ba25fabb437651f2d31a6ec9a7f34d0bd"
+    },
+    {
+      "path": "public/branch-soldier-research-path-codec.js",
+      "blob": "607ad08aade21be5889f72382c00ae5b45431d6c"
+    },
+    {
+      "path": "public/branch-soldier-economy-detail-codec.js",
+      "blob": "b7596f2fbbc749fca2ee59ca36a0316b5a2e377e"
+    },
+    {
+      "path": "public/branch-soldier-registry-shared.js",
+      "blob": "c3f494ad10564c48dd6587a6bd27698609dc7a8d"
+    },
+    {
+      "path": "ba7b60805fe0bb059717d239ad7507fd4175cd45:tools/build-all-origin-cap12.mjs",
+      "blob": "bede3461db2511bd1efa27c2ce7bc1ba9a6373fe"
+    },
+    {
+      "path": "ba7b60805fe0bb059717d239ad7507fd4175cd45:tools/branch-soldier-origin-cap.mjs",
+      "blob": "1fce702dac960a7f8ff1b1e385764ef41b9c4ad7"
+    }
+  ]
+}

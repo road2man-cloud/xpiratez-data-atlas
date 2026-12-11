@@ -1,0 +1,201 @@
+{
+  "schema": "XPZ_C_REV54_MRSHAN_REALM_CONTROL_V1",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a"
+  },
+  "corrected": false,
+  "checks": [
+    "realm clone control isolated",
+    "all five required researches present before recruit; only incompatible clone realm creates false missing gate"
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "realmProbe": {
+    "original": true,
+    "cloned": false,
+    "has": true,
+    "mapClone": false
+  },
+  "action91": {
+    "action": {
+      "type": "recruit",
+      "profile": "event:STR_MRSHAN_FIGHTER_EVENT",
+      "soldier": "origin",
+      "band": "min",
+      "script": "STR_MRSHAN_FIGHTER_EVENT",
+      "assumeOutcome": true
+    },
+    "event": "STR_MRSHAN_FIGHTER_EVENT",
+    "script": "STR_MRSHAN_FIGHTER_EVENT",
+    "needed": [
+      {
+        "id": "STR_CONTACT_SMUGGLERS",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 63
+      },
+      {
+        "id": "STR_NEKOMIMI",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 56
+      },
+      {
+        "id": "STR_CHRONICLES_001",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 68
+      },
+      {
+        "id": "STR_HYPERWAVES",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 74
+      },
+      {
+        "id": "STR_CONTACT_NEKOMIMI",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 89
+      }
+    ],
+    "worldResearchCount": 127,
+    "verdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 3%의 무작위 통과 필요",
+        "일회성 이벤트 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 12,
+      "weight": null,
+      "totalWeight": null,
+      "eligibleIfConditionsMet": true
+    },
+    "cloneVerdict": {
+      "kind": "blocked",
+      "blocked": [
+        "필수 연구 미완료: STR_CONTACT_SMUGGLERS",
+        "필수 연구 미완료: STR_NEKOMIMI",
+        "필수 연구 미완료: STR_CHRONICLES_001",
+        "필수 연구 미완료: STR_HYPERWAVES",
+        "필수 연구 미완료: STR_CONTACT_NEKOMIMI"
+      ],
+      "pending": [
+        "실행 확률 3%의 무작위 통과 필요",
+        "일회성 이벤트 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 12,
+      "weight": null,
+      "totalWeight": null,
+      "eligibleIfConditionsMet": false
+    },
+    "attempt": {
+      "ok": false,
+      "reason": "출생 이벤트 차단: 필수 연구 미완료: STR_CONTACT_SMUGGLERS; 필수 연구 미완료: STR_NEKOMIMI; 필수 연구 미완료: STR_CHRONICLES_001; 필수 연구 미완료: STR_HYPERWAVES; 필수 연구 미완료: STR_CONTACT_NEKOMIMI"
+    },
+    "worldRealmSet": true,
+    "clonedRealmSet": false,
+    "historyHash": "1d41df01fbb1b0b7d65d14de239f03fed418701e3a2c979ca47e09bfcbf00d42"
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 19,
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-source-catalog.json",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    }
+  ]
+}

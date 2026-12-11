@@ -1,0 +1,69 @@
+ // Validate the displayed fund/base-function assumptions too, not only item counts.
+ const sourceFor=(id,candidate)=>REPORT.records.find(r=>r.profileId===id)?.candidates.find(c=>c.id===candidate);
+ const inputMatches=(step,x)=>step?.type==='externalInputs'&&x.type==='externalInputs'&&same(step.items||{},x.items||{})&&Number(step.funds||0)===Number(x.funds||0)&&same(step.functions||[],x.functions||[])&&String(step.reason||'')===String(x.reason||'');
+ for(const p of DEPENDENCIES.findings){
+  const c=sourceFor(p.id,p.sourceCandidate);
+  if(p.certifiedMaximum!==false||p.removedResearch.some(x=>c.steps[x.stepIndex].type!==x.type)||p.removedInputs.some(x=>!inputMatches(c.steps[x.stepIndex],x))||p.removedOther?.length||p.removedIndices.length!==1+p.removedResearch.length+p.removedInputs.length)fail('연구·재료 생략 상세 가정 불일치');
+ }
+ for(const p of ITERATIVE.findings){
+  const c=sourceFor(p.profileId,p.sourceCandidate);
+  if(p.newResearch.some(x=>c.steps[x.index].type!==x.type)||p.newInputs.some(x=>!inputMatches(c.steps[x.index],x))||p.newRemovedIndices.length!==1+p.newResearch.length+p.newInputs.length)fail('연속 훈련 생략 상세 가정 불일치');
+ }
+ return {claims:PRUNING.findings.map(claim=>({claim,source:sourceFor(claim.id,claim.sourceCandidate),dependency:DEPENDENCIES.findings.find(x=>key(x)===key(claim)),iterative:ITERATIVE.findings.filter(x=>x.profileId===claim.id&&x.target===claim.target&&x.sourceCandidate===claim.sourceCandidate&&x.firstTransformIndex===claim.removedStepIndex)})),stats:{single:PRUNING.findings.length,research:DEPENDENCIES.stats.withResearchRemoved,inputs:DEPENDENCIES.stats.withInputAssumptionsRemoved,double:ITERATIVE.findings.length,triple:ITERATIVE.third.length}};
+}
+function add(parent,tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);parent.append(e);return e;}
+const fmt=n=>Number(n).toLocaleString('ko-KR');
+export function renderPruningEvidence(host,evidence,{modern,catalog,rows}){
+ const profile=new Map(modern.profiles.map(x=>[x.id,x]));
+ const names={...(catalog.names||{})};
+ for(const x of [...modern.soldiers,...modern.transformations,...modern.bonuses])names[x.id]=x.koName||x.enName||x.id;
+ const name=id=>names[id]||id;
+ const fragment=document.createDocumentFragment();
+ const stats=evidence.stats,summary=add(fragment,'p','훈련 1회 생략 '+stats.single+'건 · 연구·지급 추가 생략 '+stats.research+'건 · 외부 자원 가정 생략 '+stats.inputs+'건 · 2개 훈련 동시 생략 '+stats.double+'건 · 3개 동시 생략 검증 '+stats.triple+'건');
+ summary.id='routePruningScope';
+ for(const [k,v] of Object.entries(stats))summary.dataset[k]=String(v);
+ add(fragment,'p','과거 시간순 재생 기록이며 현재 원본 지문, 단계 및 12종 조건부 성장 상한을 재검증했습니다. 현재 엔진 전체 재생, 실제 자원 절감액, 게임 실행 및 전역 최적성은 미인증입니다.');
+ const keys=new Set(rows.filter(r=>r.originWitness).map(r=>r.key));
+ const groups=new Map();
+ for(const entry of evidence.claims){const x=entry.claim,k=x.target+'|'+x.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(entry);}
+ for(const entries of groups.values()){
+  const first=entries[0].claim,group=add(fragment,'details');group.dataset.pruningOrigin=first.id;group.dataset.pruningTarget=first.target;
+  add(group,'summary',(profile.get(first.id)?.sourceKoName||first.id)+' · '+(first.target==='chort'?'코르트 별도 종결 경로':'일반 출생 경로')+' · '+entries.length+'건');
+  const list=add(group,'ol');
+  for(const {claim:x,source,dependency:d,iterative} of entries){
+   const li=add(list,'li');li.dataset.pruningProof='true';li.dataset.sourceCandidate=x.sourceCandidate;li.dataset.pruningTarget=x.target;
+   add(li,'strong','생략: '+name(x.removed)+' · 시술 '+x.priorTransforms.length+' → '+x.proposedTransforms.length+'단계 · 조건부 상한 '+fmt(x.originalGrowth));
+   add(li,'p','남긴 훈련: '+(x.proposedTransforms.map(name).join(' → ')||'없음'));
+   const v=add(li,'details');add(v,'summary','같은 최종 병종 및 12종 상한 확인');add(v,'p',name(source.finalSoldierType)+' · '+Object.entries(source.growth.stats).map(([k,n])=>k+' '+fmt(n)).join(' / '));
+   const dep=add(li,'div');dep.dataset.dependencyProof='true';dep.dataset.researchRemoved=String(d.removedResearch.length);dep.dataset.inputRemoved=String(d.removedInputs.length);
+   add(dep,'p','연구·지급 '+d.removedResearch.length+'건 및 외부 확보 가정 '+d.removedInputs.length+'건 추가 생략');
+   if(d.removedResearch.length)add(dep,'p',d.removedResearch.map(r=>name(r.id)+' ('+r.type+')').join(' · '));
+   const inputText=arr=>arr.flatMap(r=>[...Object.entries(r.items||{}).map(([id,n])=>name(id)+' ×'+fmt(n)),...(r.funds?['자금 '+fmt(r.funds)]:[]),...(r.functions||[]).map(id=>'기지 기능 '+name(id))]).join(' · ');
+   if(d.removedInputs.length)add(dep,'p','외부 확보 가정: '+(inputText(d.removedInputs)||'수치 없음'));
+   for(const p of iterative){
+    const more=add(li,'details');more.dataset.iterativeProof='true';
+    add(more,'summary','2개 훈련을 함께 생략: '+name(p.firstTransform)+' + '+name(p.secondTransform));
+    add(more,'p','원래 시술 '+(p.remainingTransforms.length+2)+' → '+p.remainingTransforms.length+'단계 · 조건부 상한 '+fmt(p.conditionalCeiling));
+    add(more,'p','남긴 훈련: '+(p.remainingTransforms.map(name).join(' → ')||'없음'));
+    add(more,'p','추가 연구·지급 '+p.newResearch.length+'건'+(p.newResearch.length?' · '+p.newResearch.map(r=>name(r.researchId)).join(' · '):'')+' · 외부 확보 가정 '+p.newInputs.length+'건'+(p.newInputs.length?' · '+inputText(p.newInputs):''));
+   }
+   const routeKey='origin-archive:'+x.id+':'+x.sourceCandidate;
+   if(!keys.has(routeKey))fail('생략 증거의 원본 비교표 행 미연결: '+routeKey);
+   const link=add(li,'a','생략 전 원본 후보 · 현재 시간순 경로 확인');
+   const params=new URLSearchParams({routeStatus:'all',q:routeKey,origin:x.id,careerClass:x.target==='chort'?'chort':'ordinary'});
+   link.href='?'+params+'#originMaxima';link.dataset.pruningSource=routeKey;
+  }
+ }
+ host.replaceChildren(fragment);
+}
+export async function loadPruningEvidence(panel,context){
+ const host=panel.querySelector('#routePruningEvidenceContent');
+ host.textContent='훈련 생략 감사 원본 검증 중…';
+ try{
+  const kinds=['pruning','dependency','iterative'];
+  const audits=await Promise.all(kinds.map(async kind=>{const url=new URL('../../data/soldier-route-'+kind+'-audit.json',import.meta.url),res=await fetch(url);if(!res.ok)fail('감사 HTTP '+res.status);return res.json()}));
+  const evidence=await validatePruningEvidence(context.report,context.modern,...audits);
+  renderPruningEvidence(host,evidence,context);panel.dataset.pruningStatus='validated';
+  return evidence.stats;
+ }catch(e){host.textContent='훈련 생략 근거 표시 중단: '+e.message;panel.dataset.pruningStatus='rejected';return null;}
+}

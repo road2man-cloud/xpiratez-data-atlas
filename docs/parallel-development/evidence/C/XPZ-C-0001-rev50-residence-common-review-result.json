@@ -1,0 +1,83 @@
+{
+  "schema": "XPZ_C_REV50_RESIDENCE_COMMON_REVIEW_V1",
+  "ok": true,
+  "B": "46c7d06b9b18536c4d72e919a211efe0e70b841f",
+  "reportBlob": "7b6de4c255e9fb712990fb8ffc92467cb2b8fb12",
+  "reportSha256": "63616d795e0005b4fe7d568e04e1bb3f3ac570f283c5ba3327718887e70d2310",
+  "base": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+  "baseGuard": "229444f907104e9767b6c16a2f77a59d1f44e639",
+  "exactBPatchedGuardSha256": "bc32b187adeed395bc028e406ba289d12a5602e7280f8f9484c7a17e78cc779e",
+  "commonOriginBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "sharedSupplyBlob": "24a4dd4aea710f5053cfe985ef149e1667488972",
+  "sharedCampaignBlob": "98891782f16e3c7723ac2e585fa6f93ccd525268",
+  "rawPins": {
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+  },
+  "nativePins": {
+    "Battlescape/BattlescapeGenerator.cpp": "74c9ba9aebfb88b402204bb569f94ae4a75f98c1cc9acc06c68c0a24fe264db3",
+    "Battlescape/BattlescapeState.cpp": "e2ea102720e88cf5302d03f152cfdfffd353c814f71fe994a0cbec206acc4923",
+    "Battlescape/DebriefingState.cpp": "1232e938abaa18746b09529f5e3581b9b8ef17ea2acfd3bb87f133db0f55326a",
+    "Mod/AlienDeployment.cpp": "c7552863d9939448317832cab340b6bc2c337cf8911f869e0be252ba426d419e",
+    "Mod/RuleItem.cpp": "25c974ee085dc4481f97d1780f27534892d0b732d31ba36e7c5af54be8aab0d5"
+  },
+  "rawIndexBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+  "verifiedModules": {
+    "public/soldiers/modern/origin-witness.js": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+    "public/research-v2/forward/forward-core.js": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+    "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+    "public/soldiers/modern/facility-capability.js": "dad53074154406139ce4c50f10885ff06eee7f4d",
+    "public/soldiers/modern/event-chronology.js": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+    "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+    "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+    "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+    "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+    "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+    "public/soldiers/modern/item-only-event.js": "fb087565c3620f78e597c61c772e563820966ea7",
+    "public/research-v2/forward/item-reward-replay.mjs": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+    "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+    "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+    "public/data/soldier-source-catalog.json": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+  },
+  "fixture": "real indexed house/book/sword rules and exact B mission/map projections; trigger rule simplified to ordinary lab, LIB and month seeded only via explicit fixture actions; no valid campaign prefix or actual game claim",
+  "checks": [
+    "exact B two-replacement patch and C common origin coexist in forward session",
+    "residual B forward-only scope: direct common replay accepts cross-month book and omits sword bounty",
+    "shared source key is month-invariant only for exact scoped residence book identity",
+    "shared direct replay rejects cross-month book without losing accepted prefix",
+    "shared direct and forward paths credit book and sword exactly once with matching world",
+    "shared direct common campaign verifier credits bounty exactly once, without forward wrapper",
+    "shared guard preserves exact book consumption and sword retention",
+    "shared forward export/restore and undo reconstruct claims and bounty atomically",
+    "invalid scoped bounty projection rejected atomically without credit or completion",
+    "stacking both B forward bounty and shared bounty would double credit; never integrate both"
+  ],
+  "details": {
+    "combinedForward": {
+      "book": 1,
+      "sword": 1,
+      "duplicateReason": "이미 회수한 지도 표본 증거: B35:residence:book",
+      "worldKey": "[\"STR_BOOK_OF_SORCERY\",\"GDX_HOUSE\",\"GDX_HOUSE\",\"STR_LOC_GDX_HOUSE\",\"STR_LOC_GDX_CANYON_OF_DEATH\",\"gdxResidenceMission\",34]"
+    },
+    "directGap": {
+      "book": 2,
+      "sword": 0,
+      "keys": [
+        "[\"STR_BOOK_OF_SORCERY\",\"GDX_HOUSE\",\"GDX_HOUSE\",\"STR_LOC_GDX_HOUSE\",\"STR_LOC_GDX_CANYON_OF_DEATH\",\"gdxResidenceMission\",34]",
+        "[\"STR_BOOK_OF_SORCERY\",\"GDX_HOUSE\",\"GDX_HOUSE\",\"STR_LOC_GDX_HOUSE\",\"STR_LOC_GDX_CANYON_OF_DEATH\",\"gdxResidenceMission\",35]"
+      ],
+      "completed": true
+    },
+    "sharedKey": "[\"STR_BOOK_OF_SORCERY\",\"GDX_HOUSE\",\"GDX_HOUSE\",\"STR_LOC_GDX_HOUSE\",\"STR_LOC_GDX_CANYON_OF_DEATH\",\"gdxResidenceMission\",null]",
+    "postVictoryUnclaimedBook": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+    "stackedSword": 2
+  },
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "fullCandidateReplay": false
+}

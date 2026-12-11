@@ -5,6 +5,7 @@
 import {researchStep,eventScriptVerdict,availableFreeResearch,remainingProtectedUnlocks,freeResearchTickets,pendingFreeOutcomes,eventResearchEligibility,eventTriggerState} from "./event-chronology.js";
 import {inspectAutoZeroCascade,inspectInvariantAutoZeroCascade} from "./auto-zero-cascade.js";
 import {eligibleTransformation,applyTransformation} from "./eligibility.js";
+import {residenceProjectionVerified} from "./specimen-supply.js?v=xpz-c-whole-candidate-54-10";
 const arr=x=>Array.isArray(x)?x:[];
 const has=(set,id)=>set instanceof Set?set.has(id):arr(set).includes(id);
 const own=(obj,id)=>Number(obj?.[id]||0);
@@ -227,6 +228,9 @@ function eventResearch(world,step,data){
   return {kind:"applied",assumed:true,chronology:research.chronology,notes:[...assumptions,...arr(research.notes)]};
 }
 function missionResearch(world,step,data){
+  if((step.deployment==='STR_LOC_GDX_HOUSE'||step.research==='STR_LOC_GDX_HOUSE_DONE')&&
+     (step.deployment!=='STR_LOC_GDX_HOUSE'||step.script!=='gdxResidenceMission'||step.research!=='STR_LOC_GDX_HOUSE_DONE'||step.assumeOutcome!==true||!residenceProjectionVerified(data)))
+    return fail('blocked','residence projection package mismatch');
   // The v.o2 alienDeployment grants this research on MISSION SUCCESS only.
   // Both mission appearance and victory must remain explicit assumptions.
   const route=arr(data.missionResearchSources?.[step.research])
@@ -244,6 +248,22 @@ function missionResearch(world,step,data){
   if(judgment.kind==="blocked")return fail("blocked",judgment.blocked);
   const granted=grantResearch(world,step.research,data,"event",{chronologyMethod:"mission",chronologySource:step.deployment,eligibility:{kind:"mission",positive:arr(script.researchPositive),negative:arr(script.researchNegative)}});
   if(granted.kind!=="applied")return granted;
+  // Scoped conditional residence victory only. The raw-backed projection is
+  // required; other mission bounties remain outside this proposal.
+  const residence=data.b35Residence;
+  if(residence&&step.deployment==='STR_LOC_GDX_HOUSE'&&step.script==='gdxResidenceMission'&&step.research==='STR_LOC_GDX_HOUSE_DONE'){
+    if(data.meta?.mod?.version!=='v.o2'||data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||
+      residence.initialDeployment!=='STR_LOC_GDX_CANYON_OF_DEATH'||residence.secondStage!==step.deployment||residence.script!==step.script||
+      residence.trigger!=='STR_GDX_104'||residence.successResearch!==step.research||residence.bounty!=='STR_FOWLER_SWORD'||residence.book!=='STR_BOOK_OF_SORCERY'||residence.count!==1||
+      script.initialDeployment!==residence.initialDeployment||JSON.stringify(script.nextStages)!==JSON.stringify([step.deployment])||
+      JSON.stringify(script.researchPositive)!==JSON.stringify([residence.trigger])||JSON.stringify(script.researchNegative)!==JSON.stringify([step.research])||
+      !data.sourceItemIds?.has(residence.bounty)||!world.researched.has(step.research))
+      return fail('blocked','residence bounty provenance mismatch');
+    const total=Number(world.items[residence.bounty]??0)+1;
+    if(!Number.isSafeInteger(total)||total<1)return fail('blocked','residence bounty stock invalid');
+    world.items[residence.bounty]=total;
+    granted.notes=[...arr(granted.notes),'conditional atomic residence bounty: '+residence.bounty+' x1'];
+  }
   if(!world.completedMissions)world.completedMissions=new Set();
   world.completedMissions.add(step.deployment);
   return {kind:"applied",assumed:true,chronology:granted.chronology,notes:[
