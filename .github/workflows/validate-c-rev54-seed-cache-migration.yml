@@ -1,0 +1,23 @@
+name: C rev54 seed attempt migration
+on:
+  push:
+    branches: [worker/c-0001-rev54-seed-cache-migration]
+    paths:
+      - 'tools/build-canonical-research-prefix-index.mjs'
+      - 'tools/canonical-seed-attempt-identity.mjs'
+      - 'tools/test-canonical-seed-attempt-identity.mjs'
+      - '.github/workflows/validate-c-rev54-seed-cache-migration.yml'
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --package-lock=false js-yaml@4.1.0
+      - run: node --check tools/build-canonical-research-prefix-index.mjs && node --check tools/canonical-seed-attempt-identity.mjs
+      - run: node tools/test-canonical-seed-attempt-identity.mjs
